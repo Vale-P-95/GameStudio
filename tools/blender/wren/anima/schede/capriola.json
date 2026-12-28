@@ -1,0 +1,10 @@
+{
+  "nome": "capriola",
+  "cattura": "/tmp/mc/cmu2/128_11.bvh",
+  "finestra": [46, 222],
+  "neutro": 0,
+  "marcia": [10, 60],
+  "corpo_a_terra": true,
+  "lembi": 0.6,
+  "tempi": [[0, 0], [0.42, 0.32], [0.80, 0.62], [1.20, 0.92], [1.46, 1.17]]
+}

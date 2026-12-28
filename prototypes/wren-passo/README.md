@@ -12,4 +12,4 @@ Per lanciarla servono, accanto a questi file, `cammina.glb` (nei file del proget
 |---|---|---|---|
 | Senza piedi a terra | fino a 177 mm in tutto il percorso, 26-40% dei fotogrammi oltre 5 mm | | |
 | FootPlanter, suola nuova | 60 mm | 71 mm | 32 mm |
-| Con BootGuard | 26 mm, meno dell'1% dei fotogrammi | 22 mm, 3% | 1,8 mm, nessuno |
+| Con BootGuard | 0 mm | 9 mm | 1,8 mm |

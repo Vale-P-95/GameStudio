@@ -1,0 +1,478 @@
+"""Porta sullo scheletro di Wren un'azione catturata che non si ripete: salto, capriola, colpi.
+
+    python3 azione.py scheda.json rig.blend uscita.blend
+
+La scheda dice cattura, finestra, posa neutra e ritocchi. Tronco e testa prendono la rotazione rispetto alla posa
+neutra dell'attore, braccia e gambe le direzioni delle ossa; i piedi restano dove toccano terra, sulla suola vera.
+Coordinate di Blender: Wren guarda verso -Y, la sua sinistra e' +X.
+"""
+
+import json
+import math
+import os
+import sys
+
+import bpy
+import numpy as np
+from mathutils import Matrix, Quaternion, Vector
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cammina as C  # noqa: E402
+from mani import cornice, giro_su_osso, ruota_su, verso  # noqa: E402
+
+FPS = C.FPS
+PRESA = "/tmp/wren-corpo/presa.json"
+PREDEFINITI = {
+    "ginocchio_sul_piede": 0.0,  # quanto la punta del piede guida il ginocchio a gamba tesa
+    "apri_braccia": 5.0,  # la giacca e' piu' larga della maglia dell'attore
+    "clavicola": 0.7,
+    "testa": 0.8,
+    "distesa": 0.992,
+    "morbido": 2.0,  # fotogrammi della cattura (120 al secondo) su cui si liscia
+    "chiude_dita": 0.15,
+    "polso_pende": 0.0,
+    "lembi": 1.0,
+    "altezza_volo": 1.0,  # amplifica la salita del bacino e dei piedi quando tutti e due sono in aria
+    "tempi": None,  # coppie [secondo della cattura, secondo finale]
+    "alza_bacino": 0.0,
+    "inclina": None,  # coppie [secondo finale, gradi in avanti] aggiunte al busto
+    "specchia": False,
+    "corpo_a_terra": False,
+    "impugna": "",  # mani che tengono la spada: "R" o "RL"
+    "polso_lama": [28.0, 135.0],  # angolo fra avambraccio e lama che un polso vero concede; 0 = in linea
+    "taglio": None,  # coppie [secondo finale, gradi]: inclina il piano delle braccia; negativo = le mani alte vanno a destra
+    "pianta": False,  # in appoggio il piede sta tutto a terra: nei colpi il peso e' pieno
+    # la lama resta nel piano in cui gira l'avambraccio fra "da" e "a" (secondi) e lo insegue di "ritardo" gradi;
+    # "peso" dice quando vale (0 = polso della cattura). Serve quando l'attore non faceva lavorare il polso.
+    "piano": None,
+    "frusta": None,  # coppie [secondo finale, gradi]: di quanto il polso distende la lama nel colpo
+    "passi": [],  # passi aggiunti alla cattura: {"lato", "da", "a" in fotogrammi, "avanti", "fuori", "alza" in metri}
+    "avanza": None,  # coppie [secondo finale, metri]: il bacino che accompagna i passi
+    "affonda": None,  # coppie [secondo finale, metri]: quanto si abbassa il bacino
+}
+
+
+# ------------------------------------------------------------------ segnali
+def liscia(x, sigma):
+    if sigma <= 0:
+        return x
+    r = int(4 * sigma) + 1
+    w = np.exp(-0.5 * (np.arange(-r, r + 1) / sigma) ** 2)
+    w /= w.sum()
+    piano = x.reshape(len(x), -1)
+    lungo = np.r_[np.repeat(piano[:1], r, 0), piano, np.repeat(piano[-1:], r, 0)]
+    fuori = np.column_stack([np.convolve(lungo[:, i], w, "valid") for i in range(piano.shape[1])])
+    return fuori.reshape(x.shape)
+
+
+def ortogonale(m):
+    u, _, v = np.linalg.svd(m)
+    return u @ v
+
+
+def campiona(x, t):
+    """Valori a tempi frazionari (in fotogrammi della cattura)."""
+    i = np.clip(np.floor(t).astype(int), 0, len(x) - 2)
+    f = (t - i).reshape(-1, *([1] * (x.ndim - 1)))
+    return x[i] * (1 - f) + x[i + 1] * f
+
+
+def tempi_finali(scheda, dt, lung):
+    """Tempo della cattura per ogni fotogramma finale; la curva passa per i punti dati senza spigoli."""
+    from scipy.interpolate import PchipInterpolator
+
+    if scheda["tempi"]:
+        src, dst = np.array(scheda["tempi"], float).T
+    else:
+        src = dst = np.array([0.0, (lung - 1) * dt])
+    n = int(round(dst[-1] * FPS)) + 1
+    return np.clip(PchipInterpolator(dst, src)(np.arange(n) / FPS), 0, (lung - 1) * dt) / dt
+
+
+def curva(punti, n):
+    """Valore per fotogramma di una curva data per coppie [secondo, valore]."""
+    from scipy.interpolate import PchipInterpolator
+
+    if not punti:
+        return np.zeros(n)
+    t, v = np.array(punti, float).T
+    return PchipInterpolator(t, v)(np.clip(np.arange(n) / FPS, t[0], t[-1]))
+
+
+# ------------------------------------------------------------------ cattura
+def leggi(scheda, gamba):
+    nomi, dt, rot, pos = C.bvh.cinematica(scheda["cattura"])
+    j = {n: i for i, n in enumerate(nomi)}
+    a, b = scheda["finestra"]
+    neutro = scheda["neutro"]  # nelle conversioni BVH della CMU il fotogramma 0 e' la posa a T, sempre dritta
+    tutto = pos
+    # il davanti e' quello del bacino nella posa neutra, o la direzione di marcia
+    if "marcia" in scheda:
+        d = pos[scheda["marcia"][1], 0] - pos[scheda["marcia"][0], 0]
+    else:
+        fr = scheda.get("fronte", neutro)  # fotogramma in cui l'attore guarda il bersaglio
+        lato = pos[fr, j["LeftUpLeg"]] - pos[fr, j["RightUpLeg"]]
+        d = np.cross(lato, [0, 1, 0])
+    m = C.CAMBIO @ np.array(Matrix.Rotation(-math.atan2(d[0], d[2]), 3, "Y"))
+    if scheda.get("gira"):
+        m = C.giro("Z", scheda["gira"]) @ m
+    m0 = m if neutro else C.CAMBIO  # la posa a T guarda sempre avanti, qualunque sia la marcia
+    r0 = np.einsum("ab,jbc->jac", m0, rot[neutro])
+    pos0 = np.einsum("ab,jb->ja", m0, pos[neutro]) * C.CMU
+    rot = np.einsum("ab,tjbc->tjac", m, rot[a:b + 1])
+    pos = np.einsum("ab,tjb->tja", m, pos[a:b + 1]) * C.CMU
+    if not neutro:  # il bacino della posa a T sta altrove: lo si porta dove comincia l'azione
+        pos0[:, :2] += pos[0, 0, :2] - pos0[0, :2]
+    q = lambda x, y: np.linalg.norm(pos0[j[x]] - pos0[j[y]])  # noqa: E731
+    scala = gamba / (q("LeftUpLeg", "LeftLeg") + q("LeftLeg", "LeftFoot"))
+    d = np.einsum("tjab,jcb->tjac", rot, r0)  # rotazione dalla posa neutra
+    pos, pos0 = pos * scala, pos0 * scala
+    # terra vera: il punto piu' basso delle punte in tutta la cattura; la posa neutra ci si appoggia
+    punte = np.einsum("ab,tjb->tja", m, tutto[:, [j["LeftToeBase"], j["RightToeBase"]]])[:, :, 2] * C.CMU * scala
+    pos0[:, 2] += np.percentile(punte.min(1), 3) - min(pos0[j["LeftToeBase"], 2], pos0[j["RightToeBase"], 2])
+    if scheda["specchia"]:
+        sp = np.diag([-1.0, 1, 1])
+        d, pos, pos0 = sp @ d @ sp, pos * [-1, 1, 1], pos0 * [-1, 1, 1]
+        scambia = [j[n.replace("Left", "@").replace("Right", "Left").replace("@", "Right")
+                     if "Left" in n or "Right" in n else {"L": "R", "R": "L"}[n[0]] + n[1:]
+                     if n[:4] in ("LHip", "RHip", "LThu", "RThu") else n] for n in nomi]
+        d, pos, pos0 = d[:, scambia], pos[:, scambia], pos0[scambia]
+    s = scheda["morbido"]
+    pos, d = liscia(pos, s), liscia(d, s)
+    t = tempi_finali(scheda, dt, len(pos))
+    pos, d = campiona(pos, t), campiona(d, t)
+    d = np.array([[ortogonale(x) for x in f] for f in d])
+    # l'origine e' il bacino della posa neutra, sopra i piedi di Wren
+    origine = np.r_[pos0[0, :2] - scheda["bacino_riposo"], 0.0]
+    pos, pos0 = pos - origine, pos0 - origine
+    terra = min(pos0[j["LeftToeBase"], 2], pos0[j["RightToeBase"], 2])
+    aggiungi_passi(scheda, j, pos)
+    return j, pos, pos0, d, terra
+
+
+def aggiungi_passi(scheda, j, pos):
+    """Chi e' stato catturato colpiva quasi da fermo: qui il corpo avanza e i piedi fanno il passo."""
+    n = len(pos)
+    k = np.arange(n)
+    sposta = np.zeros_like(pos)
+    corpo = np.column_stack([np.zeros(n), -curva(scheda["avanza"], n), -curva(scheda["affonda"], n)])
+    sposta += corpo[:, None]
+    for q, src in (("L", "Left"), ("R", "Right")):
+        piede_ = np.zeros((n, 3))
+        for p in scheda["passi"]:
+            if p["lato"] != q:
+                continue
+            u = np.clip((k - p["da"]) / (p["a"] - p["da"]), 0, 1)
+            piede_ += np.outer(C.liscio(u), [p.get("fuori", 0.0) * (1 if q == "L" else -1), -p["avanti"], 0])
+            piede_[:, 2] += p.get("alza", 0.06) * np.sin(math.pi * u) ** 1.5
+        for nome in ("Foot", "ToeBase"):
+            sposta[:, j[src + nome]] = piede_
+        sposta[:, j[src + "Leg"]] = 0.5 * (piede_ + corpo)
+    pos += sposta
+
+
+def appoggi(punta, caviglia, terra, scheda, lato):
+    """Tratti in cui il piede e' a terra e fermo. La scheda puo' dettarli."""
+    n = len(punta)
+    if "appoggi" in scheda:
+        return [tuple(x) for x in scheda["appoggi"][lato]]
+    v = np.linalg.norm(np.gradient(punta[:, :2], axis=0), axis=1) * FPS
+    giu = (punta[:, 2] < terra + 0.045) & (v < 0.6)
+    tratti, i = [], 0
+    while i < n:
+        if giu[i]:
+            f = i
+            while f + 1 < n and giu[f + 1]:
+                f += 1
+            if f - i >= 6:
+                tratti.append((i, f))
+            i = f
+        i += 1
+    return tratti
+
+
+def piede(q, pos, pos0, d, j, terra, forma, scheda, tratti):
+    """Caviglia, rotazione del piede e della punta: durante l'appoggio l'avampiede resta inchiodato."""
+    src = "Left" if q == "L" else "Right"
+    n = len(pos)
+    cav0, pianta = np.array(forma["caviglia"]), np.array(forma["pianta"])
+    r = d[:, j[src + "Foot"]].copy()
+    rp = d[:, j[src + "ToeBase"]].copy()
+    cav = pos[:, j[src + "Foot"]] + [0, 0, cav0[2] - pos0[j[src + "Foot"], 2]]
+    a_terra = np.zeros(n, bool)
+    for i, f in tratti:
+        a_terra[i:f + 1] = True
+
+    def basso(k):
+        dietro = ((forma["suola_piede"] - cav0) @ r[k].T)[:, 2].min()
+        davanti = ((forma["suola_punta"] - pianta) @ rp[k].T + r[k] @ (pianta - cav0))[:, 2].min()
+        return min(dietro, davanti) + cav[k, 2]
+
+    # in appoggio la punta resta piatta quando il tallone si alza, e il piede non si inclina di lato
+    for k in range(n):
+        punta = r[k] @ np.array([0, -1.0, 0])
+        su = 0.0 if scheda["pianta"] else math.asin(np.clip(punta[2], -1, 1))
+        yaw = math.degrees(math.atan2(punta[0], -punta[1]))
+        if a_terra[k]:
+            piatto = C.giro("Z", yaw)
+            r[k] = piatto @ C.giro("X", -math.degrees(su) if abs(su) > math.radians(4) else 0)
+            rp[k] = piatto @ (C.giro("X", -max(0.0, math.degrees(su))))
+    r, rp = (np.array([ortogonale(x) for x in liscia(y, 2.0)]) for y in (r, rp))
+    corr = np.full((n, 3), np.nan)
+    for i, f in tratti:
+        palla = np.array([cav[k] + r[k] @ (pianta - cav0) for k in range(i, f + 1)])
+        fermo = np.median(palla, axis=0)
+        for k in range(i, f + 1):
+            corr[k, :2] = fermo[:2] - palla[k - i, :2]
+            corr[k, 2] = -basso(k)
+    noti = np.where(~np.isnan(corr[:, 0]))[0]
+    if not len(noti):
+        return cav, r, rp, a_terra
+    corr[: noti[0]], corr[noti[-1] + 1:] = corr[noti[0]], corr[noti[-1]]
+    for i, f in zip(noti, noti[1:]):
+        if f - i > 1:
+            u = C.liscio(np.arange(1, f - i) / (f - i))[:, None]
+            corr[i + 1:f] = corr[i] * (1 - u) + corr[f] * u
+    cav = cav + corr
+    sotto = np.array([0.0 if a_terra[k] else max(0.0, 0.004 - basso(k)) for k in range(n)])
+    cav[:, 2] += liscia(np.max([np.roll(sotto, i) for i in range(-2, 3)], axis=0), 1.5) * ~a_terra
+    # in volo la caviglia si liscia, e ci si arriva per gradi: un cambio secco si vede come scatto della gamba
+    vicino = np.array([np.abs(np.where(a_terra)[0] - k).min() for k in range(n)])
+    u = C.liscio(np.clip(vicino / 6.0, 0, 1))[:, None]
+    cav = cav * (1 - u) + liscia(cav, 1.6) * u
+    return cav, r, rp, a_terra
+
+
+# ------------------------------------------------------------------ spada
+class Arma:
+    """La lama segue la mano destra dell'attore; il polso di Wren si piega solo quanto puo'."""
+
+    def __init__(self, P, ob, scheda, n, avambracci):
+        with open(PRESA) as f:
+            presa = json.load(f)
+        k = ob.data.get("scala_corpo", 1.0)
+        self.limiti = scheda["polso_lama"]
+        self.presa = {}
+        for q in "LR":
+            z, x = (np.array(presa[q][c]) for c in ("lungo", "filo"))
+            # dal centro del manico sotto la mano al polso, negli assi di riposo
+            centro = (np.array(presa[q]["centro"]) + z * (presa[q]["guardia"] - 0.054)) * k
+            self.presa[q] = {"z": z, "x": x, "centro": centro - P.testa[f"DEF-hand.{q}"], "asse": C.MANI.asse[q]}
+        self.sotto = 0.105 * k  # la sinistra sta sotto la destra, verso il pomo
+        self.lame, self.angoli = np.zeros((n, 3)), np.zeros(n)
+        self.frusta = curva(scheda["frusta"], n)
+        self.piano = None
+        if scheda["piano"]:
+            self.ritardo, self.peso = (curva(scheda["piano"][x], n) for x in ("ritardo", "peso"))
+            a, b = (avambracci[round(scheda["piano"][x] * FPS)] for x in ("da", "a"))
+            self.piano = verso(np.cross(a, b))
+
+    def mano(self, q, lama, f):
+        p = self.presa[q]
+        return cornice(lama, f) @ cornice(p["z"], p["asse"]).T
+
+    def braccio(self, P, q, k, u, f, polso_attore):
+        a, b = (np.linalg.norm(P.coda[x] - P.testa[x]) for x in (f"DEF-upper_arm.{q}", f"DEF-forearm.{q}"))
+        spalla = P.posto(f"DEF-upper_arm.{q}")
+        if q == "R":
+            # nella posa a T il manico stretto nel pugno guarda avanti
+            lama = verso(polso_attore @ np.array([0, -1.0, 0]))
+            if self.piano is not None and self.peso[k]:
+                t = math.radians(self.ritardo[k])
+                nel_piano = math.cos(t) * f - math.sin(t) * verso(np.cross(self.piano, f))
+                lama = verso(lama * (1 - self.peso[k]) + nel_piano * self.peso[k])
+            ang = math.degrees(math.acos(np.clip(np.dot(lama, f), -1, 1)))
+            basso, alto = self.limiti
+            meta, ampio = (basso + alto) / 2, (alto - basso) / 2
+            ang -= self.frusta[k]
+            nuovo = meta + ampio * math.tanh((ang - meta) / ampio)
+            lato = verso(lama - np.dot(lama, f) * f)
+            lama = math.cos(math.radians(nuovo)) * f + math.sin(math.radians(nuovo)) * lato
+            self.lame[k], self.angoli[k] = lama, ang
+            mano = self.mano(q, lama, f)
+            self.manico = spalla + a * u + b * f + mano @ self.presa[q]["centro"]
+            self.lama = lama
+            return u, f, mano
+        # la sinistra raggiunge il manico: gomito dove lo tiene l'attore
+        posto = self.manico - self.lama * self.sotto
+        for _ in range(6):
+            mano = self.mano(q, self.lama, f)
+            polso = posto - mano @ self.presa[q]["centro"]
+            gomito, polso, _ = C.due_ossa(spalla, polso, a, b, u, 0.995)
+            u, f = verso(gomito - spalla), verso(polso - gomito)
+        return u, f, mano
+
+
+# ------------------------------------------------------------------ posa
+def anima(ob, scheda, regole_corpo=None):
+    P = C.Posa(ob)
+    a = np.linalg.norm(P.coda["DEF-thigh.L"] - P.testa["DEF-thigh.L"])
+    b = np.linalg.norm(P.coda["DEF-shin.L"] - P.testa["DEF-shin.L"])
+    scheda = scheda | {"bacino_riposo": P.testa["DEF-hips"][:2]}
+    j, pos, pos0, d, terra = leggi(scheda, a + b)
+    n = len(pos)
+    forma = C.forma_scarpone(ob)
+    tratti = {q: appoggi(pos[:, j[s + "ToeBase"]], pos[:, j[s + "Foot"]], terra, scheda, q)
+              for q, s in (("L", "Left"), ("R", "Right"))}
+    print("fotogrammi", n, "appoggi", tratti)
+    piedi = {q: piede(q, pos, pos0, d, j, terra, forma[q], scheda, tratti[q]) for q in "LR"}
+    # bacino: spostamento dalla posa neutra; a gambe dritte Wren sta alla sua altezza
+    bac0 = P.testa["DEF-hips"]
+    sposta = pos[:, 0] - pos0[0]
+    sposta[:, 2] += scheda["alza_bacino"]
+    volo = ~(piedi["L"][3] | piedi["R"][3])
+    if regole_corpo is not None:
+        sposta[:, 2] += regole_corpo
+    # la gamba d'appoggio deve arrivare: il bacino scende quanto serve, senza scatti
+    manca = np.zeros(n)
+    for k in range(n):
+        for q in "LR":
+            anca = bac0 + sposta[k] + d[k, 0] @ (P.testa[f"DEF-thigh.{q}"] - bac0)
+            v = piedi[q][0][k] - anca
+            massimo = scheda["distesa"] * (a + b)
+            oriz = math.hypot(v[0], v[1])
+            if piedi[q][3][k] and oriz < massimo:
+                manca[k] = max(manca[k], math.sqrt(massimo**2 - oriz**2) * -1 - v[2])
+    giu = liscia(np.max([np.roll(manca, i) for i in range(-3, 4)], axis=0), 3.0)
+    sposta[:, 2] -= giu
+    # la posa neutra puo' avere le braccia a T: di quanto sono alzate rispetto ai fianchi
+    da_fianco = {}
+    for q, src in (("L", "Left"), ("R", "Right")):
+        su = Vector(verso(pos0[j[src + "ForeArm"]] - pos0[j[src + "Arm"]]))
+        da_fianco[q] = np.array(Vector((0, 0, -1)).rotation_difference(su).to_matrix())
+    taglio = curva(scheda["taglio"], n)
+    avambracci = np.array([  # gia' nel piano del colpo: serve a sapere dove passa la lama
+        d[k, j["Spine1"]] @ C.giro("Y", taglio[k]) @ d[k, j["Spine1"]].T
+        @ verso(pos[k, j["RightHand"]] - pos[k, j["RightForeArm"]]) for k in range(n)])
+    arma = Arma(P, ob, scheda, n, avambracci) if scheda["impugna"] else None
+    inclina = curva(scheda["inclina"], n)
+    ginocchia = {q: verso_ginocchio(pos, d, j, src, s, piedi[q][1], scheda["ginocchio_sul_piede"])
+                 for q, src, s in (("L", "Left", 1), ("R", "Right", -1))}
+    pose, prima = [], {}
+    for k in range(n):
+        P.inizia(sposta[k])
+        rb, rs, rt = d[k, 0], d[k, j["Spine1"]], d[k, j["Head"]]
+        if inclina[k]:  # il busto si piega dal bacino, la testa compensa per meta'
+            rb, rs, rt = (C.giro("X", inclina[k] * u) @ r for u, r in ((0.35, rb), (1.0, rs), (0.5, rt)))
+        P.metti("DEF-hips", rb)
+        qb, qs, qt = (Matrix(x).to_quaternion() for x in (rb, rs, rt))
+        for nome, u in (("DEF-spine.001", 0.3), ("DEF-spine.002", 0.65), ("DEF-spine.003", 1.0)):
+            P.metti(nome, np.array(qb.slerp(qs, u).to_matrix()))
+        qt = qs.slerp(qt, scheda["testa"])
+        P.metti("DEF-neck", np.array(qs.slerp(qt, 0.5).to_matrix()))
+        P.metti("DEF-head", np.array(qt.to_matrix()))
+        for q, src in (("R", "Right"), ("L", "Left")):  # prima la destra: decide dove sta la spada
+            s = 1 if q == "L" else -1
+            # clavicola, rispetto al petto e alla posa neutra
+            z0 = verso(pos0[j[src + "Arm"]] - pos0[j["Neck"]])
+            z1 = verso(rs.T @ (pos[k, j[src + "Arm"]] - pos[k, j["Neck"]]))
+            z = Quaternion().slerp(Vector(z0).rotation_difference(Vector(z1)), scheda["clavicola"])
+            P.metti(f"DEF-shoulder.{q}", rs @ np.array(z.to_matrix()))
+            apri = rs @ C.giro("Y", -s * scheda["apri_braccia"]) @ rs.T
+            polso_attore = d[k, j[src + "Hand"]]
+            if q in scheda["impugna"] and taglio[k]:
+                piano = rs @ C.giro("Y", taglio[k]) @ rs.T
+                apri, polso_attore = piano @ apri, piano @ polso_attore
+            u = verso(apri @ (pos[k, j[src + "ForeArm"]] - pos[k, j[src + "Arm"]]))
+            f = verso(apri @ (pos[k, j[src + "Hand"]] - pos[k, j[src + "ForeArm"]]))
+            alto = apri @ d[k, j[src + "Arm"]] @ da_fianco[q]
+            palmo = d[k, j[src + "ForeArm"]] @ da_fianco[q] @ np.array([-s * 0.98, 0.17, 0.0])
+            if q in scheda["impugna"]:
+                u, f, mano = arma.braccio(P, q, k, u, f, polso_attore)
+            else:
+                mano = C.MANI.orienta(q, f, palmo, scheda["polso_pende"])
+            # piano del gomito: dalle due ossa; quasi teso, dalla rotazione del braccio dell'attore
+            norma = verso(np.cross(u, f) + 0.3 * (alto @ np.array([-1.0, 0, 0])))
+            norma = verso(norma - np.dot(norma, u) * u)
+            u0 = P.coda[f"DEF-upper_arm.{q}"] - P.testa[f"DEF-upper_arm.{q}"]
+            f0 = P.coda[f"DEF-forearm.{q}"] - P.testa[f"DEF-forearm.{q}"]
+            n0 = np.cross(u0, f0)
+            P.metti(f"DEF-upper_arm.{q}", cornice(u, norma) @ cornice(u0, n0).T)
+            av = cornice(f, norma) @ cornice(f0, n0).T
+            # il giro non salta da +180 a -180, e il polso si ferma dove si ferma quello vero
+            tw = giro_su_osso(av, mano, f0)
+            tw += 360 * round((prima.get(q, tw) - tw) / 360)
+            prima[q] = tw
+            if q not in scheda["impugna"]:
+                fermo = 95.0 * math.tanh(tw / 95.0)
+                mano, tw = ruota_su(mano, f, fermo - tw), fermo
+            P.metti(f"DEF-forearm.{q}", ruota_su(av, f, tw * 0.4))
+            P.metti(f"DEF-hand.{q}", mano)
+            # gamba
+            cav, rf, rp, _ = piedi[q]
+            anca = P.posto(f"DEF-thigh.{q}")
+            gin = ginocchia[q][k]
+            g, caviglia, _ = C.due_ossa(anca, cav[k], a, b, gin, scheda["distesa"])
+            asse_g = np.cross(verso(g - anca), verso(gin))
+            t0 = P.coda[f"DEF-thigh.{q}"] - P.testa[f"DEF-thigh.{q}"]
+            h0 = P.coda[f"DEF-shin.{q}"] - P.testa[f"DEF-shin.{q}"]
+            lat = np.cross(t0, np.array([0.05 * s, -1, 0]))
+            P.metti(f"DEF-thigh.{q}", cornice(g - anca, asse_g) @ cornice(t0, lat).T)
+            P.metti(f"DEF-shin.{q}", cornice(caviglia - g, asse_g) @ cornice(h0, lat).T)
+            P.metti(f"DEF-foot.{q}", rf[k])
+            P.metti(f"DEF-toe.{q}", rp[k])
+        pose.append((dict(P.d), dict(P.p), sposta[k].copy()))
+    return P, pose, {"n": n, "volo": volo, "piedi": piedi}
+
+
+def verso_ginocchio(pos, d, j, src, s, r_piede, sul_piede):
+    """Dove guarda il ginocchio, fotogramma per fotogramma.
+
+    A gamba piegata lo dicono le tre articolazioni dell'attore. A gamba tesa quella misura e' rumore, e il ginocchio
+    potrebbe girarsi di scatto: li' comanda la punta del piede, e il passaggio e' graduale. Alcune catture (79_01) hanno
+    il ginocchio che piega all'indietro per come sono state convertite: quella parte si ignora.
+    """
+    gi = pos[:, j[src + "Leg"]] - pos[:, j[src + "UpLeg"]]
+    ca = pos[:, j[src + "Foot"]] - pos[:, j[src + "UpLeg"]]
+    ca = ca / np.linalg.norm(ca, axis=1)[:, None]
+    fuori = gi - (gi * ca).sum(1)[:, None] * ca
+    coscia = np.array([r @ np.array([0.10 * s, -1, 0]) for r in d[:, j[src + "UpLeg"]]])
+    punta = np.array([r @ np.array([0.0, -1, 0]) for r in r_piede])
+    sicuro = C.liscio(((fuori * coscia).sum(1) - 0.02) / 0.07)[:, None]
+    guida = coscia * (1 - sul_piede) + punta * sul_piede
+    return liscia(sicuro * fuori / 0.1 + 0.5 * guida, 2.0)
+
+
+def sotto_terra(ob, n):
+    """Di quanto il corpo entra nel terreno a ogni fotogramma (scarponi esclusi: ci pensa piede())."""
+    sc = bpy.context.scene
+    maglie = [o for o in bpy.data.objects if o.type == "MESH" and o.name.endswith("_l2") and "stivali" not in o.name
+              and "capelli" not in o.name]
+    fuori = np.zeros(n)
+    for f in range(n):
+        sc.frame_set(f)
+        dg = bpy.context.evaluated_depsgraph_get()
+        for o in maglie:
+            m = o.evaluated_get(dg).to_mesh()
+            co = np.empty(len(m.vertices) * 3)
+            m.vertices.foreach_get("co", co)
+            fuori[f] = max(fuori[f], 0.004 - np.percentile(co[2::3], 0.3))
+    return fuori
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../corpo"))
+    percorso, rig, uscita = sys.argv[1:4]
+    with open(percorso) as f:
+        scheda = PREDEFINITI | json.load(f)
+    bpy.ops.wm.open_mainfile(filepath=rig)
+    ob = next(o for o in bpy.data.objects if o.type == "ARMATURE")
+    P, pose, info = anima(ob, scheda)
+    c = {"n": info["n"], "ciclo": False, "chiude_dita": scheda["chiude_dita"], "lembi": scheda["lembi"], "impugna": scheda["impugna"]}
+    azione = C.scrivi(ob, c, P, pose, scheda["nome"])
+    if scheda["corpo_a_terra"]:  # rotolando la schiena tocca: si misura sulla maglia vera e si alza il bacino
+        alza = np.zeros(info["n"])
+        for giro in range(3):
+            manca = sotto_terra(ob, info["n"])
+            print("corpo sotto terra, mm:", round(1000 * manca.max()), "al fotogramma", int(manca.argmax()))
+            if manca.max() < 0.008:
+                break
+            alza += liscia(np.max([np.roll(manca, i) for i in range(-2, 3)], axis=0), 2.0)
+            P, pose, info = anima(ob, scheda, alza)
+            bpy.data.actions.remove(azione)
+            azione = C.scrivi(ob, c, P, pose, scheda["nome"])
+    azione["velocita"] = 0.0
+    in_aria = np.where(info["volo"])[0]
+    if len(in_aria):
+        print("in aria", in_aria[0], "-", in_aria[-1])
+    bpy.ops.wm.save_as_mainfile(filepath=uscita, compress=True)

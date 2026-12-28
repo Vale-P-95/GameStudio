@@ -1586,6 +1586,27 @@ Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 - **Misurato:** ciclo di 1,067 s, 1,36 m/s, falcata 1,45 m. In appoggio il piede scivola meno di 0,8 mm a fotogramma, tranne il primo contatto; la suola non scende sotto −1 mm.
 - **Scartate:** circa 50 catture (passo irregolare, braccia diverse fra loro, curva). 100STYLE Neutral è lenta, 0,77 m/s, e curva.
 - **Dove sta:** `tools/blender/wren/anima/`, con le correzioni a mano in `REGOLE`.
+- **Corsa (28/12):** stesso script, regole `VELOCE`, cattura CMU 102_10 (fotogrammi 8-85). Ciclo di 0,567 s, 6,02 m/s come deciso da Valerio, falcata 3,40 m. In appoggio il piede scivola al massimo 1,9 mm a fotogramma.
+
+### Mani naturali nel passo
+- **Origine:** inventata
+- **Stato:** in prova, in attesa del parere di Valerio
+- **Problema:** le mani catturate erano piatte e con i palmi indietro: la cattura non ha le dita, e il giro del polso era preso rispetto a una posa neutra diversa dalla nostra.
+- **Come funziona:** si dice nel mondo dove guarda il palmo (la coscia, un po' indietro) e lo si porta sulla mano con il pollice avanti. Le dita stanno raccolte a cascata, più chiuse verso il mignolo.
+- **Dove sta:** `tools/blender/wren/anima/mani.py`.
+
+### Salti, capriole e colpi da movimento catturato
+- **Origine:** pratica comune, script nostro
+- **Stato:** in prova, in attesa del parere di Valerio
+- **Problema:** una mossa singola non si ripete, si stacca da terra, tocca il suolo con tutto il corpo e porta una spada che l'attore non aveva.
+- **Come funziona:** una scheda JSON per mossa dice cattura, tempi, appoggi, passi e piano del colpo; `azione.py` fa il resto.
+  - Tempi: il caricamento rallenta e il colpo accelera, senza toccare le pose.
+  - Capriola: la mesh vera si misura sotto il terreno e il bacino sale di quanto serve, fino a tre volte.
+  - Spada: la mano destra decide la lama, la sinistra arriva al manico con due ossa. Il polso resta indietro nel caricamento (circa 110° fra lama e avambraccio) e frusta fino a 35° all'impatto.
+  - Ginocchio: a gamba tesa lo guida la punta del piede, perché lì la cattura è solo rumore.
+- **Misurato:** salto 1,73 s; capriola 1,18 s, corpo sotto terra al massimo 2 mm; colpo leggero 0,8 s; colpo pesante 1,45 s. Le gambe dei colpi girano al massimo 6° a fotogramma (prima lo scatto era di 27°).
+- **Scartate:** 02_08 per il colpo leggero (a una mano, la lama non segue un piano); 80_71 senza specchiarla (caricava dal lato sbagliato).
+- **Dove sta:** `tools/blender/wren/anima/azione.py`, schede in `anima/schede/`.
 
 ### Capelli mossi da quattro ossa
 - **Origine:** pratica comune, script nostro
@@ -1597,8 +1618,8 @@ Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 - **Origine:** inventata, si appoggia ai piedi a terra già in uso
 - **Stato:** in prova, non nel gioco
 - **Problema:** su scale e rampe i piedi a terra lasciavano entrare la punta fino a 7 cm.
-- **Come funziona:** dopo i piedi a terra controlla cinque punti della suola per tutta la larghezza. La punta si piega verso l'alto, la caviglia sale per il resto, con una velocità massima per non scattare.
-- **Misurato:** piano e rampe da 0 a 1,8 mm; scale al massimo 26 mm per un fotogramma sullo spigolo, 3% dei fotogrammi oltre 5 mm in discesa. Costo non misurato: 30 raggi a fotogramma.
+- **Come funziona:** dopo i piedi a terra controlla la suola ogni 2 cm, sui due bordi, e guarda 0,07 s avanti lungo la direzione del piede: lo scalino si evita prima di toccarlo. La punta si piega verso l'alto, la caviglia sale per il resto, con una velocità massima per non scattare.
+- **Misurato:** scale in salita 0 mm, in discesa al massimo 9 mm (con cinque punti e senza guardare avanti erano 26). Costo dei raggi non misurato.
 - **Dove sta:** `prototypes/wren-passo/`.
 
 ### Human Shaders sul volto di Wren

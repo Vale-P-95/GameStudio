@@ -1,6 +1,6 @@
 """Porta una falcata catturata dal vero sullo scheletro di Wren e la chiude in un ciclo.
 
-    python3 cammina.py cattura.bvh inizio fine rig.blend uscita.blend [azione]
+    python3 cammina.py cattura.bvh inizio fine rig.blend uscita.blend [cammina|corre]
 
 La cattura decide tempi e pesi; l'appoggio e' ricostruito sullo scarpone vero: tallone, pianta, avampiede, punta.
 Ogni segnale diventa una somma di poche onde, quindi il ciclo si chiude senza scatto a qualunque frequenza.
@@ -18,22 +18,26 @@ from mathutils import Matrix, Quaternion, Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import bvh  # noqa: E402
+import mani as M  # noqa: E402
 import scheletro as S  # noqa: E402
+from mani import giro_su_osso, ruota_su  # noqa: E402
 
 CMU = 0.05644  # metri per unita' nei BVH della raccolta CMU
 FPS = 60
 CAMBIO = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], float)  # Y in alto -> Z in alto, avanti = -Y
 
+MANI = M.Mani()
+
 # Rifinitura a mano sopra la cattura. Gradi e metri per Wren alto 1,80 m.
 REGOLE = {
-    "falcata": 0.92,  # l'attore cammina a ginocchia piegate: passo un poco piu' corto e bacino piu' alto
+    "falcata": 0.90,  # l'attore cammina a ginocchia piegate: passo un poco piu' corto e bacino piu' alto
     "bacino_verticale": 0.45,  # della cattura; il resto e' l'arco del bacino sopra il piede d'appoggio
-    "bacino_arco": 0.020,  # mezza corsa: basso nel doppio appoggio, alto a gamba tesa
+    "bacino_arco": 0.014,  # mezza corsa: basso nel doppio appoggio, alto a gamba tesa
     "bacino_giro": 1.25,
     "bacino_laterale": 1.8,  # il peso passa davvero da una gamba all'altra
     "bacino_avanti": 1.0,
     "inclina_bacino": 3.0,
-    "inclina_petto": 3.5,
+    "inclina_petto": 1.5,
     "petto_giro": 1.7,  # spalle contro bacino
     "testa": 0.45,  # quanto la testa segue il busto: lo sguardo resta fermo
     "clavicola": 0.5,
@@ -43,10 +47,47 @@ REGOLE = {
     "gomito_minimo": 16.0,
     "larghezza_passo": 0.075,  # distanza dei talloni dalla mezzeria, l'uno dall'altro 15 cm
     "punta_fuori": 6.0,
-    "distesa": 0.992,  # la gamba non arriva mai alla lunghezza piena
+    "distesa": 0.998,  # la gamba non arriva mai alla lunghezza piena
+    "cede": 0.012,  # su quanta parte della gamba si smorza l'arrivo alla distensione
     "luce_punta": 0.022,  # aria sotto la punta quando il piede passa
+    "palmo_indietro": 10.0,  # gradi: 0 = palmo dritto alla coscia, 90 = palmo all'indietro
+    "polso_pende": 0.18,
     "piega_punta": 42.0,  # quanto si flette la suola prima di alzarsi sulla punta
+    "raccordo": 12,  # fotogrammi in cui il tallone comincia ad alzarsi
+    "stacco": -52.0,  # inclinazione del piede quando lascia il terreno
+    "chiude_dita": 0.0,
+    "pareggia": 0.4,  # 1 = passo destro e sinistro identici
+    "lembi": 1.0,  # quanto l'aria e il passo muovono la giacca
 }
+# Corsa: appoggio breve, tutti e due i piedi in aria, il bacino segue la cattura.
+CORSA = REGOLE | {
+    "falcata": 1.0,
+    "corsa": True,
+    "bacino_verticale": 0.9,
+    "bacino_arco": 0.0,
+    "bacino_giro": 1.1,
+    "bacino_laterale": 1.0,
+    "inclina_bacino": 6.0,
+    "inclina_petto": 9.0,
+    "petto_giro": 1.25,
+    "testa": 0.4,
+    "braccia": 1.15,
+    "gomito": 1.0,
+    "gomito_minimo": 12.0,
+    "apri_braccia": 7.0,
+    "distesa": 0.985,
+    "larghezza_passo": 0.045,  # correndo i piedi cadono quasi sulla mezzeria
+    "raccordo": 5,
+    "stacco": -44.0,
+    "palmo_indietro": 0.0,
+    "polso_pende": 0.0,
+    "chiude_dita": 0.5,
+    "pareggia": 0.85,
+    "lembi": 1.3,
+}
+# Corsa di gioco: 6 m/s da una cattura gia' veloce (4,85), con falcata piu' lunga dell'8% e ritmo piu' svelto del 12%.
+VELOCE = CORSA | {"falcata": 1.08, "ritmo": 0.88, "stacco": -38.0, "cede": 0.06, "braccia": 0.95, "gomito": 0.88}
+ANDATURE = {"cammina": REGOLE, "trotta": CORSA, "corre": VELOCE}
 
 
 # ------------------------------------------------------------------ segnali periodici
@@ -116,6 +157,7 @@ def falcata(percorso, inizio, fine, gamba, regole):
     scala = gamba / (q("LeftUpLeg", "LeftLeg") + q("LeftLeg", "LeftFoot"))
     pos = pos * scala
     pos[:, :, 1] *= regole["falcata"]
+    dt = dt * regole.get("ritmo", 1.0)  # sotto 1 la falcata e' piu' svelta di quella catturata
     t = len(pos)
     n = round((t - 1) * dt * FPS)
     bacino = pos[:, 0]
@@ -153,11 +195,33 @@ def falcata(percorso, inizio, fine, gamba, regole):
         ca = verso(p("Foot") - p("UpLeg"))
         fuori = verso(gi - (gi * ca).sum(1)[:, None] * ca)
         c["ginocchio" + lato] = verso(campiona(periodico(fuori, 3), n))
+    pareggia(c, regole["pareggia"])
     return c
 
 
+def mezzo_ciclo(x):
+    """Lo stesso segnale mezzo ciclo dopo, anche con un numero dispari di fotogrammi."""
+    n = len(x)
+    f = np.fft.rfft(x, axis=0)
+    f *= np.exp(1j * np.pi * np.arange(len(f))).reshape(-1, *([1] * (x.ndim - 1)))
+    return np.fft.irfft(f, n, axis=0)
+
+
+def pareggia(c, quanto):
+    """Avvicina passo destro e sinistro: l'attore zoppica un poco, e in un ciclo che si ripete si nota."""
+    specchio = np.array([-1.0, 1, 1])
+    for k in ("braccio", "avambraccio", "clavicola", "caviglia", "ginocchio", "beccheggio"):
+        a, b = c[k + "L"], c[k + "R"]
+        g = specchio if a.ndim > 1 else 1.0
+        c[k + "L"], c[k + "R"] = (x + (0.5 * quanto) * (mezzo_ciclo(y) * g - x) for x, y in ((a, b), (b, a)))
+        if k in ("braccio", "avambraccio", "ginocchio"):
+            c[k + "L"], c[k + "R"] = verso(c[k + "L"]), verso(c[k + "R"])
+    for k, g in (("bacino", specchio), *((r, -specchio) for r in ("r_bacino", "r_petto", "r_testa"))):
+        c[k] = c[k] + (0.5 * quanto) * (mezzo_ciclo(c[k]) * g - c[k])
+
+
 # ------------------------------------------------------------------ piede
-def trova_appoggio(beccheggio, caviglia, vel):
+def trova_appoggio(beccheggio, caviglia, vel, stacca=-52.0):
     """Fotogrammi di tallone, pianta piatta, alzata e stacco, letti dalla cattura."""
     n = len(beccheggio)
     dt = 1 / FPS
@@ -188,16 +252,40 @@ def trova_appoggio(beccheggio, caviglia, vel):
     while b[k - base] > -5:
         k += 1
     alzata = k
-    while b[k - base] > -52:
+    while b[k - base] > stacca:
         k += 1
     stacco = k
     return zero, tallone, piano, alzata, stacco
 
 
+def trova_appoggio_corsa(beccheggio, caviglia, vel, stacca):
+    """Correndo il piede e' piatto per pochi fotogrammi: si parte da quando arretra col terreno ed e' basso."""
+    n = len(beccheggio)
+    v = (np.roll(caviglia, -1, 0) - np.roll(caviglia, 1, 0)) * FPS / 2
+    basso = caviglia[:, 2] < caviglia[:, 2].min() + 0.03
+    fermo = (v[:, 1] > 0.80 * vel) & basso
+    primo = next(k for k in range(n) if fermo[k] and not fermo[k - 1])
+    zero = float(np.median([beccheggio[(primo + i) % n] for i in range(4)]))
+    b = lambda i: beccheggio[i % n] - zero  # noqa: E731
+    alzata = primo + 1
+    while b(alzata) > -4:
+        alzata += 1
+    stacco = alzata
+    while b(stacco) > stacca:
+        stacco += 1
+    return zero, primo - 1, primo + 1, alzata, stacco
+
+
 def piede(lato, c, forma, regole):
     """Caviglia, beccheggio del piede e della punta per ogni fotogramma, con l'appoggio inchiodato al terreno."""
     n, vel, dt = c["n"], c["velocita"], 1 / FPS
-    zero, tallone, piano, alzata, stacco = trova_appoggio(c["beccheggio" + lato], c["caviglia" + lato], vel)
+    corsa = regole.get("corsa", False)
+    if corsa:
+        trovato = trova_appoggio_corsa(c["beccheggio" + lato], c["caviglia" + lato], vel, regole["stacco"])
+    else:
+        trovato = trova_appoggio(c["beccheggio" + lato], c["caviglia" + lato], vel, regole["stacco"])
+    zero, tallone, piano, alzata, stacco = trovato
+    molle = 0.55 if corsa else 1.0  # i raccordi durano meno
     segno = 1 if lato == "L" else -1
     th0 = c["beccheggio" + lato] - zero
     src = c["caviglia" + lato]
@@ -209,10 +297,10 @@ def piede(lato, c, forma, regole):
             u = (i - tallone) / (piano + 2 - tallone)
             th[k] = th0[tallone % n] * (1 - liscio(u))
         else:
-            th[k] = min(0.0, th0[k]) * liscio((i - (alzata - 3)) / 12)
+            th[k] = min(0.0, th0[k]) * liscio((i - (alzata - 3)) / regole["raccordo"])
     caviglia, tacco, pianta, punta = (np.array(forma[k]) for k in ("caviglia", "tacco", "pianta", "punta"))
     # dove sta il piede piatto nel mondo: media della cattura, riportata indietro del terreno percorso
-    piatti = range(piano + 3, alzata - 2)
+    piatti = range(piano, alzata) if corsa else range(piano + 3, alzata - 2)
     y0 = np.mean([src[i % n, 1] - vel * dt * i for i in piatti])
     x0 = segno * regole["larghezza_passo"]
     fuori = (regole["punta_fuori"] - 5.0) * segno  # a riposo il piede e' gia' aperto di 5 gradi
@@ -279,8 +367,8 @@ def piede(lato, c, forma, regole):
         pos[i % n, 2] += alza[i % n] * liscio(min(u, 1 - u) / 0.2)
     # dove le regole si incontrano si raccorda su pochi fotogrammi: stacco, colpo di tallone, e tutto il volo
     lontano = lambda k, f: min((k - f) % n, (f - k) % n)  # noqa: E731
-    vicino = np.array([max(math.exp(-0.5 * (lontano(k, stacco) / 3.0) ** 2),
-                           0.8 * math.exp(-0.5 * (lontano(k, tallone) / 1.6) ** 2),
+    vicino = np.array([max(math.exp(-0.5 * (lontano(k, stacco) / (3.0 * molle)) ** 2),
+                           0.8 * math.exp(-0.5 * (lontano(k, tallone) / (1.6 * molle)) ** 2),
                            0.0 if appoggio[k] else 0.9) for k in range(n)])
     for x in (pos, th, ang_punta):
         for _ in range(3):
@@ -346,12 +434,12 @@ class Posa:
         h.location = Vector(self.riposo["DEF-hips"].T @ self.scosta)
 
 
-def due_ossa(anca, caviglia, a, b, verso_ginocchio, distesa):
+def due_ossa(anca, caviglia, a, b, verso_ginocchio, distesa, cede=0.012):
     """Ginocchio dato il bersaglio. Vicino alla gamba tesa la distanza si comprime, cosi' non scatta."""
     v = caviglia - anca
     d = np.linalg.norm(v)
     tutto = a + b
-    morbido = 0.012 * tutto
+    morbido = cede * tutto
     limite = distesa * tutto
     if d > limite - morbido:
         d2 = limite - morbido * math.exp(-(d - limite + morbido) / morbido)
@@ -362,6 +450,27 @@ def due_ossa(anca, caviglia, a, b, verso_ginocchio, distesa):
     f = verso(verso_ginocchio - np.dot(verso_ginocchio, u) * u)
     gi = anca + a * (math.cos(ang) * u + math.sin(ang) * f)
     return gi, anca + u * d2, d / tutto
+
+
+def accorcia_volo(piedi, anche, massimo):
+    """In volo la gamba che va incontro al terreno non si tende di colpo.
+
+    Il piede resta piu' vicino all'anca di quanto serve, con una campana larga nel tempo che si annulla all'appoggio.
+    """
+    n = len(anche)
+    for q in "LR":
+        cav, appoggio = piedi[q][0], piedi[q][4]
+        d = np.array([cav[k] - anche[k][q] for k in range(n)])
+        lontana = np.linalg.norm(d, axis=1)
+        fermi = np.where(appoggio)[0]
+        dista = np.array([min(min((k - f) % n, (f - k) % n) for f in fermi) for k in range(n)])
+        porta = liscio(dista / 5.0)
+        troppo = np.maximum(0, lontana - massimo * 0.985) * (dista > 0)
+        campana = np.exp(-0.5 * (np.minimum(np.arange(n), n - np.arange(n)) / 3.0) ** 2)
+        tira = np.max([np.roll(troppo * campana[i], i) for i in range(-9, 10)], axis=0)
+        for _ in range(4):
+            tira = 0.25 * np.roll(tira, 1) + 0.5 * tira + 0.25 * np.roll(tira, -1)
+        cav -= (d / lontana[:, None]) * (tira * porta)[:, None]
 
 
 def anima(ob, c, regole, forma):
@@ -399,6 +508,8 @@ def anima(ob, c, regole, forma):
     adatta = campiona(periodico(np.r_[adatta, adatta[0]], 5), n)
     adatta -= max(0.0, float((quota + adatta - tetto).max()))
     oscilla[:, 2] += adatta
+    if regole.get("corsa"):
+        accorcia_volo(piedi, [anche(quota, k)[1] for k in range(n)], regole["distesa"] * (a + b))
     pose, misure = [], {"quota": quota, "allungo": []}
     for k in range(n):
         centro, an = anche(quota, k)
@@ -421,7 +532,7 @@ def anima(ob, c, regole, forma):
             apri = giro("Y", -s * regole["apri_braccia"])
             u, f = apri @ c["braccio" + q][k], apri @ c["avambraccio" + q][k]
             norma = np.cross(u, f)
-            ang = math.degrees(math.asin(min(1, np.linalg.norm(norma))))
+            ang = math.degrees(math.atan2(np.linalg.norm(norma), np.dot(u, f)))  # correndo il gomito passa i 90
             norma = verso(norma + np.array([-1, 0, 0]) * 0.25)
             piega = regole["gomito_minimo"] + regole["gomito"] * max(0, ang - 10)
             u = verso(u)
@@ -431,12 +542,21 @@ def anima(ob, c, regole, forma):
             f0 = P.coda[f"DEF-forearm.{q}"] - P.testa[f"DEF-forearm.{q}"]
             n0 = np.cross(u0, f0)
             P.metti(f"DEF-upper_arm.{q}", cornice(u, norma) @ cornice(u0, n0).T)
-            P.metti(f"DEF-forearm.{q}", cornice(f, norma) @ cornice(f0, n0).T)
-            P.metti(f"DEF-hand.{q}", P.d[f"DEF-forearm.{q}"])
+            av = cornice(f, norma) @ cornice(f0, n0).T
+            # il palmo guarda la coscia, girato un poco indietro; con il braccio avanti si chiude verso il corpo
+            alto = math.degrees(math.atan2(-f[1], -f[2]))
+            indietro = math.radians(regole["palmo_indietro"] + 0.25 * alto)
+            palmo = r_bac[k] @ np.array([-s * math.cos(indietro), math.sin(indietro), 0.0])
+            mano = MANI.orienta(q, f, palmo, regole["polso_pende"])
+            # parte del giro la fa l'avambraccio intero, il resto le ossa di torsione: il bracciale non si strizza
+            tw = giro_su_osso(av, mano, f0)
+            misure.setdefault("giro" + q, []).append(tw)
+            P.metti(f"DEF-forearm.{q}", ruota_su(av, f, tw * 0.4))
+            P.metti(f"DEF-hand.{q}", mano)
             # gamba
             cav, th, pun, fuori, _, _ = piedi[q]
             gin = c["ginocchio" + q].mean(0) * 0.3 + np.array([0.10 * s, -1, 0])
-            g, caviglia, tesa = due_ossa(an[q], cav[k], a, b, gin, regole["distesa"])
+            g, caviglia, tesa = due_ossa(an[q], cav[k], a, b, gin, regole["distesa"], regole["cede"])
             misure["allungo"].append(tesa)
             asse_g = np.cross(verso(g - an[q]), verso(gin))
             t0 = P.coda[f"DEF-thigh.{q}"] - P.testa[f"DEF-thigh.{q}"]
@@ -457,26 +577,62 @@ CAPELLI = {"F": 0, "L": 90, "B": 180, "R": -90}
 
 
 def seguiti(c, pose, giri=6):
-    """Molle smorzate per lembi, borsa e polsi. Gira piu' cicli, cosi' l'ultimo si richiude sul primo."""
+    """Molle smorzate per lembi, borsa e polsi.
+
+    In un ciclo gira piu' volte, cosi' l'ultimo si richiude sul primo; in un'azione parte ferma e finisce dove finisce.
+    """
     n, passi = c["n"], 8
+    ciclo = c.get("ciclo", True)
+
+    def vicini(x):
+        prima, dopo = np.roll(x, 1, 0), np.roll(x, -1, 0)
+        if not ciclo:
+            prima[0], dopo[-1] = x[0], x[-1]
+        return prima, dopo
+
+    def velocita(x):
+        prima, dopo = vicini(x)
+        return (dopo - prima) * FPS / 2
+
+    def accelera(x):
+        prima, dopo = vicini(x)
+        a = (dopo - 2 * x + prima) * FPS**2
+        if not ciclo:
+            a[0], a[-1] = a[1], a[-2]
+        return a
+
     dt = 1 / FPS / passi
     centro = np.array([p[2] for p in pose])
-    acc = (np.roll(centro, -1, 0) - 2 * centro + np.roll(centro, 1, 0)) * FPS**2
+    acc = accelera(centro)
+    if not ciclo:  # nei colpi e nei salti le spinte sono dieci volte quelle del passo: stoffa e pendagli si fermano prima
+        acc = 9.0 * np.tanh(acc / 9.0)
     petto = np.array([Matrix(p[0]["DEF-spine.003"]).to_euler("ZXY")[:] for p in pose])
     bac = np.array([Matrix(p[0]["DEF-hips"]).to_euler("ZXY")[:] for p in pose])
-    v_petto = (np.roll(petto, -1, 0) - np.roll(petto, 1, 0)) * FPS / 2
-    v_bac = (np.roll(bac, -1, 0) - np.roll(bac, 1, 0)) * FPS / 2
+    v_petto, v_bac = velocita(np.unwrap(petto, axis=0)), velocita(np.unwrap(bac, axis=0))
     coscia = {}
     for q in "LR":
         v = np.array([p[1][f"DEF-shin.{q}"] - p[1][f"DEF-thigh.{q}"] for p in pose])
         coscia[q] = np.degrees(np.arctan2(-v[:, 1], -v[:, 2]))
+
+    def gira(nome):
+        """Velocita' angolare di un osso nei propri assi, rad/s: regge anche a testa in giu'."""
+        r = np.array([p[0][nome] for p in pose])
+        prima, dopo = vicini(r)
+        w = np.array([Matrix(x.T @ y).to_quaternion().to_exponential_map() for x, y in zip(prima, dopo)])
+        return w * FPS / 2
+
+    if not ciclo:  # gli angoli nel mondo saltano di un giro quando ci si capovolge: qui tutto e' relativo al corpo
+        v_petto, v_bac = (5.0 * np.tanh(gira(x) / 5.0) for x in ("DEF-spine.003", "DEF-hips"))
+        for q in "LR":
+            v = np.array([p[0]["DEF-hips"].T @ (p[1][f"DEF-shin.{q}"] - p[1][f"DEF-thigh.{q}"]) for p in pose])
+            coscia[q] = np.clip(np.degrees(np.arctan2(-v[:, 1], np.maximum(-v[:, 2], 1e-3))), -40, 90)
     esce = {}
 
     def molla(spinta, w, z, minimo=-90.0):
         x = v = 0.0
         fuori = np.zeros(n)
-        for i in range(giri * n * passi):
-            k = i // passi % n
+        for i in range((giri * n if ciclo else n + FPS) * passi):
+            k = i // passi % n if ciclo else max(0, i // passi - FPS)
             s = spinta[k]
             v += (w * w * (s - x) - 2 * z * w * v) * dt
             x += v * dt
@@ -501,7 +657,7 @@ def seguiti(c, pose, giri=6):
             spinta = spinta + 0.14 * np.maximum(0, -np.minimum(coscia["L"], coscia["R"]) - 4) + 1.0
         su = molla(spinta, 11.0, 0.32, -1.5)
         giu = molla(su * 1.15, 14.0, 0.28, -3.0)
-        esce["giacca", nome] = su, giu * 0.6
+        esce["giacca", nome] = su * c["lembi"], giu * 0.6 * c["lembi"]
     for nome, w, z in (("borsa", 13.0, 0.35), ("pendente_1", 15.0, 0.22), ("pendente_2", 15.5, 0.22)):
         avanti = molla(-1.4 * acc[:, 1] - np.degrees(v_bac[:, 0]) * 0.05, w, z)
         fuori = molla(1.6 * acc[:, 0] * (1 if "pend" in nome else -1) - 0.5 * acc[:, 2], w, z, -1.0)
@@ -509,13 +665,19 @@ def seguiti(c, pose, giri=6):
         esce["cintura", nome] = avanti + 0.10 * np.maximum(0, gamba), fuori
     # capelli: tirati dall'accelerazione della testa, si alzano quando scende e si posano quando risale
     cima = np.array([p[1]["DEF-head"] + p[0]["DEF-head"] @ np.array([0, 0, 0.15]) for p in pose])
-    a_testa = (np.roll(cima, -1, 0) - 2 * cima + np.roll(cima, 1, 0)) * FPS**2
+    a_testa = accelera(cima)
+    if not ciclo:
+        a_testa = 12.0 * np.tanh(a_testa / 12.0)
     for nome, ang in CAPELLI.items():
         a = math.radians(ang)
         spinta = -0.7 * a_testa[:, 2] - 0.8 * (a_testa[:, 0] * math.sin(a) - a_testa[:, 1] * math.cos(a))
         spinta += {"F": -1.5, "B": 1.5}.get(nome, 0.5)  # aria del passo
         esce["capelli", nome] = np.clip(molla(spinta, 15.0, 0.30, -4.0), -4, 9)
     for q in "LR":
+        if not ciclo:
+            rit = molla(0.041 * np.degrees(gira(f"DEF-forearm.{q}")[:, 0]), 22.0, 0.8)
+            esce["polso", q] = 9.0 * np.tanh(rit / 9.0)
+            continue
         av = np.array([Matrix(p[0][f"DEF-forearm.{q}"]).to_quaternion() @ Vector((0, 0, -1)) for p in pose])
         g = np.degrees(np.arctan2(-av[:, 1], -av[:, 2]))
         rit = molla(g - g.mean(), 16.0, 0.6)
@@ -527,6 +689,8 @@ def scrivi(ob, c, P, pose, nome):
     """Mette le chiavi, un fotogramma per volta, con gli aiuti di torsione e volume."""
     import atti
 
+    if c.get("impugna"):
+        import prova_presa
     seg = seguiti(c, pose)
     n = c["n"]
     az = bpy.data.actions.new(nome)
@@ -535,15 +699,17 @@ def scrivi(ob, c, P, pose, nome):
     sc = bpy.context.scene
     sc.render.fps, sc.frame_start, sc.frame_end = FPS, 0, n - 1
     prima = {}
-    for f in range(n + 1):
+    dita = np.broadcast_to(np.asarray(c["chiude_dita"], float), n)
+    for f in range(n + 1 if c.get("ciclo", True) else n):  # un ciclo ripete il primo fotogramma in fondo
         k = f % n
         S.azzera(ob)
         P.d, P.p, P.scosta = pose[k]
         P.scrivi()
         for q in "LR":
-            chiude = 0.40 + 0.05 * math.sin(2 * math.pi * (k / n + (0.1 if q == "L" else 0.6)))
-            atti.gira_mano(ob, q, -20)
-            atti.dita(ob, q, chiude, 0.35)
+            if q in c.get("impugna", ""):
+                prova_presa.stringi(ob, q)  # le dita stanno sul manico, il polso lo decide la lama
+                continue
+            MANI.dita(ob, S.ruota, q, float(dita[k]), float(np.clip(-seg["polso", q][k], -9, 9)))
             S.ruota(ob, f"DEF-hand.{q}", (1, 0, 0), -float(np.clip(seg["polso", q][k], -9, 9)))
         for lembo in LEMBI:
             su, giu = (x[k] for x in seg["giacca", lembo])
@@ -596,16 +762,20 @@ def forma_scarpone(ob):
 if __name__ == "__main__":
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../corpo"))
     percorso, inizio, fine, rig, uscita = sys.argv[1:6]
+    nome = sys.argv[6] if len(sys.argv) > 6 else "cammina"
+    regole = ANDATURE[nome]
     bpy.ops.wm.open_mainfile(filepath=rig)
     ob = next(o for o in bpy.data.objects if o.type == "ARMATURE")
     ossa = ob.data.bones
     gamba = ossa["DEF-thigh.L"].length + ossa["DEF-shin.L"].length
-    ciclo = falcata(percorso, int(inizio), int(fine), gamba, REGOLE)
-    P, pose, piedi, misure = anima(ob, ciclo, REGOLE, forma_scarpone(ob))
+    ciclo = falcata(percorso, int(inizio), int(fine), gamba, regole)
+    ciclo |= {k: regole[k] for k in ("chiude_dita", "lembi")}
+    P, pose, piedi, misure = anima(ob, ciclo, regole, forma_scarpone(ob))
     for q in "LR":
         print(q, piedi[q][5], "gamba piu' distesa", round(max(misure["allungo"]["LR".index(q)::2]), 3))
     print("durata %.3f s, velocita' %.2f m/s, falcata %.2f m, bacino %.3f m"
           % (ciclo["durata"], ciclo["velocita"], ciclo["passo"], misure["quota"]))
-    azione = scrivi(ob, ciclo, P, pose, sys.argv[6] if len(sys.argv) > 6 else "cammina")
+    print("giro della mano sull'avambraccio:", {q: [round(f(misure["giro" + q])) for f in (min, max)] for q in "LR"})
+    azione = scrivi(ob, ciclo, P, pose, nome)
     azione["velocita"] = ciclo["velocita"]
     bpy.ops.wm.save_as_mainfile(filepath=uscita, compress=True)

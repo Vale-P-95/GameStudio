@@ -3,7 +3,8 @@ e la scrive in presa.json: gradi per osso e posizione della spada rispetto alla 
 import bpy,json,numpy as np,sys
 from scipy.optimize import least_squares
 sys.path.insert(0,'/tmp/wren-corpo')
-A_,B_=.0186,.0138   # semiassi del manico: A_ nel piano del filo
+A_,B_=.0138,.0186   # semiassi del manico: B_ nel piano del filo, che segue le nocche; A_ verso il palmo
+# (fino al 28/12 erano scambiati e la spada colpiva di piatto: docs/ERRORI.md, E-260)
 def rot(ax,a):
     ax=np.asarray(ax,float);ax=ax/np.linalg.norm(ax);K=np.array([[0,-ax[2],ax[1]],[ax[2],0,-ax[0]],[-ax[1],ax[0],0]]);return np.eye(3)+np.sin(a)*K+(1-np.cos(a))*K@K
 J=json.load(open('/tmp/wren-corpo/giunte_mani.json'));bpy.ops.wm.open_mainfile(filepath='/tmp/wren-corpo/wren_rig.blend');OUT={}
@@ -59,5 +60,5 @@ for L in'RL':
     best=min((least_squares(rt,np.array(s)) for s in((0,0,0,.4,.4),(.6,0,0,.4,.4),(-.6,0,0,.4,.4),(0,.6,0,.4,.4),(0,-.6,0,.4,.4),(0,0,.6,.4,.4),(0,0,-.6,.4,.4))),key=lambda q:q.cost);y=best.x;P,axp=poll(y);print('  pollice',np.degrees(y).round(),'punta a mm',round(np.linalg.norm((P[2]+2*P[3])/3-bers)*1000,1),'costo',round(best.cost,3))
     # guardia: l'indice la sfiora
     ii=CH['f_index'];lato=1 if ax@tr>0 else -1;sopra=max((ii[i]-c)@ax*lato for i in range(1,4))+r['f_index'][1]+.0015
-    OUT[L]=dict(dita={d:dict(asse=catena(d,[0,0,0],0)[1].tolist(),gradi=np.degrees(x[4+4*k:7+4*k]).tolist(),apre=float(np.degrees(x[7+4*k]))) for k,d in enumerate(F)},n=n.tolist(),tr=tr.tolist(),wm=wm.tolist(),pollice=dict(asse=axp.tolist(),gradi=np.degrees(y).tolist()),centro=c.tolist(),lungo=(ax*lato).tolist(),filo=e1.tolist(),guardia=float(sopra))
+    OUT[L]=dict(dita={d:dict(asse=catena(d,[0,0,0],0)[1].tolist(),gradi=np.degrees(x[4+4*k:7+4*k]).tolist(),apre=float(np.degrees(x[7+4*k]))) for k,d in enumerate(F)},n=n.tolist(),tr=tr.tolist(),wm=wm.tolist(),pollice=dict(asse=axp.tolist(),gradi=np.degrees(y).tolist()),centro=c.tolist(),lungo=(ax*lato).tolist(),filo=e2.tolist(),guardia=float(sopra))
 json.dump(OUT,open('/tmp/wren-corpo/presa.json','w'),indent=1)

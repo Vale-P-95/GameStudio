@@ -10,9 +10,15 @@ const SIDES: Array[String] = ["L", "R"]
 ## The most the toe cap bends up for the ground (degrees).
 const TOE_BEND := 40.0
 ## The most the ankle rises (m).
-const LIFT_MAX := 0.12
+const LIFT_MAX := 0.18
 ## The fastest it rises (m/s): no jerk when an edge comes under the boot.
-const LIFT_SPEED := 2.0
+const LIFT_SPEED := 3.5
+## How far ahead (s) it looks along the way the boot is flying: steps are cleared in time.
+const LOOK_AHEAD: Array[float] = [0.0, 0.035, 0.07]
+## Distance (m) between the points of the sole that are checked.
+const SPACING := 0.02
+## Slower than this (m/s) the boot is standing: nothing to look ahead for.
+const FLYING := 0.8
 ## How fast (1/s) a correction goes away.
 const RELEASE := 14.0
 
@@ -32,6 +38,8 @@ var body: CollisionObject3D
 
 var _bend := {"L": 0.0, "R": 0.0}
 var _lift := {"L": 0.0, "R": 0.0}
+var _was_at := {}
+var _way := Vector3.ZERO
 
 
 func _process_modification_with_delta(delta: float) -> void:
@@ -56,10 +64,16 @@ func _guard(skeleton: Skeleton3D, side: String, delta: float) -> void:
 	var space := skeleton.global_transform
 	var keep := exp(-RELEASE * delta)
 
-	# Heel, arch and ball, on both sides of the toe joint: under the ground they lift the ankle.
-	var up := _deep(space, foot_moved, heel, mirror)
-	up = maxf(up, _deep(space, foot_moved, arch, mirror))
-	up = maxf(up, _deep(space, foot_moved, ball, mirror))
+	# How the boot moves over the ground, before any correction of ours.
+	var at := (space * (foot_moved * (ball * mirror))) * Vector3(1.0, 0.0, 1.0)
+	var way: Vector3 = (at - _was_at.get(side, at)) / maxf(delta, 0.001)
+	_was_at[side] = at
+	_way = way if way.length() > FLYING else Vector3.ZERO
+
+	# From heel to ball, and the toe joint: under the ground they lift the ankle.
+	var up := -INF
+	for point in _along([heel, arch, ball]):
+		up = maxf(up, _deep(space, foot_moved, point, mirror))
 	var toe_was := (
 		skeleton.get_bone_global_pose(toe) * skeleton.get_bone_global_rest(toe).affine_inverse()
 	)
@@ -75,7 +89,7 @@ func _guard(skeleton: Skeleton3D, side: String, delta: float) -> void:
 	var toe_moved := pose * skeleton.get_bone_global_rest(toe).affine_inverse()
 	var most := sin(deg_to_rad(TOE_BEND))
 	var bend := 0.0
-	for point: Vector3 in [toes, tip]:
+	for point in _along([ball + Vector3(0.0, 0.0, 0.02), toes, tip]):
 		var under := _deep(space, toe_moved, point, mirror)
 		if under > 0.0:
 			bend = maxf(bend, asin(minf(under / (point.z - ball.z), most)))
@@ -88,19 +102,31 @@ func _guard(skeleton: Skeleton3D, side: String, delta: float) -> void:
 		skeleton.set_bone_global_pose(toe, pose)
 
 
+## Points no more than SPACING apart: the edge of a step must not pass between two of them.
+func _along(corners: Array[Vector3]) -> Array[Vector3]:
+	var points: Array[Vector3] = [corners[0]]
+	for i in range(1, corners.size()):
+		var steps := ceili(corners[i - 1].distance_to(corners[i]) / SPACING)
+		for k in range(1, steps + 1):
+			points.append(corners[i - 1].lerp(corners[i], float(k) / steps))
+	return points
+
+
 ## How deep under the ground a rest point of the sole is, over its whole width.
 func _deep(space: Transform3D, moved: Transform3D, point: Vector3, mirror: Vector3) -> float:
 	var deepest := -INF
-	for across: float in [-half_width, 0.0, half_width]:
-		var at := space * (moved * ((point + Vector3(across, 0.0, 0.0)) * mirror))
-		var query := PhysicsRayQueryParameters3D.create(
-			at + Vector3.UP * 0.12, at + Vector3.DOWN * 0.02, ground_mask
-		)
-		if body != null:
-			query.exclude = [body.get_rid()]
-		var hit := get_world_3d_space().intersect_ray(query)
-		if not hit.is_empty() and (hit["normal"] as Vector3).y > 0.5:
-			deepest = maxf(deepest, (hit["position"] as Vector3).y - at.y)
+	for across: float in [-half_width, half_width]:
+		var here := space * (moved * ((point + Vector3(across, 0.0, 0.0)) * mirror))
+		for ahead: float in LOOK_AHEAD if _way != Vector3.ZERO else [0.0]:
+			var at := here + _way * ahead
+			var query := PhysicsRayQueryParameters3D.create(
+				at + Vector3.UP * 0.2, at + Vector3.DOWN * 0.02, ground_mask
+			)
+			if body != null:
+				query.exclude = [body.get_rid()]
+			var hit := get_world_3d_space().intersect_ray(query)
+			if not hit.is_empty() and (hit["normal"] as Vector3).y > 0.5:
+				deepest = maxf(deepest, (hit["position"] as Vector3).y - at.y)
 	return deepest
 
 
