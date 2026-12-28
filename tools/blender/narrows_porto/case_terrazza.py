@@ -8,7 +8,7 @@ Casa 1, alta e stretta, magazzino di pietra sotto e bovindo di legno sopra; Casa
 tutta intonaco, con il comignolo sul focolare; Casa 3, bassa, di pietra, con una tettoia sulla porta.
 
 Ogni parete si disegna nelle sue misure locali: x lungo il muro, y dentro il muro (0 = faccia), z dal pavimento.
-Di Casa 2 il grigio resta in vista dentro la stanza, quindi fuori niente può stare più indietro della sua faccia.
+Dentro Casa 2 c'è la stanza vera (casa_pescatori.py): qui si fa solo il fuori, fino a 16 cm nel muro.
 """
 
 import math
@@ -39,7 +39,7 @@ SCHEDE = {
                              ("ovest", 2.9, 0.85, 4.35, 0.95, "persiane", (1.0, 0.42)), ("ovest", 3.3, 0.42, 1.7, 0.6, "grata", None)],
                    corda=4.12),
     "Casa 2": dict(zoccolo=0.95, cantonali=3.05, porta="aperta", sporti=(0.3, 0.4, 0.4, 0.4), trave=3.12, comignolo=1.75,
-                   finestre=[("davanti", 1.45, 0.85, 1.15, 0.95, "persiane", (1.0, 0.94)), ("davanti", 6.0, 0.75, 1.15, 0.9, "persiane", (0.0, 0.0)),
+                   finestre=[("davanti", 1.70, 1.60, 0.85, 1.35, "vera", None), ("davanti", 5.60, 1.40, 1.0, 1.20, "vera", None),
                              ("davanti", 1.95, 0.85, 4.15, 0.95, "persiane", (0.95, 1.0)), ("davanti", 5.45, 0.85, 4.15, 0.95, "persiane", (1.0, 0.9))]),
     "Casa 3": dict(zoccolo=2.95, cantonali=2.95, porta="verde", sporti=(0.3, 0.19, 0.4, 0.4), tettoia=dict(largo=1.95, fuori=0.8, basso=2.68, alto=3.1),
                    est_da=3.9,
@@ -256,7 +256,7 @@ def cantonali(c, casa, alto):
 
 def buco(finestra_):
     centro, larga, sotto, alta, tipo, _ = finestra_
-    m = larga / 2 + (0.0 if tipo == "grata" else 0.03)
+    m = larga / 2 + (0.0 if tipo in ("grata", "vera") else 0.03)
     return centro - m, centro + m, sotto, sotto + alta
 
 
@@ -292,6 +292,9 @@ def aperture(c, casa):
         di_pietra = sotto < casa.scheda["zoccolo"]
         base = casa.parete(quale, PIETRA if di_pietra else CALCE)
         posa = lambda p, base=base, centro=centro, sotto=sotto: base(p + (centro, 0, sotto))
+        if tipo == "vera":  # vuota fin dentro la stanza: spalle, architrave e scuri li mette casa_pescatori.py
+            cornice(c, posa, larga, alta, 0.16)
+            continue
         if tipo == "grata":
             grata(c, posa, larga, alta, 0.18)
             continue
@@ -474,7 +477,7 @@ def tettoia(c, casa):
 
 def comignolo(c, casa):
     """Di pietra, a cavallo del colmo, in asse con il focolare della stanza sotto."""
-    _, x0, x1, y0, y1, _ = next(a for a in pianta.INTERNI[casa.nome][1] if a[0] == "focolare")
+    _, x0, x1, y0, y1, _ = next(a for a in pianta.INTERNI[casa.nome][1] if a[0].endswith("focolare"))
     x, y = (x0 + x1) / 2, (y0 + y1) / 2
     w, d = 0.92, 0.80
     da, a = casa.colmo - (abs(y - (casa.y0 + casa.y1) / 2) + d / 2) * casa.pendenza - 0.12, casa.colmo + casa.scheda["comignolo"]
@@ -574,9 +577,15 @@ def ombra(c, k):
     x0, x1, y0, y1 = k.x0 + r, k.x1 - r, k.y0 + r, k.y1 - r
     if k.visitata:
         dentro, vano, sopra = MURO - r, (k.x0 + k.x1) / 2, k.z + pianta.INTERNI[k.nome][0] + 0.05
-        scatola(c, x0, vano - LARGA / 2 - r, y0, k.y0 + dentro, giu, sopra)
-        scatola(c, vano + LARGA / 2 + r, x1, y0, k.y0 + dentro, giu, sopra)
-        scatola(c, vano - LARGA / 2 - r, vano + LARGA / 2 + r, y0, k.y0 + dentro, k.z + ALTA + r, sopra)
+        aperte = [(vano - LARGA / 2, vano + LARGA / 2, 0.0, ALTA)] + [(k.x0 + b[0], k.x0 + b[1], b[2], b[3]) for b in map(buco, k.finestre("davanti")) if b[3] < 3.0]
+        fila = x0
+        for a, b, sotto, alto_ in sorted(aperte):  # il sole entra dalle finestre vere
+            scatola(c, fila, a - r, y0, k.y0 + dentro, giu, sopra)
+            scatola(c, a - r, b + r, y0, k.y0 + dentro, k.z + alto_ + r, sopra)
+            if sotto:
+                scatola(c, a - r, b + r, y0, k.y0 + dentro, giu, k.z + sotto - r)
+            fila = b + r
+        scatola(c, fila, x1, y0, k.y0 + dentro, giu, sopra)
         scatola(c, x0, k.x0 + dentro, k.y0 + dentro, y1, giu, sopra)
         scatola(c, k.x1 - dentro, x1, k.y0 + dentro, y1, giu, sopra)
         scatola(c, k.x0 + dentro, k.x1 - dentro, k.y1 - dentro, y1, giu, sopra)
@@ -601,7 +610,7 @@ def ombra(c, k):
         v = k.scheda["tettoia"]
         cuneo(k.largo / 2, v["largo"] / 2 - 0.03, v["fuori"] - 0.03, v["basso"] + 0.05, v["alto"], v["basso"] + 0.02)
     if "comignolo" in k.scheda:
-        _, a0, a1, b0, b1, _ = next(a for a in pianta.INTERNI[k.nome][1] if a[0] == "focolare")
+        _, a0, a1, b0, b1, _ = next(a for a in pianta.INTERNI[k.nome][1] if a[0].endswith("focolare"))
         x, y = (a0 + a1) / 2, (b0 + b1) / 2
         scatola(c, x - 0.40, x + 0.40, y - 0.34, y + 0.34, k.colmo - 0.5, k.colmo + k.scheda["comignolo"] + 0.3)
 

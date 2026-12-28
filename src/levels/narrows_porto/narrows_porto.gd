@@ -290,6 +290,9 @@ func _build() -> void:
 	for corner: FinishedCorner in find_children("*", "FinishedCorner", false, false):
 		for title in corner.replaces:
 			finished[title] = true
+	for room: LitRoom in find_children("*", "LitRoom", false, false):
+		for title in room.replaces:
+			finished[title] = true
 	for piece: Dictionary in data["pezzi"]:
 		var faces := _faces_of(piece)
 		var shape := CollisionShape3D.new()

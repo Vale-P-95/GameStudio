@@ -13,15 +13,15 @@ import numpy as np
 import pezzi_veri as V
 from pezzi_veri import BRUNO, anello, blocco, filo, onda, tornito
 
-V.LATI.update({"vernice": 0.7, "panno": 0.5, "coccio": 1.0, "vimini": 0.12, "tavole": 0.7, "calce": 2.0, "corteccia": 0.7})
-V.CURVA.update({"vernice": 1.6, "panno": 2.2, "coccio": 2.2, "vimini": 1.45, "tavole": 1.6, "corteccia": 1.8})
+V.LATI.update({"vernice": 0.7, "panno": 0.5, "coccio": 1.0, "vimini": 0.12, "tavole": 0.7, "calce": 2.0, "corteccia": 0.7, "assi": 2.0})
+V.CURVA.update({"vernice": 1.6, "panno": 2.2, "coccio": 2.2, "vimini": 1.45, "tavole": 1.6, "corteccia": 1.8, "assi": 1.6})
 
 MIELE = np.array([1.10, 0.88, 0.66])
 CASTAGNO = np.array([0.90, 0.67, 0.47])
 BLU = np.array([0.50, 0.73, 0.95])
 CORDA = np.array([0.74, 0.60, 0.42])
-OCRA = np.array([0.66, 0.44, 0.17])
-LINO = np.array([0.80, 0.74, 0.63])
+OCRA = np.array([0.74, 0.55, 0.29])
+LINO = np.array([0.93, 0.87, 0.77])
 CALCE = np.array([1.0, 0.94, 0.84])
 
 
@@ -136,6 +136,9 @@ def tavola(can, misure, posa, colore=MIELE, materiale="tavole", tondo=0.006, pas
 
     blocco(can, materiale, m, porta, tondo, passo, 0.0008, 0.002, np.asarray(colore) * can.a_caso(0.82, 1.12) * (1, can.a_caso(0.97, 1.02), can.a_caso(0.93, 1.03)),
            fibra=fibra, dentro=0.25, senza=senza)
+    if materiale == "assi":  # questa trama ha la vena lungo u
+        p, f, u, c, l = can.parti["assi"][-1]
+        can.parti["assi"][-1] = (p, f, u[..., ::-1], c, l)
 
 
 def anta_a_doghe(can, larga, alta, posa, colore=BLU, spesso=0.032, traverse=(0.13, 0.86), cinghie=False, anello_a=None, specchio=False):
@@ -239,13 +242,13 @@ def filo_grosso(can, punti, raggi, materiale="corda", colore=CORDA, k=8, storto=
     g = 2 * math.pi * r.max()
     for i in range(len(p) - 1):
         for j in range(k):
-            f.append([i * k + j, (i + 1) * k + j, (i + 1) * k + (j + 1) % k, i * k + (j + 1) % k])
-            uv.append([(j / k * g, s[i]), (j / k * g, s[i + 1]), ((j + 1) / k * g, s[i + 1]), ((j + 1) / k * g, s[i])])
+            f.append([i * k + j, i * k + (j + 1) % k, (i + 1) * k + (j + 1) % k, (i + 1) * k + j])
+            uv.append([(j / k * g, s[i]), ((j + 1) / k * g, s[i]), ((j + 1) / k * g, s[i + 1]), (j / k * g, s[i + 1])])
     can.aggiungi(materiale, q, f, np.array(uv) + can.caso.random(2), colore)
     if tappi:
         for i, verso in ((0, 1), (len(p) - 1, -1)):
             a = np.concatenate([q[i * k:(i + 1) * k], q[i * k:(i + 1) * k].mean(0)[None] - verso * t[i] * r[i] * 0.08])
-            e = np.array([[j, (j + 1) % k, k] for j in range(k)])[:, ::verso]
+            e = np.array([[j, (j + 1) % k, k] for j in range(k)])[:, ::-verso]
             piatto = np.stack([np.r_[np.cos(b), 0], np.r_[np.sin(b), 0]], 1) * r[i]
             can.aggiungi(materiale, a, e, piatto[e], np.asarray(colore) * np.r_[np.full(k, 0.85), 1.1][:, None] if np.ndim(colore) == 1 else (0.6, 0.5, 0.4), False)
 
@@ -490,8 +493,9 @@ def cade(punti, facce, fermi=(), urti=(), fotogrammi=90, peso=0.35, rigida=0.6, 
     return q.reshape(-1, 3)
 
 
-def stoffa(can, punti, nu, nv, misure, colore, tinta=None, materiale="panno", orlo=True, chiusa=False):
-    """Mette nel cantiere una stoffa a griglia (nu × nv punti), con l'orlo cucito un po' più scuro."""
+def stoffa(can, punti, nu, nv, misure, colore, tinta=None, materiale="panno", orlo=True, rovescia=False):
+    """Mette nel cantiere una stoffa a griglia (nu × nv punti), con l'orlo cucito un po' più scuro.
+    Il dritto è quello da cui u gira verso v in senso antiorario; `rovescia` lo mette dall'altra parte."""
     p = np.asarray(punti, float)
     I, J = np.meshgrid(np.arange(nu - 1), np.arange(nv - 1), indexing="ij")
     I, J = I.ravel(), J.ravel()
@@ -504,4 +508,5 @@ def stoffa(can, punti, nu, nv, misure, colore, tinta=None, materiale="panno", or
         c = c * np.where(bordo, 0.80, 1.0)[:, None]
     if tinta is not None:
         c = tinta(g, c)
+    f = f[:, ::-1] if rovescia else f
     can.aggiungi(materiale, p, f, g[f], c)

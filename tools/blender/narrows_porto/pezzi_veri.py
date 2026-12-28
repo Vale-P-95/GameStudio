@@ -430,8 +430,8 @@ def filo(can, punti, raggio, materiale="corda", colore=(0.62, 0.50, 0.33), k=5):
     giro = 2 * math.pi * raggio
     for i in range(len(p) - 1):
         for j in range(k):
-            f.append([i * k + j, (i + 1) * k + j, (i + 1) * k + (j + 1) % k, i * k + (j + 1) % k])
-            uv.append([(j / k * giro, s[i]), (j / k * giro, s[i + 1]), ((j + 1) / k * giro, s[i + 1]), ((j + 1) / k * giro, s[i])])
+            f.append([i * k + j, i * k + (j + 1) % k, (i + 1) * k + (j + 1) % k, (i + 1) * k + j])  # la faccia guarda fuori
+            uv.append([(j / k * giro, s[i]), ((j + 1) / k * giro, s[i]), ((j + 1) / k * giro, s[i + 1]), (j / k * giro, s[i + 1])])
     can.aggiungi(materiale, q, f, uv, colore)
 
 
