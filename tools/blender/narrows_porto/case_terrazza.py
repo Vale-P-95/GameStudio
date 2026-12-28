@@ -24,6 +24,7 @@ from pezzi_veri import (BRUNO, GRIGIO, VERDE, Cantiere, anello, arco, assito, bl
                         intonacata, muro, scatola, tinta_pietra, trave)
 
 LARGA, ALTA = 1.2, 2.2  # la porta, come nella pianta
+CANNA = (19.725, 31.26)  # dove il comignolo di Casa 2 esce dal tetto
 MURO = 0.5  # spessore dei muri intorno alla stanza
 SPORTO = 0.4  # gronda della pianta: dà la pendenza del tetto
 PIETRA, CALCE = 0.045, 0.03  # quanto le facce finite escono dal grigio: la malta, 35 mm più dentro, lo copre ancora
@@ -476,9 +477,8 @@ def tettoia(c, casa):
 
 
 def comignolo(c, casa):
-    """Di pietra, a cavallo del colmo, in asse con il focolare della stanza sotto."""
-    _, x0, x1, y0, y1, _ = next(a for a in pianta.INTERNI[casa.nome][1] if a[0].endswith("focolare"))
-    x, y = (x0 + x1) / 2, (y0 + y1) / 2
+    """Di pietra, a cavallo del colmo, sopra il focolare della stanza: la canna piega nel muro di fondo."""
+    x, y = CANNA
     w, d = 0.92, 0.80
     da, a = casa.colmo - (abs(y - (casa.y0 + casa.y1) / 2) + d / 2) * casa.pendenza - 0.12, casa.colmo + casa.scheda["comignolo"]
     t = corsi(c, a - da, 0.20, 0.30) + da
@@ -544,6 +544,8 @@ def tetto(c, casa):
 # ---------------------------------------------------------------- la casa intera, divisa per oggetto del glb
 
 def casa(cantieri, nome):
+    global LARGA, ALTA
+    LARGA, ALTA = pianta.PORTE.get(nome, (1.2, 2.2))
     muri, tetti, buchi, ombre = cantieri
     k = Casa(nome)
     s = k.scheda
@@ -586,9 +588,11 @@ def ombra(c, k):
                 scatola(c, a - r, b + r, y0, k.y0 + dentro, giu, k.z + sotto - r)
             fila = b + r
         scatola(c, fila, x1, y0, k.y0 + dentro, giu, sopra)
-        scatola(c, x0, k.x0 + dentro, k.y0 + dentro, y1, giu, sopra)
-        scatola(c, k.x1 - dentro, x1, k.y0 + dentro, y1, giu, sopra)
-        scatola(c, k.x0 + dentro, k.x1 - dentro, k.y1 - dentro, y1, giu, sopra)
+        a, b, _, fondo = pianta.STANZA_CASA_2
+        scatola(c, x0, a - r, k.y0 + dentro, fondo + r, giu, sopra)
+        scatola(c, b + r, x1, k.y0 + dentro, fondo + r, giu, sopra)
+        scatola(c, a - r, b + r, fondo + r, fondo + 0.4, giu, sopra)
+        scatola(c, x0, x1, y1, fondo + 0.4, sopra, sopra + 0.2)
         scatola(c, x0, x1, y0, y1, sopra, k.gronda)
     else:
         scatola(c, x0, x1, y0, y1, giu, k.gronda)
@@ -610,8 +614,7 @@ def ombra(c, k):
         v = k.scheda["tettoia"]
         cuneo(k.largo / 2, v["largo"] / 2 - 0.03, v["fuori"] - 0.03, v["basso"] + 0.05, v["alto"], v["basso"] + 0.02)
     if "comignolo" in k.scheda:
-        _, a0, a1, b0, b1, _ = next(a for a in pianta.INTERNI[k.nome][1] if a[0].endswith("focolare"))
-        x, y = (a0 + a1) / 2, (b0 + b1) / 2
+        x, y = CANNA
         scatola(c, x - 0.40, x + 0.40, y - 0.34, y + 0.34, k.colmo - 0.5, k.colmo + k.scheda["comignolo"] + 0.3)
 
 

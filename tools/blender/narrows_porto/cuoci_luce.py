@@ -23,7 +23,7 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).parent))
 CARTELLA = Path(__file__).resolve().parents[3] / "assets/art/environments/narrows_porto"
-SIMILI = {"calce": "interni/intonaco_calce", "assi": "interni/legno_calpestato", "tavole": "legno", "vernice": "legno", "corteccia": "legno", "vimini": "corda"}
+SIMILI = {"calce": "interni/intonaco_calce", "assi": "interni/legno_calpestato", "tavole": "legno", "vernice": "legno", "corteccia": "interni/corteccia", "testa": "interni/testa_ceppo", "vimini": "corda"}
 LARGA = 1024
 ALBA, TRAMONTO, LATITUDINE, INCLINAZIONE = 6.0, 19.0, 66.0, 23.4  # come DayNightCycle e porto_luci.json
 ORE_SOLE = (9.8, 10.9, 12.0, 13.0, 14.1, 15.2)

@@ -11,18 +11,19 @@
 script = ExtResource("5_look")
 texture = "interni/pietra_scalpellata"
 repeats = 0.75
-gain = Vector3(1.13, 1.05, 0.954)
+gain = Vector3(1.42, 1.4, 1.26)
 fine = 0.5
 
 [sub_resource type="Resource" id="Look_calce"]
 script = ExtResource("5_look")
 texture = "interni/intonaco_calce"
 fine = 0.35
+gain = Vector3(0.927, 0.933, 0.994)
 
 [sub_resource type="Resource" id="Look_assi"]
 script = ExtResource("5_look")
 texture = "interni/legno_calpestato"
-gain = Vector3(1.67, 1.98, 2.19)
+gain = Vector3(1.28, 2.19, 3.1)
 fine = 0.6
 
 [sub_resource type="Resource" id="Look_legno"]
@@ -30,7 +31,7 @@ script = ExtResource("5_look")
 texture = "interni/legno_chiaro"
 repeats = 0.35
 turned = true
-gain = Vector3(0.87, 1.17, 1.99)
+gain = Vector3(0.938, 1.46, 2.63)
 normal_depth = 0.5
 
 [sub_resource type="Resource" id="Look_tavole"]
@@ -38,7 +39,7 @@ script = ExtResource("5_look")
 texture = "interni/legno_chiaro"
 repeats = 0.35
 turned = true
-gain = Vector3(0.87, 1.17, 1.99)
+gain = Vector3(0.938, 1.46, 2.63)
 normal_depth = 0.5
 
 [sub_resource type="Resource" id="Look_trave"]
@@ -46,40 +47,46 @@ script = ExtResource("5_look")
 texture = "interni/rovere_scuro"
 repeats = 0.35
 turned = true
-gain = Vector3(5.14, 11.8, 30.7)
+gain = Vector3(3.78, 8.09, 21.1)
 fine = 0.6
 
 [sub_resource type="Resource" id="Look_vernice"]
 script = ExtResource("5_look")
 texture = "interni/vernice_scrostata"
-repeats = 0.7
+repeats = 0.92
 turned = true
 painted = true
-gain = Vector3(0.85, 0.85, 0.8)
+gain = Vector3(1.33, 1.61, 1.78)
 fine = 0.3
 
 [sub_resource type="Resource" id="Look_corteccia"]
 script = ExtResource("5_look")
-texture = "interni/rovere_scuro"
-repeats = 0.35
+texture = "interni/corteccia"
 turned = true
-gain = Vector3(5.33, 9.73, 19.2)
+gain = Vector3(2.42, 3.91, 6.66)
+
+[sub_resource type="Resource" id="Look_testa"]
+script = ExtResource("5_look")
+texture = "interni/testa_ceppo"
 
 [sub_resource type="Resource" id="Look_corda"]
 script = ExtResource("5_look")
-texture = "corda"
+texture = "interni/corda"
+repeats = 1.2
 roughness = 0.95
+gain = Vector3(1.74, 2.44, 4.63)
 
 [sub_resource type="Resource" id="Look_ferro"]
 script = ExtResource("5_look")
 texture = "interni/ferro_battuto"
-gain = Vector3(25.9, 31, 32.5)
+gain = Vector3(18.9, 22.4, 24.5)
 metallic = 0.45
 
 [sub_resource type="Resource" id="Look_panno"]
 script = ExtResource("5_look")
 texture = "interni/tessuto_grezzo"
-gain = Vector3(2.2, 2.24, 2.37)
+repeats = 1.85
+gain = Vector3(1.96, 2.04, 2.26)
 cloth = true
 through = Color(0.16, 0.13, 0.08, 1)
 
@@ -87,7 +94,7 @@ through = Color(0.16, 0.13, 0.08, 1)
 script = ExtResource("5_look")
 texture = "interni/terracotta"
 repeats = 2.0
-gain = Vector3(2.1, 7.9, 21)
+gain = Vector3(2.11, 8.07, 18.2)
 
 [sub_resource type="Resource" id="Look_pesce"]
 script = ExtResource("5_look")
@@ -105,6 +112,7 @@ looks = Dictionary[String, ExtResource("5_look")]({
 "tavole": SubResource("Look_tavole"),
 "vernice": SubResource("Look_vernice"),
 "corteccia": SubResource("Look_corteccia"),
+"testa": SubResource("Look_testa"),
 "corda": SubResource("Look_corda"),
 "ferro": SubResource("Look_ferro"),
 "panno": SubResource("Look_panno"),
@@ -115,10 +123,10 @@ looks = Dictionary[String, ExtResource("5_look")]({
 replaces = PackedStringArray("Casa 2", "Casa 2 anta", "Casa 2 pavimento", "Casa 2 soffitto", "casa cassapanca", "casa cesta", "casa culla", "casa focolare", "casa letto", "casa pietra dell'acqua", "casa scala", "casa sgabello", "casa tavolo")
 shadow = ExtResource("6_shadow")
 fire = NodePath("Fire")
-opening_at = PackedVector3Array(15.3, 12.025, -25.85, 19.2, 12.1, -25.85, 17.3, 11.6, -25.85)
-opening_half = PackedVector2Array(0.8, 0.675, 0.7, 0.6, 0.6, 1.1)
-inside = AABB(14.1, 10.4, -32.1, 6.4, 3.1, 6)
+opening_at = PackedVector3Array(15.3, 12.025, -25.85, 19.2, 12.1, -25.85, 17.3, 11.77, -25.85)
+opening_half = PackedVector2Array(0.8, 0.675, 0.7, 0.6, 0.73, 1.27)
+inside = AABB(13.95, 10.4, -33.6, 6.7, 3.5, 7.5)
 
 [node name="Fire" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.72, 10.9, -31.42)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.87, 10.9, -32.92)
 script = ExtResource("2_fire")

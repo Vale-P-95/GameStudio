@@ -12,10 +12,11 @@ import bmesh  # noqa: I001  dopo bpy, che lo porta con sé
 import numpy as np
 from mathutils.bvhtree import BVHTree
 
-RESTA = {"corda": 0.22, "panno": 0.20, "coccio": 0.18, "ferro": 0.25, "pesce": 0.5, "vernice": 1.0, "pietra": 0.7}  # quota dei triangoli
+RESTA = {"corda": 0.22, "panno": 0.20, "coccio": 0.18, "ferro": 0.25, "pesce": 0.5, "vernice": 1.0, "pietra": 1.0}  # quota dei triangoli
 RESTO = 0.32
 POCHI = 500  # sotto queste facce non conviene togliere nulla
 SOTTO = ("assi",)  # il pavimento sta sotto a tutto: non fa ombra su niente
+NIENTE = ("RimessaStruttura",)  # qui i muri e il pavimento hanno già la sagoma del porto (Ombra_Rimessa)
 SCARTO = 0.006  # oltre questi metri fra sagoma e maglia si vedrebbero macchie sulle superfici
 
 
@@ -56,7 +57,7 @@ def sagoma(o):
 
 if __name__ == "__main__":
     bpy.ops.wm.open_mainfile(filepath=sys.argv[1])
-    vere = [o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith("Casa")]
+    vere = [o for o in bpy.data.objects if o.type == "MESH" and not o.name.startswith(("Fuori", "sonde")) and not o.name.endswith(NIENTE)]
     pezzi = [c for o in vere for c in sagoma(o)]
     bpy.ops.object.select_all(action="DESELECT")
     for c in pezzi:

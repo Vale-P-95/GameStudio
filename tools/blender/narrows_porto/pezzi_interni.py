@@ -9,12 +9,13 @@ import math
 
 import bpy
 import numpy as np
+from scipy.spatial import cKDTree
 
 import pezzi_veri as V
 from pezzi_veri import BRUNO, anello, blocco, filo, onda, tornito
 
-V.LATI.update({"vernice": 0.7, "panno": 0.5, "coccio": 1.0, "vimini": 0.12, "tavole": 0.7, "calce": 2.0, "corteccia": 0.7, "assi": 2.0})
-V.CURVA.update({"vernice": 1.6, "panno": 2.2, "coccio": 2.2, "vimini": 1.45, "tavole": 1.6, "corteccia": 1.8, "assi": 1.6})
+V.LATI.update({"vernice": 0.7, "panno": 0.5, "coccio": 1.0, "vimini": 0.12, "tavole": 0.7, "calce": 2.0, "corteccia": 0.32, "assi": 2.0, "testa": 1.0, "acqua": 1.0})
+V.CURVA.update({"vernice": 1.6, "panno": 2.2, "coccio": 2.2, "vimini": 1.45, "tavole": 1.6, "corteccia": 1.8, "assi": 1.6, "testa": 1.6})
 
 MIELE = np.array([1.10, 0.88, 0.66])
 CASTAGNO = np.array([0.90, 0.67, 0.47])
@@ -253,40 +254,73 @@ def filo_grosso(can, punti, raggi, materiale="corda", colore=CORDA, k=8, storto=
             can.aggiungi(materiale, a, e, piatto[e], np.asarray(colore) * np.r_[np.full(k, 0.85), 1.1][:, None] if np.ndim(colore) == 1 else (0.6, 0.5, 0.4), False)
 
 
-def ceppo(can, da, a, raggio, colore=(0.42, 0.33, 0.26), taglio=(0.86, 0.68, 0.48), spaccato=False, fitto=1):
-    """Ceppo da ardere con la corteccia a solchi e la testa chiara; `spaccato`: mezzo tronco aperto dal cuneo."""
+def ceppo(can, da, a, raggio, colore=(0.50, 0.42, 0.35), taglio=(0.86, 0.68, 0.48), spaccato=False, fitto=1, arso=False):
+    """Ceppo da ardere. La corteccia è a placche vere, più lunghe che larghe, alte qualche millimetro sui solchi;
+    le teste segate hanno le crepe del legno che si asciuga; `spaccato`: aperto dal cuneo, con le fibre a schegge."""
     da, a = np.asarray(da, float), np.asarray(a, float)
     base, lungo = assi_di(da, a)
-    k, m = 18 * fitto, max(4, int(lungo / 0.05 * fitto))
+    giro = 2 * math.pi * raggio
+    k, m = max(20, int(giro / 0.0072 * fitto)), max(6, int(lungo / 0.011 * fitto))
     b, s = np.linspace(0, 2 * math.pi, k, endpoint=False), np.linspace(0, lungo, m)
     S, B = np.meshgrid(s, b, indexing="ij")
-    f0 = can.a_caso(0, 6)
-    r = raggio * (1 + 0.07 * np.sin(B * 2 + f0) + 0.04 * np.sin(B * 3 - f0)) * (1 + 0.05 * np.sin(S * 14 + f0))
-    solco = np.sin(B * 9 + np.sin(S * 22 + f0) * 0.9 + f0)
-    r = r * (1 + 0.055 * solco)
+    f0, seme = can.a_caso(0, 6), int(can.caso.integers(1 << 30))
+    # placche: celle allungate lungo il ceppo, dal bordo della cella nasce il solco
+    largo, alta = 0.025, 0.070
+    quante = max(8, int(giro * lungo / (largo * alta)))
+    semi = np.c_[can.caso.uniform(0, lungo, quante) / alta, can.caso.uniform(0, giro, quante) / largo]
+    semi = np.concatenate([semi + (0, d * giro / largo) for d in (-1, 0, 1)])
+    storto = np.stack([S.ravel(), np.cos(B).ravel() * raggio, np.sin(B).ravel() * raggio], 1)
+    dove = np.c_[S.ravel() / alta, (B.ravel() * raggio + 0.006 * onda(storto, seme, 0.05)) / largo]
+    vicine, quale = cKDTree(semi).query(dove, 2)
+    placca = liscia(0.03, 0.26, vicine[:, 1] - vicine[:, 0]).reshape(m, k)
+    scaglia = np.sin(quale[:, 0] % quante * 12.9898).reshape(m, k)  # ogni placca sta più o meno alta
+    r = raggio * (1 + 0.06 * np.sin(B * 2 + f0) + 0.03 * np.sin(B * 3 - f0)) * (1 + 0.03 * np.sin(S * 14 + f0))
+    fondo = min(0.0055, raggio * 0.11)
+    fine = onda(storto * (0.5, 1, 1), seme + 1, 0.012).reshape(m, k)
+    r = r + fondo * (placca * (0.85 + 0.35 * scaglia) - 0.75) + 0.0007 * fine * placca
+    if spaccato or arso:
+        r = np.where((S < 0.012) | (S > lungo - 0.012), r - fondo * 0.4, r)
     y, z = np.cos(B) * r, np.sin(B) * r
+    piatto = np.zeros((m, k), bool)
     if spaccato:
-        z = np.minimum(z, raggio * (0.12 + 0.06 * np.sin(S * 19 + y * 60)))
+        quota = raggio * (0.12 + 0.05 * np.sin(S * 11 + f0)) + 0.0022 * onda(np.c_[S.ravel() * 0.12, y.ravel(), S.ravel() * 0], seme + 2, 0.010).reshape(m, k)
+        piatto = z > quota
+        z = np.minimum(z, quota)
     p = np.stack([S, y, z], -1).reshape(-1, 3)
-    f = [[i * k + j, i * k + (j + 1) % k, (i + 1) * k + (j + 1) % k, (i + 1) * k + j] for i in range(m - 1) for j in range(k)]
-    uv = [[(j / k * 6.28 * raggio, s[i]), ((j + 1) / k * 6.28 * raggio, s[i]), ((j + 1) / k * 6.28 * raggio, s[i + 1]), (j / k * 6.28 * raggio, s[i + 1])] for i in range(m - 1) for j in range(k)]
-    c = np.asarray(colore, float) * (1 + 0.28 * solco.reshape(-1, 1)) * can.a_caso(0.8, 1.2)
-    if spaccato:
-        piatto = (z.ravel() > raggio * 0.05)[:, None]
-        c = np.where(piatto, np.asarray(taglio) * 0.85, c)
+    f = np.array([[i * k + j, i * k + (j + 1) % k, (i + 1) * k + (j + 1) % k, (i + 1) * k + j] for i in range(m - 1) for j in range(k)])
+    tondo = max(1, round(giro / 0.32)) * 0.32  # un numero intero di ripetizioni: niente giunta
+    uv = np.array([[(j / k * tondo, s[i]), ((j + 1) / k * tondo, s[i]), ((j + 1) / k * tondo, s[i + 1]), (j / k * tondo, s[i + 1])] for i in range(m - 1) for j in range(k)])
+    alto = placca.reshape(-1, 1)
+    c = np.asarray(colore, float) * (1 + 0.12 * scaglia.reshape(-1, 1) + 0.10 * fine.reshape(-1, 1)) * can.a_caso(0.85, 1.12)
+    c = c * alto + np.asarray(colore, float) * (0.42, 0.31, 0.23) * (1 - alto)  # nel solco è bruna e in ombra
     gira = lambda q: q @ base + da
-    can.aggiungi("corteccia", gira(p), f, np.array(uv) + can.caso.random(2), c)
-    for i, verso in ((0, 1), (m - 1, -1)):  # testa con gli anelli di crescita
+    aperte = piatto.ravel()[f].all(1)
+    sposta = can.caso.random(2)
+    can.aggiungi("corteccia", gira(p), f[~aperte], uv[~aperte] + sposta, c)
+    if aperte.any():
+        fibra = 1 + 0.16 * onda(np.c_[p[:, 0] * 0.1, p[:, 1], p[:, 0] * 0], seme + 3, 0.012)[:, None]
+        can.aggiungi("tavole", gira(p), f[aperte], np.stack([p[f[aperte]][:, :, 1], p[f[aperte]][:, :, 0]], -1) + sposta, np.asarray(taglio) * fibra * can.a_caso(0.85, 1.05))
+    crepe = [(can.a_caso(0, 2 * math.pi), can.a_caso(0.45, 1.0)) for _ in range(5)]
+    for i, verso in ((0, 1), (m - 1, -1)):  # testa segata: cuscino leggero e crepe a raggi che si chiudono verso il cuore
         bordo = p[i * k:(i + 1) * k]
         mezzo = bordo.mean(0)
-        giri = [bordo] + [mezzo + (bordo - mezzo) * t for t in (0.93, 0.66, 0.36)] + [mezzo[None]]
-        q = np.concatenate(giri)
-        tinte = np.concatenate([np.full(k, t) for t in (0.45, 1.0, 0.86, 1.02)] + [[0.7]])[:, None] * np.asarray(taglio) * can.a_caso(0.85, 1.08)
-        g = np.array([[n * k + j, (n + 1) * k + j, (n + 1) * k + (j + 1) % k, n * k + (j + 1) % k] for n in range(3) for j in range(k)])
-        e = np.array([[3 * k + j, 4 * k, 3 * k + (j + 1) % k] for j in range(k)])
+        quote = (1.0, 0.955, 0.80, 0.62, 0.42, 0.22)
+        giri, tinte = [], []
+        for t in quote:
+            q = mezzo + (bordo - mezzo) * t
+            spacco = sum(np.where(np.abs((b - g + math.pi) % (2 * math.pi) - math.pi) < math.pi / k * 1.05, np.clip((t - 1 + l) * 3, 0, 1), 0) for g, l in crepe).clip(0, 1) * (t < 0.99)
+            q[:, 0] += verso * (0.0045 * spacco - 0.0015 * (t < 0.99))
+            giri.append(q)
+            tinte.append((0.42 if t == 1.0 else 1.0) * (1 - 0.80 * spacco))
+        q = np.concatenate([*giri, mezzo[None]])
+        tinte = np.r_[np.concatenate(tinte), 0.9][:, None] * np.asarray(taglio) * can.a_caso(0.85, 1.08)
+        n = len(quote)
+        g = np.array([[h * k + j, (h + 1) * k + j, (h + 1) * k + (j + 1) % k, h * k + (j + 1) % k] for h in range(n - 1) for j in range(k)])
+        e = np.array([[(n - 1) * k + j, n * k, (n - 1) * k + (j + 1) % k] for j in range(k)])
+        disco = 0.5 + 0.47 * q[:, 1:] / np.abs(bordo[:, 1:]).max()  # la tavola degli anelli è un disco solo
         for h in (g, e):
             h = h if verso > 0 else h[:, ::-1]
-            can.aggiungi("tavole", gira(q), h, q[h][:, :, 1:] * 0.5, tinte, False)
+            can.aggiungi("testa", gira(q), h, disco[h], tinte, False)
 
 
 # ---------------------------------------------------------------- calce

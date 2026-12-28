@@ -19,6 +19,10 @@ const float WINDOW = 0.35;
 // The wood under the flaking paint: grey with salt, not fresh.
 const vec3 BARE = vec3(0.74, 0.84, 0.98);
 uniform vec3 through : source_color = vec3(0.0);
+// Water: metres a second its ripples run along the unwrapping; zero for everything else.
+uniform float flow = 0.0;
+// How much of the sun the sea throws up on what looks down at it, close to the openings.
+uniform float sea_glints = 0.0;
 
 // Written every frame by LitRoom: colour and strength of each light.
 uniform vec3 room_sky;
@@ -39,7 +43,7 @@ const vec2 BALL[BALLS] = {vec2(0.10, 0.17), vec2(0.45, 0.15), vec2(0.90, 0.20), 
 const float FULL_SKY = 4.6;
 
 // The openings on the wall of the sea: middle (world), half width and half height.
-const int OPENINGS = 3;
+const int OPENINGS = 4;
 uniform vec3 opening_at[OPENINGS];
 uniform vec2 opening_half[OPENINGS];
 
@@ -91,6 +95,30 @@ float beside_wren(vec3 smooth_face) {
 		left *= 1.0 - min(1.15 * seen * BALL[i].y * BALL[i].y / (far * far), 0.7);
 	}
 	return left;
+}
+
+// Ripples of running water: three trains that never fall in step.
+vec2 ripples(vec2 at) {
+	at.y -= TIME * flow;
+	vec2 slope = vec2(0.0);
+	slope += vec2(0.35, 1.0) * cos(dot(at, vec2(11.0, 31.0)) + 1.7 * sin(at.x * 23.0 + TIME));
+	slope += vec2(-0.8, 0.6) * cos(dot(at, vec2(-43.0, 37.0)) + 2.3 * TIME);
+	slope += vec2(0.9, 0.45) * 0.7 * cos(dot(at, vec2(83.0, 47.0)) - 3.1 * TIME);
+	return slope * 0.10;
+}
+
+// The net of light that waves throw on a vault: bright threads where the bent rays cross.
+float net_of_light(vec2 at) {
+	vec2 bent = at * 2.1;
+	float sum = 0.0;
+	for (int i = 1; i <= 3; i++) {
+		float n = float(i);
+		float turn = TIME * 0.55 * (1.0 - 0.27 * n);
+		bent = at * 2.1 + vec2(cos(turn - bent.x) + sin(turn + bent.y), sin(turn - bent.y) + cos(turn + bent.x));
+		vec2 thread = vec2(sin(bent.x + turn), cos(bent.y + turn));
+		sum += 0.035 / max(length(thread * 0.5), 0.05);
+	}
+	return clamp(pow(sum * 0.72, 3.0), 0.0, 1.4);
 }
 
 // Openings mirrored in the surface: exact shapes, softer the rougher it is and the farther they are.
@@ -145,6 +173,9 @@ void fragment() {
 		vec2 bump = texture(normal_map, at * FINER).xy * 2.0 - 1.0;
 		tap.xy += (turned ? -bump.yx : bump) * fine;
 	}
+	if (flow > 0.0) {
+		tap.xy = ripples(UV);
+	}
 	if (metallic > 0.0) {
 		// Forged iron is lifted a lot from a dark map: its rust would come out as red paint.
 		map = mix(textureLod(albedo_map, at, 9.0).rgb, map, 0.3);
@@ -171,6 +202,14 @@ void fragment() {
 	vec3 gathered = lit_sky * room_sky * relief(bumped, smooth_face, from_window, 0.75);
 	gathered += lit_sun * room_sun * relief(bumped, smooth_face, vec3(0.0, -0.45, 0.89), 0.35);
 	gathered += lit_fire * room_fire * relief(bumped, smooth_face, to_heart, 0.45);
+
+	if (sea_glints > 0.0) {
+		// Low rays come in under the arches and climb: more on the vaults, less the deeper they go.
+		float deep = opening_at[0].z - world_at.z;
+		float looks_down = smoothstep(0.1, 0.8, -smooth_face.y) + 0.35 * smoothstep(0.3, 0.9, smooth_face.z);
+		float reach = smoothstep(0.2, 1.4, deep) * smoothstep(6.5, 1.8, deep);
+		gathered += room_sun * sea_glints * looks_down * reach * net_of_light(world_at.xz + world_at.y * 0.6);
+	}
 
 	gathered *= beside_wren(smooth_face);
 

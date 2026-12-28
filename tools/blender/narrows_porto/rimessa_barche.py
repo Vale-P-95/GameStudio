@@ -620,9 +620,10 @@ def oggetti(c):
 def ombra(c):
     """Muri e falde pieni, un po' più piccoli del vero: getta l'ombra al posto delle pietre."""
     r = 0.07
-    scatola(c, X0 + r, X1 - r, Y1 - PARETE + r, Y1 - r, Z - 0.3, GRONDA + 0.3)
+    fondo = pianta.FONDO_RIMESSA + r  # il muro di fondo è nella rupe: la stanza è più profonda della facciata
+    scatola(c, X0 + r, X1 - r, fondo, fondo + 0.3, Z - 0.3, GRONDA + 0.3)
     for a in (X0, X1 - PARETE):
-        scatola(c, a + r, a + PARETE - r, Y0 + MURO, Y1 - r, Z - 0.3, GRONDA)
+        scatola(c, a + r, a + PARETE - r, Y0 + MURO, fondo, Z - 0.3, GRONDA)
     a, b = Y0 + r, Y0 + MURO - r
     for i in range(LUCI + 1):
         x = X0 + i * (PILA + LARGA)
@@ -654,8 +655,8 @@ def tetto_lontano(c):
 def costruisci():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     somma = 0
-    for i, (nome, fai) in enumerate((("RimessaFacciata", facciata), ("RimessaFianchi", fianchi), ("RimessaTetto", tetto), ("RimessaDentro", dentro),
-                                     ("RimessaOggetti", oggetti), ("Ombra_Rimessa", ombra), ("Lontano_RimessaArdesie", tetto_lontano))):
+    for i, (nome, fai) in enumerate((("RimessaFacciata", facciata), ("RimessaFianchi", fianchi), ("RimessaTetto", tetto),
+                                     ("Ombra_Rimessa", ombra), ("Lontano_RimessaArdesie", tetto_lontano))):
         c = Cantiere(300 + i)
         fai(c)
         pezzi = [(nome, c)] + ([("RimessaArdesie", stacca(c, "ardesia"))] if fai is tetto else [])
