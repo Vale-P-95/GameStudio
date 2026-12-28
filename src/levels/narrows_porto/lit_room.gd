@@ -20,8 +20,9 @@ const SUN_ENTERS := Vector2(8.8, 16.2)
 @export var looks: Dictionary[String, RoomLook] = {}
 ## The pieces of the grey plan it takes the place of; they stay solid.
 @export var replaces: PackedStringArray = []
-## The meshes that throw a shadow in the sun and by the fire.
-@export var casters: PackedStringArray = []
+## What throws the shadows in the sun and by the fire: the same shapes with a quarter of the
+## triangles, which nobody sees. The fire draws them again at every frame.
+@export var shadow: PackedScene
 @export var sun: DirectionalLight3D
 @export var clock: DayNightCycle
 @export var fire: RoomFire
@@ -67,8 +68,7 @@ func _ready() -> void:
 	var made: Dictionary[String, ShaderMaterial] = {}
 	for drawn: MeshInstance3D in built.find_children("*", "MeshInstance3D", true, false):
 		drawn.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-		if not casters.has(drawn.name):
-			drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		for i in drawn.mesh.get_surface_count():
 			var worn := drawn.mesh.surface_get_material(i).resource_name
 			if looks.has("%s/%s" % [drawn.name, worn]):
@@ -76,6 +76,12 @@ func _ready() -> void:
 			if not made.has(worn):
 				made[worn] = _wear(worn)
 			drawn.set_surface_override_material(i, made[worn])
+	if shadow != null:
+		var thrown := shadow.instantiate()
+		add_child(thrown)
+		for plain: MeshInstance3D in thrown.find_children("*", "MeshInstance3D", true, false):
+			plain.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+			plain.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	if picture != null and picture.camera_attributes == null:
 		picture.camera_attributes = CameraAttributesPractical.new()
 	_process(0.0)

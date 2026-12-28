@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://src/levels/narrows_porto/room_fire.gd" id="2_fire"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/casa_pescatori.glb" id="3_model"]
 [ext_resource type="CompressedTexture2DArray" path="res://assets/art/environments/narrows_porto/casa_pescatori_luce.exr" id="4_layers"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/casa_pescatori_ombra.glb" id="6_shadow"]
 [ext_resource type="Script" path="res://src/data/room_look.gd" id="5_look"]
 
 [sub_resource type="Resource" id="Look_pietra"]
@@ -112,7 +113,7 @@ looks = Dictionary[String, ExtResource("5_look")]({
 "CasaStruttura/legno": SubResource("Look_trave")
 })
 replaces = PackedStringArray("Casa 2", "Casa 2 anta", "Casa 2 pavimento", "Casa 2 soffitto", "casa cassapanca", "casa cesta", "casa culla", "casa focolare", "casa letto", "casa pietra dell'acqua", "casa scala", "casa sgabello", "casa tavolo")
-casters = PackedStringArray("CasaArredo", "CasaFocolare", "CasaStruttura")
+shadow = ExtResource("6_shadow")
 fire = NodePath("Fire")
 opening_at = PackedVector3Array(15.3, 12.025, -25.85, 19.2, 12.1, -25.85, 17.3, 11.6, -25.85)
 opening_half = PackedVector2Array(0.8, 0.675, 0.7, 0.6, 0.6, 1.1)
