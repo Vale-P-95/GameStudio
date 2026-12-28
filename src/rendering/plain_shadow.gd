@@ -19,7 +19,9 @@ static func give(drawn: MeshInstance3D, layer := 0, worth := 2000) -> MeshInstan
 		return drawn.get_node(NodePath(TWIN))
 	if drawn.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
 		return null
-	if drawn.mesh == null or triangles_of(drawn.mesh) < worth:
+	# A body modelled for the shadow alone is already light: switched off, it would be seen.
+	var plain := drawn.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	if plain or drawn.mesh == null or triangles_of(drawn.mesh) < worth:
 		drawn.layers |= layer
 		return drawn
 	var twin := MeshInstance3D.new()
