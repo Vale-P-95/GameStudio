@@ -234,6 +234,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Risoluzione:** con `--write-movie` Godot registra alla misura del progetto e ignora `--resolution`: i 2560x1440 stanno in `project.godot`, e lo script si ferma se il primo fotogramma ha un'altra misura.
 - **Misurato:** si ferma con file mancante, schermo assente, tempo scaduto e shader rotto, anche in una cartella con spazi e accenti.
 - **Da ricordare:** i fogli di texture a strati (`Texture2DArray`) vanno spediti con il loro file `.import`: senza, Godot li importa come immagini semplici e il materiale non si carica. Lo script controlla che ci siano.
+- **Conversione in MP4:** `ffmpeg -threads 1 -i film.ogv ...`. Con più processi in parallelo ffmpeg legge male i filmati Theora a 2560x1440 e lascia quadratini verdi sparsi, diversi a ogni lettura; con uno solo nessuno in quattro prove. Il filmato è sano.
 - **Scartata:** la versione in PowerShell, che dal cloud non si poteva provare.
 
 ### Collaudatore nel cloud con OpenGL
