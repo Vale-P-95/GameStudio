@@ -7,6 +7,8 @@ extends Node3D
 
 const COAT := preload("res://assets/art/shaders/harbour_rain_coat.gdshader")
 const STREAK := preload("res://assets/art/shaders/harbour_rain_streak.gdshader")
+const CURTAIN := preload("res://assets/art/shaders/harbour_rain_curtain.gdshader")
+const SPLASH := preload("res://assets/art/shaders/harbour_splash.gdshader")
 const EAVES := preload("res://assets/art/shaders/harbour_eaves.gdshader")
 ## As in tetti.py: cells on a side, first corner (x, z) and side (m).
 const CELLS := 384
@@ -17,6 +19,16 @@ const SIDE := 96.0
 const DROP := Vector2(0.004, 0.28)
 const DROPS := 9000
 const FALL := 9.0
+## The curtains of rain about the eye: how far (m), how much each holds back, how plain its threads.
+const CURTAINS: Array[Vector3] = [
+	Vector3(6.5, 0.0, 0.4),
+	Vector3(13.0, 0.05, 0.5),
+	Vector3(24.0, 0.14, 0.35),
+	Vector3(48.0, 0.26, 0.0)
+]
+const CURTAIN_HEIGHT := 60.0
+## Splashes around the eye under the heaviest rain.
+const SPLASHES := 1400
 ## Drops on their way from each point of the eaves.
 const PER_POINT := 2
 
@@ -33,8 +45,11 @@ var roofs: ImageTexture
 var heights: Image
 var coat: MeshInstance3D
 var eaves: MultiMeshInstance3D
+var curtains: Node3D
+var splashes: MultiMeshInstance3D
 
 var _weather: RainWeather
+var _grain: ImageTexture
 ## The rain the shaders were last told of.
 var _said := 0.0
 
@@ -44,7 +59,10 @@ func _ready() -> void:
 	var many := CELLS * CELLS * 2
 	heights = Image.create_from_data(CELLS, CELLS, false, Image.FORMAT_RH, bytes.slice(0, many))
 	roofs = ImageTexture.create_from_image(heights)
+	_grain = StorybookAtmosphere.noise_texture(512, 5.0, 4, 33, false)
 	_make_coat()
+	_make_curtains()
+	_make_splashes()
 	_make_eaves(bytes.slice(many).to_float32_array())
 	_show()
 
@@ -55,6 +73,9 @@ func _process(delta: float) -> void:
 		if _weather == null:
 			return
 		_weather.wear(_told(STREAK), DROP, DROPS, FALL)
+	var camera := get_viewport().get_camera_3d()
+	if camera != null:
+		curtains.global_position = camera.global_position
 	var falling := _weather.amount
 	var before := soak
 	soak = soaked(soak, falling, delta, soaks_in, dries_in)
@@ -90,6 +111,11 @@ func _show() -> void:
 	film.set_shader_parameter(&"soak", soak)
 	film.set_shader_parameter(&"rain", _said)
 	coat.visible = soak > 0.0
+	curtains.visible = _said > 0.01
+	splashes.visible = curtains.visible
+	(splashes.material_override as ShaderMaterial).set_shader_parameter(&"rain", _said)
+	for curtain: MeshInstance3D in curtains.get_children():
+		(curtain.material_override as ShaderMaterial).set_shader_parameter(&"rain", _said)
 	# The roofs go on dripping for a while after the rain.
 	var flow := maxf(_said, smoothstep(0.75, 1.0, soak) * 0.35)
 	(eaves.material_override as ShaderMaterial).set_shader_parameter(&"flow", flow)
@@ -111,7 +137,7 @@ func _make_coat() -> void:
 	var film := _told(COAT)
 	# Before the sea and all that can be seen through.
 	film.render_priority = -99
-	film.set_shader_parameter(&"grain", StorybookAtmosphere.noise_texture(512, 5.0, 4, 33, false))
+	film.set_shader_parameter(&"grain", _grain)
 	film.set_shader_parameter(&"sea_level", sea_level)
 	coat = MeshInstance3D.new()
 	coat.name = "Coat"
@@ -120,6 +146,54 @@ func _make_coat() -> void:
 	coat.extra_cull_margin = 16384.0
 	coat.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(coat)
+
+
+func _make_curtains() -> void:
+	curtains = Node3D.new()
+	curtains.name = "Curtains"
+	for i in CURTAINS.size():
+		var pipe := CylinderMesh.new()
+		pipe.top_radius = CURTAINS[i].x
+		pipe.bottom_radius = CURTAINS[i].x
+		pipe.height = CURTAIN_HEIGHT
+		pipe.cap_top = false
+		pipe.cap_bottom = false
+		pipe.radial_segments = 48
+		pipe.rings = 1
+		var cloth := _told(CURTAIN)
+		cloth.set_shader_parameter(&"grain", _grain)
+		cloth.set_shader_parameter(&"radius", CURTAINS[i].x)
+		cloth.set_shader_parameter(&"veil", CURTAINS[i].y)
+		cloth.set_shader_parameter(&"threads", CURTAINS[i].z)
+		# After the sea, the farthest first.
+		cloth.render_priority = 10 - i
+		var curtain := MeshInstance3D.new()
+		curtain.mesh = pipe
+		curtain.material_override = cloth
+		curtain.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		curtains.add_child(curtain)
+	add_child(curtains)
+
+
+## Each splash picks its own place at every beat, in the shader: here there is only their number.
+func _make_splashes() -> void:
+	var many := MultiMesh.new()
+	many.transform_format = MultiMesh.TRANSFORM_3D
+	var sheet := QuadMesh.new()
+	sheet.size = Vector2.ONE
+	many.mesh = sheet
+	many.instance_count = SPLASHES
+	for i in SPLASHES:
+		many.set_instance_transform(i, Transform3D.IDENTITY)
+	var crown := _told(SPLASH)
+	crown.set_shader_parameter(&"sea_level", sea_level)
+	splashes = MultiMeshInstance3D.new()
+	splashes.name = "Splashes"
+	splashes.multimesh = many
+	splashes.material_override = crown
+	splashes.extra_cull_margin = 16384.0
+	splashes.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(splashes)
 
 
 ## `points`: x, height, z and height of what is below, for each point of the eaves.

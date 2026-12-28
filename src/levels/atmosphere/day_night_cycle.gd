@@ -8,6 +8,9 @@ class_name DayNightCycle
 extends Node
 
 signal hour_changed(hour: int)
+## Sun, ambient light, fog and sky of the hour have just been set: a land with a weather of its own
+## changes them here, before whatever reads the light of the sky.
+signal lit
 
 ## The far scenery of a land (`tools/art/sky/bake_range.py`): its light, then its colours.
 const RANGE_LIGHT := "res://assets/art/sky/range_%s_light.png"
@@ -274,6 +277,7 @@ func apply() -> void:
 	if _sun_scatter >= 0.0:
 		env.fog_sun_scatter = _sun_scatter
 	_apply_sky(env, values, night)
+	lit.emit()
 	_share_sky()
 	if _grade != null:
 		_grade.apply(env, 1.0 - night)

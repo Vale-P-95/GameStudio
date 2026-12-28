@@ -15,14 +15,20 @@ float highest_over(vec2 at) {
 	return textureLod(roofs, uv, 0.0).r;
 }
 
-// 1 in the open, 0 under a roof, between the two along its edge, where the wind carries some in.
+// 1 in the open, 0 under a roof, between the two along its edge: the higher the eaves, the farther
+// in the wind carries the rain.
 float open_to_rain(vec3 at, vec3 facing) {
 	vec2 before = at.xz + facing.xz * 0.45;
-	float sum = 0.0;
-	// Two metres up the slant and a hand to each side of it.
-	for (int i = 0; i < 3; i++) {
-		vec2 off = -slant * 2.0 * float(i) + vec2(slant.y, -slant.x) * 2.5 * float(i - 1);
-		sum += smoothstep(-1.2, -0.6, at.y + facing.y * 0.1 - highest_over(before + off));
+	float here = at.y + facing.y * 0.1;
+	float over = max(highest_over(before) - here, 0.0);
+	if (over < 0.6) {
+		return 1.0;
 	}
-	return sum / 3.0;
+	float sum = 0.0;
+	// Drops come down the slant and, tossed by the gusts, to each side of it.
+	for (int i = 0; i < 4; i++) {
+		vec2 gust = vec2(cos(float(i) * 1.571 + 0.4), sin(float(i) * 1.571 + 0.4)) * 0.13;
+		sum += smoothstep(-1.2, -0.6, here - highest_over(before - (slant + gust) * over));
+	}
+	return max(sum / 4.0, 1.0 - smoothstep(0.6, 1.2, over));
 }

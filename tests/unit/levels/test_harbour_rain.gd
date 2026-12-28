@@ -45,3 +45,10 @@ func test_stone_wets_faster_than_it_dries() -> void:
 	assert_float(HarbourRain.soaked(0.0, 0.5, 45.0, 45.0, 240.0)).is_equal_approx(0.5, 0.001)
 	assert_float(HarbourRain.soaked(1.0, 0.0, 120.0, 45.0, 240.0)).is_equal_approx(0.5, 0.001)
 	assert_float(HarbourRain.soaked(0.1, 0.0, 900.0, 45.0, 240.0)).is_equal(0.0)
+
+
+func test_rain_that_does_not_fall_draws_no_curtains_and_no_splashes() -> void:
+	assert_bool(_rain.curtains.visible).is_false()
+	assert_bool(_rain.splashes.visible).is_false()
+	assert_int(_rain.curtains.get_child_count()).is_equal(HarbourRain.CURTAINS.size())
+	assert_int(_rain.splashes.multimesh.instance_count).is_equal(HarbourRain.SPLASHES)

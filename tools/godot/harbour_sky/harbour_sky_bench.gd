@@ -2,8 +2,9 @@
 ## scene: today's, before anything changes, so that every later step has its number to beat.
 ##
 ## Usage (windowed, Forward+, vsync off):
-##   godot --path . --rendering-method forward_plus --resolution 1920x1080 --disable-vsync \
+##   godot --path . --rendering-method forward_plus --resolution 2560x1440 --disable-vsync \
 ##     res://tools/godot/harbour_sky/harbour_sky_bench.tscn -- <output folder>
+## 2560x1440 is the screen the game is judged on; the same with 1920x1080 is a second number.
 ## Every view is measured in every weather, then without one of its parts: the difference is what
 ## the part costs. Writes harbour_sky_bench.json and a picture of every view in every weather.
 ## With --prova it only checks that every step runs, in a few frames: its numbers mean nothing.
@@ -23,7 +24,12 @@ const WEATHERS: Dictionary[String, Array] = {
 	"sereno": [13.0, {}, ["ombre_delle_nuvole"]],
 	"tramonto": [18.4, {}, []],
 	"coperto": [13.0, {"coperto": 0.7}, []],
-	"pioggia": [13.0, {"coperto": 1.0, "pioggia": 1.0}, ["pioggia_che_cade", "bagnato", "gronde"]],
+	"pioggia":
+	[
+		13.0,
+		{"coperto": 1.0, "pioggia": 1.0},
+		["pioggia_che_cade", "veli", "schizzi", "bagnato", "gronde"]
+	],
 	"foschia": [13.0, {"coperto": 0.7, "foschia": 0.043}, []],
 }
 
@@ -108,7 +114,12 @@ func _part(named: String) -> Node3D:
 	if named == "pioggia_che_cade":
 		return _port.get_node("RainWeather").get("_drops") as Node3D
 	var rain := _port.get_node("Rain") as HarbourRain
-	return rain.coat if named == "bagnato" else rain.eaves
+	return {
+		"bagnato": rain.coat,
+		"gronde": rain.eaves,
+		"veli": rain.curtains,
+		"schizzi": rain.splashes,
+	}[named]
 
 
 func _measure() -> Dictionary:

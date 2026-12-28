@@ -25,6 +25,8 @@ const PLACES: Dictionary[String, Array] = {
 ## Seconds the clouds and the sea run before the first picture.
 const EARLY := 20.0
 const SETTLE := 10
+## Frames it needs after the picture changes size.
+const FITS := 4
 ## Contrast that the eye still sees at the distance called visibility: ln(1 / 0.02).
 const LAST_SEEN := 3.912
 
@@ -116,7 +118,7 @@ func light(spec: Dictionary, true_sky: bool) -> void:
 		_try(_port.environment)
 
 
-## The weather `game` ("coperto" and "pioggia" from 0 to 1, "foschia" as density of the fog) at
+## The weather `game` ("coperto" and "pioggia" from 0 to 1, "foschia" as its mist or none) at
 ## `hour`, with the tools the game has today. The clock stands still.
 static func as_the_game(port: NarrowsPorto, hour: float, game: Dictionary) -> void:
 	var clock := port.get_node("DayNightCycle") as DayNightCycle
@@ -126,6 +128,9 @@ static func as_the_game(port: NarrowsPorto, hour: float, game: Dictionary) -> vo
 	clock.time_of_day = hour
 	clock.day_minutes = 0.0
 	clock.set_process(false)
+	var weather := port.get_node("Weather") as HarbourWeather
+	weather.overcast = game.get("coperto", 0.0)
+	weather.mist = 1.0 if game.has("foschia") else 0.0
 	clock.apply()
 	var rain := float(game.get("pioggia", 0.0))
 	(port.get_node("RainWeather") as RainWeather).amount = rain
@@ -133,8 +138,6 @@ static func as_the_game(port: NarrowsPorto, hour: float, game: Dictionary) -> vo
 	(port.get_node("CloudShadows") as Node3D).visible = true
 	port.sun.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_AND_SKY
 	port.environment.fog_sky_affect = 0.0
-	if game.has("foschia"):
-		port.environment.fog_density = game["foschia"]
 
 
 func _light_as_photo(spec: Dictionary) -> void:
@@ -212,7 +215,7 @@ static func _value(said: Variant) -> Variant:
 func _film(args: PackedStringArray) -> void:
 	var fps := float(args[3])
 	var frames := maxi(roundi(float(args[2]) * fps), 1)
-	get_window().size = Vector2i(int(args[4]), int(args[5]))
+	var whole := Vector2i(int(args[4]), int(args[5]))
 	# The depth copy is empty with it on a computer without a graphics card (E-207).
 	get_viewport().msaa_3d = Viewport.MSAA_DISABLED
 	var weathers := PackedStringArray()
@@ -233,7 +236,12 @@ func _film(args: PackedStringArray) -> void:
 				var folder := args[0].path_join(where).path_join("%s_%s" % [spec["nome"], shown])
 				DirAccess.make_dir_recursive_absolute(folder)
 				sea.time = EARLY
+				# Without a graphics card a large frame takes long: the place settles in a small one.
+				get_window().size = whole / 4 if whole.x > 1280 else whole
 				for i in SETTLE:
+					await get_tree().process_frame
+				get_window().size = whole
+				for i in FITS:
 					await get_tree().process_frame
 				for n in frames:
 					sea.time = EARLY + n / fps

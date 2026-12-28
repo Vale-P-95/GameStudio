@@ -29,7 +29,7 @@ godot --path . res://tools/godot/harbour_sky/harbour_sky.tscn -- CARTELLA mare 0
 Un comando solo, con Wren e le armi in scena. Costo di ogni tempo e delle sue parti, con memoria video:
 
 ```bash
-godot --path . --rendering-method forward_plus --resolution 1920x1080 --disable-vsync \
+godot --path . --rendering-method forward_plus --resolution 2560x1440 --disable-vsync \
   res://tools/godot/harbour_sky/harbour_sky_bench.tscn -- CARTELLA
 ```
 

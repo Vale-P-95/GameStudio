@@ -15,9 +15,10 @@ uniform sampler2D grain : filter_linear_mipmap, repeat_enable, hint_default_blac
 uniform float soak : hint_range(0.0, 1.0) = 1.0;
 uniform float rain : hint_range(0.0, 1.0) = 1.0;
 // How much darker the thirstiest stone gets.
-uniform float darkening : hint_range(0.0, 1.0) = 0.5;
-// Share of level ground where water stands.
-uniform float standing : hint_range(0.0, 1.0) = 0.42;
+uniform float darkening : hint_range(0.0, 1.0) = 0.7;
+// How high standing water comes over the floors of the map (m), where there is the least and the
+// most of it. The slabs lie 11 to 16 mm over them and the joints 3.
+uniform vec2 standing = vec2(-0.004, 0.0165);
 uniform float sea_level = -0.3;
 // Heights (m) between which the beach, that drinks all the water, gives way to stone.
 uniform vec2 beach = vec2(0.5, 1.0);
@@ -56,7 +57,7 @@ float crown(vec2 at, float time) {
 	float age = fract(beat) * 5.0;
 	vec2 middle = vec2(dice(cell + floor(beat)), dice(cell.yx + floor(beat) * 1.7)) * 0.7 + 0.15;
 	float far = length(fract(at) - middle);
-	return age >= 1.0 ? 0.0 : smoothstep(0.045, 0.01, abs(far - 0.02 - age * 0.08)) * (1.0 - age);
+	return age >= 1.0 ? 0.0 : smoothstep(0.02, 0.004, abs(far - 0.01 - age * 0.05)) * (1.0 - age);
 }
 
 // What stands behind standing water, in its mirror: rgb, and how sure it is. A few steps through the
@@ -103,24 +104,33 @@ void fragment() {
 	float level = smoothstep(0.2, 0.75, facing.y);
 	// A wall only takes what the wind throws at it, and by streaks.
 	float streaks = texture(grain, vec2((at.x + at.z) * 0.45, at.y * 0.05)).r;
-	float wall = mix(0.35, 0.95, smoothstep(0.3, 0.7, streaks)) * smoothstep(-0.35, 0.05, facing.y);
+	float wall = mix(0.6, 1.0, smoothstep(0.3, 0.7, streaks)) * smoothstep(-0.85, -0.15, facing.y);
 	float wet = soak * open * mix(wall, 1.0, level);
 
-	// Water stands in broad shallow patches, and first where the stone is low and smooth.
-	float broad = texture(grain, at.xz * 0.045).r * 0.65 + texture(grain, at.xz * 0.21).g * 0.35;
-	float edge = 1.0 - standing * soak + (1.0 - facing.y) * 0.9;
-	float pool = smoothstep(edge - 0.02, edge + 0.07, broad + 0.12) * smoothstep(0.8, 0.93, facing.y) * open;
+	// Water stands in broad shallow patches: it fills the joints first, then the slabs that lie low.
 	float stone = smoothstep(beach.x, beach.y, at.y);
-	pool *= stone;
+	float flat_ground = smoothstep(0.88, 0.97, facing.y);
+	float pool = flat_ground * stone * open;
+	if (pool > 0.0) {
+		float under = highest_over(at.xz);
+		float broad = texture(grain, at.xz * 0.045).r * 0.7 + texture(grain, at.xz * 0.16).g * 0.3;
+		float level_here = under + mix(standing.x, standing.y, smoothstep(0.42, 0.66, broad)) * soak;
+		// Beside a wall or on a stair the map is between two heights: no floor to read there.
+		float uneven = abs(highest_over(at.xz + vec2(0.3, 0.0)) - highest_over(at.xz - vec2(0.3, 0.0)))
+				+ abs(highest_over(at.xz + vec2(0.0, 0.3)) - highest_over(at.xz - vec2(0.0, 0.3)));
+		float blur = 0.0006 + length(at_eye) * 0.00012;
+		pool *= smoothstep(-blur, 0.0012 + blur, level_here - at.y) * step(uneven, 0.02);
+	}
 
-	float thirst = smoothstep(0.25, 0.8, drawn.w);
+	// What is rough is porous and drinks more; wood drinks too, however smooth.
+	float thirst = smoothstep(0.3, 0.75, drawn.w);
 	float near = 1.0 - smoothstep(9.0, 20.0, -at_eye.z);
 	vec3 up = mat3(VIEW_MATRIX) * vec3(0.0, 1.0, 0.0);
-	vec3 skin = normalize(mix(normal, up, max(smoothstep(0.05, 0.6, pool), level * 0.6)));
+	vec3 skin = normalize(mix(normal, up, max(smoothstep(0.05, 0.6, pool), flat_ground * 0.6)));
 	float hits = 0.0;
 	if (near > 0.0 && rain > 0.0 && level > 0.5) {
 		vec2 slope = ring_slope(at.xz * 2.7, TIME) + ring_slope(at.xz * 3.9 + 7.0, TIME * 1.17);
-		skin = normalize(skin + mat3(VIEW_MATRIX) * vec3(slope.x, 0.0, slope.y) * 0.3 * pool * near * rain);
+		skin = normalize(skin + mat3(VIEW_MATRIX) * vec3(slope.x, 0.0, slope.y) * 0.3 * max(pool, flat_ground * 0.35) * near * rain);
 		hits = (crown(at.xz * 3.1, TIME) + crown(at.xz * 4.7 + 3.0, TIME * 1.13)) * near * rain * open;
 	}
 	vec4 mirror = vec4(0.0);
@@ -136,7 +146,7 @@ void fragment() {
 	LIGHT_VERTEX = at_eye;
 	ALBEDO = vec3(0.0);
 	EMISSION = sky_farside * hits * 0.35 + mirror.rgb;
-	ALPHA = clamp(wet * darkening * mix(0.3, 1.0, thirst) + pool * 0.12, 0.0, 0.8);
-	SPECULAR = 0.42 * max(wet * mix(0.55, 1.0, level) * mix(0.35, 1.0, stone), pool) * (1.0 - mirror.a);
-	ROUGHNESS = mix(mix(0.5, 0.3, level * stone), 0.05, pool);
+	ALPHA = clamp(wet * darkening * mix(0.72, 1.0, thirst) + pool * 0.12, 0.0, 0.8);
+	SPECULAR = 0.42 * max(wet * mix(0.22, 1.0, flat_ground * stone), pool) * (1.0 - mirror.a);
+	ROUGHNESS = mix(mix(0.5, 0.3, flat_ground * stone), 0.05, pool);
 }
