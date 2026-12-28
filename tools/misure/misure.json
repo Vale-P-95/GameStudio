@@ -3,7 +3,7 @@
   "nome": "porto",
   "titolo": "Porto intero, voce per voce",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "d392c29f4",
+  "commit": "1b354f413",
   "comando": [
    "{godot}",
    "--path",
@@ -15,7 +15,7 @@
    "--",
    "{uscita}"
   ],
-  "minuti": 15,
+  "minuti": 25,
   "attesi": [
    "costi.md",
    "costi.json"
@@ -27,7 +27,7 @@
   "nome": "stanze",
   "titolo": "Stanze del porto, voce per voce e FSR 2",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "d392c29f4",
+  "commit": "1b354f413",
   "comando": [
    "{godot}",
    "--path",
@@ -42,7 +42,7 @@
    "casa,rimessa,loggia,locanda",
    "voci"
   ],
-  "minuti": 40,
+  "minuti": 50,
   "attesi": [
    "misure.md",
    "misure.json"
@@ -54,7 +54,7 @@
   "nome": "riva",
   "titolo": "Rocce e piante del porto, gruppo per gruppo",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "d392c29f4",
+  "commit": "1b354f413",
   "comando": [
    "{godot}",
    "--path",
@@ -68,7 +68,7 @@
    "2560x1440",
    "riva"
   ],
-  "minuti": 15,
+  "minuti": 25,
   "attesi": [
    "costi.md",
    "costi.json"
@@ -80,7 +80,7 @@
   "nome": "meteo",
   "titolo": "Cielo e meteo del porto",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "d392c29f4",
+  "commit": "1b354f413",
   "comando": [
    "{godot}",
    "--path",
@@ -93,7 +93,7 @@
    "{uscita}",
    "--size=2560x1440"
   ],
-  "minuti": 10,
+  "minuti": 20,
   "attesi": [
    "harbour_sky_bench.json"
   ],
@@ -104,7 +104,7 @@
   "nome": "wren",
   "titolo": "Wren da vicino",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "d392c29f4",
+  "commit": "1b354f413",
   "comando": [
    "{godot}",
    "--path",
@@ -116,7 +116,7 @@
    "--",
    "{uscita}"
   ],
-  "minuti": 10,
+  "minuti": 20,
   "attesi": [
    "wren_costi.md",
    "wren_costi.json"
