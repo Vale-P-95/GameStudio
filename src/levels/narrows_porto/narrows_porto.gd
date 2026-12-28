@@ -37,6 +37,8 @@ const DROWNS := 1.2
 const FIRM_DEPTH := 0.6
 ## A place is reached within this distance (m).
 const PLACE_NEAR := 5.0
+## Parts of the shadow map of the lamps, each shared out by itself.
+const SHADOW_QUARTERS := 4
 
 @export var with_player := true
 ## The views to choose from, and the one of the start.
@@ -70,6 +72,8 @@ var lighting: StillmereLighting
 var _view_index := 0
 var _place := ""
 var _high_quality := true
+## How the screen shared out the shadow map of the lamps before this land.
+var _shares_before: Array[Viewport.PositionalShadowAtlasQuadrantSubdiv] = []
 ## Last place where she stood firm, where she comes back after a fall into the sea.
 var _firm := Transform3D.IDENTITY
 
@@ -85,6 +89,7 @@ func _ready() -> void:
 	_build()
 	_fill_sea()
 	_light()
+	_share_shadow_map()
 	if not with_player:
 		$Overlay.visible = false
 		return
@@ -96,6 +101,12 @@ func _ready() -> void:
 	go_to(start_place)
 	add_child(PauseMenu.new())
 	GameSession.graphics.apply_picture(get_viewport(), self)
+
+
+func _exit_tree() -> void:
+	for quarter in _shares_before.size():
+		get_viewport().set_positional_shadow_atlas_quadrant_subdiv(quarter, _shares_before[quarter])
+	_shares_before.clear()
 
 
 func _physics_process(_delta: float) -> void:
@@ -288,6 +299,18 @@ func _light() -> void:
 	environment = ($WorldEnvironment as WorldEnvironment).environment
 	environment.sky = StorybookAtmosphere.make_sky()
 	lighting = StillmereLighting.load_file(lighting_path)
+
+
+## Eight large places in the shadow map of the lamps, two squares each, instead of four large ones
+## and many small. With more lamps than large places they took them from one another, and drew their
+## shadows again even with nothing moving.
+func _share_shadow_map() -> void:
+	var screen := get_viewport()
+	for quarter in SHADOW_QUARTERS:
+		_shares_before.append(screen.get_positional_shadow_atlas_quadrant_subdiv(quarter))
+		screen.set_positional_shadow_atlas_quadrant_subdiv(
+			quarter, Viewport.SHADOW_ATLAS_QUADRANT_SUBDIV_4
+		)
 
 
 ## Draws the pieces, one mesh for each material, and gives each its collision.
