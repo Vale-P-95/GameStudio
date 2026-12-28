@@ -191,6 +191,12 @@ def spalle(c):
     copertina(c, 39.0, 40.2, 10.0, 10.5, 6.3)
 
 
+def fianco(c):
+    """La testa della banchina verso la torre: stessa pietra del fronte, dal fondale al filo del piano."""
+    parete(c, "o", 0.0, 0.0, 10.0, -1.5, FILO - 0.33)
+    cordolo(c, (-0.05, 0.62), (0.0, 10.0), lungo_x=False, su=0.016)
+
+
 # ---------------------------------------------------------------- parapetti
 
 def copertina(c, x0, x1, y0, y1, z):
@@ -231,6 +237,7 @@ def elenco_parapetti():
 def tutto(prefisso, conti, lontani):
     lavori = [("RivaScala", scala), ("RivaScivolo", scivolo), ("RivaSpalle", spalle)]
     lavori += [(f"Parapetto{i}", lambda c, q=q: parapetto(c, *q)) for i, q in enumerate(elenco_parapetti())]
+    lavori += [("RivaFianco", fianco)]
     for i, (nome, fai) in enumerate(lavori):
         c = Cantiere(1000 + i)
         fai(c)
@@ -247,6 +254,7 @@ def ombre(conti):
     corpi["RivaSpalle"] = [(x0 + d, x1 - d, d, RY1, giu, FILO - d) for x0, x1 in ((A1, RX0), (RX1, SPALLA_EST))] + [(39.0, 40.2, 10.0 + d, 10.5 - d, Z - 0.1, 6.3)]
     h = ALTA / ALZATE
     corpi["RivaScala"] = [(A0 + d, A1 - d, SY + k * PEDATA + d, SY + (k + 1) * PEDATA + d, giu, SZ + (k + 1) * h - d) for k in range(ALZATE)]
+    corpi["RivaFianco"] = [(d, 0.5, d, 10.0 - d, -1.5, FILO - d)]
     corpi["RivaScivolo"] = []
     for nome, scatole in corpi.items():
         c = Cantiere(0)

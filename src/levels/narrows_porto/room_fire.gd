@@ -32,6 +32,8 @@ const FADE_LENGTH := 8.0
 @export var light_fades := 1.35
 @export var light_range := 7.0
 @export var noise_seed := 3
+## Whether the room around it throws shadows: a fire in the open air has no room.
+@export var casts_shadows := true
 ## Whether two pictures are enough for its shadows, instead of six. Not in a large room: far from
 ## the hearth their points are so wide that they draw stripes on the walls.
 @export var short_shadows := true
@@ -89,7 +91,7 @@ func _ready() -> void:
 	_light.omni_range = light_range
 	_light.omni_attenuation = light_fades
 	_light.light_size = 0.07
-	_light.shadow_enabled = true
+	_light.shadow_enabled = casts_shadows
 	# Its walls stop it: of the harbour outside, drawn again at every flicker, nothing would be seen.
 	_light.shadow_caster_mask = LitRoom.SHAPE_LAYER | LitRoom.GUEST_LAYER
 	if short_shadows:

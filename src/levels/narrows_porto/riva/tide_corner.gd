@@ -11,6 +11,8 @@ const SEAWEED := "alghe_l"
 const SMALL_UNTIL := {"ciottoli": 45.0, "patelle": 22.0}
 ## Water throws no shadow.
 const WATER: Array[String] = ["pozza", "filo_acqua"]
+## The surface she walks on: the beach of the harbour has a hole there.
+const GROUND := "terreno"
 ## Levels overlap by this much (m): there is never a moment with no seaweed.
 const OVERLAP := 0.3
 
@@ -23,11 +25,20 @@ const OVERLAP := 0.3
 func _ready() -> void:
 	var built := model.instantiate()
 	add_child(built)
+	var body := StaticBody3D.new()
+	body.name = "Solids"
+	body.collision_mask = 0
+	add_child(body)
 	for drawn: MeshInstance3D in built.find_children("*", "MeshInstance3D", true, false):
 		for i in drawn.mesh.get_surface_count():
 			var worn := drawn.mesh.surface_get_material(i).resource_name
 			drawn.set_surface_override_material(i, load(MATERIALS % worn) as Material)
 		_set_distances(drawn)
+		if String(drawn.name) == GROUND:
+			var shape := CollisionShape3D.new()
+			shape.shape = drawn.mesh.create_trimesh_shape()
+			body.add_child(shape)
+			shape.global_transform = drawn.global_transform
 
 
 ## From how far to how far a level of the seaweed is drawn: x begins, y ends (0 = never).

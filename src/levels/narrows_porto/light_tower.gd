@@ -28,6 +28,7 @@ func _ready() -> void:
 	fire.light_energy = fire_energy
 	fire.light_range = fire_range
 	fire.heart_height = 0.42
+	fire.casts_shadows = false
 	add_child(fire)
 	set_process(sun != null)
 

@@ -168,15 +168,15 @@ work_view = ExtResource("22_crank")
 model = ExtResource("21_gru")
 replaces = PackedStringArray("base della gru", "Gradini della gru", "Ceste della gru")
 far_from = Dictionary[String, float]({
-"GruArdesie": 24.0,
-"GruBase": 26.0,
+"GruArdesie": 20.0,
+"GruBase": 22.0,
 "GruCarico": 10.0,
-"GruCasa": 26.0,
+"GruCasa": 22.0,
 "GruCeste": 8.0,
-"GruPuleggia": 26.0,
-"GruManovella": 22.0,
+"GruPuleggia": 22.0,
+"GruManovella": 18.0,
 "GruNottolino": 12.0,
-"GruRuota": 26.0
+"GruRuota": 22.0
 })
 far_shadows = true
 
@@ -185,10 +185,10 @@ script = ExtResource("23_tower")
 model = ExtResource("24_torre")
 replaces = PackedStringArray("torre", "lanterna", "colonna", "cupola", "soglia della torre", "Scala della torre", "muro scala della torre")
 far_from = Dictionary[String, float]({
-"TorreFuoco": 30.0,
-"TorreMuro": 30.0,
-"TorreScala": 28.0,
-"TorreTetto": 26.0
+"TorreFuoco": 24.0,
+"TorreMuro": 24.0,
+"TorreScala": 22.0,
+"TorreTetto": 22.0
 })
 far_shadows = true
 sun = NodePath("../Sun")
@@ -198,20 +198,21 @@ script = ExtResource("12_corner")
 model = ExtResource("25_riva")
 replaces = PackedStringArray("scivolo", "spalla est", "Spalla dello scivolo", "Scala sull'acqua", "muro accanto alla rimessa", "parapetto")
 far_from = Dictionary[String, float]({
-"Parapetto0": 25.0,
-"Parapetto1": 30.0,
-"Parapetto10": 30.0,
-"Parapetto2": 28.0,
-"Parapetto3": 22.0,
-"Parapetto4": 27.0,
-"Parapetto5": 32.0,
-"Parapetto6": 23.0,
-"Parapetto7": 34.0,
-"Parapetto8": 21.0,
-"Parapetto9": 22.0,
-"RivaScala": 23.0,
-"RivaScivolo": 28.0,
-"RivaSpalle": 26.0
+"Parapetto0": 22.0,
+"Parapetto1": 27.0,
+"Parapetto10": 27.0,
+"Parapetto2": 25.0,
+"Parapetto3": 19.0,
+"Parapetto4": 24.0,
+"Parapetto5": 29.0,
+"Parapetto6": 20.0,
+"Parapetto7": 31.0,
+"Parapetto8": 18.0,
+"Parapetto9": 19.0,
+"RivaFianco": 23.0,
+"RivaScala": 20.0,
+"RivaScivolo": 25.0,
+"RivaSpalle": 23.0
 })
 far_shadows = true
 

@@ -62,17 +62,22 @@ def su_spigolo(k, t, y, z, ap=None):
     return np.where((t < 0)[:, None], su_lato(k, m + t, y, z, ap), su_lato(k + 1, -m + t, y, z, ap))
 
 
+def rete(z):
+    """Quanto è fitta la rete di una pietra, per quanto le si arriva vicino: a portata di mano, sopra la testa, lassù."""
+    return 1.0 if z < 7.5 else 2.0 if z < 10.5 else 9.0
+
+
 def pietra_dritta(c, k, a, b, z0, z1, tinta, muschio, fuori, ap=None, spesso=0.12, tondo=0.028):
     fai = gr.cassa if k == LARGO else pv.blocco  # da quel lato c'è solo mare: si vede da lontano o mai
     def porta(p):
         return su_lato(k, a + 0.006 + p[:, 0], p[:, 1] - fuori, z0 + 0.006 + p[:, 2], ap)
-    fai(c, "pietra", (b - a - 0.012, spesso, z1 - z0 - 0.012), porta, tondo, 0.27, 0.005, 0.011, tinta, dentro=0.35, muschio=muschio, senza=((1, 1),))
+    fai(c, "pietra", (b - a - 0.012, spesso, z1 - z0 - 0.012), porta, tondo, 0.27 * rete(z0), 0.005, 0.011, tinta, dentro=0.35, muschio=muschio, senza=((1, 1),))
 
 
 def pietra_piegata(c, k, a, b, z0, z1, tinta, muschio, fuori, ap=None, spesso=0.12, tondo=0.030):
     def porta(p):
         return su_spigolo(k, -a + 0.006 + p[:, 0], p[:, 1] - fuori, z0 + 0.006 + p[:, 2], ap)
-    pv.blocco(c, "pietra", (a + b - 0.012, spesso, z1 - z0 - 0.012), porta, tondo, 0.13, 0.005, 0.012, tinta, dentro=0.35, muschio=muschio, senza=((1, 1),))
+    pv.blocco(c, "pietra", (a + b - 0.012, spesso, z1 - z0 - 0.012), porta, tondo, 0.13 * rete(z0), 0.005, 0.012, tinta, dentro=0.35, muschio=muschio, senza=((1, 1),))
 
 
 def tempo(z):
@@ -355,7 +360,7 @@ def tetto(c):
                 tinta = np.ones(3) * c.a_caso(0.70, 1.18) * np.array([c.a_caso(0.95, 1.08), 1, c.a_caso(0.92, 1.05)])
                 if c.caso.random() < 0.14:
                     tinta = tinta * (1.14, 1.03, 0.78)
-                pv.blocco(c, "ardesia", (b - a - 0.006, h, 0.022 * c.a_caso(0.8, 1.3)), porta, 0.007, 0.24, 0.003, 0.003, tinta, senza=((2, 0), (1, 1)), dentro=0.15)
+                gr.cassa(c, "ardesia", (b - a - 0.006, h, 0.022 * c.a_caso(0.8, 1.3)), porta, 0.007, 0.24, 0.003, 0.003, tinta, senza=((2, 0), (1, 1)), dentro=0.15)
         # il tavolato sotto, che si vede da chi sta al fuoco e dalla banchina
         for i in range(6):
             s0, s1 = lungo * i / 6 * 0.99, lungo * (i + 1) / 6 * 0.99
