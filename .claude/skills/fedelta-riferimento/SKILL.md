@@ -10,6 +10,8 @@ description: >
 
 # Fedeltà al riferimento Higgsfield
 
+> **Dal 27-28/12/2026:** la base 3D si genera con Meshy per la forma e Tripo per la pelle (D-083), il modello delle tavole si sceglie secondo D-085 e non si disegna nessun contorno (D-078). I passi qui sotto con Hunyuan e Seedream restano come esperienza sulle creature già fatte.
+
 Metodo approvato da Valerio il 21/12/2026 ("ok procedi") dopo la ricerca in `docs/tools/strumenti-fedelta-3d.md`.
 Si aggiunge alla pipeline creature (`docs/tools/creature-pipeline.md`) e allo standard
 (`design/art/standard-qualita-creature-3d.md`), non li sostituisce.
@@ -111,7 +113,7 @@ l'angolo misurato nel README della creatura.
 > corpo: dopo la proiezione i texel della testa tornano alla base color originale (maschera della testa nella UV), e se il
 > passaggio lascia un bordo visibile sul collo non si proietta affatto. Se il primo piano della base mostra un alone, ciocche
 > sul viso o occhi sbagliati, **si rigenera** (tavola corretta e nuova base, o il solo pezzo), non si ritocca. Blender
-> serve solo per ritocchi che non lasciano bordi: contorno seppia, LOD, pulizia della geometria, resa colore uniforme su
+> serve solo per ritocchi che non lasciano bordi: LOD, pulizia della geometria, resa colore uniforme su
 > tutto il modello. Controllo con primi piani in tre passaggi: base (`glb_face_preview.py`), Blender (`render_views.py`),
 > Godot (scatti in gioco), tutti prima del merge.
 
