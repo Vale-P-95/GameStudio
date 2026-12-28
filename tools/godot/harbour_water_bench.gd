@@ -11,7 +11,8 @@
 ## To film her walk instead, by day and at dusk:
 ##   godot --path . --resolution 1920x1080 --fixed-fps 60 --write-movie walk.avi \
 ##     res://tools/godot/harbour_water_bench.tscn -- <output folder> --film
-## tools/godot/harbour_water_bench.py does it all, before and after.
+## tools/godot/harbour_water_bench.py does it all, before and after. --quick only proves
+## that it gets to the end: its numbers say nothing.
 extends Node
 
 const WADE := preload("res://tools/godot/harbour_wade.gd")
@@ -22,8 +23,6 @@ const MAX_FLOATS := 4
 const LONGEST_WALK := 40.0
 const LEVEL := "res://src/levels/narrows_porto/narrows_porto.tscn"
 const GREY := preload("res://src/levels/narrows_porto/greybox.gdshader")
-const WARMUP := 40
-const FRAMES := 120
 const MB := 1048576.0
 const LIGHTS: Array[String] = ["narrows_noon", "narrows_dusk"]
 ## Eye and point looked at.
@@ -45,6 +44,10 @@ const CASES: Dictionary[String, Dictionary] = {
 	"con_un_barile": {},
 }
 
+## Frames let go before a measure, and frames measured.
+var warmup := 40
+var measured := 120
+
 var _port: Node3D
 var _sea: HarbourSea
 var _camera: Camera3D
@@ -55,9 +58,12 @@ func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	var folder := args[0] if args.size() > 0 else "user://harbour_water_bench"
 	DirAccess.make_dir_recursive_absolute(folder)
+	if "--quick" in args:
+		warmup = 2
+		measured = 4
 	_port = (load(LEVEL) as PackedScene).instantiate()
 	add_child(_port)
-	for i in WARMUP:
+	for i in warmup:
 		await get_tree().process_frame
 	# Falling into the deep brings her back to the shore: not in the middle of a measure.
 	_port.set_physics_process(false)
@@ -178,12 +184,12 @@ func _dry(root: Node, dry: bool) -> void:
 
 
 func _measure() -> Dictionary:
-	for i in WARMUP:
+	for i in warmup:
 		await get_tree().process_frame
 	var gpu: Array[float] = []
 	var frames: Array[float] = []
 	var last := Time.get_ticks_usec()
-	for i in FRAMES:
+	for i in measured:
 		await get_tree().process_frame
 		var now := Time.get_ticks_usec()
 		frames.append((now - last) / 1000.0)
