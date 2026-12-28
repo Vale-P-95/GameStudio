@@ -127,6 +127,12 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Luoghi con una funzione, letti da un elenco | inventata | in uso | banchi, soste, vedette e pesca si aggiungono a una terra senza codice nuovo | [scheda](#luoghi-con-una-funzione-letti-da-un-elenco) |
 | Testa da viste ravvicinate, quattro generatori a confronto | inventata | in uso | teste grandi il doppio e tre quarti veri portano lo scarto del profilo da 3,4 a 0,8 mm | [scheda](#testa-da-viste-ravvicinate) |
 | Atlante delle ciocche da curve | adattata | in prova | otto ciocche disegnate in Blender, colori presi dalla tavola, senza crediti | [scheda](#atlante-delle-ciocche-da-curve) |
+| Unione elastica di due teste generate | inventata | in uso | forma di Meshy e pelle di Tripo sulla stessa testa, scarto mediano 0,01 mm dalla forma | [scheda](#unione-elastica-di-due-teste-generate) |
+| Topologia MakeHuman adattata al volto | adattata | in uso | maglia pulita da 17.905 vertici, pronta per 52 espressioni | [scheda](#topologia-makehuman-adattata-al-volto) |
+| Capelli guidati dalla tavola | inventata | in uso | verso dei fili e volume letti dalle quattro viste, senza crediti | [scheda](#capelli-guidati-dalla-tavola) |
+| Confronto con ottica lunga | adattata | in uso | una camera a 68 cm stringeva il viso del 5-9%: era l'ottica, non il modello | [scheda](#confronto-con-ottica-lunga) |
+| QuadriFlow per la testa | trovata | scartata | provato sulla forma e scartato: per le espressioni servono anelli su occhi e bocca | [scheda](#topologia-makehuman-adattata-al-volto) |
+| DiffLocks (capelli da una foto) | trovata | scartata | licenza di un istituto di ricerca, da verificare prima di un uso commerciale | [scheda](#capelli-guidati-dalla-tavola) |
 | Confronto fra quattro modelli Higgsfield | trovata | in uso | si resta su Muse: quasi pari, un ottavo del costo | [scheda](#modelli-di-higgsfield-per-le-tavole) |
 | Musica dal filmato delle tavole | trovata | in uso | il filmato dà melodia e sviluppo; il solo testo è rimasto fermo | [scheda](#musica-dal-filmato-delle-tavole) |
 | Ucupaint | trovata | solo a mano | da codice il risultato è piatto | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
@@ -1363,7 +1369,7 @@ Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 | Rodin 2.5 | 38 | 2,3 mm | 2,1 mm | 2,4 mm | 4K | più lentiggini, testa più profonda dell'8%, segni scuri sulla fronte |
 | Hunyuan 3.1 | 22 | 3,4 mm | 3,9 mm | 1,0 mm | 4K | partito dalle viste vecchie: confronto non alla pari |
 
-- **Lezione (Valerio, 27/12/2026):** per i prossimi modelli si parte da Meshy per la forma e da Tripo per la pelle, nelle versioni più recenti e alla qualità massima, sempre da viste ravvicinate. L'unione delle due in Blender è in lavorazione.
+- **Lezione (Valerio, 27/12/2026):** per i prossimi modelli si parte da Meshy per la forma e da Tripo per la pelle, nelle versioni più recenti e alla qualità massima, sempre da viste ravvicinate. L'unione delle due è riuscita ([scheda](#unione-elastica-di-due-teste-generate)). Per i corpi vestiti vale l'inverso: **Meshy per la forma dei volti, Tripo per i corpi vestiti** (28/12/2026), perché Tripo rende più netti unghie, bracciale, stivali e fibbia. Anche la mano destra viene da Tripo.
 - **Limiti:** il contorno non dice nulla su occhi e pieghe, che si guardano nelle viste in creta. Una prova sola per generatore e un solo volto: su corpi, creature e oggetti la coppia non è ancora stata provata.
 - **Dove sta:** [confronto](../production/qa/evidence/wren-definitivo/testa-quattro-generatori.jpg), [prompt, job e viste](../assets/ai-generated/prompts/wren-presa-testa-2026-12-27.md).
 
@@ -1376,3 +1382,44 @@ Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 - **Misurato:** non misurato in gioco: le strisce non sono ancora montate sulla testa.
 - **Limiti:** i colori vengono dalla tavola del volto; se cambia, va rifatta.
 - **Dove sta:** `tools/blender/wren/capelli_atlante.py`.
+
+### Unione elastica di due teste generate
+- **Origine:** inventata
+- **Stato:** in uso
+- **Problema:** Meshy ha la forma migliore, Tripo la pelle migliore, ma le due teste non coincidono.
+- **Come funziona:** 478 punti del volto trovati sulle due teste danno la prima corrispondenza; una deformazione elastica in cinque giri porta Tripo su Meshy. Il colore si cuoce sulla testa finale; dalle normali di Tripo si prende solo il dettaglio sotto 2,5 mm.
+- **Come si usa:** passi 01-12 in `tools/blender/wren/testa/`.
+- **Misurato:** testa finale contro forma scolpita, cloud, 28/12/2026: mediana 0,01 mm, 99% entro 0,2 mm. Contro la testa solo Tripo la somiglianza con la tavola è pari (circa 1,5 mm di fronte), ma Tripo scava pieghe che invecchiano.
+- **Limiti:** orecchie, orli e bocca vanno trattati a parte. Provata su un volto solo.
+- **Dove sta:** [confronto](../production/qa/evidence/wren-definitivo/testa-meshy-tripo-contro-solo-tripo.jpg).
+
+### Topologia MakeHuman adattata al volto
+- **Origine:** adattata. Maglia base di MakeHuman e unità facciali ARKit, licenza CC0, prese dal pacchetto Python `anny` 0.6.2.
+- **Stato:** in uso
+- **Problema:** le teste generate hanno triangoli a caso: palpebre e labbra non si possono animare.
+- **Come funziona:** la maglia si stende sulla forma, con anelli concentrici attorno a occhi e bocca appoggiati sul bulbo e sulle labbra.
+- **Come si usa:** passi 05-07.
+- **Misurato:** 17.905 vertici, circa 10-13 texel per mm sul volto a 4K.
+- **Limiti:** le 52 espressioni non sono ancora trasferite. Instant Meshes è servito solo per le prove; QuadriFlow è stato provato e scartato.
+- **Dove sta:** `tools/blender/wren/testa/05_base_makehuman.py`, `06_avvolgi.py`.
+
+### Capelli guidati dalla tavola
+- **Origine:** inventata
+- **Stato:** in uso
+- **Problema:** strisce disposte con regole scritte a mano davano un altro taglio: poco volume, ciuffo dritto, rosa fuori posto, ciocche a corda.
+- **Come funziona:** le quattro viste della tavola si allineano alla testa; il tensore di struttura legge il verso dei fili, la sagoma dà lo spessore. Verso e volume finiscono su un guscio attorno alla testa; ogni striscia lo segue dalla radice e si ferma dove nella tavola i capelli finiscono.
+- **Come si usa:** passi 16-22; il secondo argomento di `22_capelli.py` è il seme.
+- **Misurato:** 69.346 triangoli; il guscio è coperto dalle viste al 94%. Costo in gioco non misurato.
+- **Limiti:** la vista di profilo della tavola non coincide in profondità con quella di fronte, quindi si allinea per punti estremi. Punte meno arricciate della tavola. Il contrasto dei fili è ancora nel materiale di Blender: va cotto nell'atlante prima di Godot.
+- **Scartato:** DiffLocks, che ricostruisce i capelli da una foto, non provato: la [licenza](https://difflocks.is.tue.mpg.de/license.html) è di un istituto di ricerca e va verificata.
+- **Dove sta:** [confronto](../production/qa/evidence/wren-definitivo/testa-e-capelli-tavola-e-modello.jpg).
+
+### Confronto con ottica lunga
+- **Origine:** adattata
+- **Stato:** in uso
+- **Problema:** il viso di Wren sembrava più stretto della tavola.
+- **Come funziona:** la tavola è disegnata senza prospettiva; una camera a 68 cm ingrandisce naso e bocca e fa rientrare guance e mandibola. Si confronta con camera ortografica o ad almeno 2 m con lo zoom.
+- **Come si usa:** `16_testa_calva.py`, poi `misura_larghezze.py`.
+- **Misurato:** mandibola su altezza occhi-mento: tavola 0,99, camera a 68 cm 0,91, ortografica 1,00. Zigomi 1,19, 1,13 e 1,22.
+- **Limiti:** i punti automatici sbagliano sulle palpebre scure: occhi e iride vanno misurati a mano su una griglia.
+- **Dove sta:** [misura](../production/qa/evidence/wren-definitivo/testa-larghezza-del-viso.jpg).

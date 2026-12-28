@@ -1,0 +1,18 @@
+# Testa di Wren: da Meshy e Tripo alla testa di gioco
+
+Gli script numerati si lanciano in ordine e si scambiano i file nella cartella di lavoro `/tmp/wren-testa/`. Quelli da 17 in poi vanno lanciati stando in quella cartella. Servono Blender 5.3 come modulo Python (`bpy`), `scipy` e `Pillow`; 10, 11, 13, 17, 20 e `misura_larghezze.py` chiedono anche `opencv` e `mediapipe`.
+
+| Passi | Cosa fanno |
+|---|---|
+| 01-04 | importano le due teste, portano Tripo sulla forma di Meshy, lisciano i solchi dei capelli |
+| 05-07 | adattano la topologia di MakeHuman (CC0) alla forma, con anelli su palpebre e labbra, e stendono le UV |
+| 08-12 | cuociono le mappe 4K e le ritoccano: spessore, orli, palpebra, lentiggini |
+| 13-15 | texture dell'occhio, angolo interno, montaggio con cornea e ciglia (`ciglia.py`) |
+| 16-19 | render della testa calva e allineamento delle quattro viste della tavola |
+| 20-22 | verso dei fili dalla tavola, volume dalle sagome, strisce dei capelli |
+| 23 | render di controllo con ottica lunga, come la tavola |
+
+`prova_solo_tripo.py` rimette la stessa testa sulla forma di Tripo; `misura_larghezze.py` confronta le proporzioni con la tavola.
+
+I file di lavoro pesanti (`.blend`, mappe 4K) stanno nei file del progetto, `wren/testa/lavoro/`, non qui.
+**Da sapere:** gli script sono nati uno alla volta e i percorsi sono stati unificati dopo. La catena intera non è ancora stata rilanciata da zero.
