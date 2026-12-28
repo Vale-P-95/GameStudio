@@ -16,6 +16,9 @@ Gli script numerati si lanciano in ordine dalla radice del repository e si scamb
 | 22 | fianco delle braghe: la chiazza liscia dove la tavola aveva la mano riceve la saia |
 | 23 | altezza: scala uniforme a 1,80 m di maglie, espressioni e ossa. Il fattore resta nell'armatura (`scala_corpo`) |
 | 24 | versioni per la distanza, `_l1` e `_l2`, sullo stesso scheletro |
+| 25 | tacco e suola degli scarponi seguono solo il piede |
+| 26 | quattro ossa per il movimento dei capelli, pesi solo verso le punte |
+| 27 | chiude i fianchi della maglia sotto la giacca e toglie il bordo nero all'orlo |
 | tavola_scheletro, tavola_scheletro_componi | tavola delle ossa ricavata dal modello, con la distanza di ogni giuntura dalla superficie |
 
 `colletto.py` costruisce colletto, camicia e lacci per il passo 05, sulle misure prese da `collo_misure.py` a testa montata.

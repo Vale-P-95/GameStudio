@@ -1,6 +1,6 @@
 # Wren: modello, animazioni, armi
 
-Stato al 28/12/2026, ore 7 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
+Stato al 28/12/2026, ore 12 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
 - Wren nuovo in 3D (D-066), volto e capelli rifiniti, salto, capriola e frenata da movimento catturato, piedi a terra.
@@ -18,6 +18,9 @@ Stato al 28/12/2026, ore 7 (Italia). Le PR in corso cambiano in fretta: prima di
   - Materiali del volto: quattro versioni provate in Godot sul PC, [numeri e scelta](../TECNICHE.md#human-shaders-sul-volto-di-wren). [Tavola riassuntiva](../../production/qa/evidence/wren-definitivo/riepilogo-notte.jpg) con i difetti rimasti.
   - Quarto giro (28/12): occhi, sopracciglia e lentiggini rifatti sulle misure della tavola; ascelle, borsa, mani a riposo e fianco delle braghe corretti; [tavola dello scheletro](../../production/qa/evidence/wren-definitivo/scheletro-180.jpg); versioni per la distanza da 118 mila e 25 mila triangoli ([come](../TECNICHE.md#versioni-per-la-distanza-con-le-espressioni)).
   - **Altezza 1,80 m** (suola compresa, senza capelli; 1,83 con). Scala uniforme: le proporzioni sono identiche al millesimo. La spada segue la mano: da 95 a 100,6 cm.
+  - Versioni leggere [misurate sul PC](../TECNICHE.md#versioni-per-la-distanza-con-le-espressioni): 7,5 ms in primo piano, 0,9 a distanza di gioco.
+  - **Camminata** da movimento catturato, con giacca, borsa e capelli che seguono ([come](../TECNICHE.md#camminata-dal-movimento-catturato)); [provata su scale e rampe](../../prototypes/wren-passo/README.md). In attesa del parere di Valerio.
+  - Modello e texture definitivi nei file del progetto, `wren/corpo/definitivo/`.
 
 ## Decisioni e perché
 - 28/12: Wren passa da 1,70 a 1,80 m, prima delle animazioni e insieme alle stanze.
@@ -34,7 +37,7 @@ Stato al 28/12/2026, ore 7 (Italia). Le PR in corso cambiano in fretta: prima di
 - Lancia e balestra guardate solo a occhio con il vestito 1.
 
 ## Prossimo passo
-Wren realistico: misure sul PC delle versioni leggere, poi la sola camminata da movimento catturato e il suo video.
+Wren realistico: parere di Valerio sulla camminata, poi le altre animazioni. Da rifinire: capelli scuri a distanza, bordo del colletto.
 
 Decidere se le PR 563 e 580 vanno unite o chiuse.
 

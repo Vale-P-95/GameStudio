@@ -1553,20 +1553,53 @@ Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 
 ### Strisce dei capelli ritagliate sul dipinto
 - **Origine:** pratica comune, script nostro
-- **Stato:** in prova, tempi sul PC da misurare
+- **Stato:** in prova, non nel gioco
 - **Problema:** il 58% dell'area delle strisce era trasparente, e la scheda video la calcolava lo stesso.
 - **Come funziona:** ogni anello di vertici si stringe fino al bordo del dipinto, con 14 pixel di margine per le mipmap. Posizione e UV scorrono insieme, quindi l'immagine non cambia.
-- **Misurato:** area da 14.710 a 10.352 cm² (−30%).
+- **Misurato:** area da 14.710 a 10.352 cm² (−30%). Sul PC (GTX 1660 SUPER, 1920x1080, mediana di due corse, Wren intero): primo piano da 9,1 a 7,5 ms, dialogo da 4,0 a 3,55; a distanza di gioco nessuna differenza.
 - **Provato e scartato:** togliere le ciocche mai visibili. Da 60 direzioni solo 43 su 3.104 coprono meno di 20 pixel: non conviene.
 - **Dove sta:** `tools/blender/wren/testa/41_capelli_stretti.py`.
 
 ### Versioni per la distanza con le espressioni
 - **Origine:** inventata
-- **Stato:** in prova, tempi sul PC da misurare
+- **Stato:** in prova, non nel gioco
 - **Come funziona:** Blender riduce ogni pezzo e interpola pesi e UV; le espressioni si riportano dal pezzo intero con le coordinate dentro il triangolo più vicino. I capelli perdono anelli, poi ciocche, e quelle rimaste si allargano.
 - **Misurato:** 267.829 triangoli da vicino, 117.852 dalla distanza di gioco, 25.096 da lontano. A 3,4 m le due immagini differiscono in media di 0,56 su 255 (rendering in Cycles, rumore compreso).
+- **Sul PC** (GTX 1660 SUPER, 1920x1080, mediana di due corse, scena vuota di 0,36 ms compresa):
+
+| Distanza | Intera | Media | Leggera |
+|---|---|---|---|
+| Primo piano | 7,5 ms | | |
+| Dialogo | 3,55 | 2,65 | |
+| Gioco | 1,10 | 0,91 | |
+| Lontano | 0,61 | 0,54 | 0,48 |
+
+- **Memoria:** 652 MiB con le tre versioni caricate (95 di mesh, 426 di texture; la scena vuota ne usa 204). Senza armi né ambiente.
 - **Lezione:** Blender crea le espressioni nuove già accese: senza azzerarle il volto è deformato.
 - **Dove sta:** `tools/blender/wren/corpo/24_lod.py`.
+
+### Camminata dal movimento catturato
+- **Origine:** pratica comune, script nostro; cattura CMU 39_04 ([credito](third-party/art-assets.md))
+- **Stato:** in prova, in attesa del parere di Valerio
+- **Problema:** una cattura portata così com'è non si ripete senza scatto, il piede scivola e la punta entra nel terreno, perché attore e personaggio hanno gambe e scarpe diverse.
+- **Come funziona:** ogni segnale della cattura diventa una somma di poche onde, quindi il ciclo si chiude da sé e si ricampiona a 60 fotogrammi. Il piede si ricostruisce sulla suola vera dello scarpone: tallone, pianta, giuntura, punta, alla velocità del terreno. Il bacino descrive un arco sopra la gamba d'appoggio, la gamba si chiude con due ossa. Giacca, borsa, pendenti, capelli e polsi arrivano in ritardo, come molle.
+- **Misurato:** ciclo di 1,067 s, 1,36 m/s, falcata 1,45 m. In appoggio il piede scivola meno di 0,8 mm a fotogramma, tranne il primo contatto; la suola non scende sotto −1 mm.
+- **Scartate:** circa 50 catture (passo irregolare, braccia diverse fra loro, curva). 100STYLE Neutral è lenta, 0,77 m/s, e curva.
+- **Dove sta:** `tools/blender/wren/anima/`, con le correzioni a mano in `REGOLE`.
+
+### Capelli mossi da quattro ossa
+- **Origine:** pratica comune, script nostro
+- **Stato:** in prova
+- **Come funziona:** quattro ossa figlie della testa (avanti, dietro, ai lati) prendono peso solo verso le punte; le radici restano ferme sul cranio.
+- **Dove sta:** `tools/blender/wren/corpo/26_capelli_ossa.py`.
+
+### Guardia degli scarponi
+- **Origine:** inventata, si appoggia ai piedi a terra già in uso
+- **Stato:** in prova, non nel gioco
+- **Problema:** su scale e rampe i piedi a terra lasciavano entrare la punta fino a 7 cm.
+- **Come funziona:** dopo i piedi a terra controlla cinque punti della suola per tutta la larghezza. La punta si piega verso l'alto, la caviglia sale per il resto, con una velocità massima per non scattare.
+- **Misurato:** piano e rampe da 0 a 1,8 mm; scale al massimo 26 mm per un fotogramma sullo spigolo, 3% dei fotogrammi oltre 5 mm in discesa. Costo non misurato: 30 raggi a fotogramma.
+- **Dove sta:** `prototypes/wren-passo/`.
 
 ### Human Shaders sul volto di Wren
 - **Origine:** adattata da [Human Shaders](https://github.com/matmadness/humanshaders) di MatMADNESS, licenza MIT
