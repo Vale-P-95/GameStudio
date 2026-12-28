@@ -66,6 +66,20 @@ class Giro(unittest.TestCase):
         self.assertEqual(riscritto.read_text(), "due")
         self.assertIn(giro_misure.RISCRITTO, self.git("status", "--porcelain"))
 
+    def test_in_una_copia_parziale_arrivano_i_file_delle_misure(self):
+        for nome in ("tools/godot/misura.tscn", "altro/b.txt"):
+            (self.copia / nome).parent.mkdir(parents=True, exist_ok=True)
+            (self.copia / nome).write_text("x")
+        self.git("add", ".")
+        self.git("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "due")
+        self.git("sparse-checkout", "set", "--no-cone", "/a.gd")
+        elenco = self.copia.parent / "percorsi.txt"
+        elenco.write_text("# nota\n/tools/godot/\n")
+        giro_misure.completa(self.copia, elenco)
+        self.assertTrue((self.copia / "a.gd").exists())
+        self.assertTrue((self.copia / "tools/godot/misura.tscn").exists())
+        self.assertFalse((self.copia / "altro/b.txt").exists())
+
     def test_libera_solo_le_importazioni_che_nessuno_nomina(self):
         cache = self.copia / ".godot" / "imported"
         cache.mkdir(parents=True)

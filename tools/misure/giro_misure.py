@@ -45,8 +45,8 @@ class Fermo(Exception):
     """Non si può misurare: il messaggio dice perché e che cosa fare."""
 
 
-def git(copia, *parole):
-    fatto = subprocess.run(["git", "-C", str(copia), *parole], capture_output=True, text=True, encoding="utf-8")
+def git(copia, *parole, dentro=None):
+    fatto = subprocess.run(["git", "-C", str(copia), *parole], capture_output=True, text=True, encoding="utf-8", input=dentro)
     if fatto.returncode:
         raise Fermo(f"git {' '.join(parole)}: {fatto.stderr.strip()[-400:]}")
     return fatto.stdout
@@ -56,6 +56,19 @@ def lavoro_di_altri(stato):
     """I file cambiati che non sono generati da Godot, da `git status --porcelain`."""
     righe = [riga[3:].strip('"') for riga in stato.splitlines() if riga and not riga.startswith("??")]
     return [nome for nome in righe if not nome.endswith(GENERATI)]
+
+
+def completa(copia, elenco=QUI / "percorsi.txt"):
+    """In una copia parziale fa comparire i file che servono alle misure. Non ne toglie."""
+    letto = subprocess.run(["git", "-C", str(copia), "config", "core.sparseCheckout"], capture_output=True, text=True, check=False)
+    if letto.stdout.strip() != "true":
+        return
+    presenti = set(git(copia, "sparse-checkout", "list").splitlines())
+    servono = [riga for riga in elenco.read_text(encoding="utf-8").splitlines() if riga and not riga.startswith("#")]
+    mancano = [riga for riga in servono if riga not in presenti]
+    if mancano:
+        print(f"Aggiungo alla copia {len(mancano)} percorsi che servono alle misure.", flush=True)
+        git(copia, "sparse-checkout", "add", "--stdin", dentro="\n".join(mancano) + "\n")
 
 
 def spazio_che_serve(voci, esiti, driver):
@@ -256,6 +269,7 @@ def giro(voci, copia, godot, uscita, da_capo=False, pausa=(PAUSA_MINIMA, PAUSA_M
     if coperto:
         git(copia, "update-index", "--assume-unchanged", RISCRITTO)
     try:
+        completa(copia)
         tutte(voci, esiti, copia, godot, uscita, pausa)
         rimetti(prima, copia, godot, uscita)
     finally:
