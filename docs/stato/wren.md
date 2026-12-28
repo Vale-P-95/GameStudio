@@ -13,7 +13,7 @@ Stato al 28/12/2026, ore 7 (Italia). Le PR in corso cambiano in fretta: prima di
   - Corpo: generato con Meshy e Tripo, scelto Tripo. [Confronto](../../production/qa/evidence/wren-definitivo/corpo-meshy-e-tripo.jpg). Basi nei file del progetto, `wren/corpo/`.
   - Mano destra: quattro viste approvate e modello Tripo. [Confronto](../../production/qa/evidence/wren-definitivo/mano-viste-e-modello.jpg). Base in `wren/mano/`.
   - Secondo giro (28/12): pelle, occhi, narici, orecchie, sopracciglia e barba verso la tavola; colletto, camicia e lacci modellati; fianco della giacca corretto; [impugnatura della spada](../TECNICHE.md#impugnatura-per-contatto).
-  - Terzo giro, solo testa (28/12): pieghe delle orecchie, lentiggini, rossore, pori e barba, capelli rifatti e bordi sfumati in Godot (costo da misurare sul PC).
+  - Terzo giro, solo testa (28/12): pieghe delle orecchie, lentiggini, rossore, pori e barba, capelli rifatti e bordi sfumati in Godot ([costo misurato](../TECNICHE.md#riga-e-rosa-dei-capelli-guidate): Wren intero 1,2 ms a distanza di gioco, 8,5 in primo piano, 421 MiB).
   - Personaggio montato: testa, mani, abiti separati, superfici 4K, 52 espressioni e scheletro da 98 ossa. [Script](../../tools/blender/wren/corpo/README.md), file in `wren/corpo/lavoro/`. Non è nel gioco.
   - Materiali del volto: quattro versioni provate in Godot sul PC, [numeri e scelta](../TECNICHE.md#human-shaders-sul-volto-di-wren). [Tavola riassuntiva](../../production/qa/evidence/wren-definitivo/riepilogo-notte.jpg) con i difetti rimasti.
 

@@ -28,6 +28,21 @@ func _ready() -> void:
 	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
 	_testa = (load("res://testa/wren_testa.glb") as PackedScene).instantiate()
 	add_child(_testa)
+	_scena()
+	_materiali()
+	var arg := OS.get_cmdline_user_args()
+	var modo: String = arg[0] if arg.size() else "foto"
+	if modo.begins_with("foto"):
+		await _foto(modo.get_slice("=", 1).split(",") if "=" in modo else PackedStringArray())
+	elif modo == "misura":
+		await _misura()
+	elif modo == "video":
+		await _video()
+	get_tree().quit()
+
+
+## Camera, luci e cielo, uguali per tutte le prove.
+func _scena() -> void:
 	add_child(_camera)
 	for l: DirectionalLight3D in [_sole, _riempi]:
 		add_child(l)
@@ -53,16 +68,6 @@ func _ready() -> void:
 	_ambiente.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	_ambiente.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	_ambiente.tonemap_mode = Environment.TONE_MAPPER_AGX
-	_materiali()
-	var arg := OS.get_cmdline_user_args()
-	var modo: String = arg[0] if arg.size() else "foto"
-	if modo.begins_with("foto"):
-		await _foto(modo.get_slice("=", 1).split(",") if "=" in modo else PackedStringArray())
-	elif modo == "misura":
-		await _misura()
-	elif modo == "video":
-		await _video()
-	get_tree().quit()
 
 
 func _std(colore: Color, ruv: float, spec := 0.5) -> StandardMaterial3D:

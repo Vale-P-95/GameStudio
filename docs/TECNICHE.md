@@ -1488,7 +1488,16 @@ Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 - **Come funziona:** la rosa si sposta di 66 mm verso la nuca, e davanti il verso si apre ai due lati di una riga morbida. L'onda ha passo 46-66 mm e ampiezza 3-7 mm, con direzioni che variano fra ciocche vicine. I fili che escono troppo dal profilo della tavola si scartano.
 - **Provato e scartato:** onda di 38-50 mm con ampiezza fino a 8,5 mm: capelli ricci, non mossi.
 - **Pelle sotto i capelli:** si scurisce con la maschera del cuoio, altrimenti la riga sembra calva.
-- **Bordi in Godot:** il taglio netto dell'alfa con antialias 2x lasciava i fili seghettati al sole. Con `depth_prepass_alpha` la parte piena scrive la profondità e i bordi si sfumano. Il costo sulla scheda video non è ancora misurato.
+- **Bordi in Godot:** il taglio netto dell'alfa con antialias 2x lasciava i fili seghettati al sole. Con `depth_prepass_alpha` la parte piena scrive la profondità e i bordi si sfumano.
+- **Costo sul PC** (GTX 1660 SUPER, 1920x1080, Wren intero da 279.440 triangoli, senza armi né ambiente, due lanci; scena vuota 0,35 ms):
+
+| Distanza | Scena intera | Solo capelli sfumati | Solo capelli a taglio netto |
+|---|---|---|---|
+| Primo piano (0,62 m) | 8,8-9,0 ms | 5,2 ms | 1,9 ms |
+| Gioco (3,2 m) | 1,6 ms | 0,2-0,25 ms | 0,15-0,17 ms |
+
+- **Memoria video di Wren intero:** 421 MiB; le texture dei capelli ne occupano 27, la loro mesh è contata con il corpo.
+- **Lezione:** i bordi sfumati da vicino costano 3,3 ms in più del taglio netto. Vanno tenuti solo dove si vedono.
 - **Misurato:** 86.930 triangoli, prima 97.610.
 - **Dove sta:** `tools/blender/wren/testa/24_capelli_rifiniti.py`.
 
