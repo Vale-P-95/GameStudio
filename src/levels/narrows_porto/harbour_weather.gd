@@ -4,6 +4,12 @@
 class_name HarbourWeather
 extends Node
 
+## The air in the thickest mist: it glows by itself, evenly, and hides the sky instead of taking its
+## colour.
+const MISTY: Dictionary[StringName, float] = {
+	&"fog_light_energy": 1.0, &"fog_aerial_perspective": 0.0, &"fog_sun_scatter": 0.0
+}
+
 ## What is left of the sun under a closed sky, and how much stronger the light of the sky is there.
 @export_range(0.0, 1.0) var sun_left := 0.12
 @export_range(1.0, 5.0) var sky_gain := 2.7
@@ -26,8 +32,8 @@ var mist := 0.0:
 	set(value):
 		mist = clampf(value, 0.0, 1.0)
 
-## The glow of the sun in the clear air of the harbour.
-var _scatter := NAN
+## What the mist changes in the air and the clock may not say again: as it is when the air is clear.
+var _clear := {}
 
 @onready var _clock := get_node_or_null("../DayNightCycle") as DayNightCycle
 
@@ -40,9 +46,11 @@ func _ready() -> void:
 func _dress() -> void:
 	var port := get_parent() as NarrowsPorto
 	var environment := port.environment
-	if is_nan(_scatter):
-		_scatter = environment.fog_sun_scatter
-	environment.fog_sun_scatter = _scatter * (1.0 - mist)
+	if _clear.is_empty():
+		for title: StringName in MISTY:
+			_clear[title] = environment.get(title)
+	for title: StringName in MISTY:
+		environment.set(title, lerpf(_clear[title], MISTY[title], mist))
 	var paint := environment.sky.sky_material as ShaderMaterial
 	var grey := maxf(overcast, mist)
 	paint.set_shader_parameter(&"stratus", overcast)
@@ -69,7 +77,5 @@ func _dress() -> void:
 	if mist > 0.0:
 		var veil := environment.fog_light_color.lerp(mist_colour, mist * day)
 		environment.fog_light_color = veil
-		environment.fog_light_energy = lerpf(environment.fog_light_energy, 1.0, mist)
-		environment.fog_aerial_perspective *= 1.0 - mist
 		environment.fog_density = lerpf(environment.fog_density, mist_density, mist)
 		paint.set_shader_parameter(&"mist_color", veil)

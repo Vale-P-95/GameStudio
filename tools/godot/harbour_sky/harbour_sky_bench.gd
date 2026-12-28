@@ -2,9 +2,11 @@
 ## scene: today's, before anything changes, so that every later step has its number to beat.
 ##
 ## Usage (windowed, Forward+, vsync off):
-##   godot --path . --rendering-method forward_plus --resolution 2560x1440 --disable-vsync \
-##     res://tools/godot/harbour_sky/harbour_sky_bench.tscn -- <output folder>
-## 2560x1440 is the screen the game is judged on; the same with 1920x1080 is a second number.
+##   godot --path . --rendering-method forward_plus \
+##     res://tools/godot/harbour_sky/harbour_sky_bench.tscn -- <output folder> --size=2560x1440
+## The size is that of the screen, drawn whole: scale, automatic graphics and v-sync saved by the
+## player are set aside for the run. It stops with exit code 1, writing nothing, if the picture is
+## not that large; it ends with 0 once harbour_sky_bench.json is written.
 ## Every view is measured in every weather, then without one of its parts: the difference is what
 ## the part costs. Writes harbour_sky_bench.json and a picture of every view in every weather.
 ## With --prova it only checks that every step runs, in a few frames: its numbers mean nothing.
@@ -42,17 +44,25 @@ func _ready() -> void:
 		return
 	var args := OS.get_cmdline_user_args()
 	trial = "--prova" in args
-	await run(args[0] if args.size() > 0 else "user://harbour_sky_bench")
-	get_tree().quit()
+	var size := _asked_size(args)
+	_whole_picture(size)
+	var folder := args[0] if args.size() > 0 else "user://harbour_sky_bench"
+	var results := await run(folder, size)
+	get_tree().quit(1 if results.is_empty() else 0)
 
 
-## Measures everything, writes it in `folder` and returns it.
-func run(folder: String) -> Dictionary:
+## Measures everything, writes it in `folder` and returns it: nothing if the picture is not of
+## `size`, when one is asked for.
+func run(folder: String, size := Vector2i.ZERO) -> Dictionary:
 	DirAccess.make_dir_recursive_absolute(folder)
 	_port = (load(LEVEL) as PackedScene).instantiate()
 	add_child(_port)
-	for i in WARMUP:
+	for i in warmup:
 		await get_tree().physics_frame
+	# The first launch of the game asks for the presets, pausing it and covering the view.
+	for asked: Node in get_tree().root.find_children("*", "PresetScreen", true, false):
+		asked.queue_free()
+	get_tree().paused = false
 	_port.set_physics_process(false)
 	(_port.get_node("Overlay") as CanvasLayer).visible = false
 	_camera = Camera3D.new()
@@ -62,9 +72,19 @@ func run(folder: String) -> Dictionary:
 	_screen = get_viewport().get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(_screen, true)
 	_player().process_mode = Node.PROCESS_MODE_DISABLED
+	if size != Vector2i.ZERO:
+		_whole_picture(size)
+		for i in 3:
+			await get_tree().process_frame
+		var drawn := get_viewport().get_texture().get_image().get_size()
+		var scale := get_viewport().scaling_3d_scale
+		if drawn != size or scale != 1.0:
+			push_error("Asked for %s, drawn %s at %.2f" % [size, drawn, scale])
+			return {}
 	var results := {
 		"gpu": RenderingServer.get_video_adapter_name(),
-		"resolution": str(get_viewport().get_texture().get_size()),
+		"driver": " ".join(OS.get_video_adapter_driver_info()),
+		"picture": _picture() if size != Vector2i.ZERO else "",
 		"views": {},
 	}
 	for title: String in PLACES:

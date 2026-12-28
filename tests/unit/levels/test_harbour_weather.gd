@@ -1,0 +1,70 @@
+extends GdUnitTestSuite
+## The grey weather of the new harbour: it takes the sun away and gives back light from the whole
+## sky, and leaves everything as it was when it goes.
+
+const HARBOUR := "res://src/levels/narrows_porto/narrows_porto.tscn"
+
+var _port: NarrowsPorto
+var _weather: HarbourWeather
+var _clock: DayNightCycle
+
+
+func before_test() -> void:
+	_port = auto_free((load(HARBOUR) as PackedScene).instantiate())
+	add_child(_port)
+	_weather = _port.get_node("Weather") as HarbourWeather
+	_clock = _port.get_node("DayNightCycle") as DayNightCycle
+	_clock.set_process(false)
+	_clock.time_of_day = 13.0
+
+
+func test_an_overcast_noon_has_no_sun_to_speak_of_and_more_light_from_the_sky() -> void:
+	_clock.apply()
+	var sun := _port.sun.light_energy
+	var ambient := _port.environment.ambient_light_energy
+	_weather.overcast = 1.0
+	_clock.apply()
+	assert_float(_port.sun.light_energy).is_less(sun * 0.2)
+	assert_float(_port.environment.ambient_light_energy).is_greater(ambient * 1.5)
+	assert_float(_sky(&"stratus")).is_equal(1.0)
+
+
+func test_the_mist_thickens_the_air_and_veils_the_sky() -> void:
+	_weather.mist = 1.0
+	_clock.apply()
+	assert_float(_port.environment.fog_density).is_equal_approx(_weather.mist_density, 0.0001)
+	assert_float(_sky(&"mist_veil")).is_equal(1.0)
+
+
+func test_when_it_clears_everything_is_as_before() -> void:
+	_clock.apply()
+	var before := _light()
+	_weather.overcast = 1.0
+	_weather.mist = 1.0
+	_clock.apply()
+	_weather.overcast = 0.0
+	_weather.mist = 0.0
+	_clock.apply()
+	assert_array(_light()).is_equal(before)
+
+
+func _light() -> Array:
+	var air := _port.environment
+	return [
+		_port.sun.light_energy,
+		air.ambient_light_energy,
+		air.ambient_light_color,
+		air.fog_light_color,
+		air.fog_light_energy,
+		air.fog_density,
+		air.fog_sun_scatter,
+		air.fog_aerial_perspective,
+		_sky(&"cloud_coverage"),
+		_sky(&"sky_top_color"),
+		_sky(&"stratus"),
+		_sky(&"mist_veil"),
+	]
+
+
+func _sky(title: StringName) -> Variant:
+	return (_port.environment.sky.sky_material as ShaderMaterial).get_shader_parameter(title)

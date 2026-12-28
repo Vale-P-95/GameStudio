@@ -1,17 +1,21 @@
 ## What the sea of the new harbour costs on the real GPU, with Wren and her weapons in the scene.
 ##
 ## Usage (windowed, Forward+, vsync off):
-##   godot --path . --rendering-method forward_plus --resolution 1920x1080 --disable-vsync \
-##     res://tools/godot/harbour_water_bench.tscn -- <output folder> [--brief]
+##   godot --path . --rendering-method forward_plus \
+##     res://tools/godot/harbour_water_bench.tscn -- <output folder> --size=2560x1440 [--brief]
+## The size is that of the screen, drawn whole: a saved lower scale, the automatic graphics and
+## v-sync are set aside for the run, and it stops with an error if the picture is not that large.
 ## Every view is measured with the sea hidden, whole, and whole but for one of its parts: the
 ## difference is what the sea, or the part, costs. Then Wren walks through the water. Takes about
 ## three minutes. Writes harbour_water_bench.json and a picture of every view. --brief leaves the
 ## parts out: it also runs with an older sea that does not have them, to compare before and after.
 ##
 ## To film her walk instead, by day and at dusk:
-##   godot --path . --resolution 1920x1080 --fixed-fps 60 --write-movie walk.avi \
-##     res://tools/godot/harbour_water_bench.tscn -- <output folder> --film
-## tools/godot/harbour_water_bench.py does it all, before and after.
+##   godot --path . --fixed-fps 60 --write-movie walk.avi \
+##     res://tools/godot/harbour_water_bench.tscn -- <output folder> --size=2560x1440 --film
+## A film is as large as the window of the project: the size goes in an override.cfg as well.
+## tools/godot/harbour_water_bench.py does it all, before and after. --quick only proves
+## that it gets to the end: its numbers say nothing.
 extends Node
 
 const WADE := preload("res://tools/godot/harbour_wade.gd")
@@ -22,8 +26,6 @@ const MAX_FLOATS := 4
 const LONGEST_WALK := 40.0
 const LEVEL := "res://src/levels/narrows_porto/narrows_porto.tscn"
 const GREY := preload("res://src/levels/narrows_porto/greybox.gdshader")
-const WARMUP := 40
-const FRAMES := 120
 const MB := 1048576.0
 const LIGHTS: Array[String] = ["narrows_noon", "narrows_dusk"]
 ## Eye and point looked at.
@@ -45,6 +47,10 @@ const CASES: Dictionary[String, Dictionary] = {
 	"con_un_barile": {},
 }
 
+## Frames let go before a measure, and frames measured.
+var warmup := 40
+var measured := 120
+
 var _port: Node3D
 var _sea: HarbourSea
 var _camera: Camera3D
@@ -55,13 +61,22 @@ func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	var folder := args[0] if args.size() > 0 else "user://harbour_water_bench"
 	DirAccess.make_dir_recursive_absolute(folder)
+	if "--quick" in args:
+		warmup = 2
+		measured = 4
+	var size := _asked_size(args)
+	_whole_picture(size)
 	_port = (load(LEVEL) as PackedScene).instantiate()
 	add_child(_port)
-	for i in WARMUP:
+	(_port.get_node("Overlay") as CanvasLayer).visible = false
+	for i in warmup:
 		await get_tree().process_frame
+	# The first launch of the game asks for the presets, pausing it and covering the view.
+	for asked: Node in get_tree().root.find_children("*", "PresetScreen", true, false):
+		asked.queue_free()
+	get_tree().paused = false
 	# Falling into the deep brings her back to the shore: not in the middle of a measure.
 	_port.set_physics_process(false)
-	(_port.get_node("Overlay") as CanvasLayer).visible = false
 	_sea = _port.get_node("Sea") as HarbourSea
 	_camera = Camera3D.new()
 	_camera.fov = 55.0
@@ -69,6 +84,16 @@ func _ready() -> void:
 	_camera.make_current()
 	_screen = get_viewport().get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(_screen, true)
+	_whole_picture(size)
+	for i in 3:
+		await get_tree().process_frame
+	var drawn := get_viewport().get_texture().get_image().get_size()
+	if drawn != size or get_viewport().scaling_3d_scale != 1.0:
+		push_error(
+			"Asked for %s, drawn %s at %.2f" % [size, drawn, get_viewport().scaling_3d_scale]
+		)
+		get_tree().quit(1)
+		return
 	if "--film" in args:
 		for light in LIGHTS:
 			_port.call("show_light", light)
@@ -78,10 +103,42 @@ func _ready() -> void:
 	get_tree().quit()
 
 
+func _asked_size(args: PackedStringArray) -> Vector2i:
+	for arg in args:
+		if arg.begins_with("--size="):
+			var sides := arg.trim_prefix("--size=").split_floats("x")
+			return Vector2i(int(sides[0]), int(sides[1]))
+	return DisplayServer.screen_get_size()
+
+
+## The best picture, drawn at the size of the window, whatever the player has saved. Nothing of
+## this is saved.
+func _whole_picture(size: Vector2i) -> void:
+	var graphics := GameSession.graphics
+	graphics.auto = false
+	graphics.quality = GraphicsSettings.Quality.HIGH
+	graphics.render_scale = 0
+	graphics.upscaler = GraphicsSettings.Upscaler.SHARP
+	graphics.antialiasing = 1
+	graphics.apply_picture(get_viewport(), _port)
+	if Engine.get_write_movie_path() != "":
+		return
+	Engine.max_fps = 0
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	var window := get_window()
+	window.mode = Window.MODE_WINDOWED
+	window.borderless = true
+	for i in DisplayServer.get_screen_count():
+		if DisplayServer.screen_get_size(i) == size:
+			window.current_screen = i
+	window.size = size
+	window.position = DisplayServer.screen_get_position(window.current_screen)
+
+
 func _measure_all(folder: String, brief: bool) -> void:
 	var results := {
 		"gpu": RenderingServer.get_video_adapter_name(),
-		"resolution": str(get_viewport().get_texture().get_size()),
+		"picture": _picture(),
 		"views": {},
 		"walk": {},
 	}
@@ -108,6 +165,23 @@ func _measure_all(folder: String, brief: bool) -> void:
 	file.close()
 
 
+## What the numbers stand for: size on screen, share of it drawn, quality.
+func _picture() -> String:
+	var drawn := get_viewport().get_texture().get_image().get_size()
+	var graphics := GameSession.graphics
+	return (
+		"%d x %d, scala 3D %d%%, qualita' %s, MSAA %dx, v-sync %s"
+		% [
+			drawn.x,
+			drawn.y,
+			roundi(get_viewport().scaling_3d_scale * 100.0),
+			GraphicsSettings.Quality.keys()[graphics.effective_quality()],
+			1 << get_viewport().msaa_3d,
+			DisplayServer.window_get_vsync_mode() != DisplayServer.VSYNC_DISABLED
+		]
+	)
+
+
 func _player() -> Player:
 	return _port.get("player") as Player
 
@@ -125,8 +199,9 @@ func _walk(close: bool) -> Dictionary:
 	var last := Time.get_ticks_usec()
 	var start := Engine.get_physics_frames()
 	var longest := int(LONGEST_WALK * Engine.physics_ticks_per_second)
+	# By ticks and not by frames, or a slow machine would have her miss the corners.
+	get_tree().physics_frame.connect(wade.step)
 	while not wade.is_over() and Engine.get_physics_frames() - start < longest:
-		wade.step()
 		var at := wren.get_global_transform_interpolated().origin
 		_camera.look_at_from_position(at + beside, at + aim)
 		await get_tree().process_frame
@@ -134,6 +209,7 @@ func _walk(close: bool) -> Dictionary:
 		frames.append((now - last) / 1000.0)
 		last = now
 		gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(_screen))
+	get_tree().physics_frame.disconnect(wade.step)
 	wren.input.move = Vector2.ZERO
 	var found := _said(gpu, frames)
 	found["arrived"] = wade.is_over()
@@ -161,6 +237,7 @@ func _measure_case(case: String) -> Dictionary:
 	var found := await _measure()
 	if case == "senza_bagnato":
 		_dry(sea.get_parent(), false)
+	sea.set_process(true)
 	paint.set_shader_parameter(&"float_count", 0)
 	for title: String in before:
 		paint.set_shader_parameter(title, before[title])
@@ -178,12 +255,12 @@ func _dry(root: Node, dry: bool) -> void:
 
 
 func _measure() -> Dictionary:
-	for i in WARMUP:
+	for i in warmup:
 		await get_tree().process_frame
 	var gpu: Array[float] = []
 	var frames: Array[float] = []
 	var last := Time.get_ticks_usec()
-	for i in FRAMES:
+	for i in measured:
 		await get_tree().process_frame
 		var now := Time.get_ticks_usec()
 		frames.append((now - last) / 1000.0)
