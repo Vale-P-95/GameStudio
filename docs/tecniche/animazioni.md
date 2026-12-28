@@ -1,0 +1,228 @@
+# Animazioni e contatto dei piedi
+
+Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una scheda: [modello](../TECNICHE.md#modello-di-scheda).
+
+### Turni d'attacco e caratteri di gruppo
+- **Che cosa fa:** Le creature in gruppo si danno il turno per attaccare, ognuna con il suo carattere.
+- **Stato:** in gioco. (PR 765). Oggi si vede solo se due creature combattono insieme: le nidiate non ci sono ancora.
+- **Dove sta:** `src/gameplay/creatures/group/`, [scontri-di-gruppo.md](../../design/mechanics/scontri-di-gruppo.md).
+- **Costo:** non misurato.
+- **Fonte:** adattata.
+- **Immagine:** [prima e dopo](../../production/qa/evidence/scontri-di-gruppo/2026-12-25-prima-dopo.jpg)
+- **Esito in breve:** scontri con più creature leggibili, senza file d'attesa
+- **Problema:** ogni creatura attaccava per conto suo; con tre insieme i colpi si sovrapponevano e i corpi si attraversavano.
+- **Come funziona:** chi vuole attaccare chiede il turno con un punteggio (inquadrata, vicina, appena colpita, attesa, fortuna). Le altre girano, vanno alle spalle, entrano e scappano, minacciano od osservano, secondo il carattere scritto nella loro scheda.
+- **Come si usa:** `group_temper` nella scheda della creatura, numeri comuni in `src/resources/creatures/group_rules.tres`.
+- **Misurato:** cloud, hodag, kappa e mapinguari per 40 s con `tools/godot/group_fight.tscn`: due o più attacchi insieme dal 17% del tempo a mai; attacchi da 30 a 14; chi non attacca si muove il 63% del tempo invece del 45%.
+- **Limiti:** le creature non trovano la strada attorno a muri e burroni: se si bloccano, tornano indietro.
+
+### Coppia di attrezzi con due metà diverse
+- **Che cosa fa:** Un attrezzo composto da due pezzi diversi, uno per mano.
+- **Stato:** in gioco. Per il compasso diviso di Scrivenhold.
+- **Dove sta:** `src/data/weapons/weapon.gd`, `weapon_visual.gd`, `equipment_rig.gd`; colonna `PARTED` di `make_regional_resources.py`. Scheda dalla PR 883.
+- **Costo:** non misurato.
+- **Fonte:** adattata.
+- **Esito in breve:** il compasso diviso ha l'arco in una mano e la vite nell'altra
+- **Problema:** le armi gemelle mostravano due volte lo stesso modello.
+- **Come funziona:** `Weapon.off_hand_scene` è il modello della seconda metà, in mano e sulla schiena; se manca resta tutto come prima.
+
+### Appoggio e peso delle creature
+- **Che cosa fa:** Le creature poggiano i piedi sul terreno vero e spostano il peso prima di una curva.
+- **Stato:** in gioco. Su tutte le creature con `CreatureFooting`. Anche il kelpie (25/12/2026): il suo nodo resta in piano, la pendenza la dà l'appoggio.
+- **Dove sta:** `src/gameplay/creatures/creature_footing.gd`, `creature_weight.gd`, `creature_soles.gd`; immagini in `production/qa/evidence/appoggio-creature/`. Scheda dalla PR 761.
+- **Costo:** non misurato.
+- **Fonte:** adattata (due video di YouTube, `docs/ricerche/video-youtube/README.md`).
+- **Immagine:** [prima e dopo](../../production/qa/evidence/appoggio-creature/prima-dopo.jpg)
+- **Esito in breve:** piedi a terra e corpo che anticipa le curve
+- **Problema:** il gioco conosceva solo le ossa, non la pelle: tallone, dita e artigli finivano sotto terra (Humbaba fino a 28,7 cm quando parte), oppure il piede restava sospeso. Gambe tese al 100% con il ginocchio che scattava, corpo rigido nelle curve.
+- **Come funziona:** di ogni piede si conoscono i punti della pianta (`creature_soles.tres`). Se entrano nel terreno si piegano le dita, poi si alza il piede; un piede d'appoggio scende finché tocca. La gamba resiste dal 94,5% e non supera il 98,5% della lunghezza (in aria resiste già dall'89%); il bacino si abbassa se serve; se la gamba non arriva più, la creatura fa un passo invece di trascinare il piede. `CreatureWeight` aggiunge testa e schiena che anticipano la curva e il tronco che si inclina in curva, in accelerazione e in frenata; durante un colpo si spegne da solo, e su una schiena lunga il busto si alza meno, perché le zampe davanti non si stacchino. Un corpo che corre a più di 11 gambe al secondo (il kappa) non pianta i piedi: resterebbero indietro in un fotogramma e il ginocchio frusterebbe.
+- **Come si usa:** automatico. Se cambia il modello o lo scheletro di una creatura: `godot --headless --path . -s res://tools/godot/bake_creature_soles.gd -- nome`.
+- **Come si controlla:** `tools/godot/creature_weight_bench.gd` misura la pelle vera su un percorso fisso (affonda, galleggia, scivola, gamba tesa, scatto del ginocchio); `film_creature.gd` ha la vista `feet` e l'azione `wheel` (curva di corsa).
+- **Misurato (cloud, 25/12/2026), affondo massimo in camminata prima e dopo:** Humbaba 28,7 e 2,3 cm; Tarantasio 23,2 e 3,0; mapinguari 14,6 e 1,0; hodag 3,8 e 0,5. Piede d'appoggio più alto (Tarantasio): nel passo da 3,9 a 1,2 cm, in corsa da 9,2 a 4,8. Scatto del ginocchio in corsa: hodag da 47 a 23 gradi per fotogramma, kappa da 76 a 45, il livello delle clip da sole. Costo per creatura vicina: circa 0,35 ms di processore per hodag (prima 0,12) e 0,26 per Humbaba (prima 0,08), solo entro 45 m dalla camera. Nessuna memoria video in più. Non misurato sul PC.
+- **Limiti:** il Tarantasio in curva stretta ha ancora piedi d'appoggio alti fino a 6 cm (gamba di 1,6 m). Le ginocchia di hodag e kappa in corsa sono rapide quanto le clip: per andare oltre vanno rifatte le clip. La pianta non segue la pelle che appartiene soprattutto alla tibia, che può sfiorare il terreno.
+
+### Memoria della posa (animazione viva)
+- **Che cosa fa:** Muscoli, pelle e pancia delle creature seguono il movimento con un piccolo ritardo.
+- **Stato:** in gioco. Nel gioco su hodag, humbaba, kappa, mapinguari, sasabonsam, tarantasio, leshy, uomo selvatico, squonk e kelpie (dove arriva dopo il nodo "Footing"). Il prototipo resta in `prototypes/anim_viva/`.
+- **Dove sta:** `prototypes/anim_viva/README.md`. Scheda dalla PR 719.
+- **Costo:** Nel cloud, circa 0,2-0,3 ms di processore per creatura (29 ossa); oltre 60 m dalla camera si spegne. Memoria video in più per specie (la mappa): leshy 0,81 MB, hodag 0,65, kelpie 0,61, uomo selvatico 0,60, squonk 0,48, sasabonsam 0,58, tarantasio 0,56, humbaba 0,54, kappa 0,51, mapinguari 0,50; più pochi KB per ogni creatura. Costo sulla scheda video non ancora misurato.
+- **Fonte:** inventata.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/memoria-posa-cinque-creature.jpg)
+- **Esito in breve:** carne e muscoli vivi su dieci creature
+- **Problema:** le creature si muovono come statue snodate, e i materiali di Godot conoscono solo la posa di adesso.
+- **Come funziona:** per ogni osso si tiene la posa "con inerzia" (una molla che reagisce solo ai cambi di velocità); una piccola texture la porta agli shader. Ne nascono carne che ondeggia e muscoli che si gonfiano. La mappa di quanto è molle ogni punto si ricava da sola dal modello, quando Godot lo importa. Code, criniere e barbe sono catene: ogni osso ruota soltanto, appeso a quello prima, così tengono lunghezza e spessore, e si appoggiano a terra invece di affondare.
+- **Come si accende su una creatura:** `living_flesh = true` nel suo `.tres`, e `import_script/path="res://src/gameplay/creatures/living/living_import.gd"` nel `.glb.import` del modello con le ossa. Senza la seconda riga funziona lo stesso, ma il calcolo si fa al caricamento (circa mezzo secondo).
+- **Come si tara un corpo:** tre valori nel `.tres` (leshy, uomo selvatico, squonk e kelpie, che non hanno un `CreatureData`, li tengono nella costante `FLESH` del loro script). `living_give` è quanto cede la carne (1,2 il normale, meno per corpi asciutti o corazzati), `living_muscle` quanto si gonfia un muscolo quando il giunto si piega (0,18), `living_frequency` quanto è svelta a tornare (1,9; un colosso sta fra 1 e 1,5).
+- **Come si evitano gli strappi:** il passaggio fra rigido e molle è graduale, con una pendenza massima calcolata all'importazione, così un guscio non si stacca dalla pelle. Il muscolo spinge in fuori dall'asse dell'osso e non lungo la normale, altrimenti i ciuffi di pelo si gonfiano. Le ossa si riconoscono per parole intere del nome (`forearm` non è un `ear`).
+- **Come si controlla:** `tools/film/memoria_posa.tscn` filma la creatura contro Wren con e senza (`memoria=si|no`); `prova=si` le fa eseguire i suoi attacchi in fila.
+- **Attenzione:** uno strato steso sulla pelle (preavviso, macchia) va vestito con `creature.living.dress(materiale, variante)`, altrimenti resta fermo mentre la carne si muove.
+- **Immagini:** `production/qa/evidence/memoria-posa-cinque-creature.jpg` e `memoria-posa-leshy-uomo-selvatico-squonk.jpg`, `memoria-posa-kelpie.jpg`.
+- **Limiti:** vettori di movimento (TAA, FSR2) non aggiornati, da provare sul PC.
+- **Messi da parte (25/12/2026):** volume alle articolazioni (dual quaternion) e carne che si schiaccia a terra. Dimezzano il volume perso ai giunti (hodag dal 5,2% al 2,6%), ma dalla stessa inquadratura si nota poco. Da riprendere quando una creatura si sdraia o cade di peso: filmato e codice in `animazioni/memoria-posa/` tra i file del progetto.
+- **Scartata:** la pennellata d'inchiostro sui colpi (Valerio, 25/12/2026): si leggeva come una macchia nera sul corpo. Vedi I-163.
+- **Provato: Pennellata d'inchiostro sui colpi:** scartata. Valerio: sembra una macchia nera sul corpo.
+- **Provato: Volume alle articolazioni (dual quaternion):** messa da parte. la differenza si nota poco.
+
+### Passaggi per inerzia dei paesani
+- **Che cosa fa:** I paesani passano da un gesto all'altro senza strappi.
+- **Stato:** in gioco.
+- **Dove sta:** `src/gameplay/villagers/villager_blend.gd`; misura con `tools/godot/villager_motion_audit.tscn`. Scheda dalla PR 744.
+- **Costo:** non misurato.
+- **Fonte:** adattata.
+- **Esito in breve:** movimenti bruschi da 51 a 11
+- **Problema:** la dissolvenza tra due clip strappa se arriva un terzo gesto prima che sia finita, e i paesani cambiano gesto di continuo.
+- **Come funziona:** al cambio di clip si misura, osso per osso, quanto il corpo è lontano dalla posa nuova e a che velocità andava. La clip nuova parte subito e la differenza svanisce come una molla senza rimbalzo.
+- **Come si usa:** da sola, dentro `Villager.play()`. Durata in `blend_time` di `villagers.json`. Dopo uno spostamento fuori vista si chiama `blend.forget()`.
+- **Misurato:** cloud, Pianure, 8 persone per 60 secondi: movimenti bruschi delle ossa da 51 a 11.
+- **Limiti:** costa solo nel mezzo secondo dopo un cambio; le creature e Wren hanno sistemi propri.
+
+### Transizioni a inerzia e piedi a terra di Wren
+- **Che cosa fa:** Wren cambia passo senza scatti e il piede d'appoggio resta fermo a terra.
+- **Stato:** in gioco.
+- **Dove sta:** `src/gameplay/player/inertial_blend.gd`, `foot_planter.gd`; per creature e paesani `creature_footing.gd` e `villager_footing.gd`.
+- **Costo:** non misurato.
+- **Fonte:** adattata.
+- **Esito in breve:** il piede d'appoggio non scivola
+- **Problema:** le dissolvenze fra due clip facevano scivolare il piede d'appoggio e strappavano le pose (E-104, E-105, E-107).
+- **Come funziona:** la clip nuova parte subito e la differenza con la posa vecchia svanisce da sola. Il piede in appoggio resta piantato: il ginocchio si ricalcola con un verso di piega fisso.
+- **Come si usa:** da sola. Banco comune: `tools/godot/wren_bench.md`.
+- **Misurato:** scivolamento mediano del piede d'appoggio: camminata da 0,23 a 0,00 m/s, corsa da 0,83 a 0,00 (numeri della PR 580, riportati in ERRORI.md).
+- **Limiti:** una clip si giudica nel gioco, dopo la mescolanza; la posa si legge dopo i modificatori dello scheletro (E-106).
+
+### Piedi sui gradini veri
+- **Che cosa fa:** Posa ogni scarpone sulla pedata giusta e piega la gamba senza scatti.
+- **Stato:** nel porto di prova. Usata nel porto di prova.
+- **Dove sta:** [codice](../../src/gameplay/player/foot_planter.gd). PR 889.
+- **Costo:** non misurato.
+- **Fonte:** nostra.
+- **Come funziona:** Piedi sui gradini veri (`FootPlanter.follow_steps`): l'altezza del gradino resta nel mondo, lo scarpone si sposta sulla pedata per non entrare nell'alzata, la gamba si apre e si piega a velocità limitata.
+- **Esito:** Errore mediano sotto la suola vicino a 0; punta nell'alzata da 10 cm a quasi 0 al passo; ginocchio da 64° a 36° per fotogramma scendendo di corsa. Scartato: altezza misurata dal corpo che sale (ritardo di 10-18 cm). Le misure dello scarpone sono due valori da rifare con il corpo nuovo la quota del piede va tenuta nel mondo: misurata dal corpo che sale a 2 m/s e poi ammorbidita, restava indietro di 10-18 cm. Solo il salto da un gradino all'altro si ammorbidisce; il bacino scende quanto serve alle gambe. Niente misure del corpo scritte a mano: vale per ogni scheletro.
+
+### Studio di animazione da video
+- **Che cosa fa:** Ricava una prima animazione da un video.
+- **Stato:** in prova. Lo strumento è in `main` (PR 687), nessuna clip nuova è ancora nel gioco.
+- **Dove sta:** PR 687.
+- **Costo:** non misurato.
+- **Fonte:** adattata.
+- **Esito in breve:** la profondità da una sola camera è debole
+- **Problema:** i movimenti ricavati da un video hanno buchi, tremolio, piedi che scivolano e parti che la camera non ha visto.
+- **Come funziona:** un modello 3D (GEM-X) ricava il corpo, MediaPipe le dita e dice che cosa si è visto davvero. Ogni articolazione ha una confidenza: sotto 0,5 è "non misurata". Poi si pulisce in ordine: buchi, scatti, chiusura del ciclo, filtro dove il moto è lento, limiti delle articolazioni, terreno, peso, piedi. Infine si riporta sullo scheletro di Wren.
+- **Come si usa:** `tools/mocap/studio/` e il pannello di confronto `tools/godot/anim_studio/` (ognuno ha il suo README).
+- **Trappola nota:** un video a 24 fps portato a 30 ripetendo un fotogramma fa pulsare il movimento ogni 5. Si passano solo i fotogrammi veri e si ricampiona a 30; di ogni clip si controlla il ritmo, non solo le pose (E-129, la riga sulla pulsazione).
+- **Regole del video:** camera fissa, una persona, fondo liscio, abiti aderenti, figura intera.
+- **Misurato:** nelle prove 2D e 3D differiscono sugli arti di 8-26 gradi (mediana): la profondità da una sola camera è debole.
+- **Limiti:** un controllo che non si può misurare non conta come superato. Nel gioco entrano solo le animazioni.
+- **Licenze e tecniche complete:** [tech/studio-animazione-licenze.md](../tech/studio-animazione-licenze.md). Le clip vanno dichiarate nel modulo IA di Steam.
+
+### Ossa di torsione e mezze ossa alle giunture
+- **Che cosa fa:** Aggiunge ossa di aiuto perché polsi, gomiti e ginocchia non si strizzino piegandosi.
+- **Stato:** in prova. Su tubi con le misure di Wren (27/12/2026). In Godot la calcola `LimbHelpers`, che nelle sette pose coincide con Blender entro 0,02 mm. Non è ancora attaccato a nessun personaggio: il Wren di oggi non ha queste ossa.
+- **Dove sta:** `tools/blender/wren/scheletro.py`, `src/gameplay/player/limb_helpers.gd`, [pagina](https://claude.ai/artifact/F9bP5nu6Tzt8Rsias4RbbP). PR 887.
+- **Costo:** non misurato.
+- **Fonte:** adattata.
+- **Esito in breve:** braccia e gambe non si strizzano più nelle pose estreme
+- **Problema:** con le 53 ossa di oggi, girando la mano di 85° il polso scende al 54% della sezione e il ginocchio piegato al 42%.
+- **Come funziona:** tre ossa per tratto di arto distribuiscono il giro attorno all'asse. Un osso per giuntura gira della metà della piega e spinge di pochi millimetri verso l'esterno. Conta la sfumatura dei pesi: deve avere il massimo piatto, non a punta, altrimenti il ginocchio diventa uno spigolo.
+- **Risultato:** sezione al 94% nelle torsioni, 74-89% nelle pieghe; volume fra 93 e 98% in sette pose.
+- **Limiti:** resta una piccola fessura dietro il ginocchio a 130°, da chiudere con i pesi della maglia vera. L'osso di correzione deve avere gli stessi assi dell'osso che lo comanda.
+
+### Impugnatura per contatto
+- **Che cosa fa:** Chiude le dita di Wren sul manico finché lo toccano, senza entrarci.
+- **Stato:** in prova.
+- **Dove sta:** [confronto](../../production/qa/evidence/wren-definitivo/riepilogo-notte.jpg), punto 5. PR 890.
+- **Costo:** non misurato.
+- **Fonte:** inventata
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/wren-definitivo/riepilogo-notte.jpg)
+- **Esito in breve:** dita e pollice si chiudono da soli sul manico, pose uguali alla tavola
+- **Problema:** chiudere a mano 15 falangi su un manico ovale lascia dita sospese o dentro il legno.
+- **Come funziona:** le falangi diventano capsule con il raggio letto dalla mesh, il manico un ovale. Un calcolo ai minimi quadrati cerca insieme posizione del manico nel palmo e piega di ogni dito, finché toccano senza entrare. Poi il pollice si posa su indice e medio. Il risultato sono gradi per osso e la posizione della spada rispetto alla mano.
+- **Come si usa:** `python tools/blender/wren/corpo/19_impugna.py`, controllo con `prova_presa.py`.
+- **Misurato:** mano destra, cloud, 28/12/2026: 342 punti a meno di 1,5 mm dal manico, 19 oltre 2 mm dentro, massimo 6,3 mm.
+- **Limiti:** provata la mano destra. La sinistra è calcolata ma non guardata. Per lance e pugnali basta cambiare i due semiassi, ma non è stato provato.
+
+### Pesi da un corpo pieno
+- **Che cosa fa:** Decide quale osso muove ogni punto degli abiti, anche dove sono vuoti o sovrapposti.
+- **Stato:** in prova.
+- **Dove sta:** `tools/blender/wren/corpo/18_collega.py`, pose in `pose.py`. PR 890.
+- **Costo:** non misurato.
+- **Fonte:** inventata
+- **Esito in breve:** il calore delle ossa passa anche negli abiti vuoti e sovrapposti
+- **Problema:** i pesi automatici di Blender su abiti vuoti e sovrapposti danno schegge: il lato interno vede l'osso e quello esterno no.
+- **Come funziona:** tutti i pezzi diventano una griglia di voxel da 7 mm, riempita fetta per fetta. I pesi automatici si calcolano su questo corpo pieno, e ogni vestito li legge con una media dei punti vicini: fodera e stoffa si muovono insieme. Torsione, correzioni di gomito e ginocchio e ossa della giacca si ricavano dopo, con una formula.
+- **Lezione:** il braccio alzato trascinava il fianco della giacca. Oltre 15 cm dall'osso del braccio, 10 nel farsetto, il peso torna al busto. La distanza però non basta: a riposo il braccio è vicino al fianco. Ora il taglio segue la linea dell'ascella e i pesi si sfumano lungo la stoffa, non nello spazio. La cintura segue solo il bacino: se la muovono anche le cosce, borsa e pendenti si staccano quando ci si accovaccia. La giacca chiede 8 ossa per punto: con 4 il bordo si frastaglia.
+
+### Camminata dal movimento catturato
+- **Che cosa fa:** Una camminata ricavata da un movimento umano catturato, con i piedi fermi a terra.
+- **Stato:** in prova. In attesa del parere di Valerio.
+- **Dove sta:** `tools/blender/wren/anima/`, con le correzioni a mano in `REGOLE`. PR 890.
+- **Costo:** non misurato.
+- **Fonte:** pratica comune, script nostro; cattura CMU 39_04 ([credito](../third-party/art-assets.md))
+- **Problema:** una cattura portata così com'è non si ripete senza scatto, il piede scivola e la punta entra nel terreno, perché attore e personaggio hanno gambe e scarpe diverse.
+- **Come funziona:** ogni segnale della cattura diventa una somma di poche onde, quindi il ciclo si chiude da sé e si ricampiona a 60 fotogrammi. Il piede si ricostruisce sulla suola vera dello scarpone: tallone, pianta, giuntura, punta, alla velocità del terreno. Il bacino descrive un arco sopra la gamba d'appoggio, la gamba si chiude con due ossa. Giacca, borsa, pendenti, capelli e polsi arrivano in ritardo, come molle.
+- **Misurato:** ciclo di 1,067 s, 1,36 m/s, falcata 1,45 m. In appoggio il piede scivola meno di 0,8 mm a fotogramma, tranne il primo contatto; la suola non scende sotto −1 mm.
+- **Scartate:** circa 50 catture (passo irregolare, braccia diverse fra loro, curva). 100STYLE Neutral è lenta, 0,77 m/s, e curva.
+- **Corsa (28/12):** stesso script, regole `VELOCE`, cattura CMU 102_10 (fotogrammi 8-85). Ciclo di 0,567 s, 6,02 m/s come deciso da Valerio, falcata 3,40 m. In appoggio il piede scivola al massimo 1,9 mm a fotogramma.
+
+### Mani naturali nel passo
+- **Che cosa fa:** Orienta palmi e dita in modo naturale mentre Wren cammina.
+- **Stato:** in prova. In attesa del parere di Valerio.
+- **Dove sta:** `tools/blender/wren/anima/mani.py`. PR 890.
+- **Costo:** non misurato.
+- **Fonte:** inventata
+- **Problema:** le mani catturate erano piatte e con i palmi indietro: la cattura non ha le dita, e il giro del polso era preso rispetto a una posa neutra diversa dalla nostra.
+- **Come funziona:** si dice nel mondo dove guarda il palmo (la coscia, un po' indietro) e lo si porta sulla mano con il pollice avanti. Le dita stanno raccolte a cascata, più chiuse verso il mignolo.
+
+### Salti, capriole e colpi da movimento catturato
+- **Che cosa fa:** Salti, capriole e colpi di spada ricavati da movimenti catturati.
+- **Stato:** in prova. Valerio le tiene come base (28/12), con il leggero a una mano e il pesante a spazzata.
+- **Dove sta:** `tools/blender/wren/anima/azione.py`, `tocca_corpo.py`, `esporta_colpo.py`, schede in `anima/schede/`, film di prova in `prototypes/wren-animazioni/`. PR 890.
+- **Costo:** non misurato.
+- **Fonte:** pratica comune, script nostro
+- **Problema:** una mossa singola non si ripete, si stacca da terra, tocca il suolo con tutto il corpo e porta una spada che l'attore non aveva.
+- **Come funziona:** una scheda JSON per mossa dice cattura, tempi, appoggi, passi e piano del colpo; `azione.py` fa il resto.
+  - Tempi: il caricamento rallenta e il colpo accelera, senza toccare le pose.
+  - Capriola: si misura il punto più basso della mesh vera e si sposta il bacino finché il corpo poggia a terra, né dentro né sospeso.
+  - Spada: la mano destra decide la lama, la sinistra arriva al manico con due ossa. Il polso resta indietro nel caricamento (circa 110° fra lama e avambraccio) e frusta fino a 35° all'impatto.
+  - Lama e corpo: testa, collo, spalle e schiena sono capsule. Se la lama ci entra, si sposta la mano quanto basta e la correzione si distribuisce sui fotogrammi vicini; nel caricamento una posa di guardia tiene i gomiti naturali.
+  - Ginocchio: a gamba tesa lo guida la punta del piede, perché lì la cattura è solo rumore.
+  - Mani e avambracci fuori dal corpo: `tocca_corpo.py` lancia raggi dall'asse del corpo verso fuori, misura di quanto pelle e vestiti sporgono oltre la mano e allarga il braccio dalla spalla, con la spinta distribuita sui fotogrammi vicini. Il punto più vicino sulla superficie non basta: su giacca e cintura, che sono gusci aperti, sbaglia lato.
+  - Atterraggio (`talloni`): dopo l'avampiede il tallone scende a terra in 4 fotogrammi e ci resta, mentre ginocchia, anche e busto assorbono.
+  - Colpi (`torci`, `mani`, `lama`): bacino, poi petto, poi lama; dopo l'impatto un passo assorbe lo slancio e la guardia torna senza fermarsi.
+  - Verso del filo: nel colpo guarda dove va la lama, da ferma segue l'avambraccio. Seguendo solo l'avambraccio la mano si ribaltava all'impatto.
+  - Gomito: a braccio quasi teso non ha un verso stabile e scatta. Il suo verso si liscia nel tempo, una volta sola (a ogni giro del calcolo si sposterebbe), e il polso rallenta prima del limite. Scatto massimo del colpo pesante da 20° a 5,5°, del leggero 3,4°.
+  - Fasi (`fasi`): carica, colpo, impatto, recupero e concatena sono segnalibri dell'azione. `esporta_colpo.py` scrive sorgente Blender, GLB e un JSON con base e punta della lama a ogni fotogramma, per scie ed effetti.
+- **Misurato dopo le correzioni:** mani e avambracci nel corpo, al massimo: corsa da 143 a 4 mm, camminata da 31 a 2, salto da 64 a 2, capriola da 250 a 0. Tallone del salto a 1-2 mm da terra dal quarto fotogramma dopo il contatto (prima restava a 40-57). Lama nel corpo nei quattro colpi nuovi: al massimo 5 mm.
+- **Misurato al primo giro:** salto 1,73 s; capriola 1,18 s, il corpo non scende sotto terra e resta entro 2 cm dal suolo, tranne un tuffo di 6 cm all'inizio; colpo leggero 0,8 s; colpo pesante 1,45 s. Le gambe dei colpi girano al massimo 6° a fotogramma (prima lo scatto era di 27°).
+- **Colpi scelti da Valerio (28/12):** leggero da 02_08 (montante a una mano, scherma vera, impatto a 0,27 s) e pesante da 124_07 (spazzata larga a due mani, battuta di baseball, impatto a 0,52 s). Sono la base; quelli personalizzati si faranno dopo tutte le animazioni base e la mappa completa. Non scelte: diagonale a due mani (124_07) e fendente dall'alto (79_01), nei file del progetto, `wren/animazioni/colpi-in-scelta/`. Le catture del primo giro giravano il bacino solo di 4-28°: per questo i colpi sembravano deboli.
+- **Cercate e non usabili:** catture di spada a due mani. Bath "Touché" non è raggiungibile e ha un file di licenza incerta, Longsword di EUROCAST è chiusa, longsword-spatial-physics-100 su Hugging Face è vuota.
+- **Scartate al primo giro:** 02_08 per il colpo leggero con la lama su un piano (ora la direzione della lama è data a mano); 80_71 senza specchiarla (caricava dal lato sbagliato).
+
+### Guardia degli scarponi
+- **Che cosa fa:** Evita che gli scarponi entrino negli scalini, guardando un attimo avanti.
+- **Stato:** in prova. Non nel gioco.
+- **Dove sta:** `prototypes/wren-passo/`. PR 890.
+- **Costo:** Costo dei raggi non misurato.
+- **Fonte:** inventata, si appoggia ai piedi a terra già in uso
+- **Problema:** su scale e rampe i piedi a terra lasciavano entrare la punta fino a 7 cm.
+- **Come funziona:** dopo i piedi a terra controlla la suola ogni 2 cm, sui due bordi, e guarda 0,07 s avanti lungo la direzione del piede: lo scalino si evita prima di toccarlo. La punta si piega verso l'alto, la caviglia sale per il resto, con una velocità massima per non scattare.
+- **Misurato:** scale in salita 0 mm, in discesa al massimo 9 mm (con cinque punti e senza guardare avanti erano 26). Costo dei raggi non misurato.
+
+### Controllo delle clip con `keyframe-coach`
+- **Che cosa fa:** Controlla se in un'animazione i piedi entrano a terra o la ripetizione scatta.
+- **Stato:** strumento in uso. Come skill.
+- **Dove sta:** [ricerche/skill-video-e-addon](../ricerche/skill-video-e-addon/README.md). Scheda dalla PR 760.
+- **Costo:** nessuno nel gioco: è uno strumento.
+- **Fonte:** trovata.
+- **Esito in breve:** utile, ma con falsi allarmi noti
+- **Come funziona:** legge una clip e segnala piedi che scivolano o affondano, giunte che saltano, rotazioni sbagliate.
+- **Misurato:** 66 clip di Wren e tre creature: piedi 5-7 cm sotto terra, giunta di `Climb_Loop` di 8,6 cm.
+- **Limiti:** dà falsi allarmi; quelli noti sono elencati nella ricerca.
+
+### Mano che si chiude da sola, prova semplice
+- **Che cosa fa:** Calcola quanto si piega ogni dito attorno a un manico.
+- **Stato:** strumento in uso. Usata come guida per la presa.
+- **Dove sta:** [script](../../tools/blender/narrows_porto/presa.py). PR 887.
+- **Costo:** nessuno nel gioco: è uno strumento.
+- **Fonte:** inventata.
+- **Come funziona:** Mano che si chiude da sola (`presa.py`): ogni falange si piega finché tocca il manico, con misure e limiti veri; polso e avambraccio a parte.
+- **Esito:** Dà angoli delle dita riusabili nello scheletro e mostra che due mani stanno in un manico di 19 cm.

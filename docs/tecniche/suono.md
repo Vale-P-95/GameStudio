@@ -1,0 +1,70 @@
+# Suono e musica
+
+Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una scheda: [modello](../TECNICHE.md#modello-di-scheda).
+
+### Un solo lettore audio per tutte le tende
+- **Che cosa fa:** Il fruscio va alla tenda mossa più vicina e sfuma prima di spostarsi.
+- **Stato:** in gioco.
+- **Dove sta:** `src/levels/audio/air_sounds.gd`. Scheda dalla PR 835.
+- **Costo:** non misurato.
+- **Fonte:** inventata.
+- **Come funziona:** Un solo lettore audio per tutte le tende (e uno per le api).
+- **Esito:** Il suono va al pezzo mosso più vicino e sfuma prima di spostarsi: una terra intera costa tre lettori.
+
+### Suono di una linea che segue chi ascolta
+- **Che cosa fa:** Il suono di un crepaccio lungo sta sempre nel suo punto più vicino a Wren.
+- **Stato:** in gioco.
+- **Dove sta:** `src/levels/audio/air_sounds.gd` (`add_crack`). Scheda dalla PR 835.
+- **Costo:** non misurato.
+- **Fonte:** inventata.
+- **Come funziona:** Suono di una linea (crepaccio) che scorre sotto chi ascolta.
+- **Esito:** Un solo lettore sta nel punto della linea più vicino e lo segue: niente catena di lettori lungo 200 m.
+
+### Colpi di un gesto presi dalla sua animazione
+- **Che cosa fa:** Il suono del martello o dell'ascia cade nel momento esatto del colpo.
+- **Stato:** in gioco.
+- **Dove sta:** `src/gameplay/villagers/work_sounds.gd` (`STROKES`). Scheda dalla PR 835.
+- **Costo:** non misurato.
+- **Fonte:** inventata.
+- **Come funziona:** Fasi dei colpi di un gesto prese dallo script che lo anima.
+- **Esito:** La mano più veloce dà un solo momento per giro; i gesti hanno da 2 a 7 colpi e le loro fasi sono già scritte nello script Blender.
+
+### Musica dal filmato delle tavole
+- **Che cosa fa:** Fa comporre la musica di un luogo a partire da un filmato delle sue tavole.
+- **Stato:** strumento in uso. Metodo approvato da Valerio il 26/12.
+- **Dove sta:** [identità dei brani](../../design/audio/identita-musicale.md), [Cedar Deep](../../assets/ai-generated/prompts/musica-cedar-deep-prova-2026-12-26.md), [altre terre](../../assets/ai-generated/prompts/musica-terre-2026-12-26.md). Scheda dalla PR 834.
+- **Costo:** 7,5 crediti al secondo.
+- **Fonte:** trovata
+- **Esito in breve:** il filmato dà melodia e sviluppo; il solo testo è rimasto fermo
+- **Problema:** i modelli di musica non accettano immagini, quindi il luogo si poteva solo descrivere.
+- **Come funziona:** sei tavole diventano un filmato; ElevenLabs (`eleven_video_to_music_v1`) lo riceve insieme al prompt. Il brano dura quanto il filmato.
+- **Come si usa:** `tools/audio/music_film.py <brano> 60 <uscita.mp4>`, filmato dato con un indirizzo https (`creative_attach_reference_file`), poi `tools/audio/music_measure.py`. Sempre `generations_count: 1`: senza, ne parte e se ne paga quattro. Nel prompt: tonalità, battiti, misura, strumenti, note della firma, e un gruppo che suona «from the first second to the last». Evitare «alone», «pauses», «silence».
+- **Misurato:** cloud, 26/12, 11 generazioni. Con 60 s nessun buco muto in 3 su 4 (Narrows ha 18 s di fruscio e due buchi, E-191); con 75 s uno su 4; con 100 e 120 s due su 3. Con le note e la tonalità scritte così, 9 brani su 10 stanno nella tonalità chiesta. 7,5 crediti al secondo.
+- **Limiti:** non segue sempre gli strumenti (bassi mancanti a Floe e Scrivenhold). Le misure non sostituiscono l'ascolto. Il piano Starter ha 17 minuti di musica al mese ([condizioni](https://elevenlabs.io/music-terms), 9/10/2026). Lo stesso metodo c'è su Higgsfield (`elevenlabs_video_to_music`, modello `music_v2_5`), circa 9 crediti al minuto da preventivo, non ancora provato.
+
+### Varianti ricavate dal suono che piace
+- **Che cosa fa:** Crea varianti di un suono approvato senza cambiarne il carattere.
+- **Stato:** strumento in uso.
+- **Dove sta:** `assets/ai-generated/prompts/audio-lotto-2026-12-26-5.md`. Scheda dalla PR 835.
+- **Costo:** nessuno nel gioco: è uno strumento.
+- **Fonte:** provata.
+- **Come funziona:** Varianti di un suono che piace, ricavate dal suono stesso.
+- **Esito:** Rigenerare con un prompt nuovo cambia carattere (due lotti scartati); altezza, durata e sovrapposizione dei file buoni, o lo stesso prompt con lo spettro portato su quello di partenza, restano vicini.
+
+### Suoni misurati nel gioco vero
+- **Che cosa fa:** Registra nel gioco quanto un gesto si sente sopra l'ambiente.
+- **Stato:** strumento in uso.
+- **Dove sta:** `/mnt/project-files/audio/prova-gioco/`. Scheda dalla PR 842.
+- **Costo:** nessuno nel gioco: è uno strumento.
+- **Fonte:** provata.
+- **Come funziona:** Suoni misurati nel gioco vero, senza schermo.
+- **Esito:** Un registratore per bus, Wren messo accanto a chi lavora, volume del gesto contro l'ambiente; si lancia come scena, perché con `-s` i caricamenti automatici mancano e Wren non si compila.
+
+### Suono d'ambiente misurato contro musica e sottofondo
+- **Che cosa fa:** Dice di quanto un suono della scena sta sopra o sotto il sottofondo.
+- **Stato:** strumento in uso.
+- **Dove sta:** `/mnt/project-files/audio/prova-ambienti/`. Scheda dalla PR 849.
+- **Costo:** nessuno nel gioco: è uno strumento.
+- **Fonte:** provata.
+- **Come funziona:** Suono d'ambiente su un bus di prova, registrato insieme all'ambiente e alla musica.
+- **Esito:** Dice di quanti dB un suono della scena sta sopra o sotto il sottofondo a 9 m da Wren, per tutte le terre in pochi minuti.
