@@ -1,7 +1,7 @@
 # Narrows
 
 > **Dal 27/12/2026 il porto si rifà da capo** in stile realistico (D-072..D-079), in una scena separata; la terra descritta qui sotto è quella ancora nel gioco.
-> - **Obiettivo finale (D-079, 28/12):** porto più tre zone, cioè grotta delle maree, cava e bosco dei pini, secca del relitto. Schede e pianta in corso, zone modificabili: niente di tutto questo è costruito.
+> - **Obiettivo finale (D-079, 28/12):** porto più Cantina del mare, Cava e pineta, Secca del relitto, 146 × 86 m. [Pianta e schede](https://claude.ai/artifact/XGMBQDUETf1Dp17XVbhGwb) approvate sulla carta il 28/12, modello grigio in corso: niente di tutto questo è ancora costruito. Misure, scelte e ordine dei lavori in D-079. La terra di prima resta solo magazzino di pezzi e la PR 884 non si unisce.
 > - **Approvati il 28/12:** quattro tavole di piante e rocce e angolo campione sotto lo scolo (PR 899), colore dell'acqua e riva che resta bagnata (PR 897), altre tre stanze oltre alla casa dei pescatori (PR 889).
 > - **In corso:** altre specie di piante, cielo e meteo, casa e rimessa ingrandite (62-87 fps sul PC) con controllo che nulla si sia perso, studio della sabbia. Poi esterni del porto (selciato, assi, ardesia, reti, cime, barche) e metalli.
 > - **Mancano:** loggia e locanda ingrandite, pioggia, misura sul PC dell'acqua.

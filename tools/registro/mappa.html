@@ -39,7 +39,7 @@ header .tavola{text-decoration-color:var(--sand)}header .tavola:hover{background
 #visore{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0b1a21;color:#fff}#visore[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 #visore::backdrop{background:#0b1a21}#visore header,#visore footer{display:flex;align-items:center;gap:12px;padding:8px max(2vw,12px);background:var(--sea);max-width:none;margin:0}#visore footer{flex-wrap:wrap}
 #visore header>*{margin:0;max-width:none}#visore h2{font-size:18px;flex:1;margin:0}#visore button{border-color:#ffffff66;font-weight:600;touch-action:manipulation}#visore button:hover{background:var(--lit)}#visore button:disabled{opacity:.4;cursor:default}
-#quadro{overflow:auto;display:grid;place-items:safe center;overscroll-behavior:contain}#quadro img{display:block;max-width:100%;max-height:100%;cursor:zoom-in}#quadro.alta img{max-height:none;width:min(100%,1100px)}#quadro.grande{place-items:start}#quadro.grande img{max-width:none;max-height:none;width:var(--ampia);cursor:zoom-out}
+#quadro{overflow:auto;display:grid;grid-template-rows:100%;place-items:safe center;overscroll-behavior:contain}#quadro img{display:block;max-width:100%;max-height:100%;cursor:zoom-in}#quadro.alta,#quadro.grande{grid-template-rows:auto}#quadro.alta img{max-height:none;width:min(100%,1100px)}#quadro.grande{place-items:start}#quadro.grande img{max-width:none;max-height:none;width:var(--ampia);cursor:zoom-out}
 #quadro video{display:block;max-width:100%;max-height:100%}#quadro p{padding:24px;margin:0}#didascalia{flex:1 1 150px;margin:0}#visore :focus-visible{outline-color:var(--sand)}
 </style></head><body>
 <header><h1>Mappa del piano: The Narrows</h1><p id="ora"></p>
