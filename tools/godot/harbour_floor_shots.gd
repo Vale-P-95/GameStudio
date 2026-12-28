@@ -5,6 +5,7 @@
 ##   res://tools/godot/harbour_floor_shots.tscn -- <folder> [WxH] [view,view...]
 extends Node
 
+const HarbourSky := preload("res://tools/godot/harbour_sky/harbour_sky.gd")
 const LEVEL := "res://src/levels/narrows_porto/narrows_porto.tscn"
 const JETTY := "res://assets/art/environments/narrows_porto/pontile.glb"
 const MATERIALS := "res://assets/art/environments/narrows_porto/%s.tres"
@@ -45,7 +46,12 @@ func _ready() -> void:
 		if wet:
 			if rain.is_empty():
 				break
-			rain[0].set_soak(1.0)
+			# wet means a rainy hour: a grey sky over the stones, not the blue one reflected in them
+			while level.get_node_or_null("RainWeather") == null:
+				get_tree().paused = false
+				await get_tree().process_frame
+			var hour := (level.get_node("DayNightCycle") as DayNightCycle).time_of_day
+			HarbourSky.as_the_game(level, hour, {"coperto": 1.0, "pioggia": 1.0})
 		var first := true
 		for title: String in VIEWS:
 			if args.size() > 2 and not title in args[2].split(","):
@@ -58,7 +64,9 @@ func _ready() -> void:
 			for frame in wait:
 				if frame == wait - DRAWN:
 					RenderingServer.render_loop_enabled = true
-				# the menus of a first start would cover the picture
+				# the menus of a first start would cover the picture and stop the clock, which makes the
+				# rain: without it the stones stay dry
+				get_tree().paused = false
 				for panel: CanvasLayer in get_tree().root.find_children("*", "CanvasLayer", true, false):
 					panel.visible = false
 				await get_tree().process_frame

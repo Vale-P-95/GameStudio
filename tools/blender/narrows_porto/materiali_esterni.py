@@ -30,16 +30,21 @@ def mischia(c, colore, quanto):
 
 
 def lastra():
-    """Ardesia chiara a spacco, grigio azzurra con zone calde, licheni e sporco nelle vene. Ripetizione = 2 m."""
+    """Lastre a spacco grigio caldo come nella tavola 6: rilievo morbido, poche vene, senza una direzione che comanda. Ripetizione = 2 m."""
     base = foto("rock_face_03_diff").astype(np.float32) / 255
     g = lum(base)
     # il dettaglio della roccia, staccato dal suo colore di terra: chiaroscuro fine più vene larghe
     fine = g - gaussian_filter(g, 24, mode="wrap")
     largo = gaussian_filter(g, 24, mode="wrap")
     largo -= largo.mean()
-    tono = 1 + fine * 1.05 + largo * 0.5
+    # la roccia ha le vene tutte in diagonale: a chiazze si gira di un quarto, e le vene scure si smorzano
+    giro = sfuma(rumore(48, 5, 1.6), 0.38, 0.62)
+    fine = fine * (1 - giro) + np.roll(np.rot90(fine), (LATO // 3, LATO // 5), (0, 1)) * giro
+    fine = np.where(fine < 0, fine * 0.4, fine * 0.75)
+    fine = fine * 0.7 + gaussian_filter(fine, 3, mode="wrap") * 0.3
+    tono = 1 + fine * 0.9 + largo * 0.4
     caldo = sfuma(pari(rumore(41, 4, 2.2)) * 0.65 + pari(rumore(42, 22, 1.6)) * 0.35, 0.48, 0.80)
-    freddo_c, caldo_c = np.array([0.515, 0.505, 0.485]), np.array([0.585, 0.525, 0.430])
+    freddo_c, caldo_c = np.array([0.470, 0.462, 0.450]), np.array([0.515, 0.480, 0.425])
     c = (freddo_c * (1 - caldo[..., None]) + caldo_c * caldo[..., None]).astype(np.float32) * tono[..., None]
     # grana dei minerali: puntini chiari e scuri di 2-3 mm
     grana = gaussian_filter(np.random.default_rng(43).standard_normal((LATO, LATO), np.float32), 0.9, mode="wrap")
@@ -55,11 +60,11 @@ def lastra():
     c = mischia(c, (0.67, 0.68, 0.60), crosta * (0.35 + 0.4 * bordo))
     ao = lum(foto("rock_face_03_ao")) / 255
     c *= (0.75 + 0.25 * ao)[..., None]
-    c = mischia(c, (0.36, 0.31, 0.23), sfuma(-fine, 0.05, 0.14) * 0.35)  # terra nelle crepe
+    c = mischia(c, (0.40, 0.34, 0.25), sfuma(-fine, 0.04, 0.10) * 0.22)  # terra nelle crepe
     salva("lastra_colore", c)
     alto = gaussian_filter(fine * 30 + np.clip(grana, -2, 2) * 0.35 + crosta * 1.2, 0.8, mode="wrap")
     gx, gy = normali(alto, 0.5)
-    salva("lastra_normali", unisci_normali(gx, gy, foto("rock_face_03_nor_gl"), 0.8), qualita=94)
+    salva("lastra_normali", unisci_normali(gx, gy, foto("rock_face_03_nor_gl"), 0.35), qualita=94)
     ruvido = 0.55 + 0.45 * lum(foto("rock_face_03_rough")) / 255
     salva("lastra_orm", orm(ao, np.clip(ruvido + 0.08 * crosta - 0.05 * sfuma(grana, 2.1, 2.8), 0, 1)), 2048)
 
@@ -68,8 +73,10 @@ def giunta():
     """Sabbia grossa e pietrisco che riempiono le fughe. Ripetizione = 0,8 m."""
     c = foto("gravelly_sand_diff", 1024).astype(np.float32) / 255
     g = lum(c)[..., None]
-    c = (g + (c - g) * 0.2) / g.mean() * 0.47
-    c *= np.array([1.03, 1.0, 0.94], np.float32)
+    c = (g + (c - g) * 0.2) / g.mean() * 0.44
+    c *= np.array([1.05, 1.0, 0.89], np.float32)  # sabbia, come nella tavola 6
+    sporco = sfuma(pari(rumore(61, 7, 1.5, 1024)), 0.55, 0.85)  # terra bagnata che resta a chiazze
+    c = mischia(c, (0.26, 0.22, 0.16), sporco * 0.35)
     salva("giunta_colore", c)
     salva("giunta_normali", np.asarray(foto("gravelly_sand_nor_gl", 1024), np.float32) / 255, qualita=94)
 
