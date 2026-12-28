@@ -292,3 +292,4 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Perché si era provato:** la 4.8 ha un caricamento delle texture già pronto.
 - **Misurato:** cloud, stesso corridoio: 57 fotogrammi sfocati su 466, contro 1 del nostro prototipo.
 - **Perché no:** arriva in ritardo, è sperimentale e chiede una versione più nuova del plugin LimboAI. Si resta alla 4.7.2; da rivedere quando sarà stabile.
+- **Novità (28/12/2026):** la 4.8 risulta uscita come stabile a dicembre 2026, con il [caricamento delle texture a pezzi](https://linuxiac.com/godot-4-8-game-engine-released-with-texture-streaming-native-3d-trails/). Non riprovata.
