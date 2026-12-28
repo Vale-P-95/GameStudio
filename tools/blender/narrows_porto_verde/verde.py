@@ -226,10 +226,10 @@ def cespo(r, largo, alto, nome, fiore, quanti, foglia, fiori=0.12):
 
 
 def pino(r, alto):
-    """Pino marittimo a bandiera: tronco piegato lontano dal mare aperto (x positivo), chioma a piani."""
+    """Pino marittimo quasi dritto (scelta di Valerio, 28/12): lieve inclinazione diversa per ogni albero, chioma a piani."""
     p = Pezzo()
-    pende = r.uniform(0.32, 0.5)
-    asse = [Vector((alto * pende * t ** 1.6 + 0.12 * math.sin(t * 7 + r.random()), 0.15 * math.sin(t * 5), alto * t)) for t in np.linspace(0, 1, 9)]
+    pende = r.uniform(-0.05, 0.09)
+    asse = [Vector((alto * pende * t ** 1.3 + 0.05 * math.sin(t * 5 + r.random()), 0.05 * math.sin(t * 4), alto * t)) for t in np.linspace(0, 1, 9)]
 
     def tubo(punti, r0, r1):
         v, f, n = [], [], 7
@@ -244,7 +244,7 @@ def pino(r, alto):
     for k in range(9):
         t = 0.52 + 0.48 * k / 8
         o = asse[min(8, round(t * 8))]
-        a = r.uniform(-1.4, 1.4)
+        a = k * 2.4 + r.uniform(-0.4, 0.4)  # rami tutt'attorno
         lung = alto * r.uniform(0.20, 0.34) * (1.25 - 0.5 * t)
         fine = o + Vector((math.cos(a) * lung, math.sin(a) * lung, lung * 0.25))
         tubo([o, (o + fine) / 2 + Vector((0, 0, 0.08)), fine], 0.06, 0.03)
@@ -252,7 +252,7 @@ def pino(r, alto):
             c = o.lerp(fine, r.uniform(0.45, 1.1)) + Vector((r.gauss(0, 0.4), r.gauss(0, 0.45), r.uniform(0.0, 0.32)))
             f = c.x
             for _ in range(20):
-                d = Vector((r.gauss(0.25, 0.6), r.gauss(0, 0.6), r.uniform(-0.05, 0.9))).normalized() * r.uniform(0.24, 0.40)
+                d = Vector((r.gauss(0, 0.6), r.gauss(0, 0.6), r.uniform(-0.05, 0.9))).normalized() * r.uniform(0.24, 0.40)
                 p.nastro([c, c + d * 0.55, c + d], 0.028, "ago", 0.06, f, 0.2)
     return p
 

@@ -39,9 +39,9 @@ Triangoli: stima per la versione vicina, media e lontana; da misurare sul PC.
 | Festuca rossa (*Festuca rubra*) | Cenge e cima, dove c'è un po' di terra. Ciuffi più alti al riparo dei massi. | ciuffi da 15 a 50 cm | La più mobile: onde che corrono sulla rupe | 1.200 / 400 / 100 | nuovo |
 | Ginestrone (*Ulex gallii*) | Cenge larghe e cima: il vento salato lo pota a cuscino basso. | cuscini da 30 a 90 cm | Solo le punte, il cuscino è duro | 6.000 / 1.800 / 400 | nuovo |
 | Erica cinerina (*Erica cinerea*) | Mescolata al ginestrone, sul terreno più magro. | cuscini da 20 a 45 cm | Punte e fiori, poco | 4.000 / 1.200 / 300 | nuovo |
-| Pino marittimo (*Pinus pinaster*) | Quattro soli sul promontorio, piegati verso terra dal vento di mare. | qui 6 a 9 m | Rami lenti, ciuffi di aghi più svelti, tronco fermo | 60.000 / 20.000 / 4.000, poi sagoma | nuovo, due forme |
+| Pino marittimo (*Pinus pinaster*) | Quattro sul promontorio, oltre il ponte. Tronchi quasi dritti, ognuno con una lieve inclinazione sua (scelta di Valerio, 28/12). | qui 6 a 9 m | Rami lenti, ciuffi di aghi più svelti, tronco fermo | 60.000 / 20.000 / 4.000, poi sagoma | nuovo, due forme |
 
-Sono stime mie, senza una fonte precisa, le misure di ulva, balani, licheni, muschio, festuca, erica e l'altezza dei pini piegati dal vento.
+Sono stime mie, senza una fonte precisa, le misure di ulva, balani, licheni, muschio, festuca, erica e l'altezza dei pini sul promontorio.
 
 ## Rocce scelte
 
@@ -57,6 +57,6 @@ Sono stime mie, senza una fonte precisa, le misure di ulva, balani, licheni, mus
 
 - La tavola approvata disegna il finocchio di mare come salicornia, che vive nel fango salato e calmo. Sulla roccia si usa *Crithmum maritimum*.
 - L'ordine dal mare in su non cambia mai: alghe brune, balani, lichene nero, licheni gialli e grigi, piante di fessura, erba, cuscini, pini.
-- Il vento viene sempre dal mare e piega tutto nella stessa direzione.
+- Il vento viene dal mare e muove erba e cuscini nella stessa direzione; i pini restano quasi dritti.
 - Distanze proposte: 0-8 m, 8-25 m, oltre; per rupe, massi e pini 0-15 m, 15-50 m, oltre. Cambio graduale con `GradualLevels`.
 - Memoria video stimata: al massimo 340 MB (due atlanti di foglie, una corteccia, tre pietre), meno ciò che si riusa.
