@@ -59,6 +59,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Raggi dipinti che seguono il sole | inventata | in uso | coni leggeri che puntano sempre al sole disegnato in cielo e si allungano quando è basso (`light_shafts.gd`); prima avevano un angolo fisso e non tornavano | Cedar Deep, qualità bassa compresa |
 | Aria con volume e nebbia | adattata | nel gioco a Cedar Deep, spenta | raggi e profondità netti; sul PC costava 2,3 ms in QHD, troppo: alleggerita, da rimisurare | [scheda](#aria-con-volume) |
 | Mare che conosce la riva: arrivo, altezza e rottura delle onde calcolati una volta in una mappa | inventata | in prova | onde, schiuma e sabbia bagnata coerenti senza simulazioni; costo da misurare | [scheda](#mare-che-conosce-la-riva) |
+| Vasche dell'acqua: lo stesso mare sotto otto cieli fotografati, con il riferimento vero ritagliato dalla stessa foto | adattata | in uso come strumento | vero e gioco hanno la stessa luce, quindi ogni differenza è colpa dell'acqua | [scheda](#vasche-dellacqua) |
 | Sole con il suo vero percorso (latitudine e stagione) e raggio dipinto nell'arco | adattata | in prova nel porto grigio | porta il tramonto dentro l'arco; costo nullo | [scheda](#sole-con-il-suo-vero-percorso) |
 | Acqua viva | adattata | in prova | funziona in una scena a parte; costo non misurato | [scheda](#acqua-viva) |
 | Riva ferma e acqua limpida | inventata | in uso | la riva non avanza più di metri, il fondale si vede e il bordo si scioglie; costo sul PC da misurare | [scheda](#riva-ferma-e-acqua-limpida) |
@@ -1166,6 +1167,16 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Limiti:** un solo verso dell'onda lunga; niente spruzzi in aria contro gli scogli; Wren non fa ancora cerchi in quest'acqua; la luce che danza sotto l'arco manca.
 - **Imparato:** il fondale bagnato e lucido sotto l'acqua dà macchie verdi col sole basso: la pellicola lucida va tolta sotto il pelo del mare.
 - **Dove sta:** `src/levels/narrows_porto/harbour_sea.gd`, `assets/art/shaders/harbour_sea.gdshader`, `assets/art/shaders/harbour_waves.gdshaderinc`, `tools/blender/narrows_porto/mare.py`; prove `tests/unit/levels/test_harbour_light_and_sea.gd`.
+
+### Vasche dell'acqua
+- **Origine:** adattata. L'idea delle vasche grigie affiancate viene da uno sviluppatore indipendente visto da Valerio (28/12/2026); nostri il cielo vero come luce e come riferimento, e l'unione in una fila sola.
+- **Stato:** in uso come strumento di prova. Il mare del gioco non è cambiato: si aspetta il parere di Valerio.
+- **Problema:** nella scena del porto luce, sabbia, nebbia e colori si mescolano, e non si capisce se un difetto è dell'acqua o del resto.
+- **Come funziona:** ogni vasca è un mondo separato (`SubViewport` con `own_world_3d`), con lo stesso shader del porto e una foto a 360 gradi scattata sull'acqua (Poly Haven, CC0). La foto illumina, fa da sfondo e, ritagliata con la stessa esposizione e la stessa resa filmica, è il riferimento.
+- **Come si usa:** [README](../tools/godot/water_tanks/README.md). Altri valori si provano dalla riga di comando, senza toccare lo shader.
+- **Trovato:** con `murk` 0,75 (oggi 0,16), `body_color` (0,10; 0,16; 0,14) e `ripple_strength` 0,8 (oggi 0,42) spariscono il turchese da piscina e la macchia unica del sole. Elenco completo e correzioni: [confronto](ricerche/acqua-cielo-meteo/confronto-vasche.md).
+- **Limiti:** onde un po' ammorbidite nelle foto a 360 gradi; fondo grigio neutro, non la sabbia del porto; costo sul PC non misurato.
+- **Dove sta:** `tools/godot/water_tanks/`.
 
 ### Sole con il suo vero percorso
 - **Origine:** adattata (formule dell'astronomia).
