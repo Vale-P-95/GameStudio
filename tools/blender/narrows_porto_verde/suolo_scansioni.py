@@ -4,11 +4,11 @@ Ogni superficie diventa due fogli 2K: colore, e normali (rosso e verde) con l'om
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageEnhance, ImageStat
+from PIL import Image, ImageChops, ImageEnhance, ImageFilter, ImageStat
 
 LATO = 2048
 SUPERFICI = {"sabbia": "damp_beach_sand", "ghiaia": "low_tide_rocks", "scoglio": "seaside_rock", "prato": "withered_grass", "sentiero": "rocky_trail", "fondo": "cliff_side"}
-TONI = {"fondo": (0.16, (118, 111, 103))}  # quanta tinta resta e il grigio medio della rupe scansionata, sRGB
+TONI = {"fondo": (0.20, (138, 130, 118))}  # quanta tinta resta e il grigio medio della rupe scansionata, sRGB
 
 
 def apri(percorso, modo):
@@ -24,6 +24,9 @@ for nome, scansione in SUPERFICI.items():
     colore = apri(dove / f"{scansione}_Diffuse.jpg", "RGB")
     if nome in TONI:
         tinta, medio = TONI[nome]
+        # via le fasce scure larghe un metro: da lontano diventano scie orizzontali. Restano crepe e grana
+        largo = colore.convert("L").resize((256, 256)).filter(ImageFilter.GaussianBlur(14)).resize(colore.size, Image.Resampling.BICUBIC)
+        colore = ImageChops.add(colore, Image.merge("RGB", [largo.point([max(0, int((150 - i) * 0.8)) for i in range(256)])] * 3))
         colore = ImageEnhance.Color(colore).enhance(tinta)
         colore = Image.merge("RGB", [c.point([min(int(i * m / a), 255) for i in range(256)]) for c, m, a in zip(colore.split(), medio, ImageStat.Stat(colore).mean)])
     colore.save(uscita / f"{nome}_colore.webp", quality=90)
