@@ -400,6 +400,7 @@ def brocca(can, dove, alta=0.24, pancia=0.085, collo=0.045, colore=(0.74, 0.42, 
     r[9:] = np.array([1.0, 1.10, 1.28, 1.10, 0.92, 0.86, 0.3]) * collo
     H = np.interp(np.linspace(0, 8, 23), np.arange(9), h[:9])
     R = np.interp(np.linspace(0, 8, 23), np.arange(9), r[:9]) * (1 + 0.006 * np.sin(np.arange(23) * 2.4 + seme))
+    H = H ** (1 + 0.22 * math.sin(seme * 5))  # chi ha la pancia alta e chi bassa: nessun vaso è uguale all'altro
     pr = np.stack([np.r_[R, r[9:]], np.r_[H, h[9:]] * alta], 1)
     co, se = math.cos(gira), math.sin(gira)
 
@@ -411,7 +412,7 @@ def brocca(can, dove, alta=0.24, pancia=0.085, collo=0.045, colore=(0.74, 0.42, 
     c = np.asarray(colore) * can.a_caso(0.85, 1.1)
     tinte = np.repeat(c[None], len(pr), 0) * (1 + 0.05 * np.sin(np.arange(len(pr)) * 1.7 + seme))[:, None]
     if smalto is not None:
-        tinte = np.where(pr[:, 1:] < alta * 0.42, np.asarray(smalto), tinte)
+        tinte = tinte + (np.asarray(smalto) - tinte) * (1 - liscia(alta * 0.10, alta * 0.46, pr[:, 1:]))
     tinte[-2:] *= 0.4
     tornito(can, pr, posa, "coccio", c, spicchi, tinte)
     for m in range(manici):

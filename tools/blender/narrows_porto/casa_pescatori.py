@@ -201,10 +201,17 @@ def scala(c):
 # ---------------------------------------------------------------- focolare
 
 def affumica(c):
-    """Il pesce appena messo sul fumo: dorso bruno, pancia color rame."""
+    """Il pesce appena messo sul fumo: dorso bruno, pancia color d'oro vecchio."""
     for i in range(len(c.parti["pesce"]) - 10, len(c.parti["pesce"])):
         p, f, u, k, l = c.parti["pesce"][i]
-        c.parti["pesce"][i] = (p, f, u, np.clip(k * 1.25 - 0.24, 0.03, 1) * (0.66, 0.50, 0.33), l)
+        c.parti["pesce"][i] = (p, f, u, np.clip(k * 1.25 - 0.17, 0.03, 1) * (0.86, 0.72, 0.52), l)
+
+
+def coperte(p):
+    """Punti dei muri nascosti dietro la cappa: nessuno li vede e sono al buio."""
+    t = np.clip((p[:, 2] - Z - 1.72) / (H - 1.72), 0, 1)
+    k = t + 0.05 * np.sin(t * math.pi)
+    return (p[:, 2] > Z + 1.72) & (p[:, 0] > 18.98 + 0.75 * k + 0.03) & (p[:, 1] > 30.46 + 0.78 * k + 0.03)
 
 
 def focolare(c):
@@ -271,7 +278,7 @@ def focolare(c):
         ceppo(c, FUOCO + d * l + (0, 0, 0.040), FUOCO + d * 0.015 + (0, 0, 0.085 + 0.018 * (i % 3)), c.a_caso(0.034, 0.046), (0.16, 0.135, 0.12), (0.30, 0.24, 0.2), fitto=2)
     # paiolo alla catena, a un gancio nella cappa
     px, py, pz = fx, fy, Z + 0.86
-    tornito(c, [(0, 0), (0.07, 0.004), (0.125, 0.04), (0.150, 0.10), (0.142, 0.16), (0.128, 0.19), (0.140, 0.205), (0.142, 0.213), (0.132, 0.213), (0.120, 0.19), (0.132, 0.15), (0.13, 0.12), (0, 0.12)],
+    tornito(c, [(0, 0), (0.035, 0.001), (0.068, 0.007), (0.098, 0.020), (0.123, 0.040), (0.140, 0.067), (0.149, 0.097), (0.149, 0.125), (0.143, 0.152), (0.134, 0.175), (0.128, 0.190), (0.133, 0.199), (0.140, 0.205), (0.142, 0.213), (0.132, 0.213), (0.120, 0.19), (0.132, 0.15), (0.13, 0.12), (0, 0.12)],
             lambda p: p + (px, py, pz), "ferro", (0.13, 0.12, 0.115), 64)
     t = np.linspace(0, math.pi, 17)
     filo(c, np.stack([px + 0.145 * np.cos(t), np.full(17, py), pz + 0.18 + 0.19 * np.sin(t)], 1), 0.006, "ferro", (0.14, 0.13, 0.12), 6)
@@ -287,7 +294,7 @@ def focolare(c):
         co, se = math.cos(gira), math.sin(gira)
 
         def appeso(p, x=x, l=l, co=co, se=se):
-            q = np.stack([p[:, 1], -(p[:, 2] - 0.07 * l), p[:, 0] - l * 0.96], 1)
+            q = np.stack([-p[:, 1], -(p[:, 2] - 0.07 * l), p[:, 0] - l * 0.96], 1)
             return np.stack([q[:, 0] * co - q[:, 1] * se + x, q[:, 0] * se + q[:, 1] * co + 30.72, q[:, 2] + Z + 1.47], 1)
 
         pesce(c, appeso, l, scaglie=True)
@@ -656,7 +663,7 @@ def sporca(o):
     c[:, :3] = c[:, :3] * (1 - 0.985 * arde) + np.array([0.006, 0.005, 0.0045]) * arde
     # il fondo del paiolo è nero di fumo: non fa da specchio alla fiamma
     fondo = np.where((nomi == "ferro") & (np.hypot(d[:, 0], d[:, 1]) < 0.17), 1 - liscia(Z + 0.89, Z + 0.97, p[:, 2]), 0)[:, None]
-    c[:, :3] *= 1 - 0.9 * fondo
+    c[:, :3] *= 1 - 0.5 * fondo
     # cenere chiara sul piano attorno ai ceppi
     cenere = np.where((nomi == "pietra") & (p[:, 2] > Z + 0.38) & (p[:, 2] < Z + 0.42), np.exp(-(np.hypot(d[:, 0], d[:, 1]) / (0.26 + 0.06 * macchia)) ** 4), 0)[:, None] * 0.75
     c[:, :3] = c[:, :3] * (1 - cenere) + np.array([0.42, 0.39, 0.36]) * cenere

@@ -31,7 +31,7 @@ texture = "interni/legno_chiaro"
 repeats = 0.35
 turned = true
 gain = Vector3(0.94, 1.2, 1.78)
-fine = 0.6
+normal_depth = 0.5
 
 [sub_resource type="Resource" id="Look_tavole"]
 script = ExtResource("5_look")
@@ -39,7 +39,7 @@ texture = "interni/legno_chiaro"
 repeats = 0.35
 turned = true
 gain = Vector3(0.94, 1.2, 1.78)
-fine = 0.6
+normal_depth = 0.5
 
 [sub_resource type="Resource" id="Look_trave"]
 script = ExtResource("5_look")

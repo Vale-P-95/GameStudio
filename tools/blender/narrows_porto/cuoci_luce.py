@@ -172,9 +172,11 @@ def riempi(luce, dove, normali, archi, ok, vicini=6):
     return luce
 
 
-def finisci(grezze, dove, normali, archi, dentro, vani):
+def finisci(grezze, dove, normali, archi, dentro, vani, coperte=None):
     """Dalle luci appena calcolate agli strati puliti: via le sonde murate, via la grana."""
     ok = libere(dove, grezze, dentro, vani)
+    if coperte is not None:  # dietro altri pezzi: il loro buio colerebbe oltre lo spigolo
+        ok &= ~coperte(dove)
     print("sonde murate", int((~ok).sum()), "su", len(ok), flush=True)
     pulite = []
     for v in grezze:
@@ -190,7 +192,17 @@ def dai_uv(oggetti, usi, righe):
         o.data.uv_layers.active_index = 0
 
 
-def cuoci(oggetti, vani, dentro, fuoco, uscita, campioni=256):
+def trapianta(prima, versi, dove, normali, lontano=0.05, quante=0.05):
+    """Per ogni sonda la vecchia più vicina che guarda dalla stessa parte: ritoccare un oggetto piccolo non chiede
+    una cottura nuova. Se è cambiata più di una sonda su venti, o una è lontana da tutte, va ricotto."""
+    passo, chi = cKDTree(np.c_[prima, versi * 0.02]).query(np.c_[dove, normali * 0.02], workers=-1)
+    nuove = passo > 1e-3
+    print("sonde trapiantate", int(nuove.sum()), "la più lontana", passo.max().round(3), flush=True)
+    assert nuove.mean() < quante and passo.max() < lontano, "la maglia è cambiata: va ricotta"
+    return chi
+
+
+def cuoci(oggetti, vani, dentro, fuoco, uscita, campioni=256, coperte=None):
     s = bpy.context.scene
     for m in bpy.data.materials:
         vesti(m)
@@ -199,10 +211,10 @@ def cuoci(oggetti, vani, dentro, fuoco, uscita, campioni=256):
     righe = math.ceil(n / LARGA)
     print("sonde", n, "righe", righe, flush=True)
     dai_uv(oggetti, usi, righe)
-    if not campioni:  # stessa maglia, luce già calcolata: si rifanno le UV e la pulizia
+    if not campioni:  # luce già calcolata: si rifanno le UV e la pulizia
         prima = np.load(uscita.with_suffix(".npz"))
-        assert len(prima["dove"]) == n and np.abs(prima["dove"] - dove).max() < 1e-4, "la maglia è cambiata: va ricotta"
-        salva([v.astype(float) for v in prima["strati"]], dove, normali, archi, dentro, vani, uscita)
+        chi = trapianta(prima["dove"], prima["normali"], dove, normali)
+        salva([v.astype(float)[chi] for v in prima["strati"]], dove, normali, archi, dentro, vani, uscita, coperte)
         return
 
     # quadretti minuscoli, uno per texel, che nessuno vede
@@ -280,13 +292,13 @@ def cuoci(oggetti, vani, dentro, fuoco, uscita, campioni=256):
         sole.rotation_euler = (-verso_sole(ora)).to_track_quat("-Z", "Y").to_euler()
         strati.append(strato(f"sole {ora}", 0, 0, math.pi, False))
     np.savez(uscita.with_suffix(".npz"), strati=np.array(strati, "f4"), dove=dove, normali=normali, archi=archi)
-    salva(strati, dove, normali, archi, dentro, vani, uscita)
+    salva(strati, dove, normali, archi, dentro, vani, uscita, coperte)
 
 
-def salva(grezze, dove, normali, archi, dentro, vani, uscita):
+def salva(grezze, dove, normali, archi, dentro, vani, uscita, coperte=None):
     righe = math.ceil(len(dove) / LARGA)
     vuote = np.zeros((LARGA * righe - len(dove), 3))
-    fila = [np.concatenate([v, vuote]).reshape(righe, LARGA, 3) for v in finisci(grezze, dove, normali, archi, dentro, vani)]
+    fila = [np.concatenate([v, vuote]).reshape(righe, LARGA, 3) for v in finisci(grezze, dove, normali, archi, dentro, vani, coperte)]
     scrivi(np.concatenate(fila).astype("f4"), uscita)
 
 
@@ -306,7 +318,8 @@ if __name__ == "__main__":
     stanza = importlib.import_module(nome)
     oggetti = stanza.costruisci()
     fuori = stanza.fuori()
-    cuoci(oggetti, stanza.VANI, stanza.DENTRO, stanza.LUME, cartella / f"{nome}_luce.exr", int(sys.argv[3]) if len(sys.argv) > 3 else 256)
+    cuoci(oggetti, stanza.VANI, stanza.DENTRO, stanza.LUME, cartella / f"{nome}_luce.exr", int(sys.argv[3]) if len(sys.argv) > 3 else 256,
+          getattr(stanza, "coperte", None))
     bpy.ops.object.select_all(action="DESELECT")
     for o in oggetti:
         o.select_set(True)

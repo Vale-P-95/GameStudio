@@ -618,21 +618,22 @@ def pesce(can, posa, lungo=0.42, scaglie=False):
     n = 14
     if scaglie:
         fitte = np.unique(np.r_[t, np.linspace(0.24, 0.92, 58)])
-        t, r, n = fitte, np.interp(fitte, t, r), 40
+        t, r, n = fitte, np.interp(fitte, [0, 0.03, 0.08, 0.14, 0.20, 0.23, *t[6:]], [0.010, 0.034, 0.064, 0.090, 0.108, 0.111, *r[6:]]), 40
     a = np.linspace(0, 2 * math.pi, n, endpoint=False)
     T, A = np.meshgrid(t, a, indexing="ij")
     R = np.repeat(r[:, None], n, 1)
     curva = 0.03 * np.sin(T * 3.0)
-    p = np.stack([T, np.cos(A) * R + curva, np.maximum(0.004, 0.55 * R + np.sin(A) * R * 0.55)], -1).reshape(-1, 3)
+    X = T + (0.035 * np.exp(-((T - 0.23) / 0.05) ** 2) * (np.abs(np.sin(A)) - 0.5) if scaglie else 0)  # l'opercolo è un arco
+    p = np.stack([X, np.cos(A) * R + curva, np.maximum(0.004, 0.55 * R + np.sin(A) * R * 0.55)], -1).reshape(-1, 3)
     dorso = np.clip(0.5 + 0.75 * np.cos(A), 0, 1).ravel()
     macchie = np.clip(onda(p * 1.0, int(can.caso.integers(1 << 30)), 0.10), 0, 1) * dorso
     c = np.array([0.70, 0.68, 0.61]) * (1 - dorso[:, None]) + np.array([0.40, 0.37, 0.27]) * dorso[:, None]
-    c = c * (1 - 0.45 * macchie[:, None])
+    c = c * (1 - (0.20 if scaglie else 0.45) * macchie[:, None])
     if scaglie:
         file, riga = np.meshgrid(np.arange(len(t)), np.arange(n), indexing="ij")
-        orlo = np.where((T > 0.24) & (T < 0.90), 0.72 + 0.42 * ((file + riga) % 2), 1.0)
-        orlo *= np.where((np.abs(A - 0.15) < 0.09) & (T > 0.25), 0.55, 1.0)  # la linea laterale
-        orlo *= np.where(T < 0.20, 0.62, 1.0)  # il capo è più scuro
+        orlo = np.where((T > 0.24) & (T < 0.90), 0.93 + 0.12 * ((file + riga) % 2), 1.0)
+        orlo *= np.where((np.abs(A - 1.25) < 0.09) & (T > 0.25), 1.30, 1.0)  # la linea laterale, chiara sul merluzzo
+        orlo *= 0.86 + 0.14 * np.clip((T - 0.14) / 0.10, 0, 1)  # il capo è appena più scuro
         c = c * orlo.ravel()[:, None]
     c[(np.abs(T.ravel() - 0.23) < 1e-6)] *= 0.45  # la fessura della branchia
     c[(T.ravel() == 0)] *= 0.45  # la bocca
@@ -641,11 +642,15 @@ def pesce(can, posa, lungo=0.42, scaglie=False):
     f = f[:, ::-1]
     can.aggiungi("pesce", posa(p * lungo), f, p[f][:, :, :2], c)
     alto = 0.066
+    occhio = -0.022 if scaglie else 0.0  # il muso sottile è più basso
 
     def pinna(punti, tinta):
         q = np.array(punti, float) * lungo
         k = [[0, i, i + 1, i + 1] for i in range(1, len(q) - 1)]
         k = [g[:3] for g in k]
+        if scaglie:  # si vedono da tutte e due le parti
+            k += [[i + len(q) for i in g[::-1]] for g in k]
+            q = np.r_[q, q]
         can.aggiungi("pesce", posa(q), k, [[(0, 0)] * 3] * len(k), tinta, False)
 
     bruno = (0.36, 0.33, 0.25)
@@ -658,7 +663,7 @@ def pesce(can, posa, lungo=0.42, scaglie=False):
     pinna([(0.25, 0.0, 0.130), (0.30, 0.028, 0.128), (0.40, 0.030, 0.118), (0.38, -0.02, 0.120)], (0.42, 0.38, 0.28))
     pinna([(0.90, 0.030, 0.02), (1.03, 0.095, 0.014), (1.00, 0.012, 0.018), (1.03, -0.075, 0.014), (0.90, -0.018, 0.02)], bruno)
     for raggio, z, tinta in ((0.021, 0.118, (0.62, 0.56, 0.36)), (0.013, 0.121, (0.05, 0.05, 0.05))):
-        q = [(0.095 + math.cos(b) * raggio, 0.030 + math.sin(b) * raggio, z) for b in a]
+        q = [((0.115 if scaglie else 0.095) + math.cos(b) * raggio, 0.030 + math.sin(b) * raggio, z + occhio) for b in a]
         pinna(q, tinta)
 
 

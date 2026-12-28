@@ -63,7 +63,7 @@ vec2 burning(vec3 p) {
 		gas = max(gas, (1.0 - gap) * (1.0 - smoothstep(0.75, 1.35, v)));
 	}
 	// Cold air bites in from the sides and tears the tips off.
-	gas -= smoothstep(0.10, 1.0, y) * (0.42 + (swirl.y + fine.y * 0.7) * 1.5);
+	gas -= smoothstep(0.10, 1.0, y) * max(0.42 + (swirl.y + fine.y * 0.7) * 1.5, 0.05);
 	gas = clamp(gas * 1.7, 0.0, 1.0);
 	float heat = clamp(gas * (1.05 - 0.45 * y) + 0.10, 0.0, 1.0);
 	// Nothing may reach the lid of the box, or the flame ends in a straight cut.
