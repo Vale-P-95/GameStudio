@@ -92,6 +92,7 @@ func _ready() -> void:
 	add_child(player)
 	welcome(player)
 	_sea.welcome(player)
+	($Sand as HarbourSand).walker = player
 	choose_view(first_view, true)
 	go_to(start_place)
 	add_child(PauseMenu.new())
@@ -264,9 +265,16 @@ func _say_view() -> void:
 	)
 
 
-## The sea, its bed in the colour of the sand, and wet feet for all that stands in it.
+## The sea, its bed and beach of sand, and wet feet for all that stands in it.
 func _fill_sea() -> void:
-	var sand := _surface("sabbia")
+	var beach := HarbourSand.new()
+	beach.name = "Sand"
+	beach.sea = _sea
+	add_child(beach)
+	var sand := beach.material
+	var drawn_beach := get_node_or_null("Drawn_sabbia") as MeshInstance3D
+	if drawn_beach != null:
+		drawn_beach.material_override = sand
 	_sea.level = float(data["mare"])
 	_sea.build(sand, WORLD_LAYER)
 	_sea.tell(sand)
