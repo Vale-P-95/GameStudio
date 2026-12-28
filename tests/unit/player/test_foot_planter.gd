@@ -209,3 +209,12 @@ func _flat_ground(from: Vector3, _to: Vector3) -> Dictionary:
 
 func _origin(bone: String) -> Vector3:
 	return _skeleton.get_bone_global_pose(_skeleton.find_bone(bone)).origin
+
+
+func test_fit_boot_moves_only_what_the_risers_ask() -> void:
+	var room := FootPlanter.FIT_ROOM
+	assert_float(FootPlanter.fit_boot(INF, INF)).is_equal(0.0)
+	assert_float(FootPlanter.fit_boot(-0.05, INF)).is_equal_approx(-0.05 - room, 0.0001)
+	assert_float(FootPlanter.fit_boot(INF, -0.03)).is_equal_approx(0.03 + room, 0.0001)
+	# A tread shorter than the boot: as much over one end as over the other.
+	assert_float(FootPlanter.fit_boot(-0.06, -0.02)).is_equal_approx(-0.02, 0.0001)

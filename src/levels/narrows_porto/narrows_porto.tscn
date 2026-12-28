@@ -90,6 +90,7 @@ bounces = PackedVector3Array(14.0, 4.1, -11.6, 19.4, 4.1, -11.6)
 script = ExtResource("12_corner")
 model = ExtResource("14_porta")
 casters = PackedStringArray("PortaAnte")
+no_sky_shadow = PackedStringArray("PortaAnte")
 replaces = PackedStringArray("porta", "anta")
 
 [node name="Scala" type="Node3D" parent="."]

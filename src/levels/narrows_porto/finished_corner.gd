@@ -7,9 +7,8 @@ extends Node3D
 ## How the name of the mesh nobody sees begins: plain walls and roof that throw the shadow of all
 ## the stones.
 const SHADOW := "Ombra"
-## Render layer of the plain shapes that throw a shadow for the many small lights: real stones and
-## slates, drawn again for each side of each lantern, cost more than the light itself.
-const PLAIN_LAYER := 1 << 10
+## Render layer of what throws no shadow in the light of the open sky (OpenSky).
+const NO_SKY_LAYER := 1 << 10
 ## How the name of a mesh for far away begins; what follows is the name of the mesh it stands for.
 const FAR := "Lontano_"
 ## The far mesh comes this much before the near one goes (m), so that there is never none. They
@@ -26,6 +25,9 @@ const MATERIALS := "res://assets/art/environments/narrows_porto/%s.tres"
 @export var model: PackedScene
 ## The meshes that throw a shadow of their own; for all the others SHADOW does.
 @export var casters: PackedStringArray = []
+## Those of them that throw none in the soft light of the open sky, where a door standing open
+## would draw a sharp shape on the paving.
+@export var no_sky_shadow: PackedStringArray = []
 ## The pieces of the grey plan it takes the place of. They are not drawn, and stay solid.
 @export var replaces: PackedStringArray = []
 ## Round things it adds where Wren walks: the middle of the base, with the radius (m) in w.
@@ -65,10 +67,11 @@ func _ready() -> void:
 	for drawn: MeshInstance3D in built.find_children("*", "MeshInstance3D", true, false):
 		if drawn.name.begins_with(SHADOW):
 			drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
-			drawn.layers |= PLAIN_LAYER
 			continue
 		if not casters.has(drawn.name):
 			drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if no_sky_shadow.has(drawn.name):
+			drawn.layers = NO_SKY_LAYER
 		for i in drawn.mesh.get_surface_count():
 			var worn := drawn.mesh.surface_get_material(i).resource_name
 			var material: Material = load(MATERIALS % worn)
@@ -97,7 +100,6 @@ func _ready() -> void:
 		var flame := _add_lamp(at, flame_color, flame_range)
 		# Without a shadow it would shine through the walls on the stairs behind them.
 		flame.shadow_enabled = true
-		flame.shadow_caster_mask = PLAIN_LAYER
 		flame.distance_fade_enabled = true
 		flame.distance_fade_begin = FLAME_FADE
 		flame.distance_fade_shadow = FLAME_SHADOW
