@@ -14,6 +14,20 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** `[x, z, raggio, 1]` nel layout; vale per le terre con `scatter_base`.
 - **Limiti:** sui sentieri non si usa: lì le radici darebbero fastidio.
 
+### Piante del porto: muri, rupe e pini
+- **Che cosa fa:** Fa crescere dalle fughe del muro armeria, finocchio marino, felce e muschio, e in cima alle rupi festuca, ginestrone, erica e pini quasi dritti.
+- **Stato:** nel porto di prova. Posa intera del 28/12.
+- **Dove sta:** `tools/blender/narrows_porto_verde/{foglie_porto,pianta_viva,piante_muro,piante_rupe,angolo_marea}.py`, `src/levels/narrows_porto/riva/shore_plants.gd`. PR 899.
+- **Costo:** 8.000 posti disegnati con tre livelli; misura voce per voce in arrivo. Memoria: un foglio da 11 MB, calcolato dalle dimensioni.
+- **Fonte:** inventata, guardando foto vere di ogni specie.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/porto-verde-2026-12-28.jpg)
+- **Problema:** armeria, finocchio marino, felce e muschio devono nascere dalle fughe vere fra le pietre, non stare incollati al muro, e reggere lo sguardo da 30 cm.
+- **Come funziona:** uno script Blender costruisce ogni pianta foglia per foglia (rosette, forche a tre, fogliette a coppie) già in tre livelli: i livelli lontani usano meno foglie, più larghe. Tutte pescano da un solo foglio di foglie e fiori. Un secondo script lancia raggi contro il muro, trova dove la pietra rientra e sceglie le fughe sopra la linea di marea, a gruppi. La lista dei punti è un file di dati letto da `ShorePlants`. Il vento è quello comune del gioco. In cima alla rupe i cespugli sono cupole di rametti incrociati, più basse verso il mare; il pino è un tronco vero con palchi di rami e un ciuffo di aghi a ogni punta.
+- **Come si usa:** [come si rifà](../../assets/art/environments/narrows_riva/README.md); si aggiunge un nodo `ShorePlants` con libreria, lista e materiale.
+- **Misurato:** da vicino da 800 a 30.000 triangoli a pianta (14.000 il pino grande), nel livello lontano da 54 a 2.300. Un solo foglio da 11 MB per tutte in BC7, calcolati dalle dimensioni. Millisecondi sul PC non misurati.
+- **Limiti:** ogni pianta è un disegno a sé: per una rupe intera servirà raggrupparle. Il cambio di livello è netto, con 0,3 m di sovrapposizione.
+- **Provato e scartato:** radice in fondo alla fuga (la pietra inghiottiva la pianta: ora sta 1 cm sotto la faccia), cuscini di muschio con le sole tessere stese (parevano sassi lisci: una su tre sta ritta), teste di armeria con i fiori tutti rivolti in fuori (palline di carta), alga rossa con cinque biforcazioni (pareva un pettine: ora quattro, più larghe), ulva a nastri con venature (insalata: ora lamine larghe e lisce), specie sparse a distanze regolari (carta da parati: ora gruppi attorno allo scolo e nelle fughe più fonde), aghi di pino fitti e ritaglio allargato da lontano (palette piene: ora a mazzetti, e oltre i 9 m una stella di pochi raggi larghi, perché gli aghi fini nelle copie ridotte si fondono e il pino pareva una quercia), bordi sfumati (`alpha_to_coverage`) su tutte le piante (il motore smette di disegnare insieme le copie uguali: da 88 a 1.066 chiamate nella rupe di prova; ora solo sulle chiome dei pini, 91), cespugli a cupola (parevano potati: ora la sagoma si rompe in teste diverse, con getti lunghi e fiori solo a gruppi), fuco tagliato tutto alla stessa altezza (una frangia: ora corte e lunghe insieme, pietra nuda in mezzo), petali su tessere piatte da vicino (dischi: ora cinque petali modellati).
+
 ### Aggiungere un luogo senza spostare il bosco
 - **Che cosa fa:** Aggiunge un sentiero o un oggetto senza rimescolare il bosco già approvato.
 - **Stato:** in gioco. A Cedar Deep (`luoghi.json`).

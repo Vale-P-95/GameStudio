@@ -23,6 +23,7 @@
 
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/lanterne.glb" id="18_lanterne"]
 [ext_resource type="Script" path="res://src/levels/narrows_porto/open_sky.gd" id="19_open_sky"]
+[ext_resource type="PackedScene" path="res://src/levels/narrows_porto/riva/harbour_shore.tscn" id="20_shore"]
 
 [sub_resource type="Environment" id="Env_noon"]
 background_mode = 2
@@ -140,6 +141,8 @@ picture = NodePath("../WorldEnvironment")
 script = ExtResource("12_corner")
 model = ExtResource("19_stenditoi")
 replaces = PackedStringArray("Stenditoio delle reti")
+
+[node name="HarbourShore" parent="." instance=ExtResource("20_shore")]
 
 [node name="Sea" type="Node3D" parent="."]
 script = ExtResource("10_sea")

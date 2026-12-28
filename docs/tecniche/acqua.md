@@ -137,7 +137,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Riva del porto: marea, massi e alghe
 - **Che cosa fa:** Disegna su muro, massi e sabbia le fasce lasciate dalla marea, con balani, licheni e alghe.
-- **Stato:** nel porto di prova. Nell'angolo campione sotto lo scolo della banchina.
+- **Stato:** nel porto di prova. Dall'angolo campione sotto lo scolo a tutta la riva.
 - **Dove sta:** `tools/blender/narrows_porto_verde/`, `assets/art/environments/narrows_riva/`, `src/levels/narrows_porto/riva/`. PR 899.
 - **Costo:** Cloud, inquadratura della tavola a 1280×720: 50 disegni e 1,27 milioni di triangoli con le ombre. Memoria delle texture 108 MB in BC7, calcolata dalle dimensioni. Millisecondi sul PC non misurati.
 - **Fonte:** inventata, con massi e sabbia da scansioni CC0.

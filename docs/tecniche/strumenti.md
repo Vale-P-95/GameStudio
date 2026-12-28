@@ -151,7 +151,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Costo:** meno di 8 minuti stimati sul PC.
 - **Fonte:** nostra, dalla [mappa dei costi](#mappa-dei-costi).
 - **Come funziona:** guarda attorno a ogni 5 m dei percorsi e tiene i tre punti peggiori; li disegna interi e senza una voce alla volta; salva la stessa immagine nativa e con FSR 2 al 67%, ferma e con la camera che gira. La corsa non vale se il gioco rimette una voce spenta, se la scala 3D non è quella voluta, se Wren non si vede o se l'immagine non è della misura chiesta.
-- **Come si usa:** `godot --path . --disable-vsync res://tools/godot/harbour_cost.tscn -- <cartella>`.
+- **Come si usa:** `godot --path . --disable-vsync res://tools/godot/harbour_cost.tscn -- <cartella>`. Con `2560x1440 riva` in coda misura invece i tre punti pieni di rocce e piante (rupe est, spiaggia, promontorio) e toglie un gruppo della riva alla volta.
 - **Limiti:** il peggior fotogramma è quello della vista ferma, non della camminata. Le voci si coprono, la somma non fa il totale.
 - **Provato e scartato:** fermare il mondo con `Engine.time_scale = 0` riempie le posizioni di valori non finiti: si mette in pausa. `get_viewport().get_texture().get_size()` conta nelle unità dell'interfaccia: la misura vera si legge dall'immagine. Una `Camera3D` spostata a salti va senza interpolazione fisica, o disegna ancora dal punto prima.
 
