@@ -4,7 +4,7 @@ documento: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9
 adesso:
   fase: 0
   voce: R-030
-  testo: "Aggiornato il 28/12 alle 14:45. Obiettivo finale fissato: porto più tre zone, non più grande per ora; schede e pianta in corso. Hai approvato la [[acqua|riva che resta bagnata]], lo [[angolo|scoglio campione]] e il piano delle [[superfici|superfici]]. In corso: cielo e meteo, altre piante, sabbia, controllo delle stanze ingrandite, occhi e capelli di [[primi-piani|Wren]]. Saldo 310,67 crediti."
+  testo: "Aggiornato il 28/12 alle 14:47. Hai approvato la [[mappa|mappa definitiva]]: porto più Cantina del mare, Cava e pineta, Secca del relitto, 146 × 86 m. Sulla carta è pronta, il modello grigio è in corso. Hai approvato la [[acqua|riva che resta bagnata]], lo [[angolo|scoglio campione]] e il piano delle [[superfici|superfici]]. In corso: cielo e meteo, altre piante, sabbia, controllo delle stanze ingrandite, occhi e capelli di [[primi-piani|Wren]]. Spesi finora circa 378 crediti, saldo 310,67: prima alle tavole, video solo se li chiedi tu."
 
 fasi:
   - nome: Stile e concept
@@ -18,8 +18,9 @@ fasi:
         - {testo: "Quattro interni in grigio con video: locanda, casa, rimessa, loggia", stato: fatto, tavole: grigi}
         - {testo: "Otto tavole degli interni, approvate", stato: fatto, tavole: interni}
         - {testo: "Quattro tavole di piante e rocce, approvate", stato: fatto, tavole: piante}
-        - {testo: "Obiettivo finale fissato: porto più grotta delle maree, cava e bosco dei pini, secca del relitto", stato: fatto}
-        - {testo: "Schede e pianta delle tre zone, ancora modificabili", stato: in corso}
+        - {testo: "Obiettivo finale fissato: porto più Cantina del mare, Cava e pineta, Secca del relitto", stato: fatto}
+        - {testo: "Schede e pianta delle tre zone, approvate sulla carta", stato: fatto, tavole: mappa}
+        - {testo: "Modello grigio delle tre zone, da percorrere", stato: in corso}
         - Misure sul PC e foto da 12 punti fissi
         - PR pronte unite dopo la misura
     wren:
@@ -38,7 +39,7 @@ fasi:
 
   - nome: Angolo campione
     ambiente:
-      titolo: 100 × 100 m finiti
+      titolo: Porto finito
       passi:
         - {testo: Proprietà di luce e acqua elencate, stato: fatto, link: "https://claude.ai/artifact/17wLpwdtcTCAwZN445yCEF"}
         - {testo: "Luce di mezzogiorno e tramonto", stato: in corso, tavole: luci}
@@ -95,7 +96,7 @@ fasi:
     ambiente:
       titolo: Tutta la terra
       passi:
-        - Il porto, poi le tre zone della mappa obiettivo
+        - {testo: "Porto finito con i tre attacchi, poi Cantina, Cava e pineta, Secca", tavole: mappa}
         - Case, stanze, flora, roccia e faro
         - Altre dieci tavole aggiornate
         - Porte e finestre tutte diverse
@@ -363,6 +364,14 @@ tavole:
       - "acqua-riva.mp4|Riva che resta bagnata, accanto al vero: approvata"
       - "acqua-porto.jpg|Porto e vasche di prova, prima e dopo"
       - "acqua-vero.jpg|Acqua vera e acqua delle vasche, sotto la stessa luce"
+  mappa:
+    titolo: La mappa definitiva sulla carta
+    file:
+      - "mappa-pianta.jpg|La pianta con i tre giri"
+      - "mappa-dislivelli.jpg|I dislivelli"
+      - "mappa-a.jpg|A. Cantina del mare"
+      - "mappa-b.jpg|B. Cava e pineta"
+      - "mappa-c.jpg|C. Secca del relitto"
   angolo:
     titolo: "Lo scoglio campione"
     file:
@@ -390,6 +399,7 @@ tavole_voci:
   R-010: [porto]
   R-014: [altezza, primi-piani, abiti, wren-3d, occhi, wren-corpo, wren-vestito, corpo]
   R-015: [camminata-wren, colpo, movimento, scheletro]
+  R-031: [mappa]
   R-019: [porto, fronte]
   R-020: [spada-3d, presa, bozze]
   R-024: [porto, interni, wren-corpo]

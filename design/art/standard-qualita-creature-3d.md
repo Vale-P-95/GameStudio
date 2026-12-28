@@ -17,7 +17,7 @@ visivo approvato è la coppia leshy e curupira della PR 226 (prima/dopo in `asse
 Il dettaglio è **massimo, leggibile e pulito** su tutta la creatura. Massimo significa che ogni parte descritta dalla
 scheda è modellata o dipinta, non suggerita. Leggibile significa che si capisce a distanza di gioco (silhouette) e in
 primo piano (forma). Pulito significa niente rumore, macchie, sbavature o grana sporca: il dettaglio segue lo stile
-"libro illustrato vivo" (D-026), con pennellate e gradienti, mai rumore fotografico.
+realistico (D-078), con superfici ricavate da materiali veri (D-082).
 
 ## 2. Cosa controllare, parte per parte
 
@@ -31,7 +31,7 @@ primo piano (forma). Pulito significa niente rumore, macchie, sbavature o grana 
 | **Vestiti e accessori** | Cuciture, bottoni, trama del tessuto, nodi e trefoli di corde, metallo e cuoio distinguibili; lato dei bottoni e delle chiusure da canone | Abiti come pelle dipinta, accessori fusi al corpo |
 | **Texture** | 4096 px, base color pulita, ridipinta dove la base Higgsfield è sgranata; roughness che distingue pelle, pelo, stoffa e metallo | Grana sporca, cuciture visibili tra isole UV, colori lavati |
 | **Colore** | Vista frontale renderizzata con la vista colore `Khronos PBR Neutral` e confrontata con la vista della tavola (`color_check.py`): ΔE00 fino a 5 su volto, pelo o pelle e vestiti; oltre 8 si corregge prima della consegna | Colori lavati o più scuri del concept, velature, ombre del concept dipinte nella texture sotto la luce di Blender |
-| **Contorno** | Filo seppia `#4A3021`, sottile come su leshy e curupira (circa 0,3% dell'altezza, sul volto 0,3 di quello del corpo) | Contorno nero o spesso che copre il dettaglio |
+| **Contorno** | Nessun contorno disegnato (D-078, 27/12/2026): i volumi si leggono da luce e materiali | Filo seppia o nero sui modelli nuovi |
 
 ## 2b. Fedeltà al riferimento (metodo dal 21/12/2026)
 
@@ -39,7 +39,7 @@ Approvato da Valerio il 21/12/2026. Procedura completa nella skill `fedelta-rife
 (`.claude/skills/fedelta-riferimento/SKILL.md`), ricerca in [`docs/tools/strumenti-fedelta-3d.md`](../../docs/tools/strumenti-fedelta-3d.md).
 
 1. **Tavola multivista** (fronte, fianchi, retro in una sola immagine Seedream) prima di ogni base 3D.
-2. **Base Hunyuan 3.1 Pro** dalle viste ritagliate, 500k facce con PBR; Rodin Gen-2.5 HighPack solo per i boss.
+2. **Base 3D** dalle viste ritagliate, 500k facce con PBR: Meshy per la forma, Tripo per la pelle (D-083, dal 27/12/2026; prima Hunyuan 3.1 Pro).
 3. **Concept proiettato sulla texture** in Blender, con la mappa di copertura per i ritocchi.
 4. **Barbe, capelli, pelo, rametti in geometria** (hair card, shell fur, parti separate), mai solo dipinti.
 5. **Resa colore neutra e luce ricavata dal concept** per i render di confronto; tabella dei colori nella consegna.

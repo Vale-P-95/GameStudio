@@ -10,7 +10,7 @@ Each agent owns a specific domain, enforcing separation of concerns and quality.
 - **Version Control**: Git with trunk-based development
 - **Build System**: Godot export templates; CI in `.github/workflows/` (godot-ci 4.7.2)
 - **Asset Pipeline**: Blender 5.3 → glTF → Godot; Krita, Material Maker; AI assets logged in `assets/ai-generated/AI_ASSET_LOG.md`
-- **Game**: original stylized 3D fantasy open-world action RPG with creatures from world mythologies (`docs/decisions/0002-direzione-gioco.md`)
+- **Game**: original realistic medieval-fantasy 3D open-world action RPG, no drawn outline (D-078), with creatures from world mythologies (`docs/decisions/0002-direzione-gioco.md`)
 
 > **Note**: Engine-specialist agents exist for Godot, Unity, and Unreal with
 > dedicated sub-specialists. Use the set matching your engine.
@@ -97,7 +97,7 @@ elsewhere in the repo, so they are restated here rather than lost:
   Prima di scriverlo, raccogli e usa le informazioni già prodotte dalle altre sessioni di sviluppo: scheda della creatura in `design/bestiary/bestiario.md`,
   trama e lore in `design/narrative/`, stile grafico in `design/art/` (modello di prompt in `design/art/esplorazione-stile.md`), concept già approvati
   in `assets/art/concept/`. Registra ogni asset generato con il prompt completo in `assets/ai-generated/AI_ASSET_LOG.md`, e stima i crediti prima di generare.
-  **Modello e struttura (regola di Valerio, 21/12/2026):** `muse_image_2_0` (0,25 crediti) per esplorazioni, ambienti, prop e armi; `seedream_5_5` (1,5) solo per la tavola finale di una creatura; niente immagini superflue, più viste e dettagli in una sola tavola. Struttura del brief, modelli per tipo e controlli: `design/art/guida-prompt-higgsfield.md`.
+  **Modello e struttura (regola di Valerio, 28/12/2026):** `gpt_image_2_6` per le tavole del porto e di Wren, `muse_image_2_0` (0,25 crediti) per le prove economiche; altre creature e terre si concordano quando si riprendono (D-085); crediti sopra i 60 prima alle tavole, video solo se li chiede lui; niente immagini superflue, più viste e dettagli in una sola tavola. Struttura del brief, modelli per tipo e controlli: `design/art/guida-prompt-higgsfield.md`.
 
 ## Regole condivise per tutte le sessioni (regola di Valerio)
 

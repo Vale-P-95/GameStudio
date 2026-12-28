@@ -40,7 +40,8 @@ func _ready() -> void:
 	layer = 6
 	var column := MenuSheet.build(self, Color(0.0, 0.0, 0.0, 0.35), "UI.TRAVEL.TITLE", 760)
 	var purse := tr("UI.TRAVEL.PURSE").format({"fare": _fare, "coins": _stores.coins})
-	column.add_child(UiKit.label(purse, 28))
+	column.add_child(MenuStyle.label(purse, 28, MenuStyle.CREAM_SOFT))
+	column.add_child(MenuSheet.spacer(20))
 	for refuge in _refuges:
 		var button := MenuSheet.button(column, name_of(refuge), choose.bind(refuge))
 		# Disabled buttons keep the focus, so a pad never loses its place.

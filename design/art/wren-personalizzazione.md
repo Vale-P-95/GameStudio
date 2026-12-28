@@ -81,9 +81,9 @@ Il cappotto chiaro di base non convince Valerio, che chiede alternative che non 
 Valerio ha giudicato "orrendi" i pezzi costruiti via script. Armi, outfit e oggetti rapidi si rifanno con il metodo delle creature approvate (regola qualità 3D):
 
 1. pezzo isolato dalla tavola concept approvata e riferimento pulito con Higgsfield (`assets/art/concept/characters/wren/riferimenti-3d/`);
-2. base image-to-3D con Hunyuan 3D v3 (PBR);
+2. base image-to-3D con Meshy per la forma e Tripo per la pelle (D-083);
 3. rifinitura con `tools/creature_pipeline/`: decimazione con zone protette, UV, bake 4K, LOD, QA ed export;
-4. preparazione per il gioco e confronto col concept a colori pieni, contorno seppia sottile.
+4. preparazione per il gioco e confronto col concept a colori pieni, nessun contorno disegnato (D-078).
 
 Prompt e job: `assets/ai-generated/prompts/wren-3d-dai-concept-2026-12-21.md`; registro in `AI_ASSET_LOG.md`.
 
