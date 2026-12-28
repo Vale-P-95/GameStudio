@@ -73,7 +73,7 @@ voci:
       - 788
     prove: []
     note: >-
-      Il 28/12/2026 Valerio approva elenco (16 specie e 5 rocce), video in grigio e quattro tavole, 13 crediti. Alberi oltre il ponte quasi dritti. Scoglio campione approvato (PR 899): si passa alle altre specie. Approvato anche il secondo gruppo, ora posato nel porto (PR 899); rupe, pini e prato rifatti, ancora in ritocco.
+      Il 28/12/2026 Valerio approva elenco (16 specie e 5 rocce), video in grigio e quattro tavole, 13 crediti. Alberi oltre il ponte quasi dritti. Scoglio campione approvato (PR 899): si passa alle altre specie. Approvato anche il secondo gruppo, ora posato nel porto (PR 899); rupe, pini e prato rifatti. Prima misura in QHD, indicativa a scheda calda: rupe 35,5 ms di giorno e 39,3 al tramonto, pini circa 11 e piante basse circa 10; sono i primi da alleggerire.
 
   - id: R-004
     titolo: Ogni oggetto ha un motivo
@@ -156,7 +156,7 @@ voci:
     pr:
       - 876
     prove: []
-    note: 'Deciso da Valerio il 27/12/2026: +70% di superficie, da 47 a 80 m² in media. La PR 876 ha ridotto gli oggetti sparsi. Il 28/12/2026 casa e rimessa più grandi provate sul PC, 62-87 fps a 1920 × 1080; ingrandite anche loggia e locanda, oggetti e passaggi controllati. Le quattro stanze: «Per il momento vanno bene». Ombre alleggerite, si misurano nel giro unico sul PC.'
+    note: 'Deciso da Valerio il 27/12/2026: +70% di superficie, da 47 a 80 m² in media. La PR 876 ha ridotto gli oggetti sparsi. Il 28/12/2026 casa e rimessa più grandi provate sul PC, 62-87 fps a 1920 × 1080; ingrandite anche loggia e locanda, oggetti e passaggi controllati. Le quattro stanze: «Per il momento vanno bene». Ombre alleggerite, in misura sul PC dal 28/12/2026 sera: primo numero in QHD, loggia 17,5 ms.'
 
   - id: R-008
     titolo: Superfici con volume
@@ -176,6 +176,8 @@ voci:
       - 1
       - 3
     pr:
+      - 921
+      - 917
       - 909
       - 901
       - 892
@@ -183,7 +185,7 @@ voci:
       - 863
     prove: []
     note: >-
-      Il 28/12/2026 Valerio chiede superfici realistiche con Material Maker e rilievo vero in Blender. Elencate le 13 che servono agli interni; dieci sono pronte (PR 892). Programma approvato il 28/12/2026: si correggono pietra, venature e ruggine, poi corda, vimini, legna, fuliggine, usura e bagnato. Corrette e completate lo stesso giorno. Valerio chiede poi una corteccia migliore e fotorealismo dove possibile: si riparte da foto e scansioni vere, conservate nella raccolta dei riferimenti reali. Avviati anche i materiali dei vestiti. Vestiti fatti (PR 901). Piano nuovo approvato: sabbia della spiaggia (fatta, PR 909), esterni del porto in corso, poi armi e metalli.
+      Il 28/12/2026 Valerio chiede superfici realistiche con Material Maker e rilievo vero in Blender. Elencate le 13 che servono agli interni; dieci sono pronte (PR 892). Programma approvato il 28/12/2026: si correggono pietra, venature e ruggine, poi corda, vimini, legna, fuliggine, usura e bagnato. Corrette e completate lo stesso giorno. Valerio chiede poi una corteccia migliore e fotorealismo dove possibile: si riparte da foto e scansioni vere, conservate nella raccolta dei riferimenti reali. Avviati anche i materiali dei vestiti. Vestiti fatti (PR 901). Piano nuovo approvato: sabbia della spiaggia (fatta, PR 909), esterni del porto in corso, poi armi e metalli. Selciato (PR 917) e tetti in ardesia (PR 921, da unire dopo le misure) approvati. Corda nuova: aspetto approvato, avvolgimento alla gru da rifare. Pontile pronto da montare, barche da iniziare.
 
   - id: R-009
     titolo: Erba che non spunta
@@ -700,7 +702,7 @@ voci:
       - 910
     prove: []
     note: >-
-      Approvata sulla carta il 28/12/2026 (https://claude.ai/artifact/XGMBQDUETf1Dp17XVbhGwb), 146 × 86 m, circa 5.000 m² calpestabili, tre giri chiusi. A Cantina del mare sotto la locanda, B Cava e pineta, C Secca del relitto. Marea ferma, zattera al posto della barca, la vecchia terra resta solo magazzino di pezzi. Modello grigio delle tre zone approvato («mi convince», PR 910). Approvate le tavole d'insieme e di dettaglio delle tre zone e le tre del relitto, nave di circa 29 m. In corso torre e gru, poi scivolo e scale fra spiaggia e banchina. Poi porto finito con i tre attacchi, e infine A, B e C.
+      Approvata sulla carta il 28/12/2026 (https://claude.ai/artifact/XGMBQDUETf1Dp17XVbhGwb), 146 × 86 m, circa 5.000 m² calpestabili, tre giri chiusi. A Cantina del mare sotto la locanda, B Cava e pineta, C Secca del relitto. Marea ferma, zattera al posto della barca, la vecchia terra resta solo magazzino di pezzi. Modello grigio delle tre zone approvato («mi convince», PR 910). Approvate le tavole d'insieme e di dettaglio delle tre zone e le tre del relitto, nave di circa 29 m. Torre, gru, scala sull'acqua e scivolo costruiti; gesto della gru a manovella approvato, mancano i suoni. Poi porto finito con i tre attacchi, e infine A, B e C.
 
   - id: R-032
     titolo: Tutte le tecniche del gioco in un documento
@@ -743,10 +745,12 @@ voci:
       - 3
       - 4
     pr:
+      - 920
+      - 919
       - 908
     prove: []
     note: >-
-      Risposta di Valerio alla proposta "Puntare a 60 stabili in QHD con la grafica che vuoi". Decisione D-086. Le misure di casa e rimessa del 28/12/2026 erano a 1920 × 1080. Prima misura a 2560 × 1440 lo stesso giorno, con Wren ferma e stanze prima dell'ingrandimento: casa 52-56 fps di giorno e 46-52 di sera, rimessa 53-55 e 42-43; punto peggiore 23 ms. Frena la scheda video. Si alleggerisce per prima la rimessa di sera, con foto uguali prima e dopo.
+      Risposta di Valerio alla proposta "Puntare a 60 stabili in QHD con la grafica che vuoi". Decisione D-086. Le misure di casa e rimessa del 28/12/2026 erano a 1920 × 1080. Prima misura a 2560 × 1440 lo stesso giorno, con Wren ferma e stanze prima dell'ingrandimento: casa 52-56 fps di giorno e 46-52 di sera, rimessa 53-55 e 42-43; punto peggiore 23 ms. Frena la scheda video. Il 28/12/2026 sera Valerio conferma: 60 resta il traguardo, senza sacrificare la grafica; dove un punto resta sotto, conta che sia stabile. Prove sul PC in corso in QHD e Full HD. Chiede una classifica oggettiva dei costi, con la misura ripetuta dopo ogni modifica; nessuna tecnica entra se si perdono resa o dettagli. Ricerca delle tecniche unita (PR 919), prove acceso e spento pronte (PR 920).
 
   - id: O-01
     titolo: Budget di millisecondi e memoria per corsia

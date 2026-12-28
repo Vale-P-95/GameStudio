@@ -4,7 +4,7 @@ documento: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9
 adesso:
   fase: 0
   voce: R-030
-  testo: "Aggiornato il 28/12 alle 19:55. Hai approvato [[wren-finale|volto e corpo definitivi di Wren]], le [[mosse|sei mosse di base]], le [[luci|luci nuove di tramonto e giorno]], le tavole di [[tavole-zone|Cantina, Cava e Secca]] e quelle del [[relitto|relitto]]. Le quattro [[casa|stanze ingrandite]] per il momento vanno bene. Nel porto di prova ci sono [[acqua|acqua e schiuma]] nuove; [[verde|rupe, pini e prato]] sono in ritocco. In corso: torre e gru, poi scivolo e scale. Si prepara il giro unico sul tuo PC: ti avvisiamo quando è tutto pronto. Traguardo: 60 fotogrammi stabili a 2560 × 1440. Spesi finora circa 408 crediti, saldo 280,67."
+  testo: "Aggiornato il 29/12 alle 00:45. Hai approvato [[esterni|selciato e tetti in ardesia]] e la [[torre|gru a manovella]]: l'avvolgimento della corda è da rifare. Prove sul tuo PC in corso, in QHD e Full HD. Primi numeri in QHD, indicativi perché la scheda è calda: loggia 17,5 ms, [[verde|rupe]] 35,5 di giorno e 39,3 al tramonto. Il traguardo resta 60 fotogrammi stabili, cioè 16,7 ms, senza sacrificare la grafica. Avviata la ricerca per alleggerire: prima i numeri, poi si sceglie. [[wren-finale|Wren definitivo]] è da montare nel gioco, le barche sono da iniziare. Spesi finora circa 408 crediti, saldo 280,67."
 
 fasi:
   - nome: Stile e concept
@@ -23,7 +23,7 @@ fasi:
         - {testo: "Modello grigio delle tre zone, approvato", stato: fatto, tavole: zone}
         - {testo: "Tavole delle tre zone, d'insieme e di dettaglio, approvate", stato: fatto, tavole: tavole-zone}
         - {testo: "Relitto: nave di circa 29 m, modello grigio e tre tavole, approvati", stato: fatto, tavole: relitto}
-        - {testo: "Giro unico sul PC: prova completa online, poi misure e foto da 12 punti fissi", stato: in corso}
+        - {testo: "Giro unico sul PC: prove in QHD e Full HD, poi foto da 12 punti fissi", stato: in corso}
         - PR pronte unite dopo la misura
     wren:
       titolo: Concept di Wren
@@ -51,14 +51,18 @@ fasi:
         - {testo: "Tecniche di pioggia, acqua, vento, cielo e fisica raccolte in una pagina", stato: fatto, link: "https://claude.ai/artifact/EvPdyprey74ucHTNUNdhjf"}
         - {testo: "Quattro stanze ingrandite: \"per il momento vanno bene\"", stato: fatto, tavole: casa}
         - {testo: "Prima misura a 2560 × 1440, stanze prima dell'ingrandimento: casa 46-56 fps, rimessa 42-55", stato: fatto}
-        - {testo: "Ombre delle stanze alleggerite a parità di resa: si misura sul PC, da 23 ms a 16,7", stato: in corso}
+        - {testo: "Ombre delle stanze alleggerite a parità di resa; prima misura in QHD, loggia 17,5 ms", stato: in corso}
+        - {testo: "Alleggerire il porto senza perdite: classifica dei costi, prima rupe, pini e piante basse", stato: in corso, tavole: verde}
         - {testo: "Superfici degli interni da foto e scansioni vere", stato: fatto, tavole: superfici}
         - {testo: "Sabbia della spiaggia, con impronte e bagnato", stato: fatto, tavole: sabbia}
-        - {testo: "Esterni del porto: selciato, assi, ardesia, reti, cime, barche; poi armi e metalli", stato: in corso}
+        - {testo: "Selciato e tetti in ardesia, approvati", stato: fatto, tavole: esterni}
+        - {testo: "Corda nuova: aspetto approvato, avvolgimento alla gru da rifare", stato: in corso, tavole: esterni}
+        - Pontile da montare, reti e barche; poi armi e metalli
         - {testo: "Scoglio campione con alghe e pozze, approvato", stato: fatto, tavole: angolo}
         - {testo: "Piante e rocce posate nel porto; rupe, pini e prato rifatti, ancora in ritocco", stato: in corso, tavole: verde}
-        - {testo: "Torre e gru", stato: in corso, tavole: torre}
-        - Scivolo e scale fra spiaggia e banchina
+        - {testo: "Torre, gru, scala sull'acqua e scivolo costruiti; ritocchi alla torre", stato: in corso, tavole: torre}
+        - {testo: "Gru a manovella: gesto approvato, mancano i suoni", stato: in corso, tavole: torre}
+        - Veleria, scale alte, muri, ponte e arco, ancora in grigio
         - {testo: "Gradini, tramonto e malta corretti; la punta dello scarpone si risolve sul nuovo Wren", stato: in corso, tavole: notte}
         - Erba e suoni al livello finale
         - {testo: "Contorno marrone tolto: stile realistico, senza linee", stato: fatto}
@@ -112,7 +116,7 @@ fasi:
       passi:
         - {testo: "Metodo approvato: movimenti veri catturati, rifiniti a mano in Blender", stato: fatto}
         - {testo: "Camminata, corsa, salto e capriola accettate come base", stato: fatto, tavole: mosse}
-        - {testo: "Filmati delle sei mosse pronti per il giro unico sul PC", stato: in corso}
+        - {testo: "Filmati delle sei mosse pronti per le prove sul PC", stato: in corso}
         - {testo: "Capriola e busto nella corsa corretti prima dei filmati", stato: fatto, tavole: mosse}
         - Partenze, arresti, giri e passi di lato
         - {testo: "Colpi scelti: leggero B e pesante A; video da 35 crediti sospeso", stato: fatto, tavole: ab}
@@ -407,7 +411,18 @@ tavole:
   torre:
     titolo: "Torre e gru"
     file:
+      - "gru.mp4|La gru a manovella in funzione"
+      - "torre-3.jpg|Wren alla manovella"
+      - "torre-1.jpg|Tavola approvata e gioco"
+      - "torre-2.jpg|Scivolo e scala sull'acqua"
       - "porto-2.jpg|La tavola approvata"
+  esterni:
+    titolo: "Selciato, tetti e corda"
+    file:
+      - "esterni-1.jpg|Selciato e pontile accanto alle foto vere"
+      - "selciato-bagnato.jpg|Selciato bagnato, prima e dopo"
+      - "esterni-2.jpg|Tetti in ardesia accanto alle foto vere"
+      - "esterni-3.jpg|La corda nuova; avvolgimento da rifare"
   wren-finale:
     titolo: "Wren definitivo"
     file:
@@ -484,11 +499,12 @@ tavole_voci:
   R-002: [luci, acqua, meteo]
   R-003: [verde, piante2, angolo, piante]
   R-007: [interni, casa]
-  R-008: [superfici, sabbia, angolo, abiti]
+  R-008: [esterni, superfici, sabbia, angolo, abiti]
   R-010: [porto]
   R-014: [wren-finale, occhi, altezza, primi-piani, abiti, wren-3d, wren-corpo, wren-vestito, corpo]
   R-015: [mosse, ab, camminata-wren, colpo, movimento, scheletro]
-  R-031: [tavole-zone, relitto, zone, mappa]
+  R-033: [verde]
+  R-031: [torre, tavole-zone, relitto, zone, mappa]
   R-019: [porto, fronte]
   R-020: [spada-3d, presa, bozze]
   R-024: [porto, interni, wren-corpo]
