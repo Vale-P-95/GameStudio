@@ -1,5 +1,7 @@
 # Priorità e scelte di Valerio non ancora nei documenti
 
+> **Superato in parte dal 27/12/2026.** Oggi si lavora solo su The Narrows, Wren e le sue animazioni; Stillmere non è più il primo scenario e i difetti del vecchio Wren non si correggono, perché il modello si rifà. La mappa obiettivo è in D-079. Le liste qui sotto restano come promemoria.
+
 Copiate il 25/12/2026 dalla cartella condivisa (coordinamento/priorita-prossimo-giro.md e appunti dei thread). Fonte: messaggio di Valerio del 24/12, ore 23:08 e seguenti.
 
 ## Decisione del 25/12 (prevale sulla lista sotto)

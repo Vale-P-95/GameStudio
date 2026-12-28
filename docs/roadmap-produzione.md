@@ -4,6 +4,8 @@
 Skill usate: `estimate` (metodo), `scope-check`, `pacing-and-the-player-journey`, `verifica-fonti` (numeri dal registro e dalle quote).
 Pubblicazione su Steam: in pausa (D-003); il piano arriva alla demo perché richiesto, ma ogni passo Steam resta soggetto a una decisione di Valerio.
 
+> **In pausa dal 27/12/2026.** Il primo scenario è The Narrows, non Stillmere, e si lavora solo su porto e Wren. Stato attuale in [ROADMAP.md](ROADMAP.md); questo piano resta come metodo di stima.
+
 ## 1. Dove siamo (dai documenti, 21/12/2026)
 
 | Area | Stato | Fonte |
