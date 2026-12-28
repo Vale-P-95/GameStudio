@@ -328,3 +328,5 @@ assets/**/*_T_*.jpg.import
 # Cieli scaricati da prepara.py per le vasche dell'acqua (circa 48 MB)
 tools/godot/water_tanks/cieli/*
 !tools/godot/water_tanks/cieli/.gdignore
+tools/godot/harbour_sky/cieli/*
+!tools/godot/harbour_sky/cieli/.gdignore

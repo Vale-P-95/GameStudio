@@ -60,6 +60,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Aria con volume e nebbia | adattata | nel gioco a Cedar Deep, spenta | raggi e profondità netti; sul PC costava 2,3 ms in QHD, troppo: alleggerita, da rimisurare | [scheda](#aria-con-volume) |
 | Mare che conosce la riva: arrivo, altezza e rottura delle onde calcolati una volta in una mappa | inventata | in prova | onde, schiuma e sabbia bagnata coerenti senza simulazioni; costo da misurare | [scheda](#mare-che-conosce-la-riva) |
 | Vasche dell'acqua: lo stesso mare sotto otto cieli fotografati, con il riferimento vero ritagliato dalla stessa foto | adattata | in uso come strumento | vero e gioco hanno la stessa luce, quindi ogni differenza è colpa dell'acqua | [scheda](#vasche-dellacqua) |
+| Porto sotto un cielo vero: una foto a 360 gradi illumina la scena di gioco e si confronta con il nostro cielo dallo stesso punto | adattata | in uso come strumento | mostra che cosa non torna in cielo, coperto, pioggia e foschia senza toccare il gioco | [scheda](#porto-sotto-un-cielo-vero) |
 | Luci spezzate, riflessi e onde contro gli ostacoli: luce propria dello shader e mappa delle distanze dalle pareti | adattata | in prova nel porto grigio | scia di scintille e cerchi attorno ai pali senza simulazioni; costo sul PC da misurare | [scheda](#luci-spezzate-riflessi-e-onde-contro-gli-ostacoli-nel-mare-del-porto) |
 | Riva che resta bagnata: l'ultima onda ricostruita dalla formula | inventata | in prova nel porto grigio | sabbia, muri e pali si bagnano e si asciugano con l'onda vera, senza mappe da aggiornare; costo sul PC da misurare | [scheda](#riva-che-resta-bagnata) |
 | Sole con il suo vero percorso (latitudine e stagione) e raggio dipinto nell'arco | adattata | in prova nel porto grigio | porta il tramonto dentro l'arco; costo nullo | [scheda](#sole-con-il-suo-vero-percorso) |
@@ -1179,6 +1180,15 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Trovato:** con `murk` 0,75 (era 0,16), `body_color` (0,10; 0,16; 0,14) e `ripple_strength` 0,8 (era 0,42) spariscono il turchese da piscina e la macchia unica del sole. Elenco completo e correzioni: [confronto](ricerche/acqua-cielo-meteo/confronto-vasche.md).
 - **Limiti:** onde un po' ammorbidite nelle foto a 360 gradi; fondo grigio neutro, non la sabbia del porto; costo sul PC non misurato.
 - **Dove sta:** `tools/godot/water_tanks/`.
+
+### Porto sotto un cielo vero
+- **Stato:** in uso come strumento (28/12/2026).
+- **Problema:** cielo e meteo si giudicano a occhio, senza un riferimento con la stessa scena e la stessa vista.
+- **Come funziona:** una foto a 360 gradi CC0 fa da sfondo e da luce al porto; il sole ha forza e altezza misurate nella foto ed è girato dalla parte del nostro. Esposizione e tono restano quelli del gioco.
+- **Come si usa:** [README](../tools/godot/harbour_sky/README.md): `prepara.py`, la scena con i tasti, `confronto.py` per la tavola.
+- **Limiti:** la foto non porta pioggia né superfici bagnate; la sua luminosità è scelta a occhio; servono foto con il mare dal lato giusto.
+- **Costo:** nessuno nel gioco.
+- **Dove sta:** `tools/godot/harbour_sky/`, risultati in [confronto-cielo.md](ricerche/acqua-cielo-meteo/confronto-cielo.md).
 
 ### Luci spezzate, riflessi e onde contro gli ostacoli nel mare del porto
 - **Origine:** adattata (riflesso di Beckmann, mappa di distanze); la partenza dell'onda dalla parete a ogni cresta è nostra.

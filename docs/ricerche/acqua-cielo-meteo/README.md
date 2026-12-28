@@ -7,6 +7,8 @@ Licenza indicata solo per il codice; "non verificata" significa: non usarlo prim
 
 **Confronto fra acqua vera e acqua del gioco (28/12/2026):** [confronto-vasche.md](confronto-vasche.md), con dieci difetti, correzioni e video di riferimento.
 
+**Confronto fra cielo e meteo veri e del gioco (28/12/2026):** [confronto-cielo.md](confronto-cielo.md), con dieci difetti e correzioni proposte.
+
 ## 0. Da dove partiamo
 
 Non ripartire da zero. Abbiamo già (D-053, D-056, [bibbia visiva §7](../../../design/art/stillmere-bibbia-visiva.md)):
