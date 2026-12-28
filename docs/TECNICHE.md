@@ -61,6 +61,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Mare che conosce la riva: arrivo, altezza e rottura delle onde calcolati una volta in una mappa | inventata | in prova | onde, schiuma e sabbia bagnata coerenti senza simulazioni; costo da misurare | [scheda](#mare-che-conosce-la-riva) |
 | Vasche dell'acqua: lo stesso mare sotto otto cieli fotografati, con il riferimento vero ritagliato dalla stessa foto | adattata | in uso come strumento | vero e gioco hanno la stessa luce, quindi ogni differenza è colpa dell'acqua | [scheda](#vasche-dellacqua) |
 | Porto sotto un cielo vero: una foto a 360 gradi illumina la scena di gioco e si confronta con il nostro cielo dallo stesso punto | adattata | in uso come strumento | mostra che cosa non torna in cielo, coperto, pioggia e foschia senza toccare il gioco | [scheda](#porto-sotto-un-cielo-vero) |
+| Tempo grigio del porto: cielo a strati bassi nello shader dipinto, luce diffusa e ombra sotto i tetti dalla mappa delle coperture | inventata qui | in prova nel porto grigio | coperto e foschia senza sole né ombre nette, e archi che restano scuri; spento per le altre terre; costo sul PC da misurare | [scheda](#tempo-grigio-del-porto) |
 | Pioggia che conosce i tetti: bagnato a tutto schermo illuminato dal motore, mappa delle coperture, gronde | inventata qui | in prova nel porto grigio | pietra scura e lucida con cielo e lanterne riflessi, asciutto sotto i tetti, senza toccare i materiali | [scheda](#pioggia-che-conosce-i-tetti) |
 | Luci spezzate, riflessi e onde contro gli ostacoli: luce propria dello shader e mappa delle distanze dalle pareti | adattata | in prova nel porto grigio | scia di scintille e cerchi attorno ai pali senza simulazioni; costo sul PC da misurare | [scheda](#luci-spezzate-riflessi-e-onde-contro-gli-ostacoli-nel-mare-del-porto) |
 | Riva che resta bagnata: l'ultima onda ricostruita dalla formula | inventata | in prova nel porto grigio | sabbia, muri e pali si bagnano e si asciugano con l'onda vera, senza mappe da aggiornare; costo sul PC da misurare | [scheda](#riva-che-resta-bagnata) |
@@ -1181,6 +1182,13 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Trovato:** con `murk` 0,75 (era 0,16), `body_color` (0,10; 0,16; 0,14) e `ripple_strength` 0,8 (era 0,42) spariscono il turchese da piscina e la macchia unica del sole. Elenco completo e correzioni: [confronto](ricerche/acqua-cielo-meteo/confronto-vasche.md).
 - **Limiti:** onde un po' ammorbidite nelle foto a 360 gradi; fondo grigio neutro, non la sabbia del porto; costo sul PC non misurato.
 - **Dove sta:** `tools/godot/water_tanks/`.
+
+### Tempo grigio del porto
+- **Stato:** in prova nel porto nuovo di Narrows (28/12/2026), nodo `HarbourWeather`.
+- **Problema:** il coperto era un soffitto uniforme con i raggi del sole attraverso; la foschia era blu sotto nuvole nitide.
+- **Come funziona:** `DayNightCycle.lit` avvisa quando l'ora ha messo la sua luce; il nodo spegne quasi il sole, alza la luce del cielo e cambia i colori. Nello shader del cielo `stratus` disegna rulli bassi con pance scure (due letture di spessore, tre campioni l'una) e `mist_veil` vela il cielo, più all'orizzonte che in alto.
+- **Trappola:** la luce diffusa del motore entra uguale anche sotto i tetti e appiattisce la loggia. Il velo del bagnato la toglie dove la mappa dei tetti nasconde il cielo (`sky_seen`, 8 letture).
+- **Limiti:** la luce tolta sotto i tetti scurisce anche quella delle lanterne: da guardare alla sera. I colori sono del giorno; alba e notte sono da regolare.
 
 ### Pioggia che conosce i tetti
 - **Stato:** in prova nel porto nuovo di Narrows (28/12/2026). Le altre terre usano ancora `storybook_wet`.

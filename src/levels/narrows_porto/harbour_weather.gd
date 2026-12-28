@@ -13,6 +13,8 @@ const MISTY: Dictionary[StringName, float] = {
 ## What is left of the sun under a closed sky, and how much stronger the light of the sky is there.
 @export_range(0.0, 1.0) var sun_left := 0.12
 @export_range(1.0, 5.0) var sky_gain := 2.7
+## Share of that light that does not reach the deepest corner under a roof.
+@export_range(0.0, 1.0) var shelter := 0.6
 ## Colours of the closed sky by day: where it is thin, its bellies, the horizon and the zenith.
 @export var pale := Color("#DADEE1")
 @export var belly := Color("#939BA1")
@@ -55,6 +57,9 @@ func _dress() -> void:
 	var grey := maxf(overcast, mist)
 	paint.set_shader_parameter(&"stratus", overcast)
 	paint.set_shader_parameter(&"mist_veil", mist)
+	var rain := port.get_node_or_null("Rain") as HarbourRain
+	if rain != null:
+		rain.shelter = shelter * grey
 	if grey <= 0.0:
 		return
 	# The colours are those of the day: by night the same weather is as dark as the night is.

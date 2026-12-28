@@ -14,6 +14,9 @@ uniform sampler2D grain : filter_linear_mipmap, repeat_enable, hint_default_blac
 // How wet the harbour is by now, and how hard it is raining: stone stays wet after the rain.
 uniform float soak : hint_range(0.0, 1.0) = 1.0;
 uniform float rain : hint_range(0.0, 1.0) = 1.0;
+// A grey sky lights everything the same from the engine: how much of that light is taken back where
+// roofs hide the sky. 0 with the sun out.
+uniform float shelter : hint_range(0.0, 1.0) = 0.0;
 // How much darker the thirstiest stone gets.
 uniform float darkening : hint_range(0.0, 1.0) = 0.7;
 // How high standing water comes over the floors of the map (m), where there is the least and the
@@ -87,7 +90,7 @@ vec4 mirrored(vec3 from, vec3 way, mat4 projection, mat4 back, float dither) {
 
 void fragment() {
 	float depth = texture(depth_texture, SCREEN_UV).r;
-	if (depth <= 0.000001 || soak <= 0.0) {
+	if (depth <= 0.000001 || soak + shelter <= 0.0) {
 		discard;
 	}
 	vec4 there = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, depth, 1.0);
@@ -98,8 +101,15 @@ void fragment() {
 	vec3 facing = mat3(INV_VIEW_MATRIX) * normal;
 	float far = 1.0 - smoothstep(fades.x, fades.y, length(at_eye));
 	float open = open_to_rain(at, facing) * far * smoothstep(sea_level - 0.1, sea_level + 0.1, at.y);
-	if (open <= 0.003) {
-		discard;
+	float hidden = 0.0;
+	if (shelter > 0.0) {
+		hidden = shelter * far * (1.0 - smoothstep(0.0, 0.55, sky_seen(at, facing)));
+	}
+	if (open * soak <= 0.003) {
+		if (hidden <= 0.003) {
+			discard;
+		}
+		open = 0.0;
 	}
 	float level = smoothstep(0.2, 0.75, facing.y);
 	// A wall only takes what the wind throws at it, and by streaks.
@@ -146,7 +156,8 @@ void fragment() {
 	LIGHT_VERTEX = at_eye;
 	ALBEDO = vec3(0.0);
 	EMISSION = sky_farside * hits * 0.35 + mirror.rgb;
-	ALPHA = clamp(wet * darkening * mix(0.72, 1.0, thirst) + pool * 0.12, 0.0, 0.8);
+	float drunk = clamp(wet * darkening * mix(0.72, 1.0, thirst) + pool * 0.12, 0.0, 0.8);
+	ALPHA = 1.0 - (1.0 - drunk) * (1.0 - hidden);
 	SPECULAR = 0.42 * max(wet * mix(0.22, 1.0, flat_ground * stone), pool) * (1.0 - mirror.a);
 	ROUGHNESS = mix(mix(0.5, 0.3, flat_ground * stone), 0.05, pool);
 }

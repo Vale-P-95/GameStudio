@@ -40,7 +40,8 @@ void fragment() {
 			float along = (height + TIME * 9.0) / (1.1 * radius / 13.0) + dice(vec2(column, float(i) + 3.0)) * 17.0;
 			float there = step(dice(vec2(column, floor(along))), rain * 0.42);
 			float side = abs(fract(round_m / width) - mix(0.2, 0.8, dice(vec2(column, floor(along) + 5.0)))) * width;
-			float pixel = max(fwidth(round_m), 0.0001);
+			// As wide on a large screen as on a small one.
+			float pixel = max(fwidth(round_m), 0.0001) * max(VIEWPORT_SIZE.y / 900.0, 1.0);
 			float line = 1.0 - smoothstep(0.35 * pixel, 1.1 * pixel, side);
 			float part = clamp(fract(along) / 0.26, 0.0, 1.0);
 			thread = max(thread, there * line * sin(part * PI));

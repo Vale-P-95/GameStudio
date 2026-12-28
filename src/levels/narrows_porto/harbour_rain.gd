@@ -41,6 +41,12 @@ const PER_POINT := 2
 ## How wet the harbour is, from 0 to 1.
 var soak := 0.0
 var roofs: ImageTexture
+## Share of the light taken back under the roofs when the sky is grey (HarbourWeather says it).
+var shelter := 0.0:
+	set(value):
+		shelter = value
+		if coat != null:
+			_show()
 ## The highest thing over every cell (m).
 var heights: Image
 var coat: MeshInstance3D
@@ -110,7 +116,8 @@ func _show() -> void:
 	var film := coat.material_override as ShaderMaterial
 	film.set_shader_parameter(&"soak", soak)
 	film.set_shader_parameter(&"rain", _said)
-	coat.visible = soak > 0.0
+	film.set_shader_parameter(&"shelter", shelter)
+	coat.visible = soak > 0.0 or shelter > 0.0
 	curtains.visible = _said > 0.01
 	splashes.visible = curtains.visible
 	(splashes.material_override as ShaderMaterial).set_shader_parameter(&"rain", _said)

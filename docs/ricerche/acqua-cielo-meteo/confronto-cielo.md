@@ -2,7 +2,7 @@
 
 Studio del 28/12/2026, chiesto da Valerio. Porto nuovo di Narrows sotto cinque cieli veri fotografati e sotto il nostro di oggi, dagli stessi punti e con la stessa esposizione ([scena](../../../tools/godot/harbour_sky/README.md)). Tavola: [cielo-meteo-confronto-2026-12-28.jpg](../../../production/qa/evidence/narrows-porto/cielo-meteo-confronto-2026-12-28.jpg).
 
-**Stato:** Valerio ha scelto "tutto, partendo dalla pioggia" (28/12/2026). Fatte nel porto di prova le correzioni 2, 3 e 4 ([prima e dopo](../../../production/qa/evidence/narrows-porto/pioggia-prima-dopo-2026-12-28.jpg)), da approvare e misurare sul PC. Le altre seguono nell'ordine sotto.
+**Stato:** Valerio ha scelto "tutto, partendo dalla pioggia" (28/12/2026). Fatte nel porto di prova le correzioni 2, 3, 4, 5, 6 e 7 ([prima e dopo](../../../production/qa/evidence/narrows-porto/meteo-prima-dopo-2026-12-28.jpg)), da approvare e misurare sul PC. Coperto e foschia valgono solo per il porto: lo shader comune del cielo ha due voci nuove, spente per tutte le altre terre. Restano 1 (tempi nei dati), poi 8, 10 e 9.
 
 | N. | Che cosa non torna | Causa | Correzione proposta | Tocca la scena comune? |
 |---|---|---|---|---|

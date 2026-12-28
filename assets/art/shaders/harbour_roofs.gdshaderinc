@@ -32,3 +32,15 @@ float open_to_rain(vec3 at, vec3 facing) {
 	}
 	return max(sum / 4.0, 1.0 - smoothstep(0.6, 1.2, over));
 }
+
+// How much of the sky a point sees over the roofs around it, from 0 deep in a loggia to 1.
+float sky_seen(vec3 at, vec3 facing) {
+	vec2 before = at.xz + facing.xz * 0.6;
+	float sum = 0.0;
+	for (int i = 0; i < 8; i++) {
+		float turn = float(i) * 0.785 + 0.3;
+		vec2 off = vec2(cos(turn), sin(turn)) * (i % 2 == 0 ? 1.1 : 2.6);
+		sum += smoothstep(-2.2, -0.8, at.y - highest_over(before + off));
+	}
+	return sum / 8.0;
+}

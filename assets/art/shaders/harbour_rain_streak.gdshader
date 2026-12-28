@@ -20,8 +20,8 @@ void vertex() {
 	vec3 middle = MODEL_MATRIX[3].xyz;
 	vec3 to_eye = CAMERA_POSITION_WORLD - middle;
 	float far = length(to_eye);
-	// Never thinner than most of a pixel: what it gains in width it loses in strength.
-	float pixel = far * 1.7 / (PROJECTION_MATRIX[1][1] * VIEWPORT_SIZE.y);
+	// Never thinner than most of a pixel of a screen 900 high: what it gains in width it loses in strength.
+	float pixel = far * 1.7 / (PROJECTION_MATRIX[1][1] * min(VIEWPORT_SIZE.y, 900.0));
 	float wide = max(1.0, pixel / 0.004);
 	vec3 side = normalize(cross(axis, to_eye)) * wide;
 	seen = smoothstep(near_fade.x, near_fade.y, far) * (1.0 - smoothstep(far_fade.x, far_fade.y, far)) / pow(wide, 0.35);
