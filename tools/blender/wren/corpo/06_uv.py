@@ -2,7 +2,7 @@
 import bpy,numpy as np,math
 bpy.ops.wm.open_mainfile(filepath='/tmp/wren-corpo/pezzi.blend');sc=bpy.context.scene;T=[]
 for o in bpy.data.objects:
-    m=o.data;a=m.attributes.new('pezzo','INT','FACE');k=['w_giacca','w_farsetto','w_braghe','w_stivali','w_bracciale','w_avambraccio','w_farsetto_sotto','fodera','w_lacci'].index(o.name.replace('_sx',''));fo=np.zeros(len(m.polygons),'i')
+    m=o.data;a=m.attributes.new('pezzo','INT','FACE');k=['w_giacca','w_farsetto','w_braghe','w_stivali','w_bracciale','w_avambraccio','w_farsetto_sotto','fodera','w_lacci','w_colletto','w_colletto_bordo','w_colletto_camicia','w_lacci_farsetto','w_occhielli_farsetto'].index(o.name.replace('_sx',''));fo=np.zeros(len(m.polygons),'i')
     if 'fodera' in m.attributes:m.attributes['fodera'].data.foreach_get('value',fo)
     a.data.foreach_set('value',np.where(fo==1,7,k).astype('i'))
 bpy.ops.object.select_all(action='SELECT');bpy.context.view_layer.objects.active=bpy.data.objects['w_giacca']

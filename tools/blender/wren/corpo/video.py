@@ -1,7 +1,7 @@
 """video.py resto modulo [passo]: rende i fotogrammi i con i%modulo==resto"""
 import sys;sys.path.insert(0,'/tmp/wren-corpo')
 from atti import *
-FPS,DUR=24,9.0;N=int(FPS*DUR);H0=dict(al=0,ab=22,av=0,go=12,gmr=0,gml=0,dt=.18,bt=0,an=0,gi=0,pi=0,bz=0,te=0,by=0)
+FPS,DUR=24,9.0;N=int(FPS*DUR);H0=dict(al=0,ab=22,av=0,go=12,gmr=0,gml=0,dt=.28,bt=0,an=0,gi=0,pi=0,bz=0,te=0,by=0)
 K=[(0,{}),(.4,{}),(1.5,dict(al=95,ab=0,go=4,dt=.05,te=-8)),(2.0,dict(al=95,ab=0,go=4,dt=.05,te=-8)),(2.9,{}),(3.6,dict(go=112,ab=16,dt=1,av=8)),(4.1,dict(go=80,ab=16,dt=1,av=20,gmr=75,gml=-75)),(4.6,dict(go=80,ab=16,dt=.1,av=20,gmr=-55,gml=55)),
  (5.5,dict(an=85,gi=108,pi=-23,bz=-.365,by=.04,ab=18,av=52,go=20,te=6)),(5.8,dict(an=85,gi=108,pi=-23,bz=-.365,by=.04,ab=18,av=52,go=20,te=6)),(6.7,{}),(7.0,dict(bt=-14)),(7.5,dict(bt=40,te=0,go=25)),(8.1,dict(bt=-38,go=25)),(8.7,{}),(9.0,{})]
 C=[(0,30),(2,8),(4,-35),(5.6,48),(7,25),(9,15)]

@@ -9,9 +9,10 @@ Stato al 28/12/2026, ore 6 (Italia). Le PR in corso cambiano in fretta: prima di
   - Testa: sei viste ravvicinate approvate da Valerio, poi quattro basi 3D a confronto (Hunyuan, Meshy, Rodin, Tripo). [Numeri](../TECNICHE.md#testa-da-viste-ravvicinate). Le basi stanno nei file del progetto, `wren/testa/`. Scelta di Valerio (27/12): forma di Meshy, pelle di Tripo, unite in Blender.
   - Spada e fodero: costruiti in Blender ([spada.py](../../tools/blender/wren/spada.py)), 1,39 kg, 95 cm, 8.914 e 4.422 triangoli. [Confronto con la tavola](../../production/qa/evidence/wren-definitivo/spada-tavola-e-modello.jpg). Non ancora in gioco: i GLB stanno nei file del progetto, `wren/spada/`.
   - Testa unita: forma di Meshy, pelle di Tripo (confermato da Valerio il 28/12), occhi separati, ciglia, mappe 4K e mappa dello spessore. [Confronto](../../production/qa/evidence/wren-definitivo/testa-e-capelli-tavola-e-modello.jpg), [script](../../tools/blender/wren/testa/README.md).
-  - Capelli: strisce che seguono verso e volume della tavola, 72.504 triangoli, con punte arricciate e nuca sfumata.
+  - Capelli: strisce che seguono verso e volume della tavola, 97.610 triangoli, scuri e mossi, con punte arricciate e nuca sfumata.
   - Corpo: generato con Meshy e Tripo, scelto Tripo. [Confronto](../../production/qa/evidence/wren-definitivo/corpo-meshy-e-tripo.jpg). Basi nei file del progetto, `wren/corpo/`.
   - Mano destra: quattro viste approvate e modello Tripo. [Confronto](../../production/qa/evidence/wren-definitivo/mano-viste-e-modello.jpg). Base in `wren/mano/`.
+  - Secondo giro (28/12): pelle, palpebre, sopracciglia e barba verso la tavola; colletto, camicia e lacci modellati; fianco della giacca corretto; [impugnatura della spada](../TECNICHE.md#impugnatura-per-contatto).
   - Personaggio montato: testa, mani, abiti separati, superfici 4K, 52 espressioni e scheletro da 98 ossa. [Script](../../tools/blender/wren/corpo/README.md), file in `wren/corpo/lavoro/`. Non è nel gioco.
   - Materiali del volto: quattro versioni provate in Godot sul PC, [numeri e scelta](../TECNICHE.md#human-shaders-sul-volto-di-wren). [Tavola riassuntiva](../../production/qa/evidence/wren-definitivo/riepilogo-notte.jpg) con i difetti rimasti.
 
@@ -29,7 +30,7 @@ Stato al 28/12/2026, ore 6 (Italia). Le PR in corso cambiano in fretta: prima di
 - Lancia e balestra guardate solo a occhio con il vestito 1.
 
 ## Prossimo passo
-Wren realistico: capelli più mossi e scuri come nella tavola, collo e lacci del farsetto modellati, impugnatura della spada. Poi versioni leggere, esportazione e misura del personaggio intero in Godot.
+Wren realistico: parere di Valerio sul modello (secondo giro). Poi versioni leggere, esportazione e misura del personaggio intero in Godot.
 
 Decidere se le PR 563 e 580 vanno unite o chiuse.
 

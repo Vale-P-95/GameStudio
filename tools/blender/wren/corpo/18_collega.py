@@ -104,7 +104,7 @@ def scrivi(o,D,massimo=4):
             g=o.vertex_groups.new(name=n)
             for a in i:g.add([int(a)],float(W[a,j]),'REPLACE')
     o.parent=rig;m=o.modifiers.new('ossa','ARMATURE');m.object=rig;m.use_deform_preserve_volume=False
-for n in('w_giacca','w_farsetto','w_farsetto_sotto','w_braghe','w_stivali','w_bracciale','w_lacci','wren_collo'):
+for n in('w_giacca','w_farsetto','w_farsetto_sotto','w_braghe','w_stivali','w_bracciale','w_lacci','w_colletto','w_colletto_bordo','w_colletto_camicia','w_lacci_farsetto','w_occhielli_farsetto'):
     o=O[n];X=vc(o)
     def ritira(W,da,a):  # il braccio non trascina il fianco: oltre 'a' metri dall'osso il peso passa al busto
         for L,s in(('L',1),('R',-1)):
@@ -112,9 +112,20 @@ for n in('w_giacca','w_farsetto','w_farsetto_sotto','w_braghe','w_stivali','w_br
             for c in(f'DEF-upper_arm.{L}',f'DEF-forearm.{L}'):
                 i=CORPO.index(c);dentro=np.abs(X[:,0])<.235;t_=W[:,i]*np.where(dentro,1-k,0);W[:,i]-=t_;W[:,CORPO.index('DEF-spine.003')]+=t_*ls((X[:,2]-1.10)/.14);W[:,CORPO.index('DEF-spine.002')]+=t_*(1-ls((X[:,2]-1.10)/.14))
         return W
+    def fianco(W,o):  # sotto l'ascella il fianco segue il busto e la manica il braccio; il passaggio e' sfumato lungo la stoffa, non nello spazio
+        x,z=np.abs(X[:,0]),X[:,2];xa,za=.166,1.250;busto=x<np.where(z<za,xa+(za-z)*.27,xa+(z-za)*.10)
+        k=np.where(busto,ls((z-1.215)/.135),1.);i=[CORPO.index(f'DEF-{c}.{L}') for c in('upper_arm','forearm') for L in'LR'];t=W[:,i].sum(1)*(1-k);W[:,i]*=k[:,None]
+        al=ls((z-1.10)/.14);W[:,CORPO.index('DEF-spine.003')]+=t*al;W[:,CORPO.index('DEF-spine.002')]+=t*(1-al)
+        import scipy.sparse as sp
+        e=np.array([q.vertices[:] for q in o.data.edges])
+        # i vertici doppi (fodera, cuciture) restano insieme
+        cp=cKDTree(X).query_pairs(.0035,output_type='ndarray');e=np.r_[e,cp];A=sp.coo_matrix((np.ones(len(e)*2),(np.r_[e[:,0],e[:,1]],np.r_[e[:,1],e[:,0]])),(len(X),len(X))).tocsr();A=sp.diags(1/np.maximum(np.asarray(A.sum(1)).ravel(),1))@A
+        d=np.hypot(x-xa,(z-za-.02)*.75);m=(1-ls((d-.05)/.06))[:,None]
+        for _ in range(40):W=W+m*.6*(A@W-W)
+        return W
     if n in('w_bracciale','w_lacci'):D=separa(X,np.ones((len(X),1)),['DEF-forearm.L'])
     else:
-        W0=trasf(X);W0=ritira(W0,.075,.150) if n=='w_giacca' else ritira(W0,.055,.105) if 'farsetto' in n else W0;D=separa(X,W0,CORPO)
+        W0=trasf(X);W0=ritira(W0,.075,.150) if n=='w_giacca' else ritira(W0,.055,.105) if 'farsetto' in n else W0;W0=fianco(W0,o) if n=='w_giacca' else W0;D=separa(X,W0,CORPO)
         if 'farsetto' in n or n=='w_braghe':  # la cintura e' rigida: sta col bacino, le cosce muovono solo cio' che pende sotto
             g=ls((X[:,2]-.925)/.045);h=np.zeros(len(X))
             for k in D:
@@ -138,9 +149,9 @@ for L,n in(('L','wren_mano_sx'),('R','wren_mano_dx')):
     # avambraccio sicuro oltre il polso
     p,q=np.array(S.v('gomito',1 if L=='L' else -1)),np.array(J[L]['polso']);u=(q-p)/np.linalg.norm(q-p);d=(X-q)@u;k=ls((d+.028)/.05);av=1-k;W=W*k[:,None];W[:,0]=0;s=W.sum(1);W[:,1]+=np.maximum(k-s,0);W[:,0]=av;scrivi(o,separa(X,W/W.sum(1)[:,None],os_))
 for n,o in O.items():
-    if n.startswith('w_') or 'mano' in n or n=='wren_collo':continue
+    if n.startswith('w_') or 'mano' in n:continue
     X=vc(o)
-    if n=='wren_testa':t=ls((X[:,2]+.5*(0-X[:,1])-1.440)/.06);Wn=trasf(X);k=1-ls((X[:,2]-1.425)/.03);D={c:Wn[:,i]*(1-t)*k for i,c in enumerate(CORPO)};D['DEF-neck']=D['DEF-neck']+(1-t)*(1-k);D['DEF-head']=t;scrivi(o,D)
+    if n in('wren_testa','wren_collo'):t=ls((X[:,2]+.5*(0-X[:,1])-1.440)/.06);Wn=trasf(X);k=1-ls((X[:,2]-1.425)/.03);D={c:Wn[:,i]*(1-t)*k for i,c in enumerate(CORPO)};D['DEF-neck']=D['DEF-neck']+(1-t)*(1-k);D['DEF-head']=t;scrivi(o,D)
     else:scrivi(o,{'DEF-head':np.ones(len(X))})
 bpy.data.objects.remove(P)
 for b in arm.bones:b.use_deform=b.name!='root'

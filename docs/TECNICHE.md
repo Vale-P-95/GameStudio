@@ -130,6 +130,9 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Unione elastica di due teste generate | inventata | in uso | forma di Meshy e pelle di Tripo sulla stessa testa, scarto mediano 0,01 mm dalla forma | [scheda](#unione-elastica-di-due-teste-generate) |
 | Topologia MakeHuman adattata al volto | adattata | in uso | maglia pulita da 17.905 vertici, pronta per 52 espressioni | [scheda](#topologia-makehuman-adattata-al-volto) |
 | Capelli guidati dalla tavola | inventata | in uso | verso dei fili e volume letti dalle quattro viste, senza crediti | [scheda](#capelli-guidati-dalla-tavola) |
+| Impugnatura per contatto | inventata | in uso | dita e pollice si chiudono da soli sul manico, pose uguali alla tavola | [scheda](#impugnatura-per-contatto) |
+| Colletto e lacci costruiti sul collo | inventata | in uso | pezzi veri al posto del disegno spiegazzato | [scheda](#colletto-e-lacci-costruiti-sul-collo) |
+| Colore della pelle dalla tavola | inventata | in uso | scarto del volto da 7,5 a 0,8 | [scheda](#colore-della-pelle-dalla-tavola) |
 | Confronto con ottica lunga | adattata | in uso | una camera a 68 cm stringeva il viso del 5-9%: era l'ottica, non il modello | [scheda](#confronto-con-ottica-lunga) |
 | QuadriFlow per la testa | trovata | scartata | provato sulla forma e scartato: per le espressioni servono anelli su occhi e bocca | [scheda](#topologia-makehuman-adattata-al-volto) |
 | Tavole riportate sul modello con il flusso ottico | inventata | in uso | le viste approvate diventano la texture 4K del corpo, senza crediti e senza cuciture visibili | [scheda](#tavole-riportate-sul-modello) |
@@ -1413,10 +1416,40 @@ Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 - **Problema:** strisce disposte con regole scritte a mano davano un altro taglio: poco volume, ciuffo dritto, rosa fuori posto, ciocche a corda.
 - **Come funziona:** le quattro viste della tavola si allineano alla testa; il tensore di struttura legge il verso dei fili, la sagoma dà lo spessore. Verso e volume finiscono su un guscio attorno alla testa; ogni striscia lo segue dalla radice e si ferma dove nella tavola i capelli finiscono.
 - **Come si usa:** passi 16-22; il secondo argomento di `22_capelli.py` è il seme.
-- **Misurato:** 69.346 triangoli; il guscio è coperto dalle viste al 94%. Costo in gioco non misurato.
-- **Limiti:** la vista di profilo della tavola non coincide in profondità con quella di fronte, quindi si allinea per punti estremi. Punte meno arricciate della tavola. Il contrasto dei fili è ancora nel materiale di Blender: va cotto nell'atlante prima di Godot.
+- **Secondo giro (28/12/2026):** le strisce strette da 3-7 mm con molti fili uguali parevano corde. Ora sono larghe 8-14 mm, con meno fili e più grossi, tono diverso per ciocca e onda lunga in fase con le vicine. Un'onda più corta di 5 cm sembra crespa.
+- **Misurato:** 69.346 triangoli nella prima versione, 97.610 nella seconda; il guscio è coperto dalle viste al 94%. Costo in gioco non misurato.
+- **Limiti:** la vista di profilo della tavola non coincide in profondità con quella di fronte, quindi si allinea per punti estremi. Il contrasto dei fili è ancora nel materiale di Blender: va cotto nell'atlante prima di Godot.
 - **Scartato:** DiffLocks, che ricostruisce i capelli da una foto, non provato: la [licenza](https://difflocks.is.tue.mpg.de/license.html) è di un istituto di ricerca e va verificata.
 - **Dove sta:** [confronto](../production/qa/evidence/wren-definitivo/testa-e-capelli-tavola-e-modello.jpg).
+
+### Impugnatura per contatto
+- **Origine:** inventata
+- **Stato:** in uso
+- **Problema:** chiudere a mano 15 falangi su un manico ovale lascia dita sospese o dentro il legno.
+- **Come funziona:** le falangi diventano capsule con il raggio letto dalla mesh, il manico un ovale. Un calcolo ai minimi quadrati cerca insieme posizione del manico nel palmo e piega di ogni dito, finché toccano senza entrare. Poi il pollice si posa su indice e medio. Il risultato sono gradi per osso e la posizione della spada rispetto alla mano.
+- **Come si usa:** `python tools/blender/wren/corpo/19_impugna.py`, controllo con `prova_presa.py`.
+- **Misurato:** mano destra, cloud, 28/12/2026: 342 punti a meno di 1,5 mm dal manico, 19 oltre 2 mm dentro, massimo 6,3 mm.
+- **Limiti:** provata la mano destra. La sinistra è calcolata ma non guardata. Per lance e pugnali basta cambiare i due semiassi, ma non è stato provato.
+- **Dove sta:** [confronto](../production/qa/evidence/wren-definitivo/riepilogo-notte.jpg), punto 5.
+
+### Colletto e lacci costruiti sul collo
+- **Origine:** inventata
+- **Stato:** in uso
+- **Problema:** nel modello generato colletto, camicia e lacci erano pieghe fuse e disegno strisciato.
+- **Come funziona:** si misura il raggio del collo per angolo e altezza e il colletto si costruisce a quella distanza, con spessore, cordoncino e orlo di lino. La giacca si allarga dove lo toccherebbe. Il fianco del farsetto si liscia, poi si posano lacci e occhielli veri. Dove le tavole non vedono, il panno pulito copre il residuo nero del generatore.
+- **Limiti:** le altezze sono scritte per questo abito.
+- **Dove sta:** `tools/blender/wren/corpo/colletto.py`, chiamato da `05_pezzi.py`.
+
+### Colore della pelle dalla tavola
+- **Origine:** inventata
+- **Stato:** in uso
+- **Problema:** la pelle generata era più arancione della tavola e aveva perso lentiggini e barba corta.
+- **Come funziona:** si confrontano i rapporti rosso/verde e verde/blu in cinque punti del volto, che non dipendono dalla luce, e si applica un solo guadagno a volto e mani. Sopracciglia, lentiggini e peli corti si aggiungono sulla texture intera, senza bordi.
+- **Lezione:** la resa del render può mentire: «Khronos PBR Neutral» scurisce e satura i colori scuri (E-250).
+- **Misurato:** scarto del volto dalla tavola da 7,5 a 0,8; stivali da 8,7 a 2,3.
+- **Dove sta:** `tools/blender/wren/testa/32_pelle_tavola.py`.
+- **Difetti dipinti su un solo lato:** se in creta la forma è pulita, `34_piega_occhio.py` prende lo stesso punto del viso dall'altro lato e lo fonde con un passaggio morbido, su colore e normali. Provato sulla piega sotto l'occhio sinistro: nessun bordo visibile a 10 cm.
+- **Iride e pupilla:** il riflesso sta solo sulla cornea. Se riflette anche l'iride, la pupilla diventa grigia.
 
 ### Confronto con ottica lunga
 - **Origine:** adattata
@@ -1449,7 +1482,7 @@ Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 - **Stato:** in uso
 - **Problema:** i pesi automatici di Blender su abiti vuoti e sovrapposti danno schegge: il lato interno vede l'osso e quello esterno no.
 - **Come funziona:** tutti i pezzi diventano una griglia di voxel da 7 mm, riempita fetta per fetta. I pesi automatici si calcolano su questo corpo pieno, e ogni vestito li legge con una media dei punti vicini: fodera e stoffa si muovono insieme. Torsione, correzioni di gomito e ginocchio e ossa della giacca si ricavano dopo, con una formula.
-- **Lezione:** il braccio alzato trascinava il fianco della giacca. Oltre 15 cm dall'osso del braccio, 10 nel farsetto, il peso torna al busto. La cintura segue solo il bacino: se la muovono anche le cosce, borsa e pendenti si staccano quando ci si accovaccia. La giacca chiede 8 ossa per punto: con 4 il bordo si frastaglia.
+- **Lezione:** il braccio alzato trascinava il fianco della giacca. Oltre 15 cm dall'osso del braccio, 10 nel farsetto, il peso torna al busto. La distanza però non basta: a riposo il braccio è vicino al fianco. Ora il taglio segue la linea dell'ascella e i pesi si sfumano lungo la stoffa, non nello spazio. La cintura segue solo il bacino: se la muovono anche le cosce, borsa e pendenti si staccano quando ci si accovaccia. La giacca chiede 8 ossa per punto: con 4 il bordo si frastaglia.
 - **Dove sta:** `tools/blender/wren/corpo/18_collega.py`, pose in `pose.py`.
 
 ### Espressioni dal volto MakeHuman
@@ -1475,6 +1508,7 @@ Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 | Gioco (3,2 m), lanterna | 0,97 | 1,60 | 1,59 | 1,59 |
 
 - **Capelli:** nel primo piano di mezzogiorno pesano 1,8 ms, a distanza di gioco 0,14.
+- **Con i capelli del secondo giro (97.610 triangoli):** la nostra versione a mezzogiorno costa 5,8-6,1 ms in primo piano, 3,3-3,4 a distanza di dialogo e 1,32-1,34 a distanza di gioco. I capelli pesano 2,0-2,3 ms in primo piano e circa 0,19 in gioco. Memoria 622 MiB, di cui 451 di texture. Tre corse, tutte con un altro Godot aperto: la scena vuota è rimasta a 0,36-0,37 ms, ma una corsa pulita manca.
 - **Memoria:** 604 MiB, di cui 435 di texture, con tutte le versioni caricate insieme. Quella di ogni versione da sola non è misurata.
 - **Lezione:** le tre pelli avanzate costano uguale, entro l'errore di misura. Alla distanza di gioco non si distinguono: lì basta il materiale normale, che risparmia 0,4-0,6 ms.
 - **Limiti:** manca il confronto con `wren_skin` e `wren_eye`, legati al volto vecchio. La scansione Digital Emily del pacchetto non va usata: licenza non chiara.

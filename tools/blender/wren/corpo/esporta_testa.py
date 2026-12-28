@@ -1,7 +1,7 @@
 """GLB della sola testa (testa, collo, occhi, ciglia, bocca, capelli e colletto) per le prove dei materiali"""
 import bpy
 bpy.ops.wm.open_mainfile(filepath='/tmp/wren-corpo/wren_rig.blend')
-T=[o for o in bpy.data.objects if o.type=='MESH' and (o.name.startswith('wren_') and 'mano' not in o.name or o.name in('w_giacca','w_farsetto'))]
+T=[o for o in bpy.data.objects if o.type=='MESH' and (o.name.startswith('wren_') and 'mano' not in o.name or (o.name in('w_giacca','w_farsetto_sotto') or o.name.startswith(('w_farsetto','w_colletto','w_lacci_f','w_occh'))))]
 bpy.ops.object.select_all(action='DESELECT')
 for o in T:
     o.vertex_groups.clear();o.modifiers.clear();mw=o.matrix_world.copy();o.parent=None;o.matrix_world=mw;o.select_set(True)

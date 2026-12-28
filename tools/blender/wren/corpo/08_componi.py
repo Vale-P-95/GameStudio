@@ -32,11 +32,17 @@ P7=cv2.imread('/mnt/project-files/wren/tavole-definitive/7-vestito-smontato.png'
 bez=lambda A,B,C,t:((1-t)**2)[:,None]*A+(2*t*(1-t))[:,None]*B+(t**2)[:,None]*C
 su=bez(np.array([497,452.]),np.array([640,397.]),np.array([784,452.]),th);giu=bez(np.array([528,616.]),np.array([640,598.]),np.array([754,616.]),th);xy=(su+(giu-su)*np.clip(k,.012,.985)[:,None])*S7
 out[s]=np.concatenate([cv2.remap(P7,xy[i:i+30000,0].astype('f4').reshape(-1,1),xy[i:i+30000,1].astype('f4').reshape(-1,1),3).reshape(-1,3) for i in range(0,len(xy),30000)]);liscio_=np.zeros((R,R),'f4');liscio_[yy[s],xx[s]]=1
-s=pz==8;out[s]=np.array([168,124,82],'f4')*(1+.10*np.random.default_rng(2).normal(0,1,s.sum())[:,None]*.6)
+s=(pz==8)|(pz>=12);out[s]=np.array([168,124,82],'f4')*(1+.10*np.random.default_rng(2).normal(0,1,s.sum())[:,None]*.6)
 # farsetto nascosto: trama delle coste presa dalla tavola di fronte
 T=cv2.imread('T0.png')[...,::-1];par=np.load('V0.npz')['par'];H_,W_=T.shape[:2];toppa=T[1300:1560,868:1068].astype('f4');toppa=toppa-cv2.GaussianBlur(toppa,(0,0),60)+toppa.mean((0,1));toppa=np.concatenate([toppa,toppa[::-1]],0)
 s=pz==6;ang=np.arctan2(pos[s,0],-(pos[s,1]-.012));gx=(ang/(2*np.pi)*3000).astype(int)%toppa.shape[1];gy=((1-pos[s,2])*3604).astype(int)%toppa.shape[0];out[s]=toppa[gy,gx]
-rg=np.random.default_rng(1);nz=cv2.GaussianBlur(rg.normal(0,1,(R,R)).astype('f4'),(0,0),1.6);nz/=nz.std();n2=cv2.GaussianBlur(rg.normal(0,1,(R//8,R//8)).astype('f4'),(0,0),3);n2=cv2.resize(n2/n2.std(),(R,R),interpolation=3);s=pz==7;li=P7[int(668*S7):int(884*S7),int(1240*S7):int(1300*S7)].astype('f4');li=li-cv2.GaussianBlur(li,(0,0),30)+li.mean((0,1));li=np.concatenate([li,li[::-1]],0);li=np.concatenate([li,li[:,::-1]],1);gx=(np.arctan2(pos[s,0],-pos[s,1])*1100).astype(int)%li.shape[1];gy=(pos[s,2]*3604).astype(int)%li.shape[0];out[s]=li[gy,gx]*(.86+.05*n2[yy,xx][s])[:,None]
+# colletto: panno del farsetto; fianco dei lacci: panno pulito al posto del disegno strisciato, con la fessura
+s=(pz==9)|(pz==10);ang=np.degrees(np.arctan2(pos[s,0],-(pos[s,1]*1.7-.005)/1.7));gx=(ang*6.2).astype(int)%toppa.shape[1];gy=((1-pos[s,2])*3604).astype(int)%toppa.shape[0];out[s]=toppa[gy,gx]*np.where(pz[s]==10,.80,1.02)[:,None]
+s=np.where((pz==1)&(pos[:,0]>.022)&(pos[:,2]*1.7>1.03)&(pos[:,2]*1.7<1.41)&(nor[:,1]<.35))[0];x,z=pos[s,0]*1.7,pos[s,2]*1.7;xl=.0795+(1.315-z)/.23*.0135;w=np.clip((x-(xl-.031))/.005,0,1)*np.clip((z-1.032)/.008,0,1);w=np.where(z>1.335,np.clip((x-(xl-.031+np.clip((z-1.335)*.35,0,.02)))/.006,0,1),w);gx=(x/1.7*3604).astype(int)%toppa.shape[1];gy=((1-pos[s,2])*3604).astype(int)%toppa.shape[0];t_=toppa[gy,gx]
+fe=np.exp(-((x-xl)/.0011)**2)*(z<1.325)*(z>1.07);co_=np.exp(-((np.abs(x-xl)-.0045)/.0008)**2)*.25*(z<1.33);t_=t_*(1-.72*fe-co_)[:,None];out[s]=out[s]*(1-w[:,None])+t_*w[:,None];liscio_[yy[s],xx[s]]=np.maximum(liscio_[yy[s],xx[s]],w*.85)
+# sotto i lembi della giacca le tavole non vedono: panno pulito, non il residuo nero del modello generato
+s=np.where((pz==1)&(pos[:,2]*1.7>1.032))[0];an=np.arctan2(pos[s,0],-(pos[s,1]-.012));gx=(an/(2*np.pi)*3000).astype(int)%toppa.shape[1];gy=((1-pos[s,2])*3604).astype(int)%toppa.shape[0];w=1-np.clip((Mb[s]-.45)/.4,0,1);w=np.maximum(w,(out[s].sum(1)<95)*1.)[:,None]*np.clip((pos[s,2]*1.7-1.032)/.006,0,1)[:,None];out[s]=out[s]*(1-w)+toppa[gy,gx]*w;liscio_[yy[s],xx[s]]=np.maximum(liscio_[yy[s],xx[s]],w[:,0])
+rg=np.random.default_rng(1);nz=cv2.GaussianBlur(rg.normal(0,1,(R,R)).astype('f4'),(0,0),1.6);nz/=nz.std();n2=cv2.GaussianBlur(rg.normal(0,1,(R//8,R//8)).astype('f4'),(0,0),3);n2=cv2.resize(n2/n2.std(),(R,R),interpolation=3);s=(pz==7)|(pz==11);li=P7[int(668*S7):int(884*S7),int(1240*S7):int(1300*S7)].astype('f4');li=li-cv2.GaussianBlur(li,(0,0),30)+li.mean((0,1));li=np.concatenate([li,li[::-1]],0);li=np.concatenate([li,li[:,::-1]],1);gx=(np.arctan2(pos[s,0],-pos[s,1])*1100).astype(int)%li.shape[1];gy=(pos[s,2]*3604).astype(int)%li.shape[0];out[s]=li[gy,gx]*(np.where(pz[s]==11,1.06,.86)+.05*n2[yy,xx][s])[:,None]
 # pelle della mano rimasta sulla stoffa: colore preso dal lato opposto del corpo
 from scipy.spatial import cKDTree
 for k in(1,2):
@@ -44,6 +50,8 @@ for k in(1,2):
     mk=np.zeros((R,R),'u1');mk[yy[s[male]],xx[s[male]]]=1;mk=cv2.dilate(mk,np.ones((15,15)));b_=mk[yy[s],xx[s]]>0;buoni=s[~b_][::4];q=pos[s[b_]].copy();q[:,0]*=-1
     if len(q):out[s[b_]]=out[buoni[cKDTree(pos[buoni]).query(q,workers=4)[1]]]
     print('stoffa ripulita',k,b_.sum())
+# ascella e interno manica: residuo nero -> cuoio in ombra
+s=np.where((pz==0)&(Mb<.5))[0];w=np.clip((88-out[s].sum(1)/3*2.2)/30,0,1)[:,None];out[s]=out[s]*(1-w)+np.array([92,63,41],'f4')*(1+.05*n2[yy,xx][s])[:,None]*w
 O=np.zeros((R,R,3),'f4');O[yy,xx]=out
 vuoto=I<0;ii=nd.distance_transform_edt(vuoto,return_distances=False,return_indices=True);O=O[ii[0],ii[1]];pzm=np.zeros((R,R),'u1');pzm[yy,xx]=pz;pzm=pzm[ii[0],ii[1]]
 cv2.imwrite('W_colore.png',O.clip(0,255).astype('u1')[...,::-1],[16,1])
@@ -52,7 +60,7 @@ N=np.load('b_normale.npy')[...,:3].astype('f4')/65535*2-1;al=np.load('b_normale.
 N=N*(1-liscio_[...,None])+np.array([0,0,1.],'f4')*liscio_[...,None]
 g=O.mean(2);h=cv2.GaussianBlur(g,(0,0),.8)-cv2.GaussianBlur(g,(0,0),5);h=np.clip(h,-14,14);dx=cv2.Sobel(h,5,1,0,ksize=3)/8;dy=cv2.Sobel(h,5,0,1,ksize=3)/8;fz=.045;N[...,0]-=dx*fz;N[...,1]+=dy*fz;N/=np.linalg.norm(N,axis=2)[...,None];N=N[ii[0],ii[1]]
 cv2.imwrite('W_normale.png',((N*.5+.5)*255).clip(0,255).astype('u1')[...,::-1],[16,1])
-ru=np.load('b_rug.npy')[...,1].astype('f4');me=np.load('b_rug.npy')[...,2].astype('f4');base=np.array([.60,.88,.90,.56,.54,.52,.88,.92,.7])[pzm]*255
+ru=np.load('b_rug.npy')[...,1].astype('f4');me=np.load('b_rug.npy')[...,2].astype('f4');base=np.array([.60,.88,.90,.56,.54,.52,.88,.92,.7,.9,.88,.92,.7,.55])[pzm]*255
 r=base+np.clip(ru-128,-60,60)*.18-np.clip(h,-10,10)*1.6
 cint=(pzm==1)&False;metal=(me>140)&(pzm==1);r[metal]=95;r=r[ii[0],ii[1]];m=(metal*255).astype('u1')[ii[0],ii[1]]
 cv2.imwrite('W_orm.png',np.dstack([m,r.clip(30,250).astype('u1'),np.full((R,R),255,'u1')]),[16,1]);print('metallo',metal.mean())

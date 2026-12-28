@@ -124,6 +124,7 @@ for x in bm.verts:   # resta 3 mm sotto il cuoio
     q_=np.array(x.co)-c0;t=np.clip(q_@u0,ss[0],ss[-1]);k=(t-ss[0])/(ss[-1]-ss[0])*(NS-1);w=q_-(q_@u0)*u0;x1,x2=w@e1-np.interp(k,range(NS),C[:,0]),w@e2-np.interp(k,range(NS),C[:,1]);r1,r2=np.interp(k,range(NS),Ra[:,0])-.0065,np.interp(k,range(NS),Ra[:,1])-.0065;g=math.hypot(x1/r1,x2/r2)
     if ss[0]-.03<q_@u0<ss[-1]+.004 and g>1:x.co=Vector(c0+u0*(q_@u0)+e1*(np.interp(k,range(NS),C[:,0])+x1/g)+e2*(np.interp(k,range(NS),C[:,1])+x2/g))
 bm.to_mesh(m);bm.free();o=bpy.data.objects.new('w_avambraccio_sx',m);sc.collection.objects.link(o);O['avambraccio_sx']=o
+import sys;sys.path.insert(0,'/tmp/wren-corpo');import colletto;O.update(colletto.costruisci(O['farsetto'],O['sotto'],O['giacca']))
 # giacca: spessore e fodera
 o=O['giacca'];k=o.modifiers.new('s','SOLIDIFY');k.thickness=.0028;k.offset=-1;k.use_rim=True;k.use_even_offset=False;bpy.context.view_layer.objects.active=o
 nf0=len(o.data.polygons);bpy.ops.object.modifier_apply(modifier='s')

@@ -17,17 +17,17 @@ import numpy as np
 
 # larghezza (in colonne da 1/16), fili, ciuffi in cui si divide, onda, disordine, lunghezza minima dei fili
 CIOCCHE = [
-    ("sotto_larga", 3, 900, 9, 0.10, 0.12, 0.72),
-    ("sotto_mossa", 3, 800, 7, 0.22, 0.16, 0.68),
-    ("media_s", 2, 420, 4, 0.34, 0.14, 0.62),
-    ("media_z", 2, 400, 4, -0.34, 0.16, 0.60),
-    ("lunga_punte", 2, 340, 5, 0.42, 0.26, 0.52),
-    ("fine", 1, 150, 2, 0.30, 0.18, 0.58),
-    ("rada", 2, 90, 5, 0.38, 0.42, 0.45),
-    ("fili_sciolti", 1, 16, 4, 0.55, 0.60, 0.40),
+    ("sotto_larga", 3, 430, 9, 0.10, 0.12, 0.72),
+    ("sotto_mossa", 3, 380, 7, 0.22, 0.16, 0.68),
+    ("media_s", 2, 210, 5, 0.26, 0.16, 0.60),
+    ("media_z", 2, 200, 5, -0.26, 0.18, 0.58),
+    ("lunga_punte", 2, 170, 6, 0.30, 0.26, 0.50),
+    ("fine", 1, 60, 3, 0.26, 0.20, 0.56),
+    ("rada", 2, 60, 6, 0.34, 0.42, 0.45),
+    ("fili_sciolti", 1, 12, 4, 0.50, 0.60, 0.40),
 ]
 PUNTI = 40
-RADICE, META, PUNTA = (47, 39, 34), (70, 57, 49), (116, 90, 71)  # sRGB, letti sulla tavola
+RADICE, META, PUNTA = (44, 35, 30), (68, 53, 44), (104, 79, 61)  # sRGB, letti sulla tavola
 
 
 def lineare(c):
@@ -42,7 +42,7 @@ def ciocca(rng, x0, larga, fili, ciuffi, onda, disordine, minimo):
     centri = np.sort(rng.uniform(-0.30, 0.30, ciuffi))
     quale = np.abs(u - centri[None, :] + rng.normal(0, 0.05, (fili, ciuffi))).argmin(1)
     centro = centri[quale][:, None]
-    arrivo = rng.uniform(0.30, 0.75, ciuffi)[quale][:, None]
+    arrivo = rng.uniform(0.62, 0.92, ciuffi)[quale][:, None]
     lungo = np.clip(1 - (1 - minimo) * rng.beta(1.3, 2.6, (fili, 1)), 0, 1)
     lungo *= rng.uniform(0.86, 1.0, ciuffi)[quale][:, None]
     # i fili si raccolgono verso il centro del proprio ciuffo andando alla punta
@@ -68,7 +68,7 @@ def crea():
         larga = col / 16
         p, f, t = ciocca(rng, x, larga, fili, ciuffi, onda, dis, minimo)
         punti.append(p); fondo.append(f); lungo.append(t)
-        r = 0.00042 * rng.uniform(0.75, 1.25, (fili, 1)) * np.clip(1.15 - t ** 3, 0.18, 1)
+        r = 0.00068 * rng.uniform(0.6, 1.4, (fili, 1)) * np.clip(1.12 - t ** 2.2, 0.20, 1)
         raggio.append(r)
         print(f"{nome}: u {x:.4f}-{x + larga:.4f}")
         x += larga
@@ -83,8 +83,12 @@ def crea():
     a, b, c = lineare(RADICE), lineare(META), lineare(PUNTA)
     t = T[..., None]
     col = np.where(t < 0.5, a + (b - a) * (t / 0.5), b + (c - b) * ((t - 0.5) / 0.5))
-    col = col * (0.72 + 0.56 * caso[:, None, None])            # ogni filo ha il suo tono
-    col = col * (0.62 + 0.38 * F[:, None, None])                # i fili sotto sono più scuri
+    # tono: fili vicini alla radice formano ciocchette chiare e scure, poi ogni filo ha il suo
+    cella = (P[:, 0, 0] * 16 * 13).astype(int)
+    gruppo = np.random.default_rng(7).uniform(0, 1, cella.max() + 1)[cella]
+    caso = np.clip(0.55 * gruppo + 0.45 * caso, 0, 1)
+    col = col * (0.42 + 1.25 * caso[:, None, None] ** 1.5)
+    col = col * (0.40 + 0.60 * F[:, None, None])                # i fili sotto sono più scuri
     for nome, v in (("colore", col), ("dati", np.stack([T, np.broadcast_to(caso[:, None], T.shape),
                                                         np.broadcast_to(F[:, None], T.shape)], -1))):
         at = dati.attributes.new(nome, "FLOAT_VECTOR", "POINT")
@@ -114,7 +118,7 @@ def main():
     cam.data.type = "ORTHO"; cam.data.ortho_scale = 1; cam.location = (0.5, 0.5, 1); sc.camera = cam
     r = sc.render
     r.engine = "CYCLES"; r.resolution_x = r.resolution_y = lato; r.film_transparent = True
-    sc.cycles.samples = 24; sc.cycles.use_denoising = False; sc.cycles.max_bounces = 0
+    sc.cycles.samples = 12; sc.cycles.use_denoising = False; sc.cycles.max_bounces = 0
     sc.cycles.use_adaptive_sampling = False
     sc.cycles_curves.shape = "RIBBONS"
     r.image_settings.file_format = "PNG"; r.image_settings.color_mode = "RGBA"

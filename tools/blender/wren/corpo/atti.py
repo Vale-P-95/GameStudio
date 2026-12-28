@@ -21,7 +21,10 @@ def dita(r,L,g,pollice=None):
     s=1 if L=='L' else -1
     for d in('f_index','f_middle','f_ring','f_pinky'):
         p=[Vector(x) for x in J[L][d]];w=(p[3]-p[0]).normalized();ax=w.cross(Vector((0,1,0))).normalized()  # verso il palmo (+y)
-        for i,a in((1,72),(2,95),(3,55)):S.ruota(r,f'DEF-{d}.0{i}.{L}',ax,a*g)
+        # mano a riposo: le dita si chiudono a cascata, dall'indice al mignolo, e si riaccostano al medio
+        c=1+({'f_index':.75,'f_middle':1.15,'f_ring':1.45,'f_pinky':1.7}[d]-1)*max(0,1-g*1.6)
+        m_=[Vector(x) for x in J[L]['f_middle']];wm=(m_[3]-m_[0]).normalized();qr=w.rotation_difference(wm);S.ruota(r,f'DEF-{d}.01.{L}',qr.axis,math.degrees(qr.angle)*.55*min(1,g*5))
+        for i,a in((1,72),(2,95),(3,55)):S.ruota(r,f'DEF-{d}.0{i}.{L}',ax,a*g*c)
     p=[Vector(x) for x in J[L]['thumb']];w=(p[3]-p[0]).normalized();q=g if pollice is None else pollice;m=Vector(J[L]['f_middle'][0])-Vector(J[L]['polso'])
     S.ruota(r,f'DEF-thumb.01.{L}',m.normalized(),-38*q*s);ax=w.cross(Vector((s,.6,-.1))).normalized();S.ruota(r,f'DEF-thumb.02.{L}',ax,38*q);S.ruota(r,f'DEF-thumb.03.{L}',ax,45*q)
 def giacca(r,lembo,g1,g2):
@@ -38,7 +41,7 @@ def scena(blend,W,H,camp=12,persp=70):
     for e,a,rot,c in((3.2,.12,(.75,.15,-.65),(1,.93,.82)),(.9,.4,(1.2,0,2.6),(.75,.85,1))):
         l=bpy.data.lights.new('l','SUN');l.energy=e;l.angle=a;l.color=c;o=bpy.data.objects.new('l',l);o.rotation_euler=rot;s.collection.objects.link(o)
     me=bpy.data.meshes.new('t');me.from_pydata([(-20,-20,0),(20,-20,0),(20,20,0),(-20,20,0)],[],[(0,1,2,3)]);t=bpy.data.objects.new('t',me);s.collection.objects.link(t);m=bpy.data.materials.new('t');m.use_nodes=True;m.node_tree.nodes['Principled BSDF'].inputs[0].default_value=(.30,.29,.27,1);m.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.9;me.materials.append(m)
-    c=bpy.data.cameras.new('c');c.lens=persp;co=bpy.data.objects.new('c',c);s.collection.objects.link(co);s.camera=co;s.render.resolution_x=W;s.render.resolution_y=H;s.view_settings.view_transform='Khronos PBR Neutral'
+    c=bpy.data.cameras.new('c');c.lens=persp;co=bpy.data.objects.new('c',c);s.collection.objects.link(co);s.camera=co;s.render.resolution_x=W;s.render.resolution_y=H;s.view_settings.view_transform='Standard'
     return s,co,next(o for o in bpy.data.objects if o.type=='ARMATURE')
 def guarda(co,ang,alt,dist,mira):
     a=math.radians(ang);m=Vector(mira);co.location=m+Vector((math.sin(a)*dist,-math.cos(a)*dist,alt));co.rotation_euler=(m-co.location).to_track_quat('-Z','Y').to_euler()

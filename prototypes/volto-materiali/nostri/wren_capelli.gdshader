@@ -24,9 +24,9 @@ void fragment() {
 	vec4 t = texture(colore, UV);
 	vec3 d = texture(dati, UV).rgb;
 	varia = d.g;
-	float striscia = mix(0.22, 2.3, clamp((rumore(UV * vec2(150.0, 2.2)) - 0.20) / 0.60, 0.0, 1.0));
+	float striscia = mix(0.42, 1.25, clamp((rumore(UV * vec2(150.0, 2.2)) - 0.20) / 0.60, 0.0, 1.0));
 	vec3 c = t.rgb;
-	c = mix(vec3(max(c.r, max(c.g, c.b))), c, saturazione) * mix(0.8, 2.0, d.g) * striscia * COLOR.rgb * 2.1 * vec3(0.72, 0.58, 0.51);
+	c = mix(vec3(max(c.r, max(c.g, c.b))), c, saturazione) * mix(0.85, 1.6, d.g) * striscia * COLOR.rgb * 0.95 * vec3(1.0, 0.80, 0.64);
 	ALBEDO = c;
 	tono = c;
 	// la massa prende luce come un volume, non come strisce piatte
@@ -48,8 +48,8 @@ void light() {
 	DIFFUSE_LIGHT += d * mix(0.16, 1.0, ATTENUATION) * LIGHT_COLOR / PI;
 	vec3 h = normalize(LIGHT + VIEW);
 	float s = (varia - 0.5) * 0.25;
-	vec3 primo = vec3(0.018) * lobo(normalize(lungo + NORMAL * (s - 0.10)), h, 90.0);
-	vec3 secondo = sqrt(max(tono, vec3(0.0))) * 0.045 * lobo(normalize(lungo + NORMAL * (s + 0.16)), h, 22.0);
+	vec3 primo = vec3(0.006) * lobo(normalize(lungo + NORMAL * (s - 0.10)), h, 90.0);
+	vec3 secondo = pow(max(tono, vec3(0.0)), vec3(0.75)) * 0.05 * lobo(normalize(lungo + NORMAL * (s + 0.16)), h, 22.0);
 	float dietro = pow(clamp(dot(VIEW, -LIGHT), 0.0, 1.0), 4.0);
 	SPECULAR_LIGHT += (primo + secondo) * smoothstep(-0.2, 0.5, nl) * ATTENUATION * LIGHT_COLOR;
 	SPECULAR_LIGHT += sqrt(max(tono, vec3(0.0))) * dietro * 0.10 * ATTENUATION * LIGHT_COLOR;

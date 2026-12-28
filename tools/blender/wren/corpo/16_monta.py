@@ -11,9 +11,17 @@ def icp(a,b,k,R,t,n=60,taglio=80,lim=None):
     d=T.query(k*a@R.T+t)[0];print('scala',round(k,4),'scarto mm mediana/80%',(np.percentile(d,[50,80])*1000).round(1));return k,R,t
 d=np.load('dec.npz');v,f=d['v'].astype(float)*1.7,d['f'];et=np.load('et.npy')
 bpy.ops.wm.open_mainfile(filepath='/tmp/wren-corpo/vesti.blend')
-with bpy.data.libraries.load('/tmp/wren-testa/testa4.blend') as(a,b):b.objects=[x for x in a.objects if x.startswith('wren')]
+with bpy.data.libraries.load('/tmp/wren-testa/testa5.blend') as(a,b):b.objects=[x for x in a.objects if x.startswith('wren')]
+# occhi: sotto la cornea l'iride non riflette (altrimenti la pupilla diventa lattiginosa), riflesso nitido; pelle senza la piega dipinta (34_piega_occhio.py)
+for m_ in bpy.data.materials:
+    for n_ in (m_.node_tree.nodes if m_.node_tree else ()):
+        if m_.name.startswith('wren_occhio') and n_.type=='BSDF_PRINCIPLED':n_.inputs['Specular IOR Level'].default_value=0
+        if m_.name.startswith('wren_cornea') and n_.type=='BSDF_GLOSSY':n_.inputs['Roughness'].default_value=.012;n_.inputs['Color'].default_value=(1,1,1,1)
+for i_ in bpy.data.images:
+    for v_,q_ in(('T_colore_s.png','T_colore_u.png'),('f_normale.png','f_normale_u.png')):
+        if i_.filepath.endswith(v_):i_.filepath='/tmp/wren-testa/'+q_;i_.reload()
 testa=[o for o in b.objects if o]
-with bpy.data.libraries.load('/tmp/wren-testa/cap.blend') as(a,b):b.objects=['wren_capelli']
+with bpy.data.libraries.load('/tmp/wren-testa/cap6.blend') as(a,b):b.objects=['wren_capelli']
 testa+=b.objects
 for o in testa:bpy.context.scene.collection.objects.link(o)
 bpy.context.view_layer.update()
@@ -88,7 +96,7 @@ for lato,sg in(('dx',-1),('sx',1)):
     m=ms.copy();m.name='wren_mano_'+lato;m.vertices.foreach_set('co',w.astype('f').ravel())
     if sg==1:m.flip_normals()
     m.update();o=bpy.data.objects.new('wren_mano_'+lato,m);bpy.context.scene.collection.objects.link(o);np.savez(f'posa_mano_{lato}.npz',k=k,R=R,t=t,sg=sg)
-    mt=bpy.data.materials.new('wren_mano_'+lato);mt.use_nodes=True;T=mt.node_tree;bs=T.nodes['Principled BSDF'];i=T.nodes.new('ShaderNodeTexImage');i.image=bpy.data.images.load(f'/tmp/wren-corpo/M_colore_{lato}.png');T.links.new(i.outputs[0],bs.inputs[0]);i=T.nodes.new('ShaderNodeTexImage');i.image=bpy.data.images.load(f'/tmp/wren-corpo/M_normale.png' if lato=='dx' else '/tmp/wren-corpo/M_normale_sx.png');i.image.colorspace_settings.name='Non-Color';nm=T.nodes.new('ShaderNodeNormalMap');T.links.new(i.outputs[0],nm.inputs[1]);T.links.new(nm.outputs[0],bs.inputs['Normal']);bs.inputs['Roughness'].default_value=.5;bs.inputs['Subsurface Weight'].default_value=.15;bs.inputs['Subsurface Scale'].default_value=.0022;bs.inputs['Subsurface Radius'].default_value=(1,.45,.28);m.materials.clear();m.materials.append(mt)
+    mt=bpy.data.materials.new('wren_mano_'+lato);mt.use_nodes=True;T=mt.node_tree;bs=T.nodes['Principled BSDF'];i=T.nodes.new('ShaderNodeTexImage');i.image=bpy.data.images.load(f'/tmp/wren-corpo/M_colore_{lato}_t.png');T.links.new(i.outputs[0],bs.inputs[0]);i=T.nodes.new('ShaderNodeTexImage');i.image=bpy.data.images.load(f'/tmp/wren-corpo/M_normale.png' if lato=='dx' else '/tmp/wren-corpo/M_normale_sx.png');i.image.colorspace_settings.name='Non-Color';nm=T.nodes.new('ShaderNodeNormalMap');T.links.new(i.outputs[0],nm.inputs[1]);T.links.new(nm.outputs[0],bs.inputs['Normal']);bs.inputs['Roughness'].default_value=.5;bs.inputs['Subsurface Weight'].default_value=.15;bs.inputs['Subsurface Scale'].default_value=.0022;bs.inputs['Subsurface Radius'].default_value=(1,.45,.28);m.materials.clear();m.materials.append(mt)
 for o in list(bpy.data.objects):
     if o.name=='mano' or o.name.startswith('w_avambraccio') or o.type in('LIGHT','CAMERA'):bpy.data.objects.remove(o)
 bpy.data.materials['wren_pelle'].node_tree.nodes['Principled BSDF'].inputs['Subsurface Scale'].default_value=.0022
