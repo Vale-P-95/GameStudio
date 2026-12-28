@@ -193,7 +193,7 @@ def surfaces(work, cache):
 
 
 def boot(px, py):
-    """Signed distance (m) to the leather sole of a 29 cm boot, toes towards +y, and its hobnails."""
+    """Signed distance (m) to the leather sole of a right 29 cm boot (mirror it for the left one), toes towards +y, and its hobnails."""
     def pill(x, y, a, b, r):
         return np.hypot(x, y - np.clip(y, a, b)) - r
     bend = -0.012 * np.clip((py + 0.02) / 0.15, 0, 1)
@@ -207,7 +207,8 @@ def boot(px, py):
         nails |= np.hypot(px - nx, py - ny) < 0.0045
     for t in np.linspace(0, 2 * np.pi, 7, endpoint=False):
         nails |= np.hypot(px - 0.022 * np.cos(t), py + 0.101 - 0.026 * np.sin(t)) < 0.0045
-    return np.minimum(sole, heel), nails
+    arch = np.hypot(px + 0.078, py + 0.038) - 0.052                   # the waist, on the inner side only
+    return np.maximum(np.minimum(sole, heel), -arch), nails
 
 
 def smooth(v, lo, hi):
