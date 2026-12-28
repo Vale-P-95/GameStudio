@@ -84,7 +84,8 @@ void marea(inout Riva s, vec3 p, vec3 faccia, float forza) {
 	s.colore = mix(s.colore, vec3(0.060, 0.066, 0.020) * (0.6 + fine), verde * 0.45);
 	s.ruvido = mix(s.ruvido, 0.34 + 0.25 * fine, sotto);
 	// fascia nera: lichene a crosta dove arrivano solo gli spruzzi
-	float nera = smoothstep(-0.10, 0.04, e) * smoothstep(0.78, 0.26, e);
+	float alto = e + (m1.r - 0.5) * 0.45 + (m1.a - 0.5) * 0.20; // l'orlo di sopra sale e scende, dove lo spruzzo arriva di piu'
+	float nera = smoothstep(-0.10, 0.04, e) * smoothstep(0.78, 0.26, alto);
 	nera = smoothstep(0.36, 0.62, nera + (fine - 0.5) * 0.62 + (m1.g - 0.5) * 0.35) * forza;
 	s.colore = mix(s.colore, vec3(0.017, 0.0175, 0.018) * (0.55 + 0.9 * m2.a) + s.colore * 0.045, nera * 0.97);
 	s.ruvido = mix(s.ruvido, 0.85, nera);
