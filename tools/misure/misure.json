@@ -44,7 +44,7 @@
   "nome": "riva",
   "titolo": "Rocce e piante del porto, gruppo per gruppo",
   "ramo": "claude/project-thread-463ie3",
-  "commit": "8eac2f8d1bf1c15a48b19c0a2c5e5b4e379f7307",
+  "commit": "5d0996659e9054d34cd6c0aaeef841b92056b62b",
   "comando": [
    "{godot}",
    "--path",
