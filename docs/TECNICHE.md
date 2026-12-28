@@ -61,6 +61,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Mare che conosce la riva: arrivo, altezza e rottura delle onde calcolati una volta in una mappa | inventata | in prova | onde, schiuma e sabbia bagnata coerenti senza simulazioni; costo da misurare | [scheda](#mare-che-conosce-la-riva) |
 | Vasche dell'acqua: lo stesso mare sotto otto cieli fotografati, con il riferimento vero ritagliato dalla stessa foto | adattata | in uso come strumento | vero e gioco hanno la stessa luce, quindi ogni differenza è colpa dell'acqua | [scheda](#vasche-dellacqua) |
 | Porto sotto un cielo vero: una foto a 360 gradi illumina la scena di gioco e si confronta con il nostro cielo dallo stesso punto | adattata | in uso come strumento | mostra che cosa non torna in cielo, coperto, pioggia e foschia senza toccare il gioco | [scheda](#porto-sotto-un-cielo-vero) |
+| Pioggia che conosce i tetti: bagnato a tutto schermo illuminato dal motore, mappa delle coperture, gronde | inventata qui | in prova nel porto grigio | pietra scura e lucida con cielo e lanterne riflessi, asciutto sotto i tetti, senza toccare i materiali | [scheda](#pioggia-che-conosce-i-tetti) |
 | Luci spezzate, riflessi e onde contro gli ostacoli: luce propria dello shader e mappa delle distanze dalle pareti | adattata | in prova nel porto grigio | scia di scintille e cerchi attorno ai pali senza simulazioni; costo sul PC da misurare | [scheda](#luci-spezzate-riflessi-e-onde-contro-gli-ostacoli-nel-mare-del-porto) |
 | Riva che resta bagnata: l'ultima onda ricostruita dalla formula | inventata | in prova nel porto grigio | sabbia, muri e pali si bagnano e si asciugano con l'onda vera, senza mappe da aggiornare; costo sul PC da misurare | [scheda](#riva-che-resta-bagnata) |
 | Sole con il suo vero percorso (latitudine e stagione) e raggio dipinto nell'arco | adattata | in prova nel porto grigio | porta il tramonto dentro l'arco; costo nullo | [scheda](#sole-con-il-suo-vero-percorso) |
@@ -1180,6 +1181,16 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Trovato:** con `murk` 0,75 (era 0,16), `body_color` (0,10; 0,16; 0,14) e `ripple_strength` 0,8 (era 0,42) spariscono il turchese da piscina e la macchia unica del sole. Elenco completo e correzioni: [confronto](ricerche/acqua-cielo-meteo/confronto-vasche.md).
 - **Limiti:** onde un po' ammorbidite nelle foto a 360 gradi; fondo grigio neutro, non la sabbia del porto; costo sul PC non misurato.
 - **Dove sta:** `tools/godot/water_tanks/`.
+
+### Pioggia che conosce i tetti
+- **Stato:** in prova nel porto nuovo di Narrows (28/12/2026). Le altre terre usano ancora `storybook_wet`.
+- **Problema:** il velo bagnato era di un blu fisso, non rifletteva niente, e pioveva anche sotto gli archi.
+- **Come funziona:** un solo passaggio a tutto schermo legge profondità e normali già disegnate. Scurisce ciò che è poroso e stende una pellicola che il motore illumina da sé, perché lo shader gli dà la posizione vera di ogni punto (`LIGHT_VERTEX`): così cielo e lanterne si riflettono senza calcoli a mano. Solo nelle pozze, 16 passi nell'immagine cercano che cosa riflettere. `tetti.py` cuoce la quota più alta di ogni punto: sotto quella non si bagna e le gocce si fermano; dai bordi bassi dei tetti cadono le gronde.
+- **Come si usa:** nodo `HarbourRain` accanto a `RainWeather`; dopo `esporta.py` si rilancia `python3 tools/blender/narrows_porto/tetti.py`. `RainWeather.wear()` cambia le strisce per una terra sola.
+- **Trappole:** il foglio a tutto schermo deve scrivere anche `VERTEX` come raggio dell'occhio (`skip_vertex_transform`), altrimenti il riflesso guarda dalla parte sbagliata. Le normali vengono dal passaggio di profondità, che c'è già per l'occlusione ambientale: dove è spenta, il bagnato lo riaccende.
+- **Limiti:** la spiaggia non fa pozze; ciò che è fuori dallo schermo non si riflette; i riflessi delle lanterne non hanno ombra; prima di entrare nel gioco va aggiunta a `PipelineWarmup`.
+- **Misurato:** in nuvola solo l'aspetto. Millisecondi sul PC **non misurati**; quando è asciutto non disegna niente. Memoria: circa 0,6 MB.
+- **Dove sta:** `src/levels/narrows_porto/harbour_rain.gd`, `assets/art/shaders/harbour_rain_*.gdshader`, `harbour_roofs.gdshaderinc`, `harbour_eaves.gdshader`.
 
 ### Porto sotto un cielo vero
 - **Stato:** in uso come strumento (28/12/2026).

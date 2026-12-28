@@ -10,18 +10,20 @@
 ## The measuring is that of the sea of the harbour.
 extends "res://tools/godot/harbour_water_bench.gd"
 
+## Godot does not know the class names of tools/: scripts are called by their path.
+const HARBOUR := preload("res://tools/godot/harbour_sky/harbour_sky.gd")
 ## Eye and point looked at: much sky, the quay with its arches, the whole harbour from the sand.
 const PLACES: Dictionary[String, Array] = {
 	"cielo": [Vector3(25.5, 5.15, -6.6), Vector3(4.0, 13.0, 2.0)],
 	"banchina": [Vector3(25.5, 5.15, -6.6), Vector3(-6.0, 6.6, -14.0)],
 	"dalla_spiaggia": [Vector3(27.0, 1.7, 9.0), Vector3(12.0, 5.2, -14.0)],
 }
-## Hour, weather as HarbourSky.as_the_game() takes it, parts hidden one at a time.
+## Hour, weather as as_the_game() of harbour_sky.gd takes it, parts hidden one at a time.
 const WEATHERS: Dictionary[String, Array] = {
 	"sereno": [13.0, {}, ["ombre_delle_nuvole"]],
 	"tramonto": [18.4, {}, []],
 	"coperto": [13.0, {"coperto": 0.7}, []],
-	"pioggia": [13.0, {"coperto": 1.0, "pioggia": 1.0}, ["pioggia_che_cade", "bagnato"]],
+	"pioggia": [13.0, {"coperto": 1.0, "pioggia": 1.0}, ["pioggia_che_cade", "bagnato", "gronde"]],
 	"foschia": [13.0, {"coperto": 0.7, "foschia": 0.043}, []],
 }
 
@@ -85,7 +87,7 @@ func _measure_view(picture: String) -> Dictionary:
 	var found := {}
 	for weather: String in WEATHERS:
 		var spec := WEATHERS[weather]
-		HarbourSky.as_the_game(_port as NarrowsPorto, spec[0], spec[1])
+		HARBOUR.as_the_game(_port as NarrowsPorto, spec[0], spec[1])
 		found[weather] = await _measure()
 		# Without a screen, as in the tests, there is nothing to photograph.
 		if DisplayServer.get_name() != "headless":
@@ -103,8 +105,10 @@ func _measure_view(picture: String) -> Dictionary:
 func _part(named: String) -> Node3D:
 	if named == "ombre_delle_nuvole":
 		return _port.get_node("CloudShadows") as Node3D
-	var rain := _port.get_node("RainWeather")
-	return rain.get("_drops" if named == "pioggia_che_cade" else "_wet") as Node3D
+	if named == "pioggia_che_cade":
+		return _port.get_node("RainWeather").get("_drops") as Node3D
+	var rain := _port.get_node("Rain") as HarbourRain
+	return rain.coat if named == "bagnato" else rain.eaves
 
 
 func _measure() -> Dictionary:
@@ -119,7 +123,7 @@ func _measure() -> Dictionary:
 ## A clear noon with a flat colour in place of the sky and of its clouds.
 func _measure_without_sky() -> Dictionary:
 	var environment := (_port as NarrowsPorto).environment
-	HarbourSky.as_the_game(_port as NarrowsPorto, 13.0, {})
+	HARBOUR.as_the_game(_port as NarrowsPorto, 13.0, {})
 	environment.background_mode = Environment.BG_COLOR
 	var found := await _measure()
 	environment.background_mode = Environment.BG_SKY

@@ -9,7 +9,6 @@
 ## writes <out_dir>/<place>/<weather>_<side>/0000.jpg; confronto.py puts them side by side.
 ## `changes` tries other values on our side, as JSON: {"sky": {shader parameter: value},
 ## "environment": {property: value}, "sun": {property: value}}. A colour is "#rrggbb".
-class_name HarbourSky
 extends Node
 
 const PORT := "res://src/levels/narrows_porto/narrows_porto.tscn"
@@ -109,6 +108,7 @@ func light(spec: Dictionary, true_sky: bool) -> void:
 	as_the_game(_port, float(spec["ora"]), spec["gioco"])
 	if true_sky:
 		(_port.get_node("RainWeather") as RainWeather).amount = 0.0
+		(_port.get_node("Rain") as HarbourRain).set_soak(0.0)
 		# What weighs on ground and sea: the shadows of our clouds are not those of the photo.
 		(_port.get_node("CloudShadows") as Node3D).visible = false
 		_light_as_photo(spec)
@@ -127,7 +127,9 @@ static func as_the_game(port: NarrowsPorto, hour: float, game: Dictionary) -> vo
 	clock.day_minutes = 0.0
 	clock.set_process(false)
 	clock.apply()
-	(port.get_node("RainWeather") as RainWeather).amount = float(game.get("pioggia", 0.0))
+	var rain := float(game.get("pioggia", 0.0))
+	(port.get_node("RainWeather") as RainWeather).amount = rain
+	(port.get_node("Rain") as HarbourRain).set_soak(rain)
 	(port.get_node("CloudShadows") as Node3D).visible = true
 	port.sun.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_AND_SKY
 	port.environment.fog_sky_affect = 0.0

@@ -2,7 +2,7 @@
 
 Studio del 28/12/2026, chiesto da Valerio. Porto nuovo di Narrows sotto cinque cieli veri fotografati e sotto il nostro di oggi, dagli stessi punti e con la stessa esposizione ([scena](../../../tools/godot/harbour_sky/README.md)). Tavola: [cielo-meteo-confronto-2026-12-28.jpg](../../../production/qa/evidence/narrows-porto/cielo-meteo-confronto-2026-12-28.jpg).
 
-**Stato:** solo confronto. Nessuna correzione è nel gioco, si aspetta il parere di Valerio.
+**Stato:** Valerio ha scelto "tutto, partendo dalla pioggia" (28/12/2026). Fatte nel porto di prova le correzioni 2, 3 e 4 ([prima e dopo](../../../production/qa/evidence/narrows-porto/pioggia-prima-dopo-2026-12-28.jpg)), da approvare e misurare sul PC. Le altre seguono nell'ordine sotto.
 
 | N. | Che cosa non torna | Causa | Correzione proposta | Tocca la scena comune? |
 |---|---|---|---|---|
@@ -30,9 +30,9 @@ Il tramonto nel porto è già a 12,8 ms su 16,7 (PC di Valerio). Le previsioni q
 | Correzione | Costo atteso | Perché |
 |---|---|---|
 | 1 tempi nei dati, 6 coperto, 8 tramonto, 9 giorno | quasi nullo | cambiano solo valori; col coperto senza ombre nette può scendere |
-| 2 bagnato nei materiali | da misurare, solo quando piove | toglie il velo a tutto schermo e aggiunge qualche lettura a pietra e legno |
+| 2 bagnato | da misurare, solo quando è bagnato | un passaggio a tutto schermo, illuminato, al posto di quello vecchio; il riflesso si calcola solo nelle pozze |
 | 3 mappa dei tetti | quasi nullo a regime | una mappa calcolata una volta sola, una lettura per goccia e per superficie bagnata |
-| 4 pioggia più fitta | da misurare, solo quando piove | più strisce trasparenti sovrapposte: è il rischio maggiore, si fissa un tetto al numero |
+| 4 pioggia più fitta | da misurare, solo quando piove | 9000 strisce invece di 3000, ma lunghe la metà e larghe un terzo |
 | 5 cielo coperto, 10 nuvole | da misurare | qualche lettura in più per punto di cielo; più memoria video per le forme nuove |
 | 7 foschia | quasi nullo | stessa nebbia con altri valori |
 

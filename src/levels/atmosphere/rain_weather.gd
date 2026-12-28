@@ -100,6 +100,22 @@ func set_amount(value: float) -> void:
 		_bed.stop()
 
 
+## For a land that wets its own surfaces: other streaks, of `size` (m) and falling at `speed` (m/s),
+## and no wet pass over the screen.
+func wear(streak: Material, size: Vector2, count: int, speed: float) -> void:
+	var quad := _drops.draw_pass_1 as QuadMesh
+	quad.size = size
+	quad.material = streak
+	_drops.amount = count
+	var motion := _drops.process_material as ParticleProcessMaterial
+	motion.initial_velocity_min = speed * 0.85
+	motion.initial_velocity_max = speed
+	# Slower drops need longer to go through the box around the camera.
+	_drops.lifetime = FALL_SPEED / speed
+	_drops.preprocess = _drops.lifetime
+	_wet.visible = false
+
+
 ## Under a roof the rain is heard on the house, not in the open.
 func set_indoors(inside: bool) -> void:
 	_indoors = inside
