@@ -87,4 +87,4 @@ Valerio approva la spesa alle 20:10 UTC («ok» a tutte e due). Pagina della pre
 | Presa a una mano | `58e78e2d-7960-497e-a759-6c5d2e9a319f` | 2 | sei riquadri fedeli alla guida |
 | Presa a due mani | `bdfe4cf6-4536-417e-ab08-8348980b87a2` | 2 | cinque riquadri buoni; il colpo è sbagliato (un solo avambraccio, bracciale a destra, lama corta) |
 | Viste rasate | `74e0e8e1-9998-4da8-800c-8d831da07e58` | 3,25 | stesso volto, quattro viste pulite; profili più piccoli del 4,5%, corretti nel ritaglio |
-| Base 3D della testa | `0cafdb14-b0fd-4660-b092-aad98e95399d` | 22 | `hunyuan3d_v3_1_image_to_3d`, 500.000 facce, PBR; viste in `assets/art/concept/wren/testa-calco/` |
+| Base 3D della testa | `0cafdb14-b0fd-4660-b092-aad98e95399d` | 0 | scaduta dopo circa 35 minuti («Generation timed out»), 22 crediti restituiti; `hunyuan3d_v3_1_image_to_3d`, 500.000 facce, PBR; viste in `assets/art/concept/wren/testa-calco/` |
