@@ -50,6 +50,24 @@ class Giro(unittest.TestCase):
     def volte(self, nome):
         return len((self.uscita / nome / "volte").read_text())
 
+    def test_senza_posto_per_tutto_il_giro_non_parte(self):
+        with self.assertRaises(giro_misure.Fermo) as fermo:
+            self.fai([self.voce("enorme", spazio_gb=10**6)])
+        self.assertIn("--spazio", str(fermo.exception))
+        self.assertFalse((self.uscita / "enorme").exists())
+
+    def test_libera_solo_le_importazioni_che_nessuno_nomina(self):
+        cache = self.copia / ".godot" / "imported"
+        cache.mkdir(parents=True)
+        usata, passata, altra = (cache / nome for nome in (f"a.png-{'a' * 32}.ctex", f"a.png-{'b' * 32}.ctex", "nota.txt"))
+        for file in (usata, passata, altra):
+            file.write_text("x")
+        (self.copia / "a.import").write_text(f'path="res://.godot/imported/{usata.name}"')
+        giro_misure.conto_dello_spazio([], self.copia, self.uscita)
+        self.assertTrue(passata.exists())
+        giro_misure.conto_dello_spazio([], self.copia, self.uscita, libera=True)
+        self.assertEqual([usata.exists(), passata.exists(), altra.exists()], [True, False, True])
+
     def test_una_misura_fallita_non_ferma_le_altre_e_si_riprende_da_li(self):
         rotta = self.voce("rotta", [sys.executable, "-c", "raise SystemExit(3)"])
         self.assertFalse(self.fai([rotta, self.voce("buona")]))

@@ -20,7 +20,8 @@
    "costi.md",
    "costi.json"
   ],
-  "pagina": "costi.md"
+  "pagina": "costi.md",
+  "spazio_gb": 3.5
  },
  {
   "nome": "stanze",
@@ -46,7 +47,8 @@
    "misure.md",
    "misure.json"
   ],
-  "pagina": "misure.md"
+  "pagina": "misure.md",
+  "spazio_gb": 0.1
  },
  {
   "nome": "riva",
@@ -71,7 +73,8 @@
    "costi.md",
    "costi.json"
   ],
-  "pagina": "costi.md"
+  "pagina": "costi.md",
+  "spazio_gb": 0.1
  },
  {
   "nome": "meteo",
@@ -94,7 +97,8 @@
   "attesi": [
    "harbour_sky_bench.json"
   ],
-  "pagina": "harbour_sky_bench.json"
+  "pagina": "harbour_sky_bench.json",
+  "spazio_gb": 0.1
  },
  {
   "nome": "wren",
@@ -117,7 +121,8 @@
    "wren_costi.md",
    "wren_costi.json"
   ],
-  "pagina": "wren_costi.md"
+  "pagina": "wren_costi.md",
+  "spazio_gb": 0.1
  },
  {
   "nome": "acqua",
@@ -128,14 +133,15 @@
    "{python}",
    "{copia}/tools/godot/harbour_water_bench.py",
    "{godot}",
-   "{uscita}"
+   "{uscita}",
+   "--senza-film"
   ],
   "minuti": 50,
   "attesi": [
-   "confronto.md",
-   "camminata.avi"
+   "confronto.md"
   ],
-  "pagina": "confronto.md"
+  "pagina": "confronto.md",
+  "spazio_gb": 0.6
  },
  {
   "nome": "sabbia",
@@ -152,6 +158,7 @@
   "attesi": [
    "confronto.md"
   ],
-  "pagina": "confronto.md"
+  "pagina": "confronto.md",
+  "spazio_gb": 0.1
  }
 ]
