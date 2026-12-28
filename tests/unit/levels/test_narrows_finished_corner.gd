@@ -72,7 +72,8 @@ func test_far_meshes_take_over_where_the_near_ones_end() -> void:
 		for title in corner.far_from:
 			var near: MeshInstance3D = corner.find_child(title, true, false)
 			var far: MeshInstance3D = corner.find_child(FinishedCorner.FAR + title, true, false)
-			assert_float(near.visibility_range_end).is_equal(far.visibility_range_begin)
+			assert_float(far.visibility_range_begin).is_less(near.visibility_range_end)
+			assert_float(near.visibility_range_end_margin).is_equal(0.0)
 			assert_float(near.visibility_range_end).is_greater(0.0)
 			seen += 1
 	assert_int(seen).is_greater(2)

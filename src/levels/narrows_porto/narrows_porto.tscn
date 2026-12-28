@@ -78,8 +78,8 @@ model = ExtResource("13_loggia")
 casters = PackedStringArray("LoggiaFacciata", "Oggetti", "Ceste", "Lontano_Ceste", "CestaPronta", "Lontano_CestaPronta")
 replaces = PackedStringArray("Loggia del pesce", "Loggia del pesce tetto", "Loggia del pesce deposito", "porta del sale", "Banco del pesce", "Botti del sale")
 far_from = Dictionary[String, float]({
-"CestaPronta": 11.0,
-"Ceste": 11.0,
+"CestaPronta": 8.0,
+"Ceste": 8.0,
 "LoggiaArdesie": 24.0
 })
 solids = PackedVector4Array(18.6, 3.5, -16, 0.27, 19.4, 3.5, -16.05, 0.24, 20.15, 3.5, -15.98, 0.29, 22.88, 3.5, -9.58, 0.3, 22.62, 3.5, -8.98, 0.27)

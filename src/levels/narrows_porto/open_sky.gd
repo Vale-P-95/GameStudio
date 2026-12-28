@@ -11,6 +11,7 @@ extends DirectionalLight3D
 
 func _ready() -> void:
 	sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
+	shadow_caster_mask = FinishedCorner.PLAIN_LAYER
 
 
 func _process(_delta: float) -> void:

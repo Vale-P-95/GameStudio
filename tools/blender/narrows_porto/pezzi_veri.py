@@ -11,7 +11,7 @@ import math
 import bpy
 import numpy as np
 
-LATI = {"pietra": 1.5, "intonaco": 4.0, "ardesia": 2.0, "legno": 0.7, "ferro": 1.0, "corda": 0.12, "pesce": 1.0, "ombra": 1.0, "ardesia_lontana": 1.0, "corno": 1.0}
+LATI = {"pietra": 1.5, "intonaco": 4.0, "ardesia": 2.0, "legno": 0.7, "ferro": 1.0, "corda": 0.12, "pesce": 1.0, "ombra": 1.0, "ardesia_lontana": 1.0, "corno": 1.0, "vimini": 1.0}
 # il colore dei vertici arriva lineare al gioco: qui si scrive come lo si vede
 RIPETE = np.array([4.0, 3.48])  # metri coperti da una ripetizione di ardesia_lontana: 12 file da 29 cm
 CURVA = {"legno": 1.6, "ferro": 2.2, "corda": 1.45, "pesce": 2.2}
@@ -332,12 +332,19 @@ def falda_lontana(can, punti, posa=lambda p: p):
     can.aggiungi("ardesia_lontana", posa(p), [[0, 1, 2, 3]], uv, (1, 1, 1), False)
 
 
-def cesta_lontana(can, posa, raggio=0.27, alta=0.42, colore=(0.70, 0.60, 0.45)):
-    """La stessa cesta da lontano: il vimini è più fine di un pixel e tremolerebbe."""
-    c = np.asarray(colore) * 0.74
-    profilo = [(0.0, 0.03), (raggio * 0.80, 0.02), (raggio * 0.90, alta / 2), (raggio, alta), (raggio + 0.02, alta + 0.012),
-               (raggio, alta + 0.026), (raggio - 0.02, alta), (raggio * 0.8 - 0.02, 0.06), (0.0, 0.06)]
-    tornito(can, profilo, posa, "corda", c, 14, tinte=[c * t for t in (0.6, 0.8, 0.95, 1.0, 1.2, 1.2, 0.7, 0.4, 0.4)])
+def cesta_lontana(can, posa, raggio=0.27, alta=0.42, colore=(0.70, 0.60, 0.45), fine=1):
+    """La stessa cesta da lontano, con l'intreccio in una texture: i fili veri, più fini di un pixel, tremolerebbero."""
+    c, spicchi, (stecche, file) = np.asarray(colore), 18, ((22, 15) if fine == 1 else (30, 22))
+    a = np.linspace(0, 2 * math.pi, spicchi + 1)
+    for dentro, da, al, chiaro in ((False, 0.80, 1.0, 1.0), (True, 0.78, 0.97, 0.55)):  # il fianco fuori e quello dentro
+        p = np.concatenate([np.stack([np.cos(a) * raggio * q, np.sin(a) * raggio * q, np.full(spicchi + 1, z)], 1)
+                            for q, z in ((da, 0.02), (al, alta + 0.004))])
+        f = np.array([[i, i + 1, spicchi + 2 + i, spicchi + 1 + i] for i in range(spicchi)])
+        uv = np.array([[(i, 0), (i + 1, 0), (i + 1, 1), (i, 1)] for i in range(spicchi)], float) * (stecche / 8 / spicchi, file / 8)
+        can.aggiungi("vimini", posa(p), f[:, ::-1] if dentro else f, uv[:, ::-1] if dentro else uv, c * chiaro)
+    tornito(can, [(0.0, 0.03), (raggio * 0.8, 0.03)], posa, "corda", c * 0.4, spicchi)
+    bordo = np.stack([np.cos(a) * raggio, np.sin(a) * raggio, np.full(spicchi + 1, alta + 0.012)], 1)
+    filo(can, posa(bordo), 0.022, colore=c * 0.9, k=6)
     for lato in (0, math.pi):
         t = np.linspace(0, math.pi, 6)
         q = np.stack([np.full(6, raggio), 0.10 * np.cos(t), alta - 0.02 + 0.11 * np.sin(t)], 1)

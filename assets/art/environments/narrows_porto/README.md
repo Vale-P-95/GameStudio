@@ -19,5 +19,6 @@
 | ardesia_lontana | 4 × 3,48 m, 1K | le ardesie qui sopra | 4 MB |
 | legno | 0,7 m, 2K | [rough_wood](https://polyhaven.com/a/rough_wood) | 17 MB |
 | corda (cime, rete, vimini) | 0,12 m, 512 | nessuna, fatta dallo script | 0,7 MB |
+| vimini (ceste da lontano) | 8 stecche per 8 file, 256 | nessuna, fatta dallo script | 0,2 MB |
 
 Nessun credito e nessuna immagine generata.

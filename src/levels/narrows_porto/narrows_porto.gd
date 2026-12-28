@@ -325,6 +325,7 @@ func _build() -> void:
 		drawn.name = "Drawn_" + material
 		drawn.mesh = tools[material].commit()
 		drawn.material_override = _surface(material)
+		drawn.layers |= FinishedCorner.PLAIN_LAYER
 		add_child(drawn)
 
 

@@ -7,10 +7,14 @@ extends Node3D
 ## How the name of the mesh nobody sees begins: plain walls and roof that throw the shadow of all
 ## the stones.
 const SHADOW := "Ombra"
+## Render layer of the plain shapes that throw a shadow for the many small lights: real stones and
+## slates, drawn again for each side of each lantern, cost more than the light itself.
+const PLAIN_LAYER := 1 << 10
 ## How the name of a mesh for far away begins; what follows is the name of the mesh it stands for.
 const FAR := "Lontano_"
-## Over how many metres the near mesh and the far one give way to each other.
-const FAR_BLEND := 2.0
+## The far mesh comes this much before the near one goes (m), so that there is never none. They
+## change at once: a mesh fading in dots can be seen through.
+const FAR_OVERLAP := 0.1
 ## Where the light of a lantern starts to fade, and its shadow (m).
 const FLAME_FADE := 70.0
 const FLAME_SHADOW := 25.0
@@ -61,6 +65,7 @@ func _ready() -> void:
 	for drawn: MeshInstance3D in built.find_children("*", "MeshInstance3D", true, false):
 		if drawn.name.begins_with(SHADOW):
 			drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+			drawn.layers |= PLAIN_LAYER
 			continue
 		if not casters.has(drawn.name):
 			drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -92,6 +97,7 @@ func _ready() -> void:
 		var flame := _add_lamp(at, flame_color, flame_range)
 		# Without a shadow it would shine through the walls on the stairs behind them.
 		flame.shadow_enabled = true
+		flame.shadow_caster_mask = PLAIN_LAYER
 		flame.distance_fade_enabled = true
 		flame.distance_fade_begin = FLAME_FADE
 		flame.distance_fade_shadow = FLAME_SHADOW
@@ -139,11 +145,7 @@ func _split_by_distance(built: Node) -> void:
 		var near := built.find_child(title, true, false) as GeometryInstance3D
 		var far := built.find_child(FAR + title, true, false) as GeometryInstance3D
 		near.visibility_range_end = far_from[title]
-		far.visibility_range_begin = far_from[title]
-		near.visibility_range_end_margin = FAR_BLEND
-		far.visibility_range_begin_margin = FAR_BLEND
-		near.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
-		far.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+		far.visibility_range_begin = far_from[title] - FAR_OVERLAP
 
 
 ## How much light the paving in front (+Z) gives back, with the light coming from `to_light`: all of

@@ -238,6 +238,17 @@ def ombra(c):
     for a in (X0, X1 - 0.5):
         scatola(c, a + r, a + 0.5 - r, Y0 + MURO, Y1 - r, Z - 0.3, GRONDA)
     scatola(c, X0 + r, X1 - r, Y0 + 0.2, Y1 - r, Z + TRAVE + 0.06, SALE + 0.1)
+    a, b = Y0 + r, Y0 + MURO - r  # pilastri e archi: fanno ombra alle lanterne, che non guardano le pietre vere
+    raggio, sotto = curva_arco(LARGA, ALTA - IMPOSTA)
+    for i in range(LUCI + 1):
+        x = X0 + i * (PILA + LARGA)
+        scatola(c, x + r, x + PILA - r, a, b, Z - 0.3, Z + TRAVE)
+    for x in CENTRI:
+        tacche = np.linspace(x - LARGA / 2 - r, x + LARGA / 2 + r, 9)
+        for u0, u1 in zip(tacche[:-1], tacche[1:]):
+            d = min(abs(u0 - x), abs(u1 - x))
+            alto = IMPOSTA - sotto + math.sqrt(max(raggio * raggio - d * d, 0))
+            scatola(c, u0, u1, a, b, Z + alto + 0.05, Z + TRAVE)
     a, b, meta = X0 - SPORTO, X1 + SPORTO, (Y0 + Y1) / 2
     p = [(x, y, z) for x in (a, b) for y, z in ((Y0 - SPORTO, GRONDA - 0.02), (Y1 + SPORTO, GRONDA - 0.02), (meta, COLMO - 0.02))]
     c.aggiungi("ombra", p, [[0, 3, 5, 2], [4, 1, 2, 5], [1, 4, 3, 0]], np.zeros((3, 4, 2)), (1, 1, 1), False)
@@ -299,7 +310,7 @@ def costruisci():
     for i, (nome, fai) in enumerate((("LoggiaFacciata", facciata), ("LoggiaFianchi", fianchi), ("LoggiaTetto", tetto), ("LoggiaDentro", dentro),
                                      ("Banchina", terreno), ("Oggetti", oggetti), ("Ombra", ombra),
                                      ("Ceste", ceste), ("Lontano_Ceste", lambda c: ceste(c, cesta_lontana)),
-                                     ("CestaPronta", lambda c: cesta_pronta(c, fine=2)), ("Lontano_CestaPronta", lambda c: cesta_pronta(c, cesta_lontana)),
+                                     ("CestaPronta", lambda c: cesta_pronta(c, fine=2)), ("Lontano_CestaPronta", lambda c: cesta_pronta(c, cesta_lontana, fine=2)),
                                      ("Lontano_LoggiaArdesie", tetto_lontano))):
         c = Cantiere(100 + i)
         fai(c)

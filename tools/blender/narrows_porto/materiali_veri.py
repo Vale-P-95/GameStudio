@@ -193,7 +193,27 @@ def corda():
     salva("corda_normali", np.stack([gx / lungo, gy / lungo, 1 / lungo], -1) * 0.5 + 0.5, qualita=94)
 
 
+def vimini():
+    """L'intreccio di `cesta` steso in piano, per le ceste da lontano: 8 stecche per 8 file, ripetibile."""
+    lato = 256
+    v, u = np.mgrid[0:lato, 0:lato].astype(np.float32) / lato * 8
+    v = v[::-1]
+    fila = np.floor(v)
+    t = (v - fila - 0.5) / 0.52
+    tondo = np.sqrt(np.clip(1 - t * t, 0, 1))
+    passa = np.cos(np.pi * (u + fila))  # il filo passa davanti a una stecca e dietro alla successiva
+    stecca = np.sqrt(np.clip(1 - ((u - np.floor(u) - 0.5) / 0.14) ** 2, 0, 1)) * (passa < 0) * 0.55
+    alto = np.maximum(tondo * (0.62 + 0.38 * passa), stecca)
+    gx, gy = normali(gaussian_filter(alto, 1.2, mode="wrap") * lato / 8 * 0.30, 1.0)
+    lungo = np.sqrt(gx * gx + gy * gy + 1)
+    tinte = np.array([0.94, 1.06, 0.86, 1.10, 0.98, 0.84, 1.03, 0.92])[fila.astype(int) % 8]
+    pelo = 1 + 0.10 * np.sin(u * 2 * np.pi * 3 + t * 9 + fila * 2)
+    chiaro = (0.42 + 0.38 * np.clip(alto, 0, 1) ** 0.8) * tinte * pelo
+    salva("vimini_colore", chiaro[..., None] * np.array([1.0, 0.97, 0.92]))
+    salva("vimini_normali", np.stack([gx / lungo, gy / lungo, 1 / lungo], -1) * 0.5 + 0.5, qualita=94)
+
+
 if __name__ == "__main__":
     DA, A = sys.argv[1], sys.argv[2]
-    for fai in [globals()[n] for n in sys.argv[3:]] or [pietra, intonaco, ardesia, legno, corda]:
+    for fai in [globals()[n] for n in sys.argv[3:]] or [pietra, intonaco, ardesia, legno, corda, vimini]:
         fai()
