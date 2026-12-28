@@ -1,5 +1,5 @@
 """Interior surfaces of the Narrows rebuilt from CC0 photo scans (Poly Haven), same names and layout
-as interior_surfaces.py. Scans are cached in <work>/scans and never committed.
+as interior_surfaces.py. Scans (Poly Haven and ambientCG) are cached in <work>/scans and never committed.
 
   python tools/art/material_maker/photo_surfaces.py <work_dir> [names] --made <dir of interior_surfaces.py output>
 
@@ -10,6 +10,7 @@ import argparse
 import json
 import os
 import urllib.request
+import zipfile
 
 import numpy as np
 from PIL import Image
@@ -41,6 +42,23 @@ def scan(cache, asset, res="4k", model=False):
     shape = out["albedo"].shape[:2]
     out.setdefault("ao", np.ones(shape, np.float32))
     out.setdefault("height", np.full(shape, 0.5, np.float32))
+    return out
+
+
+def ambient(cache, asset, res="2K"):
+    """Maps of an ambientCG scan (CC0), same layout as scan()."""
+    path = fetch("https://ambientcg.com/get?file=%s_%s-JPG.zip" % (asset, res), os.path.join(cache, asset + ".zip"))
+    names = {"albedo": "Color", "normal": "NormalGL", "rough": "Roughness", "ao": "AmbientOcclusion",
+             "height": "Displacement", "opacity": "Opacity"}
+    out = {}
+    with zipfile.ZipFile(path) as z:
+        for key, name in names.items():
+            member = "%s_%s-JPG_%s.jpg" % (asset, res, name)
+            if member in z.namelist():
+                with z.open(member) as f:
+                    im = Image.open(f).convert("RGB" if key in ("albedo", "normal") else "L")
+                    out[key] = np.asarray(im, np.float32) / 255.0
+    out.setdefault("ao", np.ones(out["albedo"].shape[:2], np.float32))
     return out
 
 
@@ -290,18 +308,51 @@ def fibres(source, out_px, length, mean, contrast):
 
 
 def rope(c, made_dir):
-    wood = turn(scan(c, "rough_wood", "2k"))
-    h = wood["height"]
-    _, x, y = min((float(h[y:y + 922, x:x + 820].std()), x, y) for y in range(0, 1100, 110) for x in range(0, 1100, 110))
-    s = square(wood, x, y, 820, 1024)                                     # its cleanest fibres, stretched like hemp
-    m = fibres(s, 1024, 3, (156, 130, 92), 0.9)
-    m["rough"] = np.clip(m["rough"] * 0.3 + 0.65, 0, 1)
+    s = ambient(c, "Rope001")                                  # real laid rope: strands run aslant
+    h, w = s["albedo"].shape[:2]
+    lum = s["albedo"].mean(-1)
+    spectrum = np.abs(np.fft.rfft2(lum - lum.mean()))
+    spectrum[:2, :2] = 0
+    fy, fx = np.unravel_index(int(spectrum.argmax()), spectrum.shape)   # direction of the grooves
+    fy = fy - h if fy > h // 2 else fy
+    cols = np.arange(w)
+    rows = (np.arange(h)[:, None] + np.round(-cols * fx * h / (fy * w)).astype(int)) % h
+    s = each(s, lambda a: seamless(a[rows, cols[None, :]], w // 8, 1))    # grooves level
+    m = planks(s, 1024, 4)                                     # keep only the fibre between the grooves
+    m["albedo"] = colour(flatten(m["albedo"], 0.6), (156, 130, 92), 1.0, 0.9)
+    return m
+
+
+def log_end(c, made_dir):
+    s = ambient(c, "TreeEnd003")
+    solid = s["opacity"] > 0.5
+    h, w = solid.shape
+    ys, xs = np.nonzero(solid)
+    cy, cx = ys.mean(), xs.mean()
+    angles = np.linspace(-np.pi, np.pi, 721)
+    radii = np.arange(0, h * 0.72)
+    py = np.clip((cy + np.sin(angles)[:, None] * radii).astype(int), 0, h - 1)
+    px = np.clip((cx + np.cos(angles)[:, None] * radii).astype(int), 0, w - 1)
+    edge = np.array([radii[row].max() for row in solid[py, px]])      # outline of the bark at each angle
+    low = np.pad(edge, 16, "wrap")
+    low = np.array([low[i:i + 33].min() for i in range(len(edge))])   # stay inside the notches
+    edge = np.convolve(np.pad(low, 12, "wrap"), np.ones(25) / 25, "valid") - 8
+    n = 1024
+    v, u = (np.mgrid[0:n, 0:n] + 0.5) / n - 0.5
+    r = np.minimum(np.hypot(u, v) / 0.485, 1.0)
+    a = np.arctan2(v, u)
+    far = r * np.interp(a, angles, edge)                            # round the outline to the disc of the mesh
+    sy = np.clip(np.round(cy + np.sin(a) * far).astype(int), 0, h - 1)
+    sx = np.clip(np.round(cx + np.cos(a) * far).astype(int), 0, w - 1)
+    m = {k: v_[sy, sx] for k, v_ in s.items() if k != "opacity"}
+    m["albedo"] = colour(flatten(m["albedo"], 0.5, 0.12), (146, 113, 79), 1.0, 0.95)
+    m.setdefault("rough", np.full((n, n), 0.85, np.float32))
     return m
 
 
 def wicker(c, made_dir):
     m = square(scan(c, "oak_veneer_01", "2k"), 0, 0, 1228, 1024)         # fine straight grain for thin rods
-    m["albedo"] = colour(flatten(m["albedo"], 0.4), (166, 126, 80), 1.2, 0.95)
+    m["albedo"] = colour(flatten(m["albedo"], 0.4), (172, 128, 74), 1.2, 0.95)
     m["rough"] = np.clip(m["rough"] * 0.5 + 0.28, 0, 1)
     return m
 
@@ -310,7 +361,7 @@ RECIPES = {
     "porto_bark": bark, "porto_floor_wood": floor_wood, "porto_pale_wood": pale_wood, "porto_dark_oak": dark_oak,
     "porto_stone_wall": stone_wall, "porto_dressed_stone": dressed_stone, "porto_lime_plaster": lime_plaster,
     "porto_flaking_paint": flaking_paint, "porto_coarse_cloth": coarse_cloth, "porto_wrought_iron": iron,
-    "porto_terracotta": terracotta, "porto_rope": rope, "porto_wicker": wicker,
+    "porto_terracotta": terracotta, "porto_rope": rope, "porto_log_end": log_end, "porto_wicker": wicker,
 }
 
 

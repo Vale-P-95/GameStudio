@@ -2,7 +2,7 @@
 
 Ricerca del 28/12/2026. Domanda: come rendere fotorealistiche le superfici degli interni del porto.
 
-Tutte le scansioni sono di [Poly Haven](https://polyhaven.com/textures), licenza [CC0](https://polyhaven.com/license)
+Le scansioni sono di [Poly Haven](https://polyhaven.com/textures) e [ambientCG](https://ambientcg.com), licenza [CC0](https://polyhaven.com/license)
 (uso libero, anche commerciale, senza obbligo di citazione). Si scaricano con `tools/art/material_maker/photo_surfaces.py`
 e non entrano nel repo.
 
@@ -19,7 +19,9 @@ e non entrano nel repo.
 | Ferro | [rust_coarse_01](https://polyhaven.com/a/rust_coarse_01) | grana e ruggine sopra i nostri colpi di martello |
 | Terracotta | [clay_floor_001](https://polyhaven.com/a/clay_floor_001) | grana sopra le nostre righe di tornio |
 | Corteccia | [bark_brown_02](https://polyhaven.com/a/bark_brown_02) | un riquadro di 32 cm senza muschio |
-| Corda (fibra) | [rough_wood](https://polyhaven.com/a/rough_wood) | fibre allungate, tinta canapa |
+| Corda (fibra) | [Rope001](https://ambientcg.com/a/Rope001) | le fibre fra un solco e l'altro |
+| Testa di ceppo | [TreeEnd003](https://ambientcg.com/a/TreeEnd003) | la sezione vera, arrotondata al disco |
 | Vimini (rametto) | [oak_veneer_01](https://polyhaven.com/a/oak_veneer_01) | vena fine, tinta salice |
 
-Restano senza una scansione adatta la testa del ceppo (disegnata dal nostro nodo) e una vera corda di canapa.
+Il vimini prende ancora la vena dal rovere: non c'è una scansione del rametto singolo.
+Le immagini scaricate, con fonte e confronto, stanno nei file del progetto in `ricerche/riferimenti-reali/superfici/`.
