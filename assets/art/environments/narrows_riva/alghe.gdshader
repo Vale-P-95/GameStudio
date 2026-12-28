@@ -30,10 +30,12 @@ void fragment() {
 		ALBEDO *= 0.72;
 	}
 	if (ulva) {
-		ROUGHNESS = 0.16 + liv * 0.05;
-		SPECULAR = 0.42;
+		ROUGHNESS = 0.12 + liv * 0.05;
+		SPECULAR = 0.46;
+		// un velo solo lascia vedere la sabbia bagnata sotto; dove e' doppia resta verde
+		ALBEDO = mix(ALBEDO, vec3(0.060, 0.056, 0.036), 0.42 * t.z);
 	}
-	BACKLIGHT = c.rgb * t.z * (ulva ? 0.95 : 0.35) * fondo;
+	BACKLIGHT = c.rgb * t.z * (ulva ? 0.50 : 0.35) * fondo;
 	AO = fondo;
 	AO_LIGHT_AFFECT = 0.4;
 }

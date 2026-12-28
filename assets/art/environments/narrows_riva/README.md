@@ -4,7 +4,7 @@
   patelle, ciottoli, filo d'acqua). Si mette in scena con `src/levels/narrows_porto/riva/tide_corner.tscn`.
 - `piante_muro.glb`: armeria, finocchio marino, felce marina e muschio, tre forme e tre livelli ciascuno (`armeria_a_l0` è la più vicina).
   Dove crescono lo dice `src/levels/narrows_porto/riva/tide_corner_plants.tres`; le mette in scena `shore_plants.gd`.
-- `piante_rupe.glb`: festuca, ginestrone ed erica in tre forme, pino marittimo quasi dritto in due (8,4 e 6,6 m), tre livelli.
+- `piante_rupe.glb`: festuca, ginestrone ed erica in tre forme, pino marittimo quasi dritto in quattro (da 5 a 9,6 m), tre livelli.
   I pini vanno in un `ShorePlants` a parte, con distanze 9, 60 e 600 m; le piante basse con 8, 26 e 140.
 - `foglie_porto.gdshader` per le piante basse e `chiome_porto.gdshader` per i pini: stesso contenuto (`foglie_porto.gdshaderinc`), bordi diversi.
 - `rocce_rupe.glb`: rupe a strati in due pezzi (circa 20 × 7 e 8 × 5 m, aperti dietro: vanno appoggiati al terreno), un lastrone che esce dalla sabbia,

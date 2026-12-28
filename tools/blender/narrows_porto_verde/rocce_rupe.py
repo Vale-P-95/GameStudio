@@ -5,6 +5,7 @@
 La rupe e' un guscio aperto dietro (y positivo): si appoggia al terreno. L'origine sta al piede, in mezzo.
 I letti di ciottoli sono mucchi veri: ogni pietra si posa su quelle gia' cadute.
 """
+import math
 import sys
 from pathlib import Path
 
@@ -47,6 +48,74 @@ def metti(nome, me, materiale):
     S.collection.objects.link(bpy.data.objects.new(nome, me))
 
 
+def me_alta(me):
+    z = [a.co.z for a in me.vertices]
+    return max(z) - min(z)
+
+
+def chiudi(me, quanto):
+    """La scansione e' un guscio: i bordi si prolungano dentro la collina, cosi' di lato non si vede il vuoto."""
+    b = bmesh.new(); b.from_mesh(me)
+    orlo = [e for e in b.edges if e.is_boundary]
+    alto = max(v.co.z for v in b.verts)
+    for giro in range(3):
+        nuovi = bmesh.ops.extrude_edge_only(b, edges=orlo)["geom"]
+        for v in (g for g in nuovi if isinstance(g, bmesh.types.BMVert)):
+            cima = min(max(v.co.z / alto - 0.45, 0) / 0.2, 1)  # in alto scende sotto il prato, invece di uscirne
+            v.co.y += quanto / 3 * (1 - 0.75 * cima)
+            v.co.z -= quanto / 3 * cima
+            v.co.x *= 1 - 0.012 * giro
+        orlo = [g for g in nuovi if isinstance(g, bmesh.types.BMEdge) and g.is_boundary]
+    b.to_mesh(me); b.free()
+
+
+def colletto(o, passo):
+    """Sabbia attorno al lastrone: mucchio dalla parte di terra, solco scavato dall'acqua verso il mare, base bagnata.
+
+    Verde dei vertici = bagnato, blu = ghiaia, come nel terreno della riva. L'orlo finisce sotto la sabbia vera."""
+    me = o.data
+    p = np.array([a.co for a in me.vertices])
+    piede = p[np.abs(p[:, 2] - 0.03) < 0.07][:, :2]
+    c = piede.mean(0)
+    raggio = np.zeros(72)
+    ang = np.arctan2(piede[:, 1] - c[1], piede[:, 0] - c[0])
+    dist = np.hypot(*(piede - c).T)
+    for i in range(72):
+        scarto = np.abs((ang - i * math.pi / 36 + math.pi) % (2 * math.pi) - math.pi)
+        raggio[i] = dist[scarto < 0.12].max() if (scarto < 0.12).any() else 0
+    pieni = np.flatnonzero(raggio)
+    raggio = np.interp(np.arange(72), pieni, raggio[pieni], period=72)
+    raggio = sum(np.roll(raggio, k) for k in (-1, 0, 1)) / 3
+    giri = np.r_[-0.35, np.arange(-0.14, 1.15, passo), 1.15]
+    n = max(int(2 * math.pi * raggio.mean() / passo), 24)
+    v, col = [], []
+    r = np.random.default_rng(5)
+    fasi = r.uniform(0, 6.283, 6)
+    for d in giri:
+        for j in range(n):
+            a = j / n * 2 * math.pi
+            R = np.interp(a / (math.pi / 36), np.arange(72), raggio, period=72) + d
+            terra = 0.5 + 0.5 * math.sin(a)  # y positivo = verso terra
+            mosso = sum(math.sin(a * (k + 2) + d * 3 * (k % 3) + fasi[k]) for k in range(6)) / 6
+            e = max(d, 0)
+            h = 0.05 + (0.05 + 0.13 * terra) * math.exp(-(e / 0.30) ** 2) * (1 + 0.7 * mosso) - 0.075 * (1 - terra) * math.exp(-((e - 0.10) / 0.13) ** 2) + 0.012 * mosso
+            fine = min(max((e - 0.45) / 0.65, 0), 1)
+            v.append((c[0] + math.cos(a) * R, c[1] + math.sin(a) * R, h * (1 - fine) - 0.06 * fine))
+            bagnato = 0.22 + (0.40 + 0.38 * (1 - terra)) * math.exp(-(e / 0.28) ** 2) * (1 + 0.3 * mosso)
+            col.append((0, min(bagnato, 1), 0.75 * math.exp(-e / 0.25), 1))
+    f = [(i * n + j, (i + 1) * n + j, (i + 1) * n + (j + 1) % n, i * n + (j + 1) % n) for i in range(len(giri) - 1) for j in range(n)]
+    s = bpy.data.meshes.new("s"); s.from_pydata(v, [], f)
+    s.uv_layers.new(name="UVMap")
+    s.color_attributes.new("Color", "FLOAT_COLOR", "POINT").data.foreach_set("color", np.array(col, np.float32).ravel())
+    s.materials.append(bpy.data.materials.get("terreno") or bpy.data.materials.new("terreno"))
+    for q in s.polygons:
+        q.use_smooth = True
+    a = bpy.data.objects.new("s", s); S.collection.objects.link(a)
+    me.color_attributes.new("Color", "FLOAT_COLOR", "POINT").data.foreach_set("color", np.ones(len(me.vertices) * 4, np.float32))
+    with bpy.context.temp_override(active_object=o, selected_editable_objects=[o, a], selected_objects=[o, a]):
+        bpy.ops.object.join()
+
+
 for pietra, (nome, livelli) in PIETRE.items():
     o = carica(nome)
     if pietra == "affiora":  # via la sabbia scansionata attorno: resta il lastrone, che affonda nella sabbia vera
@@ -73,10 +142,16 @@ for pietra, (nome, livelli) in PIETRE.items():
     for k, facce in enumerate(livelli):
         me = ridotta(o, facce)
         me.transform(Matrix.Translation(sposta))
+        if pietra == "affiora":
+            me.transform(Matrix.Translation((0, 0, -0.42 * me_alta(me))) @ Matrix.Rotation(math.radians(7), 4, "X"))
+        else:
+            chiudi(me, 2.2)
         me.uv_layers[0].name = "UVMap"
         if "Color" in me.color_attributes:
             me.color_attributes.remove(me.color_attributes["Color"])
         metti(f"{pietra}_l{k}", me, pietra)
+        if pietra == "affiora":
+            colletto(S.objects[f"{pietra}_l{k}"], (0.07, 0.12, 0.25)[k])
     bpy.data.objects.remove(o)
     print(pietra, livelli, flush=True)
 

@@ -77,6 +77,10 @@ void marea(inout Riva s, vec3 p, vec3 faccia, float forza) {
 	vec4 m2 = macchia(p + 0.25, faccia, 0.83);
 	float e = p.y - linea_alghe(p.z) + (m1.g - 0.5) * 0.20 + (m2.g - 0.5) * 0.09;
 	float fine = m2.b * 0.6 + m1.b * 0.4;
+	// la pietra comanda gli orli: nelle fessure l'umido sale, sugli spigoli asciutti si ferma prima
+	float cavo = clamp((0.92 - s.ombra) * 1.6, 0.0, 1.0);
+	float poro = 0.5 - clamp(dot(s.colore, vec3(0.45, 0.45, 0.1)) * 2.4, 0.0, 1.0);
+	e -= cavo * 0.16;
 	// sotto la linea: pellicola di alga, pietra bagnata
 	float sotto = smoothstep(0.06, -0.10, e) * forza;
 	float verde = sotto * smoothstep(0.35, 0.75, m1.r * 0.6 + fine * 0.5);
@@ -84,9 +88,9 @@ void marea(inout Riva s, vec3 p, vec3 faccia, float forza) {
 	s.colore = mix(s.colore, vec3(0.060, 0.066, 0.020) * (0.6 + fine), verde * 0.45);
 	s.ruvido = mix(s.ruvido, 0.34 + 0.25 * fine, sotto);
 	// fascia nera: lichene a crosta dove arrivano solo gli spruzzi
-	float alto = e + (m1.r - 0.5) * 0.45 + (m2.r - 0.5) * 0.30 + (m2.b - 0.5) * 0.12; // l'orlo di sopra sale e scende, dove lo spruzzo arriva di piu'
-	float nera = smoothstep(-0.10, 0.04, e) * smoothstep(0.78, 0.26, alto);
-	nera = smoothstep(0.36, 0.62, nera + (fine - 0.5) * 0.62 + (m1.g - 0.5) * 0.35) * forza;
+	float alto = e + (m1.r - 0.5) * 0.45 + (m2.r - 0.5) * 0.30 + (m2.b - 0.5) * 0.12 - cavo * 0.30 - poro * 0.22; // l'orlo di sopra sale e scende, dove lo spruzzo arriva di piu'
+	float nera = smoothstep(-0.10, 0.04, e) * smoothstep(0.92, 0.16, alto);
+	nera = smoothstep(0.24, 0.84, nera + (fine - 0.5) * 0.62 + (m1.g - 0.5) * 0.35) * forza;
 	s.colore = mix(s.colore, vec3(0.017, 0.0175, 0.018) * (0.55 + 0.9 * m2.a) + s.colore * 0.045, nera * 0.97);
 	s.ruvido = mix(s.ruvido, 0.85, nera);
 	s.lucido = mix(s.lucido, 0.10, nera);
@@ -95,7 +99,8 @@ void marea(inout Riva s, vec3 p, vec3 faccia, float forza) {
 	if (folti > 0.03) {
 		vec4 c; vec3 r; float o;
 		stendi(balani_colore, balani_normali, p, faccia, 0.42, c, r, o);
-		float ci = smoothstep(1.0 - folti - 0.05, 1.0 - folti + 0.05, c.a) * step(0.12, c.a);
+		float orlo = 0.05 + min(fwidth(c.a) * 0.8, 0.35); // da lontano ogni guscio e' meno di un pixel: sfuma
+		float ci = smoothstep(1.0 - folti - orlo, 1.0 - folti + orlo, c.a) * step(0.12, c.a);
 		s.colore = mix(s.colore * mix(1.0, 0.72, folti), c.rgb * 0.70, ci);
 		s.normale = normalize(mix(s.normale, faccia, ci * 0.5) + r * ci * 1.0);
 		s.ruvido = mix(s.ruvido, 0.72, ci);

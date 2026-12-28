@@ -61,8 +61,9 @@ def festuca(nome, seme, R, fili, spighe):
     P.finisci()
 
 
-def cespuglio(P, r, R, alto, quanti, posto):
-    """Punti e direzioni su una cupola bitorzoluta, piu' bassa verso il mare; `posto(i, p, n, dentro)` ci mette il rametto."""
+def cespuglio(P, r, R, alto, quanti, posto, mosso=0.0):
+    """Punti e direzioni su una cupola bitorzoluta, piu' bassa verso il mare; `posto(i, p, n, dentro)` ci mette il rametto. `mosso`: quanto la sagoma si rompe in teste diverse."""
+    onde = [(a_caso(r) * r.uniform(1.6, 3.4), r.uniform(0, 6.283)) for _ in range(5)]
     gobbe = [(giro(r.uniform(0, 6.283), r.uniform(0.1, 1.6)), r.uniform(0.10, 0.26)) for _ in range(9)]
     for i in range(quanti):
         z = 1 - 0.98 * (i + 0.5) / quanti
@@ -70,6 +71,7 @@ def cespuglio(P, r, R, alto, quanti, posto):
         q = math.sqrt(1 - z * z)
         n = Vector((q * math.cos(a), q * math.sin(a), z))
         forma = 0.86 + sum(h * max(n.dot(g) - 0.72, 0) / 0.28 for g, h in gobbe) + r.normal(0, 0.035)
+        forma *= 1 + mosso * sum(math.sin(n.dot(v) + f) for v, f in onde) / 2.4
         dentro = 1.0 if i % 4 else r.uniform(0.55, 0.85)
         mare = 1 - 0.22 * max(-n.y, 0) * z
         p = Vector((n.x * R, n.y * R, n.z * alto * mare)) * forma * dentro
@@ -79,7 +81,7 @@ def cespuglio(P, r, R, alto, quanti, posto):
 
 def ginestrone(nome, seme, R, alto, quanti, fioriti):
     r, P = np.random.default_rng(seme), Pianta(nome, "foglie_rupe")
-    macchie = [giro(r.uniform(0, 6.283), r.uniform(0.2, 1.4)) for _ in range(6)]
+    macchie = [giro(r.uniform(0, 6.283), r.uniform(0.2, 1.4)) for _ in range(5)]
     for i in range(int(9 + R * 6)):
         a = r.uniform(0, 6.283)
         assi = curva((0.05 * math.cos(a), 0.05 * math.sin(a), -0.03), giro(a, r.uniform(0.5, 1.6)), alto * r.uniform(0.6, 0.85), 5, SU * 0.5, r, 0.35, LIBERA)
@@ -89,6 +91,9 @@ def ginestrone(nome, seme, R, alto, quanti, fioriti):
     def rametto(i, p, n, dentro):
         d = (n + SU * 0.30 + a_caso(r) * 0.60).normalized()
         l = r.uniform(0.15, 0.24) * (0.75 + 0.35 * R)
+        if r.random() < 0.10 and n.z > 0.15:  # getti dell'anno che escono dalla sagoma
+            l *= r.uniform(1.5, 2.3)
+            p = p + d * l * 0.42
         base = p - d * l * 0.75
         tono, eta = r.uniform(1.4, 2.0), (r.uniform(0.6, 1) if r.random() < 0.05 else r.uniform(0, 0.12))
         luce = (0.15, (0.55 if dentro < 1 else 0.8) + 0.2 * max(n.z, 0))
@@ -98,7 +103,7 @@ def ginestrone(nome, seme, R, alto, quanti, fioriti):
                 continue
             assi = curva(base, d, l * (1, 1.12, 1.7)[k], (2, 1, 1)[k], SU * 0.25, np.random.default_rng(s), 0.15, LIBERA)
             incrocio(P, k, assi, l * 0.60 * (1, 1.45, 2.1)[k], "ginestrone_" + "ab"[i % 2], tono, eta, (0.1, 0.6), luce, 2, Vector((0, 0, alto * 0.1)))
-        if dentro == 1 and p.z > alto * 0.18 and r.random() < fioriti * (1.7 if any(n.dot(m) > 0.8 for m in macchie) else 0.45):
+        if dentro == 1 and p.z > alto * 0.18 and r.random() < fioriti * (2.3 if any(n.dot(m) > 0.80 for m in macchie) else 0.10):
             quanti_f = int(r.integers(7, 15))
             for j in range(quanti_f):
                 t = r.uniform(0.45, 1.0)
@@ -113,9 +118,9 @@ def ginestrone(nome, seme, R, alto, quanti, fioriti):
                     if (k == 1 and j % 2) or (k == 2 and (j % 5 or i % 2)):
                         continue
                     g = h * (1, 1.45, 2.8)[k]
-                    P.foglia(k, [(c, (fronte + n).normalized(), lato), (c + v * g, (fronte + n + v * 0.4).normalized(), lato)], g, "fiore_ginestrone", r.uniform(0.60, 0.95), 0, (0.6, 0.6), (0.7, 1.0), 1)
+                    P.foglia(k, [(c, (fronte + n).normalized(), lato), (c + v * g, (fronte + n + v * 0.4).normalized(), lato)], g, "fiore_ginestrone", r.uniform(0.80, 1.10), 0, (0.6, 0.6), (0.7, 1.0), 1)
 
-    cespuglio(P, r, R, alto, quanti, rametto)
+    cespuglio(P, r, R, alto, quanti, rametto, 0.30)
     P.finisci()
 
 
@@ -137,7 +142,7 @@ def erica(nome, seme, R, alto, quanti):
     P.finisci()
 
 
-def pino(nome, seme, alto, pende, chioma):
+def pino(nome, seme, alto, pende, chioma, rado=0.66, larga=1.0):
     """Pino marittimo adulto: tronco quasi dritto, monconi secchi sotto, palchi che salgono in punta, aghi a ciuffi."""
     r, P = np.random.default_rng(seme), Pianta(nome, "foglie_alte", "corteccia")
     n = 22
@@ -171,27 +176,28 @@ def pino(nome, seme, alto, pende, chioma):
             P.tubo(k, [punti[i] for i in idx], [rag[i] for i in idx], ((7, 5, 3) if livello == 0 else (4, 3))[k], vento, 1, 0.8)
         fine = (assi[-1][0] - assi[-2][0]).normalized()
         if livello == 0:
-            figli = max(int(l * 6.0), 4)
+            figli = max(int(l * 4.6), 3)
             for j in range(figli):
-                t = 0.34 + 0.66 * (j + r.uniform(0.2, 0.8)) / figli
+                t = 0.46 + 0.54 * (j + r.uniform(0.2, 0.8)) / figli
                 i = min(int(t * passi), passi - 1)
                 q = punti[i].lerp(punti[i + 1], t * passi - i)
                 asse = (punti[i + 1] - punti[i]).normalized()
                 lato = asse.cross(SU).normalized() * (1 if j % 2 else -1)
                 ramo(q, asse * 0.75 + lato * r.uniform(0.5, 0.95) + SU * r.uniform(0.0, 0.45), l * r.uniform(0.26, 0.42) * (1.15 - 0.45 * t), grosso_r * 0.42, 1, (vento[1] * 0.6, vento[1]))
         else:
-            for t in (0.34, 0.56, 0.78):
+            for t in (0.52, 0.80):
                 i = min(int(t * passi), passi - 1)
                 ciuffi.append((punti[i], (fine + a_caso(r) * 0.75 + SU * 0.25).normalized(), vento[1]))
         ciuffi.append((punti[-1] - fine * 0.05, (fine + SU * 0.2).normalized(), vento[1]))
 
-    palchi = int((1 - chioma) * alto / 0.46)
+    palchi = int((1 - chioma) * alto / rado)
     for w in range(palchi):
         t = chioma + (0.985 - chioma) * (w + r.uniform(-0.2, 0.2)) / (palchi - 1)
         t = min(max(t, chioma), 0.985)
         u = (t - chioma) / (1 - chioma)
         l = alto * 0.31 * (0.72 + 0.6 * u if u < 0.35 else 0.93 * (1 - ((u - 0.35) / 0.70) ** 1.7)) + 0.25
-        for j in range(int(r.integers(3, 6))):
+        l *= larga * r.uniform(0.72, 1.18)
+        for j in range(int(r.integers(2, 5))):
             a = w * 2.1 + j * 6.283 / 4.5 + r.normal(0, 0.3)
             p, rr = punto(t)
             ramo(p, giro(a, 0.05 + 0.75 * u + r.normal(0, 0.12)), l * r.uniform(0.70, 1.12), rr * r.uniform(0.32, 0.48), 0, (0.2, 0.7))
@@ -207,7 +213,7 @@ def pino(nome, seme, alto, pende, chioma):
         su = 0.5 + 0.5 * max(min((p.z - centro.z) / (alto * 0.3) + 0.4, 1), -1)
         luce = (0.25 + 0.30 * fondo, 0.42 + 0.33 * fondo + 0.25 * su)
         tono, eta = r.uniform(1.35, 2.0), (r.uniform(0.5, 0.9) if r.random() < 0.03 else r.uniform(0, 0.10))
-        l, s = r.uniform(0.32, 0.44), int(r.integers(1 << 30))
+        l, s = r.uniform(0.36, 0.52), int(r.integers(1 << 30))
         for k in range(3):
             if k == 2 and i % 3:
                 continue
@@ -224,6 +230,8 @@ for i, (R, alto, quanti, fioriti) in enumerate(((0.75, 1.15, 1500, 0.40), (0.55,
     ginestrone("ginestrone_" + "abc"[i], 61 + i, R, alto, quanti, fioriti)
 for i, (R, alto, quanti) in enumerate(((0.36, 0.34, 420), (0.52, 0.42, 720), (0.22, 0.24, 200))):
     erica("erica_" + "abc"[i], 71 + i, R, alto, quanti)
-pino("pino_a", 81, 8.4, 2.0, 0.44)
-pino("pino_b", 86, 6.6, 3.5, 0.36)
+pino("pino_a", 81, 8.4, 2.0, 0.46)
+pino("pino_b", 86, 6.6, 3.5, 0.38, 0.60)
+pino("pino_c", 93, 9.6, 1.2, 0.58, 0.62, 1.15)
+pino("pino_d", 97, 5.0, 5.0, 0.26, 0.56, 0.90)
 esporta(USCITA)

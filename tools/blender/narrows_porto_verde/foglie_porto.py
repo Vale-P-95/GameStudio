@@ -210,7 +210,7 @@ def fiore_ginestrone(F, box):
     """Fiore di ginestrone di fronte: vessillo tondo diviso in cima, due ali strette, carena; giallo oro."""
     r = np.random.default_rng(9)
     m = (box[2] - box[0]) / 2
-    oro, fondo, chiaro = np.array([0.78, 0.44, 0.012]), np.array([0.62, 0.27, 0.008]), np.array([0.86, 0.58, 0.05])
+    oro, fondo, chiaro = np.array([0.80, 0.37, 0.004]), np.array([0.60, 0.22, 0.003]), np.array([0.84, 0.45, 0.008])
     spina(F, box, (m, 8), (m, m * 0.5), 26, 40, (0.10, 0.09, 0.02), (0.30, 0.22, 0.03), 1)
     for lato in (-1, 1):
         for k in range(7):

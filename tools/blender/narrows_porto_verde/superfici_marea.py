@@ -368,7 +368,7 @@ def alghe():
             z = np.s_[y0:y0 + 1020, x0 + 4:x0 + 380]
             orlo = 6 * np.sin(F.yy * 0.060 + 7 * larga[z] + 0.02 * F.xx) * (0.3 + larga[z]) + 20 * (media[z] - 0.5) + 60 * (larga[z] - 0.5)
             F.fuori = F.fuori + orlo * sfuma(F.s, 0.5, 1.0)  # orlo arricciato e strappato qua e la'
-            posa(F, ulva(np.array([0.046, 0.115, 0.010]) * r.uniform(0.75, 1.2) + np.array([0.022, 0.010, 0]) * r.random()), 0.12)
+            posa(F, ulva(np.array([0.034, 0.074, 0.009]) * r.uniform(0.75, 1.2) + np.array([0.022, 0.010, 0]) * r.random()), 0.12)
     for i in range(3):
         r = np.random.default_rng(70 + i)
         for sopra in range(2):

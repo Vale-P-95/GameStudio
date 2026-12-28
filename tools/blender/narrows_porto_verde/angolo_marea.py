@@ -328,7 +328,7 @@ def ciuffo_fuco(p, n, quante, raggio, lungo, apri=0.7):
         q = p + lato * caso.normal(0, raggio * 1.1) + giu * caso.normal(0, raggio * 0.6)
         a, m, _, _ = BVH.find_nearest(q + n * 0.02)
         verso = giu * caso.uniform(-0.45, 0.8) + lato * caso.normal(0, apri * 1.5) + m * caso.uniform(0.35, 0.9)
-        l = lungo * caso.uniform(0.60, 0.95)
+        l = lungo * (0.34 + 1.05 * caso.random() ** 1.3)  # corte e lunghe nello stesso ciuffo: niente orlo pari
         assi = cade(a + m * 0.003, m, verso, l, 9, i / quante * 3.0 + caso.uniform(0, 0.8))
         posa(assi, l * caso.uniform(0.52, 0.66), FUCO[int(caso.integers(8))], caso.random(), caso.uniform(0.65, 1.25), i % 3 != 2, 0.10, 0.25, 3, 0.05)
         conta["fuco"] += 1
@@ -338,12 +338,12 @@ def ciuffo_fuco(p, n, quante, raggio, lungo, apri=0.7):
 x = X0 + 0.1
 while x < X1 - 0.1:
     folto = 0.45 + 1.3 * rumore(x, 0, 1.3, 5)
-    if abs(x - sx) > 0.42 and folto > 0.05:
+    if abs(x - sx) > 0.42 and folto > 0.30:
         z = linea(0) - 0.03 - 0.16 * caso.random() ** 1.5
         a, m, _, _ = BVH.find_nearest(Vector((x, -0.3, z)))
-        ciuffo_fuco(a, m, int(6 + 8 * min(folto, 1.2)), 0.07, caso.uniform(0.30, 0.66), 0.45)
-    if caso.random() < 0.55:
-        z = caso.uniform(0.22, 0.55)
+        ciuffo_fuco(a, m, int(6 + 8 * min(folto, 1.2)), 0.07, caso.uniform(0.26, 0.86), 0.55)
+    if caso.random() < 0.40 and folto > 0.0:
+        z = caso.uniform(0.20, 0.62)
         a, m, _, _ = BVH.find_nearest(Vector((x + 0.05, -0.3, z)))
         if abs(x - sx) > 0.3:
             ciuffo_fuco(a, m, 5, 0.07, caso.uniform(0.25, 0.4), 0.6)
@@ -357,6 +357,7 @@ for o in massi:
     buone = (c_[:, 2] > np.maximum(alto * 0.45, 0.10)) & (c_[:, 2] < alto - 0.02) & (n_[:, 2] < 0.93) & (n_[:, 2] > -0.35)
     if not buone.any():
         continue
+    buone &= np.array([rumore(a + b, d, 1.5, 47) > -0.12 for a, b, d in c_])  # tratti di pietra nuda
     quanti = max(4, int(aree[buone].sum() * 13))
     presi = []
     for i in caso.choice(len(aree), 600, p=aree * buone / (aree * buone).sum()):
@@ -365,7 +366,7 @@ for o in massi:
         if all((c_[i] - p) @ (c_[i] - p) > 0.21 ** 2 for p in presi):
             presi.append(c_[i])
             BAGNATA[0] = caso.uniform(0.1, 0.5) if c_[i][2] > linea(c_[i][1]) - 0.12 and caso.random() < 0.45 else caso.uniform(0.85, 1.0)  # solo i ciuffi in cima asciugano
-            ciuffo_fuco(c_[i], n_[i], int(caso.integers(11, 19)), 0.075, caso.uniform(0.34, 0.60) * (1.0 if me.polygons and len(me.polygons) > 6000 else 0.7))
+            ciuffo_fuco(c_[i], n_[i], int(caso.integers(11, 19)), 0.075, caso.uniform(0.24, 0.80) * (1.0 if me.polygons and len(me.polygons) > 6000 else 0.7))
 BAGNATA[0] = 1.0
 # 3. qualche fronda spiaggiata sul banco basso
 for _ in range(170):
@@ -377,6 +378,20 @@ for _ in range(170):
             assi = cade(q, (0, 0, 1), (math.cos(a), math.sin(a), 0.12), (lun := caso.uniform(0.24, 0.40)), 8, caso.uniform(0, 2), 0.8)
             posa(assi, lun * 0.58, FUCO[int(caso.integers(8))], caso.random(), caso.uniform(0.7, 1.15), caso.random() < 0.6, 0.10, 0.25, 3, 0.05)
             conta["fuco"] += 1
+# fronde stese sulla sabbia dove il mare le ha lasciate, ai piedi di muro e massi
+for _ in range(900):
+    x, y = caso.uniform(X0 + 0.3, X1 - 0.3), -caso.uniform(0.25, 4.6)
+    h, dentro, *_ = suolo(x, y)
+    d = min(vicino_masso.query((x, y))[0], -y)
+    if dentro > 0.4 or not 0.08 < d < 0.75 or rumore(x, y, 0.9, 61) < 0.16 or dalla_linea(x, y, RIGAGNOLO) < 0.3 or any(in_pozza(x, y, p) > -0.35 for p in POZZE):
+        continue
+    verso = caso.normal(-1.3, 0.8)
+    for _ in range(int(caso.integers(2, 6))):
+        a = verso + caso.normal(0, 0.45)
+        lun = caso.uniform(0.22, 0.46)
+        q = Vector((x + caso.normal(0, 0.06), y + caso.normal(0, 0.06), h + 0.004))
+        posa(cade(q, (0, 0, 1), (math.cos(a), math.sin(a), 0.03), lun, 8, caso.uniform(0, 0.7), 0.9), lun * 0.55, FUCO[int(caso.integers(8))], caso.random(), caso.uniform(0.7, 1.2), caso.random() < 0.6, 0.08, 0.25, 3, 0.05)
+        conta["fuco"] += 1
 # 4. ulva: solo dove scorre l'acqua dolce dello scolo, appesa sotto la bocca e distesa lungo il rigagnolo
 for i in range(40):
     x, z = sx + caso.normal(0, 0.13), caso.uniform(0.16, 0.80)
@@ -385,7 +400,7 @@ for i in range(40):
     posa(cade(a, m, (caso.normal(0, 0.12), -0.15, -1), l, 9, i / 46 * 1.8, 0.1, 0.05), l * 0.44, ULVA[int(caso.integers(4))], caso.random(), caso.uniform(0.7, 1.1), i % 3 != 2, 0.06, 0.15, 4, 0.06)
     conta["ulva"] += 1
 lung = [math.dist(a, b) for a, b in zip(RIGAGNOLO[:-1], RIGAGNOLO[1:])]
-for i in range(210):
+for i in range(330):
     t = caso.random() ** 1.5 * sum(lung) * 0.92
     k = 0
     while t > lung[k]:
@@ -394,9 +409,9 @@ for i in range(210):
     d = (b - a) / lung[k]
     q = a + d * t + np.array([-d[1], d[0]]) * caso.normal(0, 0.07 + 0.05 * (k == 0))
     h = suolo(*q)[0]
-    ang = math.atan2(d[1], d[0]) + caso.normal(0, 0.38)
-    l = caso.uniform(0.16, 0.30)
-    posa(cade((*q, h + 0.003), (0, 0, 1), (math.cos(ang), math.sin(ang), 0.05), l, 8, caso.uniform(-0.25, 0.25), 0.95, 0.04), l * 0.46,
+    ang = math.atan2(d[1], d[0]) + caso.normal(0, 0.15)  # la corrente le pettina
+    l = caso.uniform(0.20, 0.44)
+    posa(cade((*q, h + 0.003), (0, 0, 1), (math.cos(ang), math.sin(ang), 0.05), l, 8, caso.uniform(-0.30, 0.0), 0.95, 0.03), l * caso.uniform(0.20, 0.32),
          ULVA[int(caso.integers(4))], caso.random(), caso.uniform(0.65, 1.2), i % 3 != 2, 0.02, 0.05, 4, 0.035)
     conta["ulva"] += 1
 # 5. alga rossa: orla le pozze, metà nell'acqua
