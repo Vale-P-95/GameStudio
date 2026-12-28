@@ -552,3 +552,4 @@
 /assets/ui/portraits/woman_at_the_racks.png.import
 /assets/ui/portraits/woodcutter.png.import
 /assets/ui/theme.tres
+/assets/ui/kit/slip.png

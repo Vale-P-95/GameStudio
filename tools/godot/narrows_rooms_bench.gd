@@ -5,7 +5,7 @@ extends Node
 ## Usage (windowed, Forward+, vsync off):
 ##   godot --path . --disable-vsync
 ##     res://tools/godot/narrows_rooms_bench.tscn -- FOLDER [seconds for each point, 0: photos only]
-##     [rooms: casa,rimessa,loggia,locanda] [voci] [prova]
+##     [rooms: casa,rimessa,loggia,locanda] [voci] [prova | 1920x1080]
 ## "voci" also measures what each part of the picture costs in ITEM_VIEWS (narrows_rooms_items.gd),
 ## and FSR 2 against the picture with every pixel drawn, with a photo of each. "prova" draws a small
 ## picture, to try the script where there is no graphics card: its times are worth nothing.
@@ -20,6 +20,7 @@ const PHOTO_HOURS: Array[float] = [12.5, 18.4, 21.5]
 const BENCH_HOURS: Array[float] = [12.5, 18.4]
 ## What the player's screen shows (QHD): every pixel is drawn, nothing is enlarged.
 const NATIVE := Vector2i(2560, 1440)
+const FULL_HD := Vector2i(1920, 1080)
 const TRY_OUT := Vector2i(640, 360)
 const WARM_UP := 4.0
 const SETTLE := 1.6
@@ -90,6 +91,8 @@ func _run() -> void:
 	var rooms: Array = Array(args[2].split(",")) if args.size() > 2 else ROOMS.keys()
 	if args.has("prova"):
 		_size = TRY_OUT
+	elif args.has("1920x1080"):
+		_size = FULL_HD
 	DirAccess.make_dir_recursive_absolute(_folder)
 	var driver := OS.get_video_adapter_driver_info()
 	_result = {
@@ -97,7 +100,7 @@ func _run() -> void:
 		"driver": " ".join(driver),
 		"godot": Engine.get_version_info()["string"],
 		"secondi_per_punto": seconds,
-		"prova": _size != NATIVE,
+		"prova": _size == TRY_OUT,
 		"finito": false,
 		"punti": [],
 		"voci": [],
@@ -169,7 +172,7 @@ func _measure_items(room: String, title: String, hour: float) -> bool:
 	await _wait(WARM_UP)
 	if not await _is_native():
 		return false
-	var seconds := ITEM_SECONDS if _size == NATIVE else 0.5
+	var seconds := ITEM_SECONDS if _size != TRY_OUT else 0.5
 	var items := Items.new(_level, get_viewport())
 	for item in Items.ITEMS:
 		items.take_away(item)

@@ -5,7 +5,9 @@
 ##
 ## Usage, one command, under eight minutes:
 ##   godot --path . --disable-vsync res://tools/godot/harbour_cost.tscn -- <folder> [WxH] [riva]
-## With `riva` it stands where rocks and plants fill the view, and looks for no other point.
+##   [insieme] [punti=costi.json]
+## With `insieme` every view is measured whole and never taken apart, with `punti=` from the places
+## of an earlier run: a second size of the picture takes two minutes. With `riva` it stands where rocks and plants fill the view, and looks for no other point.
 ## It takes the whole screen. It writes costi.json, costi.md and the pictures into <folder>, after
 ## every view, so that a run cut short still leaves what it measured. It stops with an error, and
 ## measures nothing, on a screen that is not of the size asked for.
@@ -115,9 +117,16 @@ func _ready() -> void:
 		return
 	await _open_level()
 	_find_voices()
-	var spots := _shore_spots() if args.has("riva") else await _worst_spots()
-	if not args.has("riva"):
+	var only_whole := args.has("insieme")
+	if only_whole:
+		_voices.clear()
+	var spots := _spots_of(args)
+	if spots.is_empty() and args.has("riva"):
+		spots = _shore_spots()
+	elif spots.is_empty():
+		spots = await _worst_spots()
 		spots.append_array(_standing([QUAY_SPOT]))
+	_found["punti"] = spots.map(func(at: Vector4) -> Array: return [at.x, at.y, at.z, at.w])
 	if spots.is_empty():
 		_faults.append("nessun punto con terra sotto")
 	# Without a graphics card this only proves that everything runs: one place in each light will do.
@@ -127,7 +136,8 @@ func _ready() -> void:
 		for spot in spots:
 			await _go(light, spot)
 			await _round(light, spot)
-			await _compare(light, spot)
+			if not only_whole:
+				await _compare(light, spot)
 			_write()
 	for light: String in _lights:
 		for spot in spots:
@@ -439,6 +449,19 @@ func _standing(places: Array[Vector4]) -> Array[Vector4]:
 		var ground := _ground_under(spot)
 		if ground != Vector3.INF:
 			spots.append(Vector4(ground.x, ground.y, ground.z, spot.w))
+	return spots
+
+
+## The places of an earlier run, told by `punti=its costi.json`: two sizes of the picture are to be
+## set beside each other only from the same places. None if it is not told or not there.
+static func _spots_of(args: PackedStringArray) -> Array[Vector4]:
+	var spots: Array[Vector4] = []
+	for arg in args:
+		if arg.begins_with("punti="):
+			var read: Variant = JSON.parse_string(FileAccess.get_file_as_string(arg.substr(6)))
+			if read is Dictionary:
+				for at: Array in read.get("punti", []):
+					spots.append(Vector4(at[0], at[1], at[2], at[3]))
 	return spots
 
 

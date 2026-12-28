@@ -56,3 +56,15 @@ func _row(title: String, ms: float, worst: float) -> Dictionary:
 		"memoria_mb": 2000.0,
 		"risoluzione": "2560 × 1440",
 	}
+
+
+func test_a_second_size_looks_from_the_places_of_the_first() -> void:
+	var path := "user://test_harbour_cost_punti.json"
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	file.store_string(JSON.stringify({"punti": [[1.0, 2.0, 3.0, 0.5]]}))
+	file.close()
+	var told := PackedStringArray(["cartella", "1920x1080", "punti=" + path])
+	assert_array(BENCH._spots_of(told)).is_equal([Vector4(1.0, 2.0, 3.0, 0.5)])
+	DirAccess.remove_absolute(path)
+	assert_array(BENCH._spots_of(told)).is_empty()
+	assert_array(BENCH._spots_of(PackedStringArray(["cartella"]))).is_empty()
