@@ -191,6 +191,10 @@ func _lay_bed(sand: ShaderMaterial, layer: int) -> void:
 			points.append(Vector3(CORNER.x + i + 0.5, high, CORNER.y + j + 0.5))
 	var corners := PackedInt32Array()
 	var inside := dry_sand.grow(-1.0)
+	for i in points.size():
+		# The harbour has its own ground there, with pools deeper than this bed: a hole for them.
+		if inside.grow(-1.0).has_point(Vector2(points[i].x, points[i].z)):
+			heights[i] = NAN
 	for j in SIDE - 1:
 		for i in SIDE - 1:
 			var a := j * SIDE + i

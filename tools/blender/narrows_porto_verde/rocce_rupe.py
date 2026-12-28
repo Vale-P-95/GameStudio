@@ -38,11 +38,15 @@ def ridotta(o, facce):
     return bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
 
 
-def metti(nome, me, materiale):
+def metti(nome, me, *materiali):
     for a in list(me.attributes):
         if a.name.startswith("custom"):
             me.attributes.remove(a)
-    me.materials.clear(); me.materials.append(bpy.data.materials.get(materiale) or bpy.data.materials.new(materiale))
+    quale = [p.material_index for p in me.polygons]
+    me.materials.clear()
+    for m in materiali:
+        me.materials.append(bpy.data.materials.get(m) or bpy.data.materials.new(m))
+    me.polygons.foreach_set("material_index", [min(q, len(materiali) - 1) for q in quale])
     for p in me.polygons:
         p.use_smooth = True
     S.collection.objects.link(bpy.data.objects.new(nome, me))
@@ -57,6 +61,7 @@ def chiudi(me, quanto):
     """La scansione e' un guscio: i bordi si prolungano dentro la collina, cosi' di lato non si vede il vuoto."""
     b = bmesh.new(); b.from_mesh(me)
     orlo = [e for e in b.edges if e.is_boundary]
+    vecchie = len(b.faces)
     alto = max(v.co.z for v in b.verts)
     for giro in range(3):
         nuovi = bmesh.ops.extrude_edge_only(b, edges=orlo)["geom"]
@@ -66,6 +71,9 @@ def chiudi(me, quanto):
             v.co.z -= quanto / 3 * cima
             v.co.x *= 1 - 0.012 * giro
         orlo = [g for g in nuovi if isinstance(g, bmesh.types.BMEdge) and g.is_boundary]
+    b.faces.ensure_lookup_table()
+    for f in b.faces[vecchie:]:
+        f.material_index = 1  # sul prolungamento la scansione si stirerebbe in strisce: porta la pietra della rupe di fondo
     b.to_mesh(me); b.free()
 
 
@@ -149,7 +157,9 @@ for pietra, (nome, livelli) in PIETRE.items():
         me.uv_layers[0].name = "UVMap"
         if "Color" in me.color_attributes:
             me.color_attributes.remove(me.color_attributes["Color"])
-        metti(f"{pietra}_l{k}", me, pietra)
+        if pietra != "affiora":  # la tinta della rupe di fondo, per i bordi prolungati
+            me.color_attributes.new("Color", "FLOAT_COLOR", "POINT").data.foreach_set("color", np.tile(np.float32((0.8, 0.77, 0.71, 1)), len(me.vertices)))
+        metti(f"{pietra}_l{k}", me, *([pietra] if pietra == "affiora" else [pietra, "rupe_fondo"]))
         if pietra == "affiora":
             colletto(S.objects[f"{pietra}_l{k}"], (0.07, 0.12, 0.25)[k])
     bpy.data.objects.remove(o)

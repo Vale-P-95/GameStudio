@@ -424,11 +424,11 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 
 ### Piante del porto: muri, rupe e pini
 - **Origine:** inventata, guardando foto vere di ogni specie.
-- **Stato:** in prova, nell'angolo campione e in una rupe di prova del porto dei Narrows.
+- **Stato:** in uso nel porto di prova dei Narrows (posa intera del 28/12).
 - **Problema:** armeria, finocchio marino, felce e muschio devono nascere dalle fughe vere fra le pietre, non stare incollati al muro, e reggere lo sguardo da 30 cm.
 - **Come funziona:** uno script Blender costruisce ogni pianta foglia per foglia (rosette, forche a tre, fogliette a coppie) già in tre livelli: i livelli lontani usano meno foglie, più larghe. Tutte pescano da un solo foglio di foglie e fiori. Un secondo script lancia raggi contro il muro, trova dove la pietra rientra e sceglie le fughe sopra la linea di marea, a gruppi. La lista dei punti è un file di dati letto da `ShorePlants`. Il vento è quello comune del gioco. In cima alla rupe i cespugli sono cupole di rametti incrociati, più basse verso il mare; il pino è un tronco vero con palchi di rami e un ciuffo di aghi a ogni punta.
 - **Come si usa:** [come si rifà](../assets/art/environments/narrows_riva/README.md); si aggiunge un nodo `ShorePlants` con libreria, lista e materiale.
-- **Misurato:** da vicino da 800 a 30.000 triangoli a pianta (35.000 il pino grande), nel livello lontano da 54 a 2.300. Un solo foglio da 11 MB per tutte in BC7, calcolati dalle dimensioni. Millisecondi sul PC non misurati.
+- **Misurato:** da vicino da 800 a 30.000 triangoli a pianta (14.000 il pino grande), nel livello lontano da 54 a 2.300. Un solo foglio da 11 MB per tutte in BC7, calcolati dalle dimensioni. Millisecondi sul PC non misurati.
 - **Limiti:** ogni pianta è un disegno a sé: per una rupe intera servirà raggrupparle. Il cambio di livello è netto, con 0,3 m di sovrapposizione.
 - **Provato e scartato:** radice in fondo alla fuga (la pietra inghiottiva la pianta: ora sta 1 cm sotto la faccia), cuscini di muschio con le sole tessere stese (parevano sassi lisci: una su tre sta ritta), teste di armeria con i fiori tutti rivolti in fuori (palline di carta), alga rossa con cinque biforcazioni (pareva un pettine: ora quattro, più larghe), ulva a nastri con venature (insalata: ora lamine larghe e lisce), specie sparse a distanze regolari (carta da parati: ora gruppi attorno allo scolo e nelle fughe più fonde), aghi di pino fitti e ritaglio allargato da lontano (palette piene: ora a mazzetti, e oltre i 9 m una stella di pochi raggi larghi, perché gli aghi fini nelle copie ridotte si fondono e il pino pareva una quercia), bordi sfumati (`alpha_to_coverage`) su tutte le piante (il motore smette di disegnare insieme le copie uguali: da 88 a 1.066 chiamate nella rupe di prova; ora solo sulle chiome dei pini, 91), cespugli a cupola (parevano potati: ora la sagoma si rompe in teste diverse, con getti lunghi e fiori solo a gruppi), fuco tagliato tutto alla stessa altezza (una frangia: ora corte e lunghe insieme, pietra nuda in mezzo), petali su tessere piatte da vicino (dischi: ora cinque petali modellati).
 - **Dove sta:** `tools/blender/narrows_porto_verde/{foglie_porto,pianta_viva,piante_muro,piante_rupe,angolo_marea}.py`, `src/levels/narrows_porto/riva/shore_plants.gd`.
@@ -440,9 +440,20 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 - **Come funziona:** lo stesso script dei massi toglie il colore e tiene luce e rilievo su un grigio caldo; lo shader dei massi aggiunge la grana della pietra e la linea di marea. La scansione si riduce a tre livelli. I ciottoli cadono uno a uno su una mappa di altezze, i grossi per primi.
 - **Come si usa:** [come si rifà](../assets/art/environments/narrows_riva/README.md); pezzi e posizioni in una lista `ShorePlanting`.
 - **Misurato:** rupe grande 42.000, 12.000 e 3.200 triangoli. Texture 64 MB in BC7 per i tre pezzi, calcolati dalle dimensioni. Millisecondi sul PC non misurati.
-- **Limiti:** i pezzi sono gusci: i bordi si prolungano di 2,2 m dentro la collina, ma la roccia lì è stirata e va coperta con un altro pezzo o con il terreno. Non hanno ancora collisione.
+- **Limiti:** i pezzi sono gusci: i bordi si prolungano di 2,2 m dentro la collina, e lì portano la pietra della rupe di fondo, perché la scansione si stirerebbe in strisce.
 - **Provato e scartato:** scoglio con la sua sabbia scansionata attorno (macchie grigie sulla sabbia vera: si taglia), lastrone posato sulla sabbia (pareva appoggiato lì: ora affonda del 42% e porta con sé un colletto di sabbia con mucchio, solco e base bagnata), fascia nera con orlo netto (a pixel da lontano: ora sfuma e la muovono le fessure della scansione), ciottoli appoggiati sempre sul più alto (ometti di sassi), ciottoli in chiazze ovali (toppe tutte uguali: ora fasce irregolari al piede della rupe, con gruppi, vuoti e pietre mezze sepolte).
 - **Dove sta:** `tools/blender/narrows_porto_verde/{massi_scansione,rocce_rupe}.py`.
+
+### Rive e rupi posate sul modello grigio
+- **Origine:** inventata.
+- **Stato:** in prova, porto dei Narrows.
+- **Problema:** rivestire decine di metri di rupi e una spiaggia senza spostare di un centimetro le misure già collaudate a piedi, e senza che un masso finisca su un percorso.
+- **Come funziona:** uno script legge le misure del porto in grigio. I blocchi di roccia diventano una maglia fine, scolpita a strati e fessure e poi ridotta: è la rupe di fondo, con una scansione di parete stesa dai tre lati. Davanti, sulle pareti che si vedono da vicino, si posano i pezzi scansionati in file che nascono ognuna dietro la cima di quella sotto. Dove passa il giocatore la terra è battuta e piatta, altrove ha gobbe. Le piante si posano lanciando raggi dall'alto: solo dove c'è terra, non dove esce la roccia, e sulle cenge larghe. Alla fine ogni percorso viene misurato: se una roccia ne occupa uno, lo script si ferma. Nel gioco `HarbourShore` toglie i pezzi grigi che sostituisce e dà collisione vera a spiaggia, promontorio, massi e tronchi raggiungibili.
+- **Come si usa:** [come si rifà](../assets/art/environments/narrows_riva/README.md).
+- **Misurato:** posa intera in 20 secondi; 129 rocce, 31 massi, 7.500 piante e 14 pini. Texture da 194 a 226 MB, calcolati dalle dimensioni.
+- **Limiti:** le pareti sul mare lontane dai percorsi hanno solo la rupe di fondo. I piani della locanda e della veleria hanno erba e terra provvisorie, finché non si pavimentano.
+- **Provato e scartato:** file di pezzi una sopra l'altra a piombo (sotto restava un vuoto scuro: ora ogni fila arretra e parte più in basso); arco tutto coperto di pezzi scansionati (un mucchio di massi: ora solo ai piedi); rupe di fondo con lo scoglio basso della riva (liscia e marrone: ora una parete fessurata); prato steso fino all'orlo del rettangolo (lembi d'erba sospesi: ora finisce dove finisce la roccia).
+- **Dove sta:** `tools/blender/narrows_porto_verde/posa_porto.py`, `src/levels/narrows_porto/riva/harbour_shore.{gd,tscn}`.
 
 ### Acqua senza copia dello schermo
 - **Origine:** adattata

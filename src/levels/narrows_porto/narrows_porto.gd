@@ -267,6 +267,8 @@ func _say_view() -> void:
 ## The sea, its bed in the colour of the sand, and wet feet for all that stands in it.
 func _fill_sea() -> void:
 	var sand := _surface("sabbia")
+	for shore: HarbourShore in find_children("*", "HarbourShore", false, false):
+		sand = shore.sand()
 	_sea.level = float(data["mare"])
 	_sea.build(sand, WORLD_LAYER)
 	_sea.tell(sand)
@@ -302,7 +304,15 @@ func _build() -> void:
 	for room: LitRoom in find_children("*", "LitRoom", false, false):
 		for title in room.replaces:
 			finished[title] = true
+	var gone: Dictionary[String, bool] = {}
+	for shore: HarbourShore in find_children("*", "HarbourShore", false, false):
+		for title in shore.replaces:
+			finished[title] = true
+		for title in shore.gives_ground_to:
+			gone[title] = true
 	for piece: Dictionary in data["pezzi"]:
+		if gone.has(piece["nome"]):
+			continue
 		var faces := _faces_of(piece)
 		var shape := CollisionShape3D.new()
 		shape.name = piece["nome"]

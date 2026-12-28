@@ -240,7 +240,7 @@ def erica(F, box, seme):
         q = p + np.array([np.sin(a), 0.25 * np.cos(a) - 0.10]) * r.uniform(20, 56) * (1 - 0.55 * t)
         tono = r.uniform(0.65, 1.25)
         g = q + np.array([np.sin(a) * 0.45, -0.75]) * L
-        viola, orlo = np.array([0.31, 0.050, 0.20]) * tono, np.array([0.45, 0.14, 0.33]) * tono
+        viola, orlo = np.array([0.27, 0.085, 0.19]) * tono, np.array([0.40, 0.19, 0.32]) * tono
         spina(F, box, p, q, 1.6, 1.4, (0.16, 0.05, 0.08), (0.16, 0.05, 0.08), 3)
         spina(F, box, q, g, 9.5 * (1 - 0.3 * t), 11.5 * (1 - 0.3 * t), viola, viola * 1.15, 5 + i * 0.05, 0.75)
         spina(F, box, g, g + np.array([0, -4]), 9 * (1 - 0.3 * t), 6, orlo, orlo, 6 + i * 0.05, 0.75)
