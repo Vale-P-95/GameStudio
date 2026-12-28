@@ -49,7 +49,7 @@ const SUN_ENTERS := Vector2(8.8, 16.2)
 ## How much the eye opens in the room, and how long it takes to (s).
 @export var eye_opens := 1.35
 ## The same by the light of the fire alone.
-@export var eye_opens_dark := 2.0
+@export var eye_opens_dark := 1.7
 ## Strength of the sky (its layer) that counts as full day.
 @export var full_day := 5.0
 @export var eye_seconds := 0.9

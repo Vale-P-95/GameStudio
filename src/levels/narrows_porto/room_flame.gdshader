@@ -9,7 +9,7 @@ uniform sampler3D noise : filter_linear, repeat_enable;
 uniform vec3 extent = vec3(0.46, 0.5, 0.34);
 uniform float level = 1.0;
 uniform float clock = 0.0;
-uniform float brightness = 2.6;
+uniform float brightness = 2.2;
 
 const int STEPS = 30;
 // Where the logs cross: the licks start from here (share of the half width and depth) and climb to
@@ -27,9 +27,9 @@ void vertex() {
 
 // Colour of soot at a heat between 0 (1100 K) and 1 (1900 K): a black body, not a red cartoon.
 vec3 hot(float heat) {
-	vec3 low = vec3(1.0, 0.18, 0.012);
-	vec3 mid = vec3(1.0, 0.34, 0.05);
-	vec3 high = vec3(1.0, 0.56, 0.17);
+	vec3 low = vec3(1.0, 0.13, 0.008);
+	vec3 mid = vec3(1.0, 0.26, 0.03);
+	vec3 high = vec3(1.0, 0.47, 0.11);
 	vec3 color = heat < 0.5 ? mix(low, mid, heat * 2.0) : mix(mid, high, heat * 2.0 - 1.0);
 	// The light of a body grows much faster than its heat.
 	return color * mix(0.10, 1.0, pow(heat, 2.2));

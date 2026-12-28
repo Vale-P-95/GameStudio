@@ -16,7 +16,7 @@ const GLOW := 1.57
 ## Width, height and depth of the flames (m).
 @export var size := Vector3(0.46, 0.50, 0.34)
 ## Colour and strength of the light at one metre.
-@export var light_color := Color(1.0, 0.68, 0.38)
+@export var light_color := Color(1.0, 0.64, 0.33)
 @export var light_energy := 1.4
 ## A flame is wide, not a point: close by it fades more slowly than the square of the distance.
 @export var light_fades := 1.35
@@ -71,7 +71,7 @@ func _ready() -> void:
 	_light.light_size = 0.07
 	_light.shadow_enabled = true
 	_light.shadow_bias = 0.03
-	_light.light_specular = 0.6
+	_light.light_specular = 0.25
 	add_child(_light)
 	_build_sparks()
 	_process(0.0)

@@ -20,7 +20,7 @@ MIELE = np.array([1.10, 0.88, 0.66])
 CASTAGNO = np.array([0.90, 0.67, 0.47])
 BLU = np.array([0.50, 0.73, 0.95])
 CORDA = np.array([0.74, 0.60, 0.42])
-OCRA = np.array([0.74, 0.55, 0.29])
+OCRA = np.array([0.66, 0.55, 0.30])
 LINO = np.array([0.93, 0.87, 0.77])
 CALCE = np.array([1.0, 0.94, 0.84])
 

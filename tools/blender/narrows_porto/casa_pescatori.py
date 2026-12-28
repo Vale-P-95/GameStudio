@@ -201,10 +201,10 @@ def scala(c):
 # ---------------------------------------------------------------- focolare
 
 def affumica(c):
-    """Il pesce appena messo sul fumo: dorso bruno, pancia che diventa d'oro."""
-    for i in range(len(c.parti["pesce"]) - 9, len(c.parti["pesce"])):
+    """Il pesce appena messo sul fumo: dorso bruno, pancia color rame."""
+    for i in range(len(c.parti["pesce"]) - 10, len(c.parti["pesce"])):
         p, f, u, k, l = c.parti["pesce"][i]
-        c.parti["pesce"][i] = (p, f, u, np.clip(k * 1.35 - 0.20, 0.03, 1) * (1.0, 0.88, 0.66), l)
+        c.parti["pesce"][i] = (p, f, u, np.clip(k * 1.25 - 0.24, 0.03, 1) * (0.66, 0.50, 0.33), l)
 
 
 def focolare(c):
@@ -639,10 +639,10 @@ def sporca(o):
             mat[i] = f.material_index
     nomi = np.array([q.name.split(".")[0] for q in m.materials])[mat]
     # fuliggine: dentro il focolare, più fitta sopra la fiamma e sul fondo
-    dentro = (p[:, 0] > 19.17) & (p[:, 0] < 20.28) & (p[:, 1] > 30.56) & (p[:, 2] > Z + 0.36) & (p[:, 2] < Z + 1.70)
+    dentro = (p[:, 0] > 19.17) & (p[:, 0] < np.where(p[:, 1] > 30.82, 20.6, 20.28)) & (p[:, 1] > 30.56) & (p[:, 2] > Z + 0.36) & (p[:, 2] < Z + 1.70)
     d = p - FUOCO
     sale = np.exp(-(np.hypot(d[:, 0], np.maximum(0, -d[:, 1]) * 0.6) / (0.62 + 0.25 * np.clip(d[:, 2], 0, 2))) ** 2)
-    nero = np.where(dentro & np.isin(nomi, ("pietra", "calce")), np.clip(0.34 + sale * 0.85 + macchia * 0.35, 0, 0.95), 0)
+    nero = np.where(dentro & np.isin(nomi, ("pietra", "calce")), np.clip(0.52 + sale * 0.75 + macchia * 0.32, 0, 0.95), 0)
     # fuoco pulito: subito dietro la fiamma la pietra brucia chiara
     nero *= 1 - 0.40 * np.exp(-(np.hypot(d[:, 0], d[:, 2] - 0.18) / 0.16) ** 2)
     # sbuffo scuro sul bordo della cappa e sulla trave
