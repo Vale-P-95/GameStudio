@@ -18,6 +18,10 @@ const FLAME_SEEN := 2.9
 ## From the first distance (m) to the second the sway of the shadows dies away: further off nobody
 ## sees it, and a light that stands still keeps the shadow it has already drawn.
 const SWAY_SEEN := Vector2(10.0, 15.0)
+## From here (m), and over FADE_LENGTH more, the light on who stands by it goes out: the glow on the
+## walls stays, and its place in the shadow map is free for the lamps near the eye.
+const LAMP_FADE := 30.0
+const FADE_LENGTH := 8.0
 
 ## Width, height and depth of the flames (m).
 @export var size := Vector3(0.46, 0.50, 0.34)
@@ -94,6 +98,10 @@ func _ready() -> void:
 		_light.omni_shadow_mode = OmniLight3D.SHADOW_CUBE
 	_light.shadow_bias = 0.03
 	_light.light_specular = 0.08
+	_light.distance_fade_enabled = true
+	_light.distance_fade_begin = LAMP_FADE
+	_light.distance_fade_shadow = LAMP_FADE
+	_light.distance_fade_length = FADE_LENGTH
 	add_child(_light)
 	_build_sparks()
 	_process(0.0)
