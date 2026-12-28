@@ -1,0 +1,98 @@
+"""Il giro delle misure: riparte da dove si ferma, non tocca il lavoro altrui, dice che cosa manca."""
+
+import importlib.util
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+FILE = Path(__file__).resolve().parents[2] / "tools" / "misure" / "giro_misure.py"
+SPEC = importlib.util.spec_from_file_location("giro_misure", FILE)
+giro_misure = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(giro_misure)
+
+SCRIVE = "import pathlib,sys; p=pathlib.Path(sys.argv[1]); p.write_text('# Prova\\n\\n## Vista\\n'); c=p.with_name('volte'); c.write_text((c.read_text() if c.exists() else '')+'x')"
+
+
+class Giro(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        base = Path(self.temp.name)
+        self.copia, self.uscita = base / "copia", base / "uscita"
+        self.copia.mkdir()
+        self.git("init", "-q")
+        (self.copia / "a.gd").write_text("uno")
+        (self.copia / "a.import").write_text("uno")
+        self.git("add", ".")
+        self.git("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "uno")
+        self.commit = self.git("rev-parse", "HEAD").strip()
+        # Al posto di Godot un programma che accetta tutto e finisce bene.
+        self.godot = str(base / "godot")
+        Path(self.godot).write_text("#!/bin/sh\nexit 0\n")
+        Path(self.godot).chmod(0o755)
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def git(self, *parole):
+        return subprocess.run(["git", "-C", str(self.copia), *parole], check=True, capture_output=True, text=True).stdout
+
+    def voce(self, nome, comando=None, **altro):
+        return {
+            "nome": nome, "titolo": nome, "ramo": "main", "commit": self.commit, "minuti": 1, "attesi": ["costi.md"],
+            "pagina": "costi.md", "comando": comando or [sys.executable, "-c", SCRIVE, "{uscita}/costi.md"], **altro,
+        }
+
+    def fai(self, voci, **altro):
+        return giro_misure.giro(voci, self.copia, self.godot, self.uscita, pausa=(0, 0), **altro)
+
+    def volte(self, nome):
+        return len((self.uscita / nome / "volte").read_text())
+
+    def test_una_misura_fallita_non_ferma_le_altre_e_si_riprende_da_li(self):
+        rotta = self.voce("rotta", [sys.executable, "-c", "raise SystemExit(3)"])
+        self.assertFalse(self.fai([rotta, self.voce("buona")]))
+        testo = (self.uscita / "riepilogo.md").read_text(encoding="utf-8")
+        self.assertIn("codice 3", testo)
+        self.assertIn("## Prova", testo)
+        self.assertIn("### Vista", testo)
+        self.assertTrue(self.fai([self.voce("rotta"), self.voce("buona")]))
+        self.assertEqual((self.volte("rotta"), self.volte("buona")), (1, 1))
+        self.fai([self.voce("buona")], da_capo=True)
+        self.assertEqual(self.volte("buona"), 2)
+
+    def test_un_file_vecchio_non_vale_come_risultato(self):
+        self.fai([self.voce("m")])
+        muta = self.voce("m", [sys.executable, "-c", "pass"])
+        self.assertFalse(self.fai([muta], da_capo=True))
+        self.assertIn("non ha scritto costi.md", (self.uscita / "riepilogo.md").read_text(encoding="utf-8"))
+
+    def test_il_lavoro_non_salvato_ferma_la_misura_i_file_generati_no(self):
+        (self.copia / "a.import").write_text("due")
+        self.assertTrue(self.fai([self.voce("m")]))
+        (self.copia / "a.gd").write_text("due")
+        self.assertFalse(self.fai([self.voce("altra")]))
+        self.assertEqual((self.copia / "a.gd").read_text(), "due")
+        self.assertIn("a.gd", (self.uscita / "riepilogo.md").read_text(encoding="utf-8"))
+
+    def test_alla_fine_la_copia_torna_dov_era(self):
+        ramo = self.git("rev-parse", "--abbrev-ref", "HEAD").strip()
+        vecchio = self.commit
+        (self.copia / "a.gd").write_text("due")
+        self.git("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qam", "due")
+        legge = "import pathlib,sys; pathlib.Path(sys.argv[1]).write_text(pathlib.Path('a.gd').read_text())"
+        self.assertTrue(self.fai([self.voce("m", [sys.executable, "-c", legge, "{uscita}/costi.md"], commit=vecchio)]))
+        self.assertEqual((self.uscita / "m" / "costi.md").read_text(), "uno")
+        self.assertEqual(self.git("rev-parse", "--abbrev-ref", "HEAD").strip(), ramo)
+        self.assertEqual((self.copia / "a.gd").read_text(), "due")
+
+    def test_un_driver_nuovo_fa_rifare_la_misura(self):
+        voce = self.voce("m")
+        esito = {"riuscita": True, "commit": self.commit, "driver": "610.10"}
+        self.assertTrue(giro_misure.gia_fatta(voce, esito, "610.10"))
+        self.assertFalse(giro_misure.gia_fatta(voce, esito, "621.47"))
+
+
+if __name__ == "__main__":
+    unittest.main()

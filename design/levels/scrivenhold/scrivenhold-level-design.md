@@ -71,7 +71,7 @@ Per poter risalire dall'acqua c'è un gradino sommerso lungo le sponde, aggiunto
 
 ## 6. Da fare
 
-- Misura sul PC di Valerio contro i 16,7 ms.
+- Misura sul PC di Valerio contro i 16,7 ms a 2560 × 1440 (D-086).
 - Lamassu, nue e arena; interni delle altre case; abitanti.
 
 ## La strada sotto l'acquedotto (tavola 207)

@@ -1,0 +1,23 @@
+# Schede delle tecniche: campi obbligatori, collegamenti fra schede, indice allineato.
+name: Schede delle tecniche
+
+on:
+  pull_request:
+    paths:
+      - "docs/tecniche/**"
+      - "docs/TECNICHE.md"
+      - "tools/tecniche/**"
+      - "tests/tecniche/**"
+      - ".github/workflows/tecniche.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  tecniche:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests/tecniche
+      - run: python3 tools/tecniche/tecniche.py controlla

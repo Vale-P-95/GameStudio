@@ -1,0 +1,294 @@
+# Fluidità e memoria
+
+Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una scheda: [modello](../TECNICHE.md#modello-di-scheda).
+
+### Dissolvenza in lontananza
+- **Che cosa fa:** Le cose lontane appaiono e spariscono sfumando, invece di comparire a blocchi.
+- **Stato:** in gioco.
+- **Dove sta:** `src/levels/dressing/draw_distance.gd`; test `tests/unit/levels/test_draw_distance.gd`.
+- **Costo:** PC: fotogrammi oltre 20 ms da 26-39 a 1-2 a Stillmere e da 30-37 a 4-6 nelle Pianure, insieme al limite sulla creazione dell'erba (PR 462). Risoluzione da verificare.
+- **Fonte:** adattata.
+- **Esito in breve:** niente più comparse a blocchi
+- **Problema:** erba, rocce, cespugli, fiumi e pareti comparivano o sparivano a blocchi (E-62, E-70, E-71).
+- **Come funziona:** Godot nasconde un gruppo di oggetti tutto insieme, misurando dal suo centro. `DrawDistance` tiene in vita il gruppo più a lungo e fa ritirare ogni cosa per conto suo, rimpicciolendola nello shader o sfumandola a puntini. I pezzi grandi restano finché il loro bordo più vicino è lontano abbastanza.
+- **Come si usa:** agisce da sola. Per shader e oggetti nuovi valgono le regole di [tech/pop-in.md](../tech/pop-in.md).
+- **Misurato:** PC: fotogrammi oltre 20 ms da 26-39 a 1-2 a Stillmere e da 30-37 a 4-6 nelle Pianure, insieme al limite sulla creazione dell'erba (PR 462). Bambù che sfuma fra 90 e 109 m; comparse nel Floe da 185 a 8 punti dello schermo (PR 561).
+- **Limiti:** uno shader nuovo che non include `far_fade.gdshaderinc` torna a far comparire le cose di colpo.
+
+### Stesso punto di misura per i livelli di dettaglio
+- **Che cosa fa:** Tutti i pezzi di una casa cambiano versione alla stessa distanza, così nessuno sparisce correndo.
+- **Stato:** in gioco.
+- **Dove sta:** `src/levels/dressing/lod_bounds.gd`.
+- **Costo:** non misurato.
+- **Fonte:** inventata.
+- **Esito in breve:** le case non spariscono correndo
+- **Problema:** correndo verso una casa, per un istante non si disegnava (E-73).
+- **Come funziona:** un oggetto ha più versioni, dettagliata da vicino e semplice da lontano. Ognuna misurava la distanza dal proprio centro. Ora hanno tutte lo stesso riquadro.
+- **Come si usa:** `LodBounds.share(radice, parti)` quando si costruiscono i livelli.
+- **Misurato:** 55 pezzi su 82 avevano centri diversi di oltre 2 cm (PR 486).
+- **Limiti:** vale solo per chi lo chiama.
+
+### Cambio in dissolvenza fra modello vicino e lontano
+- **Che cosa fa:** Quando un oggetto passa dalla versione vicina a quella lontana, le due sfumano l'una nell'altra.
+- **Stato:** in gioco. In tutte le terre, per tutto ciò che non è pianta.
+- **Dove sta:** `src/rendering/level_blend.gd`, `src/rendering/twin_code.gd`; test `tests/unit/rendering/test_level_blend.gd`. Scheda dalla PR 794.
+- **Costo:** PC, QHD, due giri per versione: Stillmere con i paesani svegli 16,38 → 16,36 ms (p95 18,71 → 19,04), memoria 4290 MB invariata; corsa verso il borgo delle Pianure 18,94 → 18,50 ms (p95 21,7 → 22,0), memoria 3705 → 3725 MB; Cloud, 28 camminate nelle sette terre: triangoli da 0 a 10% in più, oggetti disegnati da 0 a 17% in più, da 0 a 19 MB in più.
+- **Fonte:** inventata.
+- **Esito in breve:** case, rocce, oggetti e persone non cambiano più modello in un fotogramma
+- **Problema:** case, rocce, oggetti e persone passavano dal modello vicino a quello lontano in un solo fotogramma. La sfumatura di Godot dipende dalla distanza: chi si ferma sul confine la vede a metà, e tiene sempre accesi materiali più costosi.
+- **Come funziona:** `LevelBlend` segue la distanza di ogni coppia di modelli. Al confine li mostra insieme per 0,45-1,2 secondi, più a lungo quanto più la cosa è grande sullo schermo: i punti che uno lascia sono quelli che l'altro prende. Solo in quel momento i due modelli indossano una copia della loro vernice che sa sfumare; prima e dopo hanno quella normale, senza costo. Le copie si preparano durante il caricamento, per non fermare il gioco al primo cambio. Il modello vicino torna via un poco più lontano di dove è arrivato (fino al 5%), così chi cammina sul confine non lo fa cambiare avanti e indietro.
+- **Come si usa:** un nodo `LevelBlend` nella terra; trova da solo le coppie. Una cosa che non può ritirarsi in altro modo ci entra con `LevelBlend.end_at(nodo, distanza)`. Regole per i gruppi in [tech/pop-in.md](../tech/pop-in.md).
+- **Controlli:** `python3 tools/godot/walks.py <cartella> [terra]` cammina, corre e gira in ogni terra e segnala i fotogrammi in cui una zona cambia di colpo, con triangoli, oggetti disegnati e memoria video; `--compare prima dopo` mette a fianco due versioni. `tools/godot/level_check.tscn -- <terra> <cartella>` fotografa ogni coppia di modelli alla distanza del cambio e ogni vernice a metà cambio.
+- **Misurato:** PC, QHD, due giri per versione: Stillmere con i paesani svegli 16,38 → 16,36 ms (p95 18,71 → 19,04), memoria 4290 MB invariata; corsa verso il borgo delle Pianure 18,94 → 18,50 ms (p95 21,7 → 22,0), memoria 3705 → 3725 MB; 164 cambi in 15 secondi senza fermi legati ai cambi. Cloud, 28 camminate nelle sette terre: triangoli da 0 a 10% in più, oggetti disegnati da 0 a 17% in più, da 0 a 19 MB in più.
+- **Limiti:** la dissolvenza nasconde il momento del cambio, non le differenze fra i due modelli: dove quello lontano ha meno dettagli, chi guarda fisso li vede sciogliersi in un secondo. Per questo gli edifici cambiano un terzo più lontano di quanto chiede il catalogo (`KitBuilding.LATER` 1,3): 29-34 m. Costo a Narrows, il borgo più fitto: 7-14% di triangoli in più (con 1,5 erano 13-19%); i millisecondi vanno misurati sul PC, e se pesano si riporta a 1. Quelli più pesanti restano a 12-20 m.
+- **Attenzioni:** i punti si scartano alla fine dello shader, altrimenti quelli accanto leggono le immagini alla grandezza sbagliata; un'immagine passata allo shader con il solo numero (`RID`) la conosce soltanto il renderer, e va chiesta a lui.
+
+### Scambio di terra con le raccolte svuotate
+- **Che cosa fa:** Viaggiando fra due terre, la prima esce davvero dalla memoria prima che entri la seconda.
+- **Stato:** in gioco. Per ogni viaggio fra due terre (strada, barca, porte, pagina di viaggio, ricarica dal menu di pausa).
+- **Dove sta:** `src/levels/travel/land_swap.gd`, `land_memory.gd`; passaggi in `src/levels/travel/data/passages.json`; test `tests/integration/levels/test_castle_passages.gd`. Scheda dalla PR 885.
+- **Costo:** Memoria video e tempi sul PC da misurare.
+- **Fonte:** inventata.
+- **Esito in breve:** due terre mai in memoria insieme; sul PC da misurare
+- **Problema:** le terre tengono modelli e vernici in raccolte condivise (`KitLibrary`, `SinkProps`, `SentinaProps` e altre), così cento case caricano un modello solo. Quelle raccolte restavano piene anche dopo aver lasciato la terra: la palude sarebbe rimasta in memoria video dentro il castello. In più la terra vecchia veniva liberata solo dopo aver costruito la nuova.
+- **Come funziona:** `LandSwap.go` toglie la terra dalla scena, aspetta due fotogrammi che sia liberata, svuota le raccolte (`LandMemory.release`) e solo allora costruisce la nuova. Lo schermo è coperto dalla pagina del viaggio o dal buio di una porta. La luce che si lascia si ritrova al ritorno.
+- **Come si usa:** automatico. Una raccolta nuova che sopravvive alla sua terra deve avere un `forget()` ed essere aggiunta a `LandMemory`.
+- **Misurato:** nel cloud, contando i file della terra ancora caricati: dopo il passaggio da Stillmere al castello ne resta 1 della palude, quanti a gioco appena aperto (prima 10), e gli alberi non più usati spariscono (prima restavano tutti). Un giro completo Stillmere, castello, Sentina, castello, Stillmere, castello finisce con lo stesso numero di risorse del primo arrivo (2.356). Memoria video e tempi sul PC da misurare
+- **Limiti:** tornando indietro la terra si ricarica da capo: il caricamento dura quanto il primo.
+
+### Vernici di una terra preparate in caricamento
+- **Che cosa fa:** Prepara tutti i materiali di una terra durante il caricamento, per non avere fermi camminando.
+- **Stato:** in gioco. In tutte le terre.
+- **Dove sta:** `src/rendering/paint_warmup.gd`; test `tests/unit/rendering/test_paint_warmup.gd`. Scheda dalla PR 815.
+- **Costo:** non misurato.
+- **Fonte:** adattata (è la pratica consigliata da Godot, "pipeline compilations"; qui la lista si trova da sola).
+- **Esito in breve:** nessun fermo la prima volta che si incontra una vernice
+- **Problema:** la scheda video prepara un piccolo programma per ogni tipo di vernice la prima volta che la disegna. Incontrato camminando, ognuno è un fermo (sul PC uno era di 153 ms).
+- **Come funziona:** `PaintWarmup` guarda tutto ciò che c'è nella terra e riconosce i tipi diversi: vernice, ombra, tipo di modello, scheletro. Di ogni tipo disegna davanti alla telecamera un granello di 0,2 mm, molto più piccolo di un pixel, per i primi 30 fotogrammi. Poi i granelli spariscono e non resta alcun costo.
+- **Come si usa:** automatico. Colori, numeri e immagini diversi non contano: due vernici con lo stesso programma usano un solo granello.
+- **Controlli:** `land_walks` stampa le vernici preparate mentre si cammina: deve restare vuoto.
+- **Misurato:** le vernici di una terra si preparano tutte al caricamento (91 tipi a Narrows, 112 nelle Pianure, 115 a Stillmere). Vernici preparate correndo verso il borgo di Narrows: da 6 a 0; nelle altre camminate delle sette terre restano 0
+- **Limiti:** ciò che nasce a gioco avviato con una vernice mai vista prepara la sua in quel momento.
+- **Attenzioni:** i campioni delle foglie si vedono, perché il vento le sposta in metri veri, e tutti contano fra i disegni: chi apre una terra copre lo schermo con `ScreenFade.lift_over`, chi misura o fotografa aspetta `PaintWarmup.over` (E-179).
+
+### Effetti preparati in caricamento
+- **Che cosa fa:** Prepara in caricamento scintille, colpi e altri effetti, così il primo non fa scattare il gioco.
+- **Stato:** in gioco.
+- **Dove sta:** `src/vfx/pipeline_warmup.gd`; test `tests/unit/vfx/test_pipeline_warmup.gd`. Scheda dalla PR 670.
+- **Costo:** non misurato.
+- **Fonte:** adattata.
+- **Esito in breve:** evita lo scatto al primo effetto; non misurato
+- **Problema:** la prima volta che compare un effetto la scheda deve preparare il suo programma, e il gioco fa uno scatto.
+- **Come funziona:** appena c'è una camera 3D, ogni effetto viene disegnato una volta dietro uno schermo nero.
+- **Come si usa:** automatico. Un effetto creato a gioco avviato va aggiunto qui; il test elenca quelli attesi.
+- **Misurato:** non ho trovato misure annotate.
+- **Limiti:** copre solo gli effetti dell'elenco.
+
+### Terreno: un passaggio dove il suolo è uniforme
+- **Che cosa fa:** Dove il suolo è di un solo tipo, il terreno prende una strada di calcolo più corta.
+- **Stato:** in gioco.
+- **Dove sta:** `src/levels/terrain_quality.gd`, PR 619.
+- **Costo:** PC: da 0 a 0,5 ms (PR 619). La stima iniziale era 3 ms.
+- **Fonte:** adattata.
+- **Esito in breve:** fino a 0,5 ms in meno sul PC
+- **Problema:** il plugin del terreno legge le texture quattro volte per punto, anche quando il risultato è identico.
+- **Come funziona:** se i quattro angoli hanno lo stesso suolo, si legge una volta sola.
+- **Come si usa:** automatico.
+- **Misurato:** cloud: immagine uguale (differenza massima 1 su 255), il 63-76% del suolo prende la via breve. PC: da 0 a 0,5 ms (PR 619). La stima iniziale era 3 ms.
+- **Limiti:** se il plugin cambia il suo shader, va ricontrollato.
+
+### Terreno: solo gli strati che si vedono
+- **Che cosa fa:** Il terreno legge solo gli strati di suolo che si vedono davvero in quel punto.
+- **Stato:** in gioco. In tutte le terre (PR 727).
+- **Dove sta:** `src/levels/terrain_quality.gd` (`only_seen_layers`), prova `tests/unit/levels/test_terrain_quality.gd`.
+- **Costo:** PC (QHD, Wren e armi, tutta la PR 727): pozza 19,76 → 18,74 ms, polla 19,67 → 18,53, cascata 21,57 → 19,62, arrivo delle Pianure 18,21 → 16,96, Stillmere 19,52 → 19,63 (rumore).
+- **Fonte:** inventata.
+- **Esito in breve:** un terzo di letture in meno a Cedar Deep, stessa immagine; circa 1,2 ms in meno alle Pianure
+- **Problema:** a Cedar Deep quasi tutto il suolo mescola muschio e terra rossa secondo la pendenza, quindi "un passaggio dove è uniforme" non scatta mai: 7 strati su 8 letti per punto, due texture ciascuno.
+- **Come funziona:** il plugin pesa ogni strato con una potenza molto ripida (40) di quota più altezza. Uno strato, o un angolo, con una quota più bassa di 0,7 rispetto al più forte non può vincere: non si legge.
+- **Come si usa:** automatico, `LAYER_REACH` in `TerrainQuality`.
+- **Misurato:** cloud, solo suolo: strati letti 6,6 → 5,0 alla pozza e 7,4 → 4,6 alla polla di Cedar Deep; punti che cambiano di più di 8 su 255: 0,09% e 0,28% (Stillmere 0,02-0,39%). Con 0,5 si dimezzano le letture ma le chiazze di terra rossa prendono bordi dritti: scartato. PC (QHD, Wren e armi, tutta la PR 727): pozza 19,76 → 18,74 ms, polla 19,67 → 18,53, cascata 21,57 → 19,62, arrivo delle Pianure 18,21 → 16,96, Stillmere 19,52 → 19,63 (rumore).
+- **Limiti:** se il plugin cambia il suo shader, la modifica si toglie da sola e avvisa.
+
+### Memoria del suolo
+- **Che cosa fa:** Ricorda il colore del suolo già calcolato e lo riusa finché non serve rifarlo.
+- **Stato:** in gioco. A Floe con qualità alta (PR 718). Spenta nelle altre terre; nelle Pianure è pronta insieme alla luce del cielo (PR 720 aperta, da misurare).
+- **Dove sta:** `src/rendering/ground_memory.gd` e `ground_memory_code.gd`; E-101; [tech](../tech/tecniche-nuove-rendering-2026-12.md) §2.
+- **Costo:** PC, QHD: 1,4-2,4 ms in meno nelle viste dall'alto, niente a piedi. Memoria video in più: circa 680-850 MB (PR 638).
+- **Fonte:** adattata.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/tecniche-rendering/memoria-del-suolo.jpg)
+- **Esito in breve:** aiuta dall'alto, non a piedi; usa molta memoria
+- **Problema:** il terreno rimescola a ogni fotogramma le stesse texture, che non cambiano mai.
+- **Come funziona:** dipinge il suolo una volta, visto dall'alto, in tre anelli attorno alla camera, poi lo rilegge. Camminando dipinge solo le strisce nuove.
+- **Come si usa:** a Floe si accende da sola con la qualità alta. Si prova con `tools/godot/rendering_ideas_probe.tscn`.
+- **Misurato:** PC, QHD: 1,4-2,4 ms in meno nelle viste dall'alto, niente a piedi. Memoria video in più: circa 680-850 MB (PR 638). Floe, cloud: vista del campo circa 17% più svelta; sul PC non misurato qui.
+- **Limiti:** in gioco si sta quasi sempre a piedi, dove l'erba copre il suolo. A Stillmere la memoria video è già quasi al limite.
+
+### Compressione BC7 delle texture dei modelli
+- **Che cosa fa:** Comprime le immagini dei modelli per la scheda video: stessa risoluzione, meno della metà della memoria.
+- **Stato:** in gioco. Va lanciata su ogni copia del progetto dopo un aggiornamento con modelli nuovi.
+- **Dove sta:** [tech/memoria-texture.md](../tech/memoria-texture.md), PR 726 e 735.
+- **Costo:** fa risparmiare memoria video: a Cedar Deep da 2754 a 1227 MB di texture (cloud). Millisecondi non misurati.
+- **Fonte:** trovata.
+- **Immagine:** [prima e dopo](../../production/qa/evidence/texture-bc7/cedar-deep-prima-dopo.jpg)
+- **Esito in breve:** evita il crash di memoria, sulle copie dove è stata lanciata
+- **Problema:** Godot estrae le immagini dai `.glb` e le lascia non compresse: un 4K occupa 85 MB invece di 21. Le Pianure andavano in crash (E-134).
+- **Come funziona:** uno script segna le immagini e Godot le rilegge in BC7, un formato che la scheda legge direttamente.
+- **Come si usa:** `tools/godot/memory_lens/import_compresso.bat` (o `.sh`); controllo con `verify_vram.tscn -- <terra>`.
+- **Misurato:** cloud, Cedar Deep: da 2754 a 1227 MB di texture; differenza media nei primi piani 0,8-1,2 su 255.
+- **Limiti:** la prima volta dura ore. Va fatta anche prima di esportare il gioco. Il limite è 4,5 GB di picco per terra (REGOLE §3.12).
+
+### Modello leggero ricavato da quello ricco
+- **Che cosa fa:** Il modello leggero si ricava da quello ricco, così pietre e foglie restano allo stesso posto.
+- **Stato:** in gioco. Per tutti i pezzi del kit, nelle sette terre (`relod.py`), e per le piante basse e l'edera (`relevel.py`).
+- **Dove sta:** `tools/blender/village_kit/relod.py`, `tools/blender/flora/relevel.py`; test `tests/unit/levels/test_same_shape_levels.gd`. Scheda dalla PR 821.
+- **Costo:** non misurato.
+- **Fonte:** inventata.
+- **Immagine:** [prima e dopo](../../production/qa/evidence/luce-e-dettagli/castello-edera-prima-dopo.jpg)
+- **Esito in breve:** pietre, tegole, edera ed erbe restano uguali quando un pezzo cambia modello
+- **Problema:** `build.py` costruiva ogni livello da capo, con meno pietre e circa metà delle foglie. Avvicinandosi il muro si ridisegnava e l'edera compariva, anche in dissolvenza: la dissolvenza addolcisce il cambio, non lo nasconde.
+- **Come funziona:** si parte dal modello ricco e si porta un vertice alla volta su un suo vicino, sempre dove l'immagine cambia meno, finché restano i triangoli del vecchio modello leggero. Il costo di una mossa somma luce, colore, superficie perduta e superficie spazzata dai bordi, pesati con quanto la faccia è visibile (48 raggi) e con quanto spicca su ciò che ha intorno: finestre, frutti e insegne si tolgono per ultimi. Il terzo livello si ricava dal secondo nello stesso modo.
+- **Foglie:** le isole piccole e sottili (foglie, fili, muschio, petali, frutti) si allargano quanto basta per coprire la stessa superficie di prima, con lo stesso colore medio. Quelle sparite le coprono le vicine entro mezzo metro. Nei pezzi quasi tutti di foglie (bambù), da oltre 30 m, possono crescere fino a quattro volte. È l'idea di Cook e altri, [Stochastic Simplification of Aggregate Detail](https://graphics.pixar.com/library/StochasticSimplification/) (2007).
+- **Ciuffi e cespugli:** se il pezzo è fatto quasi solo di fili e foglie si prova anche `spikes`: ogni filo diventa un triangolo solo, con stessa superficie, colore sfumato uguale e stesso piede e cima (erba) o stesso centro (foglie). Tutti i fili restano: prima ne spariva fino al 90%. Stipa da 45 m: 298 triangoli invece di 414, e la parte che cambia scende da 0,53 a 0,09. `TUFTS` dice quanti triangoli in più può avere ogni ciuffo.
+- **Scelta:** ogni pezzo prova più tagli; `pop_check` li confronta con il modello ricco alla distanza vera del cambio e tiene il migliore. Se il cambio si nota ancora concede altri triangoli, con un tetto che dipende da quante copie ci sono nella terra. Se niente migliora, il file resta com'è.
+- **In più:** con `--slim` spariscono dal modello ricco le facce da cui nessun raggio esce per almeno 1 m (castello da 306 a 249 mila triangoli).
+- **Come si usa:** `python tools/blender/village_kit/relod.py <cartella del pezzo>` (numpy, scipy, embreex, pillow; Blender non serve). `build.py` lo lancia da solo su ogni pezzo che costruisce. Per le piante: `python tools/blender/flora/relevel.py tree_<nome>`.
+- **Risultati:** ([castello di corsa, prima e dopo](../../production/qa/evidence/luce-e-dettagli/castello-edera-prima-dopo.jpg)) su 1.542 pezzi il verde cambiava a vista in 484 al primo cambio e in 459 al secondo; ora i cambi da rifare sono 176 su 3.084, quasi tutti ciuffi, cespugli e alberi. Costo misurato nel cloud, sulla stessa camminata: castello da 1,34 a 1,50 milioni di triangoli e di corsa da 1,75 a 2,06; Eight Vales da 2,2-2,6 a 2,7-3,1. Memoria video da 1.240 a 1.316 MB nelle Pianure e da 632 a 669 in Eight Vales, senza Wren. Millisecondi sul PC da misurare.
+- **Limiti:** il bambù fitto e gli steli del grano, a centinaia, si notano ancora un poco. Gli alberi grandi hanno la chioma costruita a parte, da un altro generatore. I pezzi con un secondo colore per vertice (`COLOR_1`: cedri) si saltano.
+- **Provato e scartato:** `Decimate` di Blender (mescola il nero delle fughe con le pietre: muro scuro); rimettere il verde del modello ricco sulle pietre di quello vecchio (le pietre cambiano lo stesso); togliere fili d'erba a caso invece che i meno visibili (peggio nelle prove sul grano); contare la superficie persa senza quella spazzata dai bordi (un pezzo di muro scivolava sulla porta, i tetti si aprivano: E-201).
+
+### Facce che nessuno vede
+- **Che cosa fa:** Toglie dai modelli le facce nascoste dentro i muri.
+- **Stato:** in gioco. Per i pezzi `late_*` del kit dei villaggi.
+- **Dove sta:** `tools/blender/village_kit/lean.py`. Scheda dalla PR 753.
+- **Costo:** non misurato.
+- **Fonte:** adattata.
+- **Esito in breve:** meno triangoli a pari aspetto
+- **Problema:** teste di trave dentro il muro, retro delle pietre, tavole sepolte: triangoli pagati e mai visti.
+- **Come funziona:** da ogni triangolo partono raggi sui due lati, e altri 500 mila arrivano da fuori. Se nessuno passa, la faccia si toglie.
+- **Come si usa:** automatico in `tools/blender/village_kit/build.py`, livelli di dettaglio 0 e 1.
+- **Misurato:** confronto a raggi con il pezzo intero: diverso dallo 0,005% allo 0,06%. Sulla scena intera il guadagno è minimo.
+- **Limiti:** guarda il pezzo da solo; non sa che cosa gli altri pezzi coprono.
+
+### Atlante dei riflessi a 8 posti
+- **Che cosa fa:** Prenota meno posti per i riflessi e libera memoria video.
+- **Stato:** nel porto di prova. Usata in tutto il progetto (`project.godot`).
+- **Dove sta:** [progetto](../../project.godot). PR 889.
+- **Costo:** fa risparmiare memoria video: la prima sonda di una scena ne prenotava 520 MB. Millisecondi non misurati.
+- **Fonte:** adattata.
+- **Come funziona:** Atlante dei riflessi a 8 posti al posto dei 64 di fabbrica.
+- **Esito:** La prima sonda di una scena prenotava 520 MB di memoria video; la scena che ne usa di più ne ha una.
+
+### Texture caricate solo quando servono
+- **Che cosa fa:** Carica le immagini grandi solo quando servono e le toglie quando ci si allontana.
+- **Stato:** in prova. Sul ramo [`claude/project-thread-supmeb`](https://github.com/Vale-P-95/GameStudio/tree/claude/project-thread-supmeb/prototypes/flusso-texture). Non provato in una terra vera.
+- **Dove sta:** Scheda dalla PR 760.
+- **Costo:** Millisecondi **non misurati**.
+- **Fonte:** adattata.
+- **Esito in breve:** da 672 a 251 MB nel corridoio di prova
+- **Problema:** la scheda ha 6 GB e tiene in memoria texture intere anche per oggetti lontani.
+- **Come funziona ed esito nel cloud:** - **Livelli:** di ogni texture si tiene solo la risoluzione che la vista richiede. Corridoio di prova da 672 a 251 MB di picco, senza cambiare gli shader. È la strada scelta.
+  - **Pagine:** solo i quadratini visibili. Un 16K in 101 MB invece di 725, ma correndo in QHD il 10% dei punti resta morbido.
+  - **Formato scelto mappa per mappa:** solo 13% in meno di BC7.
+  - **Oltre il 4K:** dettaglio calcolato quando serve. Bene su tessuto e muratura; la corteccia sembra sughero.
+- **Misurato:** solo cloud. Millisecondi **non misurati**.
+- **Prossimo passo:** Cedar Deep vera, con Wren e le armi.
+
+### Regista del fotogramma
+- **Che cosa fa:** Distribuisce i lavori pesanti su più fotogrammi, così nessuno dura troppo.
+- **Stato:** in prova. (prototipo separato, non agganciato al gioco).
+- **Dove sta:** [prototypes/grafica-nuova/regista-fotogramma](../../prototypes/grafica-nuova/regista-fotogramma/README.md). Scheda dalla PR 723.
+- **Costo:** non misurato sul PC. Nel banco simulato i fotogrammi oltre 16,7 ms scendono da 229 a 2.
+- **Fonte:** adattata.
+- **Esito in breve:** nessuno scatto attuale nasce da lì
+- **Problema:** istanziare e costruire tutto insieme dà scatti.
+- **Come funziona:** i lavori diventano passi piccoli, eseguiti entro il tempo che resta.
+- **Come si usa:** progetto Godot autonomo, comandi nel suo README.
+- **Misurato:** cloud, resto del gioco simulato: fotogrammi oltre 16,7 ms da 229 a 2. Millisecondi sul PC non misurati.
+- **Limiti:** non accorcia un passo grosso; l'anticipo sul movimento non ha dato vantaggi.
+- **Verdetto per ora (25/12/2026):** non si aggancia. Nelle misure esistenti nessuno scatto del gioco viene dal creare oggetti mentre si gioca; l'erba ha già il suo limite di 3 ms. Da riaprire se `popin_walk bench` sul PC mostra picchi con `process_ms` alto e nodi nuovi.
+
+### Lontananza in cartolina
+- **Che cosa fa:** Sostituisce il paesaggio lontano con immagini aggiornate ogni tanto.
+- **Stato:** in prova. (prototipo separato, non agganciato al gioco).
+- **Dove sta:** [prototypes/grafica-nuova/lontananza-in-cartolina](../../prototypes/grafica-nuova/lontananza-in-cartolina/README.md). Scheda dalla PR 723.
+- **Costo:** Millisecondi sul PC non misurati.
+- **Fonte:** adattata.
+- **Esito in breve:** si rompe guardando dall'alto
+- **Problema:** nelle vedute molto lavoro sta lontano e cambia poco.
+- **Come funziona:** il lontano si disegna di rado in una cache e si ricompone con la parallasse.
+- **Come si usa:** progetto Godot autonomo, comandi nel suo README.
+- **Misurato:** cloud: draw da circa 500 a 100 da fermi. Millisecondi sul PC non misurati.
+- **Limiti:** si rompe dall'alto; guadagno gonfiato dalla scena di prova.
+
+### Grafica automatica
+- **Che cosa fa:** Abbassa e rialza da sola la qualità per restare fluida.
+- **Stato:** spenta. Di default, finché Valerio non vede il confronto. Si accende dal menu Grafica.
+- **Dove sta:** `src/core/settings/auto_graphics.gd` e `auto_graphics_driver.gd`; [note di prova](../../production/qa/evidence/grafica-automatica/README.md). Scheda dalla PR 670.
+- **Costo:** non misurato.
+- **Fonte:** adattata.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/grafica-automatica/menu.jpg)
+- **Esito in breve:** aspetta il confronto di Valerio
+- **Problema:** lo stesso gioco deve restare fluido su computer diversi.
+- **Come funziona:** fa una prima scelta in base a scheda e schermo, poi guarda il tempo della scheda. Se è lenta abbassa a gradini la risoluzione del 3D e, per ultimo, la qualità. Se c'è margine risale. Sotto il 100% l'immagine si ricostruisce con FSR 1.
+- **Come si usa:** menu Grafica, "Grafica automatica". Confronto sul PC: `tools/godot/graphics_compare.tscn`.
+- **Misurato:** non misurata sul PC.
+- **Limiti:** sotto il 100% l'immagine perde qualcosa; da controllare contorno, erba e foglie in movimento.
+
+### Bordi pieni, colori su un quarto dei punti
+- **Che cosa fa:** Calcola i colori su un quarto dei punti e tiene i bordi a piena finezza.
+- **Stato:** spenta. (in `main` dalla PR 661).
+- **Dove sta:** `src/rendering/split_shading*.gd` e `.glsl` (PR 661); [tech](../tech/tecniche-nuove-rendering-2026-12.md) §8.
+- **Costo:** PC, QHD (27/12/2026, Cedar Deep): villaggio 25,53 → 19,23 ms, torrente 18,51 → 12,90.
+- **Fonte:** adattata.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/tecniche-rendering/bordi-e-colori-separati.jpg)
+- **Esito in breve:** immagine più morbida; sul PC toglie 5,6-6,3 ms in Cedar Deep
+- **Problema:** in QHD quasi tutto il tempo cresce con il numero di punti da colorare.
+- **Come funziona:** bordi e fili d'erba restano a piena risoluzione, i colori si calcolano su un quarto dei punti. L'immagine si ricompone usando anche i fotogrammi precedenti.
+- **Come si usa:** si accende aggiungendo il nodo `SplitShading` sotto la vista della terra.
+- **Misurato:** cloud, errore medio su 255 contro un'immagine di riferimento: 3,4-4,7, contro 2,6-3,2 del disegno normale e 5,0-6,3 dell'FSR 2 di Godot a parità di punti. PC, QHD (27/12/2026, Cedar Deep): villaggio 25,53 → 19,23 ms, torrente 18,51 → 12,90.
+- **Limiti:** immagine più morbida; non provata con Wren e creature in movimento; non va sommata all'FSR 2.
+
+### Scelta pianta per pianta sulla scheda grafica ("setaccio")
+- **Che cosa fa:** La scheda video sceglie da sola quali piante disegnare.
+- **Stato:** spenta. (in `main` dalla PR 669). Entra solo con almeno 1 ms in meno sul PC, senza picchi peggiori e dopo che Valerio ha visto il confronto.
+- **Dove sta:** `src/rendering/instance_sieve.gd` e `.glsl`, `far_depth.gd`; [tech/setaccio-istanze.md](../tech/setaccio-istanze.md).
+- **Costo:** Cloud, conteggi: triangoli in meno dal 21% al 58% (borgo delle Pianure da 7,0 a 2,9 milioni); al cantiere di Cedar Deep chiamate di disegno da 3665 a 1481. Millisecondi **non misurati**.
+- **Fonte:** adattata.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/setaccio-istanze/hollow_plains_borgo.jpg)
+- **Esito in breve:** 21-58% di triangoli in meno; millisecondi non misurati
+- **Problema:** Godot sceglie cosa disegnare a celle di piante, quindi disegna anche ciò che è fuori vista, nascosto o troppo fine.
+- **Come funziona:** la scheda grafica controlla ogni pianta e ogni sasso e disegna solo quelli che servono, con il dettaglio giusto. Alberi e cespugli tengono il dettaglio di oggi, perché cambiandolo perdono rami (E-105).
+- **Come si usa:** nessun livello lo usa. Prova sul PC: `tools/godot/instance_sieve_probe.tscn -- <terra> <viste> <cartella>`, lanciata con `tools/godot/model_lab/godot_forward.sh`.
+- **Limiti:** non tocca ombre, collisioni, erba ad anelli e pezzi dei kit. Più memoria video (circa 50 MB nella prima prova sulle Pianure). Dopo una svolta secca un oggetto può comparire con un fotogramma di ritardo.
+
+### Precisione di calcolo adattiva (VRS)
+- **Che cosa fa:** Calcolava meno colori nelle zone piatte dell'immagine.
+- **Stato:** scartata.
+- **Dove sta:** `src/rendering/adaptive_shading.gd` e `.glsl`, spento. Scheda dalla PR 670.
+- **Costo:** PC: 0 ms. Risoluzione da verificare.
+- **Fonte:** trovata.
+- **Esito in breve:** 0 ms guadagnati sul PC
+- **Perché si era provata:** calcolare un colore ogni 2×2 punti nelle zone piatte.
+- **Misurato:** PC: 0 ms. Cloud: salta solo l'11% dei colori, quasi tutti nel cielo e nel prato lontano (E-102).
+- **Perché no:** il nostro stile ha pennellate e fili d'erba ovunque.
+
+### Altre prove di alleggerimento
+- **Che cosa fa:** Quattro prove per disegnare meno: oggetti coperti, ombre più corte, celle più piccole, letture condivise.
+- **Stato:** scartata.
+- **Dove sta:** PR 583, non unita; PR 462.
+- **Costo:** non misurato.
+- **Fonte:** adattata.
+- **Esito in breve:** nessun guadagno, o immagine cambiata
+- **Note:** Occlusion culling a Eight Vales, ombre a metà distanza, celle di piante da 20 m e letture di texture condivise sul terreno (PR 583, non unita) non hanno dato guadagno o cambiavano l'immagine (E-74). Le ombre fuse fra un livello e l'altro (`blend_splits`) costavano circa 1,1 ms (PR 462).
+
+### Passare a Godot 4.8 per il caricamento delle texture
+- **Che cosa fa:** Passare a una versione più nuova del motore per caricare le texture a pezzi.
+- **Stato:** scartata.
+- **Dove sta:** `prototypes/flusso-texture/godot-48/` sul ramo `claude/project-thread-supmeb`. Scheda dalla PR 760.
+- **Costo:** non misurato.
+- **Fonte:** trovata.
+- **Esito in breve:** arriva in ritardo ed è sperimentale
+- **Perché si era provato:** la 4.8 ha un caricamento delle texture già pronto.
+- **Misurato:** cloud, stesso corridoio: 57 fotogrammi sfocati su 466, contro 1 del nostro prototipo.
+- **Perché no:** arriva in ritardo, è sperimentale e chiede una versione più nuova del plugin LimboAI. Si resta alla 4.7.2; da rivedere quando sarà stabile.
