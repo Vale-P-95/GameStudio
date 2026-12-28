@@ -1,0 +1,40 @@
+# Wren definitivo per Godot (28/12/2026)
+
+Volto e corpo approvati da Valerio il 28/12/2026, con le tre correzioni chieste (polsini, bordo del colletto, ciocche dietro l'orecchio).
+
+- `wren_intero.glb`: corpo intero, 102 ossa con nomi e posa di riposo identici a `corpo/definitivo/wren_intero.glb`; 52 espressioni; ogni pezzo in tre versioni (`nome`, `nome_l1`, `nome_l2`). Triangoli 302 mila, 133 mila, 28 mila.
+- `shader/`, `texture/`: materiali e mappe. `LICENSE-HumanShaders` va tenuto insieme a `wren_pelle_viva.gdshader`.
+- `wren_materiali.gd`: veste il modello e lo tiene al passo.
+
+```gdscript
+var wren: Node = load("res://assets/art/3d/characters/wren/definitivo/wren_intero.glb").instantiate()
+add_child(wren)
+var materiali := WrenMateriali.new("res://assets/art/3d/characters/wren/definitivo")
+materiali.vesti(wren)
+# a ogni fotogramma, DOPO aver aggiornato ossa ed espressioni:
+materiali.segui(camera.global_position.distance_to(testa_nel_mondo))
+```
+
+`segui` fa quattro cose: sceglie la versione del modello (da 4 m la prima leggera, da 14 m la seconda), scambia la pelle con quella senza diffusione oltre 3 m (la diffusione sfuma da sola fra 1,8 e 3 m, quindi lo scambio non si vede), passa agli occhi quanto sono chiuse le palpebre, dice a capelli e occhi dov'e' e come e' girata la testa. Senza `segui` i capelli prendono la luce sbagliata quando la testa si sposta.
+
+## Ombra leggera per le lanterne
+`OmbraWren` e' un pezzo solo, 27 mila triangoli invece di 302 mila: corpo, vestiti e capelli insieme, stesso scheletro e stessi pesi, 2 mm dentro la superficie vera. Sostituisce nell'ombra tutti gli altri pezzi. `vesti` la tiene spenta; per usarla:
+
+```gdscript
+materiali.ombra_leggera()  # corpo vero sullo strato 19, OmbraWren sul 20, solo ombre, materiale visto dai due lati
+sole.shadow_caster_mask = WrenMateriali.MASCHERA_SOLE  # il sole continua a usare il corpo vero
+lanterna.shadow_caster_mask = WrenMateriali.MASCHERA_LANTERNE
+```
+
+Il materiale a due lati serve: con quello normale nell'ombra si aprono dei buchi. Una luce con `light_cull_mask` ristretta deve comprendere lo strato 19, o non illumina Wren. Non segue le espressioni del volto.
+
+## Impostazioni della scena
+- Diffusione della pelle: in `project.godot` `environment/subsurface_scattering/subsurface_scattering_quality=2`, e `RenderingServer.sub_surface_scattering_set_scale(0.010, 0.01)`.
+- Ombre in primo piano: una fascia dedicata al volto. Con ombre fino a 190 m: 4 fasce, `directional_shadow_split_1 = 2.2 / 190`, `shadow_blur 0.6`, `shadow_bias 0.012`, `shadow_normal_bias 0.5`. Con le ombre di gioco normali spariscono quelle dei capelli sul viso.
+- Ombre direzionali a 4096, filtro qualita' 4. SMAA acceso, MSAA 4X nelle prove.
+- Texture: i file `.import` le comprimono in BC7 con mipmap a risoluzione piena; il primo import e' lento (piu' di un minuto per ogni mappa 4K su 4 processori). `stoffe_*.png` sono fogli di otto stoffe, importati come Texture2DArray. Se non sono importate lo script le legge dal PNG senza comprimerle; `WrenMateriali.new(cartella, true)` le comprime in BC7 al caricamento (primo avvio lento).
+
+## Cosa e' stato provato
+In Godot 4.7.2 senza scheda video: riposo, testa girata, occhi chiusi, colpo pesante, colpo leggero e corsa con le animazioni vere, le tre versioni a figura intera. L'ombra leggera da una lanterna, su un muro. **Non provato:** costo e memoria sul PC, la capriola in Godot (i polsini si', in Blender).
+
+Costo e memoria si misurano con `tools/godot/wren_closeup_cost.tscn`. Gli strumenti che costruiscono il modello sono in `tools/blender/wren/primi_piani/`.

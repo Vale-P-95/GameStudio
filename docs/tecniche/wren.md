@@ -300,3 +300,35 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** `16_testa_calva.py`, poi `misura_larghezze.py`.
 - **Misurato:** mandibola su altezza occhi-mento: tavola 0,99, camera a 68 cm 0,91, ortografica 1,00. Zigomi 1,19, 1,13 e 1,22.
 - **Limiti:** i punti automatici sbagliano sulle palpebre scure: occhi e iride vanno misurati a mano su una griglia.
+
+### Wren definitiva in Godot come in Blender
+- **Che cosa fa:** Porta in Godot il volto, le mani e i vestiti approvati, quasi indistinguibili dal render di Blender.
+- **Stato:** in prova. Aspetto approvato da Valerio il 28/12/2026; nel repository, non ancora nel gioco.
+- **Dove sta:** `assets/art/3d/characters/wren/definitivo/` (istruzioni in `LEGGIMI.md`), script in `tools/blender/wren/primi_piani/`.
+- **Costo:** non misurato. Si misura con `tools/godot/wren_closeup_cost.tscn` a 2560x1440, dentro la prova unica sul PC.
+- **Fonte:** nostra; pelle e occhi adattati da [Human Shaders](https://github.com/matmadness/humanshaders) di MatMADNESS, licenza MIT.
+- **Immagine:** [Blender e Godot a confronto](../../production/qa/evidence/wren-primi-piani/tavola-finale.jpg)
+- **Come funziona:** la luce del cielo che arriva in ogni punto si cuoce in Blender, nei vertici o in una mappa, e lo shader la usa al posto dell'occlusione approssimata; l'iride ha fibre in rilievo, ombra propria e luce che si concentra dal lato opposto; i capelli hanno un secondo passaggio che sfuma solo le punte; otto stoffe stanno in una sola texture a strati.
+- **Trappole:** una divisione per un canale che può valere zero dà un punto non valido, e la diffusione della pelle lo allarga in un rettangolo nero ([E-270](../ERRORI.md)); le fodere con le stesse UV del cuoio non possono leggere la luce dalla stessa mappa ([E-271](../ERRORI.md)).
+
+### Fascia d'ombra per il volto
+- **Che cosa fa:** Fa tornare sul viso le ombre di capelli, naso e mento senza perdere quelle dello sfondo.
+- **Stato:** in prova.
+- **Dove sta:** `_set_shadows` in `tools/godot/wren_closeup_cost.gd`.
+- **Costo:** non misurato: sono due passaggi d'ombra in più, da accendere solo nei primi piani.
+- **Fonte:** pratica comune, valori nostri.
+- **Immagine:** [ombre del gioco, fascia e ombra corta](../../production/qa/evidence/wren-primi-piani/ombre-regole-del-porto.jpg)
+- **Problema:** con due fasce fino a 190 m la prima copre 19 m, e un'ombra larga come una ciocca non ha abbastanza punti per esistere.
+- **Come funziona:** quattro fasce, la prima di 2,2 m tutta per Wren; sfocatura 0,6, scostamento 0,012, scostamento lungo la normale 0,5.
+- **Scartata:** ombra che finisce a 2,2 m: il volto è uguale, ma lo sfondo resta senza ombre.
+
+### Ombra leggera per le lanterne
+- **Che cosa fa:** Una copia di Wren di 27 mila triangoli che proietta soltanto l'ombra delle lanterne, al posto dei 302 mila del corpo intero.
+- **Stato:** in prova.
+- **Dove sta:** pezzo `OmbraWren` in `wren_intero.glb`, `ombra_leggera()` in `wren_materiali.gd`, script `tools/blender/wren/primi_piani/71_ombra.py`.
+- **Costo:** un undicesimo dei triangoli per ogni lanterna; millisecondi non misurati.
+- **Fonte:** pratica comune, script nostro.
+- **Immagine:** [corpo intero a sinistra, ombra leggera a destra](../../production/qa/evidence/wren-primi-piani/ombra-leggera-lanterna.jpg)
+- **Come funziona:** la versione da lontano di ogni pezzo, unita in uno solo, 2 mm più dentro della superficie vera; le ciocche sono strette al 60% perché senza trasparenza farebbero un'ombra gonfia. Il sole continua a usare il corpo vero.
+- **Misurato:** sul muro cambia in modo visibile lo 0,26% dei punti dell'immagine, tutti sul bordo dell'ombra (senza scheda video, una sola posa).
+- **Trappole:** il materiale deve essere visto dai due lati, altrimenti nell'ombra si aprono dei buchi dove i vestiti sono gusci aperti.
