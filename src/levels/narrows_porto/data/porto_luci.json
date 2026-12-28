@@ -1,5 +1,5 @@
 {
-	"source": "Luci del porto nuovo, dallo studio approvato il 27/12/2026 (D-074, assets/ai-generated/prompts/luce-narrows-2026-12-27.md). Mezzogiorno e tramonto sono tarati; alba, mattino e notte sono quelli della Narrows di oggi, da rifare",
+	"source": "Luci del porto nuovo, dallo studio approvato il 27/12/2026 (D-074, assets/ai-generated/prompts/luce-narrows-2026-12-27.md). Mezzogiorno e tramonto sono tarati, e ritoccati il 28/12/2026 sul confronto con cieli veri (approvato da Valerio, docs/ricerche/acqua-cielo-meteo/confronto-cielo.md); alba, mattino e notte sono quelli della Narrows di oggi, da rifare",
 	"atmosphere": {},
 	"day_cycle": {
 		"clouds": {
@@ -37,7 +37,10 @@
 				"cloud_shade": "#22375C",
 				"ground": "#2C4564",
 				"cloud_light": "#5F87B1",
-				"horizon_curve": 0.7
+				"horizon_curve": 0.7,
+				"far_side": 0.0,
+				"far_side_color": "#B4C2C6",
+				"sky_light": 0.5
 			},
 			{
 				"hour": 4.8,
@@ -48,7 +51,10 @@
 				"cloud_shade": "#263A5E",
 				"ground": "#2C4564",
 				"cloud_light": "#7486B4",
-				"horizon_curve": 0.7
+				"horizon_curve": 0.7,
+				"far_side": 0.0,
+				"far_side_color": "#B4C2C6",
+				"sky_light": 0.5
 			},
 			{
 				"hour": 6.4,
@@ -61,7 +67,10 @@
 				"fog_color": "#BCC8C8",
 				"ambient_color": "#8490A4",
 				"cloud_shade": "#5A89AE",
-				"ground": "#8D9696"
+				"ground": "#8D9696",
+				"far_side": 0.0,
+				"far_side_color": "#B4C2C6",
+				"sky_light": 0.5
 			},
 			{
 				"hour": 8.5,
@@ -72,7 +81,10 @@
 				"cloud_coverage": 0.38,
 				"horizon_curve": 0.4,
 				"cloud_shade": "#BCAEA8",
-				"ground": "#947A64"
+				"ground": "#947A64",
+				"far_side": 0.0,
+				"far_side_color": "#B4C2C6",
+				"sky_light": 0.5
 			},
 			{
 				"hour": 10.5,
@@ -83,75 +95,90 @@
 				"cloud_coverage": 0.38,
 				"horizon_curve": 0.4,
 				"cloud_shade": "#BCAEA8",
-				"ground": "#947A64"
+				"ground": "#947A64",
+				"far_side": 0.0,
+				"far_side_color": "#B4C2C6",
+				"sky_light": 0.5
 			},
 			{
 				"hour": 11.5,
 				"preset": "narrows_noon",
-				"sky_top": "#1F63BC",
-				"sky_horizon": "#B4DAEE",
+				"sky_top": "#1A55A6",
+				"sky_horizon": "#A6CCE2",
 				"cloud_light": "#FFF6E6",
-				"cloud_shade": "#A9B4C4",
+				"cloud_shade": "#8E9DB4",
 				"cloud_coverage": 0.4,
 				"horizon_curve": 0.45,
 				"ground": "#A8957C",
 				"ambient_color": "#C8C4C0",
 				"ambient_energy": 0.66,
-				"energy": 2.3,
+				"energy": 3.1,
 				"light_color": "#FFEFD6",
 				"fog_color": "#BCD6E6",
-				"fog_density": 0.0006
+				"fog_density": 0.0006,
+				"far_side": 0.0,
+				"far_side_color": "#B4C2C6",
+				"sky_light": 0.5
 			},
 			{
 				"hour": 14.5,
 				"preset": "narrows_noon",
-				"sky_top": "#1F63BC",
-				"sky_horizon": "#B4DAEE",
+				"sky_top": "#1A55A6",
+				"sky_horizon": "#A6CCE2",
 				"cloud_light": "#FFF6E6",
-				"cloud_shade": "#A9B4C4",
+				"cloud_shade": "#8E9DB4",
 				"cloud_coverage": 0.4,
 				"horizon_curve": 0.45,
 				"ground": "#A8957C",
 				"ambient_color": "#C8C4C0",
 				"ambient_energy": 0.66,
-				"energy": 2.3,
+				"energy": 3.1,
 				"light_color": "#FFEFD6",
 				"fog_color": "#BCD6E6",
-				"fog_density": 0.0006
+				"fog_density": 0.0006,
+				"far_side": 0.0,
+				"far_side_color": "#B4C2C6",
+				"sky_light": 0.5
 			},
 			{
 				"hour": 18.3,
 				"preset": "narrows_dusk",
-				"sky_top": "#46548E",
-				"sky_horizon": "#FF9C58",
-				"cloud_light": "#FFB27A",
-				"cloud_shade": "#75608A",
+				"sky_top": "#38649E",
+				"sky_horizon": "#FFAE68",
+				"cloud_light": "#FFC296",
+				"cloud_shade": "#66708A",
 				"cloud_coverage": 0.36,
 				"horizon_curve": 0.42,
-				"ground": "#9A7466",
-				"ambient_color": "#A294BC",
+				"ground": "#8C8274",
+				"ambient_color": "#B3A78B",
 				"ambient_energy": 0.6,
 				"energy": 3.4,
-				"light_color": "#FF8E42",
-				"fog_color": "#D8937A",
-				"fog_density": 0.0007
+				"light_color": "#FFA04C",
+				"fog_color": "#C6B4A2",
+				"fog_density": 0.0007,
+				"far_side": 1.0,
+				"far_side_color": "#B4C2C6",
+				"sky_light": 0.2
 			},
 			{
 				"hour": 18.8,
 				"preset": "narrows_dusk",
-				"sky_top": "#46548E",
-				"sky_horizon": "#FF9C58",
-				"cloud_light": "#FFB27A",
-				"cloud_shade": "#75608A",
+				"sky_top": "#38649E",
+				"sky_horizon": "#FFAE68",
+				"cloud_light": "#FFC296",
+				"cloud_shade": "#66708A",
 				"cloud_coverage": 0.36,
 				"horizon_curve": 0.42,
-				"ground": "#9A7466",
-				"ambient_color": "#A294BC",
+				"ground": "#8C8274",
+				"ambient_color": "#B3A78B",
 				"ambient_energy": 0.6,
 				"energy": 3.4,
-				"light_color": "#FF8E42",
-				"fog_color": "#D8937A",
-				"fog_density": 0.0007
+				"light_color": "#FFA04C",
+				"fog_color": "#C6B4A2",
+				"fog_density": 0.0007,
+				"far_side": 1.0,
+				"far_side_color": "#B4C2C6",
+				"sky_light": 0.2
 			},
 			{
 				"hour": 21.5,
@@ -162,7 +189,10 @@
 				"cloud_shade": "#243B60",
 				"ground": "#2C4564",
 				"cloud_light": "#628BB6",
-				"horizon_curve": 0.7
+				"horizon_curve": 0.7,
+				"far_side": 0.0,
+				"far_side_color": "#B4C2C6",
+				"sky_light": 0.5
 			}
 		],
 		"preset_hours": {

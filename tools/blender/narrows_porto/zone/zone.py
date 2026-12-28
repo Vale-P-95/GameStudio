@@ -382,15 +382,21 @@ def mare(pianta):
     scoglio = contains_xy(dentro[0], x, y)
     lontano = ndimage.distance_transform_edt(~scoglio)
     fondo = np.maximum(fondo, -1.0 - 0.02 * lontano ** 2 - 0.12 * lontano)
-    pieno = M.muri(pianta, -0.3, x, z)
-    for d in dentro:
-        pieno |= contains_xy(d, x, y)
-    for p in pianta:
-        if p["nome"] in ("scoglio", "masso della spiaggia"):
-            v = np.array(p["vertici"]).reshape(-1, 3)
-            c = v.mean(0)
-            pieno |= np.hypot(x - c[0], z - c[2]) < np.ptp(v[:, 0]) * 0.45
-    M.fondale, M.muri = (lambda *_: fondo), (lambda *_: pieno)
+    vero = M.muri
+
+    def muri(_pezzi, _mare, x, z):
+        """Le caselle piene su qualunque griglia: quella delle onde o quella fine delle sponde."""
+        pieno = vero(pianta, -0.3, x, z)
+        for d in dentro:
+            pieno |= contains_xy(d, x, -z)
+        for p in pianta:
+            if p["nome"] in ("scoglio", "masso della spiaggia"):
+                v = np.array(p["vertici"]).reshape(-1, 3)
+                c = v.mean(0)
+                pieno |= np.hypot(x - c[0], z - c[2]) < np.ptp(v[:, 0]) * 0.45
+        return pieno
+
+    M.fondale, M.muri = (lambda *_: fondo), muri
     M.DATI = CARTELLA_MARE
     return M.main()
 
@@ -401,7 +407,7 @@ class CARTELLA_MARE:
 
 class _Dati:
     def __truediv__(self, nome):
-        return DATI / {"porto_grigio.json": "zone_grigio.json", "porto_mare.bin": "zone_mare.bin"}[nome]
+        return DATI / {"porto_grigio.json": "zone_grigio.json", "porto_mare.bin": "zone_mare.bin", "porto_sponde.bin": "zone_sponde.bin"}[nome]
 
 
 CARTELLA_MARE = _Dati()

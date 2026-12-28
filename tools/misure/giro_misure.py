@@ -12,12 +12,17 @@ e con lo stesso driver non si rifanno (--da-capo le rifà tutte). Una misura fal
 altre.
 
 Non tocca il lavoro di nessuno: parte solo se nella copia sono cambiati soltanto file .import e
-.uid, se nessun altro Godot è aperto e se sul disco restano almeno 6 GB. Non forza mai un cambio di
-versione e non cancella nulla. Alla fine riporta la copia dov'era.
+.uid, se nessun altro Godot è aperto e se sul disco c'è posto per tutto il giro con 6 GB di avanzo.
+Non forza mai un cambio di versione e non cancella nulla da solo. Alla fine riporta la copia dov'era.
+
+Se il posto manca: --spazio dice quanto serve e quanto si può liberare, senza toccare nulla;
+--libera-importati toglie dalla copia le sole importazioni di versioni che non ci sono più, che
+Godot sa rifare. Va data solo se Valerio è d'accordo.
 """
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -30,14 +35,18 @@ FREDDA = 55  # °C a cui la scheda è di nuovo a riposo
 PAUSA_MINIMA, PAUSA_MASSIMA = 60, 300  # s fra una misura e l'altra
 IMPORTAZIONE = 3600  # s
 GENERATI = (".import", ".uid")
+# L'editor di Godot lo riscrive da sé. Durante il giro git fa finta di niente, senza toccarlo: anche le
+# misure che controllano la copia per conto loro si fermerebbero.
+RISCRITTO = "default_bus_layout.tres"
+IMPORTATO = re.compile(r"imported/([^\"\n/]+-[0-9a-f]{32})")
 
 
 class Fermo(Exception):
     """Non si può misurare: il messaggio dice perché e che cosa fare."""
 
 
-def git(copia, *parole):
-    fatto = subprocess.run(["git", "-C", str(copia), *parole], capture_output=True, text=True, encoding="utf-8")
+def git(copia, *parole, dentro=None):
+    fatto = subprocess.run(["git", "-C", str(copia), *parole], capture_output=True, text=True, encoding="utf-8", input=dentro)
     if fatto.returncode:
         raise Fermo(f"git {' '.join(parole)}: {fatto.stderr.strip()[-400:]}")
     return fatto.stdout
@@ -47,6 +56,60 @@ def lavoro_di_altri(stato):
     """I file cambiati che non sono generati da Godot, da `git status --porcelain`."""
     righe = [riga[3:].strip('"') for riga in stato.splitlines() if riga and not riga.startswith("??")]
     return [nome for nome in righe if not nome.endswith(GENERATI)]
+
+
+def completa(copia, elenco=QUI / "percorsi.txt"):
+    """In una copia parziale fa comparire i file che servono alle misure. Non ne toglie."""
+    letto = subprocess.run(["git", "-C", str(copia), "config", "core.sparseCheckout"], capture_output=True, text=True, check=False)
+    if letto.stdout.strip() != "true":
+        return
+    presenti = set(git(copia, "sparse-checkout", "list").splitlines())
+    servono = [riga for riga in elenco.read_text(encoding="utf-8").splitlines() if riga and not riga.startswith("#")]
+    mancano = [riga for riga in servono if riga not in presenti]
+    if mancano:
+        print(f"Aggiungo alla copia {len(mancano)} percorsi che servono alle misure.", flush=True)
+        git(copia, "sparse-checkout", "add", "--stdin", dentro="\n".join(mancano) + "\n")
+
+
+def spazio_che_serve(voci, esiti, driver):
+    """I byte liberi che servono per finire il giro: l'avanzo più quello che lasciano le misure da fare."""
+    restano = [voce for voce in voci if not gia_fatta(voce, esiti.get(voce["nome"]), driver)]
+    return SPAZIO_MINIMO + sum(voce.get("spazio_gb", 0) for voce in restano) * 1024**3 if restano else 0
+
+
+def importati_di_troppo(copia):
+    """Le importazioni nella copia che nessun file .import di adesso nomina più."""
+    usati = set()
+    for foglio in copia.rglob("*.import"):
+        if foglio.is_file() and ".godot" not in foglio.relative_to(copia).parts:
+            usati.update(IMPORTATO.findall(foglio.read_text(encoding="utf-8", errors="replace")))
+    trovati = []
+    for file in (copia / ".godot" / "imported").glob("*"):
+        nome = IMPORTATO.search("imported/" + file.name)
+        if file.is_file() and nome and nome.group(1) not in usati:
+            trovati.append(file)
+    return trovati
+
+
+def giga(byte):
+    return f"{byte / 1024**3:.1f} GB"
+
+
+def conto_dello_spazio(voci, copia, uscita, libera=False):
+    """Dice quanto manca; con `libera` toglie le importazioni di troppo, solo dentro la copia."""
+    if libera and altri_godot():
+        raise Fermo("c'è un Godot aperto: chiudilo prima di liberare spazio")
+    diario = uscita / "giro.json"
+    esiti = json.loads(diario.read_text(encoding="utf-8")) if diario.exists() else {}
+    troppi = importati_di_troppo(copia)
+    peso = sum(file.stat().st_size for file in troppi)
+    serve = spazio_che_serve(voci, esiti, (scheda() or {"driver": "sconosciuto"})["driver"])
+    print(f"Liberi {giga(shutil.disk_usage(copia).free)}, ne servono {giga(serve)}.")
+    print(f"Importazioni di versioni passate nella copia: {len(troppi)} file, {giga(peso)}.")
+    if libera:
+        for file in troppi:
+            file.unlink()
+        print(f"Tolte. Adesso liberi {giga(shutil.disk_usage(copia).free)}.")
 
 
 def scheda():
@@ -198,7 +261,25 @@ def giro(voci, copia, godot, uscita, da_capo=False, pausa=(PAUSA_MINIMA, PAUSA_M
     uscita.mkdir(parents=True, exist_ok=True)
     diario = uscita / "giro.json"
     esiti = {} if da_capo or not diario.exists() else json.loads(diario.read_text(encoding="utf-8"))
+    libero, serve = shutil.disk_usage(copia).free, spazio_che_serve(voci, esiti, (scheda() or {"driver": "sconosciuto"})["driver"])
+    if libero < serve:
+        raise Fermo(f"sul disco ci sono {giga(libero)} e per il giro ne servono {giga(serve)}: guarda --spazio")
     prima = dove(copia)
+    coperto = RISCRITTO in lavoro_di_altri(git(copia, "status", "--porcelain", "--untracked-files=no"))
+    if coperto:
+        git(copia, "update-index", "--assume-unchanged", RISCRITTO)
+    try:
+        completa(copia)
+        tutte(voci, esiti, copia, godot, uscita, pausa)
+        rimetti(prima, copia, godot, uscita)
+    finally:
+        if coperto:
+            git(copia, "update-index", "--no-assume-unchanged", RISCRITTO)
+    riepilogo(voci, esiti, uscita)
+    return all(esiti[voce["nome"]]["riuscita"] for voce in voci)
+
+
+def tutte(voci, esiti, copia, godot, uscita, pausa):
     for numero, voce in enumerate(voci, 1):
         driver = (scheda() or {"driver": "sconosciuto"})["driver"]
         if gia_fatta(voce, esiti.get(voce["nome"]), driver):
@@ -206,12 +287,9 @@ def giro(voci, copia, godot, uscita, da_capo=False, pausa=(PAUSA_MINIMA, PAUSA_M
             continue
         print(f"{numero}/{len(voci)} {voce['titolo']}: in corso, al massimo {voce['minuti']} minuti", flush=True)
         esiti[voce["nome"]] = esito = misura(voce, copia, godot, uscita, pausa)
-        diario.write_text(json.dumps(esiti, indent=1, ensure_ascii=False), encoding="utf-8")
+        (uscita / "giro.json").write_text(json.dumps(esiti, indent=1, ensure_ascii=False), encoding="utf-8")
         riepilogo(voci, esiti, uscita)
         print("   " + ("riuscita" if esito["riuscita"] else "NON riuscita: " + esito["perche"]), flush=True)
-    rimetti(prima, copia, godot, uscita)
-    riepilogo(voci, esiti, uscita)
-    return all(esiti[voce["nome"]]["riuscita"] for voce in voci)
 
 
 def main():
@@ -221,6 +299,8 @@ def main():
     legge.add_argument("--uscita", required=True, type=Path)
     legge.add_argument("--solo", help="nomi delle misure da fare, separati da virgole")
     legge.add_argument("--da-capo", action="store_true")
+    legge.add_argument("--spazio", action="store_true", help="dice solo quanto spazio serve e quanto se ne può liberare")
+    legge.add_argument("--libera-importati", action="store_true", help="toglie le importazioni di versioni che non ci sono più")
     legge.add_argument("--elenco", type=Path, default=QUI / "misure.json")
     dati = legge.parse_args()
     voci = json.loads(dati.elenco.read_text(encoding="utf-8"))
@@ -229,10 +309,16 @@ def main():
     uscita = dati.uscita.resolve()
     if uscita.is_relative_to(dati.copia.resolve()):
         legge.error("--uscita deve stare fuori dalla copia")
+    if dati.spazio or dati.libera_importati:
+        conto_dello_spazio(voci, dati.copia.resolve(), uscita, dati.libera_importati)
+        return 0
     bene = giro(voci, dati.copia.resolve(), dati.godot, uscita, dati.da_capo)
     print(f"Riepilogo: {uscita / 'riepilogo.md'}")
     return 0 if bene else 1
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Fermo as motivo:
+        sys.exit(f"Non parto: {motivo}")

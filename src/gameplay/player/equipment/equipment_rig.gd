@@ -417,6 +417,9 @@ func _carry_weapon(delta: float) -> void:
 			wanted = HaftCarry.Stance.LOW
 		elif family == &"shortbow" and player.state == Player.State.MOVE:
 			wanted = HaftCarry.Stance.BOW
+	# Not before the machine has said where the bar is.
+	if player.state == Player.State.WORK and player.work.is_held:
+		wanted = HaftCarry.Stance.WORK
 	if wanted != HaftCarry.Stance.NONE:
 		_haft.stance = wanted
 	var target := 0.0 if wanted == HaftCarry.Stance.NONE else 1.0

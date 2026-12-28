@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/narrows_porto/riva/tide_corner.gd" id="1_corner"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_riva/angolo_marea.glb" id="2_model"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/riva/shore_plants.gd" id="3_plants"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_riva/piante_muro.glb" id="4_library"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/riva/tide_corner_plants.tres" id="5_planting"]
+
+[node name="TideCorner" type="Node3D"]
+script = ExtResource("1_corner")
+model = ExtResource("2_model")
+
+[node name="WallPlants" type="Node3D" parent="."]
+script = ExtResource("3_plants")
+library = ExtResource("4_library")
+planting = ExtResource("5_planting")

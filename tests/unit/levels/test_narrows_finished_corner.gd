@@ -108,8 +108,14 @@ func test_every_lamp_has_a_large_place_for_its_shadow() -> void:
 	var lamps := level.find_children("*", "OmniLight3D", true, false).filter(
 		func(lamp: OmniLight3D) -> bool: return lamp.shadow_enabled
 	)
-	# Four parts of four squares each, and a lamp takes two squares.
-	assert_int(lamps.size()).is_between(1, 8)
+	assert_array(lamps).is_not_empty()
+	# Four parts of four squares each, and a lamp takes two squares: never more than eight in view.
+	for title: String in level.data["luoghi"]:
+		var eye := NarrowsPorto.point_of(level.data["luoghi"][title]["punto"]) + Vector3.UP * 1.6
+		for turn in 24:
+			var ahead := Vector3.FORWARD.rotated(Vector3.UP, TAU * turn / 24.0)
+			var seen := lamps.filter(_may_be_seen.bind(eye, ahead))
+			assert_int(seen.size()).override_failure_message(title).is_less_equal(8)
 	for quarter in 4:
 		(
 			assert_int(level.get_viewport().get_positional_shadow_atlas_quadrant_subdiv(quarter))
@@ -122,3 +128,11 @@ func test_every_lamp_has_a_large_place_for_its_shadow() -> void:
 func test_no_lamp_draws_the_bed_of_the_sea() -> void:
 	var bed: MeshInstance3D = _level(false).get_node("Sea/Bed")
 	assert_int(bed.cast_shadow).is_equal(GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+
+
+## True if some of what `lamp` lights is in the picture from `eye`, and near enough for its shadow.
+func _may_be_seen(lamp: OmniLight3D, eye: Vector3, ahead: Vector3) -> bool:
+	var to := lamp.global_position - eye
+	if to.length() > lamp.distance_fade_shadow + lamp.distance_fade_length:
+		return false
+	return to.length() < lamp.omni_range or to.dot(ahead) > to.length() * 0.5 - lamp.omni_range

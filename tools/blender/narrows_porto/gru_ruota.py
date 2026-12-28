@@ -1,12 +1,16 @@
-"""La gru a ruota della banchina: si cammina nella ruota per alzare il carico, si spinge il timone per girarla.
+"""La gru a ruota della banchina: si gira la manovella per alzare il carico, si spinge il timone per girare la gru.
 
     python3 gru_ruota.py USCITA.glb
 
 Come si regge: basamento tondo di pietra, un perno di ferro murato al centro, quattro rulli di quercia sotto le soglie, su un anello di
 ferro. Casa, ruota e braccio girano insieme. La ruota pesante sta dietro il braccio e fa da contrappeso.
-Dove passa la fune: dal tamburo, che è l'asse stesso della ruota, sale dritta fra i due ritti dell'albero e fra le
-due saette, passa sulla puleggia appesa in punta e scende al gancio. Ruota 2,0 m di raggio, tamburo 0,19: una
-persona di 75 kg, un po' avanti nella ruota, alza da sola oltre 300 kg.
+Chi la muove: una persona in piedi sul basamento, a ovest, con le mani sulla manovella. Il pignone della manovella (24 denti)
+morde da dentro i 96 pioli della ruota grande: quattro giri di braccia per uno della ruota, che porta la fune sul suo asse.
+Con 28 cm di braccio e 19 di tamburo la forza cresce sei volte: una cesta da 60 kg pesa alle mani come dieci. La ruota di
+arresto e il suo nottolino, fuori dal ritto, reggono il carico quando le mani lasciano. Nella ruota non si entra: è stretta,
+fasciata di tavole, e il corrente e il ritto della manovella le stanno davanti.
+Dove passa la fune: esce da sotto il tamburo, sale dritta fra i due ritti dell'albero e fra le due saette, passa sulla
+puleggia appesa in punta e scende al gancio. Così, spingendo la manovella in avanti dall'alto, il carico sale.
 Dove cade il carico: in riposo la punta sta 3 m fuori dalla banchina, dove con l'acqua alta accostano le barche e con
 la bassa restano in secca sulla sabbia; girata di `GIRO` gradi è sopra il tavolato di posa, sulla banchina.
 
@@ -26,7 +30,7 @@ from mathutils import Matrix
 sys.path.insert(0, str(Path(__file__).parent))
 import pezzi_veri as pv  # noqa: E402
 import pianta  # noqa: E402
-from pezzi_veri import BRUNO, GRIGIO, Cantiere, corsi, onda, tinta_pietra  # noqa: E402
+from pezzi_veri import BRUNO, GRIGIO, Cantiere, corsi, onda  # noqa: E402
 
 CX, CY, RAGGIO, CIMA = pianta.GRU
 SUOLO = pianta.BANCHINA
@@ -36,8 +40,18 @@ GIRO = 68.0
 OVEST, EST, FONDO = -1.2, 0.75, 1.5
 RITTO = 0.26
 SOGLIA_GIU, SOGLIA_SU = 0.22, 0.46
-ASSE = np.array([-0.45, 0.0, 2.5])  # mezzeria della ruota
-RUOTA, PASSO_R, LARGA = 2.2, 2.0, 1.1
+ASSE = np.array([-0.53, 0.0, 2.5])  # mezzeria della ruota
+RUOTA, LARGA = 2.2, 0.46
+# la manovella: pioli sulla faccia ovest della ruota, e un pignone che li morde da dentro
+PIOLI, DENTI, R_PIOLI = 96, 24, 2.03
+R_PIGNONE = R_PIOLI * DENTI / PIOLI
+MANI = 1.0  # altezza dell'albero della manovella sul basamento
+X_PIGNONE = ASSE[0] - LARGA / 2 - 0.085
+MANOVELLA = np.array([OVEST, -math.sqrt((R_PIOLI - R_PIGNONE) ** 2 - (ASSE[2] - MANI) ** 2), MANI])
+BRACCIO, PRESA = 0.25, (-0.26, -0.62)  # quanto gira larga, e da dove a dove va l'impugnatura (x dal ritto)
+ARRESTO, SCATTI, SCATTO = 0.165, 12, 0.030  # la ruota di arresto: raggio, denti, altezza di un dente
+X_ARRESTO = -0.165
+NOTTOLINO = np.array([OVEST + X_ARRESTO, MANOVELLA[1] + 0.205, MANI + 0.215])
 FUNE, SPESSA = 0.35, 0.019  # il piano della fune, e quanto è grossa
 TAMBURO = 0.17
 ALBERO = -1.92
@@ -52,9 +66,11 @@ GANCIO = 0.34  # dalla fine della fune all'anello della briglia
 
 QUERCIA = BRUNO * 0.75 + GRIGIO * 0.56
 FERRO = np.array([0.24, 0.215, 0.195])
-CANAPA = np.array([0.70, 0.57, 0.38])
+CANAPA = np.array([0.50, 0.35, 0.21])  # anni di sale e di mani: bruna, non bionda
+VIMINI = np.array([0.55, 0.36, 0.20])
+CALDO = np.array([1.06, 0.96, 0.84])  # la pietra della tavola tira al miele
 
-CRANE = dict(centre=[CX, CY, CIMA], axle=ASSE.tolist(), sheave=PULEGGIA.tolist(), tread=PASSO_R, drum=TAMBURO + SPESSA,
+CRANE = dict(centre=[CX, CY, CIMA], axle=ASSE.tolist(), sheave=PULEGGIA.tolist(), crank=MANOVELLA.tolist(), gear=PIOLI / DENTI, arm=BRACCIO, grip=(sum(PRESA) / 2), teeth=SCATTI, pawl=NOTTOLINO.tolist(), drum=TAMBURO + SPESSA,
              groove=GOLA + SPESSA, load=GANCIO + BRIGLIA + CESTA_H, quay=SUOLO, turn=GIRO, pole=[TIMONE[0].tolist(), TIMONE[1].tolist()])
 
 
@@ -91,6 +107,22 @@ def arco_ruota(c, x, r0, r1, spesso, a0, a1, materiale="legno", colore=None, pas
 
 
 # ---------------------------------------------------------------- basamento, fermo
+
+def tinta_pietra(c, chiara=1.0):
+    return pv.tinta_pietra(c, chiara) * CALDO
+
+
+def prisma(c, sotto, sopra):
+    """Il corpo di un'ombra: due contorni con gli stessi punti, in senso antiorario visti dall'alto, e i fianchi fra loro."""
+    p, n = np.r_[np.asarray(sotto, float), np.asarray(sopra, float)], len(sotto)
+    for f in ([[i, (i + 1) % n, n + (i + 1) % n, n + i] for i in range(n)], [[n, n + i, n + i + 1] for i in range(1, n - 1)], [[0, i + 1, i] for i in range(1, n - 1)]):
+        c.aggiungi("ombra", p, f, np.zeros((len(f), len(f[0]), 2)), (1, 1, 1), False)
+
+
+def cassone(c, x0, x1, y0, y1, z0, z1):
+    q = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    prisma(c, [(*a, z0) for a in q], [(*a, z1) for a in q])
+
 
 def giro(raggio, z):
     """Un muro avvolto in tondo: x corre sulla circonferenza, da sud verso est."""
@@ -154,6 +186,15 @@ def basamento(c):
             s, taglio = e, c.a_caso(-0.2, 0.2)
 
 
+def ombra_basamento(c):
+    a = np.linspace(0, 2 * math.pi, 33)[:-1]
+    tondo = lambda z: np.stack([CX + np.cos(a) * (RAGGIO - 0.04), CY + np.sin(a) * (RAGGIO - 0.04), np.full(32, z)], 1)
+    prisma(c, tondo(SUOLO - 0.3), tondo(CIMA - 0.03))
+    x, y, z, _, largo, n, alto, pedata = pianta.SCALE["Gradini della gru"]
+    for k in range(n):
+        cassone(c, x + k * pedata + 0.03, x + n * pedata + 0.3, y - largo / 2 + 0.03, y + largo / 2 - 0.03, z + k * alto / n - 0.05, z + (k + 1) * alto / n - 0.03)
+
+
 def posa_del_carico(c):
     """Dove la cesta tocca terra: tavole di quercia su tre travetti, consumate al centro, e due ceste vuote accanto."""
     a = math.radians(GIRO)
@@ -177,7 +218,7 @@ def tetto(c):
     for posa, bordo in lati:
         m = MEZZO if bordo == OVEST else -MEZZO
         pv.falda(c, -LUNGO, LUNGO, (bordo - SPORTO, GRONDA - SPORTO * 0.8 + 0.30), (m + 0.02, COLMO + 0.15), posa, pezzo=(0.22, 0.44), esposta=0.25)
-        # le tavole sotto le ardesie, viste da chi sta nella ruota
+        # le tavole sotto le ardesie, viste dal basamento
         g, k = np.array([bordo - SPORTO + 0.03, GRONDA - SPORTO * 0.8 + 0.27]), np.array([m, COLMO + 0.12])
         for i in range(7):
             a, b = g + (k - g) * i / 7, g + (k - g) * (i + 1) / 7
@@ -244,10 +285,11 @@ def casa(c):
         for s in (-1, 1):
             legno((MEZZO + s * 0.05, y, alta + 0.45), (MEZZO + s * 0.62, y, alta + 0.06), 0.09, 0.10, c, 0.88, su=(0, 1, 0))
 
-    # chi regge la ruota: a est un ritto corto col cuscinetto, a ovest un corrente alto, così si entra camminando
+    # chi regge la ruota: a est un ritto corto col cuscinetto, a ovest un corrente alto
     z = ASSE[2]
     legno((EST, 0, SOGLIA_SU - 0.02), (EST, 0, z - 0.14), 0.26, 0.24, c, 1.02, su=(0, 1, 0))
     legno((OVEST, -FONDO, z - 0.02 - 0.13), (OVEST, FONDO, z - 0.02 - 0.13), 0.16, 0.20, c, 0.98)
+    sostegno(c)
     legno((EST, -FONDO, 1.35), (EST, FONDO, 1.35), 0.11, 0.17, c, 0.92)
     for s in (-1, 1):
         legno((EST, s * 0.95, SOGLIA_SU), (EST, s * 0.14, 1.95), 0.11, 0.13, c, 0.9, su=(1, 0, 0))
@@ -259,11 +301,6 @@ def casa(c):
             for lato in (-1, 1):
                 borchia(c, (x + lato * 0.128, s * 0.20, z + 0.09), (lato, 0, 0), 0.026)
                 borchia(c, (x + lato * 0.128, s * 0.20, z - 0.09), (lato, 0, 0), 0.026)
-
-    # il predellino, per salire nella ruota
-    legno((OVEST - 0.29, -0.55, 0.245), (OVEST - 0.29, 0.55, 0.245), 0.30, 0.05, c, 1.1)
-    for y in (-0.42, 0.42):
-        legno((OVEST - 0.10, y, 0.30), (OVEST - 0.40, y, 0.19), 0.07, 0.07, c, 0.8)
 
     # l'albero: due ritti gemelli, la fune passa in mezzo
     for s in (-1, 1):
@@ -351,21 +388,24 @@ def ruota(c):
             for da in (0.055, 2 * math.pi / spicchi / 2, 2 * math.pi / spicchi - 0.055):  # le spine dei giunti
                 for r in (RUOTA - 0.26, RUOTA - 0.08) if da != 2 * math.pi / spicchi / 2 else (RUOTA - 0.17,):
                     borchia(c, (fuori, math.sin(a0 + da) * r, -math.cos(a0 + da) * r), (lato, 0, 0), 0.024)
-    # le tavole su cui si cammina, ognuna con il suo regolo per il piede
+    # la fascia che chiude la ruota tutt'attorno: tavole lisce, a filo dei cerchioni
     n = 36
     for i in range(n):
         a = (i + 0.5) * 2 * math.pi / n
-        s, co = math.sin(a), math.cos(a)
-        fuori = np.array([0, s, -co])
-        k = fuori * (PASSO_R + 0.022)
-        legno(k - (m - 0.09, 0, 0), k + (m - 0.09, 0, 0), 0.325, 0.044, c, c.a_caso(0.95, 1.18), su=fuori, tondo=0.008)
-        k = fuori * (PASSO_R - 0.010) + np.array([0, co, s]) * 0.10
-        legno(k - (m - 0.11, 0, 0), k + (m - 0.11, 0, 0), 0.055, 0.028, c, 0.85, su=fuori, tondo=0.008)
-    # le razze: otto a est, quattro a ovest, perché da lì si entra
-    for lato, quante in ((1, 8), (-1, 4)):
+        fuori = np.array([0, math.sin(a), -math.cos(a)])
+        k = fuori * (RUOTA - 0.06)
+        legno(k - (m - 0.09, 0, 0), k + (m - 0.09, 0, 0), 2 * RUOTA * math.tan(math.pi / n) - 0.016, 0.04, c, c.a_caso(0.92, 1.12), su=fuori, tondo=0.008)
+    # i pioli: quercia dura infilata nel cerchione a ovest, uno ogni 13 cm, lucidi dove il pignone li tocca
+    verso = math.atan2(MANOVELLA[1], ASSE[2] - MANOVELLA[2])  # dove il pignone li incontra
+    for i in range(PIOLI):
+        a = verso + i * 2 * math.pi / PIOLI
+        f = np.array([0, math.sin(a), -math.cos(a)]) * R_PIOLI
+        pv.tornito(c, [(0.029, 0.01), (0.029, -0.135), (0.021, -0.148), (0.0, -0.149)][::-1], lungo_x(f + (-m, 0, 0)), "legno", QUERCIA * c.a_caso(1.05, 1.35), 9)
+    # le razze: otto per parte, sfalsate, così da nessun lato resta un varco
+    for lato, quante in ((1, 8), (-1, 8)):
         x = lato * (m - 0.047)
         for i in range(quante):
-            a = (i + 0.5) * 2 * math.pi / quante if quante == 4 else i * 2 * math.pi / quante
+            a = (i + (0.5 if lato < 0 else 0)) * 2 * math.pi / quante
             f = np.array([0, math.sin(a), -math.cos(a)])
             legno(f * 0.14 + (x, 0, 0), f * (RUOTA - 0.30) + (x, 0, 0), 0.22, 0.085 + 0.004 * (i % 2), c, c.a_caso(0.92, 1.08), su=(1, 0, 0))
             for r in (0.52, RUOTA - 0.42):
@@ -383,12 +423,105 @@ def ruota(c):
                    (0.088, e - 0.13), (0.085, e + 0.185), (0.0, e + 0.19)], lungo_x((0, 0, 0)), "legno", QUERCIA * 0.92, 24)
     for x in (o - 0.13, o + 0.10, e - 0.12, e + 0.15):
         pv.tornito(c, [(0.089, -0.02), (0.096, -0.018), (0.096, 0.018), (0.089, 0.02)], lungo_x((x, 0, 0)), "ferro", FERRO, 20)
-    # le spire: la fune arriva a metà del tamburo
+    # le spire: la fune esce a metà del tamburo
     giri, per = 7, 16
     a = np.linspace(0, 2 * math.pi * giri, giri * per + 1)
     r = TAMBURO + SPESSA * 0.92
     inizio = FUNE - ASSE[0] - (giri / 2) * 0.0385
     pv.filo(c, np.stack([inizio + a / (2 * math.pi) * 0.0385, np.sin(a) * r, -np.cos(a) * r], 1), SPESSA, colore=CANAPA, k=6)
+
+
+def dente_di_sega(a):
+    """Il raggio della ruota di arresto all'angolo `a`, misurato nel verso in cui gira alzando: sale piano, poi cade."""
+    return ARRESTO - SCATTO * ((np.asarray(a, float) * SCATTI / (2 * math.pi)) % 1.0)
+
+
+def sostegno(c):
+    """Il ritto della manovella: ceppo, boccola di ferro, mensola del nottolino, e il corrente che chiude il fianco."""
+    x, y, z = MANOVELLA
+    legno((x, y, SOGLIA_SU - 0.02), (x, y, ASSE[2] - 0.25), 0.24, 0.22, c, 1.0, su=(0, 1, 0))
+    for q in (z - 0.17, z + 0.17):
+        pv.blocco(c, "ferro", (0.256, 0.236, 0.05), (x - 0.128, y - 0.118, q - 0.025), 0.005, 0.3, 0.0005, 0.001, FERRO)
+    for s in (-1, 1):  # le due boccole, dentro e fuori
+        pv.tornito(c, [(0.046, -0.02), (0.085, -0.018), (0.080, 0.018), (0.046, 0.02)], lungo_x((x + s * 0.125, y, z)), "ferro", FERRO * 1.1, 18)
+    # la mensola del nottolino, spinata sul ritto
+    n = NOTTOLINO
+    legno((x - 0.01, y + 0.08, n[2]), (x - 0.01, n[1] + 0.05, n[2]), 0.10, 0.10, c, 0.95, su=(1, 0, 0))
+    pv.filo(c, [(x - 0.03, n[1], n[2]), (n[0] - 0.03, n[1], n[2])], 0.014, "ferro", FERRO * 1.2, 8)
+    borchia(c, (n[0] - 0.028, n[1], n[2]), (-1, 0, 0), 0.024)
+    # due correnti chiudono il fianco: chi lavora non finisce coi vestiti nell'ingranaggio
+    for q in (0.78, 1.52):
+        for da, a in ((y + 0.11, FONDO - 0.12), (y - 0.11, -FONDO + 0.12)):
+            legno((x, da, q), (x, a, q), 0.08, 0.13, c, 0.94)
+        for lato in (-FONDO + 0.18, FONDO - 0.18):
+            borchia(c, (x - 0.042, lato, q), (-1, 0, 0), 0.020)
+    for da, a in ((0.80, 1.48), (1.48, 0.80)):  # e una croce sul lato lungo
+        legno((x + (0.03 if da < a else -0.03), y + 0.16, da), (x + (0.03 if da < a else -0.03), FONDO - 0.16, a), 0.05, 0.10, c, 0.9, su=(1, 0, 0))
+
+
+def manovella(c):
+    """Pignone, albero, ruota di arresto, braccio e impugnatura: l'origine è sull'asse, nel ritto. A riposo il braccio è in alto."""
+    o = X_PIGNONE - OVEST
+    # l'albero di ferro, quadro dove porta il braccio
+    pv.filo(c, [(o + 0.07, 0, 0), (-0.20, 0, 0)], 0.040, "ferro", FERRO * 1.15, 14)
+    pv.tornito(c, [(0.0, -0.012), (0.036, -0.010), (0.040, 0.0)], lungo_x((-0.236, 0, 0)), "ferro", FERRO * 1.2, 12)
+    # il pignone: due strati di quercia incrociati, cerchiati, coi denti incastrati
+    r = R_PIGNONE - 0.055
+    pv.tornito(c, [(0.04, -0.055), (r - 0.012, -0.055), (r, -0.045), (r, 0.045), (r - 0.012, 0.055), (0.04, 0.055)], lungo_x((o, 0, 0)), "legno", QUERCIA * 1.0, 48)
+    for s in (-1, 1):
+        pv.tornito(c, [(r - 0.075, -0.004), (r - 0.030, -0.004), (r - 0.030, 0.004), (r - 0.075, 0.004)], lungo_x((o + s * 0.057, 0, 0)), "ferro", FERRO, 48)
+        pv.tornito(c, [(0.04, -0.02), (0.13, -0.018), (0.12, 0.018), (0.04, 0.02)], lungo_x((o + s * 0.065, 0, 0)), "ferro", FERRO * 1.05, 24)
+        for i in range(8):
+            a = i * math.pi / 4
+            borchia(c, (o + s * 0.061, math.sin(a) * (r - 0.052), -math.cos(a) * (r - 0.052)), (s, 0, 0), 0.015)
+    verso = math.atan2(MANOVELLA[1], ASSE[2] - MANOVELLA[2])
+    for i in range(DENTI):  # un vuoto guarda il piolo che sta entrando
+        a = verso + (i + 0.5) * 2 * math.pi / DENTI
+        su, lato = np.array([0, math.sin(a), -math.cos(a)]), np.array([0, -math.cos(a), -math.sin(a)])
+
+        def dente(p, su=su, lato=lato):
+            stringe = 1 - 0.42 * np.clip(p[:, 2] / 0.115, 0, 1) ** 1.6
+            return su * (r - 0.012 + p[:, 2])[:, None] + lato * ((p[:, 1] - 0.034) * stringe)[:, None] + np.array([1.0, 0, 0]) * (p[:, 0] - 0.05 + o)[:, None]
+        pv.blocco(c, "legno", (0.10, 0.068, 0.115), dente, 0.012, 0.05, 0.0005, 0.001, QUERCIA * c.a_caso(1.1, 1.35), fibra=2)
+    # la ruota di arresto, a denti di sega
+    n = SCATTI * 8
+    a = np.concatenate([np.linspace(0, 2 * math.pi / SCATTI * 0.999, 5) + k * 2 * math.pi / SCATTI for k in range(SCATTI)])
+    q, m = dente_di_sega(a), len(a)
+    # alzando, la cima va verso il braccio (-y): l'angolo cresce dall'alto verso -y
+    orlo = np.stack([-np.sin(a) * q, np.cos(a) * q], 1)
+    p = np.concatenate([np.c_[np.full(m, X_ARRESTO + s * 0.016), orlo] for s in (-1, 1)] + [np.array([[X_ARRESTO + s * 0.016, 0, 0]]) for s in (-1, 1)])
+    v = np.arange(m)
+    w = (v + 1) % m
+    lati = np.stack([v, w, m + w, m + v], 1)
+    c.aggiungi("ferro", p, lati, p[lati][:, :, :2], FERRO * 1.3, False)
+    for s, cima in ((-1, 2 * m), (1, 2 * m + 1)):
+        base = 0 if s < 0 else m
+        f = np.stack([np.full(m, cima), base + (w if s < 0 else v), base + (v if s < 0 else w)], 1)
+        c.aggiungi("ferro", p, f, p[f][:, :, 1:], FERRO * 1.1, False)
+    # il braccio di ferro, piatto, e l'impugnatura di quercia per due mani
+    x = -0.215
+    pv.blocco(c, "ferro", (0.030, 0.062, BRACCIO + 0.075), lambda p: p + (x - 0.015, -0.031, -0.040), 0.007, 0.12, 0.0005, 0.001, FERRO * 1.15)
+    pv.filo(c, [(x, 0, BRACCIO), (PRESA[1] - 0.012, 0, BRACCIO)], 0.012, "ferro", FERRO * 1.2, 8)
+    lungo = PRESA[0] - PRESA[1]
+    panciuta = [(0.0, 0.0), (0.019, 0.002), (0.0215, 0.02), (0.0195, lungo * 0.25), (0.021, lungo * 0.5), (0.0195, lungo * 0.75), (0.0215, lungo - 0.02), (0.019, lungo - 0.002), (0.0, lungo)]
+    pv.tornito(c, panciuta, lungo_x((PRESA[1], 0, BRACCIO)), "legno", QUERCIA * 1.35, 18)
+    borchia(c, (PRESA[1] - 0.012, 0, BRACCIO), (-1, 0, 0), 0.020)
+
+
+def nottolino(c):
+    """Il dente che cade fra gli scatti: l'origine è il suo perno, a riposo poggia in fondo a uno scatto."""
+    cima = np.array([0, MANOVELLA[1], MANI]) - (0, NOTTOLINO[1], NOTTOLINO[2])
+    cima = cima + np.array([0, 0.012, math.sqrt((ARRESTO - SCATTO) ** 2 - 0.012**2) + 0.008])
+    lungo = np.linalg.norm(cima)
+    d = cima / lungo
+    n = np.cross(d, (1, 0, 0))
+    base = np.stack([np.array([1.0, 0, 0]), n, d])
+
+    def porta(p):
+        stringe = 1 - 0.55 * np.clip(p[:, 2] / lungo, 0, 1)
+        return np.stack([p[:, 0] - 0.014, (p[:, 1] - 0.019) * stringe, p[:, 2] - 0.030], 1) @ base
+    pv.blocco(c, "ferro", (0.028, 0.038, lungo + 0.030), porta, 0.005, 0.05, 0.0005, 0.001, FERRO * 1.35)
+    pv.tornito(c, [(0.016, -0.018), (0.030, -0.017), (0.030, 0.017), (0.016, 0.018)], lungo_x((0, 0, 0)), "ferro", FERRO * 1.25, 14)
 
 
 def puleggia(c):
@@ -415,7 +548,7 @@ def carico(c, cesta=pv.cesta, **come):
         pv.filo(c, [(0, 0, z), d * CESTA_R * 0.45 + (0, 0, z - BRIGLIA * 0.44), d * (CESTA_R + 0.012) + (0, 0, orlo), d * (CESTA_R + 0.018) + (0, 0, orlo - 0.10)], 0.012, colore=CANAPA, k=5)
         for j in range(3):
             pv.anello(c, np.zeros(3), 0.019, 0.008, lambda p, d=d, j=j: p[:, [0, 2, 1]] * (1, -1, 1) + d * (CESTA_R - 0.012) + (0, 0, orlo + 0.10 + j * 0.016), "corda", CANAPA * 0.9, 8, 4)
-    cesta(c, lambda p: p + (0, 0, orlo - CESTA_H), raggio=CESTA_R, alta=CESTA_H, **come)
+    cesta(c, lambda p: p + (0, 0, orlo - CESTA_H), raggio=CESTA_R, alta=CESTA_H, colore=VIMINI, **come)
 
 
 # ---------------------------------------------------------------- lontano e ombre
@@ -500,7 +633,7 @@ def intemperie(o, seme):
     tinta.foreach_set("color", c.ravel())
 
 
-PARTI = (("GruBase", basamento), ("GruCasa", casa), ("GruRuota", ruota), ("GruPuleggia", puleggia), ("GruCarico", carico))
+PARTI = (("GruBase", basamento), ("GruCasa", casa), ("GruRuota", ruota), ("GruPuleggia", puleggia), ("GruCarico", carico), ("GruManovella", manovella), ("GruNottolino", nottolino))
 
 
 def costruisci():
@@ -526,8 +659,8 @@ def costruisci():
     # ceste vuote che aspettano, accanto al tavolato
     for nome, fai in (("GruCeste", pv.cesta), ("Lontano_GruCeste", pv.cesta_lontana)):
         c = Cantiere(720)
-        for dx, dy, r, h in ((1.32, -0.10, 0.36, 0.46), (1.46, 0.72, 0.31, 0.44)):
-            fai(c, lambda p, dx=dx, dy=dy: p + (x + dx, y + dy, SUOLO + 0.014), raggio=r, alta=h)
+        for dx, dy, r, h, tinta in ((1.32, -0.10, 0.36, 0.46, 0.85), (1.46, 0.72, 0.31, 0.44, 1.08)):
+            fai(c, lambda p, dx=dx, dy=dy: p + (x + dx, y + dy, SUOLO + 0.014), raggio=r, alta=h, colore=VIMINI * tinta)
         finisci(nome, c)
 
     alla_buona()
@@ -543,6 +676,9 @@ def costruisci():
             finisci("Lontano_GruArdesie", lastre)
         finisci("Lontano_" + nome, c, 40 + i)
     alla_buona(vero=True)
+    c = Cantiere(0)
+    ombra_basamento(c)
+    finisci("Ombra_GruBase", c)
     print(json.dumps(conti), "vicino", sum(v for k, v in conti.items() if not k.startswith("Lontano")), "lontano", sum(v for k, v in conti.items() if k.startswith("Lontano")))
     print("posa del carico", round(x, 3), round(y, 3))
 

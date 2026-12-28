@@ -1,0 +1,28 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/art/environments/narrows_riva/terreno_riva.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/macchie.webp" id="2_macchie"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/balani_colore.webp" id="3_balani_colore"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/balani_normali.webp" id="4_balani_normali"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/licheni_colore.webp" id="5_licheni_colore"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/licheni_normali.webp" id="6_licheni_normali"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/sabbia_colore.webp" id="7_sabbia_colore"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/sabbia_normali.webp" id="8_sabbia_normali"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/ghiaia_colore.webp" id="9_ghiaia_colore"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/ghiaia_normali.webp" id="10_ghiaia_normali"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/scoglio_colore.webp" id="11_roccia_colore"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/scoglio_normali.webp" id="12_roccia_normali"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/balani_colore = ExtResource("3_balani_colore")
+shader_parameter/balani_normali = ExtResource("4_balani_normali")
+shader_parameter/ghiaia_colore = ExtResource("9_ghiaia_colore")
+shader_parameter/ghiaia_normali = ExtResource("10_ghiaia_normali")
+shader_parameter/licheni_colore = ExtResource("5_licheni_colore")
+shader_parameter/licheni_normali = ExtResource("6_licheni_normali")
+shader_parameter/macchie = ExtResource("2_macchie")
+shader_parameter/roccia_colore = ExtResource("11_roccia_colore")
+shader_parameter/roccia_normali = ExtResource("12_roccia_normali")
+shader_parameter/sabbia_colore = ExtResource("7_sabbia_colore")
+shader_parameter/sabbia_normali = ExtResource("8_sabbia_normali")

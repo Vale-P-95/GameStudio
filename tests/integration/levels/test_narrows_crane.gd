@@ -1,13 +1,15 @@
 extends GdUnitTestSuite
-## Wren works the treadwheel crane of the harbour with her real controller: up the steps and into
-## the wheel, the load up from the shore, the house round with the pole, back into the wheel and the
-## load down on the planks of the quay.
+## Wren works the crane of the harbour with her real controller: up the steps to the crank, the load
+## up from the shore, the house round with the pole, back to the crank and the load down on the
+## planks of the quay.
 
 const LEVEL := preload("res://src/levels/narrows_porto/narrows_porto.tscn")
 const PLAYER := preload("res://src/gameplay/player/player.tscn")
 const REACHED := 0.3
 ## Ticks before a way or a job counts as failed.
 const PATIENCE := 2400
+## From the head of the steps to the crank, from the pivot.
+const TO_CRANK: Array[Vector2] = [Vector2(-2.3, 0.0), Vector2(-1.75, -0.2)]
 
 var _level: NarrowsPorto
 var _crane: HarbourCrane
@@ -64,16 +66,16 @@ func _steer(way: Vector3) -> void:
 	_wren.input.move = Vector2(local.x, local.z)
 
 
-## Walks in the wheel along the house (-1 winds) until the rope is as long as asked.
-func _tread_until(along: float, rope: float) -> bool:
+## Turns the crank (1 lifts, -1 lets down) until the rope is as long as asked.
+func _crank_until(way: float, rope: float) -> bool:
 	for i in PATIENCE:
-		if (_crane.payout - rope) * along >= 0.0:
+		if (rope - _crane.payout) * way >= 0.0:
 			break
-		_steer(Vector3(0.0, 0.0, along).rotated(Vector3.UP, _crane.turn))
+		_wren.input.move = Vector2(0.0, -way)
 		await get_tree().physics_frame
 	_wren.input.move = Vector2.ZERO
-	await _wait(30)
-	return (_crane.payout - rope) * along >= -0.1
+	await _wait(60)
+	return (rope - _crane.payout) * way >= -0.1
 
 
 func _push_pole(side: float, until: float) -> bool:
@@ -90,13 +92,15 @@ func _push_pole(side: float, until: float) -> bool:
 
 
 func test_wren_lifts_a_load_from_the_shore_and_puts_it_on_the_quay() -> void:
-	var into_wheel: Array[Vector2] = [Vector2(-2.2, 0.0), Vector2(-0.5, 0.0)]
-	assert_bool(await _go(into_wheel)).override_failure_message(_where("in wheel")).is_true()
-	assert_bool(await _tread_until(1.0, _crane.longest(0.0) - 0.01)).is_true()
+	assert_bool(await _go(TO_CRANK)).override_failure_message(_where("at the crank")).is_true()
+	assert_bool(_crane.take_crank()).override_failure_message(_where("take")).is_true()
+	assert_bool(await _crank_until(-1.0, _crane.longest(0.0) - 0.01)).is_true()
 	assert_float(_crane._bottom()).is_equal_approx(_crane.sand, 0.05)
-	assert_bool(await _tread_until(-1.0, 2.2)).override_failure_message(_where("lift")).is_true()
+	assert_bool(await _crank_until(1.0, 2.2)).override_failure_message(_where("lift")).is_true()
 	assert_float(_crane._bottom()).is_greater(_crane.quay + _crane.passes_over)
-	# Out of the wheel, down the steps and round to the pole.
+	_crane.leave_crank()
+	assert_int(_wren.state).is_equal(Player.State.MOVE)
+	# Down the steps and round to the pole.
 	var to_pole: Array[Vector2] = [
 		Vector2(-2.2, 0.0),
 		Vector2(-5.0, 0.0),
@@ -108,40 +112,59 @@ func test_wren_lifts_a_load_from_the_shore_and_puts_it_on_the_quay() -> void:
 	assert_bool(await _go(to_pole)).override_failure_message(_where("to the pole")).is_true()
 	assert_bool(await _push_pole(1.0, 68.0)).override_failure_message(_where("push")).is_true()
 	assert_bool(_crane.is_over_quay(_crane.turn)).is_true()
-	# Back up; the way in now looks at the sea, round the corner of the house.
+	# Back up; the crank now looks at the sea, round the corner of the house.
 	var back: Array[Vector2] = [Vector2(-3.2, -2.9), Vector2(-5.0, 0.0), Vector2(-2.45, 0.0)]
 	assert_bool(await _go(back)).override_failure_message(_where("back")).is_true()
-	var round_corner: Array[Vector2] = [
-		Vector2(-1.72, -1.7), Vector2(-2.0, 0.0), Vector2(-0.5, 0.0)
-	]
+	var round_corner: Array[Vector2] = [Vector2(-1.72, -1.7), Vector2(-1.75, -0.2)]
 	assert_bool(await _go(round_corner, true)).override_failure_message(_where("round")).is_true()
-	assert_bool(await _tread_until(1.0, _crane.longest(_crane.turn) - 0.01)).is_true()
+	assert_bool(_crane.take_crank()).override_failure_message(_where("again")).is_true()
+	assert_bool(await _crank_until(-1.0, _crane.longest(_crane.turn) - 0.01)).is_true()
 	assert_float(_crane._bottom()).is_equal_approx(_crane.quay + 0.1, 0.05)
 	# On the planks it cannot be dragged back over the edge.
 	assert_bool(_crane.may_turn(_crane.turn, _crane.turn - 0.05, _crane._bottom())).is_false()
 
 
-func test_the_wheel_carries_her_steps_and_not_her() -> void:
-	var into_wheel: Array[Vector2] = [Vector2(-2.2, 0.0), Vector2(-0.5, 0.0)]
-	assert_bool(await _go(into_wheel)).is_true()
-	var before := _crane.wound
-	for i in 60:
-		_steer(Vector3(0.0, 0.0, -1.0))
+func test_her_hands_stay_on_the_handle_while_it_turns() -> void:
+	assert_bool(await _go(TO_CRANK)).is_true()
+	assert_bool(_crane.take_crank()).is_true()
+	await _wait(60)
+	var skeleton := _wren.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	var from := _crane.wound
+	# The hands are where the last modifier leaves them, and only while it is told.
+	var worst: Array[float] = [0.0]
+	skeleton.skeleton_updated.connect(
+		func() -> void:
+			for side: String in ["L", "R"]:
+				var bone := skeleton.find_bone("DEF-f_middle.01." + side)
+				var at := skeleton.global_transform * skeleton.get_bone_global_pose(bone).origin
+				var far := (_wren.work.bar.affine_inverse() * at) * Vector3(0.0, 1.0, 1.0)
+				worst[0] = maxf(worst[0], far.length())
+	)
+	for i in 160:
+		_wren.input.move = Vector2(0.0, -1.0)
 		await get_tree().physics_frame
-	assert_float(_crane.wound - before).is_greater(0.6)
-	assert_float(absf(_wren.global_position.z - _crane.position.z)).is_less(0.8)
-	assert_float(absf(_wren.global_position.x - _crane.position.x + 0.45)).is_less(0.55)
-	_wren.input.move = Vector2.ZERO
+	assert_float(_crane.wound - from).is_greater(1.0)
+	# The knuckle lies on the bar: its own thickness and that of the finger.
+	assert_float(worst[0]).is_less(0.075)
 
 
-func test_the_empty_wheel_stops_with_its_way_in_at_the_bottom() -> void:
-	var angle := 1.0
-	var speed := 0.8
-	for i in 900:
-		var step := HarbourCrane.settle(angle, speed, 0.22, 1.0 / 60.0)
-		angle += step
-		speed = step * 60.0
-	assert_float(fposmod(angle + 0.01, PI * 0.5)).is_less(0.03)
+func test_the_pawl_holds_the_load_when_she_lets_go() -> void:
+	assert_bool(await _go(TO_CRANK)).is_true()
+	assert_bool(_crane.take_crank()).is_true()
+	assert_bool(await _crank_until(1.0, 3.0)).is_true()
+	_wren.input.jump_pressed = true
+	await _wait(2)
+	assert_int(_wren.state).is_not_equal(Player.State.WORK)
+	var rope := _crane.payout
+	await _wait(120)
+	assert_float(_crane.payout).is_equal_approx(rope, 0.01)
+
+
+func test_nobody_walks_into_the_wheel() -> void:
+	assert_bool(await _go(TO_CRANK)).is_true()
+	var inside: Array[Vector2] = [Vector2(-0.6, 0.0)]
+	assert_bool(await _go(inside)).is_false()
+	assert_float(_wren.global_position.x - _crane.position.x).is_less(-1.3)
 
 
 func test_a_low_load_does_not_swing_into_the_quay() -> void:

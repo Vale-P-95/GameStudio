@@ -16,10 +16,11 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 import pezzi_veri as V  # noqa: E402
+import pianta  # noqa: E402
 from pezzi_interni import (BLU, CALCE, CASTAGNO, CORDA, LINO, MIELE, OCRA, anta_a_doghe, brocca, cade, cavicchio, ceppo, chiodo,  # noqa: E402
-                           filo_grosso, liscia, nodo, parete_calce, pesa_normali, rete_appesa, rigira, ritorta, scatola_urto, secchio, sgabello,
+                           filo_grosso, liscia, nodo, parete_calce, pesa_normali, raddrizza, rete_appesa, rigira, ritorta, scatola_urto, secchio, sgabello,
                            spalla, stoffa, tavola, trave_vera)
-from pezzi_veri import Cantiere, anello, blocco, cesta, ciotola, filo, lastricato, onda, pesce, tinta_pietra, tornito  # noqa: E402
+from pezzi_veri import Cantiere, anello, blocco, cesta, ciotola, filo, lastricato, onda, pesce, piano_fitto, tinta_pietra, tornito  # noqa: E402
 
 X0, X1, Y0, Y1, Z = 13.6, 21.0, 25.6, 32.6, 10.5  # i muri fuori, come in pianta
 A, B, C, D, H = X0 + 0.35, X1 - 0.35, Y0 + 0.5, Y1 + 1.0, 3.4  # il fondo è scavato sotto il piano della veleria
@@ -34,7 +35,8 @@ BOTOLA = (16.46, 17.54, 32.02)  # dove si apre il soffitto
 LUME = tuple(FUOCO + (0, -0.03, 0.30))  # il cuore della fiamma
 VANI = [(*v, Y0 + 0.03) for v in (GRANDE, PICCOLA, PORTA)]
 DENTRO = ((A, C, Z), (B, D, Z + H))
-SPORGE = 0.42  # quanto rientra il vano: il muro di fuori fa il resto
+SPORGE = pianta.SPALLA_CASA  # quanto rientra il vano: il muro di fuori fa il resto
+FONDI = (Z - 0.03, Z - 0.013)  # sotto le assi e fra le lastre
 
 
 def al_suo_posto(c, fai, sposta, alza=False):
@@ -80,7 +82,7 @@ def pavimento(c):
     trave_vera(c, (A - 0.06, PIETRE, Z - 0.035), (B + 0.06, PIETRE, Z - 0.035), 0.13, 0.09, CASTAGNO * 1.05, spacchi=1, ascia=0.002)
     file = np.linspace(PIETRE + 0.065, D + 0.08, int(round((D - PIETRE) / 0.205)) + 1)
     travetti = np.arange(A + 0.55, B, 0.92)
-    c.aggiungi("legno", [(A, PIETRE, Z - 0.03), (B, PIETRE, Z - 0.03), (B, D, Z - 0.03), (A, D, Z - 0.03)], [[0, 1, 2, 3]], [[(0, 0), (1, 0), (1, 1), (0, 1)]], (0.10, 0.075, 0.055), False)
+    piano_fitto(c, "legno", A, B, PIETRE, D, Z - 0.03, (0.10, 0.075, 0.055))
     for i, (a, b) in enumerate(zip(file[:-1], file[1:])):
         tagli = [A - 0.08] + sorted(c.caso.choice(travetti[1:-1], size=1 + i % 2, replace=False).tolist()) + [B + 0.08]
         for u, v in zip(tagli[:-1], tagli[1:]):
@@ -281,7 +283,7 @@ def focolare(c):
             p = np.stack([sx + 0.09, D + (sy + 0.09 - D) * (1 - u), zb + (zc - zb) * t], 1)
         q = p + (onda(p, 71, 0.6) * 0.010 + onda(p, 72, 0.22) * 0.004)[:, None] * ((0, 1, 0) if faccia in ("davanti", "dentro") else (1, 0, 0))
         f = np.array([[i * m + j, (i + 1) * m + j, (i + 1) * m + j + 1, i * m + j + 1] for i in range(n - 1) for j in range(m - 1)])
-        c.aggiungi("calce", q, f, np.stack([u * 1.5, t * 1.3], 1)[f] + c.caso.random(2), CALCE * 0.97 if faccia in ("davanti", "fianco") else (0.16, 0.13, 0.11))
+        c.aggiungi("calce", q, f, np.stack([q[:, 0 if faccia in ("davanti", "dentro") else 1], q[:, 2]], 1)[f] + c.caso.random(2), CALCE * 0.97 if faccia in ("davanti", "fianco") else (0.16, 0.13, 0.11))
     # la trave di quercia che regge la cappa: lontana dalla fiamma, davanti e di lato
     trave_vera(c, (x0 - 0.10, y0 - 0.02, Z + 1.70), (B + 0.02, y0 - 0.02, Z + 1.70), 0.15, 0.17, CASTAGNO * 0.92, spacchi=3, ascia=0.005, passo=0.045)
     trave_vera(c, (x0 - 0.03, y0 + 0.05, Z + 1.70), (x0 - 0.03, D, Z + 1.70), 0.13, 0.165, CASTAGNO * 0.9, spacchi=2, ascia=0.005, passo=0.045)
@@ -324,6 +326,8 @@ def focolare(c):
         affumica(c)
         filo(c, [(x, 30.72, Z + 1.565), (x + 0.005, 30.715, Z + 1.50), (x, 30.72, Z + 1.455)], 0.0028, k=5)
     sgabello(c, (18.62, 31.05, Z), 0.38, 0.165, gira=0.3)
+    # il ferro murato nella cappa a cui si aggancia la catena
+    filo_grosso(c, [(px - 0.52, py + 0.012, pz + 0.385 + 17 * 0.044), (B + 0.02, py + 0.012, pz + 0.385 + 17 * 0.044)], [0.011, 0.011], "ferro", (0.15, 0.14, 0.13), 8)
 
 
 # ---------------------------------------------------------------- arredo
@@ -588,7 +592,7 @@ def tavolo(c):
     z = Z + 0.79
     for x, y in ((18.88, 0.47), (19.52, 0.55), (20.02, 0.44)):
         ciotola(c, lambda p, x=x, y=y: p + (x, C + y, z), c.a_caso(0.085, 0.10), 0.058, (0.62, 0.42, 0.27))
-    brocca(c, (19.28, C + 0.24, z), 0.25, 0.082, 0.040, (0.80, 0.74, 0.63), 2, 0.4)
+    brocca(c, (19.28, C + 0.24, z), 0.25, 0.082, 0.040, (0.58, 0.51, 0.42), 2, 0.4)
     # pane e coltello: si mangia davvero qui
     t = np.linspace(-math.pi / 2, math.pi / 2, 13)
     pane = np.stack([np.cos(t) * 0.085, np.maximum(np.sin(t) * 0.055, -0.018) + 0.018], 1)
@@ -730,6 +734,7 @@ def costruisci(solo=None):
         c = Cantiere(500 + i)
         for f in pezzi:
             f(c)
+        raddrizza(c)
         o = c.finisci("Casa" + nome)
         pesa_normali(o)
         sporca(o)

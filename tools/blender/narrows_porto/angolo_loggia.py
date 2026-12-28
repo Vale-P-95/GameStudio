@@ -3,8 +3,7 @@
     python3 angolo_loggia.py USCITA.glb [--colmo 12.4]
 
 Le misure vengono da `pianta.py`: se la pianta cambia, si rilancia e l'angolo si rifà.
-Ogni oggetto ha un motivo: banchi per pulire il pesce lungo i muri, botti per salarlo in fondo, rete ad
-asciugare appesa ai pioli, ceste vuote sotto la rete, due botti piene accanto alla porta, pronte per il carro.
+Le due botti piene accanto alla porta sono pronte per il carro. L'interno sta in `loggia_interno.py`.
 """
 
 import math
@@ -16,8 +15,8 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 import pianta  # noqa: E402
-from pezzi_veri import (BRUNO, GRIGIO, Cantiere, arco, assito, anello, banco, blocco, botte, cesta, ciotola, corsi, curva_arco, cuscino,  # noqa: E402
-                        cesta_lontana, falda, falda_lontana, finestra, intonacata, lastricato, muro, pesce, rete, scatola, stacca, tinta_pietra, trave)
+from pezzi_veri import (BRUNO, GRIGIO, Cantiere, arco, assito, anello, blocco, botte, cesta, corsi, curva_arco, cuscino,  # noqa: E402
+                        cesta_lontana, falda, falda_lontana, finestra, intonacata, lastricato, muro, scatola, stacca, tinta_pietra, trave)
 
 X0, X1, Y0, Y1, Z, GRONDA, COLMO, _ = pianta.EDIFICI["Loggia del pesce"]
 if "--colmo" in sys.argv:  # per confrontare tetti più o meno ripidi senza toccare la pianta
@@ -174,27 +173,6 @@ def tetto(c):
         x += w
 
 
-def dentro(c):
-    fondo, soffitto = Y1 - 0.5, SALE - 0.3 - Z
-    lungo = fondo - Y0 - MURO
-    for largo, posa in ((X1 - X0 - 0.84, lambda p: p + (X0 + 0.42, fondo, Z)), (lungo + 0.06, verso_est(X0 + 0.5, Y0 + MURO)),
-                        (lungo + 0.06, verso_ovest(X1 - 0.5, fondo + 0.06))):
-        # sasso raccolto, non squadrato: nessuno spende scalpello dove si appoggiano le botti
-        muro(c, largo, soffitto, posa, pezzo=(0.16, 0.60), corso=(0.14, 0.36), sporge=0.045, storto=0.026, tondo=0.045, passo=0.24,
-             giunta=0.02, chiara=0.97, muschio=lambda z: 0.35 * math.exp(-z / 0.4))
-    for i in range(1, LUCI):  # travi maestre sopra i pilastri, poi travicelli
-        x = X0 + PILA / 2 + i * (PILA + LARGA)
-        trave(c, (x, Y0 + 0.3, Z + soffitto - 0.13), (x, fondo + 0.05, Z + soffitto - 0.13), 0.24, 0.26, GRIGIO * 0.75, tondo=0.02)
-    for y in np.arange(Y0 + MURO + 0.35, fondo - 0.1, 0.62):
-        trave(c, (X0 + 0.45, y, Z + soffitto - 0.045), (X1 - 0.45, y, Z + soffitto - 0.045), 0.10, 0.09, GRIGIO * 0.7, passo=1.2)
-    x = X0 + 0.45
-    while x < X1 - 0.46:  # il tavolato del deposito, visto da sotto
-        w = min(c.a_caso(0.18, 0.28), X1 - 0.45 - x)
-        blocco(c, "legno", (w - 0.006, fondo - Y0 - MURO + 0.1, 0.03), (x, Y0 + MURO - 0.05, Z + soffitto), 0.004, 3.0, 0, 0,
-               GRIGIO * c.a_caso(0.62, 0.82), fibra=1, senza=((2, 1),))
-        x += w
-
-
 def terreno(c):
     a, b = LASTRE
     quota = Z + 0.016
@@ -206,25 +184,7 @@ def terreno(c):
     lastricato(c, a, b, 0.62, Y0, quota, sporco=porte, muschio=verde, passo=0.4)
     for piazza in PIAZZALI:
         lastricato(c, *piazza, quota, sporco=porte, muschio=lambda x, y: 0.12, passo=0.4)
-    lastricato(c, X0 + 0.45, X1 - 0.45, Y0, Y1 - 0.45, quota, riga=(0.5, 0.8), pezzo=(0.6, 1.2), chiara=0.86,
-               sporco=lambda x, y: 0.95, passo=0.4)
-    x = a
-    while x < b - 0.05:  # il cordolo: pietre lunghe, consumate dalle cime
-        w = min(c.a_caso(0.9, 1.5), b - x)
-        if b - x - w < 0.5:
-            w = b - x
-        blocco(c, "pietra", (w - 0.014, 0.69, 0.36), (x + 0.007, -0.07, quota - 0.36 - c.a_caso(0, 0.006)), 0.05, 0.16, 0.005, 0.012,
-               tinta_pietra(c, 0.98), dentro=0.3, muschio=0.35 * c.a_caso(0, 1))
-        x += w
-
-    def marea(z):
-        """Asciutto in alto, scuro e verde dove il mare arriva."""
-        h = z - 1.2 - 0.3  # metri sopra il mare
-        t = min(max((h - 0.2) / 1.1, 0), 1)
-        return np.array([0.36, 0.42, 0.32]) * (1 - t) + np.array([1.0, 1.0, 0.98]) * t
-
-    muro(c, b - a, Z - 0.35 + 1.5, lambda p: p + (a, -0.045, -1.5), spesso=0.22, pezzo=(0.6, 1.3), corso=(0.36, 0.52), sporge=0.03, tondo=0.045,
-         passo=0.32, sporco=0, tono=marea, chiara=0.95, storto=0.02, muschio=lambda z: 0.25)
+    # il cordolo e la faccia sul mare li fa la riva (tools/blender/narrows_porto_verde): due muri nello stesso punto si bucano a vicenda
     for x in (15.1, 20.3):  # anelli per legare le barche tirate a riva, a portata di mano dalla spiaggia
         posa = lambda p, x=x: p + (x, -0.12, 1.45)
         anello(c, np.array([0, -0.03, -0.12]), 0.12, 0.016, posa, n=20)
@@ -234,10 +194,15 @@ def terreno(c):
 def ombra(c):
     """Muri, solaio e tetto pieni, un po' più piccoli del vero: al tramonto il sole non passa fra le pietre."""
     r = 0.07
-    scatola(c, X0 + r, X1 - r, Y1 - 0.5 + r, Y1 - r, Z - 0.3, GRONDA)
+    fondo = pianta.FONDO_LOGGIA + r  # il muro di fondo sta sotto la terrazza: la stanza è più profonda della facciata
+    scatola(c, X0 + r, X1 - r, fondo, fondo + 0.3, Z - 0.3, SALE)
+    scatola(c, X0 + r, X1 - r, Y1 - 0.5 + r, Y1 - r, SALE, GRONDA)
     for a in (X0, X1 - 0.5):
-        scatola(c, a + r, a + 0.5 - r, Y0 + MURO, Y1 - r, Z - 0.3, GRONDA)
-    scatola(c, X0 + r, X1 - r, Y0 + 0.2, Y1 - r, Z + TRAVE + 0.06, SALE + 0.1)
+        scatola(c, a + r, a + 0.5 - r, Y0 + MURO, fondo, Z - 0.3, SALE)
+        scatola(c, a + r, a + 0.5 - r, Y0 + MURO, Y1 - r, SALE, GRONDA)
+    u0, u1, v0, v1 = pianta.BOTOLA_SALE
+    for x0, x1, y0, y1 in ((X0 + r, u0, Y0 + 0.2, Y1 - r), (u1, X1 - r, Y0 + 0.2, Y1 - r), (u0, u1, Y0 + 0.2, v0), (u0, u1, v1, Y1 - r)):
+        scatola(c, x0, x1, y0, y1, SALE, SALE + 0.1)  # più giù passano le volte
     a, b = Y0 + r, Y0 + MURO - r  # pilastri e archi: fanno ombra alle lanterne, che non guardano le pietre vere
     raggio, sotto = curva_arco(LARGA, ALTA - IMPOSTA)
     for i in range(LUCI + 1):
@@ -259,38 +224,11 @@ OGGETTI = []  # (nome, x, y, z, raggio o misure, alto): le collisioni che servon
 
 
 def oggetti(c):
-    # i due banchi del pesce della pianta, lungo i muri: in mezzo si cammina
-    for x, y0, lungo in ((21.9, 11.2, 3.4), (10.3, 11.2, 4.6)):
-        posa = lambda p, x=x, y0=y0: np.stack([x + 0.8 - p[:, 1], y0 + p[:, 0], Z + 0.012 + p[:, 2]], 1)
-        banco(c, posa, lungo)
-        su = lambda u, v, gira=0.0: (lambda p: posa(np.stack([p[:, 0] * math.cos(gira) - p[:, 1] * math.sin(gira) + u,
-                                                               p[:, 0] * math.sin(gira) + p[:, 1] * math.cos(gira) + v, p[:, 2] + 0.9], 1)))
-        ciotola(c, su(0.35, 0.52), 0.17, 0.10, pieno=(1.25, 1.27, 1.30))
-        ciotola(c, su(0.72, 0.25), 0.12, 0.07)
-        ciotola(c, su(0.72, 0.25), 0.115, 0.115)
-        for i in range(5):
-            pesce(c, su(1.25 + i * 0.17, 0.16 + c.a_caso(-0.02, 0.02), math.radians(90 + c.a_caso(-8, 8))), c.a_caso(0.38, 0.47))
-        ciotola(c, su(2.45, 0.45), 0.20, 0.11, pieno=(1.25, 1.27, 1.30))
-        # coltello da pulire, lasciato sul piano
-        blocco(c, "legno", (0.11, 0.022, 0.018), lambda p: su(2.12, 0.58, 0.4)(p), 0.005, 0.2, 0, 0, BRUNO * 0.8, fibra=0)
-        blocco(c, "ferro", (0.17, 0.026, 0.004), lambda p: su(2.12, 0.58, 0.4)(p + (0.11, -0.002, 0.006)), 0.001, 0.2, 0, 0, (0.55, 0.55, 0.55))
-    for i in range(5):  # botti del sale, contro il fondo
-        x = 14.0 + 0.34 + i * 0.68
-        botte(c, lambda p, x=x: p + (x, 16.05, Z + 0.012), 0.315, 1.0 * c.a_caso(0.95, 1.0), coperta=True)
-    rete(c, lambda p: p + (19.35, Y1 - 0.5 - 0.07, Z + 2.45))
-    for x, y, r, h in ((18.6, 16.0, 0.27, 0.40), (19.4, 16.05, 0.24, 0.34), (20.15, 15.98, 0.29, 0.44)):
-        OGGETTI.append(("Cesta sotto la rete", x, y, Z, r, h))
     for x, y in ((22.88, 9.58), (23.22, 9.02)):  # botti pronte per il carro, fuori dal passaggio della porta
         if x + 0.3 < 23.52:
             botte(c, lambda p, x=x, y=y: p + (x, y, Z + 0.012), 0.30, 0.95)
             OGGETTI.append(("Botte pronta", x, y, Z, 0.30, 0.95))
     OGGETTI.append(("Cesta pronta", 22.62, 8.98, Z, 0.27, 0.48))
-
-
-def ceste(c, fai=cesta, **vicina):
-    """Le ceste vuote sotto la rete, in una maglia loro: da lontano ne prende il posto una più semplice."""
-    for x, y, r, h in ((18.6, 16.0, 0.27, 0.40), (19.4, 16.05, 0.24, 0.34), (20.15, 15.98, 0.29, 0.44)):
-        fai(c, lambda p, x=x, y=y: p + (x, y, Z + 0.012), r, h)
 
 
 def cesta_pronta(c, fai=cesta, **vicina):
@@ -307,9 +245,7 @@ def tetto_lontano(c):
 
 def costruisci():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    for i, (nome, fai) in enumerate((("LoggiaFacciata", facciata), ("LoggiaFianchi", fianchi), ("LoggiaTetto", tetto), ("LoggiaDentro", dentro),
-                                     ("Banchina", terreno), ("Oggetti", oggetti), ("Ombra", ombra),
-                                     ("Ceste", ceste), ("Lontano_Ceste", lambda c: ceste(c, cesta_lontana)),
+    for i, (nome, fai) in enumerate((("LoggiaFacciata", facciata), ("LoggiaFianchi", fianchi), ("LoggiaTetto", tetto), ("Banchina", terreno), ("Oggetti", oggetti), ("Ombra", ombra),
                                      ("CestaPronta", lambda c: cesta_pronta(c, fine=2)), ("Lontano_CestaPronta", lambda c: cesta_pronta(c, cesta_lontana, fine=2)),
                                      ("Lontano_LoggiaArdesie", tetto_lontano))):
         c = Cantiere(100 + i)

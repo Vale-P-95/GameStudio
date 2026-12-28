@@ -7,6 +7,12 @@ Ricerca del 24/12/2026. Obiettivo: resa dipinta a mano su GTX 1660 Super, Godot 
 "Da prendere" è un suggerimento nostro, non una sintesi garantita della fonte. Nessun codice è stato copiato.
 Licenza indicata solo per il codice; "non verificata" significa: non usarlo prima di aver letto il file LICENSE.
 
+**Confronto fra acqua vera e acqua del gioco (28/12/2026):** [confronto-vasche.md](confronto-vasche.md), con dieci difetti, correzioni e video di riferimento.
+
+**Confronto fra cielo e meteo veri e del gioco (28/12/2026):** [confronto-cielo.md](confronto-cielo.md), con dieci difetti e correzioni proposte.
+
+**Come gli studi fanno la pioggia, e che cosa adottiamo (28/12/2026):** [pioggia-degli-studi.md](pioggia-degli-studi.md), dodici tecniche in ordine di resa per costo.
+
 ## 0. Da dove partiamo
 
 Non ripartire da zero. Abbiamo già (D-053, D-056, [bibbia visiva §7](../../../design/art/stillmere-bibbia-visiva.md)):

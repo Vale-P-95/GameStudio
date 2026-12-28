@@ -10,3 +10,4 @@ ride_view = ExtResource("3_ride")
 
 [node name="Sea" parent="." index="13"]
 map_path = "res://src/levels/narrows_porto/data/zone_mare.bin"
+edges_path = "res://src/levels/narrows_porto/data/zone_sponde.bin"

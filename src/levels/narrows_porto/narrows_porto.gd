@@ -97,6 +97,7 @@ func _ready() -> void:
 	add_child(player)
 	welcome(player)
 	_sea.welcome(player)
+	($Sand as HarbourSand).walker = player
 	choose_view(first_view, true)
 	go_to(start_place)
 	add_child(PauseMenu.new())
@@ -275,9 +276,19 @@ func _say_view() -> void:
 	)
 
 
-## The sea, its bed in the colour of the sand, and wet feet for all that stands in it.
+## The sea, its bed and beach of sand, and wet feet for all that stands in it.
 func _fill_sea() -> void:
-	var sand := _surface("sabbia")
+	var beach := HarbourSand.new()
+	beach.name = "Sand"
+	beach.sea = _sea
+	add_child(beach)
+	var sand := beach.material
+	var drawn_beach := get_node_or_null("Drawn_sabbia") as MeshInstance3D
+	if drawn_beach != null:
+		drawn_beach.material_override = sand
+	for shore: HarbourShore in find_children("*", "HarbourShore", false, false):
+		beach.take_gravel(shore.sand())
+		shore.wear_sand(sand)
 	_sea.level = float(data["mare"])
 	_sea.build(sand, WORLD_LAYER)
 	_sea.tell(sand)
@@ -325,7 +336,15 @@ func _build() -> void:
 	for room: LitRoom in find_children("*", "LitRoom", false, false):
 		for title in room.replaces:
 			finished[title] = true
+	var gone: Dictionary[String, bool] = {}
+	for shore: HarbourShore in find_children("*", "HarbourShore", false, false):
+		for title in shore.replaces:
+			finished[title] = true
+		for title in shore.gives_ground_to:
+			gone[title] = true
 	for piece: Dictionary in data["pezzi"]:
+		if gone.has(piece["nome"]):
+			continue
 		var faces := _faces_of(piece)
 		var shape := CollisionShape3D.new()
 		shape.name = piece["nome"]

@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/narrows_porto/lit_room.gd" id="1_room"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/room_fire.gd" id="2_fire"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/loggia_interno.glb" id="3_model"]
+[ext_resource type="CompressedTexture2DArray" path="res://assets/art/environments/narrows_porto/loggia_interno_luce.exr" id="4_layers"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/loggia_interno_ombra.glb" id="6_shadow"]
+[ext_resource type="Script" path="res://src/data/room_look.gd" id="5_look"]
+
+[sub_resource type="Resource" id="Look_pietra"]
+script = ExtResource("5_look")
+texture = "interni/pietra_scalpellata"
+repeats = 0.75
+gain = Vector3(1.12, 1.25, 1.4)
+fine = 0.5
+
+[sub_resource type="Resource" id="Look_legno"]
+script = ExtResource("5_look")
+texture = "interni/legno_chiaro"
+repeats = 0.35
+turned = true
+gain = Vector3(0.938, 1.46, 2.63)
+normal_depth = 0.5
+
+[sub_resource type="Resource" id="Look_tavole"]
+script = ExtResource("5_look")
+texture = "interni/legno_chiaro"
+repeats = 0.35
+turned = true
+gain = Vector3(0.938, 1.46, 2.63)
+normal_depth = 0.5
+
+[sub_resource type="Resource" id="Look_calce"]
+script = ExtResource("5_look")
+texture = "interni/intonaco_calce"
+fine = 0.35
+gain = Vector3(0.927, 0.933, 0.994)
+
+[sub_resource type="Resource" id="Look_panno"]
+script = ExtResource("5_look")
+texture = "interni/tessuto_grezzo"
+repeats = 1.85
+gain = Vector3(1.96, 2.04, 2.26)
+cloth = true
+through = Color(0.16, 0.13, 0.08, 1)
+
+[sub_resource type="Resource" id="Look_pesce"]
+script = ExtResource("5_look")
+roughness = 0.32
+
+[sub_resource type="Resource" id="Look_sale"]
+script = ExtResource("5_look")
+roughness = 0.75
+
+[sub_resource type="Resource" id="Look_acqua"]
+script = ExtResource("5_look")
+roughness = 0.07
+flow = 0.55
+
+[sub_resource type="Resource" id="Look_corda"]
+script = ExtResource("5_look")
+texture = "interni/corda"
+repeats = 1.2
+roughness = 0.95
+gain = Vector3(1.74, 2.44, 4.63)
+
+[sub_resource type="Resource" id="Look_ferro"]
+script = ExtResource("5_look")
+texture = "interni/ferro_battuto"
+gain = Vector3(18.9, 22.4, 24.5)
+metallic = 0.45
+
+[node name="LoggiaInterno" type="Node3D" node_paths=PackedStringArray("fire")]
+script = ExtResource("1_room")
+model = ExtResource("3_model")
+layers = ExtResource("4_layers")
+looks = Dictionary[String, ExtResource("5_look")]({
+"pietra": SubResource("Look_pietra"),
+"legno": SubResource("Look_legno"),
+"tavole": SubResource("Look_tavole"),
+"calce": SubResource("Look_calce"),
+"panno": SubResource("Look_panno"),
+"pesce": SubResource("Look_pesce"),
+"sale": SubResource("Look_sale"),
+"acqua": SubResource("Look_acqua"),
+"corda": SubResource("Look_corda"),
+"ferro": SubResource("Look_ferro")
+})
+replaces = PackedStringArray("loggia banco della pulitura", "loggia banco della vendita", "loggia sorgente", "loggia vasca del sale", "loggia botti", "loggia tonni", "loggia lesena")
+shadow = ExtResource("6_shadow")
+fire = NodePath("Fire")
+opening_at = PackedVector3Array(11.520, 4.85, -10.05, 14.840, 4.85, -10.05, 18.160, 4.85, -10.05, 21.480, 4.85, -10.05)
+opening_half = PackedVector2Array(1.3, 1.35, 1.3, 1.35, 1.3, 1.35, 1.3, 1.35)
+sea_glints = 0.07
+wet = 0.92
+inside = AABB(10, 3.4, -17.4, 13, 3.3, 6.8)
+eye_opens = 1.1
+
+[node name="Fire" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.3, 5.754, -13)
+visible = false
+script = ExtResource("2_fire")
+size = Vector3(0.035, 0.075, 0.035)
+light_energy = 0.9
+heart_height = 0.03

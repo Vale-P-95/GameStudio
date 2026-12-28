@@ -240,6 +240,26 @@ def tutto(prefisso, conti, lontani):
             lontani[nome] = float(math.ceil(20 + max(o.dimensions) / 2))
 
 
+def ombre(conti):
+    """Corpi pieni un dito dentro le pietre: la stessa ombra dei blocchi, con pochi triangoli."""
+    d, giu = 0.03, -0.35
+    corpi = {f"Parapetto{i}": [(x0 + d, x1 - d, y0 + d, y1 - d, z0 - 0.05, z1)] for i, (x0, x1, y0, y1, z0, z1) in enumerate(elenco_parapetti())}
+    corpi["RivaSpalle"] = [(x0 + d, x1 - d, d, RY1, giu, FILO - d) for x0, x1 in ((A1, RX0), (RX1, SPALLA_EST))] + [(39.0, 40.2, 10.0 + d, 10.5 - d, Z - 0.1, 6.3)]
+    h = ALTA / ALZATE
+    corpi["RivaScala"] = [(A0 + d, A1 - d, SY + k * PEDATA + d, SY + (k + 1) * PEDATA + d, giu, SZ + (k + 1) * h - d) for k in range(ALZATE)]
+    corpi["RivaScivolo"] = []
+    for nome, scatole in corpi.items():
+        c = Cantiere(0)
+        for q in scatole:
+            gr.cassone(c, *q)
+        if nome == "RivaScivolo":
+            x0, x1 = RX0 + d, RX1 - d
+            sotto = [(x0, RY0, giu), (x1, RY0, giu), (x1, RY1, giu), (x0, RY1, giu)]
+            gr.prisma(c, sotto, [(x, y, float(pendio(y)) - 0.05) for x, y, _ in sotto])
+        o = c.finisci("Ombra_" + nome)
+        conti["Ombra_" + nome] = sum(len(p.vertices) - 2 for p in o.data.polygons)
+
+
 def costruisci():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     conti, lontani = {}, {}
@@ -247,6 +267,7 @@ def costruisci():
     gr.alla_buona()
     tutto("Lontano_", conti, lontani)
     gr.alla_buona(vero=True)
+    ombre(conti)
     print("vicino", sum(v for k, v in conti.items() if not k.startswith("Lontano")), "lontano", sum(v for k, v in conti.items() if k.startswith("Lontano")))
     print("far_from", json.dumps(lontani))
 

@@ -14,7 +14,7 @@ from scipy.spatial import cKDTree
 import pezzi_veri as V
 from pezzi_veri import BRUNO, anello, blocco, filo, onda, tornito
 
-V.LATI.update({"vernice": 0.7, "panno": 0.5, "coccio": 1.0, "vimini": 0.12, "tavole": 0.7, "calce": 2.0, "corteccia": 0.32, "assi": 2.0, "testa": 1.0, "acqua": 1.0})
+V.LATI.update({"vernice": 0.7, "panno": 0.5, "coccio": 1.0, "vimini": 0.12, "tavole": 0.7, "calce": 2.0, "corteccia": 0.32, "assi": 2.0, "testa": 1.0, "acqua": 1.0, "sale": 1.0})
 V.CURVA.update({"vernice": 1.6, "panno": 2.2, "coccio": 2.2, "vimini": 1.45, "tavole": 1.6, "corteccia": 1.8, "assi": 1.6, "testa": 1.6})
 
 MIELE = np.array([1.10, 0.88, 0.66])
@@ -171,6 +171,29 @@ def anta_a_doghe(can, larga, alta, posa, colore=BLU, spesso=0.032, traverse=(0.1
         filo(can, giro(np.array([(x + 0.062 * math.sin(t), -0.028 - 0.006 * math.cos(t), z - 0.012 + 0.062 * math.cos(t)) for t in np.linspace(0, 2 * math.pi, 21)])), 0.0085, "ferro", (0.16, 0.15, 0.145), 7)
     if specchio:
         rigira(can, prima)
+
+
+def raddrizza(can):
+    """Un pezzo chiuso con le facce verso l'interno nel gioco è nero: si vede il suo rovescio e la luce calcolata sta dentro al legno.
+
+    È chiuso se le sue facce guardano da tutte le parti in egual misura: contare gli spigoli liberi non basta, perché una
+    parete fitta ne ha meno del 2% e veniva girata verso il muro."""
+    for parti in can.parti.values():
+        for k, (p, f, u, col, l) in enumerate(parti):
+            if len(f) < 6:
+                continue
+            t = np.concatenate([f[:, [0, 1, 2]], f[:, [0, 2, 3]]]) if f.shape[1] == 4 else f
+            soli, dove = np.unique(np.round(p, 5), axis=0, return_inverse=True)
+            t = dove.ravel()[t]
+            t = t[(t[:, 0] != t[:, 1]) & (t[:, 1] != t[:, 2]) & (t[:, 0] != t[:, 2])]
+            _, volte = np.unique(np.sort(np.concatenate([t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]]), 1), axis=0, return_counts=True)
+            q = soli - soli.mean(0)
+            if not len(t):
+                continue
+            area = np.cross(q[t[:, 1]] - q[t[:, 0]], q[t[:, 2]] - q[t[:, 0]])
+            chiuso = (volte == 1).mean() < 0.02 and np.linalg.norm(area.sum(0)) < 0.02 * np.linalg.norm(area, axis=1).sum()
+            if chiuso and (np.cross(q[t[:, 0]], q[t[:, 1]]) * q[t[:, 2]]).sum() < -1e-8:
+                parti[k] = (p, f[:, ::-1], u[:, ::-1], col, l)
 
 
 def pesa_normali(o):
@@ -364,7 +387,8 @@ def parete_calce(can, x0, x1, z0, z1, posa, buchi=(), angoli=(True, True), passo
     c = CALCE * (1 + 0.05 * onda(q, s + 5, 0.9) + 0.03 * onda(q, s + 6, 0.25))[:, None]
     if tono:
         c = c * tono(p)
-    can.aggiungi(materiale, mondo, f, p[f][:, :, [0, 2]] + can.caso.random(2) * 4, c)
+    # l'altezza è quella vera: nei timpani `posa` schiaccia la parete sotto la falda e la calce verrebbe stirata
+    can.aggiungi(materiale, mondo, f, np.stack([p[:, 0], mondo[:, 2]], 1)[f] + can.caso.random(2) * 4, c)
 
 
 def spalla(can, posa, alta, fondo=0.46, sporge=0.0, lato=1, chiara=1.12):

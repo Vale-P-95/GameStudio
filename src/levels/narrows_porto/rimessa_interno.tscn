@@ -11,7 +11,7 @@
 script = ExtResource("5_look")
 texture = "interni/pietra_scalpellata"
 repeats = 0.75
-gain = Vector3(1.42, 1.4, 1.26)
+gain = Vector3(1.2, 1.32, 1.42)
 fine = 0.5
 
 [sub_resource type="Resource" id="Look_legno"]
@@ -19,7 +19,7 @@ script = ExtResource("5_look")
 texture = "interni/legno_chiaro"
 repeats = 0.35
 turned = true
-gain = Vector3(0.938, 1.46, 2.63)
+gain = Vector3(0.98, 1.4, 2.55)
 normal_depth = 0.5
 
 [sub_resource type="Resource" id="Look_tavole"]
@@ -27,7 +27,7 @@ script = ExtResource("5_look")
 texture = "interni/legno_chiaro"
 repeats = 0.35
 turned = true
-gain = Vector3(0.938, 1.46, 2.63)
+gain = Vector3(0.98, 1.4, 2.55)
 normal_depth = 0.5
 
 [sub_resource type="Resource" id="Look_trave"]
@@ -81,7 +81,8 @@ fire = NodePath("Fire")
 opening_at = PackedVector3Array(31.667, 5.2, -10.05, 36.333, 5.2, -10.05, 34, -50, -10.05)
 opening_half = PackedVector2Array(2, 1.7, 2, 1.7, 0.01, 0.01)
 inside = AABB(29.5, 3.4, -18.35, 9, 7.4, 7.75)
-eye_opens = 1.1
+eye_opens = 1.4
+sky_colour = 0.65
 
 [node name="Fire" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.14, 3.64, -17.35)

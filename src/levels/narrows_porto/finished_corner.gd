@@ -38,7 +38,8 @@ const MATERIALS := "res://assets/art/environments/narrows_porto/%s.tres"
 ## Woven baskets and rows of slates get finer than a pixel, and shimmer at every step.
 @export var far_from: Dictionary[String, float] = {}
 ## The far meshes are made of the same pieces with their edges square: they throw the shadow too,
-## near and far, in place of the near ones.
+## near and far, in place of the near ones. A plain body called SHADOW, `_` and the name of the
+## near mesh does it instead where there is one.
 @export var far_shadows := false
 @export_group("Bounced light")
 ## The sun of the level: what it throws on the paving comes back up under the roof.
@@ -57,6 +58,9 @@ const MATERIALS := "res://assets/art/environments/narrows_porto/%s.tres"
 @export var flame_color := Color(1.0, 0.62, 0.3)
 @export var flame_energy := 2.4
 @export var flame_range := 7.5
+
+## How much of them is lit by day because the weather is dark (HarbourWeather says it).
+var gloom := 0.0
 
 var _lamps: Array[OmniLight3D] = []
 var _flames: Array[OmniLight3D] = []
@@ -106,6 +110,8 @@ func _ready() -> void:
 		# Without a shadow it would shine through the walls on the stairs behind them.
 		flame.shadow_enabled = true
 		flame.shadow_caster_mask &= ~SUN_ONLY_LAYER
+		if not _is_in_a_room(at):
+			flame.shadow_caster_mask &= ~(LitRoom.SHAPE_LAYER | LitRoom.NEAR_LAYER)
 		flame.distance_fade_enabled = true
 		flame.distance_fade_begin = FLAME_FADE
 		flame.distance_fade_shadow = FLAME_SHADOW
@@ -115,7 +121,13 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
-	_burn(dusk(sun.global_basis.z.y))
+	var evening := dusk(sun.global_basis.z.y)
+	_burn(maxf(evening, gloom))
+	# By day their light is too weak to throw a shadow, and a shadow costs more than the light.
+	# Told only when it changes: at every telling the engine draws the shadow again.
+	for flame in _flames:
+		if flame.shadow_enabled != (evening > 0.01):
+			flame.shadow_enabled = evening > 0.01
 	var toward := global_basis.inverse() * sun.global_basis.z
 	var energy := bounce(toward, sun.light_energy, shade_share) * bounce_energy
 	for lamp in _lamps:
@@ -147,13 +159,22 @@ func _add_lamp(at: Vector3, color: Color, reach: float) -> OmniLight3D:
 	return lamp
 
 
+## Whether a lantern shines inside a finished room: only there it draws the shape of the room, for
+## the others the front of the house already stands in the way.
+func _is_in_a_room(at: Vector3) -> bool:
+	for room: LitRoom in get_parent().find_children("*", "LitRoom", false, false):
+		if room.inside.has_point(room.transform.affine_inverse() * (transform * at)):
+			return true
+	return false
+
+
 ## Shows each mesh called FAR only from its distance on, and the near one only up to there.
 func _split_by_distance(built: Node) -> void:
 	for title in far_from:
 		var near := built.find_child(title, true, false) as GeometryInstance3D
 		var far := built.find_child(FAR + title, true, false) as GeometryInstance3D
 		near.visibility_range_end = far_from[title]
-		if far_shadows:
+		if far_shadows and built.find_child(SHADOW + "_" + title, true, false) == null:
 			var shadow := far.duplicate() as GeometryInstance3D
 			shadow.name = SHADOW + "_" + title
 			shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY

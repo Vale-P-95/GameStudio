@@ -6,14 +6,14 @@ extends FinishedCorner
 
 ## Where the coals are, and how big the flames get (m).
 @export var fire_at := Vector3(-4.5, 14.98, -4.0)
-@export var fire_size := Vector3(0.72, 0.95, 0.72)
+@export var fire_size := Vector3(0.95, 1.2, 0.95)
 ## Strength of its light at one metre after dark, and how far it reaches (m).
 @export var fire_energy := 9.0
 @export var fire_range := 26.0
 ## The share of it left by day: enough to warm the underside of the roof.
-@export_range(0.0, 1.0) var fire_by_day := 0.12
+@export_range(0.0, 1.0) var fire_by_day := 0.4
 ## How far the eye is open outdoors, by day and by night (`RoomFire.eye`).
-@export var eye_by_day := 0.75
+@export var eye_by_day := 0.45
 @export var eye_by_night := 1.5
 
 var fire: RoomFire

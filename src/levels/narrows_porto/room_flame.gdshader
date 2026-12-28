@@ -1,8 +1,10 @@
 // Flames with a body, walked through by the eye. Each lick leaves a log, narrows, speeds up as it
 // climbs because hot air is light, tears off and burns out. The gas glows by its own heat and hides
 // almost nothing: the stone behind stays visible, and where the flame is thick it is brighter.
+// The faces towards the eye are drawn, so that whoever stands before the fire hides it; the back
+// ones sink into the stones of the hearth and with them went the flames.
 shader_type spatial;
-render_mode blend_premul_alpha, depth_draw_never, cull_front, unshaded, shadows_disabled, fog_disabled;
+render_mode blend_premul_alpha, depth_draw_never, unshaded, shadows_disabled, fog_disabled;
 
 uniform sampler2D depth_texture : hint_depth_texture, filter_nearest;
 uniform sampler3D noise : filter_linear, repeat_enable;
@@ -73,18 +75,19 @@ vec2 burning(vec3 p, float tall[LICKS]) {
 void fragment() {
 	vec3 eye = (inverse(MODEL_MATRIX) * vec4(CAMERA_POSITION_WORLD, 1.0)).xyz;
 	vec3 way = at - eye;
-	float whole = length(way);
-	way /= whole;
+	way = normalize(way);
 	vec3 room = extent * 0.75;
 	vec3 turned = 1.0 / (way + vec3(1e-6));
 	vec3 a = (-room - eye) * turned;
 	vec3 b = (room - eye) * turned;
 	vec3 near3 = min(a, b);
 	float near = max(max(near3.x, max(near3.y, near3.z)), 0.0);
+	vec3 far3 = max(a, b);
+	float leaves = min(far3.x, min(far3.y, far3.z));
 	float depth = texture(depth_texture, SCREEN_UV).r;
 	vec4 behind = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, depth, 1.0);
 	float wall = length(behind.xyz / behind.w);
-	float far = min(whole, wall);
+	float far = min(leaves, wall);
 	float walk = (far - near) / float(STEPS);
 	vec3 light = vec3(0.0);
 	float seen = 1.0;

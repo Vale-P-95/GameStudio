@@ -7,14 +7,12 @@
 class_name HaftCarry
 extends SkeletonModifier3D
 
-enum Stance { NONE, CARRY, GUARD, BOW, LOW }
+enum Stance { NONE, CARRY, GUARD, BOW, LOW, WORK }
 
 const RIGHT: Array[StringName] = [&"DEF-upper_arm.R", &"DEF-forearm.R", &"DEF-hand.R"]
 const LEFT: Array[StringName] = [&"DEF-upper_arm.L", &"DEF-forearm.L", &"DEF-hand.L"]
 ## Metres between the two hands on the haft, on guard.
 const SPREAD := 0.5
-## Turns of the hand about the haft tried to keep the wrist straight.
-const ROLLS := 36
 ## Where the haft points when carried, in the body frame (x right, z ahead).
 const CARRY_AXIS := Vector3(0.06, 1.0, 0.30)
 
@@ -77,6 +75,18 @@ func _pose(skeleton: Skeleton3D) -> void:
 			var axis := (body * Vector3(0.40, -0.45, 0.80)).normalized()
 			_hold(skeleton, RIGHT, right_socket, grip, axis, body * Vector3(0.6, -0.4, -0.7))
 			_close(skeleton, right_fist)
+		Stance.WORK:
+			# Both palms over the bar of a machine, the thumbs toward each other.
+			var into := skeleton.global_transform.affine_inverse()
+			var along := (to_skeleton * player.work.bar.basis.x).normalized()
+			for side: float in [-1.0, 1.0]:
+				var at := player.work.bar * Vector3(player.work.apart * side, 0.0, 0.0)
+				var arm := RIGHT if side < 0.0 else LEFT
+				var socket := right_socket if side < 0.0 else left_socket
+				var pole := body * Vector3(-0.7 * side, -0.7, -0.2)
+				_hold(skeleton, arm, socket, into * at, -along * side, pole)
+			_close(skeleton, right_fist)
+			_close(skeleton, left_fist)
 		Stance.BOW:
 			var grip := _at(skeleton, LEFT[0]) + body * Vector3(-0.38, -0.36, 0.24)
 			var axis := (body * Vector3(0.14, 1.0, 0.22)).normalized()
@@ -114,19 +124,20 @@ func _hold(
 	var turned := base
 	var forearm := (grip - skeleton.get_bone_global_pose(upper).origin).normalized()
 	for _pass in 3:
-		var best := -INF
-		for i in ROLLS:
-			var trial := Basis(axis, TAU * i / ROLLS) * base
-			var fit := trial.y.dot(forearm)
-			if fit > best:
-				best = fit
-				turned = trial
+		turned = Basis(axis, straightest(base.y, forearm, axis)) * base
 		_reach(skeleton, upper, fore, hand, grip - turned * socket.origin, pole)
 		var elbow := skeleton.get_bone_global_pose(fore).origin
 		forearm = (skeleton.get_bone_global_pose(hand).origin - elbow).normalized()
 	var pose := skeleton.get_bone_global_pose(hand)
 	pose.basis = turned.scaled_local(pose.basis.get_scale())
 	skeleton.set_bone_global_pose(hand, pose)
+
+
+## The turn about `axis` (rad) that brings `hand` nearest to the line of the `forearm`.
+static func straightest(hand: Vector3, forearm: Vector3, axis: Vector3) -> float:
+	var from := hand - axis * axis.dot(hand)
+	var to := forearm - axis * axis.dot(forearm)
+	return atan2(from.cross(to).dot(axis), from.dot(to))
 
 
 ## Two bone IK: the wrist of the arm to `wrist`.

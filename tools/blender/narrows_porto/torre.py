@@ -5,7 +5,7 @@
 Come funziona: nel pozzo della torre l'acqua entra dal basso e porta su e giù un barile. La sua fune passa sul
 tamburo sotto il piano del fuoco ed esce dalla feritoia sopra la tavola: la freccia di bronzo scende quando la marea
 sale. Chi tiene acceso il fuoco entra dalla porta verde, sale la scala dentro e arriva al piano da una botola.
-Come si regge: ottagono di pietra che si stringe salendo, piantato sullo sperone; gli spigoli sono pietre
+Come si regge: ottagono di pietra che si stringe salendo, piantato sullo sperone della riva (`narrows_porto_verde/posa_porto.py`); gli spigoli sono pietre
 intere piegate, una lunga e una corta. Otto colonne agli spigoli portano l'architrave, e questo il tetto.
 La tettoia sta tre metri sopra il braciere, con un lamierino sotto il colmo contro le scintille.
 
@@ -24,8 +24,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 import gru_ruota as gr  # noqa: E402
 import pezzi_veri as pv  # noqa: E402
 import pianta  # noqa: E402
-from gru_ruota import CANAPA, FERRO, QUERCIA, borchia  # noqa: E402
-from pezzi_veri import Cantiere, corsi, onda, tinta_pietra  # noqa: E402
+from gru_ruota import CANAPA, FERRO, QUERCIA, borchia, tinta_pietra  # noqa: E402
+from pezzi_veri import Cantiere, corsi, onda  # noqa: E402
 
 X, Y, RAGGIO, ALTO = pianta.TORRE
 SUOLO = pianta.BANCHINA
@@ -33,9 +33,10 @@ PIEDE, SOGLIA, PIANO = 3.45, 5.6, 14.0  # da dove si vede il muro, la soglia del
 TAN = math.tan(math.pi / 8)
 COLONNA, GRONDA, COLMO = 1.93, 16.02, 17.35  # distanza delle colonne dall'asse, e le quote del tetto
 BRONZO = np.array([0.50, 0.43, 0.27])
+OCRA = np.array([0.80, 0.55, 0.17])
 MALTA = np.array([0.50, 0.46, 0.41])
 # lati: 0 guarda la scala (est), 2 il paese, 4 il largo a ovest, 6 il mare; il 7 sta fra il mare e la gru
-PORTA, MAREA = 0, 7
+PORTA, MAREA, LARGO = 0, 7, 4
 # aperture: lato, mezza larghezza, da che quota, a che quota
 APERTURE = [(PORTA, 0.52, SOGLIA, 7.72), (PORTA, 0.15, 12.50, 13.02), (MAREA, 0.15, 12.50, 13.02), (2, 0.15, 11.02, 11.56),
             (2, 0.15, 8.92, 9.46), (5, 0.15, 11.02, 11.56), (5, 0.15, 8.92, 9.46), (4, 0.15, 12.50, 13.02), (3, 0.15, 7.0, 7.52)]
@@ -62,9 +63,10 @@ def su_spigolo(k, t, y, z, ap=None):
 
 
 def pietra_dritta(c, k, a, b, z0, z1, tinta, muschio, fuori, ap=None, spesso=0.12, tondo=0.028):
+    fai = gr.cassa if k == LARGO else pv.blocco  # da quel lato c'è solo mare: si vede da lontano o mai
     def porta(p):
         return su_lato(k, a + 0.006 + p[:, 0], p[:, 1] - fuori, z0 + 0.006 + p[:, 2], ap)
-    pv.blocco(c, "pietra", (b - a - 0.012, spesso, z1 - z0 - 0.012), porta, tondo, 0.27, 0.005, 0.011, tinta, dentro=0.35, muschio=muschio, senza=((1, 1),))
+    fai(c, "pietra", (b - a - 0.012, spesso, z1 - z0 - 0.012), porta, tondo, 0.27, 0.005, 0.011, tinta, dentro=0.35, muschio=muschio, senza=((1, 1),))
 
 
 def pietra_piegata(c, k, a, b, z0, z1, tinta, muschio, fuori, ap=None, spesso=0.12, tondo=0.030):
@@ -380,54 +382,18 @@ def tetto(c):
                    (0.185, z1 + 0.50), (0.15, z1 + 0.60), (0.07, z1 + 0.67), (0.03, z1 + 0.74), (0.0, z1 + 0.80)], centro, "ferro", BRONZO, 24)
 
 
-def sperone(c, giri=232, file=84):
-    """La roccia su cui sta: scaglie inclinate, spaccate, più larghe in basso; nera e verde dove arriva il mare."""
-    z = np.linspace(-1.55, 6.25, file)
-    a = np.linspace(0, 2 * math.pi, giri + 1)[:-1]
-    aa, zz = np.meshgrid(a, z)
-    aa, zz = aa.ravel(), zz.ravel()
-    base = RAGGIO + 1.6 - 1.3 * np.clip((zz + 1.5) / 7.1, 0, 1)
-    caso = np.random.default_rng(5)
-    r = base.copy()
-    crepa = np.zeros(len(r))
-    for quanti, forza, giro, seme in ((64, 0.34, 1.05, 1), (520, 0.10, 0.36, 2), (2600, 0.030, 0.15, 3)):
-        # ogni masso è una faccia piana appena bombata: si vede sempre la più sporgente, e fra due resta lo spacco
-        ca, cz = caso.uniform(0, 2 * math.pi, quanti), caso.uniform(-1.9, 6.7, quanti)
-        fuori, piega = caso.uniform(-1, 1, quanti), caso.normal(0, 0.85, (quanti, 2))
-        storto = onda(np.stack([np.cos(aa) * 4, np.sin(aa) * 4, zz], 1), seme + 20, 1.6) * 0.12
-        u = ((aa[:, None] - ca + math.pi) % (2 * math.pi) - math.pi) * 3.9 + storto[:, None]
-        v = zz[:, None] - cz
-        s, t = (u * 0.80 + v * 0.60) / giro * 1.7, (-u * 0.60 + v * 0.80) / giro * 0.75  # gli strati salgono di sbieco
-        alte = fuori * 0.55 + piega[:, 0] * s + piega[:, 1] * t - 0.42 * (s * s + t * t)
-        due = np.sort(alte, 1)[:, -2:]
-        r += forza * (np.clip(due[:, 1], -1.6, 1.6) - 0.25)
-        spacco = np.exp(-(due[:, 1] - due[:, 0]) / 0.16)
-        r -= forza * 0.30 * spacco
-        crepa = np.maximum(crepa, spacco * (0.95 if quanti < 100 else 0.6 if quanti < 1000 else 0.35))
-    p3 = np.stack([np.cos(aa) * r, np.sin(aa) * r, zz], 1)
-    r += onda(p3, 31, 0.5) * 0.012
-    cima = np.clip((zz - 5.1 - onda(p3, 33, 3.0) * 0.5) / 0.5, 0, 1)  # in alto rientra e lascia vedere il muro
-    r = np.where(zz < 4.5, np.maximum(r, lama(zz) / math.cos(math.pi / 8) + 0.04), r)
-    r = r * (1 - cima) + (RAGGIO - 0.35) * cima
-    # davanti alla scala la roccia sta sotto i gradini
-    davanti = np.exp(-(np.minimum(aa, 2 * math.pi - aa) / 0.30) ** 4)
-    r = r * (1 - davanti) + np.minimum(r, np.where(zz > SUOLO - 0.1, RAGGIO - 0.3, r)) * davanti
-    for _ in range(2 if giri > 150 else 0):  # gli spacchi seguono la roccia, non i quadretti della maglia
-        q = r.reshape(file, giri)
-        q = (np.roll(q, 1, 1) + 2 * q + np.roll(q, -1, 1)) / 4
-        r = (np.r_[q[:1], q[:-1]] + 2 * q + np.r_[q[1:], q[-1:]]).ravel() / 4
-    p = np.stack([X + np.cos(aa) * r, Y + np.sin(aa) * r, zz], 1)
-    f = np.array([[j * giri + i, j * giri + (i + 1) % giri, (j + 1) * giri + (i + 1) % giri, (j + 1) * giri + i] for j in range(file - 1) for i in range(giri)])
-    uv = np.stack([aa * 3.9, zz * 1.05], 1)[f]
-    uv[:, :, 0] = np.where((f % giri == 0) & (np.arange(4)[None] % 3 != 0), 2 * math.pi * 3.9, uv[:, :, 0])
-    tinta = np.array([0.62, 0.58, 0.53]) * (1 + 0.16 * onda(p, 41, 1.7))[:, None] * (1 - 0.62 * crepa)[:, None]
-    ocra = np.clip(onda(p, 42, 0.9) - 0.25, 0, 1)[:, None] * np.clip((zz - 1.6) / 1.5, 0, 1)[:, None] * 0.55
-    tinta = tinta * (1 - ocra) + np.array([0.60, 0.50, 0.26]) * ocra
-    verde = np.clip(onda(p, 43, 1.1) * 0.7 + 0.35 + crepa * 0.4, 0, 0.8)[:, None] * np.clip((zz - 2.2) / 1.2, 0, 1)[:, None]
-    tinta = tinta * (1 - verde) + np.array([0.34, 0.37, 0.17]) * verde
-    marea = np.clip((1.9 + onda(p, 44, 1.4) * 0.35 - zz) / 0.6, 0, 1)[:, None]
-    tinta = tinta * (1 - marea) + np.array([0.20, 0.215, 0.165]) * (1 - 0.4 * crepa)[:, None] * marea
-    c.aggiungi("pietra", p, f, uv, tinta)
+def licheni(c):
+    """L'ocra della tavola: a chiazze sul muro, fitta al piede e dove l'acqua cola dalle fasce e dal piano del fuoco."""
+    for i, (p, f, uv, tinta, liscio) in enumerate(c.parti["pietra"]):
+        z = p[:, 2]
+        chiazze = onda(p, 51, 1.5) * 0.75 + onda(p, 52, 0.40) * 0.45
+        colate = onda(p * (1, 1, 0.16), 53, 0.45)
+        cola = sum(np.clip((z - q + h) / h, 0, 1) * (z < q + 0.1) for q, h in ((11.90, 2.2), (PIANO, 1.3)))
+        quanto = chiazze + 0.75 * np.exp(-np.maximum(z - PIEDE, 0) / 2.2) + 0.55 * cola * np.clip(colate + 0.2, 0, 1) - 0.42
+        quanto = 0.72 * np.clip(quanto / 0.45, 0, 1)[:, None]
+        tinta = np.asarray(tinta, float) * np.ones((len(p), 1))
+        ocra = OCRA * (1 + 0.25 * onda(p, 54, 0.7))[:, None] * np.clip(tinta.mean(1, keepdims=True) / 0.85, 0.35, 1.1)
+        c.parti["pietra"][i] = (p, f, uv, tinta * (1 - quanto) + ocra * quanto, liscio)
 
 
 def muro_tutto(c):
@@ -440,12 +406,28 @@ def tutto(prefisso, conti):
     for i, (nome, fai) in enumerate((("TorreMuro", muro_tutto), ("TorreScala", scala), ("TorreFuoco", lanterna), ("TorreTetto", tetto))):
         c = Cantiere(900 + i)
         fai(c)
+        licheni(c)
         o = c.finisci(prefisso + nome)
         conti[prefisso + nome] = sum(len(p.vertices) - 2 for p in o.data.polygons)
-    c = Cantiere(920)
-    sperone(c) if not prefisso else sperone(c, 96, 32)
-    o = c.finisci(prefisso + "TorreRoccia", 32)
-    conti[prefisso + "TorreRoccia"] = sum(len(p.vertices) - 2 for p in o.data.polygons)
+
+
+def ombre(conti):
+    """Corpi pieni un dito dentro le pietre: la stessa ombra dei blocchi, con cento triangoli."""
+    t = np.linspace(0, 2 * math.pi, 9)[:-1] + math.pi / 8
+    otto = lambda ap, z: np.stack([X + np.cos(t) * ap / math.cos(math.pi / 8), Y + np.sin(t) * ap / math.cos(math.pi / 8), np.full(8, z)], 1)
+    muro, fuoco, sopra = Cantiere(0), Cantiere(0), Cantiere(0)
+    gr.prisma(muro, otto(float(lama(PIEDE)) - 0.04, PIEDE - 1), otto(float(lama(PIANO)) - 0.04, PIANO - 0.10))
+    gr.prisma(fuoco, otto(float(lama(PIANO)) + 0.12, PIANO - 0.14), otto(float(lama(PIANO)) + 0.12, PIANO - 0.03))
+    for k in range(8):
+        d = np.array([math.cos(t[k]), math.sin(t[k])])
+        n = np.array([-d[1], d[0]])
+        giro = [np.array([X, Y]) + d * (COLONNA + a) + n * b for a, b in ((-0.12, -0.12), (0.12, -0.12), (0.12, 0.12), (-0.12, 0.12))]
+        gr.prisma(fuoco, [(*q, PIANO - 0.05) for q in giro], [(*q, PIANO + 1.70) for q in giro])
+    gr.prisma(fuoco, otto(2.09, PIANO + 1.71), otto(2.09, GRONDA - 0.12))
+    gr.prisma(sopra, otto(2.50, GRONDA - 0.05), otto(0.05, COLMO - 0.03))
+    for c, nome in ((muro, "Ombra_TorreMuro"), (fuoco, "Ombra_TorreFuoco"), (sopra, "Ombra_TorreTetto")):
+        o = c.finisci(nome)
+        conti[nome] = sum(len(p.vertices) - 2 for p in o.data.polygons)
 
 
 def costruisci():
@@ -455,6 +437,7 @@ def costruisci():
     gr.alla_buona()
     tutto("Lontano_", conti)
     gr.alla_buona(vero=True)
+    ombre(conti)
     print(json.dumps(conti), "vicino", sum(v for k, v in conti.items() if not k.startswith("Lontano")), "lontano", sum(v for k, v in conti.items() if k.startswith("Lontano")))
 
 
