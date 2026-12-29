@@ -40,6 +40,13 @@ const REBUILT := "FSR 2 qualità (67%)"
 const FULL_SIZE := Vector2i(2560, 1440)
 ## The share of each side that FSR 2 calls "Quality".
 const QUALITY_SCALE := 0.67
+## The sizes harbour_options tries besides that one.
+const SMALLER: Dictionary[String, float] = {
+	"FSR 2 al 77%": 0.77,
+	"FSR 2 al 67%": 0.67,
+	"FSR 2 al 59%": 0.59,
+	"FSR 2 al 50%": 0.5,
+}
 const POINTS := 3
 ## The worst points are as far apart as this (m), or they would be the same one.
 const APART := 9.0
@@ -54,6 +61,13 @@ const SETTLE := 6
 const FARTHEST := 8.0
 ## How far the eye of the game is from her face (m): it chooses how fine her meshes are.
 const NEW_WREN_FROM := 4.2
+## The budgets of a frame at 60 and at 30 frames a second (ms).
+const BUDGET_60 := 16.7
+const BUDGET_30 := 33.3
+## A frame this many times the median one is a jerk.
+const JERK := 2.0
+## Looking for the dearest points, the card may rest every so many places.
+const REST_EVERY := 10
 const WARM_UP := 30
 const MEASURED := 90
 const LOOKED := 15
@@ -95,6 +109,10 @@ var _folder := ""
 var _software := false
 ## The lights to look in: all of them, or only those named among the arguments.
 var _lights: Array[String] = []
+## The scene that is measured.
+var _scene := LEVEL
+## Share of the screen the 3D is drawn at when nothing else is asked.
+var _whole_scale := 1.0
 ## What is really drawn, in pixels.
 var _size := Vector2i.ZERO
 var _began := 0
@@ -316,7 +334,7 @@ func _open_level() -> void:
 	graphics.render_scale = 0
 	graphics.antialiasing = 1
 	graphics.upscaler = GraphicsSettings.Upscaler.SHARP
-	_level = (load(LEVEL) as PackedScene).instantiate()
+	_level = (load(_scene) as PackedScene).instantiate()
 	_level.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(_level)
 	_level.get_node("Overlay").visible = false
@@ -351,7 +369,10 @@ func _find_voices() -> void:
 	):
 		if lamp.get_parent() not in keepers:
 			keepers.append(lamp.get_parent())
-		if lamp.get_parent() is FinishedCorner and not lamp.shadow_enabled:
+		# Known by the corner that made them: by day the lanterns throw no shadow either, and they
+		# went by mistake among the bounced lights (E-285).
+		var corner := lamp.get_parent() as FinishedCorner
+		if corner != null and lamp in corner.get("_lamps"):
 			bounced.append([lamp, &"visible", false])
 			continue
 		local.append([lamp, &"visible", false])
@@ -448,6 +469,9 @@ func _worst_spots() -> Array[Vector4]:
 			await _go(light, at)
 			if not _sees_wren():
 				continue
+			if seen.size() % REST_EVERY == 0:
+				# Minutes of looking around without a pause bring the card to its limit.
+				await CardRest.rest(get_tree())
 			await _frames(1 if _software else 5)
 			var gpu := 0.0
 			var looked := 1 if _software else LOOKED
@@ -561,11 +585,18 @@ func _without(light: String, spot: Vector4, title: String) -> void:
 		_pictures[named] = get_viewport().get_texture().get_image()
 	for i in changes.size():
 		var change: Array = changes[i]
-		if change[0].get(change[1]) != change[2]:
+		if not is_same_value(change[0].get(change[1]), change[2]):
 			_fail("%s, il gioco ha rimesso %s" % [title, change[1]])
 		change[0].set(change[1], before[i])
 	for node: Node in _stilled[title]:
 		node.set_process(true)
+
+
+## Whether `now` is still what was set: the engine keeps 0.77 with fewer digits than it was given.
+static func is_same_value(now: Variant, asked: Variant) -> bool:
+	if now is float and asked is float:
+		return is_equal_approx(now, asked)
+	return now == asked
 
 
 ## The native picture and the one of FSR 2 of the very same instant, still and while the camera
@@ -623,6 +654,34 @@ func _gpu_ms() -> float:
 	return RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid())
 
 
+## The figures of a list of frame times (ms).
+static func stats(times: Array[float]) -> Dictionary:
+	if times.is_empty():
+		return {}
+	var ordered := times.duplicate()
+	ordered.sort()
+	var median: float = ordered[_rank(ordered.size(), 0.5)]
+	var total := 0.0
+	for one in times:
+		total += one
+	return {
+		"fotogrammi": times.size(),
+		"medio_ms": total / times.size(),
+		"p50_ms": median,
+		"p95_ms": ordered[_rank(ordered.size(), 0.95)],
+		"p99_ms": ordered[_rank(ordered.size(), 0.99)],
+		"massimo_ms": ordered[-1],
+		"oltre_16_7": times.filter(func(t: float) -> bool: return t > BUDGET_60).size(),
+		"oltre_33_3": times.filter(func(t: float) -> bool: return t > BUDGET_30).size(),
+		"scatti": times.filter(func(t: float) -> bool: return t > median * JERK).size(),
+	}
+
+
+## Nearest rank: the smallest value with at least `share` of the list at or below it.
+static func _rank(count: int, share: float) -> int:
+	return clampi(ceili(count * share) - 1, 0, count - 1)
+
+
 func _measure(light: String, spot: Vector4, title: String) -> void:
 	await CardRest.rest(get_tree())
 	await _frames(1 if _software else WARM_UP)
@@ -633,7 +692,17 @@ func _measure(light: String, spot: Vector4, title: String) -> void:
 	var playing := 0.0
 	var total := 0.0
 	var worst := 0.0
-	var last := Time.get_ticks_usec()
+	var frame_times: Array[float] = []
+	var card_times: Array[float] = []
+	var processor_times: Array[float] = []
+	# What the game works at between the start of a frame and its drawing. TIME_PROCESS would not do:
+	# the engine renews it once a second, with the worst frame of that second.
+	var turn: Array[int] = [Time.get_ticks_usec(), 0]
+	var on_drawing := func() -> void: turn[1] = Time.get_ticks_usec() - turn[0]
+	RenderingServer.frame_pre_draw.connect(on_drawing)
+	await get_tree().process_frame
+	turn[0] = Time.get_ticks_usec()
+	var last := turn[0]
 	for i in frames:
 		await get_tree().process_frame
 		var now := Time.get_ticks_usec()
@@ -641,12 +710,23 @@ func _measure(light: String, spot: Vector4, title: String) -> void:
 		last = now
 		total += spent
 		worst = maxf(worst, spent)
-		gpu += _gpu_ms()
-		drawing += RenderingServer.viewport_get_measured_render_time_cpu(screen)
-		drawing += RenderingServer.get_frame_setup_time_cpu()
-		playing += Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
+		var on_card := _gpu_ms()
+		var draws := RenderingServer.viewport_get_measured_render_time_cpu(screen)
+		draws += RenderingServer.get_frame_setup_time_cpu()
+		var plays := turn[1] / 1000.0
+		turn[0] = now
+		gpu += on_card
+		drawing += draws
+		playing += plays
+		frame_times.append(spent)
+		card_times.append(on_card)
+		processor_times.append(draws + plays)
+	RenderingServer.frame_pre_draw.disconnect(on_drawing)
+	var by_frame := stats(frame_times)
+	var by_card := stats(card_times)
+	var by_processor := stats(processor_times)
 	var viewport := get_viewport()
-	if get_tree().paused or not is_true_size(title, viewport.scaling_3d_scale):
+	if get_tree().paused or not is_true_size(title, viewport.scaling_3d_scale, _whole_scale):
 		_fail("%s, gioco in pausa o scala 3D %.2f" % [title, viewport.scaling_3d_scale])
 	var card := CardRest.now()
 	var drawn := Vector2i((Vector2(_size) * viewport.scaling_3d_scale).round())
@@ -660,6 +740,12 @@ func _measure(light: String, spot: Vector4, title: String) -> void:
 				"gpu_ms": gpu / frames,
 				"medio_ms": total / frames,
 				"peggiore_ms": worst,
+				"p99_ms": by_frame["p99_ms"],
+				"scatti": by_frame["scatti"],
+				"gpu_p99_ms": by_card["p99_ms"],
+				"gpu_massimo_ms": by_card["massimo_ms"],
+				"cpu_p99_ms": by_processor["p99_ms"],
+				"cpu_massimo_ms": by_processor["massimo_ms"],
 				"cpu_disegno_ms": drawing / frames,
 				"cpu_gioco_ms": playing / frames,
 				"memoria_mb": Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / MB,
@@ -676,19 +762,22 @@ func _measure(light: String, spot: Vector4, title: String) -> void:
 
 ## Whether a voice is drawn at the scale it should: the whole screen, but for those that try
 ## something else.
-static func is_true_size(title: String, scale: float) -> bool:
-	return is_equal_approx(scale, {REBUILT: QUALITY_SCALE, FEWER: 0.5}.get(title, 1.0))
+static func is_true_size(title: String, scale: float, whole := 1.0) -> bool:
+	var tried := {REBUILT: QUALITY_SCALE, FEWER: 0.5}
+	tried.merge(SMALLER)
+	return is_equal_approx(scale, tried.get(title, whole))
 
 
 ## The driver and what holds the pace: a run with other values is not to be set beside this one.
 func _machine() -> String:
 	var synced := DisplayServer.window_get_vsync_mode() != DisplayServer.VSYNC_DISABLED
 	return (
-		"Driver: %s. V-sync: %s. Limite di fps: %d. Scala 3D 100%% dove non è scritto altro."
+		"Driver: %s. V-sync: %s. Limite di fps: %d. Scala 3D %d%% dove non è scritto altro."
 		% [
 			" ".join(OS.get_video_adapter_driver_info()),
 			"acceso" if synced else "spento",
 			Engine.max_fps,
+			roundi(_whole_scale * 100.0),
 		]
 	)
 

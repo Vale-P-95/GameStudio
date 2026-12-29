@@ -1,0 +1,126 @@
+{
+ "id": "2026-12-29-5g-gioco",
+ "titolo": "Come si gioca adesso: alleggerimenti e FSR 2 al 67%",
+ "commit": "9a9793103",
+ "note": "PC impolverato. CPU: temperatura non registrata. Stesso giro di 5f; l'immagine è ricostruita da 1715 × 965 (QHD) e 1286 × 724 (Full HD), quindi non è a pari risoluzione con i giri di prima.",
+ "viste": [
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 18.23,
+   "memoria_mb": 3056
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 13.0,
+   "memoria_mb": 3056
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 11.88,
+   "memoria_mb": 3056
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 11.39,
+   "memoria_mb": 3056
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 20.7,
+   "memoria_mb": 3056
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 14.37,
+   "memoria_mb": 3056
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 18.66,
+   "memoria_mb": 3056
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 13.81,
+   "memoria_mb": 3056
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 13.24,
+   "memoria_mb": 2908
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 8.91,
+   "memoria_mb": 2908
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 8.17,
+   "memoria_mb": 2908
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 7.76,
+   "memoria_mb": 2908
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 14.84,
+   "memoria_mb": 2908
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 10.13,
+   "memoria_mb": 2908
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 13.47,
+   "memoria_mb": 2908
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 9.35,
+   "memoria_mb": 2908
+  }
+ ],
+ "voci": [],
+ "cammino": [],
+ "prove": true,
+ "riassunto": [
+  "Ombre in movimento con FSR 2 al 67% (commit 8c69e051d): con il sole che gira, i punti che vanno avanti e indietro sono al massimo 0,07 su mille in Full HD e in QHD, di giorno e al tramonto: ferme. Un gradino di morbidezza in meno farebbe risparmiare al tramonto 1,1 ms in QHD e 0,7 in Full HD, ma il bordo si stringe e si vede: scartato."
+ ]
+}

@@ -53,6 +53,8 @@ func test_every_options_tab_opens_and_leaving_one_closes_the_options() -> void:
 func test_left_and_right_step_through_a_picture_setting() -> void:
 	var screen: GraphicsScreen = auto_free(GraphicsScreen.new())
 	screen.settings = GraphicsSettings.new(create_temp_dir("steps").path_join("s.cfg"))
+	screen.settings.upscaler = GraphicsSettings.Upscaler.SHARP
+	screen.page = &"performance"
 	add_child(screen)
 	var before := screen.value_text(&"antialiasing")
 	screen.cycle(&"antialiasing", -1)

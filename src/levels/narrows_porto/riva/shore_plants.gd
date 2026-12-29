@@ -3,7 +3,12 @@
 class_name ShorePlants
 extends Node3D
 
+const LeafTrim := preload("res://src/levels/narrows_porto/riva/leaf_trim.gd")
 const LEVELS := 3
+## Plants lower than this (m) throw no shadow from the open sky: in its soft light it is not seen.
+const LOW := 0.7
+## Render layer of the low plants, which OpenSky leaves out of its shadow.
+const LOW_LAYER := 1 << 14
 
 ## All the plants, one mesh for each shape and level: armeria_a_l0, armeria_a_l1 and so on.
 @export var library: PackedScene
@@ -43,6 +48,8 @@ func _ready() -> void:
 			var drawn := MeshInstance3D.new()
 			drawn.mesh = mesh_of(planting.kinds[i], level)
 			drawn.transform = planting.places[i]
+			if drawn.mesh.get_aabb().size.y * drawn.basis.get_scale().y < LOW:
+				drawn.layers = LOW_LAYER
 			var reach := TideCorner.level_range(level, until)
 			drawn.visibility_range_begin = reach.x
 			drawn.visibility_range_end = reach.y
@@ -99,8 +106,10 @@ func _shade() -> void:
 
 func _triangles_of(kind: String) -> int:
 	if not _triangles.has(kind):
+		var mesh := mesh_of(kind, 0)
 		@warning_ignore("integer_division")
-		_triangles[kind] = mesh_of(kind, 0).get_faces().size() / 3
+		var now := mesh.get_faces().size() / 3
+		_triangles[kind] = mesh.get_meta(LeafTrim.DRAWN, now)
 	return _triangles[kind]
 
 

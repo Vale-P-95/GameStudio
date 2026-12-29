@@ -3,7 +3,9 @@
 ##
 ## Usage:
 ##   godot --path . --disable-vsync res://tools/godot/harbour_walk.tscn -- <folder> [WxH]
-##   [narrows_noon|narrows_dusk]
+##   [narrows_noon|narrows_dusk] [limite=30] [vsync]
+## With `limite=` the frames are held to so many a second, as the option of the game does; with
+## `vsync` they also wait for the screen, as in the game.
 ## Every route is walked twice, at her walking speed counted per frame, so that two runs draw the
 ## same pictures: the first time may pay for paints not yet ready, the second may not.
 ## She is put down frame by frame, without her physics: what is timed is the drawing.
@@ -13,11 +15,6 @@ extends "res://tools/godot/harbour_cost.gd"
 ## Metres a frame: 4.5 m/s at 60 frames a second.
 const STEP_M := 0.075
 const PASSES: Array[String] = ["primo", "secondo"]
-## The budgets of a frame at 60 and at 30 frames a second (ms).
-const BUDGET_60 := 16.7
-const BUDGET_30 := 33.3
-## A frame this many times the median one is a jerk.
-const JERK := 2.0
 const WORST_KEPT := 5
 
 var _walks: Array[Dictionary] = []
@@ -41,6 +38,11 @@ func _ready() -> void:
 		get_tree().quit(1)
 		return
 	await _open_level()
+	for arg in args:
+		if arg.begins_with("limite="):
+			Engine.max_fps = int(arg.trim_prefix("limite="))
+	if args.has("vsync"):
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
 	var routes: Dictionary = _level.data["percorsi"]
 	for light: String in _lights:
 		if _level.current_preset != light:
@@ -79,34 +81,6 @@ static func places_along(route: Dictionary, step: float) -> Array[Vector4]:
 			next += step
 		walked += way.length()
 	return places
-
-
-## The figures of a list of frame times (ms).
-static func stats(times: Array[float]) -> Dictionary:
-	if times.is_empty():
-		return {}
-	var ordered := times.duplicate()
-	ordered.sort()
-	var median: float = ordered[_rank(ordered.size(), 0.5)]
-	var total := 0.0
-	for one in times:
-		total += one
-	return {
-		"fotogrammi": times.size(),
-		"medio_ms": total / times.size(),
-		"p50_ms": median,
-		"p95_ms": ordered[_rank(ordered.size(), 0.95)],
-		"p99_ms": ordered[_rank(ordered.size(), 0.99)],
-		"massimo_ms": ordered[-1],
-		"oltre_16_7": times.filter(func(t: float) -> bool: return t > BUDGET_60).size(),
-		"oltre_33_3": times.filter(func(t: float) -> bool: return t > BUDGET_30).size(),
-		"scatti": times.filter(func(t: float) -> bool: return t > median * JERK).size(),
-	}
-
-
-## Nearest rank: the smallest value with at least `share` of the list at or below it.
-static func _rank(count: int, share: float) -> int:
-	return clampi(ceili(count * share) - 1, 0, count - 1)
 
 
 func _walk(light: String, title: String, turn: String, places: Array[Vector4]) -> void:

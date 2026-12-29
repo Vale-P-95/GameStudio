@@ -1,11 +1,32 @@
-## Picture options. Each line changes on press and is seen at once; the values
-## are saved on close.
+## Picture options, on two pages: the screen, and what weighs on the graphics card.
+## Each line changes on press and is seen at once; the values are saved on close.
 class_name GraphicsScreen
 extends CanvasLayer
 
 ## Emitted when the player closes the screen.
 signal closed
 
+## The lines of each page, by the id of its tab in OptionsHub.
+const PAGES: Dictionary[StringName, Dictionary] = {
+	&"video":
+	{
+		&"fullscreen": "UI.GRAPHICS.FULLSCREEN",
+		&"window_size": "UI.GRAPHICS.WINDOW",
+		&"vsync": "UI.GRAPHICS.VSYNC",
+	},
+	&"performance":
+	{
+		&"auto": "UI.GRAPHICS.AUTO",
+		&"render_scale": "UI.GRAPHICS.SCALE",
+		&"upscaler": "UI.GRAPHICS.UPSCALER",
+		&"antialiasing": "UI.GRAPHICS.AA",
+		&"quality": "UI.GRAPHICS.QUALITY",
+		&"max_fps": "UI.GRAPHICS.FPS",
+	},
+}
+
+## Which of PAGES it shows.
+var page: StringName = &"video"
 ## Injected in tests; GameSession's when left empty.
 var settings: GraphicsSettings
 ## Set by OptionsHub when the screen is one of its tabs.
@@ -20,25 +41,15 @@ func _ready() -> void:
 	layer = 20
 	if settings == null:
 		settings = GameSession.graphics
-	var body := OptionsPage.build(self, &"video", "UI.GRAPHICS.TITLE", hub)
-	var lines: Dictionary[StringName, String] = {
-		&"fullscreen": "UI.GRAPHICS.FULLSCREEN",
-		&"window_size": "UI.GRAPHICS.WINDOW",
-		&"auto": "UI.GRAPHICS.AUTO",
-		&"quality": "UI.GRAPHICS.QUALITY",
-		&"render_scale": "UI.GRAPHICS.SCALE",
-		&"upscaler": "UI.GRAPHICS.UPSCALER",
-		&"antialiasing": "UI.GRAPHICS.AA",
-		&"vsync": "UI.GRAPHICS.VSYNC",
-		&"max_fps": "UI.GRAPHICS.FPS",
-	}
-	for key in lines:
-		_rows[key] = MenuSheet.row(body, lines[key], cycle.bind(key))
+	var title := "UI.GRAPHICS.TITLE" if page == &"video" else "UI.OPTIONS.PERFORMANCE"
+	var body := OptionsPage.build(self, page, title, hub)
+	for key: StringName in PAGES[page]:
+		_rows[key] = MenuSheet.row(body, PAGES[page][key], cycle.bind(key))
 	OptionsPage.footer(body, close, hub)
 	_refresh()
 	_was_paused = get_tree().paused
 	get_tree().paused = true
-	_rows[&"fullscreen"].grab_focus.call_deferred()
+	(_rows.values()[0] as Button).grab_focus.call_deferred()
 
 
 func _input(event: InputEvent) -> void:
@@ -131,6 +142,10 @@ func _values(key: StringName) -> Array:
 func _refresh() -> void:
 	for key in _rows:
 		_rows[key].text = str(_values(key)[int(settings.get(key))])
+	if page != &"performance":
+		return
+	if settings.upscaler == GraphicsSettings.Upscaler.TEMPORAL:
+		_rows[&"antialiasing"].text = tr("UI.GRAPHICS.AA_TEMPORAL")
 	if settings.auto and settings.automatic != null:
 		var qualities := _values(&"quality")
 		_rows[&"quality"].text = "Auto · %s" % qualities[settings.effective_quality()]

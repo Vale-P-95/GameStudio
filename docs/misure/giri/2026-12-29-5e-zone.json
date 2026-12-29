@@ -1,0 +1,499 @@
+{
+ "id": "2026-12-29-5e-zone",
+ "titolo": "Orti, corderia e vedetta",
+ "commit": "9a9793103",
+ "note": "PC impolverato. CPU: temperatura non registrata. Un primo giro fermato a 88,2 °C: 5 minuti senza pause per un errore della prova (E-282), dati scartati.",
+ "viste": [
+  {
+   "vista": "x32.0_y23.0_z-53.6_verso251",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 14.98,
+   "memoria_mb": 3459
+  },
+  {
+   "vista": "x36.0_y19.0_z-45.0_verso281",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 14.46,
+   "memoria_mb": 3459
+  },
+  {
+   "vista": "x6.9_y17.0_z-34.5_verso0",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 15.07,
+   "memoria_mb": 3459
+  },
+  {
+   "vista": "x-21.5_y23.3_z-48.5_verso63",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 21.85,
+   "memoria_mb": 3459
+  },
+  {
+   "vista": "x32.0_y23.0_z-53.6_verso251",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 18.58,
+   "memoria_mb": 3459
+  },
+  {
+   "vista": "x36.0_y19.0_z-45.0_verso281",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 16.73,
+   "memoria_mb": 3459
+  },
+  {
+   "vista": "x6.9_y17.0_z-34.5_verso0",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 17.04,
+   "memoria_mb": 3459
+  },
+  {
+   "vista": "x-21.5_y23.3_z-48.5_verso63",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 25.93,
+   "memoria_mb": 3459
+  },
+  {
+   "vista": "x32.0_y23.0_z-53.6_verso251",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 10.31,
+   "memoria_mb": 3311
+  },
+  {
+   "vista": "x36.0_y19.0_z-45.0_verso281",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 9.93,
+   "memoria_mb": 3311
+  },
+  {
+   "vista": "x6.9_y17.0_z-34.5_verso0",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 10.82,
+   "memoria_mb": 3311
+  },
+  {
+   "vista": "x-21.5_y23.3_z-48.5_verso63",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 14.89,
+   "memoria_mb": 3311
+  },
+  {
+   "vista": "x32.0_y23.0_z-53.6_verso251",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 12.8,
+   "memoria_mb": 3317
+  },
+  {
+   "vista": "x36.0_y19.0_z-45.0_verso281",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 11.27,
+   "memoria_mb": 3317
+  },
+  {
+   "vista": "x6.9_y17.0_z-34.5_verso0",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 11.79,
+   "memoria_mb": 3317
+  },
+  {
+   "vista": "x-21.5_y23.3_z-48.5_verso63",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 17.41,
+   "memoria_mb": 3317
+  }
+ ],
+ "voci": [
+  {
+   "vista": "x32.0_y23.0_z-53.6_verso251",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "orti",
+   "risparmio_ms": 0.88
+  },
+  {
+   "vista": "x32.0_y23.0_z-53.6_verso251",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "corderia",
+   "risparmio_ms": 0.02
+  },
+  {
+   "vista": "x32.0_y23.0_z-53.6_verso251",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "vedetta",
+   "risparmio_ms": 0.02
+  },
+  {
+   "vista": "x36.0_y19.0_z-45.0_verso281",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "orti",
+   "risparmio_ms": 1.76
+  },
+  {
+   "vista": "x36.0_y19.0_z-45.0_verso281",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "corderia",
+   "risparmio_ms": -0.01
+  },
+  {
+   "vista": "x36.0_y19.0_z-45.0_verso281",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "vedetta",
+   "risparmio_ms": 0.01
+  },
+  {
+   "vista": "x6.9_y17.0_z-34.5_verso0",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "orti",
+   "risparmio_ms": -0.03
+  },
+  {
+   "vista": "x6.9_y17.0_z-34.5_verso0",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "corderia",
+   "risparmio_ms": 0.33
+  },
+  {
+   "vista": "x6.9_y17.0_z-34.5_verso0",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "vedetta",
+   "risparmio_ms": -0.05
+  },
+  {
+   "vista": "x-21.5_y23.3_z-48.5_verso63",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "orti",
+   "risparmio_ms": -0.01
+  },
+  {
+   "vista": "x-21.5_y23.3_z-48.5_verso63",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "corderia",
+   "risparmio_ms": -0.05
+  },
+  {
+   "vista": "x-21.5_y23.3_z-48.5_verso63",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "vedetta",
+   "risparmio_ms": 0.82
+  },
+  {
+   "vista": "x32.0_y23.0_z-53.6_verso251",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "orti",
+   "risparmio_ms": 1.2
+  },
+  {
+   "vista": "x32.0_y23.0_z-53.6_verso251",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "corderia",
+   "risparmio_ms": 0.02
+  },
+  {
+   "vista": "x32.0_y23.0_z-53.6_verso251",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "vedetta",
+   "risparmio_ms": 0.06
+  },
+  {
+   "vista": "x36.0_y19.0_z-45.0_verso281",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "orti",
+   "risparmio_ms": 2.2
+  },
+  {
+   "vista": "x36.0_y19.0_z-45.0_verso281",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "corderia",
+   "risparmio_ms": -0.01
+  },
+  {
+   "vista": "x36.0_y19.0_z-45.0_verso281",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "vedetta",
+   "risparmio_ms": 0.01
+  },
+  {
+   "vista": "x6.9_y17.0_z-34.5_verso0",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "orti",
+   "risparmio_ms": 0.01
+  },
+  {
+   "vista": "x6.9_y17.0_z-34.5_verso0",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "corderia",
+   "risparmio_ms": 0.31
+  },
+  {
+   "vista": "x6.9_y17.0_z-34.5_verso0",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "vedetta",
+   "risparmio_ms": 0.01
+  },
+  {
+   "vista": "x-21.5_y23.3_z-48.5_verso63",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "orti",
+   "risparmio_ms": -0.06
+  },
+  {
+   "vista": "x-21.5_y23.3_z-48.5_verso63",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "corderia",
+   "risparmio_ms": -0.05
+  },
+  {
+   "vista": "x-21.5_y23.3_z-48.5_verso63",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "vedetta",
+   "risparmio_ms": 0.93
+  },
+  {
+   "vista": "x32.0_y23.0_z-53.6_verso251",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "orti",
+   "risparmio_ms": 0.68
+  },
+  {
+   "vista": "x32.0_y23.0_z-53.6_verso251",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "corderia",
+   "risparmio_ms": 0.01
+  },
+  {
+   "vista": "x32.0_y23.0_z-53.6_verso251",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "vedetta",
+   "risparmio_ms": 0.01
+  },
+  {
+   "vista": "x36.0_y19.0_z-45.0_verso281",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "orti",
+   "risparmio_ms": 1.39
+  },
+  {
+   "vista": "x36.0_y19.0_z-45.0_verso281",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "corderia",
+   "risparmio_ms": 0.04
+  },
+  {
+   "vista": "x36.0_y19.0_z-45.0_verso281",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "vedetta",
+   "risparmio_ms": 0.04
+  },
+  {
+   "vista": "x6.9_y17.0_z-34.5_verso0",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "orti",
+   "risparmio_ms": 0.01
+  },
+  {
+   "vista": "x6.9_y17.0_z-34.5_verso0",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "corderia",
+   "risparmio_ms": 0.38
+  },
+  {
+   "vista": "x6.9_y17.0_z-34.5_verso0",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "vedetta",
+   "risparmio_ms": 0.05
+  },
+  {
+   "vista": "x-21.5_y23.3_z-48.5_verso63",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "orti",
+   "risparmio_ms": -0.05
+  },
+  {
+   "vista": "x-21.5_y23.3_z-48.5_verso63",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "corderia",
+   "risparmio_ms": -0.04
+  },
+  {
+   "vista": "x-21.5_y23.3_z-48.5_verso63",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "vedetta",
+   "risparmio_ms": 0.6
+  },
+  {
+   "vista": "x32.0_y23.0_z-53.6_verso251",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "orti",
+   "risparmio_ms": 0.92
+  },
+  {
+   "vista": "x32.0_y23.0_z-53.6_verso251",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "corderia",
+   "risparmio_ms": -0.02
+  },
+  {
+   "vista": "x32.0_y23.0_z-53.6_verso251",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "vedetta",
+   "risparmio_ms": -0.06
+  },
+  {
+   "vista": "x36.0_y19.0_z-45.0_verso281",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "orti",
+   "risparmio_ms": 1.63
+  },
+  {
+   "vista": "x36.0_y19.0_z-45.0_verso281",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "corderia",
+   "risparmio_ms": -0.03
+  },
+  {
+   "vista": "x36.0_y19.0_z-45.0_verso281",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "vedetta",
+   "risparmio_ms": 0.01
+  },
+  {
+   "vista": "x6.9_y17.0_z-34.5_verso0",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "orti",
+   "risparmio_ms": -0.02
+  },
+  {
+   "vista": "x6.9_y17.0_z-34.5_verso0",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "corderia",
+   "risparmio_ms": 0.25
+  },
+  {
+   "vista": "x6.9_y17.0_z-34.5_verso0",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "vedetta",
+   "risparmio_ms": 0.07
+  },
+  {
+   "vista": "x-21.5_y23.3_z-48.5_verso63",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "orti",
+   "risparmio_ms": 0.01
+  },
+  {
+   "vista": "x-21.5_y23.3_z-48.5_verso63",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "corderia",
+   "risparmio_ms": -0.01
+  },
+  {
+   "vista": "x-21.5_y23.3_z-48.5_verso63",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "vedetta",
+   "risparmio_ms": 0.71
+  }
+ ],
+ "cammino": [],
+ "gradi_max": 81.2,
+ "mhz_min": 1815.0,
+ "prove": true,
+ "sensori": {
+  "gpu_gradi": {
+   "media": 75.7,
+   "max": 81.0
+  },
+  "gpu_uso": {
+   "media": 91.2,
+   "max": 100.0
+  },
+  "gpu_watt": {
+   "media": 115.4,
+   "max": 126.7
+  },
+  "gpu_mhz": {
+   "media": 1851.2,
+   "max": 1905.0
+  },
+  "gpu_memoria_mb": {
+   "media": 4573.6,
+   "max": 4625.0
+  },
+  "cpu_uso": {
+   "media": 9.4,
+   "max": 18.4
+  },
+  "cpu_mhz": {
+   "media": 4255.9,
+   "max": 4291.9
+  },
+  "ram_mb": {
+   "media": 10475.5,
+   "max": 10647.3
+  }
+ },
+ "riassunto": [
+  "Memoria video di ciascuna: orti 92,6 MB, corderia 32,0 MB, vedetta 231,7 MB."
+ ]
+}

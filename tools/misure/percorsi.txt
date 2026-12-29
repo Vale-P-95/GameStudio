@@ -5,6 +5,7 @@
 /docs/.gdignore
 /tools/.gdignore
 /tools/godot/
+/tools/misure/
 /src/
 /addons/
 /audio/
