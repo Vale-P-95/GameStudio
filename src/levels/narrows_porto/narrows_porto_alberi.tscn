@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://src/levels/narrows_porto/narrows_porto.tscn" id="1_porto"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/riva/trial_trees.gd" id="2_trees"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_riva/alberi_porto.glb" id="3_library"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/riva/harbour_trial_trees.tres" id="4_places"]
+
+[node name="NarrowsPorto" instance=ExtResource("1_porto")]
+
+[node name="TrialTrees" type="Node3D" parent="."]
+script = ExtResource("2_trees")
+trunk_radius = Dictionary[String, float]({
+"corbezzolo": 0.32,
+"gomena": 0.5,
+"leccio": 0.4
+})
+library = ExtResource("3_library")
+planting = ExtResource("4_places")
+until = PackedFloat32Array(14, 45, 700)

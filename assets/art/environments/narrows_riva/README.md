@@ -6,6 +6,7 @@
   Dove crescono lo dice `src/levels/narrows_porto/riva/tide_corner_plants.tres`; le mette in scena `shore_plants.gd`.
 - `piante_rupe.glb`: festuca, ginestrone ed erica in tre forme, pino marittimo quasi dritto in quattro (da 5 a 9,6 m), tre livelli.
   I pini vanno in un `ShorePlants` a parte, con distanze 9, 60 e 600 m; le piante basse con 8, 26 e 140.
+- `alberi_porto.glb`: corbezzolo (5 m), leccio (7 m) e Hawserwood (8 m), tre livelli. Sono in prova accanto ai pini, solo in `narrows_porto_alberi.tscn`; posti in `harbour_trial_trees.tres`, scritti da `semina_alberi.py`. Foglie in `chiome_alberi_*`, shader `chioma_*.gdshader` (contenuto comune `chiome_alberi.gdshaderinc`; quelli `_l` sono da lontano).
 - `ortaggi.glb`: cavoli, cavolo marino, porri, cipolle, fave e alghe del mucchio, tre forme e tre livelli, da `ortaggi.py`; foglie in `foglie_orto_*` (11 MB), da `foglie_orto.py`.
 - `foglie_porto.gdshader` per le piante basse e `chiome_porto.gdshader` per i pini: stesso contenuto (`foglie_porto.gdshaderinc`), bordi diversi.
 - `rocce_rupe.glb`: un lastrone che esce dalla sabbia, due letti di ciottoli e due di pietrame, tre livelli. Li mette in scena sempre `shore_plants.gd`, con le sue distanze.
@@ -31,6 +32,9 @@ python -I massi_scansione.py SCANSIONI TEXTURE affiora
 python piante_rupe.py assets/art/environments/narrows_riva/piante_rupe.glb
 python rocce_rupe.py SCANSIONI assets/art/environments/narrows_riva/rocce_rupe.glb
 python piante_muro.py assets/art/environments/narrows_riva/piante_muro.glb
+python foglie_alberi.py SCANSIONI/tex TEXTURE
+python alberi_porto.py TEXTURE/chiome_alberi_colore.webp assets/art/environments/narrows_riva/alberi_porto.glb
+python semina_alberi.py
 python angolo_marea.py SCANSIONI assets/art/environments/narrows_riva/angolo_marea.glb src/levels/narrows_porto/riva/tide_corner_plants.tres
 python posa_porto.py src/levels/narrows_porto/data/porto_grigio.json assets/art/environments/narrows_riva \
     assets/art/environments/narrows_riva src/levels/narrows_porto/riva
@@ -54,6 +58,8 @@ Le scansioni sono tutte di Poly Haven, licenza CC0. Nessun credito e nessuna imm
 | zolla, terra del sentiero | 2K | [withered_grass](https://polyhaven.com/a/withered_grass), [rocky_trail](https://polyhaven.com/a/rocky_trail) | 21 MB |
 | corteccia dei pini | 2K | [pine_bark](https://polyhaven.com/a/pine_bark) | 11 MB |
 | foglie, fiori, aghi e muschio di tutte le piante | 2K | disegnati da `foglie_porto.py` guardando foto vere | 11 MB |
+| foglie dei tre alberi in prova | 4096 × 2048 | disegnate da `foglie_alberi.py` guardando la tavola e foto vere | 21 MB |
+| cortecce di leccio, corbezzolo, Hawserwood | 2K | [japanese_camphor_bark](https://polyhaven.com/a/japanese_camphor_bark), [bark_willow_02](https://polyhaven.com/a/bark_willow_02), [chinese_cedar_bark](https://polyhaven.com/a/chinese_cedar_bark) | 33 MB |
 | macchie (rumore condiviso) | 1K | fatte dallo script | 1 MB |
 
-Totale 172 MB (108 prima di piante e rupe, 226 con le due rupi scansionate, tolte quando la rupe è diventata una parete sola), una volta sola per tutta la riva. Il muro usa in più la `pietra` del porto, già caricata.
+Senza i tre alberi in prova (54 MB in più, solo nella loro scena): totale 172 MB (108 prima di piante e rupe, 226 con le due rupi scansionate, tolte quando la rupe è diventata una parete sola), una volta sola per tutta la riva. Il muro usa in più la `pietra` del porto, già caricata.

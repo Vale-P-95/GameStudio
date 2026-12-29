@@ -28,7 +28,7 @@ func test_every_plant_has_all_its_levels() -> void:
 
 
 func test_cliff_and_rocks_have_all_their_levels() -> void:
-	for path in ["piante_rupe", "rocce_rupe"]:
+	for path in ["piante_rupe", "rocce_rupe", "alberi_porto"]:
 		var names := _library_names("res://assets/art/environments/narrows_riva/%s.glb" % path)
 		assert_int(names.size()).is_greater(0)
 		for found in names:
@@ -42,3 +42,24 @@ func test_no_gap_between_levels() -> void:
 		var near := TideCorner.level_range(level, until)
 		var far := TideCorner.level_range(level + 1, until)
 		assert_float(near.y).is_greater(far.x)
+
+
+func test_trial_trees_have_mesh_and_material_at_every_level() -> void:
+	var names := _library_names("res://assets/art/environments/narrows_riva/alberi_porto.glb")
+	var planting := (
+		load("res://src/levels/narrows_porto/riva/harbour_trial_trees.tres") as ShorePlanting
+	)
+	assert_int(planting.places.size()).is_equal(planting.kinds.size())
+	for kind in planting.kinds:
+		for level in ShorePlants.LEVELS:
+			assert_array(names).contains(["%s_l%d" % [kind, level]])
+	for worn: String in [
+		"chioma_porto",
+		"chioma_porto_l",
+		"chioma_gomena",
+		"chioma_gomena_l",
+		"corteccia_leccio",
+		"corteccia_corbezzolo",
+		"corteccia_gomena",
+	]:
+		assert_object(load(TideCorner.MATERIALS % worn)).is_instanceof(Material)
