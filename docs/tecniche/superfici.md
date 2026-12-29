@@ -282,3 +282,23 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** adattata.
 - **Come funziona:** Filo chiaro dipinto sugli spigoli.
 - **Esito:** Si vede poco: la libreria dipinge già cavità e creste.
+
+### Schegge e gradini consumati nel generatore
+- **Che cosa fa:** Stacca angoli e tratti di spigolo dalle pietre e incava le pedate dove si mette il piede.
+- **Stato:** in prova. Solo un angolo campione, non montata nel porto.
+- **Dove sta:** [modulo e angolo campione](../../tools/blender/bordi_vissuti/rompi.py).
+- **Costo:** stessi triangoli e nessuna texture in più; con la griglia più fitta sulle pietre rotte, triangoli +76% sull'angolo campione. Millisecondi non misurati.
+- **Fonte:** inventata.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/bordi-vissuti-2026-12-29.jpg)
+- **Come funziona:** sposta a 45 gradi i punti già esistenti di ogni blocco prima di posarlo, e li scurisce appena. Il danno c'è solo dove ha un motivo: spigoli di casa fra ginocchio e petto, ciglio della banchina, parte bassa dei muri, centro dei gradini.
+- **Esito:** si vede sugli spigoli di casa da vicino; poco sui gradini e quasi nulla da lontano, perché le pietre del porto sono già tonde e irregolari.
+
+### Crepe, pietre mancanti e intonaco caduto con un motivo
+- **Che cosa fa:** Rovina un edificio e un muretto: crepa, pietre uscite dal muro e rimaste ai piedi o in acqua, intonaco a chiazze, ardesie volate via.
+- **Stato:** in prova. Solo un angolo campione, non montata nel porto.
+- **Dove sta:** [scena prima e dopo](../../tools/blender/bordi_vissuti/rovina.py).
+- **Costo:** triangoli da 63.076 a 92.496 (+47%) sull'angolo campione, nessun materiale né texture in più. Millisecondi non misurati.
+- **Fonte:** inventata.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/porto-rovinato-2026-12-29.jpg)
+- **Come funziona:** ogni danno è un dato con posizione e motivo (cime sul muretto, sale alla base, cedimento dal lato del mare, vento sul tetto). I pezzi caduti sono quelli tolti dal loro posto; la griglia si infittisce solo sulle pietre attraversate dalla crepa.
+- **Esito:** si legge bene anche a distanza di gioco, molto più delle sole schegge sugli spigoli.
