@@ -6,7 +6,7 @@ extends Node3D
 
 signal blown
 
-const BLAST := preload("res://audio/sfx/sfx_narrows_alarm_horn_01.wav")
+const BLAST := "res://audio/sfx/sfx_narrows_alarm_horn_01.wav"
 const PROMPT := "UI.HUD.BLOW_HORN"
 
 ## Where she stands to blow, from the bell of the horn (m), and how near she has to be.
@@ -22,7 +22,7 @@ var _station: Station
 
 func _ready() -> void:
 	_voice = AudioStreamPlayer3D.new()
-	_voice.stream = BLAST
+	_voice.stream = load(BLAST)
 	_voice.bus = &"SFX"
 	_voice.volume_db = level
 	_voice.unit_size = carries
