@@ -724,3 +724,11 @@ def scatola(can, x0, x1, y0, y1, z0, z1):
     p = np.array([(x, y, z) for z in (z0, z1) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))], float)
     f = [[3, 2, 1, 0], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]]
     can.aggiungi("ombra", p, f, np.zeros((6, 4, 2)), (1, 1, 1), False)
+
+
+# ---------------------------------------------------------------- i pochi danni del porto, ognuno con un motivo
+
+import danni  # noqa: E402
+
+Cantiere.finisci = danni.avvolgi_finisci(Cantiere.finisci, blocco)
+blocco = danni.avvolgi(blocco)

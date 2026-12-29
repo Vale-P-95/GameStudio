@@ -11,44 +11,20 @@
 ## The two voices of the pines only say where their cost lies: both change the picture.
 ## For each view it writes the picture of each change beside the one without it, of the very same
 ## instant, and counts the points that differ; "controllo" is how many differ with no change at all.
-## Look at them before believing a saving. The fire that stands still does not show in a still
-## picture: it has to be judged moving.
+## Look at them before believing a saving. With `insieme` every view is only measured whole.
 extends "res://tools/godot/harbour_cost.gd"
 
 const CULLING := "occlusion culling"
-const FAR_SHADOWS := "ombre del sole oltre 90 m"
-const MOVING_FIRE := "ombra del focolare in movimento"
-const FULL_FILTER := "filtro delle ombre pieno"
 const FULL_PLANT_SHADOWS := "ombre intere delle piante basse"
 const PINE_SHADOWS := "ombre dei pini"
 const SOFT_PINES := "bordi sfumati dei pini"
 const PINE_MATERIAL := "foglie_alte"
 const LOW_LEAVES := "res://assets/art/environments/narrows_riva/foglie_porto.gdshader"
-const NEAR_REACH := 90.0
 ## Places nearer than this (m) are the same one.
 const SAME := 2.0
 
 var _seen: Array[Dictionary] = []
 var _made: Dictionary = {}
-
-
-## The filter of the shadows is not a property of anything: this makes it one.
-class Filter:
-	var level: Node
-	var lower := false:
-		set(value):
-			lower = value
-			if not value:
-				level.call(&"_filter_shadows")
-				return
-			var dusk: bool = level.get_node("OpenSky").visible
-			RenderingServer.directional_soft_shadow_filter_set_quality(
-				(
-					RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
-					if dusk
-					else RenderingServer.SHADOW_QUALITY_SOFT_HIGH
-				)
-			)
 
 
 func _open_level() -> void:
@@ -67,14 +43,6 @@ func _open_level() -> void:
 
 func _find_voices() -> void:
 	_say(CULLING, [[get_viewport(), &"use_occlusion_culling", false]])
-	_say(FAR_SHADOWS, [[_level.sun, &"directional_shadow_max_distance", NEAR_REACH]])
-	var fires: Array = []
-	for fire in _level.find_children("*", "RoomFire", true, false):
-		fires.append([fire, &"sway", 0.0])
-	_say(MOVING_FIRE, fires)
-	var filter := Filter.new()
-	filter.level = _level
-	_say(FULL_FILTER, [[filter, &"lower", true]])
 	var plants: ShorePlants = _level.get_node("HarbourShore/Plants")
 	_say(FULL_PLANT_SHADOWS, [[plants, &"lightened", false]])
 	_say_pines()

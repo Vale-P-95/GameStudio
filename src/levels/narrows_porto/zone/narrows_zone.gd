@@ -7,6 +7,9 @@ extends NarrowsPorto
 
 const ZONES := "res://src/levels/narrows_porto/data/zone_grigio.json"
 
+## Only bodies stop there: neither the camera nor her hands on a ledge ask this layer.
+const BODY_LAYER := 1 << 2
+
 const LANTERN_COLOR := Color(1.0, 0.72, 0.42)
 const LANTERN_REACH := 11.0
 ## Between the rungs of a ladder (m).
@@ -46,6 +49,10 @@ func _ready() -> void:
 		gates.append(gate)
 	for spec: Dictionary in data["scale_a_pioli"]:
 		_stand_ladder(spec)
+	for spec: Dictionary in data["pareti"]:
+		_mark_wall(spec)
+	for spec: Dictionary in data["argini"]:
+		_bar_way(spec)
 	for lamp: Array in data["lumi"]:
 		_hang_lantern(point_of(lamp))
 	if not with_player:
@@ -102,6 +109,45 @@ func _hang_lantern(at: Vector3) -> void:
 	lantern.omni_range = LANTERN_REACH
 	lantern.omni_attenuation = 1.2
 	add_child(lantern)
+
+
+## Keeps her off the roofs, where the finished model will have something to see.
+func _bar_way(spec: Dictionary) -> void:
+	var bounds := _bounds_of(spec)
+	var box := BoxShape3D.new()
+	box.size = bounds.size
+	var shape := CollisionShape3D.new()
+	shape.shape = box
+	var bar := StaticBody3D.new()
+	bar.name = spec["nome"]
+	bar.position = bounds.get_center()
+	bar.collision_layer = BODY_LAYER
+	bar.collision_mask = 0
+	bar.add_child(shape)
+	add_child(bar)
+
+
+## A stretch of wall with holds, in a body of its own: only there she climbs.
+func _mark_wall(spec: Dictionary) -> void:
+	var bounds := _bounds_of(spec)
+	var wall := StaticBody3D.new()
+	wall.name = spec["nome"]
+	wall.position = bounds.get_center()
+	wall.collision_layer = WORLD_LAYER
+	wall.collision_mask = 0
+	wall.add_to_group(TraversalProbe.CLIMBABLE_GROUP)
+	var box := BoxShape3D.new()
+	box.size = bounds.size
+	var shape := CollisionShape3D.new()
+	shape.shape = box
+	wall.add_child(shape)
+	var drawn_box := BoxMesh.new()
+	drawn_box.size = bounds.size
+	drawn_box.material = _surface("appiglio")
+	var drawn := MeshInstance3D.new()
+	drawn.mesh = drawn_box
+	wall.add_child(drawn)
+	add_child(wall)
 
 
 ## A ladder to climb; one that hangs from a hatch comes down when that is opened.
