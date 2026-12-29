@@ -4,7 +4,7 @@ documento: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9
 adesso:
   fase: 0
   voce: R-030
-  testo: "Aggiornato il 29/12 alle 16:00. Nel porto di prova sono finiti [[torre|torre con la scala a giro]], [[barche|barche]], [[cengia|cengia con il varco]] e [[protezioni|protezioni dei tetti]]. Consegnate le [[orti|tavole di orti, corderia e vedetta]]: orti approvati, vedetta da rifare con gradini di pietra. Di Wren hai approvato [[mosse-nuove|colpo pesante, salto lungo, discesa e Wren fermo]]; le pose dello scavalco si rifanno partendo dallo studio delle gambe. Sul tuo PC, in QHD, il porto è passato da 26-55 a 33-67 fotogrammi: di giorno tre viste su quattro stanno intorno ai 60, al tramonto non ancora. Prima di altre ottimizzazioni si finiscono letture, ricerche e video, poi ti proponiamo un piano. Spesi finora circa 418 crediti, saldo 270,92."
+  testo: "Aggiornato il 29/12 alle 16:20. Nel porto di prova sono finiti [[torre|torre con la scala a giro]], [[barche|barche]], [[cengia|cengia con il varco]] e [[protezioni|protezioni dei tetti]]. Consegnate le [[orti|tavole di orti, corderia e vedetta]]: orti approvati, vedetta da rifare con gradini di pietra. Di Wren hai approvato [[mosse-nuove|colpo pesante, salto lungo, discesa e Wren fermo]]; approvate anche le pose dello scavalco: si corregge il ginocchio della quarta, poi si anima. Sul tuo PC, in QHD, il porto è passato da 26-55 a 33-67 fotogrammi: di giorno tre viste su quattro stanno intorno ai 60, al tramonto non ancora. Prima di altre ottimizzazioni si finiscono letture, ricerche e video, poi ti proponiamo un piano. Spesi finora circa 418 crediti, saldo 270,92."
 
 fasi:
   - nome: Stile e concept
@@ -128,13 +128,14 @@ fasi:
       titolo: Animazioni
       passi:
         - {testo: "Metodo approvato: movimenti veri catturati, rifiniti a mano in Blender", stato: fatto}
+        - {testo: "Regola: ogni animazione parte da video veri dello stesso movimento", stato: fatto}
         - {testo: "Camminata, corsa, salto e capriola accettate come base", stato: fatto, tavole: mosse}
         - {testo: "Video delle sei mosse sul tuo PC, visto e giudicato", stato: fatto, tavole: mosse}
         - {testo: "Corsa corretta, ombra sul viso e collo risolti; mani per il momento", stato: fatto, tavole: mosse-nuove}
         - {testo: "Colpo pesante rifatto dalla scherma storica, approvato come base", stato: fatto, tavole: mosse-nuove}
         - {testo: "Salto lungo e discesa dall'alto, approvati", stato: fatto, tavole: mosse-nuove}
         - {testo: "Wren fermo: respira, sposta il peso, ogni tanto un gesto", stato: fatto, tavole: mosse-nuove}
-        - {testo: "Scavalco: pose da rifare, prima studio delle gambe e video veri accanto", stato: in corso}
+        - {testo: "Scavalco: pose approvate, si corregge il ginocchio della quarta e poi si anima", stato: in corso}
         - "Poi appiglio e arrampicata insieme, infine scala a pioli"
         - {testo: "Capriola e busto nella corsa corretti prima dei filmati", stato: fatto, tavole: mosse}
         - Partenze, arresti, giri e passi di lato
