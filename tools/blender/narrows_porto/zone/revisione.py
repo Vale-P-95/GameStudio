@@ -202,29 +202,7 @@ def _spigolo(i, r, q):
 
 
 def spiaggia(z):
-    """4, 6, 7 e 16: barche dove servono, prima arrampicata sugli anelli d'ormeggio."""
-    z.pezzi[:] = [p for p in z.pezzi if p["nome"] not in ("barca a vela", "albero", "barca a remi")]
-    # in secca sotto il gancio, stiva aperta: la cesta scende dentro
-    x0, x1, y0, y1 = 4.6, 11.4, -4.2, -2.0
-    z.scatola("barca a vela", x0 + 0.9, x1 - 0.6, y0 + 0.15, y1 - 0.15, 0.35, 0.5, "legno")
-    for a, b in ((y0, y0 + 0.15), (y1 - 0.15, y1)):
-        z.scatola("barca a vela", x0 + 0.9, x1 - 0.6, a, b, 0.35, 1.7, "legno")
-    z.solido("barca a vela", [(x0, -3.1, 1.95), (x0 + 0.5, -3.1, 0.35)] + [(x0 + 0.95, y, q) for y in (y0, y1) for q in (0.35, 1.7)], "legno")
-    z.scatola("barca a vela", x1 - 0.6, x1, y0 + 0.2, y1 - 0.2, 0.35, 1.8, "legno")
-    z.scatola("barca a vela", x1 - 1.9, x1 - 0.6, y0 + 0.15, y1 - 0.15, 1.45, 1.6, "legno")
-    z.scatola("albero", 10.1, 10.28, -3.19, -3.01, 0.5, 6.4, "legno")
-    for x in (6.6, 9.8):  # puntelli e chiglia
-        for y, d in ((y0, -0.35), (y1, 0.35)):
-            z.cilindro("puntello", (x, y + d, 0), (x, y, 1.2), 0.07, 0.07, "legno", 6)
-        z.scatola("trave sotto la chiglia", x - 0.12, x + 0.12, y0 + 0.4, y1 - 0.4, 0, 0.35, "legno")
-
-    # la barca a remi sulle guide dello scivolo, pronta a scendere (pendenza 1 su 4)
-    def sullo_scivolo(y):
-        return BANCHINA - (4 - y) * 0.25
-    z.solido("barca a remi", [(x, y, sullo_scivolo(y) + h) for x, y, h in ((33.1, 1.6, 0.12), (33.9, 1.6, 0.12), (33.1, -1.4, 0.12), (33.9, -1.4, 0.12), (32.75, 1.8, 0.72),
-                                                                          (34.25, 1.8, 0.72), (32.75, -1.2, 0.72), (34.25, -1.2, 0.72), (33.5, -2.2, 0.8))], "legno")
-    for x in (32.7, 34.18):
-        z.solido("guida dello scivolo", [(x + k, y, sullo_scivolo(y) + h) for k in (0, 0.12) for y in (-9, 3.8) for h in (-0.05, 0.08)], "legno")
+    """16: prima arrampicata sugli anelli d'ormeggio. Le barche (4, 6, 7) arrivano finite dal porto: pianta.barche."""
     _parete(z, "Anelli d'ormeggio", 2.0, 3.7, -0.16, 0.0, -0.1, BANCHINA)
     _prova(z, "Su per gli anelli d'ormeggio", (2.85, -2.4, 0.0), (2.85, 1.3, BANCHINA))
 

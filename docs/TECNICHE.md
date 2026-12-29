@@ -330,7 +330,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 25 | 12 | 4 |
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
-| [Edifici e oggetti](#edifici-e-oggetti) | 11 | 5 | 6 |
+| [Edifici e oggetti](#edifici-e-oggetti) | 12 | 5 | 7 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
 | [Suono e musica](#suono-e-musica) | 7 | 3 |  |
 | [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 22 |  |  |
@@ -651,6 +651,7 @@ Schede complete: [tecniche/edifici.md](tecniche/edifici.md)
 | <a id="ardesie-e-ceste-semplificate-da-lontano"></a>[Ardesie e ceste semplificate da lontano](tecniche/edifici.md#ardesie-e-ceste-semplificate-da-lontano) | nel porto di prova | Da lontano sostituisce tegole e vimini fini con un'immagine che non tremola. |
 | <a id="torre-a-facce-con-pietre-piegate-sugli-spigoli"></a>[Torre a facce con pietre piegate sugli spigoli](tecniche/edifici.md#torre-a-facce-con-pietre-piegate-sugli-spigoli) | nel porto di prova | Una torre ottagonale in cui le pietre d'angolo sono intere, una lunga e una corta, e non due muri accostati. |
 | <a id="banchina-scala-e-scivolo-dalla-linea-della-salita"></a>[Banchina, scala e scivolo dalla linea della salita](tecniche/edifici.md#banchina-scala-e-scivolo-dalla-linea-della-salita) | nel porto di prova | Muri, gradini e rampa di pietra che si tagliano da soli sulla pendenza; i bassi sono scuri e verdi dove arriva la marea. |
+| <a id="barche-a-fasciame-asse-per-asse"></a>[Barche a fasciame, asse per asse](tecniche/edifici.md#barche-a-fasciame-asse-per-asse) | nel porto di prova | Due barche a doppia prua, con corsi, costole, caviglie, banchi, vela serrata e cime: una sotto la gru, una sullo scivolo. |
 
 ### Modelli, Blender e tavole
 

@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/torre_luce.glb" id="24_torre"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/riva_scivolo.glb" id="25_riva"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/gru_ruota.glb" id="21_gru"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/barche.glb" id="26_barche"]
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/view_crank.tres" id="22_crank"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/porta_porto.glb" id="14_porta"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/scala_porta.glb" id="15_scala"]
@@ -213,6 +214,17 @@ far_from = Dictionary[String, float]({
 "RivaScala": 20.0,
 "RivaScivolo": 25.0,
 "RivaSpalle": 23.0
+})
+far_shadows = true
+
+[node name="Barche" type="Node3D" parent="."]
+script = ExtResource("12_corner")
+model = ExtResource("26_barche")
+replaces = PackedStringArray("barca a vela", "albero", "puntello", "barca a remi", "rullo")
+far_from = Dictionary[String, float]({
+"BarcaRemi": 18.0,
+"BarcaVela": 22.0,
+"BarcaVelaAlbero": 22.0
 })
 far_shadows = true
 
