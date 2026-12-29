@@ -122,3 +122,23 @@ Valerio ha scelto l'1 e il 2. Prove nel cloud (disegno senza scheda video, quind
 - **Pini:** non ancora alleggeriti. La misura sul PC deve prima dire se pesano le ombre o i bordi delle foglie contro il cielo (due voci nuove in `harbour_trials`).
 
 Il guadagno in millisecondi è da misurare.
+
+## Risultati del giro breve sugli interventi (29/12, GTX 1660 Super)
+
+Porto di `d881713b1` (con barche e spigoli rotti, senza la torre nuova della PR 934, che ha scala e materiali diversi). Wren con le armi, pause di raffreddamento, scheda non ancora pulita: al più 81 °C, mai sotto 1815 MHz. I gradi di ogni riga sono nei `costi.json` in [dati/interventi-2026-12-29/](dati/interventi-2026-12-29/).
+
+| Porto di oggi | QHD | Full HD |
+|---|---|---|
+| Millisecondi per fotogramma, 8 viste | 16,8-36,3 (28-60 fps) | 11,2-24,5 (41-90 fps) |
+| Memoria video | circa 3,0 GB | circa 2,9 GB |
+
+| Voce, QHD | Giorno | Tramonto | Esito |
+|---|---|---|---|
+| Occlusion culling (guadagno) | 0,1-1,2 ms | 0-1,1 ms | Da tenere |
+| Ombre leggere delle piante basse (guadagno) | 0-0,4 ms | 0-0,9 ms | Poco, da tenere |
+| Ombre dei pini (costo) | 0-0,4 ms | 0-0,3 ms | Non è lì il costo |
+| Bordi sfumati dei pini (costo) | 5,7-8,2 ms in due viste, circa 0 altrove | 6,9-9,6 ms in due viste | Il bersaglio: serve un modo più leggero che dia la stessa immagine |
+| Ombre un po' meno morbide (guadagno) | 1,5-4,0 ms | 0,2-4,7 ms | Decide Valerio |
+
+I danni della PR 932 non hanno un costo misurabile (entro 0,3 ms, in più e in meno). Differenze sotto 0,3 ms non sono affidabili. Al tramonto i triangoli non coincidono fra il giro degli interventi e il porto di oggi: confrontare le voci solo dentro lo stesso giro. Il materiale delle tele non si è caricato (manca `canvas_patched_normal_rough.webp` nella copia parziale, da aggiungere a `tools/misure/percorsi.txt`): il loro costo non è contato.
+
