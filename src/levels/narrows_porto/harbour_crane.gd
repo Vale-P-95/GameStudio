@@ -2,7 +2,7 @@
 ## turns it: its pinion bites the pegs of the great wheel, whose axle winds the rope and lifts the
 ## load. Turned back it lowers it; left alone, a pawl holds it. Pushing the pole at the back turns
 ## the whole house on its pivot, from over the shore to over the planks where the load is put down.
-## A low load cannot swing into the quay: it has to be lifted first.
+## A low load cannot swing into the quay, nor out of the hold of the boat: it is lifted first.
 ##
 ## The model comes from tools/blender/narrows_porto/gru_ruota.py, which prints the pivots below.
 ## In the house the boom points to +z, the pole to -z and the crank is on the side of -x.
@@ -65,6 +65,13 @@ const ROOF_STEP := 0.02
 ## Height of the quay and of the sand where boats are left dry at low tide, in the world (m).
 @export var quay := 3.5
 @export var sand := 0.0
+## The boat left dry under the crane, and where in its open hold the middle of the basket has room
+## to go down, seen from above (x and z of the world); height of the boards of the hold and of the
+## rim (m).
+@export var boat := Rect2(4.6, 2.1, 6.8, 2.2)
+@export var hold := Rect2(7.45, 2.95, 1.35, 0.5)
+@export var hold_floor := 0.56
+@export var boat_rim := 2.0
 ## How far the house turns, from over the shore to over the planks (degrees).
 @export var turn_most := 68.0
 ## Rope left out with the load all the way up (m).
@@ -350,17 +357,32 @@ func is_over_quay(angle: float) -> bool:
 	return position.z + hangs_at(angle).y < BASKET
 
 
-## The rope that puts the load down, on the sand or on the planks (m).
+## Whether at that angle the basket is over any part of the boat.
+func is_over_boat(angle: float) -> bool:
+	return boat.grow(BASKET).has_point(Vector2(position.x, position.z) + hangs_at(angle))
+
+
+## Height of what the load comes down on: planks of the quay, boards of the hold, rim or sand (m).
+func ground_at(angle: float) -> float:
+	if is_over_quay(angle):
+		return quay + 0.1
+	if hold.has_point(Vector2(position.x, position.z) + hangs_at(angle)):
+		return hold_floor
+	return boat_rim if is_over_boat(angle) else sand
+
+
+## The rope that puts the load down there (m).
 func longest(angle: float) -> float:
-	var ground := quay + 0.1 if is_over_quay(angle) else sand
-	return maxf(position.y + sheave.y - load_height - ground, shortest)
+	return maxf(position.y + sheave.y - load_height - ground_at(angle), shortest)
 
 
 ## Whether the load, with its bottom at that height, may go from one angle to the other.
 func may_turn(from: float, to: float, bottom: float) -> bool:
 	if bottom > quay + passes_over:
 		return true
-	return not is_over_quay(from) and not is_over_quay(to)
+	if is_over_quay(from) or is_over_quay(to):
+		return false
+	return bottom > boat_rim + passes_over or not (is_over_boat(from) or is_over_boat(to))
 
 
 func _bottom() -> float:
