@@ -1,11 +1,10 @@
 """La scala di pietra che gira intorno alla torre della luce, la calce del fusto e i segni del tempo. La usa `torre.py`.
 
 La scala. Chi cura il fuoco esce sul pianerottolo della porta verde, piega verso il paese e gira intorno alla torre in senso
-antiorario: sessanta gradini, quattro quinti di giro. Ogni gradino è una lastra infilata nel muro per una spanna, che posa sul contrafforte di `base_scala.py`.
-Il giro passa sopra la tavola di marea e non copre nessuna feritoia, e arriva al varco della balaustra che guarda la gru. In cima la
-galleria sporge: lì le lastre si allungano, così la testa di Wren resta fuori dalle mensole. Il corrimano è una cima passata negli
-occhielli di ritti di ferro. Il tratto rovinato è a ponente, dove battono le onde del largo: mancano le punte di sei gradini e la cima è
-strappata, ma contro il muro restano sessanta centimetri buoni, quindi si passa sempre. Le misure sono in `pianta.GIRO`.
+antiorario: sessanta gradini, quattro quinti di giro. Ogni gradino è una lastra infilata nel fusto per una spanna, che posa a filo sul
+muro pieno di `base_scala.py`, dal primo all'ultimo, e arriva al varco della balaustra che guarda la gru. Il corrimano è una cima passata
+negli occhielli di ritti di ferro. A ponente, dove battono le onde del largo, sei gradini hanno la punta consumata e la cima è strappata:
+il muro sotto è intero e si passa sempre. Le misure sono in `pianta.GIRO`.
 
 La veste. Il fusto è di pietra scura della scogliera con i cantonali di pietra chiara; sopra, una mano di calce che faceva da segnale di
 giorno. Il tempo ha sempre una causa: la calce è caduta dove battono vento e spruzzi, al piede dove l'umido sale e attorno alle
@@ -55,46 +54,22 @@ def lastra(c, g0, g1, dentro, orlo, z, tinta, rotta=False, consumo=0.018):
         u, v = p[:, 0] / largo, p[:, 1]
         if rotta:
             manca = np.max([d + a * (u - 0.5) * largo + b * (p[:, 2] - SPESSA / 2) for a, b, d in piani], axis=0)
-            v = v - np.clip(manca, 0, 0.3) * np.clip((v - lunga + 0.3) / 0.3, 0, 1)
+            v = v - np.clip(manca, 0, 0.12) * np.clip((v - lunga + 0.3) / 0.3, 0, 1)
         passi = consumo * np.exp(-(((dentro + v) - (G.muro(z) + 0.62)) / 0.30) ** 2) * (p[:, 2] > SPESSA * 0.5)
         return polo(g0 + u * (g1 - g0), dentro + v, z - SPESSA + p[:, 2] - passi)
     pv.blocco(c, "pietra", (largo, lunga, SPESSA), porta, 0.022, 0.13, 0.004, 0.008, tinta, dentro=0.28, muschio=0.12 * c.a_caso(0, 1), senza=((1, 0),))
     raddrizza(c)
 
 
-def mensola(c, g0, g1, z, sporge, alta, tinta):
-    """Sotto la lastra: una pietra a quarto di cerchio, infilata nel muro."""
-    muro = G.muro(z) - 0.06
-    largo = math.radians(g1 - g0) * (muro + sporge / 2)
-
-    def porta(p):
-        u, v, h = p[:, 0] / largo, p[:, 1] / sporge, p[:, 2] / alta
-        sbalzo = v * (0.20 + (sporge - 0.20) * np.sin(np.clip(h, 0, 1) * math.pi / 2) ** 0.9)
-        return polo(g0 + u * (g1 - g0), muro + sbalzo, z - SPESSA - alta + p[:, 2])
-    pv.blocco(c, "pietra", (largo, sporge, alta), porta, 0.020, 0.15, 0.003, 0.006, tinta, dentro=0.3, senza=((1, 0), (2, 1)))
-    raddrizza(c)
-
-
-def senza_traccia(c, fai):
-    """Fa scorrere i numeri a caso senza tenere i pezzi."""
-    prima = {m: len(v) for m, v in c.parti.items()}
-    fai()
-    for m, v in c.parti.items():
-        del v[prima[m]:]
-
-
 def scala(c):
     """I gradini, il pianerottolo davanti al varco, i ritti e la cima."""
     for i in range(G.GRADINI):
         z, g = G.quota(i), G.DA + i * G.PASSO
-        orlo, muro, rotta = G.orlo(z), G.muro(z), i in G.ROVINA
-        lastra(c, g + 0.05, g + G.PASSO + 0.55, muro - 0.05, G.resta(i) + (0 if rotta else c.a_caso(-0.02, 0.02)), z - c.a_caso(0, 0.008), tono_chiaro(c, 0.98), rotta)
-        if not rotta or G.ROVINA[i] > 0.7:  # le mensole di prima: ora c'è il contrafforte. Restano i loro numeri a caso, così le lastre approvate non cambiano
-            senza_traccia(c, lambda: mensola(c, g + G.PASSO * 0.14, g + G.PASSO * 0.88, z, min((orlo - muro) * 0.70, G.ROVINA.get(i, 9) * 0.7), 0.24 + 0.26 * (orlo - muro - G.LARGA) / 0.6, tono_chiaro(c, 0.92)))
+        rotta = i in G.ROVINA
+        lastra(c, g + 0.05, g + G.PASSO + 0.55, G.muro(z) - 0.05, G.resta(i) + (0 if rotta else c.a_caso(-0.02, 0.02)), z - c.a_caso(0, 0.008), tono_chiaro(c, 0.98), rotta)
     giri = np.linspace(G.A, G.ARRIVO, 5)
     for a, b in zip(giri[:-1], giri[1:]):
         lastra(c, a + 0.06, b - 0.06, 3.40, G.IN_CIMA, t.PIANO, tono_chiaro(c, 1.0), consumo=0.0)
-        senza_traccia(c, lambda: mensola(c, a + 1.3, b - 1.3, t.PIANO, 1.45, 0.62, tono_chiaro(c, 0.94)))
     ferro = np.array([0.30, 0.20, 0.14])  # mangiato dal sale
     ritti = []
     for i, g, z, ap in G.ritti():

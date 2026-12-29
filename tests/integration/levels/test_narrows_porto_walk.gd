@@ -15,7 +15,7 @@ const STUCK_TICKS := 90
 const HEIGHT_SLACK := 0.4
 ## The first step of the stairs around the tower is higher than this (m).
 const FIRST_WINDING_STEP := 5.7
-## How far towards the tower from the walking line the stairs bear on the wall below them (m).
+## The stairs bear on the wall on the walking line and this far out from it, close to the edge (m).
 const STEP_BEARING := 0.35
 ## On the open stairs of the tower the camera keeps at least this far from her (m).
 const CLOSEST_CAMERA := 2.0
@@ -167,23 +167,24 @@ func test_the_winding_stairs_stand_on_masonry() -> void:
 	for corner: Array in climb:
 		var at := NarrowsPorto.point_of(corner)
 		var turn := fposmod(rad_to_deg(atan2(-(at.z - axis.y), at.x - axis.x)), 360.0)
-		if at.y < FIRST_WINDING_STEP or turn < 16.0 or turn > 250.0:
+		if at.y < FIRST_WINDING_STEP or turn < 16.0 or turn > 325.0:
 			continue
 		steps += 1
-		var under := Vector2(at.x, at.z).move_toward(axis, STEP_BEARING)
-		var depth := at.y - 0.9
-		while depth > 0.0:
-			var probe := PhysicsPointQueryParameters3D.new()
-			probe.position = Vector3(under.x, depth, under.y)
-			(
-				assert_array(space.intersect_point(probe, 1))
-				. override_failure_message(
-					"vuoto sotto il gradino a %.1f m, quota %.1f" % [at.y, depth]
+		for out: float in [0.0, STEP_BEARING]:
+			var under := Vector2(at.x, at.z).move_toward(axis, -out)
+			var depth := at.y - 0.5
+			while depth > 0.0:
+				var probe := PhysicsPointQueryParameters3D.new()
+				probe.position = Vector3(under.x, depth, under.y)
+				(
+					assert_array(space.intersect_point(probe, 1))
+					. override_failure_message(
+						"vuoto sotto il gradino a %.1f m, quota %.1f" % [at.y, depth]
+					)
+					. is_not_empty()
 				)
-				. is_not_empty()
-			)
-			depth -= 0.75
-	assert_int(steps).is_greater(20)
+				depth -= 0.5
+	assert_int(steps).is_greater(27)
 
 
 func test_every_place_has_ground_and_room() -> void:

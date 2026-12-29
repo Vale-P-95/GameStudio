@@ -1,11 +1,11 @@
 # Torre del falò, muro pieno sotto tutta la scala: una tavola (29/12/2026)
 
-`gpt_image_2_6`, 16:9, 4K (3840x2160), qualità high, 3,25 crediti (saldo prima 267,67). Job `dc9da063-14bc-41d1-9ae1-5ae38b0cafea`. Guida per modellare, non entra nel gioco. In attesa del parere di Valerio.
+`gpt_image_2_6`, 16:9, 4K (3840x2160), qualità high, 3,25 crediti (saldo prima 267,67). Job `dc9da063-14bc-41d1-9ae1-5ae38b0cafea`. Guida per modellare, non entra nel gioco. Approvata da Valerio il 29/12, poi modellata in `base_scala.py`.
 Immagine e allegati: cartella condivisa del progetto, `porto-narrows/torre-base-scala/` (`tavola-muro-pieno-2026-12-29.jpg`, `allegato-1-grigio.jpg`, `allegato-2-oggi.jpg`).
 
 ## Misure del grigio (decidono loro, non il disegno)
 
-- Muro pieno da 14° a 326°, da −1,5 m al gradino; faccia esterna a 5,15 m dall'asse in basso e 4,62 in cima, a filo dei gradini.
+- Muro pieno da 14° a 326°, da −1,5 m al gradino; faccia esterna a 5,15 m dall'asse in basso e 4,62 in cima, a filo dei gradini. Nel modello 4,95 e 4,55: con 5,15 non si passava più sul ripiano.
 - Tavola di marea sul lato 7 (sud-est), larga 0,9 e alta da 5,75 a 13,3 m, sopra il ripiano; feritoia della fune a 14,3-14,9 m.
 - Feritoie strombate: lato 5 a 9,4 e 12,3 m, lato 3 a 7,0 m.
 
