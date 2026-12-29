@@ -6,9 +6,26 @@ const LEAVES := "res://assets/art/environments/narrows_riva/foglie_rupe.tres"
 const BOX := Rect2(256.0 / 2048.0, 0.5, 384.0 / 2048.0, 640.0 / 2048.0)
 
 
-func test_a_band_of_a_square_is_as_tall_as_asked() -> void:
-	var square: PackedVector2Array = [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]
-	assert_float(LeafTrim._area(LeafTrim.band(square, 0.25, 0.75))).is_equal_approx(0.5, 0.0001)
+func test_half_a_triangle_stays_inside_half_a_square() -> void:
+	var corners: PackedVector2Array = [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1)]
+	var half: PackedVector2Array = [Vector2(0, 0), Vector2(0.5, 0), Vector2(0.5, 1), Vector2(0, 1)]
+	assert_float(LeafTrim._share(corners, LeafTrim.clip(corners, half))).is_equal_approx(
+		0.25, 0.001
+	)
+	half.reverse()
+	assert_float(LeafTrim._share(corners, LeafTrim.clip(corners, half))).is_equal_approx(
+		0.25, 0.001
+	)
+
+
+func test_the_far_levels_are_cut_too_and_start_at_the_same_distance() -> void:
+	var cut := LeafTrim.trim(_card(BOX, {0.5: PackedInt32Array([0, 1, 2])}))
+	var levels: Dictionary = LeafTrim._levels(cut, 0)
+	assert_array(levels.keys()).has_size(1)
+	assert_float(levels.keys()[0]).is_equal_approx(0.5, 0.0001)
+	var far := cut.surface_get_arrays(0)
+	far[Mesh.ARRAY_INDEX] = levels.values()[0]
+	assert_float(_area(far)).is_between(0.05, 0.45)
 
 
 func test_a_card_is_cut_inside_itself_and_faces_the_same_way() -> void:
@@ -34,7 +51,7 @@ func test_a_card_of_another_piece_stays_whole() -> void:
 	assert_float(_area(cut.surface_get_arrays(0))).is_equal_approx(1.0, 0.001)
 
 
-func _card(box: Rect2) -> ArrayMesh:
+func _card(box: Rect2, levels: Dictionary = {}) -> ArrayMesh:
 	var arrays: Array = []
 	arrays.resize(Mesh.ARRAY_MAX)
 	var low := box.position
@@ -56,7 +73,7 @@ func _card(box: Rect2) -> ArrayMesh:
 	)
 	arrays[Mesh.ARRAY_INDEX] = PackedInt32Array([0, 1, 2, 0, 2, 3])
 	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], levels)
 	mesh.surface_set_material(0, load(LEAVES))
 	return mesh
 

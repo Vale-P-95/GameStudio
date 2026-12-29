@@ -568,11 +568,18 @@ func _without(light: String, spot: Vector4, title: String) -> void:
 		_pictures[named] = get_viewport().get_texture().get_image()
 	for i in changes.size():
 		var change: Array = changes[i]
-		if change[0].get(change[1]) != change[2]:
+		if not is_same_value(change[0].get(change[1]), change[2]):
 			_fail("%s, il gioco ha rimesso %s" % [title, change[1]])
 		change[0].set(change[1], before[i])
 	for node: Node in _stilled[title]:
 		node.set_process(true)
+
+
+## Whether `now` is still what was set: the engine keeps 0.77 with fewer digits than it was given.
+static func is_same_value(now: Variant, asked: Variant) -> bool:
+	if now is float and asked is float:
+		return is_equal_approx(now, asked)
+	return now == asked
 
 
 ## The native picture and the one of FSR 2 of the very same instant, still and while the camera

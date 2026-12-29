@@ -193,8 +193,8 @@ func _find_changes() -> void:
 	var low := _cut_leaves([_level.get_node("HarbourShore/Plants")])
 	var tall := _cut_leaves([_level.get_node("HarbourShore/Pines")])
 	var share := 100.0 * LeafTrim.kept / maxf(LeafTrim.whole, 0.001)
-	print("HARBOUR|TRIM|%d carte|%.1f%% della superficie" % [LeafTrim.cut, share])
-	_found["foglie"] = {"carte": LeafTrim.cut, "superficie_tenuta_pct": share}
+	print("HARBOUR|TRIM|%d triangoli|%.1f%% della superficie" % [LeafTrim.cut, share])
+	_found["foglie"] = {"triangoli": LeafTrim.cut, "superficie_tenuta_pct": share}
 	if LeafTrim.cut == 0:
 		_fail("nessuna foglia ritagliata")
 	_say("foglie ritagliate, piante basse", [[low, &"on", true]])
