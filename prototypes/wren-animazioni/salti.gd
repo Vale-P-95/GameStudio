@@ -1,10 +1,11 @@
 extends "res://prova.gd"
 ## Salti di Wren su una banchina di prova: un varco da saltare in corsa e un bordo alto tre metri
 ## da cui scendere.
-## La traiettoria e' quella del gioco (salto a 5 m/s, gravita' 9,8 che in discesa vale 1,6 volte).
+## Gravita' del gioco: 9,8, che in discesa vale 1,6 volte. Il salto lungo spinge a 3,2 m/s (il salto
+## sul posto a 5) e in avanti segue salto_lungo_moto.json: rallenta all'arrivo e poi riprende.
 ## prova.json: nome, inq, fps, lento, "salto": salto_lungo o discesa,
 ## "seq": [[mossa, da, a], ...] in secondi.
-const VARCO := 4.6
+const VARCO := 3.0
 const ALTO := 3.0
 const G := 9.8
 const G_GIU := 9.8 * 1.6
@@ -13,7 +14,7 @@ const CORSIA := 14.0  # dove si scende, lontano dal varco
 ## posto dello stacco
 const SALTI := {
 	"salto_lungo":
-	{"t": 0.185, "su": 5.0, "giu": 0.0, "v": [6.023, 6.023, 6.023], "z": 0.12, "x": 0.0},
+	{"t": 0.185, "su": 3.2, "giu": 0.0, "v": [6.023, 6.023, 6.023], "z": 0.0, "x": 0.0},
 	"discesa": {"t": 0.46, "su": 1.2, "giu": ALTO, "v": [0.0, 1.5, 0.0], "z": -0.16, "x": CORSIA}
 }
 const VISTE := {
@@ -23,8 +24,14 @@ const VISTE := {
 	"davanti": [28.0, 5.2, 1.3, 1.0, 40.0]
 }
 
+var _strada: Array = []  # metri percorsi a ogni fotogramma del salto lungo
+
 
 func _palco() -> void:
+	_strada = (
+		JSON
+		. parse_string(FileAccess.get_file_as_string("res://anim/salto_lungo_moto.json"))["avanti"]
+	)
 	add_child(_camera)
 	_camera.near = 0.05
 	_accendi_sole()
@@ -58,6 +65,8 @@ func _dove(d: Dictionary, t: float) -> Vector3:
 		+ d["v"][1] * clampf(t, 0.0, volo)
 		+ d["v"][2] * maxf(t - volo, 0.0)
 	)
+	if d["giu"] == 0.0:
+		z = d["z"] + _avanti(t + d["t"]) - _avanti(d["t"])
 	var y := 0.0
 	if t >= volo:
 		y = -d["giu"]
@@ -67,6 +76,17 @@ func _dove(d: Dictionary, t: float) -> Vector3:
 		if t > sale:
 			y = d["su"] ** 2 / (2.0 * G) - 0.5 * G_GIU * (t - sale) ** 2
 	return Vector3(d["x"], y, z)
+
+
+## Metri percorsi `t` secondi dopo l'inizio della mossa; prima e dopo va alla velocita' della corsa.
+func _avanti(t: float) -> float:
+	var k := t * 60.0
+	var ultimo := _strada.size() - 1
+	if k <= 0.0:
+		return t * SALTI["salto_lungo"]["v"][0]
+	if k >= ultimo:
+		return _strada[ultimo] + (k - ultimo) / 60.0 * SALTI["salto_lungo"]["v"][2]
+	return lerpf(_strada[int(k)], _strada[mini(int(k) + 1, ultimo)], fmod(k, 1.0))
 
 
 func _sequenza(s: Dictionary, cartella: String) -> void:

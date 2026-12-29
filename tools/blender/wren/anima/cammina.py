@@ -724,7 +724,8 @@ def scrivi(ob, c, P, pose, nome):
             if q in c.get("impugna", ""):
                 prova_presa.stringi(ob, q)  # le dita stanno sul manico, il polso lo decide la lama
                 continue
-            MANI.dita(ob, S.ruota, q, float(dita[q][k]), float(np.clip(-seg["polso", q][k], -9, 9)))
+            MANI.dita(ob, S.ruota, q, float(dita[q][k]), float(np.clip(-seg["polso", q][k], -9, 9)),
+                      c["vivo"][q][k] if "vivo" in c else (0, 0, 0, 0, 0))
             S.ruota(ob, f"DEF-hand.{q}", (1, 0, 0), -float(np.clip(seg["polso", q][k], -9, 9)))
         for lembo in LEMBI:
             su, giu = (x[k] for x in seg["giacca", lembo])

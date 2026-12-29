@@ -7,6 +7,7 @@ Servono Blender 5.3 come modulo Python (`bpy`), `numpy` e, per i filmati, `WREN_
 | `bvh.py` | legge una cattura BVH e calcola le posizioni delle ossa |
 | `cammina.py` | porta la camminata sullo scheletro di Wren: `python3 cammina.py cattura.bvh 273 401 rig.blend uscita.blend` |
 | `mani.py` | direzione del palmo e dita a riposo |
+| `dita_vive.py` | rifà le sole dita di una mossa a mani vuote: `python3 dita_vive.py mossa.blend uscita.blend 0.45 ciclo` |
 | `azione.py` | mosse singole (salto, capriola, colpi) da una scheda: `python3 azione.py schede/salta.json rig.blend uscita.blend` |
 | `chiavi.py` | pose chiave di un colpo, costruite a mano da una scheda |
 | `colpo_chiavi.py` | anima il colpo dalle pose: `python3 colpo_chiavi.py schede/pesante_tempi.json rig.blend uscita.blend` |

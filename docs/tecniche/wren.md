@@ -332,3 +332,14 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** la versione da lontano di ogni pezzo, unita in uno solo, 2 mm più dentro della superficie vera; le ciocche sono strette al 60% perché senza trasparenza farebbero un'ombra gonfia. Il sole continua a usare il corpo vero.
 - **Misurato:** sul muro cambia in modo visibile lo 0,26% dei punti dell'immagine, tutti sul bordo dell'ombra (senza scheda video, una sola posa).
 - **Trappole:** il materiale deve essere visto dai due lati, altrimenti nell'ombra si aprono dei buchi dove i vestiti sono gusci aperti.
+
+### Collo cucito alla testa
+- **Che cosa fa:** Toglie dal collo di Wren le striature simili a cicatrici, le macchie e la riga orizzontale.
+- **Stato:** in prova. Fatto dopo la segnalazione di Valerio (29/12), aspetta il suo sguardo.
+- **Dove sta:** `tools/blender/wren/primi_piani/72_collo.py`, applicato a `assets/art/3d/characters/wren/definitivo/`. PR 890.
+- **Costo:** nessuno: stesse texture, stessa memoria video, 13 vertici in più su tutti e tre i livelli insieme.
+- **Fonte:** inventata
+- **Problema:** la fascia di pelle sotto la testa prendeva i punti della mappa dal volto a triangoli stirati, che attraversavano fronte e capelli. All'unione testa e fascia avevano normali diverse di 35-65°, da cui la riga.
+- **Come funziona:** la fascia ha un pezzo di mappa suo, steso, in un angolo libero di quella del volto, alla stessa densità della testa. Il suo colore parte punto per punto da quello della testa lungo l'unione; la grana viene dalla fronte, la pelle più pulita. Le normali si distendono su 2,5 cm uguali sui due lati, e la mappa di rilievo torna piatta all'unione.
+- **Il volto non si tocca:** le mappe cambiano solo sotto il mento, sfumando fra 1,59 e 1,555 m di altezza.
+- **Confronto:** [prima e dopo](../../production/qa/evidence/wren-definitivo/collo-prima-dopo.jpg), stessa inquadratura e stessa luce.

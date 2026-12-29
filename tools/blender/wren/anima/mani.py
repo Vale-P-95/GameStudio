@@ -12,11 +12,11 @@ from mathutils import Matrix, Quaternion, Vector
 
 GIUNTE = "/tmp/wren-corpo/giunte_mani.json"
 # piega di ogni falange in gradi, indice > mignolo: a riposo la mano si chiude a cascata
-RIPOSO = {"f_index": (10, 31, 14), "f_middle": (18, 39, 19), "f_ring": (24, 43, 22), "f_pinky": (23, 39, 19)}
-ACCOSTA = {"f_index": 0.72, "f_middle": 0.9, "f_ring": 0.88, "f_pinky": 0.6}  # 1 = dita unite
+RIPOSO = {"f_index": (0, 19, 8), "f_middle": (9, 27, 13), "f_ring": (20, 33, 16), "f_pinky": (28, 36, 19)}
+ACCOSTA = {"f_index": 0.40, "f_middle": 0.85, "f_ring": 0.75, "f_pinky": 0.45}  # 1 = dita unite
 PIU_CHIUSA = {"L": 1.06, "R": 0.94}  # le due mani non sono mai uguali
 PUGNO = {"f_index": (68, 88, 48), "f_middle": (72, 92, 52), "f_ring": (75, 92, 52), "f_pinky": (76, 88, 50)}
-POLLICE = {"accosta": 34.0, "piega": (12.0, 16.0)}
+POLLICE = {"accosta": 17.0, "piega": (9.0, 15.0)}  # accostato di piu' la mano sembra una paletta
 
 
 def verso(v):
@@ -46,18 +46,22 @@ class Mani:
         h = verso(verso(avambraccio) * (1 - pende) + np.array([0, 0, -1.0]) * pende)
         return cornice(h, palmo) @ cornice(self.asse[q], self.palmo[q]).T
 
-    def dita(self, ob, ruota, q, chiude=0.0, ritardo=0.0):
-        """chiude 0 = riposo, 1 = pugno; ritardo in gradi apre (negativo) o chiude le dita insieme."""
+    def dita(self, ob, ruota, q, chiude=0.0, ritardo=0.0, vivo=(0, 0, 0, 0, 0)):
+        """chiude 0 = riposo, 1 = pugno; ritardo in gradi apre (negativo) o chiude le dita insieme.
+
+        vivo: gradi in piu' per indice, medio, anulare, mignolo e pollice: ognuno si muove per conto suo.
+        """
         d = self.j[q]
         s = 1 if q == "L" else -1
         medio = verso(d["f_middle"][3] - d["f_middle"][0])
-        for nome in RIPOSO:
+        for j, nome in enumerate(RIPOSO):
             p = d[nome]
             w = verso(p[3] - p[0])
             asse = verso(np.cross(w, self.palmo[q]))
             accosta = Vector(w).rotation_difference(Vector(medio))
             for i in range(3):
                 g = RIPOSO[nome][i] * PIU_CHIUSA[q] * (1 - chiude) + PUGNO[nome][i] * chiude + ritardo * (0.5, 0.35, 0.15)[i]
+                g += vivo[j] * (0.45, 0.4, 0.15)[i]
                 ruota(ob, f"DEF-{nome}.0{i + 1}.{q}", Vector(asse), g)
             ruota(ob, f"DEF-{nome}.01.{q}", accosta.axis, math.degrees(accosta.angle) * ACCOSTA[nome])
         # il pollice si accosta al fianco dell'indice, davanti al palmo
@@ -65,10 +69,10 @@ class Mani:
         w = verso(p[3] - p[0])
         meta = verso(d["f_index"][1] + 0.35 * 0.02 * self.palmo[q] - p[0])
         a = Vector(w).rotation_difference(Vector(meta))
-        ruota(ob, f"DEF-thumb.01.{q}", a.axis, min(math.degrees(a.angle), POLLICE["accosta"]))
+        ruota(ob, f"DEF-thumb.01.{q}", a.axis, min(math.degrees(a.angle), POLLICE["accosta"] * (1 + chiude) + 0.6 * vivo[4]))
         asse = verso(np.cross(w, self.asse[q] * 0.3 + self.palmo[q] * 0.6 + np.array([s, 0, 0]) * 0.7))
         for i, g in zip((2, 3), POLLICE["piega"]):
-            ruota(ob, f"DEF-thumb.0{i}.{q}", Vector(asse), g * (1 + 1.6 * chiude))
+            ruota(ob, f"DEF-thumb.0{i}.{q}", Vector(asse), g * (1 + 1.6 * chiude) + 0.4 * vivo[4])
 
 
 def giro_su_osso(padre, figlio, asse):

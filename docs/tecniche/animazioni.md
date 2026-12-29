@@ -166,12 +166,13 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Mani naturali nel passo
 - **Che cosa fa:** Orienta palmi e dita in modo naturale mentre Wren cammina.
-- **Stato:** in prova. In attesa del parere di Valerio.
-- **Dove sta:** `tools/blender/wren/anima/mani.py`. PR 890.
+- **Stato:** in prova. Rifatte il 29/12 dopo il parere di Valerio ("inchiodate a paletta"), aspettano il suo sguardo.
+- **Dove sta:** `tools/blender/wren/anima/mani.py`; `dita_vive.py` rifà le sole dita di una mossa già pronta. PR 890.
 - **Costo:** non misurato.
 - **Fonte:** inventata
 - **Problema:** le mani catturate erano piatte e con i palmi indietro: la cattura non ha le dita, e il giro del polso era preso rispetto a una posa neutra diversa dalla nostra.
 - **Come funziona:** si dice nel mondo dove guarda il palmo (la coscia, un po' indietro) e lo si porta sulla mano con il pollice avanti. Le dita stanno raccolte a cascata, più chiuse verso il mignolo.
+- **Contro l'effetto paletta:** ogni dito ha una piega diversa in ogni nocca (indice quasi dritto, mignolo il più chiuso), il pollice sta staccato dall'indice, il polso cade un poco. Ogni dito si muove di 4° per conto suo, con tempi diversi fra le due mani.
 
 ### Pose chiave costruite da zero
 - **Che cosa fa:** Costruisce le pose di un colpo a mano, senza movimento catturato, per approvarle ferme prima di animarle.
@@ -189,18 +190,20 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Salti da pose chiave agganciati a un'altra mossa
 - **Che cosa fa:** Costruisce salto lungo in corsa e discesa dall'alto, che partono e finiscono dentro corsa o posa ferma senza scatti.
-- **Stato:** in prova. Aspetta il parere di Valerio (29/12).
+- **Stato:** in prova. Discesa dall'alto approvata da Valerio (29/12). Il salto lungo era "troppo alla Matrix, da atletica": rifatto più basso e pesante, aspetta il suo parere.
 - **Dove sta:** `tools/blender/wren/anima/salti.py`, schede `salto_lungo.json` e `discesa.json`, scena `prototypes/wren-animazioni/salti.tscn`. PR 890.
 - **Costo:** nessuno in gioco oltre alla clip.
 - **Fonte:** inventata, si appoggia alle pose chiave
 - **Problema:** un salto costruito a parte non si attacca alla corsa: gambe e braccia si trovano in un punto diverso del passo.
 - **Come funziona:** le prime e le ultime chiavi sono fotogrammi veri della corsa o della posa ferma, quelle in mezzo sono pose date a mano. Il salto lungo stacca di sinistro e atterra di destro, così il passo continua da dove era. I piedi si muovono dal punto sotto l'avampiede: il tallone sale e scende senza farli scivolare. Giacca, capelli e dita ai due capi tornano quelli della mossa vicina.
-- **Tempi presi dal gioco:** salto a 5 m/s, gravità 9,8 che in discesa vale 1,6 volte: 0,91 s di volo e 5,5 m a 6 m/s. Discesa da 3 m: 0,75 s di volo.
-- **Misurato:** piede d'appoggio fermo entro 2 mm; mani e avambracci fuori dai vestiti nel salto lungo, nella discesa al massimo 5 mm lontano dai capi della clip.
+- **Tempi:** gravità del gioco, 9,8 che in discesa vale 1,6 volte. Salto lungo con spinta propria di 3,2 m/s: 0,58 s di volo, 52 cm di altezza. Con i 5 m/s del salto normale restava in aria 0,91 s e arrivava a 1,28 m: nessuno salta così in corsa, e nessuna posa lo rende credibile. Discesa da 3 m: 0,75 s di volo.
+- **Quanto salta:** 4,4 m da punta a punta di piede. Un varco credibile è di circa 3 m fra i bordi, 3,5 al limite.
+- **Arrivo pesante:** la velocità scende da 6 a 4,2 m/s, un passo di recupero, poi la corsa riprende. La scheda dà il profilo (`velocita`) e lo script scrive i metri percorsi a ogni fotogramma (`salto_lungo_moto.json`): il gioco deve seguirli, altrimenti il piede scivola.
+- **Misurato:** punta del piede d'appoggio ferma entro 1 mm nel salto lungo e 2 nella discesa; mani e avambracci fuori dai vestiti nel salto lungo, nella discesa al massimo 5 mm lontano dai capi della clip.
 
 ### Posa viva da fermo e gesti
 - **Che cosa fa:** Tiene vivo Wren quando sta fermo, con respiro, peso che passa da una gamba all'altra e tre gesti.
-- **Stato:** in prova. Aspetta il parere di Valerio (29/12). La logica che la accende nel gioco non è ancora scritta.
+- **Stato:** in prova. Approvata da Valerio (29/12) tranne le mani "a paletta", rifatte: aspettano il suo parere. La logica che la accende nel gioco non è ancora scritta.
 - **Dove sta:** `tools/blender/wren/anima/fermo.py`, occhi e palpebre in `prototypes/wren-animazioni/volto.gd`. PR 890.
 - **Costo:** non misurato.
 - **Fonte:** inventata

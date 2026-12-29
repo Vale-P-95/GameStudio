@@ -1,7 +1,7 @@
 {
  "nome": "discesa",
  "mosse": {
-  "fermo": "fe/fermo.blend"
+  "fermo": "f2/fermo.blend"
  },
  "morbido": 1.6,
  "ritardi": {

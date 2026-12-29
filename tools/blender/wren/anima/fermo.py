@@ -63,6 +63,17 @@ def peso(t):
     return base + 0.10 * (su_e_giu(x, 8.9, 9.6, 9.6, 10.6)) + 0.05 * onda(t, 3, 0.2)
 
 
+def dita_vive(t, q):
+    """Gradi in piu' per dito: respirano piano, ognuno col suo tempo, e ogni tanto uno si muove da solo."""
+    f = 0.0 if q == "L" else 0.43
+    lento = [4.0 * onda(t, 2, f + 0.17 * j) + 2.5 * onda(t, 3 + j % 2, f + 0.31 * j) for j in range(5)]
+    x = (t + (0 if q == "L" else 9.0)) % CICLO
+    lento[1] += 9 * su_e_giu(x, 5.0, 5.35, 5.5, 6.3)
+    lento[2] += 13 * su_e_giu(x, 5.1, 5.5, 5.6, 6.6)
+    lento[4] += 10 * su_e_giu(x, 12.0, 12.5, 12.9, 13.8)
+    return [x + d for x, d in zip(lento, (0, 0, 4, 0, 0) if q == "L" else (-5, 3, 0, 5, 0))]
+
+
 def vivo(t):
     """I numeri della posa viva al secondo t."""
     r, rit, p = respiro(t), respiro(t - 0.18), peso(t)
@@ -79,6 +90,9 @@ def vivo(t):
         "presa": {"L": 0.0, "R": 0.0},
         "tira": 0.0,
         "dita": {"L": 0.05 + 0.04 * onda(t, 3, 0.1), "R": 0.08 + 0.04 * onda(t, 2, 0.55)},
+        # il palmo guarda la coscia e un poco indietro; il polso cede al peso e gira piano, mai insieme all'altro
+        "palmo": {"L": (0.62 + 0.05 * onda(t, 2, 0.35), 0.22 + 0.10 * onda(t, 3, 0.6)), "R": (0.78 + 0.05 * onda(t, 3, 0.1), 0.30 + 0.10 * onda(t, 2, 0.9))},
+        "vivo": {q: dita_vive(t, q) for q in "LR"},
         "occhi": np.array([0.0, 0.0]),  # verso la sua sinistra, verso l'alto
     }
 
@@ -166,8 +180,9 @@ def braccio(P, q, v, petto, via, misure):
     if via is not None:
         w = C.da_vettore(via)
         u, f, norma = w @ u, w @ f, w @ norma
-    palmo = segue @ np.array([-s * math.cos(0.3), math.sin(0.3), 0.0])
-    mano = C.MANI.orienta(q, f, palmo, 0.18)
+    dietro, pende = v["palmo"][q]
+    palmo = segue @ np.array([-s * math.cos(dietro), math.sin(dietro), 0.0])
+    mano = C.MANI.orienta(q, f, palmo, pende)
     w = v["presa"][q]
     if w > 1e-4:
         # la mano sul lembo della giacca: punti e direzioni negli assi del petto
@@ -202,7 +217,7 @@ def anima(ob, nome, forma, via=None):
     P = C.Posa(ob)
     n = round(DURATE[nome] * C.FPS) + (0 if nome == "fermo" else 1)
     pose, volto, misure = [], [], {}
-    dita, tira = {"L": [], "R": []}, []
+    dita, tira, vive = {"L": [], "R": []}, [], {"L": [], "R": []}
     for k in range(n):
         t = k / C.FPS
         v = vivo(t)
@@ -216,12 +231,13 @@ def anima(ob, nome, forma, via=None):
             misure.setdefault("ginocchio " + q, []).append(m["ginocchio"])
             braccio(P, q, v, petto, via[q][k] if via else None, misure)
             dita[q].append(v["dita"][q])
+            vive[q].append(v["vivo"][q])
         tira.append(v["tira"])
         chiuso = max((su_e_giu(t, b, b + 0.07, b + 0.09, b + 0.24) for b in SBATTE[nome]), default=0.0)
         volto.append([round(float(x), 3) for x in (chiuso, *v["occhi"])])
         pose.append((dict(P.d), dict(P.p), P.scosta.copy()))
     tira = np.array(tira)
-    c = {"n": n, "ciclo": nome == "fermo", "chiude_dita": {q: np.array(d) for q, d in dita.items()}, "lembi": 0.35}
+    c = {"n": n, "ciclo": nome == "fermo", "chiude_dita": {q: np.array(d) for q, d in dita.items()}, "lembi": 0.35, "vivo": vive}
     c["tira_giacca"] = {x: tira * g for x, g in (("FL", 7.0), ("FR", 7.0), ("SL", 2.5), ("SR", 2.5), ("B", 0.0))}
     return P, c, pose, volto, misure
 

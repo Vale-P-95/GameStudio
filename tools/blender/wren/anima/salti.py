@@ -15,6 +15,7 @@ import sys
 
 import bpy
 import numpy as np
+from scipy.interpolate import PchipInterpolator
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../corpo"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -131,6 +132,25 @@ def aggiusta(s, x):
     return s
 
 
+def strada(scheda, t):
+    """Metri percorsi al secondo t, dalla velocita' data nella scheda."""
+    v = np.array(scheda.get("velocita", [[0, 0.0], [1, 0.0]]), float)
+    fitto = np.linspace(0, max(v[-1, 0], np.max(t)), 4000)
+    vel = PchipInterpolator(v[:, 0], v[:, 1])(np.clip(fitto, v[0, 0], v[-1, 0]))
+    return np.interp(t, fitto, np.r_[0, np.cumsum((vel[1:] + vel[:-1]) / 2 * np.diff(fitto))])
+
+
+def pianta_ferma(punto, scheda, t):
+    """Durante un appoggio il piede resta fermo nel mondo, qualunque sia la velocita' del corpo."""
+    for x in scheda.get("appoggi", []):
+        y = x["y"] + strada(scheda, t) - strada(scheda, np.array([x["da"]]))[0]
+        fuori = np.maximum(np.maximum(x["da"] - t, t - x["a"]), 0) / 0.05
+        w = 1 - np.clip(fuori, 0, 1)
+        w = w * w * (3 - 2 * w)
+        p = punto["pianta " + x["piede"]]
+        p[:, 1] = p[:, 1] * (1 - w) + y * w
+
+
 def anima(P, scheda, stati, tempi, forma, via=None):
     n = round(tempi[-1] * C.FPS) + 1
     t = np.arange(n) / C.FPS
@@ -146,6 +166,7 @@ def anima(P, scheda, stati, tempi, forma, via=None):
         parte = nome.replace("DEF-", "").split(".")[0]
         rot[nome] = giri(quando(parte), [s["rot"][nome] for s in stati], t, morbido)
     punto = {k: curva(quando(k.split()[0]), [s[k] for s in stati], t, morbido) for k in stati[0] if k not in ("rot", "resto")}
+    pianta_ferma(punto, scheda, t)
     pose, mis = [], {}
     for k in range(n):
         P.inizia(punto["bacino"][k].copy())
@@ -161,6 +182,7 @@ def anima(P, scheda, stati, tempi, forma, via=None):
                 P.metti(f"{o}.{q}", rot[f"{o}.{q}"][k] if o == "DEF-shoulder" else w @ rot[f"{o}.{q}"][k])
         pose.append((dict(P.d), dict(P.p), P.scosta.copy()))
     c = {"n": n, "ciclo": False, "chiude_dita": curva(tempi, [[x.get("dita", 0.3)] for x in scheda["chiavi"]], t, 2.0)[:, 0],
+         "vivo": {q: [[4 * math.sin(6.28 * (x / 1.6 + 0.13 * j + (q == "R") * 0.43)) for j in range(5)] for x in t] for q in "LR"},
          "lembi": curva(tempi, [[x.get("lembi", 1.0)] for x in scheda["chiavi"]], t, 2.0)[:, 0]}
     return c, pose, mis
 
@@ -235,6 +257,9 @@ def main():
     print("gradi per fotogramma:", {o[4:]: round(x, 1) for o, x in passo.items() if x > 12})
     for k, v in scheda.get("fasi", {}).items():
         az["fase_" + k] = v
+    if "velocita" in scheda:
+        with open(os.path.splitext(uscita)[0] + "_moto.json", "w") as f:
+            json.dump({"fps": C.FPS, "avanti": [round(float(x), 4) for x in strada(scheda, np.arange(n) / C.FPS)]}, f)
     bpy.ops.wm.save_as_mainfile(filepath=uscita, compress=True)
 
 
