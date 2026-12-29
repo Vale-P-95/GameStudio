@@ -1,6 +1,6 @@
 # Scavalcare un muretto in corsa: come si muove il corpo
 
-> Che cosa di questa ricerca è in prova o scartato: scheda [animazioni](../../tecniche/animazioni.md#pose-dello-scavalco).
+> Che cosa di questa ricerca è in prova o scartato: scheda [animazioni](../../tecniche/animazioni.md#scavalco-dei-muretti).
 
 Ricerca del 29/12/2026 per lo scavalco di Wren nuovo.
 

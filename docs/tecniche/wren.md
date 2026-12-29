@@ -345,6 +345,17 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Confronto:** [prima e dopo in Godot](../../production/qa/evidence/wren-definitivo/vita-prima-dopo.jpg).
 - **Limite:** `OmbraWren`, l'ombra leggera delle lanterne, ha ancora la vita di prima.
 
+### Ginocchio e risvolto dello stivale
+- **Che cosa fa:** Tiene pulito il ginocchio di Wren quando la gamba si chiude molto.
+- **Stato:** in prova. Fatta il 29/12 dopo la segnalazione di Valerio, provata in Blender e in Godot su corsa e scavalco.
+- **Dove sta:** `tools/blender/wren/primi_piani/74_risvolto_stivale.py`, applicato a `assets/art/3d/characters/wren/definitivo/` e ai `.blend` delle mosse; spinta della rotula in `aiuti` di `tools/blender/wren/scheletro.py`. PR 890.
+- **Costo:** stesse texture e stesse ossa; il file del modello cresce di circa 0,1 MB.
+- **Fonte:** inventata
+- **Problema:** il risvolto prendeva fino al 45% del movimento da coscia e ginocchio: a gamba piegata il cuoio si schiacciava e il ginocchio si appiattiva.
+- **Come funziona:** al risvolto resta un quarto di quel peso e il resto va alla tibia. Oltre i 60° di piega la rotula sporge fino a 18 mm in più. La stoffa che ora si scopre sotto il risvolto, nera nella texture, prende quella buona di sopra.
+- **Confronto:** [il ginocchio dello scavalco, dopo](../../production/qa/evidence/wren-definitivo/scavalco-ginocchio-corretto.jpg).
+- **Trappole:** le mosse salvate prima del 29/12 hanno le chiavi del ginocchio senza la spinta nuova: si rigenerano prima di montarle nel gioco.
+
 ### Collo cucito alla testa
 - **Che cosa fa:** Toglie dal collo di Wren le striature simili a cicatrici, le macchie e la riga orizzontale.
 - **Stato:** in prova. Fatto dopo la segnalazione di Valerio (29/12) e approvato da lui lo stesso giorno.

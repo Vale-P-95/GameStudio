@@ -201,18 +201,22 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Arrivo pesante:** la velocità scende da 6 a 4,2 m/s, un passo di recupero, poi la corsa riprende. La scheda dà il profilo (`velocita`) e lo script scrive i metri percorsi a ogni fotogramma (`salto_lungo_moto.json`): il gioco deve seguirli, altrimenti il piede scivola.
 - **Misurato:** punta del piede d'appoggio ferma entro 1 mm nel salto lungo e 2 nella discesa; mani e avambracci fuori dai vestiti nel salto lungo, nella discesa al massimo 5 mm lontano dai capi della clip.
 
-### Pose dello scavalco
+### Scavalco dei muretti
 - **Che cosa fa:** Porta Wren sopra un muretto in corsa: mano sinistra e piede destro sulla pietra, la gamba sinistra passa in mezzo.
-- **Stato:** in prova. Prime e seconde pose respinte da Valerio (29/12): gambe innaturali e deformi. Le terze, sette pose ricavate da riprese vere, aspettano il suo sì. [Tavola](../../production/qa/evidence/wren-definitivo/scavalco-terze-pose.jpg).
-- **Dove sta:** `tools/blender/wren/anima/scavalco_pose.py`, scheda `anima/schede/scavalco_pose.json`. PR 890.
+- **Stato:** in prova. Prime e seconde pose respinte da Valerio (29/12): gambe innaturali e deformi. Le terze, ricavate da riprese vere, [approvate](../../production/qa/evidence/wren-definitivo/scavalco-terze-pose.jpg) lo stesso giorno, tranne il ginocchio destro della quarta, poi corretto. Il [movimento](../../production/qa/evidence/wren-definitivo/scavalco-animazione.jpg) aspetta il suo parere.
+- **Dove sta:** `tools/blender/wren/anima/scavalco.py` (movimento), `scavalco_pose.py` (pose ferme), `appoggia_giacca.py`, scheda `anima/schede/scavalco.json`. I `.blend` stanno nei file del progetto, `wren/animazioni/definitive-2912/`. PR 890.
 - **Costo:** nessuno in gioco oltre alla clip.
 - **Fonte:** [24 scavalchi veri misurati, guide di tecnica](../ricerche/scavalco/README.md); le pose sono scritte da noi, nessun movimento è copiato
 - **Problema:** il nuovo Wren non ha lo scavalco, e le catture disponibili saltano senza mani.
 - **Come funziona:** le pose si danno nel mondo del muretto (0,9 m di altezza, 0,5 di profondità), partendo dal bacino e dal peso. La mano poggiata e il piede d'appoggio restano fermi sulla pietra; una gamba libera si dà per angoli (`gamba_L`, `gamba_R`: anca avanti, in fuori, giro, ginocchio, caviglia, dita), così non può uscire dai limiti per caso. Stacca di sinistro e atterra di sinistro, come nelle riprese.
-- **Perché le seconde erano deformi:** la coscia sinistra andava all'indietro di 136° e 154° (naturale 17°) e la destra era girata di 158° su se stessa. `gamba` in `salti.py` ricavava il lato del ginocchio dalla coscia e lo ribaltava quando questa superava il punto da guardare; ora lo ricava dalla linea fra anca e caviglia. [Diagnosi](../../production/qa/evidence/wren-definitivo/scavalco-diagnosi-gambe.jpg). Il ginocchio del modello regge: nessuna modifica alla mesh.
+- **Perché le seconde erano deformi:** la coscia sinistra andava all'indietro di 136° e 154° (naturale 17°) e la destra era girata di 158° su se stessa. `gamba` in `salti.py` ricavava il lato del ginocchio dalla coscia e lo ribaltava quando questa superava il punto da guardare; ora lo ricava dalla linea fra anca e caviglia. [Diagnosi](../../production/qa/evidence/wren-definitivo/scavalco-diagnosi-gambe.jpg). Il ginocchio aveva anche un difetto del modello: [scheda](wren.md#ginocchio-e-risvolto-dello-stivale).
 - **Controllo:** `tools/blender/wren/anima/angoli_gambe.py` stampa gli angoli di ogni giuntura accanto a quelli naturali ([fonti](../ricerche/scavalco/README.md)).
 - **Misurato:** in tutto il movimento di bozza nessuna parte del corpo nel muretto (un fotogramma su tre) e mani fuori dai vestiti; piede d'appoggio sulla pietra entro 1 mm. Da rifinire: palmo staccato fino a 23 mm per circa 0,1 s, ginocchio a 142° in pochi fotogrammi (naturale 138°, atleti 144°). Dallo stacco all'arrivo 0,77 s: il gioco oggi usa 0,4 (`vault_time`).
-- **Da fare quando si anima:** altezze da 0,35 a 1,2 m (il gioco scavalca in quella fascia): la mano segue la cima vera.
+- **Movimento:** entra dalla corsa e ne esce. Lo script sposta le pose sulla cima chiesta (0,35, 0,9 e 1,2 m), poi misura la mesh in ogni fotogramma e corregge finché stivali, braghe e mano non entrano nella pietra né nel terreno. La clip resta sul posto; `<uscita>_moto.json` dà i metri percorsi, la distanza dal muretto e i tempi delle fasi. Il gioco mescola le tre altezze.
+- **Misurato sul movimento:** 96 fotogrammi, dallo stacco all'arrivo 0,67 s; niente nella pietra o nel terreno alle tre altezze; mano a non più di 16 mm dalla pietra; piede poggiato fermo; ginocchio destro al massimo 129°, sinistro 135° (atleti 144°).
+- **Giacca:** le ossa dei lembi seguono il petto, quindi a busto piegato l'orlo restava dritto in aria. `appoggia_giacca.py` fa cadere i lembi che guardano in alto finché toccano farsetto o braghe.
+- **Trappola:** nella versione più leggera del farsetto manca la schiena, perché la giacca la copre: per sapere dove si posa l'orlo serve quella intermedia.
+- **Limite:** muretti profondi fino a circa 0,6 m; il gioco ne permette fino a 1 m.
 
 ### Borsa e linguette appoggiate alla coscia
 - **Che cosa fa:** Tiene la borsa e le linguette della cintura sopra i pantaloni quando la coscia si alza.

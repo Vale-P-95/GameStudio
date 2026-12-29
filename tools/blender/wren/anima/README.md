@@ -13,7 +13,9 @@ Servono Blender 5.3 come modulo Python (`bpy`), `numpy` e, per i filmati, `WREN_
 | `colpo_chiavi.py` | anima il colpo dalle pose: `python3 colpo_chiavi.py schede/pesante_tempi.json rig.blend uscita.blend` |
 | `fermo.py` | posa viva e tre gesti: `python3 fermo.py rig.blend cartella` |
 | `salti.py` | salto lungo e discesa: `python3 salti.py schede/salto_lungo.json rig.blend uscita.blend`. Accanto a `rig.blend` servono le mosse nominate in `mosse` |
-| `scavalco_pose.py` | pose ferme dello scavalco con la mano sul muretto: `python3 scavalco_pose.py schede/scavalco_pose.json rig.blend uscita.blend` |
+| `scavalco_pose.py` | pose ferme dello scavalco con la mano sul muretto: `python3 scavalco_pose.py schede/scavalco.json rig.blend uscita.blend` |
+| `scavalco.py` | scavalco animato, da corsa a corsa: `python3 scavalco.py schede/scavalco.json rig.blend uscita.blend 0.9` (altezza della cima in metri). Accanto a `rig.blend` serve la corsa; scrive anche `uscita_moto.json` |
+| `appoggia_giacca.py` | orlo della giacca posato sulla schiena a busto piegato: `python3 appoggia_giacca.py mossa.blend uscita.blend` (già dentro `scavalco.py`) |
 | `appoggia_cintura.py` | borsa e linguette sopra la coscia che si alza: `python3 appoggia_cintura.py mossa.blend uscita.blend [ciclo]` |
 | `angoli_gambe.py` | angoli di anca, ginocchio e caviglia accanto a quelli naturali: `python3 angoli_gambe.py mossa.blend` |
 | `ombra_capelli.py` | forma liscia che fa l'ombra dei capelli nei primi piani |

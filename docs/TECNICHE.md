@@ -51,7 +51,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 6 | 4 |  |
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 24 | 9 | 4 |
 | [Piante](#piante) | 14 | 6 | 1 |
-| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 27 | 1 |  |
+| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 28 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 22 | 6 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 8 | 4 | 1 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 22 | 12 | 1 |
@@ -263,6 +263,7 @@ Schede complete: [tecniche/wren.md](tecniche/wren.md)
 | <a id="fascia-dombra-per-il-volto"></a>[Fascia d'ombra per il volto](tecniche/wren.md#fascia-dombra-per-il-volto) | in prova | Fa tornare sul viso le ombre di capelli, naso e mento senza perdere quelle dello sfondo. |
 | <a id="ombra-leggera-per-le-lanterne"></a>[Ombra leggera per le lanterne](tecniche/wren.md#ombra-leggera-per-le-lanterne) | in prova | Una copia di Wren di 27 mila triangoli che proietta soltanto l'ombra delle lanterne, al posto dei 302 mila del corpo intero. |
 | <a id="vita-chiusa-sotto-farsetto-e-giacca"></a>[Vita chiusa sotto farsetto e giacca](tecniche/wren.md#vita-chiusa-sotto-farsetto-e-giacca) | in prova | Toglie i buchi neri che si aprivano in vita quando Wren si piega o alza una gamba. |
+| <a id="ginocchio-e-risvolto-dello-stivale"></a>[Ginocchio e risvolto dello stivale](tecniche/wren.md#ginocchio-e-risvolto-dello-stivale) | in prova | Tiene pulito il ginocchio di Wren quando la gamba si chiude molto. |
 | <a id="collo-cucito-alla-testa"></a>[Collo cucito alla testa](tecniche/wren.md#collo-cucito-alla-testa) | in prova | Toglie dal collo di Wren le striature simili a cicatrici, le macchie e la riga orizzontale. |
 
 ### Animazioni e contatto dei piedi
@@ -286,7 +287,7 @@ Schede complete: [tecniche/animazioni.md](tecniche/animazioni.md)
 | <a id="mani-naturali-nel-passo"></a>[Mani naturali nel passo](tecniche/animazioni.md#mani-naturali-nel-passo) | in prova | Orienta palmi e dita in modo naturale mentre Wren cammina. |
 | <a id="pose-chiave-costruite-da-zero"></a>[Pose chiave costruite da zero](tecniche/animazioni.md#pose-chiave-costruite-da-zero) | in prova | Costruisce le pose di un colpo a mano, senza movimento catturato, per approvarle ferme prima di animarle. |
 | <a id="salti-da-pose-chiave-agganciati-a-unaltra-mossa"></a>[Salti da pose chiave agganciati a un'altra mossa](tecniche/animazioni.md#salti-da-pose-chiave-agganciati-a-unaltra-mossa) | in prova | Costruisce salto lungo in corsa e discesa dall'alto, che partono e finiscono dentro corsa o posa ferma senza scatti. |
-| <a id="pose-dello-scavalco"></a>[Pose dello scavalco](tecniche/animazioni.md#pose-dello-scavalco) | in prova | Porta Wren sopra un muretto in corsa: mano sinistra e piede destro sulla pietra, la gamba sinistra passa in mezzo. |
+| <a id="scavalco-dei-muretti"></a>[Scavalco dei muretti](tecniche/animazioni.md#scavalco-dei-muretti) | in prova | Porta Wren sopra un muretto in corsa: mano sinistra e piede destro sulla pietra, la gamba sinistra passa in mezzo. |
 | <a id="borsa-e-linguette-appoggiate-alla-coscia"></a>[Borsa e linguette appoggiate alla coscia](tecniche/animazioni.md#borsa-e-linguette-appoggiate-alla-coscia) | in prova | Tiene la borsa e le linguette della cintura sopra i pantaloni quando la coscia si alza. |
 | <a id="posa-viva-da-fermo-e-gesti"></a>[Posa viva da fermo e gesti](tecniche/animazioni.md#posa-viva-da-fermo-e-gesti) | in prova | Tiene vivo Wren quando sta fermo, con respiro, peso che passa da una gamba all'altra e tre gesti. |
 | <a id="salti-capriole-e-colpi-da-movimento-catturato"></a>[Salti, capriole e colpi da movimento catturato](tecniche/animazioni.md#salti-capriole-e-colpi-da-movimento-catturato) | in prova | Salti, capriole e colpi di spada ricavati da movimenti catturati. |

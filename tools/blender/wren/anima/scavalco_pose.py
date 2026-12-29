@@ -1,4 +1,4 @@
-"""Pose chiave ferme dello scavalco: python3 scavalco_pose.py schede/scavalco_pose.json rig.blend uscita.blend
+"""Pose chiave ferme dello scavalco: python3 scavalco_pose.py schede/scavalco.json rig.blend uscita.blend
 
 Tutto e' nel mondo del muretto: la faccia sta a y = 0, la cima arriva a y = -profondo, Wren corre verso -Y.
 Una posa per fotogramma. Una mano puo' poggiare sul muretto ("poggia_L"): palmo in basso, dita stese in avanti.
