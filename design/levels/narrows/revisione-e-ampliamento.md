@@ -45,8 +45,8 @@ Proposta del 29/12/2026, dopo la conferma del grigio. Prima ciò che sta sul per
 | 3 | Reti, graticci e muri al posto delle otto barriere dei tetti; parapetti mancanti; sbarre alle porte chiuse; scale alte in pietra: **fatte il 29/12**, da misurare sul PC | tavola 2-5 | |
 | 4 | Barca sotto la gru e barca a remi sulle guide | tavola 7 | **Finite il 29/12** |
 | 5 | Orti, rastrelliere, parete dell'altopiano: **fatti il 29/12**, da misurare sul PC | tavola 1 di orti, corderia e vedetta | Appiglio, arrampicata |
-| 6 | Corderia con i sacchi, scala accanto al montacarichi | **approvata il 29/12** con lo spiazzo nuovo in grigio | Scala a pioli |
-| 7 | Capanna della vedetta | **approvata il 29/12** nel grigio rifatto | nessuna, si sale a piedi |
+| 6 | Corderia con i sacchi: **fatta il 29/12**, da misurare sul PC. Scala accanto al montacarichi: ancora da fare | grigio approvato il 29/12, tavola 2 per materiali e oggetti | Scala a pioli |
+| 7 | Capanna della vedetta: **fatta il 29/12** con lo sperone di roccia, da misurare sul PC | grigio approvato il 29/12, tavola 2 per materiali e oggetti | nessuna, si sale a piedi |
 
 **Aggiunte al grigio il 29/12**, perché ogni cosa abbia un uso: vasca degli orti ai piedi del muro della strada, riempita da una piccola sorgente della rupe, mucchio d'alghe per concime, tettoia sulla ruota della corderia. Nei modelli finiti il prato dell'altopiano va spianato attorno alle aiuole: oggi le copre.
 

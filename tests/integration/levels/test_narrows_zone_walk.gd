@@ -17,6 +17,16 @@ const TRIP_TICKS := 1500
 const BLADE_REACH := 2.1
 const SACK_GAP := 1.3
 const YARD_FLOOR := 17.0
+const LOOKOUT_FLOOR := 23.0
+const LOOKOUT_PATH: Array[Vector2] = [
+	Vector2(-26.4, -49.0), Vector2(-29.45, -49.6), Vector2(-32.1, -52.0), Vector2(-26.4, -57.0)
+]
+const FINISHED: Array[NodePath] = [
+	^"Cengia", ^"ScaleAlte", ^"Protezioni", ^"Orti", ^"Corderia", ^"Vedetta"
+]
+const HEDGES: Array[String] = [
+	"CengiaPiante", "ProtezioniPiante", "Ortaggi", "OrtiErba", "CorderiaErba", "VedettaErba"
+]
 
 
 class Walk:
@@ -516,7 +526,7 @@ func test_the_finished_pieces_take_their_place() -> void:
 		names[piece["nome"]] = true
 	for ladder: Dictionary in _level.data["scale_a_pioli"]:
 		names[ladder.get("nome", "")] = true
-	for path: NodePath in [^"Cengia", ^"ScaleAlte", ^"Protezioni", ^"Orti"]:
+	for path in FINISHED:
 		var corner: FinishedCorner = _level.get_node(path)
 		for title in corner.replaces:
 			assert_bool(names.has(title)).override_failure_message(title).is_true()
@@ -529,7 +539,7 @@ func test_the_finished_pieces_take_their_place() -> void:
 		for drawn: MeshInstance3D in corner.find_children("*", "MeshInstance3D", true, false):
 			if not drawn.name.begins_with(FinishedCorner.SHADOW):
 				assert_object(drawn.get_surface_override_material(0)).is_not_null()
-	for hedge: String in ["CengiaPiante", "ProtezioniPiante", "Ortaggi", "OrtiErba"]:
+	for hedge in HEDGES:
 		assert_object(_level.get_node_or_null(hedge)).override_failure_message(hedge).is_not_null()
 	var shore: FinishedCorner = _level.get_node("Riva")
 	assert_array(shore.leaves).is_not_empty()
@@ -573,3 +583,39 @@ func test_every_rack_is_seen_where_it_stops_her() -> void:
 			. override_failure_message("no rack at %s" % middle)
 			. is_true()
 		)
+
+
+## Every piece of the plan that stops her in the ropewalk and in the lookout is seen in its place:
+## a finished mesh reaches both ends of it, within the thickness of a stone.
+func test_ropewalk_and_lookout_are_seen_where_they_stop_her() -> void:
+	for path: NodePath in [^"Corderia", ^"Vedetta"]:
+		var corner: FinishedCorner = _level.get_node(path)
+		var seen: Array[AABB] = []
+		for drawn: MeshInstance3D in corner.find_children("*", "MeshInstance3D", true, false):
+			if corner.far_from.has(String(drawn.name)):
+				seen.append((drawn.global_transform * drawn.get_aabb()).grow(0.12))
+		for piece: Dictionary in _level.data["pezzi"]:
+			if not corner.replaces.has(piece["nome"]) or not piece.has("scatola"):
+				continue
+			var box: Array = piece["scatola"]
+			var low := Vector3(box[0], box[1], box[2])
+			var solid := AABB(low, Vector3(box[3], box[4], box[5]) - low)
+			(
+				assert_bool(seen.any(func(shape: AABB) -> bool: return shape.encloses(solid)))
+				. override_failure_message("%s %s" % [piece["nome"], solid])
+				. is_true()
+			)
+
+
+## Around the lookout the ground is her own: it holds her at the height of the plan, from the
+## door to the foot of the steps.
+func test_the_lookout_stands_on_its_ground() -> void:
+	var shore: HarbourShore = _level.get_node("VedettaTerra")
+	assert_array(shore.grounds).contains(["prato_vedetta"])
+	var space := _level.get_world_3d().direct_space_state
+	for spot: Vector2 in LOOKOUT_PATH:
+		var from := Vector3(spot.x, LOOKOUT_FLOOR + 1.5, spot.y)
+		var down := PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * 3.0)
+		var hit := space.intersect_ray(down)
+		assert_bool(hit.is_empty()).is_false()
+		assert_float(hit["position"].y).is_equal_approx(LOOKOUT_FLOOR, 0.08)

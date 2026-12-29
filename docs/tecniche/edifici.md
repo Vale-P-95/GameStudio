@@ -193,7 +193,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** Muretti a secco, aiuole coltivate, rastrelliere di stoccafisso, vasca con sorgente e canaletta, muro della strada con gli appigli per arrampicarsi.
 - **Stato:** nel porto di prova dal 29/12, solo nella scena con le zone nuove (nodi `Orti`, `OrtiTerra`, `Ortaggi`, `OrtiErba`).
 - **Dove sta:** [orti](../../tools/blender/narrows_porto/zone/orti.py), [materiali](../../tools/blender/narrows_porto/zone/materiali_orti.py), [foglie](../../tools/blender/narrows_porto_verde/foglie_orto.py) e [ortaggi](../../tools/blender/narrows_porto_verde/ortaggi.py); prove `test_the_gardens_have_the_plateau_to_themselves` e `test_every_rack_is_seen_where_it_stops_her`. Da rilanciare dopo `zone.py`.
-- **Come funziona:** `HarbourShore.leaves` toglie il prato dell'altopiano, `ShorePlants.cleared` toglie cespugli e pini dentro un poligono, `NarrowsZone.finished_walls` tiene solida la parete da scalare senza disegnare il riquadro giallo. Il terreno nuovo è spianato dentro gli orti e si raccorda al vecchio al bordo.
+- **Come funziona:** `HarbourShore.leaves` toglie il prato dell'altopiano, `ShorePlants.clearings` toglie cespugli e pini dentro uno o più poligoni, `NarrowsZone.finished_walls` tiene solida la parete da scalare senza disegnare il riquadro giallo. Il terreno nuovo è spianato dentro gli orti e si raccorda al vecchio al bordo.
 - **Muro della strada:** nasce intero, poi ogni sasso va al suo tratto, così fra un tratto e l'altro non resta una giunta dritta. Pancia, corsi fuori bolla e un rappezzo di scaglie scure dal bordo storto raccontano una frana. Gli appigli sono lastre sporgenti 39 cm, alternate a destra e a sinistra, più chiare del muro attorno.
 - **Superfici nuove:** pietra con licheni e terra d'orto da scansioni, quercia argentata dal sole, pelle e carne dello stoccafisso; il pesce si muove al vento (`stoccafisso.gdshader`).
 - **Ortaggi:** cavoli, cavolo marino in fiore, porri, cipolle, fave: tre forme e tre livelli ciascuno, un solo foglio di foglie.
@@ -202,12 +202,25 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Immagine:** [tavola, prima e dopo](../../production/qa/evidence/narrows-porto/orti-2026-12-29.jpg)
 - **Errori da non rifare:** legature di corda modellate a nodo costavano 200 mila triangoli a rastrelliera, ora sono giri di filo leggeri; un muro fatto a tratti separati mostrava una riga verticale a ogni giunta; le sei rastrelliere erano finite su una fila sola (E-280); con la tinta dei vertici vicina a 1 la vasca bagnata sembrava slavata contro il muro: la pietra umida sta sotto 0,45; dove la pancia del muro rientrava, i sassi sparivano dentro il blocco grigio.
 
+### Corderia e vedetta: pietrame tagliato attorno alle aperture, legno di barca, sacchi di tela
+- **Che cosa fa:** Lo strumento che torce le funi con lo spiazzo dei sacchi dietro la veleria, e la capanna di guardia sul ciglio con gradini, tetto praticabile, corno d'allarme e sperone di roccia.
+- **Stato:** nel porto di prova dal 29/12, solo nella scena con le zone nuove (nodi `Corderia`, `CorderiaTerra`, `CorderiaErba`, `Vedetta`, `VedettaTerra`, `VedettaErba`).
+- **Dove sta:** [corderia](../../tools/blender/narrows_porto/zone/corderia.py), [vedetta](../../tools/blender/narrows_porto/zone/vedetta.py), [materiali](../../tools/blender/narrows_porto/zone/materiali_corderia.py); prove `test_ropewalk_and_lookout_are_seen_where_they_stop_her` e `test_the_lookout_stands_on_its_ground`. Da rilanciare dopo `zone.py` o se cambia `riva_porto.glb`.
+- **Come funziona:** `muratura()` fa una faccia di pietrame e taglia ogni sasso contro porte, finestre e linea dei gradini, invece di nasconderlo; cantoni, stipiti e davanzali di arenaria coprono il taglio come in un muro vero. `rifai()` rifà un prato della riva: spianato e battuto nella zona, raccordato al vecchio al bordo, con le stesse tinte. Il terreno della vedetta è anche quello su cui si cammina (`grounds`).
+- **Corderia:** ruota, cinghia, tre ganci, cono scanalato e slitta stanno sulla stessa linea e nell'ordine in cui lavorano; la slitta ha scavato due solchi, i sacchi una conca. Ogni sacco nasce attorno al punto da cui pende, pronto a dondolare.
+- **Sperone:** voxel sulle misure del grigio e `rilievo()` della rupe nello stesso posto del mondo, così gli strati continuano; i ripiani sono rotti e scendono verso il mare.
+- **Superfici nuove:** scisto rugginoso, arenaria mangiata dal sale, legno di barca dipinto e scagliato, tela dei sacchi, corno di bue. Riusate: licheni, quercia argentata, calce, legno, lastra.
+- **Costo:** corderia 295 mila triangoli da vicino in 11 pezzi, vedetta 394 mila in 11 pezzi, più le versioni lontane; 33 MB di modelli. Texture: circa 132 MB in BC7, calcolati dalle dimensioni. Millisecondi e memoria sul PC non misurati.
+- **Fonte:** nostra; grigio approvato il 29/12 e tavola 2 di orti, corderia e vedetta. Scansioni Poly Haven, CC0.
+- **Immagine:** [tavola, grigio e modelli finiti](../../production/qa/evidence/narrows-porto/corderia-vedetta-2026-12-29.jpg)
+- **Errori da non rifare:** la canapa con la trama della corda sembrava una bambola di paglia: le fibre sciolte usano la vena del legno; la legatura di una matassa va attorno ai suoi fianchi, non nel vuoto in mezzo; un ripiano di roccia lasciato piano dal voxel sembra una mensola: va mosso anche in altezza.
+
 ### Piante da raccogliere negli orti
-
-- **Cosa:** quattro piante con sagoma e colore diversi, da riconoscere da lontano: foglie modellate (niente ritagli in trasparenza), colore per vertice moltiplicato per una sola texture di venature 1024 disegnata dallo script; niente contorno disegnato.
-- **Dove:** `tools/blender/narrows_porto/zone/piante_orto.py` → `assets/art/3d/props/gather/gather_orto_*.glb`; posti in `src/levels/narrows_porto/data/orti_erbe.json`; `herb_garden.gd` usa la raccolta, le scorte e la cintura delle altre terre; `src/data/tonic.gd` è l'effetto a tempo.
-- **Costo:** 10, 15, 17 e 8 mila triangoli (erbe, tidewort, limpetwort, agrifoglio), due copie ciascuna. Ms e memoria sul PC da misurare.
-- **Scartato:** la prima limpetwort con foglioline a maglia fitta (178 mila triangoli).
-- **Stato:** nel porto di prova, da approvare sulle immagini.
-- **Fonte:** metodo nostro, sulle tecniche di `ortaggi.py` e sulla raccolta D-057 (`src/levels/gathering/`); richiesta di Valerio del 29/12/2026.
-
+- **Che cosa fa:** quattro piante curative con sagoma e colore diversi, riconoscibili da lontano, da raccogliere o masticare per un effetto a tempo.
+- **Stato:** nel porto di prova dal 29/12, scena con le zone nuove; da approvare sulle immagini.
+- **Dove sta:** [modelli](../../tools/blender/narrows_porto/zone/piante_orto.py), [posti](../../src/levels/narrows_porto/data/orti_erbe.json), [raccolta](../../src/levels/narrows_porto/herb_garden.gd), [effetto](../../src/data/tonic.gd)
+- **Come funziona:** foglie modellate, senza ritagli in trasparenza né contorno; colore per vertice moltiplicato per una texture di venature 1024 disegnata dallo script. La raccolta, le scorte e la cintura sono quelle delle altre terre; un tonico alla volta.
+- **Costo:** 10, 15, 17 e 8 mila triangoli (erbe, tidewort, limpetwort, agrifoglio), due copie ciascuna; meno di 10 MB di memoria video stimati. Ms sul PC da misurare.
+- **Fonte:** metodo nostro, sulle tecniche di `ortaggi.py` e sulla raccolta D-057; richiesta di Valerio del 29/12/2026.
+- **Immagine:** [le quattro piante nel gioco](../../production/qa/evidence/narrows-porto/piante-curative-2026-12-29.jpg)
+- **Errori da non rifare:** foglioline a maglia fitta nel cuscino (178 mila triangoli); Godot non usa da solo il colore per vertice su questi modelli, va acceso sul materiale.

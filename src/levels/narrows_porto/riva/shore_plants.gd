@@ -18,8 +18,8 @@ const LEVELS := 3
 ## Plants lower than this (m) throw no shadow at the farthest level while `lightened`: too small
 ## to be seen there.
 @export var far_unshaded_under := 0.0
-## Ground given to something else, as corners (x, z) going round: nothing is planted inside.
-@export var cleared: PackedVector2Array = []
+## Plots given to something else, each as corners (x, z) going round: nothing is planted inside.
+@export var clearings: Array[PackedVector2Array] = []
 
 ## The lighter shadows of `light_above` and `far_unshaded_under`, or the whole ones to compare.
 var lightened := true:
@@ -60,7 +60,10 @@ func _ready() -> void:
 
 ## True if nothing is planted at `at` any more.
 func is_cleared(at: Vector3) -> bool:
-	return cleared.size() > 2 and Geometry2D.is_point_in_polygon(Vector2(at.x, at.z), cleared)
+	var spot := Vector2(at.x, at.z)
+	return clearings.any(
+		func(plot: PackedVector2Array) -> bool: return Geometry2D.is_point_in_polygon(spot, plot)
+	)
 
 
 ## Gives the nearest level the shadow of the next one, if its shape is heavy.
