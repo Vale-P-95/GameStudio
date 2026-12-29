@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://kf31js2sipj7"
-path.bptc="res://.godot/imported/stoccafisso_normali.webp-e5eedc226d8526001a96da11e0435a5d.bptc.ctex"
+path.bptc="res://.godot/imported/stoccafisso_normali.webp-c02821ef4f49a2f58c98a1e3e8d30b90.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,7 +12,7 @@ metadata={
 [deps]
 
 source_file="res://assets/art/environments/narrows_porto/stoccafisso_normali.webp"
-dest_files=["res://.godot/imported/stoccafisso_normali.webp-e5eedc226d8526001a96da11e0435a5d.bptc.ctex"]
+dest_files=["res://.godot/imported/stoccafisso_normali.webp-c02821ef4f49a2f58c98a1e3e8d30b90.bptc.ctex"]
 
 [params]
 

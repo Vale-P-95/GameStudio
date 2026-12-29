@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://sfns877ynl0"
-path.bptc="res://.godot/imported/stoccafisso_orm.webp-f57a8b2dbb3f9c05e8d7871f33bf049e.bptc.ctex"
+path.bptc="res://.godot/imported/stoccafisso_orm.webp-b926a02d635d685f055c22bf7265ba5c.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,7 +12,7 @@ metadata={
 [deps]
 
 source_file="res://assets/art/environments/narrows_porto/stoccafisso_orm.webp"
-dest_files=["res://.godot/imported/stoccafisso_orm.webp-f57a8b2dbb3f9c05e8d7871f33bf049e.bptc.ctex"]
+dest_files=["res://.godot/imported/stoccafisso_orm.webp-b926a02d635d685f055c22bf7265ba5c.bptc.ctex"]
 
 [params]
 

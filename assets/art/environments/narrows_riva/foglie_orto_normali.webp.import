@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d3wfggh2tdxrh"
-path.bptc="res://.godot/imported/foglie_orto_normali.webp-8deb4880d36570b0faac255a3f13ad45.bptc.ctex"
+path.bptc="res://.godot/imported/foglie_orto_normali.webp-9aa22c8a91c49e866d9de75cc4aa567a.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,7 +12,7 @@ metadata={
 [deps]
 
 source_file="res://assets/art/environments/narrows_riva/foglie_orto_normali.webp"
-dest_files=["res://.godot/imported/foglie_orto_normali.webp-8deb4880d36570b0faac255a3f13ad45.bptc.ctex"]
+dest_files=["res://.godot/imported/foglie_orto_normali.webp-9aa22c8a91c49e866d9de75cc4aa567a.bptc.ctex"]
 
 [params]
 

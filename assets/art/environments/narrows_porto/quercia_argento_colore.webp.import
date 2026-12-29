@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://55xyfah3nwke"
-path.bptc="res://.godot/imported/quercia_argento_colore.webp-67cafaec50e2fd84223bcf04cdb97384.bptc.ctex"
+path.bptc="res://.godot/imported/quercia_argento_colore.webp-1d005adb7e6d7262d7d05e6e023f04d9.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,7 +12,7 @@ metadata={
 [deps]
 
 source_file="res://assets/art/environments/narrows_porto/quercia_argento_colore.webp"
-dest_files=["res://.godot/imported/quercia_argento_colore.webp-67cafaec50e2fd84223bcf04cdb97384.bptc.ctex"]
+dest_files=["res://.godot/imported/quercia_argento_colore.webp-1d005adb7e6d7262d7d05e6e023f04d9.bptc.ctex"]
 
 [params]
 

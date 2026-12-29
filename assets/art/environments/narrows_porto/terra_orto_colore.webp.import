@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dxr7n1bcittn8"
-path.bptc="res://.godot/imported/terra_orto_colore.webp-67cafaec50e2fd84223bcf04cdb97384.bptc.ctex"
+path.bptc="res://.godot/imported/terra_orto_colore.webp-eb0d175b6e01a36332d0c4344a58a68b.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,7 +12,7 @@ metadata={
 [deps]
 
 source_file="res://assets/art/environments/narrows_porto/terra_orto_colore.webp"
-dest_files=["res://.godot/imported/terra_orto_colore.webp-67cafaec50e2fd84223bcf04cdb97384.bptc.ctex"]
+dest_files=["res://.godot/imported/terra_orto_colore.webp-eb0d175b6e01a36332d0c4344a58a68b.bptc.ctex"]
 
 [params]
 

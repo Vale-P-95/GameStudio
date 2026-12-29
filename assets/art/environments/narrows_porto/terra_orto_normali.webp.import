@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://lirky2s53nqe"
-path.bptc="res://.godot/imported/terra_orto_normali.webp-e5eedc226d8526001a96da11e0435a5d.bptc.ctex"
+path.bptc="res://.godot/imported/terra_orto_normali.webp-6184ec49d4cd48e51501cd207bda9c70.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,7 +12,7 @@ metadata={
 [deps]
 
 source_file="res://assets/art/environments/narrows_porto/terra_orto_normali.webp"
-dest_files=["res://.godot/imported/terra_orto_normali.webp-e5eedc226d8526001a96da11e0435a5d.bptc.ctex"]
+dest_files=["res://.godot/imported/terra_orto_normali.webp-6184ec49d4cd48e51501cd207bda9c70.bptc.ctex"]
 
 [params]
 
