@@ -944,4 +944,4 @@ Quattro tavole con `gpt_image_2_6`, 4K, qualità alta: linea di marea, scala e m
 
 ## Orti, corderia e capanna della vedetta di The Narrows (29/12/2026)
 
-Due tavole con `gpt_image_2_6`, 4K, qualità alta: quattro viste dei luoghi (una correzione) e materiali con oggetti da vicino. 9,75 crediti sui 10 concordati, saldo 270,92. Servono solo da guida per modellare. In attesa del parere di Valerio. Prompt, allegati, job e difetti da correggere: [prompts/orti-corderia-vedetta-2026-12-29.md](prompts/orti-corderia-vedetta-2026-12-29.md).
+Due tavole con `gpt_image_2_6`, 4K, qualità alta: quattro viste dei luoghi (una correzione) e materiali con oggetti da vicino. 9,75 crediti sui 10 concordati, saldo 270,92. Servono solo da guida per modellare. Approvati orti, scesa, materiali e oggetti; corderia e vedetta si correggono in grigio. Prompt, allegati, job e difetti da correggere: [prompts/orti-corderia-vedetta-2026-12-29.md](prompts/orti-corderia-vedetta-2026-12-29.md).

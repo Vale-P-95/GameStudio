@@ -6,6 +6,7 @@
   Dove crescono lo dice `src/levels/narrows_porto/riva/tide_corner_plants.tres`; le mette in scena `shore_plants.gd`.
 - `piante_rupe.glb`: festuca, ginestrone ed erica in tre forme, pino marittimo quasi dritto in quattro (da 5 a 9,6 m), tre livelli.
   I pini vanno in un `ShorePlants` a parte, con distanze 9, 60 e 600 m; le piante basse con 8, 26 e 140.
+- `ortaggi.glb`: cavoli, cavolo marino, porri, cipolle, fave e alghe del mucchio, tre forme e tre livelli, da `ortaggi.py`; foglie in `foglie_orto_*` (11 MB), da `foglie_orto.py`.
 - `foglie_porto.gdshader` per le piante basse e `chiome_porto.gdshader` per i pini: stesso contenuto (`foglie_porto.gdshaderinc`), bordi diversi.
 - `rocce_rupe.glb`: un lastrone che esce dalla sabbia, due letti di ciottoli e due di pietrame, tre livelli. Li mette in scena sempre `shore_plants.gd`, con le sue distanze.
 - `riva_porto.glb`: spiaggia, prati in cima alle rupi, promontorio con il sentiero, rupi (una parete unica

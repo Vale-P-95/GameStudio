@@ -435,7 +435,7 @@ def tappeto(prato, x0, x1, z0, z1, quante, fitto=None, misura=(0.7, 1.2)):
 
 
 # promontorio, come nella tavola: quattro pini alti e due giovani, ginestrone ed erica a gruppi, sentiero in mezzo
-for che, x, z, k in (("pino_c", -18.9, -56.4, 1.05), ("pino_a", -23.8, -51.4, 1.08), ("pino_b", -16.0, -59.0, 1.1), ("pino_a", -26.9, -57.4, 0.98), ("pino_d", -20.6, -59.6, 1.0), ("pino_d", -28.0, -52.0, 0.92)):
+for che, x, z, k in (("pino_c", -18.9, -56.4, 1.05), ("pino_a", -23.8, -51.4, 1.08), ("pino_b", -16.0, -59.0, 1.1), ("pino_a", -23.6, -58.4, 0.98), ("pino_d", -20.6, -59.6, 1.0), ("pino_d", -27.2, -60.6, 0.92)):
     assert pianta(che, x, z, k, "promontorio", 0.45, pini, 0.05), (che, x, z)
 for che, x, z, k in (("ginestrone_a", -14.6, -55.2, 1.0), ("ginestrone_b", -15.9, -55.9, 1.05), ("ginestrone_c", -13.9, -56.4, 1.1), ("ginestrone_a", -24.6, -57.2, 1.1), ("ginestrone_b", -23.4, -58.2, 1.0),
                      ("ginestrone_b", -21.6, -56.6, 0.95), ("ginestrone_a", -18.6, -60.4, 1.05), ("ginestrone_c", -19.6, -48.6, 1.0), ("ginestrone_b", -20.6, -48.0, 0.9), ("ginestrone_c", -28.2, -55.0, 1.1)):
