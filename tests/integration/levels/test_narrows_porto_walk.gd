@@ -13,6 +13,10 @@ const REACHED := 0.35
 const STUCK_TICKS := 90
 ## Height she may be from where the route ends (m): one ends halfway up a stair, on the slope.
 const HEIGHT_SLACK := 0.4
+## The first step of the stairs around the tower is higher than this (m).
+const FIRST_WINDING_STEP := 5.7
+## The stairs bear on the wall on the walking line and this far out from it, close to the edge (m).
+const STEP_BEARING := 0.35
 ## On the open stairs of the tower the camera keeps at least this far from her (m).
 const CLOSEST_CAMERA := 2.0
 ## Up to here she turns on the small landing of the door, between its walls (m).
@@ -150,6 +154,37 @@ func test_the_winding_stairs_of_the_tower_up_and_down() -> void:
 			assert_str(walk.fault).is_empty()
 			assert_float(end.y).is_equal_approx(walk.corners[-1].y, HEIGHT_SLACK)
 			assert_float(closest).is_greater(CLOSEST_CAMERA)
+
+
+## The winding stairs do not hang in the air: under every step, from the door to the pier beside the
+## tide board, there is wall all the way down to the sea bed. The wall leans with the tower and the
+## last slabs jut past it, so the probe goes down under the half of the step nearer the tower.
+func test_the_winding_stairs_stand_on_masonry() -> void:
+	var space := _level.get_world_3d().direct_space_state
+	var climb: Array = _level.data["salite"]["Scala a giro della torre"]
+	var axis := Vector2(-5.0, -4.0)
+	var steps := 0
+	for corner: Array in climb:
+		var at := NarrowsPorto.point_of(corner)
+		var turn := fposmod(rad_to_deg(atan2(-(at.z - axis.y), at.x - axis.x)), 360.0)
+		if at.y < FIRST_WINDING_STEP or turn < 16.0 or turn > 325.0:
+			continue
+		steps += 1
+		for out: float in [0.0, STEP_BEARING]:
+			var under := Vector2(at.x, at.z).move_toward(axis, -out)
+			var depth := at.y - 0.5
+			while depth > 0.0:
+				var probe := PhysicsPointQueryParameters3D.new()
+				probe.position = Vector3(under.x, depth, under.y)
+				(
+					assert_array(space.intersect_point(probe, 1))
+					. override_failure_message(
+						"vuoto sotto il gradino a %.1f m, quota %.1f" % [at.y, depth]
+					)
+					. is_not_empty()
+				)
+				depth -= 0.5
+	assert_int(steps).is_greater(27)
 
 
 func test_every_place_has_ground_and_room() -> void:
