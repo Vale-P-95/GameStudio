@@ -9,6 +9,8 @@ extends RefCounted
 
 const PACK := preload("res://assets/art/3d/characters/wren/char_wren_moves.glb")
 const ROADS := preload("res://assets/art/3d/characters/wren/char_wren_moves.json")
+## The roads of the final Wren (RealWren), whose moves keep their full size.
+const REAL_ROADS := preload("res://assets/art/3d/characters/wren/definitivo/wren_mosse.json")
 const LIBRARY := &"moves"
 ## Animation state -> clip.
 const CLIPS := {
@@ -83,7 +85,8 @@ class Move:
 
 
 static func road(state: StringName) -> Dictionary:
-	return (ROADS.data as Dictionary)[String(CLIPS[state]).get_file()]
+	var roads := REAL_ROADS if RealWren.enabled() else ROADS
+	return (roads.data as Dictionary)[String(CLIPS[state]).get_file()]
 
 
 ## Value at [param time] seconds of a road kept frame by frame. Pure.

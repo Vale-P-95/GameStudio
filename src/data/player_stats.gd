@@ -32,6 +32,8 @@ extends Resource
 ## The dodge takes two shapes (piano del moveset, mosse 25-26): a short side
 ## step while locked on, a long roll otherwise. `dodge_*` is the step.
 @export var dodge_distance: float = 2.5
+## Way of a dodge with the stick at rest: -1 backwards, 1 forwards.
+@export var still_dodge: float = -1.0
 @export var dodge_time: float = 0.25
 ## Invulnerability window, measured from the start of the dodge.
 @export var dodge_iframes: float = 0.2

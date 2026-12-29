@@ -225,6 +225,12 @@ func _listen() -> void:
 		_contacts.planted.connect(_on_foot_planted)
 
 
+## Reads the footfalls from [param skeleton] instead of the first one found.
+func follow_feet(skeleton: Skeleton3D) -> void:
+	if _contacts != null:
+		_contacts.setup(skeleton, player)
+
+
 ## The melee weapon comes out or goes back and changes hands in `wait` seconds.
 func weapon_moved(drawn: bool, wait: float) -> void:
 	var weapon := player.current_weapon()
