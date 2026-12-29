@@ -1,7 +1,7 @@
 # Classifica dei costi del porto
 
 Chiesta da Valerio il 28/12/2026. Misure fatte sul suo PC (GTX 1660 Super, driver 621.47, versione `8ba45038a`) nella notte del 29/12. Traguardo: 16,7 ms a 2560 × 1440 (D-086). Millisecondi di scheda video.
-Dati: [porto in QHD](misure-2026-12-29/porto_qhd_risparmi.md), [stanze, Full HD, Wren e meteo](misure-2026-12-29/stanze_fullhd_wren_meteo.md), [prove, acqua e sabbia](misure-2026-12-29/prove_acqua_sabbia.md).
+Dati: [porto in QHD](dati/porto-qhd-2026-12-29.md), [stanze, Full HD, Wren e meteo](dati/stanze-fullhd-wren-meteo-2026-12-29.md), [prove, acqua e sabbia](dati/prove-acqua-sabbia-2026-12-29.md).
 
 **Attenzione:** i totali e la classifica sono presi prima dell'acqua e della sabbia nuove (vedi in fondo): oggi sulla riva si spende di più. Le tecniche sono nelle [candidate](tecniche-degli-studi.md).
 
