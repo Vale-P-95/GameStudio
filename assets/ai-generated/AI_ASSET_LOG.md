@@ -946,6 +946,10 @@ Quattro tavole con `gpt_image_2_6`, 4K, qualità alta: linea di marea, scala e m
 
 Due tavole con `gpt_image_2_6`, 4K, qualità alta: quattro viste dei luoghi (una correzione) e materiali con oggetti da vicino. 9,75 crediti sui 10 concordati, saldo 270,92. Servono solo da guida per modellare. Approvati orti, scesa, materiali e oggetti; corderia e vedetta si correggono in grigio. Prompt, allegati, job e difetti da correggere: [prompts/orti-corderia-vedetta-2026-12-29.md](prompts/orti-corderia-vedetta-2026-12-29.md).
 
+## Torre del falò, muro pieno sotto tutta la scala (29/12/2026)
+
+Una tavola con `gpt_image_2_6`, 4K, qualità alta, 3,25 crediti, job `dc9da063-14bc-41d1-9ae1-5ae38b0cafea`: quattro viste della torre con la scala su un muro pieno fino in cima. Serve solo da guida per modellare. Prompt, allegati e difetti: [prompts/torre-muro-pieno-2026-12-29.md](prompts/torre-muro-pieno-2026-12-29.md).
+
 ## Tre alberi nuovi del porto di The Narrows (29/12/2026)
 
 Una tavola con `gpt_image_2_6`, 4K, 3,25 crediti (saldo 267,67). Vale per leccio e Hawserwood; il biancospino è stato scartato da Valerio e sostituito dal corbezzolo, modellato da foto vere senza altra tavola. Serve solo da guida: nessun pixel entra nelle texture. Prompt, job ed esito: [prompts/tre-alberi-porto-2026-12-29.md](prompts/tre-alberi-porto-2026-12-29.md).
