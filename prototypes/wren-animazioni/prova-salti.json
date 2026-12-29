@@ -1,0 +1,50 @@
+[
+ {
+  "nome": "3_lungo_davanti",
+  "inq": "davanti",
+  "fps": 60,
+  "lento": 1.0,
+  "salto": "salto_lungo",
+  "seq": [
+   [
+    "corre",
+    0,
+    1.1333
+   ],
+   [
+    "salto_lungo",
+    0,
+    1.349
+   ],
+   [
+    "corre",
+    0,
+    0.85
+   ]
+  ]
+ },
+ {
+  "nome": "4_lungo_lento",
+  "inq": "fianco",
+  "fps": 60,
+  "lento": 0.35,
+  "salto": "salto_lungo",
+  "seq": [
+   [
+    "corre",
+    0.35,
+    0.5667
+   ],
+   [
+    "salto_lungo",
+    0,
+    1.349
+   ],
+   [
+    "corre",
+    0,
+    0.15
+   ]
+  ]
+ }
+]
