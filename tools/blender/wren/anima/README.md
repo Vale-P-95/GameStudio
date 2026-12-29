@@ -13,6 +13,7 @@ Servono Blender 5.3 come modulo Python (`bpy`), `numpy` e, per i filmati, `WREN_
 | `colpo_chiavi.py` | anima il colpo dalle pose: `python3 colpo_chiavi.py schede/pesante_tempi.json rig.blend uscita.blend` |
 | `fermo.py` | posa viva e tre gesti: `python3 fermo.py rig.blend cartella` |
 | `salti.py` | salto lungo e discesa: `python3 salti.py schede/salto_lungo.json rig.blend uscita.blend`. Accanto a `rig.blend` servono le mosse nominate in `mosse` |
+| `scavalco_pose.py` | pose ferme dello scavalco con la mano sul muretto: `python3 scavalco_pose.py schede/scavalco_pose.json rig.blend uscita.blend` |
 | `ombra_capelli.py` | forma liscia che fa l'ombra dei capelli nei primi piani |
 | `tocca_corpo.py` | misura mani e avambracci dentro il corpo vestito e allarga le braccia: `python3 tocca_corpo.py mossa.blend` |
 | `esporta_colpo.py` | sorgente, GLB, fasi e traiettoria della lama di un colpo: `python3 esporta_colpo.py colpo.blend spada.glb cartella` |

@@ -201,6 +201,17 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Arrivo pesante:** la velocità scende da 6 a 4,2 m/s, un passo di recupero, poi la corsa riprende. La scheda dà il profilo (`velocita`) e lo script scrive i metri percorsi a ogni fotogramma (`salto_lungo_moto.json`): il gioco deve seguirli, altrimenti il piede scivola.
 - **Misurato:** punta del piede d'appoggio ferma entro 1 mm nel salto lungo e 2 nella discesa; mani e avambracci fuori dai vestiti nel salto lungo, nella discesa al massimo 5 mm lontano dai capi della clip.
 
+### Pose dello scavalco
+- **Che cosa fa:** Porta Wren sopra un muretto in corsa, con una mano appoggiata e le gambe di lato.
+- **Stato:** in prova. Sei pose ferme in attesa del parere di Valerio (29/12); poi si anima.
+- **Dove sta:** `tools/blender/wren/anima/scavalco_pose.py`, scheda `anima/schede/scavalco_pose.json`. PR 890.
+- **Costo:** nessuno in gioco oltre alla clip.
+- **Fonte:** [guide di tecnica e catture misurate](../ricerche/scavalco/README.md), pose nostre
+- **Problema:** il nuovo Wren non ha lo scavalco, e le catture disponibili saltano senza mani.
+- **Come funziona:** le pose si danno nel mondo del muretto (0,9 m di altezza, come il masso della cengia, e 0,5 di profondità). La mano poggiata resta nello stesso punto della pietra: palmo in basso, dita stese, polso piegato al massimo di 80°; il braccio si chiude con due ossa. Stacca di sinistro e atterra di destro, come il salto lungo, così il passo della corsa continua.
+- **Misurato:** nessuna parte del corpo nel muretto o nei vestiti; la mano entra nella pietra di 3 mm in una posa sola. Dallo stacco all'arrivo 0,42 s, vicino agli 0,4 s che il gioco usa oggi (`vault_time`).
+- **Da fare quando si anima:** altezze da 0,35 a 1,2 m (il gioco scavalca in quella fascia): la mano segue la cima vera.
+
 ### Posa viva da fermo e gesti
 - **Che cosa fa:** Tiene vivo Wren quando sta fermo, con respiro, peso che passa da una gamba all'altra e tre gesti.
 - **Stato:** in prova. Approvata da Valerio (29/12) tranne le mani "a paletta", rifatte: aspettano il suo parere. La logica che la accende nel gioco non è ancora scritta.
