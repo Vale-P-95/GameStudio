@@ -109,6 +109,8 @@ var _folder := ""
 var _software := false
 ## The lights to look in: all of them, or only those named among the arguments.
 var _lights: Array[String] = []
+## The scene that is measured.
+var _scene := LEVEL
 ## Share of the screen the 3D is drawn at when nothing else is asked.
 var _whole_scale := 1.0
 ## What is really drawn, in pixels.
@@ -332,7 +334,7 @@ func _open_level() -> void:
 	graphics.render_scale = 0
 	graphics.antialiasing = 1
 	graphics.upscaler = GraphicsSettings.Upscaler.SHARP
-	_level = (load(LEVEL) as PackedScene).instantiate()
+	_level = (load(_scene) as PackedScene).instantiate()
 	_level.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(_level)
 	_level.get_node("Overlay").visible = false
