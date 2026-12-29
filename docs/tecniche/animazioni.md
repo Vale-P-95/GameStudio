@@ -203,7 +203,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Scavalco dei muretti
 - **Che cosa fa:** Porta Wren sopra un muretto in corsa: mano sinistra e piede destro sulla pietra, la gamba sinistra passa in mezzo.
-- **Stato:** in prova. Prime e seconde pose respinte da Valerio (29/12): gambe innaturali e deformi. Le terze, ricavate da riprese vere, [approvate](../../production/qa/evidence/wren-definitivo/scavalco-terze-pose.jpg) lo stesso giorno, tranne il ginocchio destro della quarta, poi corretto. Il [movimento](../../production/qa/evidence/wren-definitivo/scavalco-animazione.jpg) aspetta il suo parere.
+- **Stato:** in prova. Prime e seconde pose respinte da Valerio (29/12): gambe innaturali e deformi. Le terze, ricavate da riprese vere, [approvate](../../production/qa/evidence/wren-definitivo/scavalco-terze-pose.jpg) lo stesso giorno, tranne il ginocchio destro della quarta, poi corretto. Approvato anche il [movimento](../../production/qa/evidence/wren-definitivo/scavalco-animazione.jpg). Nel gioco dal 29/12 sul Wren di oggi ([come](#mosse-nuove-nel-gioco-di-oggi)).
 - **Dove sta:** `tools/blender/wren/anima/scavalco.py` (movimento), `scavalco_pose.py` (pose ferme), `appoggia_giacca.py`, scheda `anima/schede/scavalco.json`. I `.blend` stanno nei file del progetto, `wren/animazioni/definitive-2912/`. PR 890.
 - **Costo:** nessuno in gioco oltre alla clip.
 - **Fonte:** [24 scavalchi veri misurati, guide di tecnica](../ricerche/scavalco/README.md); le pose sono scritte da noi, nessun movimento è copiato
@@ -211,16 +211,17 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** le pose si danno nel mondo del muretto (0,9 m di altezza, 0,5 di profondità), partendo dal bacino e dal peso. La mano poggiata e il piede d'appoggio restano fermi sulla pietra; una gamba libera si dà per angoli (`gamba_L`, `gamba_R`: anca avanti, in fuori, giro, ginocchio, caviglia, dita), così non può uscire dai limiti per caso. Stacca di sinistro e atterra di sinistro, come nelle riprese.
 - **Perché le seconde erano deformi:** la coscia sinistra andava all'indietro di 136° e 154° (naturale 17°) e la destra era girata di 158° su se stessa. `gamba` in `salti.py` ricavava il lato del ginocchio dalla coscia e lo ribaltava quando questa superava il punto da guardare; ora lo ricava dalla linea fra anca e caviglia. [Diagnosi](../../production/qa/evidence/wren-definitivo/scavalco-diagnosi-gambe.jpg). Il ginocchio aveva anche un difetto del modello: [scheda](wren.md#ginocchio-e-risvolto-dello-stivale).
 - **Controllo:** `tools/blender/wren/anima/angoli_gambe.py` stampa gli angoli di ogni giuntura accanto a quelli naturali ([fonti](../ricerche/scavalco/README.md)).
-- **Misurato:** in tutto il movimento di bozza nessuna parte del corpo nel muretto (un fotogramma su tre) e mani fuori dai vestiti; piede d'appoggio sulla pietra entro 1 mm. Da rifinire: palmo staccato fino a 23 mm per circa 0,1 s, ginocchio a 142° in pochi fotogrammi (naturale 138°, atleti 144°). Dallo stacco all'arrivo 0,77 s: il gioco oggi usa 0,4 (`vault_time`).
+- **Misurato:** in tutto il movimento di bozza nessuna parte del corpo nel muretto (un fotogramma su tre) e mani fuori dai vestiti; piede d'appoggio sulla pietra entro 1 mm. Da rifinire: palmo staccato fino a 23 mm per circa 0,1 s, ginocchio a 142° in pochi fotogrammi (naturale 138°, atleti 144°). Dallo stacco all'arrivo 0,77 s.
 - **Movimento:** entra dalla corsa e ne esce. Lo script sposta le pose sulla cima chiesta (0,35, 0,9 e 1,2 m), poi misura la mesh in ogni fotogramma e corregge finché stivali, braghe e mano non entrano nella pietra né nel terreno. La clip resta sul posto; `<uscita>_moto.json` dà i metri percorsi, la distanza dal muretto e i tempi delle fasi. Il gioco mescola le tre altezze.
 - **Misurato sul movimento:** 96 fotogrammi, dallo stacco all'arrivo 0,67 s; niente nella pietra o nel terreno alle tre altezze; mano a non più di 16 mm dalla pietra; piede poggiato fermo; ginocchio destro al massimo 129°, sinistro 135° (atleti 144°).
 - **Giacca:** le ossa dei lembi seguono il petto, quindi a busto piegato l'orlo restava dritto in aria. `appoggia_giacca.py` fa cadere i lembi che guardano in alto finché toccano farsetto o braghe.
+- **A schiena curva:** i lembi ruotano e scorrono con la schiena; prima la giacca si apriva come un guscio (E-283).
 - **Trappola:** nella versione più leggera del farsetto manca la schiena, perché la giacca la copre: per sapere dove si posa l'orlo serve quella intermedia.
 - **Limite:** muretti profondi fino a circa 0,6 m; il gioco ne permette fino a 1 m.
 
 ### Arrampicata su parete
 - **Che cosa fa:** Fa salire Wren su una parete con gli appigli: mano destra, mano sinistra, piede sinistro, piede destro.
-- **Stato:** in prova. Pose e movimento approvati da Valerio (29/12). Non nel gioco.
+- **Stato:** in prova. Pose e movimento approvati da Valerio (29/12). Nel gioco dal 29/12 sul Wren di oggi ([come](#mosse-nuove-nel-gioco-di-oggi)).
 - **Dove sta:** `tools/blender/wren/anima/arrampicata.py` (movimento), `parete_pose.py` (pose ferme), scheda `anima/schede/arrampicata.json`. PR 953.
 - **Costo:** nessuno in gioco oltre alla clip.
 - **Fonte:** [quattro fotogrammi di una scalatrice vera e misure sulla sbarra](../ricerche/arrampicata/README.md)
@@ -228,12 +229,12 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** le curve passano per le quattro pose e si chiudono in un ciclo di 1,4 s che sale di 0,69 m. Mani e punte in appoggio hanno un punto fisso sulla pietra; nel passo si staccano, partono e arrivano piano. Le dita si aprono in volo e si chiudono sul bordo. Lo script misura quanto stivali e vestiti entrano nel muro e scosta piedi e bacino finché non entra niente.
 - **Misurato:** 84 fotogrammi; mani e piedi a 0 mm dalla presa; niente nel muro oltre 3 mm; ginocchia al massimo a 129°; giro massimo di un osso 13° per fotogramma.
 - **Differenza dalle pose:** la mano sinistra sta 4 cm più in fuori e il piede sinistro 3 cm più in dentro, perché il piede non urti l'appiglio lasciato dalla mano.
-- **Da decidere nel gioco:** la clip sale a 0,49 m/s, `climb_speed` è 1,5. Alla velocità di oggi andrebbe tre volte più in fretta: o si rallenta la salita o si allunga il passo.
+- **Nel gioco:** la clip sale a 0,49 m/s; `climb_speed` è sceso da 1,5 a 0,75, quindi va una volta e mezza più in fretta.
 - **Limite:** solo salita; discesa e spostamento di lato mancano. Servono pietre che sporgono circa 5 cm.
 
 ### Appiglio e risalita sul bordo
 - **Che cosa fa:** Porta Wren da appeso al bordo a in piedi sopra, già in cammino.
-- **Stato:** in prova. Pose approvate da Valerio (29/12); il movimento aspetta il suo parere. Non nel gioco.
+- **Stato:** in prova. Pose approvate da Valerio (29/12); il movimento per lui va bene per ora, ma lo vuole più faticoso: da rifare dopo venerdì. Nel gioco dal 29/12 sul Wren di oggi ([come](#mosse-nuove-nel-gioco-di-oggi)).
 - **Dove sta:** `tools/blender/wren/anima/appiglio.py` (movimento), `parete_pose.py` (pose ferme), scheda `anima/schede/appiglio.json`. PR 953.
 - **Costo:** nessuno in gioco oltre alla clip.
 - **Fonte:** [fotogrammi veri posa per posa](../ricerche/arrampicata/README.md)
@@ -244,6 +245,18 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Trappola:** con mani e piedi insieme sul bordo l'anca si chiudeva oltre 165° e la coscia si schiacciava. Bacino meno inclinato, schiena più curva e ginocchia fra le braccia.
 - **Nel gioco:** la clip resta sul posto; `<uscita>_moto.json` dà i metri in avanti e in alto e la distanza dal muro.
 - **Confronto:** [le sei pose](../../production/qa/evidence/wren-definitivo/appiglio-pose.jpg)
+
+### Mosse nuove nel gioco di oggi
+- **Che cosa fa:** Porta scavalco, arrampicata e risalita sul bordo nel gioco, prima che ci sia il nuovo Wren.
+- **Stato:** in prova. Montate il 29/12; aspettano il parere di Valerio con il gioco in mano.
+- **Dove sta:** `tools/blender/wren/anima/al_gioco.py` le porta sullo scheletro di oggi; clip e strade in `assets/art/3d/characters/wren/char_wren_moves.glb` e `.json`; `src/gameplay/player/wren_moves.gd`, `player_traversal.gd`, `player_animator.gd`; valori in `src/data/player_stats.gd`. PR 953.
+- **Costo:** 0,6 MB di clip, nessuna texture. Millisecondi non misurati.
+- **Fonte:** inventata; le mosse sono le tre schede qui sopra e sotto
+- **Problema:** il gioco spingeva il corpo a velocità costante e la clip andava per conto suo: mani e piedi scivolavano. Il nuovo Wren (102 ossa, 1,80 m) non è ancora montato; quello di oggi ne ha 53 ed è alto 1,70 m.
+- **Come funziona:** la mossa si riduce del 12% intorno al punto toccato e braccia e gambe si ricalcolano perché mani e piedi restino sulla pietra. Nel gioco il corpo percorre la strada scritta nel `.json` e la clip sta sempre allo stesso istante della strada. Lo scavalco sceglie la clip più vicina all'altezza del muro (0,35, 0,9 o 1,2 m). In parete la clip avanza con i metri saliti.
+- **Valori cambiati:** salita da 1,5 a 0,75 m/s, con più presa prima di stancarsi; lo scavalco parte fino a 1,1 m dal muro (`vault_reach`) e dura quanto la clip: `vault_time` non c'è più; la risalita dura circa 2,5 s (`ledge_rate`).
+- **Controllo:** `tests/unit/player/test_wren_moves.gd` e `tests/integration/player/test_traversal.gd`. [Fotogrammi in Godot](../../production/qa/evidence/wren-definitivo/mosse-nel-gioco-godot.jpg).
+- **Limite:** la scala a pioli usa ancora le clip vecchie. Di lato in parete si ripete la salita. Accovacciato sul bordo l'asta della lancia sfiora la testa. Le mani si agganciano al muro, non alle singole pietre.
 
 ### Borsa e linguette appoggiate alla coscia
 - **Che cosa fa:** Tiene la borsa e le linguette della cintura sopra i pantaloni quando la coscia si alza.

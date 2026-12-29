@@ -86,7 +86,7 @@ func test_a_ledge_climb_never_ends_under_rising_ground() -> void:
 	await PhysicsTicks.run(self, 20)
 	_player.input.jump_pressed = true
 	var lowest := INF
-	for i in 60:
+	for i in 180:
 		await PhysicsTicks.run(self, 1)
 		if _player.state == Player.State.MOVE:
 			var z := _player.global_position.z

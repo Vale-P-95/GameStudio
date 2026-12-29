@@ -365,7 +365,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Costo:** nessuno: cambiano solo i pesi.
 - **Fonte:** inventata
 - **Problema:** punti a pochi millimetri avevano pesi diversi di un decimo, che a coscia alzata diventano quasi un centimetro.
-- **Come funziona:** i pesi si mediano su 3 cm di stoffa fino a 1,05 m da terra, sfumano a 1,08 e valgono per i due strati del farsetto, per i LOD e per le braghe che stanno sotto. Al centro il gluteo si divide fra bacino e coscia, così bastano quattro ossa. Da 1,04 m in su la cintura segue solo il bacino: con un decimo di coscia scendeva e apriva una fessura nera. Il suo bordo dietro, tagliato a denti, è una riga dritta a 1,066 m; la cima delle braghe rientra di 6 mm; due facce rovesciate sono spianate.
+- **Come funziona:** i pesi si mediano su 3 cm di stoffa fino a 1,05 m da terra, sfumano a 1,08 e valgono per i due strati del farsetto, per i LOD e per le braghe che stanno sotto. Al centro il gluteo si divide fra bacino e coscia, così bastano quattro ossa. Da 1,04 m in su la cintura segue solo il bacino: con un decimo di coscia scendeva e apriva una fessura nera. Lo strato di sotto del farsetto segue la schiena e non il bacino, così la giacca non si apre quando Wren si curva; la linguetta davanti segue tutta il suo osso. Il bordo dietro della cintura, tagliato a denti, è una riga dritta a 1,066 m; la cima delle braghe rientra di 6 mm; due facce rovesciate sono spianate.
 - **Scartato:** mediare solo il farsetto: al centro le braghe lo bucavano. Togliere di netto il quinto osso: faceva una tacca nel mezzo. Sfumare più in basso, fra 1,00 e 1,045 m: restavano due macchie scure fra le pieghe dietro.
 
 ### Avambraccio dentro la manica
