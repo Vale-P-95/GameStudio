@@ -45,12 +45,14 @@ Proposta del 29/12/2026, dopo la conferma del grigio. Prima ciò che sta sul per
 | 3 | Reti, graticci e muri al posto delle otto barriere dei tetti; parapetti mancanti; sbarre alle porte chiuse; scale alte in pietra: **fatte il 29/12**, da misurare sul PC | tavola 2-5 | |
 | 4 | Barca sotto la gru e barca a remi sulle guide | tavola 7 | **Finite il 29/12** |
 | 5 | Orti, rastrelliere, parete dell'altopiano | **approvata il 29/12**: si può modellare | Appiglio, arrampicata |
-| 6 | Corderia con i sacchi, scala accanto al montacarichi | oggetti approvati; spiazzo nuovo in grigio da confermare | Scala a pioli |
-| 7 | Capanna della vedetta | rifatta in grigio, da confermare | nessuna, si sale a piedi |
+| 6 | Corderia con i sacchi, scala accanto al montacarichi | **approvata il 29/12** con lo spiazzo nuovo in grigio | Scala a pioli |
+| 7 | Capanna della vedetta | **approvata il 29/12** nel grigio rifatto | nessuna, si sale a piedi |
 
 **Aggiunte al grigio il 29/12**, perché ogni cosa abbia un uso: vasca degli orti ai piedi del muro della strada, riempita da una piccola sorgente della rupe, mucchio d'alghe per concime, tettoia sulla ruota della corderia. Nei modelli finiti il prato dell'altopiano va spianato attorno alle aiuole: oggi le copre.
 
 Per i passi 5-7 le tavole sono fatte il 29/12: [prompt, allegati e correzioni](../../../assets/ai-generated/prompts/orti-corderia-vedetta-2026-12-29.md). Valerio ha approvato orti, scesa dalla strada e materiali con oggetti; ha chiesto più spazio attorno ai sacchi e gradini di pietra alla vedetta.
+
+**Superfici (Valerio, 29/12):** non ripetere sempre le stesse, variare tipi di materiale e colori, renderle vissute e un po' rovinate; se serve se ne creano di nuove con Material Maker.
 
 **Corretto in grigio il 29/12** ([viste](../../../production/qa/evidence/narrows-porto/sacchi-vedetta-grigio-2026-12-29.jpg)):
 
