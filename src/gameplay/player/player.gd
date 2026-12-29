@@ -665,20 +665,6 @@ func _hold_charge(delta: float) -> bool:
 	return false
 
 
-## The blow under way, or the last one.
-func current_attack() -> AttackData:
-	return _attack
-
-
-## Seconds spent in the current state.
-func state_seconds() -> float:
-	return _state_time
-
-
-func dodge_direction() -> Vector3:
-	return _dodge_dir
-
-
 ## Charge level of the heavy being held, 0 when none.
 func charge_level() -> int:
 	return _charge_level

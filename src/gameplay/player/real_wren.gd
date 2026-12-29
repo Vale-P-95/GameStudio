@@ -53,9 +53,12 @@ const BLENDS := {
 	&"Climb_Up": 0.25,
 	&"Ledge_Pull": 0.25,
 }
-## Where the sheath hangs from the hips, in the space of the model at rest.
-const SHEATH := Vector3(0.2, 1.0, -0.02)
-const SHEATH_TILT := Vector3(-28.0, 0.0, 172.0)
+## Degrees the point sinks in the loose fist when no blow is under way.
+const LOWERED := 38.0
+## Where the two rings of the sheath hang from the belt, in the space of the model at rest:
+## the mouth is forward, the point back and a little out, clear of the leg.
+const SHEATH_RING := Vector3(0.192, 0.985, 0.046)
+const SHEATH_POINT := Vector3(0.12, -0.85, -0.53)
 
 var player: Player
 var model: Node3D
@@ -77,6 +80,8 @@ var _gesture: StringName
 var _next_gesture := 0
 var _state_time := 0.0
 var _calm := 0.0
+var _sword_grip: Transform3D
+var _lowered := 0.0
 var _air_time := 0.0
 var _jump: StringName
 var _jump_speed := 5.0
@@ -246,20 +251,26 @@ func _land(speed: float) -> void:
 
 ## The clip and the second of it to show; an empty clip is the walk and run cycle.
 func _choose(speed: float, delta: float) -> Array:
+	var out: Array = []
 	match player.state:
 		Player.State.DODGE, Player.State.ROLL:
-			return [&"Capriola", _state_time]
+			out = [&"Capriola", _state_time]
 		Player.State.ATTACK:
-			var heavy := player.current_attack().heavy
-			return [&"Colpo_Pesante" if heavy else &"Colpo_Leggero", player.state_seconds()]
+			var blow := &"Colpo_Pesante" if player._attack.heavy else &"Colpo_Leggero"
+			out = [blow, player._state_time]
 		Player.State.VAULT, Player.State.LEDGE, Player.State.CLIMB:
-			return _choose_traversal()
+			out = _choose_traversal()
 		Player.State.LAND_HARD:
-			return [&"Discesa", float(clip_data(&"Discesa")["arrivo"]) + _state_time]
+			out = [&"Discesa", float(clip_data(&"Discesa")["arrivo"]) + _state_time]
 		Player.State.HURT:
-			return [&"Salta", float(clip_data(&"Salta")["arrivo"]) + _state_time * 0.6]
+			out = [&"Salta", float(clip_data(&"Salta")["arrivo"]) + _state_time * 0.6]
 		Player.State.DEAD:
-			return [&"Discesa", float(clip_data(&"Discesa")["arrivo"]) + minf(_state_time, 0.18)]
+			out = [&"Discesa", float(clip_data(&"Discesa")["arrivo"]) + minf(_state_time, 0.18)]
+	return out if not out.is_empty() else _choose_free(speed, delta)
+
+
+## In the air, landing, walking or standing.
+func _choose_free(speed: float, delta: float) -> Array:
 	if _jump != &"":
 		return [_jump, air_second(clip_data(_jump), player.velocity.y, _jump_speed)]
 	if _air_time >= AIR_GRACE:
@@ -330,7 +341,7 @@ func _on_state_changed(_state: Player.State) -> void:
 	_gesture = &""
 	_still_time = 0.0
 	if player.state == Player.State.DODGE:
-		player.visual.rotation.y = MovementMath.yaw_of(player.dodge_direction())
+		player.visual.rotation.y = MovementMath.yaw_of(player._dodge_dir)
 
 
 func _build_tree() -> void:
@@ -417,6 +428,7 @@ func _mount_sword() -> void:
 	_hand_sword = sword.instantiate()
 	var rest := skeleton.get_bone_global_rest(skeleton.find_bone("DEF-hand.R"))
 	_hand_sword.transform = rest.affine_inverse() * at_rest
+	_sword_grip = _hand_sword.transform
 	hand.add_child(_hand_sword)
 	# The trail and the effects follow the pivot, which points along -Z.
 	player.weapon_pivot.visible = false
@@ -428,9 +440,13 @@ func _mount_sword() -> void:
 	var sheath: Node3D = (
 		(load(FOLDER + "/spada/wpn_wren_scabbard.glb") as PackedScene).instantiate()
 	)
-	var turn := Basis.from_euler(SHEATH_TILT * PI / 180.0)
+	var along := SHEATH_POINT.normalized()
+	var out := Vector3.RIGHT.slide(along).normalized()
+	var turn := Basis(along.cross(out), along, out)
+	var ring := sheath.find_child("RingSocket_0", true, false) as Node3D
+	var mouth := SHEATH_RING - turn * ring.position
 	var hips_rest := skeleton.get_bone_global_rest(skeleton.find_bone("DEF-hips"))
-	sheath.transform = hips_rest.affine_inverse() * Transform3D(turn, SHEATH)
+	sheath.transform = hips_rest.affine_inverse() * Transform3D(turn, mouth)
 	hips.add_child(sheath)
 	_sheathed_sword = sword.instantiate()
 	(sheath.find_child("SwordSocket", true, false) as Node3D).add_child(_sheathed_sword)
@@ -444,3 +460,11 @@ func _carry_sword(delta: float) -> void:
 	var in_hand := player.weapon_drawn and not clip in [&"Climb_Up", &"Ledge_Pull"]
 	_hand_sword.visible = in_hand
 	_sheathed_sword.visible = not in_hand
+	var blow := clip in [&"Colpo_Leggero", &"Colpo_Pesante"]
+	_lowered = move_toward(_lowered, 0.0 if blow else 1.0, delta * (9.0 if blow else 3.0))
+	_hand_sword.transform = _sword_grip
+	var blade := _hand_sword.global_basis.y.normalized()
+	var axis := blade.cross(Vector3.DOWN)
+	if _lowered > 0.0 and axis.length() > 0.05:
+		var turn := minf(deg_to_rad(LOWERED) * _lowered, blade.angle_to(Vector3.DOWN) * 0.7)
+		_hand_sword.global_basis = Basis(axis.normalized(), turn) * _hand_sword.global_basis
