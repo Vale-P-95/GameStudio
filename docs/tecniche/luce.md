@@ -132,15 +132,16 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Sagome d'ombra con meno triangoli
 - **Che cosa fa:** Le forme che non si vedono e fanno solo ombra passano prima a un livello di dettaglio più leggero.
-- **Stato:** in prova
-- **Dove sta:** voci "sagome d'ombra ..." di `tools/godot/harbour_trials.gd` (`lod_bias` 0,5 e 0,2).
+- **Stato:** scartata
+- **Dove sta:** niente nel codice.
 - **Costo:** nessuno in più: i livelli di dettaglio li ha già fatti l'importazione.
 - **Fonte:** adattata. È il `lod_bias` di Godot.
-- **Esito in breve:** da misurare sul PC, con il confronto delle ombre
+- **Esito in breve:** nessun guadagno misurato
 - **Problema:** le sagome d'ombra delle stanze hanno da 114.000 a 360.000 triangoli e il sole le ridisegna in più fasce.
 - **Come funziona:** `lod_bias` sotto 1 fa scegliere prima il livello più grossolano; vale solo per chi ha `SHADOWS_ONLY`, quindi niente di visibile cambia forma.
-- **Come si usa:** le voci di `harbour_trials` le confrontano e le cronometrano, anche in movimento.
-- **Limiti:** un muro d'ombra semplificato può lasciar filtrare luce in una stanza o spostare il bordo di un'ombra; lo dirà il confronto.
+- **Come si usa:** non si usa.
+- **Misurato:** PC (GTX 1660 Super, 2560 × 1440), 5.808 sagome con `lod_bias` 0,5 e 0,2, 18 viste: −0,00 e +0,02 ms in media, fra −0,15 e +0,13, cioè rumore ([misure](../ricerche/alleggerimento/dati/giro-2026-12-29-pomeriggio.md)).
+- **Limiti:** i millisecondi non cambiano: il costo delle ombre in quelle viste non sta nei triangoli di queste sagome.
 
 ### Luce rimbalzata sotto i portici
 - **Che cosa fa:** Due luci deboli imitano il sole che rimbalza dal lastricato sotto la loggia.

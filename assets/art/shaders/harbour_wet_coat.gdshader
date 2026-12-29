@@ -26,6 +26,10 @@ void fragment() {
 	vec3 left = shore_at(world_at, skin, world_normal.y);
 	// Under the sea the water darkens and shines by itself.
 	float bare = smoothstep(-0.25, 0.0, world_at.y - sea_level);
+	// Dry, or under the sea: nothing to darken and nothing to shine.
+	if (bare * max(left.x, left.y) <= 0.0) {
+		discard;
+	}
 	ALBEDO = vec3(0.0);
 	ALPHA = left.x * darkening * bare;
 	SPECULAR = 0.5 * left.y * bare;

@@ -36,6 +36,8 @@ uniform sampler2D gravel_spots : hint_default_black, filter_linear_mipmap, repea
 // trodden on wet sand.
 uniform vec4 prints[PRINTS];
 uniform int print_count = 0;
+// x, z of the two corners of the ground the prints can touch.
+uniform vec4 print_box = vec4(-1e9, -1e9, 1e9, 1e9);
 
 varying vec3 world_at;
 varying vec3 world_normal;
@@ -105,15 +107,23 @@ void fragment() {
 	float under = 1.0 - smoothstep(-0.14, 0.0, over + rough_edge);
 	float firm = max(left.x, 1.0 - smoothstep(0.07, 0.17, over + rough_edge)) * (1.0 - under);
 	// Shell grit lies in drifts where the higher waves give up.
-	float drift = smoothstep(0.42, 0.68, shore_noise(at * 0.55 + 7.0) * 0.7 + shore_noise(at * 2.1) * 0.3);
-	float shells = (1.0 - smoothstep(0.025, 0.065, abs(over + rough_edge - 0.17))) * drift;
+	float shells = 1.0 - smoothstep(0.025, 0.065, abs(over + rough_edge - 0.17));
+	if (shells > 0.0) {
+		shells *= smoothstep(0.42, 0.68, shore_noise(at * 0.55 + 7.0) * 0.7 + shore_noise(at * 2.1) * 0.3);
+	}
 	float high = (1.0 - firm) * (1.0 - under) * (1.0 - shells);
-	float walked = smoothstep(0.62, 0.8, shore_noise(at * 0.45 + 19.0) * 0.75 + shore_noise(at * 1.9) * 0.25);
+	float walked = 0.0;
+	if (high > 0.0) {
+		walked = smoothstep(0.62, 0.8, shore_noise(at * 0.45 + 19.0) * 0.75 + shore_noise(at * 1.9) * 0.25);
+	}
 	firm *= 1.0 - shells;
 
 	vec2 uv = at / TILE;
 	vec2 other = vec2(uv.x * 0.788 + uv.y * 0.616, -uv.x * 0.616 + uv.y * 0.788) * 0.83 + 0.37;
-	float turned = smoothstep(0.4, 0.6, shore_noise(at * 0.6 + 3.0) * 0.75 + shore_noise(at * 2.7) * 0.25);
+	float turned = 0.0;
+	if (firm + shells + high > 0.0) {
+		turned = smoothstep(0.4, 0.6, shore_noise(at * 0.6 + 3.0) * 0.75 + shore_noise(at * 2.7) * 0.25);
+	}
 	vec4 grads = vec4(dFdx(uv), dFdy(uv));
 	vec4 other_grads = vec4(dFdx(other), dFdy(other));
 	float total = max(under + firm + shells + high, 0.001);
@@ -142,7 +152,8 @@ void fragment() {
 
 	vec3 mark = vec3(0.0);
 	vec2 slope = vec2(0.0);
-	if (print_count > 0) {
+	if (print_count > 0 && all(greaterThanEqual(at, print_box.xy))
+			&& all(lessThanEqual(at, print_box.zw))) {
 		mark = trodden(at);
 		float e = 0.005;
 		slope = vec2(trodden(at + vec2(e, 0.0)).x - trodden(at - vec2(e, 0.0)).x,
