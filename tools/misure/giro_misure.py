@@ -257,7 +257,7 @@ def misura(voce, copia, godot, uscita, pausa):
         prepara(voce, copia, godot, qui)
         esito["pausa_s"] = round(raffredda(*pausa))
         esito["gradi_prima"] = (scheda() or stato)["gradi"]
-        valori = {"godot": godot, "copia": copia, "uscita": qui, "python": sys.executable}
+        valori = {"godot": godot, "copia": copia, "uscita": qui, "python": sys.executable, "qui": QUI}
         attesi = [qui / nome for nome in voce["attesi"]]
         vecchi = {file: file.stat().st_mtime_ns for file in attesi if file.exists()}
         inizio = time.monotonic()

@@ -29,6 +29,10 @@ float shore_noise(vec2 at) {
 // Loose bubbles on a grid of `size` m, `share` of its cells full: single rounds, that never touch
 // into a net. Seen from too far to tell them apart they are their average.
 float shore_bubbles(vec2 at, float size, float share, float pixel) {
+	// Too far to tell them apart: the average alone, without drawing what would be thrown away.
+	if (pixel / size >= 0.8) {
+		return share * 0.13;
+	}
 	vec2 cell = floor(at / size);
 	vec2 part = at / size - cell;
 	float kept = step(shore_dice(cell + 17.0), share);
@@ -46,6 +50,9 @@ float shore_bubbles(vec2 at, float size, float share, float pixel) {
 // Round holes in a film of foam, one to a cell of `size` m, no two alike: `open` is how wide they got
 // (0-1). x: 1 in a hole, y: 1 on the lip round it. From too far to tell them apart, their average.
 vec2 shore_holes(vec2 at, float size, float open, float pixel) {
+	if (pixel / size >= 0.9) {
+		return vec2(open * open * 0.45, 0.2 * open);
+	}
 	// Each row slides by its own bit, or the holes would stand in files.
 	at /= size;
 	at.x += shore_dice(vec2(floor(at.y), 5.0)) * 7.0;
@@ -81,11 +88,16 @@ vec3 shore_at(vec3 at, vec2 skin, float up) {
 		return vec3(0.0);
 	}
 	vec4 here = sea_at(at.xz);
-	float turns = turns_at(at.xz, here);
 	float grain = shore_noise(skin * 3.1) * 0.6 + shore_noise(skin * 11.0) * 0.4;
 	float wall = 1.0 - smoothstep(0.35, 0.8, up);
 	// Water creeps a little farther than the wave, by fingers.
 	float edge = over - (grain - 0.3) * 0.035;
+	// Above the highest any wave gets here (the biggest of its group, the longest jump) all four
+	// would be passed over one by one: nothing to work out.
+	if (edge >= here.g * swell * (1.0 + wall * spray_up * 1.9)) {
+		return vec3(0.0);
+	}
+	float turns = turns_at(at.xz, here);
 	float latest = floor(turns + 0.5);
 	vec3 left = vec3(0.0);
 	float under = 0.0;
@@ -140,22 +152,27 @@ vec3 shore_at(vec3 at, vec2 skin, float up) {
 		float lies = clamp((patches - worn * 0.8 + 0.2) * 1.35, 0.0, 1.0) * (1.0 - smoothstep(0.45, 1.2, worn));
 		lies *= smoothstep(0.0, 0.8, top) * laid;
 		// A film with round holes of four sizes: the thinner it lies the wider they open, until only
-		// the loose bubbles are left.
-		vec2 wavy = skin + away + (vec2(shore_noise(skin * 3.1 + 40.0), shore_noise(skin * 3.1 - 23.0)) - 0.5) * 0.15;
-		float open = 1.0 - lies;
-		vec2 large = shore_holes(wavy, 0.19, open * 1.2 - 0.1, pixel);
-		vec2 middling = shore_holes(wavy.yx * mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)), 0.083, open * 1.25, pixel);
-		vec2 small = shore_holes(wavy * mat2(vec2(0.6, 0.8), vec2(-0.8, 0.6)), 0.037, open * 0.9 + 0.3, pixel);
-		vec2 tiny = shore_holes(wavy.yx, 0.0145, 0.62, pixel);
-		float film = (1.0 - large.x) * (1.0 - middling.x) * (1.0 - small.x * 0.8);
-		float lip = max(max(large.y, middling.y), small.y);
-		float body = mix(0.36, 0.8, lies) * (1.0 - tiny.x * 0.5) + tiny.y * 0.12 + lip * 0.25;
-		float froth = clamp(film * body, 0.0, 0.95) * smoothstep(0.1, 0.32, lies);
+		// the loose bubbles are left. Thinner than a tenth no film shows: no holes to cut in it.
+		float froth = 0.0;
+		if (lies > 0.1) {
+			vec2 wavy = skin + away + (vec2(shore_noise(skin * 3.1 + 40.0), shore_noise(skin * 3.1 - 23.0)) - 0.5) * 0.15;
+			float open = 1.0 - lies;
+			vec2 large = shore_holes(wavy, 0.19, open * 1.2 - 0.1, pixel);
+			vec2 middling = shore_holes(wavy.yx * mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)), 0.083, open * 1.25, pixel);
+			vec2 small = shore_holes(wavy * mat2(vec2(0.6, 0.8), vec2(-0.8, 0.6)), 0.037, open * 0.9 + 0.3, pixel);
+			vec2 tiny = shore_holes(wavy.yx, 0.0145, 0.62, pixel);
+			float film = (1.0 - large.x) * (1.0 - middling.x) * (1.0 - small.x * 0.8);
+			float lip = max(max(large.y, middling.y), small.y);
+			float body = mix(0.36, 0.8, lies) * (1.0 - tiny.x * 0.5) + tiny.y * 0.12 + lip * 0.25;
+			froth = clamp(film * body, 0.0, 0.95) * smoothstep(0.1, 0.32, lies);
+		}
 		float share = clamp(lies * 0.9 + smoothstep(worn * 0.6, worn * 0.6 + 0.5, patches) * 0.1 * laid, 0.0, 1.0)
 				* (1.0 - smoothstep(0.9, 1.7, worn));
-		float dots = shore_bubbles(skin + wave * 0.31, 0.0065, share * 0.8, pixel) * 0.5;
-		dots = max(dots, shore_bubbles(skin.yx - wave * 0.17, 0.015, share * 0.3, pixel) * 0.55);
-		froth += dots * (1.0 - froth);
+		if (share > 0.0) {
+			float dots = shore_bubbles(skin + wave * 0.31, 0.0065, share * 0.8, pixel) * 0.5;
+			dots = max(dots, shore_bubbles(skin.yx - wave * 0.17, 0.015, share * 0.3, pixel) * 0.55);
+			froth += dots * (1.0 - froth);
+		}
 		left.z = max(left.z, froth * smoothstep(0.0, 0.25, top) * (1.0 - wall));
 	}
 	return vec3(max(left.x, under), max(left.y, under * (1.0 - 0.75 * wall)), left.z);

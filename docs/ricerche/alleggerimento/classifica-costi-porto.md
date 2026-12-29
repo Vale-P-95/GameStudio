@@ -142,3 +142,25 @@ Porto di `d881713b1` (con barche e spigoli rotti, senza la torre nuova della PR 
 
 I danni della PR 932 non hanno un costo misurabile (entro 0,3 ms, in più e in meno). Differenze sotto 0,3 ms non sono affidabili. Al tramonto i triangoli non coincidono fra il giro degli interventi e il porto di oggi: confrontare le voci solo dentro lo stesso giro. Il materiale delle tele non si è caricato (manca `canvas_patched_normal_rough.webp` nella copia parziale, da aggiungere a `tools/misure/percorsi.txt`): il loro costo non è contato.
 
+
+## Giro del pomeriggio del 29/12 e il punto peggiore
+
+Dati: [giro-2026-12-29-pomeriggio](dati/giro-2026-12-29-pomeriggio.md). Nel gioco: sabbia, schiuma e velo bagnato leggeri (0 punti diversi). Scartate le sagome d'ombra semplificate.
+
+**Rupe A al tramonto: 30,3 ms (33 fps), ne vanno tolti 13,6.** Le voci qui sotto vengono dalla notte del 29/12, prima degli alleggerimenti: quello che resta oggi è dedotto, non misurato, e le voci si sovrappongono.
+
+| Voce | Notte del 29/12 | Dopo gli interventi |
+|---|---|---|
+| Pini | 12,6 ms | circa 7 (tolti 5,6 misurati) |
+| Piante basse della riva | 11,2 ms | circa 10 |
+| Ombre del sole | 6,2 ms | non rimisurate |
+| Occlusione ambientale | 5,6 ms | non rimisurata |
+| Antialiasing | 4,8 ms | non rimisurato |
+| Luce del cielo aperto e sua ombra | 3,0 ms | non rimisurata |
+
+Proposte a parità di immagine, **stime non misurate**, non iniziate:
+
+1. Carte di foglie ritagliate sulla forma, per pini e piante basse: meno superficie vuota da disegnare. Stima 2-4 ms.
+2. Piante piccole fuori dall'ombra del cielo aperto (ombra già molto sfumata), da confrontare. Stima 1-2 ms.
+
+Insieme porterebbero il punto a circa 24-27 ms: non a 60 fps.

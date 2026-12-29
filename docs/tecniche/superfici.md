@@ -81,16 +81,16 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Sabbia senza i conti che non si vedono
 - **Che cosa fa:** La sabbia salta i sorteggi che non arrivano nell'immagine e cerca le orme solo nel riquadro dove ce ne sono.
-- **Stato:** in prova
-- **Dove sta:** `tools/godot/sabbia_leggera.gdshader`, voci "sabbia ..." di `tools/godot/harbour_trials.gd`; il riquadro lo dà `harbour_sand.gd`. Il gioco usa ancora `sabbia.gdshader`.
+- **Stato:** nel porto di prova
+- **Dove sta:** `src/levels/narrows_porto/sabbia.gdshader`; il riquadro delle orme lo dà `harbour_sand.gd`.
 - **Costo:** nessuno in più.
 - **Fonte:** inventata.
-- **Esito in breve:** nel cloud immagine uguale; guadagno da misurare sul PC
+- **Esito in breve:** identica sul PC; le orme non costano più
 - **Problema:** con 48 orme a terra ogni punto di sabbia, anche lontano, le scorre tutte cinque volte. Le misure fatte finora non lo vedono, perché nella scena di prova Wren non cammina.
 - **Come funziona:** fuori dal riquadro che contiene le orme il giro si salta; le conchiglie, il calpestio e il pezzo girato si sorteggiano solo dove possono comparire.
-- **Come si usa:** le voci di `harbour_trials` la confrontano e la cronometrano, anche con 48 orme lontane.
-- **Misurato:** cloud (Compatibility, 960 × 540, piano e muro di prova con 20 orme, 4 viste per 3 istanti, sorteggio a numeri interi): al massimo 1 livello su 255 di differenza.
-- **Limiti:** dentro il riquadro il costo delle orme resta; il guadagno dai soli sorteggi è probabilmente piccolo.
+- **Come si usa:** niente da fare, è automatico.
+- **Misurato:** PC (GTX 1660 Super, 2560 × 1440), 0 punti diversi in 18 viste, da fermo e in movimento. Senza orme il guadagno è nullo; 48 orme costavano 0,26 ms in media e fino a 1,06, con questa versione 0,02 ([misure](../ricerche/alleggerimento/dati/giro-2026-12-29-pomeriggio.md)).
+- **Limiti:** misurato con orme lontane: dentro il riquadro delle orme vere il costo resta.
 
 ### Libreria di materiali 3D
 - **Che cosa fa:** Una raccolta di pietre, legni e suoli con rilievo, uguale per tutte le terre.
