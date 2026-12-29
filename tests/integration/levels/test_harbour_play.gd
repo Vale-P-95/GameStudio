@@ -3,6 +3,8 @@ extends GdUnitTestSuite
 ## know the ground, the chosen camera and the rest by the fire of the inn.
 
 const SETTLE := 40
+## A plank in the middle of the rope bridge, clear of the grass at both ends.
+const BRIDGE := Vector3(-5.2, 22.4, -52.0)
 
 
 func _tidy(level: Node) -> void:
@@ -37,13 +39,13 @@ func _hears_its_ground(level: NarrowsZone) -> void:
 		"Spiaggia": &"wren_step_sand",
 		"Banchina": &"wren_step_stone",
 		"Promontorio": &"wren_step_grass",
-		"Ponte di corda": &"wren_step_wood",
 		"Fondo della cava": &"wren_step_gravel",
 	}
 	for place: String in floors:
 		var at := NarrowsPorto.point_of(level.data["luoghi"][place]["punto"])
 		var step := PlayerSounds.step_for(level.ground_floor(at), false)
 		assert_str(String(step)).override_failure_message(place).is_equal(String(floors[place]))
+	assert_str(level.ground_floor(BRIDGE)).is_equal("wood")
 
 
 func _changes_camera(level: NarrowsZone) -> void:
