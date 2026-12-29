@@ -148,6 +148,7 @@ func _ready() -> void:
 	if args.has("definitivo"):
 		_rooms = _standing(ROOM_SPOTS)
 		spots.append_array(_rooms)
+	spots = _more_spots(spots)
 	_found["punti"] = spots.map(func(at: Vector4) -> Array: return [at.x, at.y, at.z, at.w])
 	if spots.is_empty():
 		_faults.append("nessun punto con terra sotto")
@@ -522,6 +523,11 @@ func _go(light: String, spot: Vector4) -> void:
 	_camera.attributes = _eye.attributes
 	_camera.environment = _eye.environment
 	_camera.make_current()
+
+
+## A trial that looks from places of its own too adds them here.
+func _more_spots(spots: Array[Vector4]) -> Array[Vector4]:
+	return spots
 
 
 ## In a corner the eye comes so near that Wren is out of the picture: no place to judge a view from.
