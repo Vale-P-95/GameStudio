@@ -1,9 +1,9 @@
 [
  {
   "nome": "interventi",
-  "titolo": "Occlusion culling, piante basse, pini e ombre meno morbide, QHD",
-  "ramo": "claude/project-thread-dpawcq",
-  "commit": "d881713b1",
+  "titolo": "Pini, ombre di giorno e torre, QHD, anche in movimento",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "c82477085",
   "comando": [
    "{godot}",
    "--path",
@@ -28,35 +28,8 @@
  {
   "nome": "porto-ora",
   "titolo": "Porto di oggi, QHD",
-  "ramo": "claude/project-thread-dpawcq",
-  "commit": "d881713b1",
-  "comando": [
-   "{godot}",
-   "--path",
-   "{copia}",
-   "--rendering-method",
-   "forward_plus",
-   "--disable-vsync",
-   "res://tools/godot/harbour_cost.tscn",
-   "--",
-   "{uscita}",
-   "2560x1440",
-   "insieme",
-   "punti={uscita}/../../giro-uscita/porto/costi.json"
-  ],
-  "minuti": 20,
-  "attesi": [
-   "costi.md",
-   "costi.json"
-  ],
-  "pagina": "costi.md",
-  "spazio_gb": 0.3
- },
- {
-  "nome": "porto-senza-danni",
-  "titolo": "Porto di oggi senza i danni della PR 932, QHD",
-  "ramo": "claude/project-thread-dpawcq",
-  "commit": "f81826544",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "c82477085",
   "comando": [
    "{godot}",
    "--path",
@@ -82,8 +55,8 @@
  {
   "nome": "porto-ora-fhd",
   "titolo": "Porto di oggi, Full HD",
-  "ramo": "claude/project-thread-dpawcq",
-  "commit": "d881713b1",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "c82477085",
   "comando": [
    "{godot}",
    "--path",
