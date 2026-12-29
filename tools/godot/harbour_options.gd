@@ -4,9 +4,11 @@
 ##   fsr         the picture drawn smaller and rebuilt by FSR 2, at several fixed sizes
 ##
 ##   godot --path . --disable-vsync res://tools/godot/harbour_options.tscn -- <folder> <WxH>
-##   punti=costi.json <question> [immagini]
+##   punti=costi.json <question> [immagini] [senza_vento]
 ## With `immagini` it also writes the picture of each change beside the one without it, of the very
 ## same instant, and counts the points that differ; "controllo" is how many differ by themselves.
+## With `senza_vento` the pictures are taken with no wind: a cut leaf bends at more corners than a
+## whole one, and only in still air must the two be the same point by point.
 ## Everything else is as in harbour_trials.
 extends "res://tools/godot/harbour_trials.gd"
 
@@ -249,8 +251,13 @@ func _round(light: String, spot: Vector4) -> void:
 
 
 func _compare(light: String, spot: Vector4) -> void:
-	if _with_pictures:
-		await super(light, spot)
+	if not _with_pictures:
+		return
+	if OS.get_cmdline_user_args().has("senza_vento"):
+		# WindField, which would put it back, stands still while the pictures are taken.
+		get_tree().paused = true
+		RenderingServer.global_shader_parameter_set(&"wind_field", Vector4(1.0, 0.0, 0.0, 0.0))
+	await super(light, spot)
 
 
 ## Nothing to walk for: how much it flickers is not asked here.

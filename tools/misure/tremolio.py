@@ -36,10 +36,20 @@ def main(radice):
             valori = {modo.name: inversioni(modo / moto) for modo in vista.iterdir()}
             for modo, valore in valori.items():
                 righe.append(
-                    {"vista": vista.name, "moto": moto, "modo": modo, "per_mille": round(valore, 3), "di_ombre": round(valore - valori[SENZA], 3)}
+                    {
+                        "vista": vista.name,
+                        "moto": moto,
+                        "modo": modo,
+                        "per_mille": round(valore, 3),
+                        "di_ombre": round(valore - valori[SENZA], 3),
+                    }
                 )
-                print(f"{vista.name[:28]:28} {moto:5} {modo:36} {valore:8.3f} {valore - valori[SENZA]:8.3f}")
-    (Path(radice) / "tremolio.json").write_text(json.dumps(righe, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+                print(
+                    f"{vista.name[:28]:28} {moto:5} {modo:36} {valore:8.3f} {valore - valori[SENZA]:8.3f}"
+                )
+    (Path(radice) / "tremolio.json").write_text(
+        json.dumps(righe, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
 
 
 if __name__ == "__main__":
