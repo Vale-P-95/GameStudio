@@ -7,6 +7,8 @@
 ## In costi.md the row "tutto acceso" is the game as it is. "pini che colorano anche il nascosto"
 ## and "ombre di giorno morbide come prima" put back what was there: read "Risparmio ms" with the
 ## sign turned (a negative number is what the game saves). "torre" is what the tower costs.
+## "schiuma e bagnato con le scorciatoie" is not in the game yet: its saving is read as it stands,
+## and its points must be those of "controllo".
 ## For each view it writes the picture of each change beside the one without it, of the very same
 ## instant, and counts the points that differ; "controllo" is how many differ with no change at all.
 ## In a few views the camera also walks sideways, to count how much each way of drawing flickers.
@@ -16,6 +18,15 @@ extends "res://tools/godot/harbour_cost.gd"
 const OVERDRAWN_PINES := "pini che colorano anche il nascosto"
 const SOFTER_DAY := "ombre di giorno morbide come prima"
 const TOWER := "torre"
+const SHORT_SURF := "schiuma e bagnato con le scorciatoie"
+const SURF := "res://assets/art/shaders/harbour_shore.gdshaderinc"
+const SHORT_INCLUDE := "res://tools/godot/harbour_shore_leggero.gdshaderinc"
+## The shaders that paint the surf of the shore on what stands by the water.
+const SURFED: Array[Shader] = [
+	preload("res://assets/art/shaders/harbour_wet_coat.gdshader"),
+	preload("res://src/levels/narrows_porto/sabbia.gdshader"),
+	preload("res://src/levels/narrows_porto/greybox.gdshader"),
+]
 const PINE_MATERIAL := "foglie_alte"
 ## The view of the tower, as in the table of places.
 const TOWER_SPOT := Vector4(2.6, 3.6, -7.0, deg_to_rad(149.0))
@@ -73,6 +84,13 @@ func _find_voices() -> void:
 	filter.level = _level
 	_say(SOFTER_DAY, [[filter, &"softer", true]])
 	_say(TOWER, [[_level.get_node("Torre"), &"visible", false]])
+	var shortened: Array = []
+	for shader in SURFED:
+		var code := shader.code.replace(SURF, SHORT_INCLUDE)
+		if code == shader.code:
+			_fail("uno shader della riva non include più la schiuma: %s" % shader.resource_path)
+		shortened.append([shader, &"code", code])
+	_say(SHORT_SURF, shortened)
 
 
 ## The middle of every lit room too, with the places of an earlier run or with new ones. In a room
@@ -136,10 +154,11 @@ func _compare(light: String, spot: Vector4) -> void:
 
 
 ## The camera walks sideways a few steps, with the game as it is and then with each of the two ways
-## it had before: how many points jump from one step to the next is how much it flickers.
+## it had before and with the one on trial: how many points jump from one step to the next is how
+## much it flickers.
 func _walk(name_of: String) -> void:
 	var start := _camera.global_transform
-	for title: String in ["", OVERDRAWN_PINES, SOFTER_DAY]:
+	for title: String in ["", OVERDRAWN_PINES, SOFTER_DAY, SHORT_SURF]:
 		var changes: Array = _voices.get(title, [])
 		var before: Array = []
 		for change: Array in changes:
