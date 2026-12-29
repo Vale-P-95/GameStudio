@@ -216,3 +216,13 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** nostra; grigio approvato il 29/12 e tavola 2 di orti, corderia e vedetta. Scansioni Poly Haven, CC0.
 - **Immagine:** [tavola, grigio e modelli finiti](../../production/qa/evidence/narrows-porto/corderia-vedetta-2026-12-29.jpg)
 - **Errori da non rifare:** la canapa con la trama della corda sembrava una bambola di paglia: le fibre sciolte usano la vena del legno; la legatura di una matassa va attorno ai suoi fianchi, non nel vuoto in mezzo; un ripiano di roccia lasciato piano dal voxel sembra una mensola: va mosso anche in altezza.
+
+### Piante da raccogliere negli orti
+- **Che cosa fa:** quattro piante curative con sagoma e colore diversi, riconoscibili da lontano, da raccogliere o masticare per un effetto a tempo.
+- **Stato:** nel porto di prova dal 29/12, scena con le zone nuove; da approvare sulle immagini.
+- **Dove sta:** [modelli](../../tools/blender/narrows_porto/zone/piante_orto.py), [posti](../../src/levels/narrows_porto/data/orti_erbe.json), [raccolta](../../src/levels/narrows_porto/herb_garden.gd), [effetto](../../src/data/tonic.gd)
+- **Come funziona:** foglie modellate con nervature, spessore, orli mossi e rovinati, foglie vecchie in basso, senza ritagli in trasparenza né contorno; due esemplari diversi per pianta, con la zolla di terra al piede. Colore per vertice moltiplicato per un foglio di venature 4096 con la sua mappa dei rilievi, uno solo per tutte: lo stende `GatherPoint`, non sta dentro i modelli. La raccolta, le scorte e la cintura sono quelle delle altre terre; un tonico alla volta.
+- **Costo:** da 23 a 61 mila triangoli per esemplare, 297 mila gli otto insieme (LOD automatici di Godot); circa 43 MB di memoria video stimati per il foglio 4K e i rilievi. Ms e memoria sul PC da misurare.
+- **Fonte:** metodo nostro, sulle tecniche di `ortaggi.py` e sulla raccolta D-057; richiesta di Valerio del 29/12/2026.
+- **Immagine:** [le quattro piante nel gioco](../../production/qa/evidence/narrows-porto/piante-curative-2026-12-29.jpg)
+- **Errori da non rifare:** foglioline a maglia fitta nel cuscino (178 mila triangoli); Godot non usa da solo il colore per vertice su questi modelli, va acceso sul materiale; colori saturi e uniformi e foglie lisce sembrano plastica accanto ai cavoli; denti e onda forti sulle foglie larghe sembrano carta accartocciata; zolla chiara e liscia sembra un disco di carta.
