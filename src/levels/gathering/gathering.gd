@@ -31,7 +31,9 @@ func _init() -> void:
 func build(path: String, ground: Callable, water_level: float, player_layer: int) -> void:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
 	for row: Dictionary in data.get("points", []):
-		var point := GatherPoint.create(StringName(row["item"]), int(row["count"]), player_layer)
+		var point := GatherPoint.create(
+			StringName(row["item"]), int(row["count"]), player_layer, row.get("model", "")
+		)
 		point.name = row["id"]
 		var x := float(row["x"])
 		var z := float(row["z"])

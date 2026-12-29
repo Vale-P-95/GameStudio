@@ -8,7 +8,7 @@
 class_name QuickToolData
 extends Resource
 
-enum Kind { BAIT, SMOKE, OFFERING, BANDAGE, REMEDY, SNARE }
+enum Kind { BAIT, SMOKE, OFFERING, BANDAGE, REMEDY, SNARE, TONIC }
 
 @export var id: StringName
 @export var display_name: String

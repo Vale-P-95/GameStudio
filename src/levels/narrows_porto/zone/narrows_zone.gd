@@ -63,6 +63,10 @@ func _ready() -> void:
 	add_child(player)
 	welcome(player)
 	_sea.welcome(player)
+	var herbs := HerbGarden.new()
+	herbs.name = "HerbGarden"
+	herbs.setup(player)
+	add_child(herbs)
 	choose_view(first_view, true)
 	go_to(start_place)
 	add_child(PauseMenu.new())

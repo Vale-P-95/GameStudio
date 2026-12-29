@@ -23,6 +23,7 @@ NAMES = {
     "clay_shot": "Clay shot", "colour_ball": "Colour balls", "lure": "Bait",
     "offering": "Tale offering", "snare_kit": "Snare kit", "warming_broth": "Hot broth",
     "barbed_bolt": "Barbed bolts",
+    "tidewort": "Tidewort", "limpetwort": "Limpetwort", "harbour_holly": "Harbour holly",
 }
 
 

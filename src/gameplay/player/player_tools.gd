@@ -1,6 +1,6 @@
 ## Quick-tool use for Wren (piano del moveset, mosse 28-31; I-51): the
-## committed gesture, then bait, smoke, an offering, a bandage, a remedy or
-## a snare.
+## committed gesture, then bait, smoke, an offering, a bandage, a remedy, a
+## snare or a chewed plant.
 ##
 ## Split out of `Player`; it drives the player through `p`.
 class_name PlayerTools
@@ -9,6 +9,8 @@ extends RefCounted
 var p: Player
 ## Slot of the gesture in progress, -1 when none.
 var slot := -1
+## The plant Wren has chewed, if any.
+var tonic := Tonic.new()
 ## Passive skills that tune the tools; null leaves them as they are.
 var skills: SkillTree
 ## Ink still coming back, by tool id: x = seconds left, y = per second.
@@ -36,6 +38,8 @@ func start(index: int) -> bool:
 
 ## Ink coming back from bandages and remedies, per physics tick.
 func tick(delta: float) -> void:
+	if tonic.tick(delta):
+		_apply_tonic()
 	for id: StringName in _heals.keys():
 		var left := _heals[id]
 		var step := minf(delta, left.x)
@@ -44,6 +48,19 @@ func tick(delta: float) -> void:
 		_heals[id] = left
 		if left.x <= 0.0:
 			_heals.erase(id)
+
+
+## Chews a plant: its effect replaces the one before. False if it is no tonic.
+func chew(plant: StringName) -> bool:
+	if not tonic.take(plant):
+		return false
+	_apply_tonic()
+	return true
+
+
+## Stamina recovery is the one number held elsewhere; the rest is read live.
+func _apply_tonic() -> void:
+	p.stamina.regen_rate = p.stats.stamina_regen * tonic.factor("stamina_regen")
 
 
 ## True while a cure is still giving Ink back.
@@ -84,6 +101,8 @@ func _apply_tool(t: QuickToolData) -> void:
 			_start_heal(t, t.amount)
 		QuickToolData.Kind.REMEDY:
 			_start_heal(t, t.amount * p.health.max_health)
+		QuickToolData.Kind.TONIC:
+			chew(t.consumable_id)
 		QuickToolData.Kind.SNARE:
 			_place_in_world(Snare.create(t), t.throw_range)
 

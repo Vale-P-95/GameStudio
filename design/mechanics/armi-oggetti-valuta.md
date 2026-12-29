@@ -281,6 +281,11 @@ Il kit ha un limite per oggetto. Le cure sono poche e impegnate (I-74): bendarsi
 | Laccio da trappola | 1, 3 | crafting | trappola a terra: blocca 3 s una creatura piccola o una zampa di una grande | rope ×1, iron ×1 | Cedar Deep |
 | Brodo caldo | 2, 4 | acquisto | per 5 minuti niente malus del freddo (Floe) | — | Floe |
 | Dardi uncinati | 6, 12 | crafting | munizione della balestra: inchioda la parte per 3 s | ash_wood ×1, iron ×2 | Eight Vales |
+| Tidewort (erba di marea) | 2, 2 | raccolta negli orti | masticata: la stamina si ricarica il 25% più in fretta per 4 minuti | — | Narrows |
+| Limpetwort (erba patella) | 2, 2 | raccolta negli orti | masticata: presa in arrampicata +50% (5 → 7,5 s) e salita gratis +40% (2,5 → 3,5 s) per 5 minuti | — | Narrows |
+| Harbour holly (agrifoglio del porto) | 2, 2 | raccolta negli orti | masticata: danni subiti −10% per 4 minuti | — | Narrows |
+
+**I tonici degli orti** (approvati da Valerio il 29/12): se ne tiene uno alla volta, il nuovo prende il posto del vecchio; nessun bonus resta. Un tocco raccoglie, il tasto tenuto mastica subito; quelli nella borsa si possono mettere nella cintura dal banco. Le erbe curative restano materiale del *Rimedio d'erbe*.
 
 Le borse del kit: borsa per bende (cuoio ×2, 30 monete) e borsa per il fumo (cuoio e filo cerato, 25 monete), comprabili fino al massimo della tabella.
 

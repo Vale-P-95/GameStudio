@@ -83,6 +83,7 @@ const KIND_GLYPH := {
 	QuickToolData.Kind.BANDAGE: &"bandage",
 	QuickToolData.Kind.REMEDY: &"remedy",
 	QuickToolData.Kind.SNARE: &"snare",
+	QuickToolData.Kind.TONIC: &"remedy",
 }
 
 ## Seconds the wheel stays fully visible after a tool is pressed or used.
