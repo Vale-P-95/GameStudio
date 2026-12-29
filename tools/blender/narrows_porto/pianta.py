@@ -97,12 +97,68 @@ PORTA_CIMA = 7.9  # cima del muro sopra l'arco della porta del porto
 TORRE = (-5.0, 4.0, 3.4, 22.7)  # centro, mezza larghezza alla base (in mezzo al lato), quota della cima
 # mezza larghezza sotto le mensole, dove cominciano; mezza larghezza e quota della galleria; gronda, colmo
 TORRE_COLLO, TORRE_MENSOLE, TORRE_GALLERIA, TORRE_PIANO, TORRE_GRONDA, TORRE_COLMO = 2.8, 16.3, 3.4, 17.5, 20.44, 22.0
-# il ripiano da cui partono i pioli, accanto alla porta: x0, x1, y0, y1, quota; il lato dove salgono
+# il ripiano accanto alla porta, da cui si legge la tavola di marea: x0, x1, y0, y1, quota
 RIPIANO = (-3.6, -0.45, 0.0, 3.2, 5.6)
-LATO_PIOLI, VARCO_PIOLI = 7, 0.52  # mezza larghezza del varco nella balaustra
-_PIOLI = lambda r, z: (TORRE[0] + r * math.sqrt(0.5), TORRE[1] - r * math.sqrt(0.5), z)  # noqa: E731
-# scala a pioli: piede, cima, da che parte guarda, dove si arriva
-SCALE_A_PIOLI = {"Pioli della torre": (_PIOLI(3.5, 5.6), _PIOLI(3.5, 17.5), (math.sqrt(0.5), -math.sqrt(0.5)), _PIOLI(2.5, 17.5))}
+LATO_VARCO, VARCO = 7, 0.52  # il lato della balaustra dove arriva la scala a giro, e mezza larghezza del varco
+SCALE_A_PIOLI = {}  # nome: piede, cima, da che parte guarda, dove si arriva
+
+
+class GIRO:
+    """La scala di pietra che gira intorno alla torre: gradi intorno all'asse, 0 la porta, 90 il paese, 270 il mare."""
+
+    GRADINI, DA, A, ARRIVO = 60, 14.0, 304.0, 326.0
+    LARGA, IN_CIMA = 1.15, 4.62  # quanto sporge la lastra dal muro; in cima, la distanza dall'asse
+    ALZATA, PASSO = (TORRE_PIANO - RIPIANO[4]) / GRADINI, (A - DA) / GRADINI
+    ROVINA = {31: 0.98, 32: 0.74, 33: 0.62, 34: 0.60, 35: 0.70, 36: 0.92}  # gradino: quanto ne resta contro il muro
+
+    @staticmethod
+    def punto(g, ap, z):
+        """Un punto a `g` gradi e a distanza `ap` dall'asse, misurata in mezzo al lato dell'ottagono."""
+        r = ap / math.cos(math.radians((g + 22.5) % 45 - 22.5))
+        return (TORRE[0] + math.cos(math.radians(g)) * r, TORRE[1] + math.sin(math.radians(g)) * r, z)
+
+    @staticmethod
+    def muro(z):
+        return max(TORRE[2] - (z - RIPIANO[4]) * (TORRE[2] - TORRE_COLLO) / (TORRE_MENSOLE - RIPIANO[4]), TORRE_COLLO)
+
+    @classmethod
+    def quota(cls, i):
+        return RIPIANO[4] + (i + 1) * cls.ALZATA
+
+    @classmethod
+    def orlo(cls, z):
+        """Fin dove arriva la lastra: in cima si allunga, così la testa resta fuori dalle mensole della galleria."""
+        k = min(max((z - 13.4) / 1.1, 0), 1)
+        k = k * k * (3 - 2 * k)
+        return cls.muro(z) + cls.LARGA + (cls.IN_CIMA - cls.muro(z) - cls.LARGA) * k
+
+    @classmethod
+    def resta(cls, i):
+        z = cls.quota(i)
+        return cls.muro(z) + cls.ROVINA[i] if i in cls.ROVINA else cls.orlo(z)
+
+    @classmethod
+    def ritti(cls):
+        """I ferri che portano la cima: gradino, gradi, quota, distanza dall'asse."""
+        r = [(i, cls.DA + (i + 0.5) * cls.PASSO, cls.quota(i), cls.orlo(cls.quota(i)) - 0.10) for i in range(1, cls.GRADINI, 3) if i not in cls.ROVINA]
+        r += [(cls.GRADINI + j, g, TORRE_PIANO, cls.IN_CIMA - 0.10) for j, g in enumerate((307.0, 316.0, 325.0))]
+        return [*r, (cls.GRADINI + 10, 325.0, TORRE_PIANO, 3.62)]
+
+    @classmethod
+    def strappo(cls, i, j):
+        """Fra questi due ritti la cima è rotta."""
+        return i < 33 < j
+
+    @classmethod
+    def cammino(cls):
+        """Dove passa chi sale, dal pianerottolo della porta al varco."""
+        p = []
+        for i in range(0, cls.GRADINI, 2):
+            z = cls.quota(i)
+            p.append(cls.punto(cls.DA + (i + 0.5) * cls.PASSO, min((cls.muro(z) + cls.resta(i)) / 2 + 0.04, cls.resta(i) - 0.22) if z < 13.6 else cls.resta(i) - 0.52, z))
+        return [*p, cls.punto(314.0, 4.0, TORRE_PIANO), cls.punto(315.0, 2.4, TORRE_PIANO)]
+
+
 GRU = (7.75, 3.4, 2.85, BANCHINA + 1.4)  # centro, raggio e cima del basamento: il resto è in gru_ruota.py
 SCIVOLO = (31.0, 36.0, -10.0, 4.0, BANCHINA)
 PONTE = (-13.0, 1.0, 51.1, 52.9, LOCANDA)
@@ -233,6 +289,31 @@ def barche(maglia, scatola):
                                 [(i, m if alto else m * 0.55, d, q if alto else 0.15) for i, m, d, q in ((-1, ma, a, za), (1, ma, a, za), (1, mb, b, zb), (-1, mb, b, zb))]])
     for d in (-1.05, 0.0, 1.10):
         prisma("rullo", [(x + i, y + d + j, su(y + d + j) + h) for h in (0.0, 0.17) for i, j in ((-1.3, -0.07), (1.3, -0.07), (1.3, 0.07), (-1.3, 0.07))])
+
+
+def _scala_a_giro(maglia):
+    """I gradini, la cima che fa da corrimano e, sotto il nome "piano di", la rampa liscia su cui sale il corpo."""
+    scatola = [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
+    g = GIRO
+
+    def spicchio(nome, a, b, za, zb, da, fa, fb, alto, m="muro"):
+        maglia(nome, [g.punto(q, r, z - h) for h in (alto, 0) for q, r, z in ((a, da, za), (a, fa, za), (b, fb, zb), (b, da, zb))], scatola, m)
+
+    for i in range(g.GRADINI):
+        z, a = g.quota(i), g.DA + i * g.PASSO
+        spicchio("Scala a giro", a, a + g.PASSO, z, z, g.muro(z) - 0.1, g.resta(i), g.resta(i), 0.2)
+        # la rampa tocca gli spigoli dei gradini
+        prima = g.resta(max(i - 1, 0))
+        spicchio("piano di Scala a giro", a - g.PASSO, a, z - g.ALZATA, z, g.muro(z) - 0.1, prima, g.resta(i), 0.2)
+    spicchio("arrivo della scala a giro", g.A - g.PASSO, 315.0, TORRE_PIANO, TORRE_PIANO, 3.3, g.IN_CIMA, g.IN_CIMA, 0.2)
+    spicchio("arrivo della scala a giro", 315.0, g.ARRIVO, TORRE_PIANO, TORRE_PIANO, 3.3, g.IN_CIMA, g.IN_CIMA, 0.2)
+    ritti = g.ritti()
+    for (i, a, za, ra), (j, b, zb, rb) in zip(ritti[:-1], ritti[1:]):
+        if not g.strappo(i, j):
+            p, q = g.punto(a, ra, za), g.punto(b, rb, zb)
+            d = math.hypot(q[0] - p[0], q[1] - p[1])
+            nx, ny = (q[1] - p[1]) / d * 0.03, (p[0] - q[0]) / d * 0.03
+            maglia("corda della scala", [(x + s * nx, y + s * ny, z + h) for h in (0.0, 1.0) for (x, y, z), s in ((p, 1), (q, 1), (q, -1), (p, -1))], scatola, "legno")
 
 
 def costruisci(uscita, viste=True):
@@ -480,8 +561,9 @@ def costruisci(uscita, viste=True):
     scatola("rupe est alta", 27, 31, 56, 66, -1.5, 34, "roccia")
     for x0, x1, cima in ((-0.1, 1.7, 5.6), (-1.6, -0.1, 6.6)):
         for y0 in (3.0, 4.8):
-            da = max(x0, RIPIANO[1]) if y0 == 3.0 else x0  # verso il mare si apre sul ripiano dei pioli
+            da = max(x0, RIPIANO[1]) if y0 == 3.0 else max(x0, -0.42)  # verso il mare si apre sul ripiano, verso il paese sulla scala a giro
             scatola("muro scala della torre", da, x1, y0, y0 + 0.2, BANCHINA, cima, "muro")
+    scatola("muro scala della torre", -1.6, -0.42, 4.8, 5.0, BANCHINA, 5.6, "muro")
 
     # fra la rimessa e la rupe resta un metro vuoto: un muro pieno lo chiude, trovato camminando sul PC
     scatola("muro accanto alla rimessa", 39.0, 40.2, 10.0, 10.5, -1.5, 6.3, "muro")
@@ -512,8 +594,8 @@ def costruisci(uscita, viste=True):
         # le falde sono otto lastre: sotto il colmo la telecamera ha posto
         v = [spigolo(i, 3.75, TORRE_GRONDA), spigolo(i + 1, 3.75, TORRE_GRONDA), (x, y, TORRE_COLMO)]
         maglia("cupola", [(a, b, c - d) for d in (0.12, 0) for a, b, c in v], [(2, 1, 0), (3, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4), (2, 0, 3, 5)], "tetto")
-        quota = 0.5 - VARCO_PIOLI / (2 * TORRE_GALLERIA * math.tan(math.pi / 8))
-        for t0, t1 in ((0, quota), (1 - quota, 1)) if i == LATO_PIOLI else ((0, 1),):
+        quota = 0.5 - VARCO / (2 * TORRE_GALLERIA * math.tan(math.pi / 8))
+        for t0, t1 in ((0, quota), (1 - quota, 1)) if i == LATO_VARCO else ((0, 1),):
             v = []
             for q in (TORRE_PIANO, TORRE_PIANO + 1.0):
                 for ap, t in ((TORRE_GALLERIA, t0), (TORRE_GALLERIA, t1), (TORRE_GALLERIA - 0.2, t1), (TORRE_GALLERIA - 0.2, t0)):
@@ -521,10 +603,11 @@ def costruisci(uscita, viste=True):
                     v.append(tuple(a[j] + (b[j] - a[j]) * t for j in range(3)))
             maglia("balaustra della torre", v, [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], "muro")
     x0, x1, y0, y1, z = RIPIANO
-    scatola("ripiano dei pioli", x0, x1, y0, y1, -1.5, z, "piano")
+    scatola("ripiano della torre", x0, x1, y0, y1, -1.5, z, "piano")
     scatola("piede del ripiano", x1, 0, y0, y1, -1.5, BANCHINA, "piano")
     for a in ((x0, x1, y0, y0 + 0.25), (x1 - 0.25, x1, y0 + 0.25, y1), (x0, x0 + 0.25, y0 + 0.25, y0 + 0.75)):
         scatola("parapetto del ripiano", *a, z, z + 1.0, "muro")
+    _scala_a_giro(maglia)
     scatola("soglia della torre", -2.3, -1.58, 3.2, 4.8, 3, 5.6, "piano")
     x, y, r, z = GRU
     cilindro("base della gru", x, y, r, r, BANCHINA, z, "muro", 20)
