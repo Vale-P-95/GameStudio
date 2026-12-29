@@ -48,9 +48,9 @@ Proposta del 29/12/2026, dopo la conferma del grigio. Prima ciò che sta sul per
 | 6 | Corderia con i sacchi, scala accanto al montacarichi | manca | Scala a pioli |
 | 7 | Capanna della vedetta | manca | Scala a pioli |
 
-**Aggiunte al grigio il 29/12**, perché ogni cosa abbia un uso: vasca degli orti sotto la gronda della strada, mucchio d'alghe per concime, tettoia sulla ruota della corderia. Nei modelli finiti il prato dell'altopiano va spianato attorno alle aiuole: oggi le copre.
+**Aggiunte al grigio il 29/12**, perché ogni cosa abbia un uso: vasca degli orti ai piedi del muro della strada, riempita da una piccola sorgente della rupe, mucchio d'alghe per concime, tettoia sulla ruota della corderia. Nei modelli finiti il prato dell'altopiano va spianato attorno alle aiuole: oggi le copre.
 
-Per i passi 5-7 serve una sola tavola con più viste: brief e crediti si mostrano a Valerio prima di generare. Ogni passo si misura sul PC in ms e memoria video prima del successivo.
+Per i passi 5-7 le tavole sono fatte il 29/12 e aspettano il parere di Valerio: [prompt, allegati e correzioni](../../../assets/ai-generated/prompts/orti-corderia-vedetta-2026-12-29.md). Ogni passo si misura sul PC in ms e memoria video prima del successivo.
 
 **Animazioni:** le quattro mosse sono in coda nel lavoro su Wren, dopo colpo pesante, Wren fermo e i due salti. Ordine consigliato per la mappa: scavalco, scala a pioli (la più usata: vedetta, cengia, relitto), appiglio, arrampicata. Fino ad allora valgono quelle del vecchio Wren.
 
