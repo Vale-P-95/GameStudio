@@ -102,6 +102,8 @@ var _folder := ""
 var _software := false
 ## The lights to look in: all of them, or only those named among the arguments.
 var _lights: Array[String] = []
+## Share of the screen the 3D is drawn at when nothing else is asked.
+var _whole_scale := 1.0
 ## What is really drawn, in pixels.
 var _size := Vector2i.ZERO
 var _began := 0
@@ -660,7 +662,7 @@ func _measure(light: String, spot: Vector4, title: String) -> void:
 		drawing += RenderingServer.get_frame_setup_time_cpu()
 		playing += Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
 	var viewport := get_viewport()
-	if get_tree().paused or not is_true_size(title, viewport.scaling_3d_scale):
+	if get_tree().paused or not is_true_size(title, viewport.scaling_3d_scale, _whole_scale):
 		_fail("%s, gioco in pausa o scala 3D %.2f" % [title, viewport.scaling_3d_scale])
 	var card := CardRest.now()
 	var drawn := Vector2i((Vector2(_size) * viewport.scaling_3d_scale).round())
@@ -690,21 +692,22 @@ func _measure(light: String, spot: Vector4, title: String) -> void:
 
 ## Whether a voice is drawn at the scale it should: the whole screen, but for those that try
 ## something else.
-static func is_true_size(title: String, scale: float) -> bool:
+static func is_true_size(title: String, scale: float, whole := 1.0) -> bool:
 	var tried := {REBUILT: QUALITY_SCALE, FEWER: 0.5}
 	tried.merge(SMALLER)
-	return is_equal_approx(scale, tried.get(title, 1.0))
+	return is_equal_approx(scale, tried.get(title, whole))
 
 
 ## The driver and what holds the pace: a run with other values is not to be set beside this one.
 func _machine() -> String:
 	var synced := DisplayServer.window_get_vsync_mode() != DisplayServer.VSYNC_DISABLED
 	return (
-		"Driver: %s. V-sync: %s. Limite di fps: %d. Scala 3D 100%% dove non è scritto altro."
+		"Driver: %s. V-sync: %s. Limite di fps: %d. Scala 3D %d%% dove non è scritto altro."
 		% [
 			" ".join(OS.get_video_adapter_driver_info()),
 			"acceso" if synced else "spento",
 			Engine.max_fps,
+			roundi(_whole_scale * 100.0),
 		]
 	)
 
