@@ -58,3 +58,18 @@ func test_rain_that_does_not_fall_draws_no_curtains_and_no_splashes() -> void:
 	assert_bool(_rain.curtains.visible).is_false()
 	assert_bool(_rain.splashes.visible).is_false()
 	assert_int(_rain.splashes.multimesh.instance_count).is_equal(HarbourRain.SPLASHES)
+
+
+func test_a_roof_that_turns_keeps_dry_what_is_under_it_and_gives_back_the_rest() -> void:
+	var at := Vector3(7.75, 4.9, -3.4)
+	var half := Vector2(1.4, 2.15)
+	var before := _rain.heights.get_data()
+	var end := at + Vector3(0.0, 0.0, 1.8)
+	var open := _rain.highest_over(end)
+	_rain.move_roof(self, Transform3D(Basis.IDENTITY, at), half, Vector2(4.95, 6.3))
+	assert_float(_rain.highest_over(end)).is_greater(at.y + 4.9)
+	_rain.move_roof(self, Transform3D(Basis(Vector3.UP, PI / 2), at), half, Vector2(4.95, 6.3))
+	assert_float(_rain.highest_over(end)).is_equal(open)
+	assert_float(_rain.highest_over(at + Vector3(1.8, 0.0, 0.0))).is_greater(at.y + 4.9)
+	_rain.move_roof(self, Transform3D(Basis.IDENTITY, at), Vector2.ZERO, Vector2.ZERO)
+	assert_bool(_rain.heights.get_data() == before).is_true()

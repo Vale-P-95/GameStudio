@@ -57,6 +57,8 @@ var _weather: RainWeather
 var _grain: ImageTexture
 ## The rain the shaders were last told of.
 var _said := 0.0
+## For each roof that moves, what it covers now: cell and height that was there before.
+var _covered: Dictionary[Object, Dictionary] = {}
 
 
 func _ready() -> void:
@@ -105,6 +107,39 @@ func highest_over(at: Vector3) -> float:
 	if not Rect2i(0, 0, CELLS, CELLS).has_point(cell):
 		return -50.0
 	return heights.get_pixelv(cell).r
+
+
+## A roof that moves with its owner, as that of the crane: `middle` is its place in the harbour,
+## `half` its half sides along x and z, `heights_over` those of eaves and ridge over `middle` (m).
+## The ridge goes along z. What it leaves has its own height again.
+func move_roof(whose: Object, middle: Transform3D, half: Vector2, heights_over: Vector2) -> void:
+	var left: Dictionary = _covered.get(whose, {})
+	for cell: Vector2i in left:
+		heights.set_pixelv(cell, Color(left[cell], 0.0, 0.0))
+	var now := {}
+	var step := SIDE / CELLS
+	var to_roof := middle.affine_inverse()
+	var reach := half.length()
+	var from := Vector2i(((_flat(middle.origin) - CORNER - Vector2.ONE * reach) / step).floor())
+	var many := ceili(reach * 2.0 / step) + 1
+	for i in many * many:
+		var cell := from + Vector2i(i % many, i / many)
+		if not Rect2i(0, 0, CELLS, CELLS).has_point(cell):
+			continue
+		var at := CORNER + (Vector2(cell) + Vector2.ONE * 0.5) * step
+		var under := to_roof * Vector3(at.x, middle.origin.y, at.y)
+		if absf(under.x) > half.x or absf(under.z) > half.y:
+			continue
+		var was := heights.get_pixelv(cell).r
+		var over := lerpf(heights_over.y, heights_over.x, absf(under.x) / half.x)
+		now[cell] = was
+		heights.set_pixelv(cell, Color(maxf(was, middle.origin.y + over), 0.0, 0.0))
+	_covered[whose] = now
+	roofs.update(heights)
+
+
+static func _flat(at: Vector3) -> Vector2:
+	return Vector2(at.x, at.z)
 
 
 func _show() -> void:
