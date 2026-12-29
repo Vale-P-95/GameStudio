@@ -175,10 +175,10 @@ def muro_intero():
 
     def posa(p):
         x, z = inizio + p[:, 0], p[:, 2]
-        pancia = 0.07 * np.sin(x * 0.55 + 1) * np.sin(np.clip(z / alto, 0, 1) * np.pi)
+        pancia = 0.02 + 0.040 * (1 + np.sin(x * 0.55 + 1)) * np.sin(np.clip(z / alto, 0, 1) * np.pi)
         scarpa = 0.10 * (1 - z / alto)
         onda = 0.035 * np.sin(x * 1.3) + 0.022 * np.sin(x * 3.1 + 2)  # i corsi non sono in bolla: il terreno ha ceduto
-        return np.stack([x, MURO_Y + p[:, 1] - scarpa - pancia, Q - 0.30 + z + onda * np.sin(np.clip(z / alto, 0, 1) * np.pi)], 1)
+        return np.stack([x, MURO_Y - 0.04 + p[:, 1] - scarpa - pancia, Q - 0.30 + z + onda * np.sin(np.clip(z / alto, 0, 1) * np.pi)], 1)
 
     pv.muro(c, lungo, alto, posa, pezzo=(0.20, 0.86), corso=(0.13, 0.33), giunta=0.022, sporge=0.055, spesso=0.24, passo=0.22, tondo=0.040, storto=0.028, sporco=0.25,
             muschio=lambda z: 0.10 + 0.55 * math.exp(-z / 0.35))
@@ -192,8 +192,8 @@ def muro_intero():
             for k, (a, b) in enumerate(TRATTI):
                 q = p.copy()
                 q[:, 0] = np.where(p[:, 0] < p[:, 0].mean(), a, b)
-                q[:, 1] = MURO_Y + 0.06
-                fatto[k]["pietra"].append((q, f, uv, col * 0.20, False))
+                q[:, 1] = MURO_Y - 0.012  # davanti alla faccia del grigio, che altrimenti si vede fra i sassi
+                fatto[k]["pietra"].append((q, f, uv, col * 0.07, False))
             continue
         x, _, z = p.mean(0)
         k = next((i for i, (_, b) in enumerate(TRATTI) if x < b), len(TRATTI) - 1)
@@ -201,8 +201,8 @@ def muro_intero():
             m, tinta = ("lastra", 0.86) if c.caso.random() < 0.62 else ("pietra", 0.80)
         else:
             m, tinta = ("pietra_licheni", 0.98) if c.caso.random() < 0.55 else ("pietra", 0.94) if c.caso.random() < 0.8 else ("lastra", 0.95)
-        if abs(x - 50.0) < 0.95 + 0.12 * math.sin(z * 7):
-            tinta *= 0.66  # attorno alla scorciatoia il muro e' unto e scuro di mani e stivali: le lastre chiare si leggono da lontano
+        if abs(x - 50.0) < 1.05 + 0.12 * math.sin(z * 7):
+            tinta *= 0.80  # attorno alla scorciatoia il muro e' un po' piu' scuro di mani e stivali: le lastre chiare si leggono da lontano
         fatto[k][m].append((p, f, uv * pv.LATI["pietra"] / pv.LATI[m], col * tinta * c.a_caso(0.80, 1.06), liscio))
     return fatto
 
@@ -229,9 +229,9 @@ def scesa(c):
     n = 10
     for i in range(n):
         z = Q + 0.34 + i * (STRADA - Q - 0.56) / (n - 1)
-        x = 50.0 + (0.31 if i % 2 else -0.31) + c.a_caso(-0.04, 0.04)
-        m = np.array([c.a_caso(0.54, 0.70), 0.72, c.a_caso(0.10, 0.135)])
-        fuori = 0.36 + c.a_caso(-0.015, 0.02)
+        x = 50.0 + (0.41 if i % 2 else -0.41) + c.a_caso(-0.04, 0.04)
+        m = np.array([c.a_caso(0.64, 0.80), 0.72, c.a_caso(0.10, 0.135)])
+        fuori = 0.39 + c.a_caso(-0.015, 0.02)
         giu = c.a_caso(-0.02, 0.02)
         da = len(c.parti["pietra"]) + len(c.parti["lastra"])
         materiale = "lastra" if i in (3, 8) else "pietra"  # due le hanno gia' cambiate
@@ -292,9 +292,9 @@ def vasca(c):
         davanti = np.clip(-(Y / b) * 3 - 1.5, 0, 1)
         p[:, 2] -= orlo * davanti * (0.085 * np.exp(-(((p[:, 0] - TACCA) / 0.07) ** 4)) + 0.022 * np.exp(-(((p[:, 0] - cx + 0.35) / 0.40) ** 2)))
         cola = np.exp(-(((p[:, 0] - TACCA) / 0.11) ** 2)) * davanti
-        verde = np.clip(0.75 * cola + 0.65 * (dentro > 0.13) + 0.75 * np.exp(-(z / 0.17) ** 2) * (dentro < 0.1) + 0.25 * pv.onda(p, 9, 0.4), 0, 0.85)[:, None]
-        tinta = np.array([0.74, 0.69, 0.60]) * (1 + 0.16 * pv.onda(p, 8, 0.5) + 0.14 * orlo * davanti)[:, None]
-        colori.append(tinta * (1 - verde) + np.array([0.30, 0.33, 0.17]) * verde)
+        verde = np.clip(0.75 * cola + 0.65 * (dentro > 0.13) + 0.95 * np.exp(-(z / 0.21) ** 2) * (dentro < 0.1) + 0.25 * pv.onda(p, 9, 0.4), 0, 0.85)[:, None]
+        tinta = np.array([0.44, 0.38, 0.29]) * (1 + 0.22 * pv.onda(p, 8, 0.5) + 0.14 * orlo * davanti)[:, None]
+        colori.append(tinta * (1 - verde) + np.array([0.13, 0.15, 0.06]) * verde)
         punti.append(p)
     m = len(anelli)
     p, col = np.concatenate(punti), np.concatenate(colori)
@@ -535,7 +535,7 @@ def terreno():
     muri = np.minimum(np.abs(p[:, 1] - MURO_Y), 9)
     gobbe = gobbe + 0.05 * np.exp(-((muri / 0.22) ** 2))  # la terra si accumula ai piedi del muro
     z = alti * (1 - k) + (Q + gobbe) * k
-    verde = np.clip(0.42 + 0.55 * frattale(p, 0.21, 79, 3) + 0.35 * np.exp(-canale / 0.5), 0, 1)
+    verde = np.clip(0.42 + 0.5 * np.exp(-np.maximum(np.hypot(np.maximum(np.abs(p[:, 0] - (VASCA[0] + VASCA[1]) / 2) - (VASCA[1] - VASCA[0]) / 2, 0), np.maximum(VASCA[2] - p[:, 1], 0)), 0) / 0.25) + 0.55 * frattale(p, 0.21, 79, 3) + 0.35 * np.exp(-canale / 0.5), 0, 1)
     c = np.c_[nudo, verde, np.zeros(len(p)), np.ones(len(p))]
     c = tinte * (1 - k[:, None]) + c * k[:, None]
     buono |= dove > -0.1
@@ -590,9 +590,9 @@ def acqua():
     salto = Q + 1.835 - livello
     cade = np.stack([FILO_X + 0 * s, MURO_Y - 0.36 - 0.115 * s, livello + salto * (1 - s ** 2)], 1)
     for i, g in enumerate((0.0, 1.15)):
-        filo(f"filo_gronda_{i}", cade, 0.050 - 0.012 * s, g)
+        filo(f"filo_gronda_{i}", cade, 0.105 - 0.022 * s + 0.012 * np.sin(s * 9), g)
     s = np.linspace(0, 1, 8)
-    filo("filo_tacca", np.stack([TACCA + 0 * s, y0 + 0.02 - 0.055 * np.minimum(s * 4, 1), livello + 0.004 - (livello - Q + 0.02) * s ** 1.5], 1), 0.085 + 0.03 * s, 0.0)
+    filo("filo_tacca", np.stack([TACCA + 0 * s, y0 + 0.02 - 0.055 * np.minimum(s * 4, 1), livello + 0.004 - (livello - Q + 0.02) * s ** 1.5], 1), 0.13 + 0.05 * s, 0.0)
 
 
 # ---------------------------------------------------------------- che cosa cresce
