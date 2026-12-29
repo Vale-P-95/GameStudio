@@ -11,6 +11,8 @@
 ## and its points must be those of "controllo".
 ## For each view it writes the picture of each change beside the one without it, of the very same
 ## instant, and counts the points that differ; "controllo" is how many differ with no change at all.
+## "sabbia con le scorciatoie" is on trial too. "48 orme" is what the prints of a walk cost (a row
+## far from the eye, seen nowhere), with the sand of the game and with the one on trial.
 ## In a few views the camera also walks sideways, to count how much each way of drawing flickers.
 ## With `insieme` every view is only measured whole.
 extends "res://tools/godot/harbour_cost.gd"
@@ -19,6 +21,12 @@ const OVERDRAWN_PINES := "pini che colorano anche il nascosto"
 const SOFTER_DAY := "ombre di giorno morbide come prima"
 const TOWER := "torre"
 const SHORT_SURF := "schiuma e bagnato con le scorciatoie"
+const SHORT_SAND := "sabbia con le scorciatoie"
+const TRODDEN := "48 orme lontane sulla sabbia"
+const SHORT_TRODDEN := "sabbia con le scorciatoie e 48 orme"
+const SAND_ON_TRIAL := preload("res://tools/godot/sabbia_leggera.gdshader")
+## Where the made-up prints lie (x, z, m): out of every view, they only cost.
+const AWAY := 10000.0
 const SURF := "res://assets/art/shaders/harbour_shore.gdshaderinc"
 const SHORT_INCLUDE := "res://tools/godot/harbour_shore_leggero.gdshaderinc"
 ## The shaders that paint the surf of the shore on what stands by the water.
@@ -91,6 +99,24 @@ func _find_voices() -> void:
 			_fail("uno shader della riva non include più la schiuma: %s" % shader.resource_path)
 		shortened.append([shader, &"code", code])
 	_say(SHORT_SURF, shortened)
+	_say_sand()
+
+
+## The sand on trial, and what the prints cost with the sand of the game and with that one.
+func _say_sand() -> void:
+	var sand := _level.get_node("Sand") as HarbourSand
+	var prints := PackedVector4Array()
+	for i in HarbourSand.KEPT:
+		prints.append(Vector4(AWAY + i * HarbourSand.STRIDE, AWAY, 0.0, 1.0))
+	var short: Array = [[HarbourSand.SURFACE, &"code", SAND_ON_TRIAL.code]]
+	var trodden: Array = [
+		[sand.material, &"shader_parameter/prints", prints],
+		[sand.material, &"shader_parameter/print_count", prints.size()],
+	]
+	var box := [sand.material, &"shader_parameter/print_box", HarbourSand.box_of(prints)]
+	_say(SHORT_SAND, short)
+	_say(TRODDEN, trodden)
+	_say(SHORT_TRODDEN, short + trodden + [box])
 
 
 ## The middle of every lit room too, with the places of an earlier run or with new ones. In a room
@@ -158,7 +184,7 @@ func _compare(light: String, spot: Vector4) -> void:
 ## much it flickers.
 func _walk(name_of: String) -> void:
 	var start := _camera.global_transform
-	for title: String in ["", OVERDRAWN_PINES, SOFTER_DAY, SHORT_SURF]:
+	for title: String in ["", OVERDRAWN_PINES, SOFTER_DAY, SHORT_SURF, SHORT_SAND]:
 		var changes: Array = _voices.get(title, [])
 		var before: Array = []
 		for change: Array in changes:
