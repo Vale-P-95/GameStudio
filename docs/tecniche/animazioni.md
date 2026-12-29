@@ -220,7 +220,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Arrampicata su parete
 - **Che cosa fa:** Fa salire Wren su una parete con gli appigli: mano destra, mano sinistra, piede sinistro, piede destro.
-- **Stato:** approvata da Valerio, pose e movimento (29/12). Non nel gioco.
+- **Stato:** in prova. Pose e movimento approvati da Valerio (29/12). Non nel gioco.
 - **Dove sta:** `tools/blender/wren/anima/arrampicata.py` (movimento), `parete_pose.py` (pose ferme), scheda `anima/schede/arrampicata.json`. PR 953.
 - **Costo:** nessuno in gioco oltre alla clip.
 - **Fonte:** [quattro fotogrammi di una scalatrice vera e misure sulla sbarra](../ricerche/arrampicata/README.md)
