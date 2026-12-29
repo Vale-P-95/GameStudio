@@ -338,7 +338,8 @@ func _on_weapon_drawn_changed(drawn: bool) -> void:
 	var wait := animator.gestures.play(drawn) if animator != null else 0.0
 	var sounds := player.get_node_or_null("PlayerSounds") as PlayerSounds
 	if sounds != null:
-		sounds.weapon_moved(drawn, wait)
+		var heard := wait if player.real_wren == null else player.real_wren.sword_wait(drawn)
+		sounds.weapon_moved(drawn, heard)
 	_swap_serial += 1
 	_swap_pending = wait > 0.0
 	if not _swap_pending:

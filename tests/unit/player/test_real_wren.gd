@@ -37,3 +37,22 @@ func test_fit_stats_leaves_one_sword_with_one_light_and_one_heavy_blow() -> void
 func test_every_clip_the_code_asks_for_has_its_data() -> void:
 	for id: StringName in RealWren.TRAVERSAL.values() + RealWren.GESTURES + RealWren.BLENDS.keys():
 		assert_bool(RealWren.clip_data(id).has("dura")).is_true()
+
+
+func test_sword_leaves_and_enters_the_sheath_once() -> void:
+	for move: StringName in [RealWren.DRAW, RealWren.SHEATHE]:
+		var data := RealWren.clip_data(move)
+		var frames: Array = data["fodero"]
+		assert_int(frames.size()).is_equal(roundi(float(data["dura"]) * 60.0) + 1)
+		var changes := 0
+		for at in range(1, frames.size()):
+			var before := RealWren.is_sheathed_at(move, data, (at - 1) / 60.0)
+			changes += int(before != RealWren.is_sheathed_at(move, data, at / 60.0))
+		assert_int(changes).is_equal(1)
+	assert_bool(RealWren.is_sheathed_at(RealWren.DRAW, RealWren.clip_data(RealWren.DRAW), 0.0)).is_true()
+
+
+func test_a_move_taken_back_halfway_goes_on_from_the_same_depth() -> void:
+	var data := RealWren.clip_data(RealWren.SHEATHE)
+	var second := RealWren.second_at(data, 0.35)
+	assert_float(data["fodero"][roundi(second * 60.0)][7]).is_equal_approx(0.35, 0.04)
