@@ -73,7 +73,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** Sabbia asciutta, compatta, increspata, con conchiglie e smossa, con le orme di uno stivale che l'onda cancella.
 - **Stato:** nel porto di prova. Materiali e scena di prova in questa cartella di strumenti; il montaggio nel porto è sul ramo del porto.
 - **Dove sta:** `tools/art/material_maker/sand_surfaces.py`, `sand_beach/`; nel porto `sabbia.gdshader` e `harbour_sand.gd`.
-- **Costo:** 54 MB di memoria video in più. Da 1,0 a 4,0 ms in più secondo la vista, 4,1-5,5 con Wren in acqua ([misure](../ricerche/alleggerimento/misure-2026-12-29/prove_acqua_sabbia.md), GTX 1660 Super, 2560 × 1440, 29/12/2026).
+- **Costo:** 54 MB di memoria video in più. Da 1,0 a 4,0 ms in più secondo la vista, 4,1-5,5 con Wren in acqua ([misure](../ricerche/alleggerimento/dati/prove-acqua-sabbia-2026-12-29.md), GTX 1660 Super, 2560 × 1440, 29/12/2026).
 - **Fonte:** adattata. Scansioni CC0 per grana e colore.
 - **Problema:** la sabbia del porto era piatta e uguale ovunque.
 - **Come funziona:** cinque superfici da 1,9 m; increspature e calpestio da un nodo shader di Material Maker; conchiglie e sassolini disegnati in Python. Nel porto lo stato è scelto da quota sul mare e bagnato di `shore_at`; le orme sono mappe di altezza che agiscono solo su normale e colore, quindi geometria e collisioni non si muovono.
@@ -195,6 +195,28 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Problema:** selciato e muri portavano la stessa pietra, e il legno la stessa vena di travi, porte e mobili.
 - **Come funziona:** della roccia si tiene solo il chiaroscuro, ricolorato grigio caldo come nella tavola 6, con grana di minerali, licheni e terra nelle crepe. Le vene della scansione corrono tutte in diagonale: si girano a chiazze, si smorzano e ogni lastra ha il suo verso e la sua scala. Bordi consumati, fughe di sabbia con terra a chiazze. Le tavole si fanno ritagliando il dentro di ogni asse della scansione, senza i giunti, poi argento lungo la vena, macchie e spacchi. Il pontile ha un'asse per pezzo, con larghezza, storta e tinta sue.
 - **Limiti:** il bagnato (velo scuro, lucido, pozze) lo dà la pioggia del porto (PR 904); con la nuova luce le lastre al sole tendono al crema; la grana a puntini va guardata in movimento; le foto di confronto vengono da un altro luogo e da un'altra luce.
+
+### Ardesia dei tetti dallo spacco di una scansione
+- **Che cosa fa:** Dà ai tetti del porto lastre grigio azzurre lisce come nella tavola 6, al posto di una superficie granulosa e gialla.
+- **Stato:** nel porto di prova, sui tetti vicini e su quelli lontani.
+- **Dove sta:** `ardesia` in `tools/blender/narrows_porto/materiali_esterni.py`; tetti lontani con `tetto_lontano.py`; scatti `tetto` e `tetto_vicino` di `tools/godot/harbour_floor_shots.tscn`.
+- **Costo:** stesse misure di prima (colore e normali 4K, orm 2K): memoria invariata. Millisecondi non misurati.
+- **Fonte:** adattata. Scansione CC0 di Poly Haven `patterned_slate_tiles`, toni dalla tavola dei materiali.
+- **Immagine:** [tetto vero, tavola e gioco a confronto](../../production/qa/evidence/narrows-porto/tetti-ardesia-2026-12-28.jpg)
+- **Problema:** la superficie veniva da una roccia: da asciutta sembrava granito con molto lichene giallo, da bagnata nera e a grani scintillanti.
+- **Come funziona:** dalla scansione si ritagliano solo pezzi interni alle lastre, mai le fughe, e si accostano sfumando: resta lo spacco e spariscono i giunti, che in gioco li fanno le lastre modellate. Colore grigio azzurro rifatto sopra il chiaroscuro, poco lichene, muschio a chiazze, rilievo leggero così l'acqua resta lucida.
+- **Limiti:** al sole resta più chiazzata della tavola; le tinte per lastra stanno nei modelli e non sono cambiate.
+
+### Corda di canapa da scansione
+- **Che cosa fa:** Dà alle cime del porto trefoli, solchi e fibre presi da una corda vera.
+- **Stato:** nel porto di prova.
+- **Dove sta:** `corda` in `tools/blender/narrows_porto/materiali_esterni.py`; scatti `corde` e `corde_vicino` di `tools/godot/harbour_floor_shots.tscn`.
+- **Costo:** due mappe da 1024 invece che da 512: circa 2,8 MB in BC7 con mipmap, 2 MB in più. Millisecondi non misurati.
+- **Fonte:** adattata. Scansione CC0 `Rope001` di ambientCG.
+- **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/corde-2026-12-29.jpg)
+- **Problema:** la fibra era disegnata da formule, con solchi morbidi e tutti uguali.
+- **Come funziona:** la scansione, 2:1, si stringe in un quadrato che si ripete; il colore diventa quasi neutro perché la tinta di ogni cima sta nei vertici, e le pendenze di lato si alzano per compensare.
+- **Limiti:** in gioco la differenza si vede solo da vicino; le spire sul tamburo della gru restano squadrate per la loro forma, non per la mappa.
 
 ### Trama vista due volte
 - **Che cosa fa:** Ripete la trama più in piccolo, così la superficie resta nitida da vicino.
