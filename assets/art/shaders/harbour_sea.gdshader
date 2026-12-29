@@ -212,7 +212,14 @@ vec4 mirrored(vec3 from, vec3 ray, float grain, mat4 projection, mat4 inv_projec
 			break;
 		}
 		uv = clamp(uv, vec2(0.002), vec2(0.998));
-		float behind = scene_z(uv, inv_projection) - p.z;
+		float seen_z = scene_z(uv, inv_projection);
+		// What is nearer than the water itself stands between it and the eye: a tree on the cliff is not
+		// in the mirror.
+		if (seen_z > from.z + 0.5) {
+			stride *= 1.28;
+			continue;
+		}
+		float behind = seen_z - p.z;
 		if (behind > 0.0 && behind < stride * 2.0 + 0.4) {
 			vec3 q = p;
 			float half_step = stride * 0.5;
