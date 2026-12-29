@@ -34,6 +34,8 @@ const LEFT_FOOT := 2.0
 const SAND_TOP := 0.35
 ## What the water takes of a print in a second.
 const WASHED := 3.0
+## Metres round a print beyond which the shader does not see it.
+const PRINT_REACH := 0.28
 
 var material := ShaderMaterial.new()
 var sea: HarbourSea
@@ -124,3 +126,16 @@ func _tell() -> void:
 	said.resize(KEPT)
 	material.set_shader_parameter(&"prints", said)
 	material.set_shader_parameter(&"print_count", _prints.size())
+	material.set_shader_parameter(&"print_box", box_of(_prints))
+
+
+## x, z of the two corners of the ground that `these` prints can touch.
+static func box_of(these: PackedVector4Array) -> Vector4:
+	var low := Vector2.INF
+	var high := -Vector2.INF
+	for one in these:
+		low = low.min(Vector2(one.x, one.y))
+		high = high.max(Vector2(one.x, one.y))
+	low -= Vector2.ONE * PRINT_REACH
+	high += Vector2.ONE * PRINT_REACH
+	return Vector4(low.x, low.y, high.x, high.y)

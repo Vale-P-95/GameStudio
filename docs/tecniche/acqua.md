@@ -200,3 +200,29 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Perché era stata proposta:** un video mostra l'acqua di Wind Waker, dipinta con pochi strati di schiuma, leggera per la scheda.
 - **Perché no:** Valerio (25/12/2026): non gli piace, vuole acqua «verosimile e realistica, proseguendo ciò che stavamo già facendo». Mai provata nel gioco.
 - **Che cosa si fa invece:** si prosegue con l'acqua di oggi (`storybook_water.gdshader`, `storybook_brook.gdshader`) e con [Acqua viva](#acqua-viva). Decisione D-068.
+
+### Velo bagnato solo dove serve
+- **Che cosa fa:** Il velo d'acqua sopra pietra e legno rinuncia subito ai punti asciutti, senza calcolarne le luci.
+- **Stato:** in prova
+- **Dove sta:** `tools/godot/harbour_wet_coat_leggero.gdshader`, voce di `tools/godot/harbour_trials.gd`. Il gioco usa ancora `assets/art/shaders/harbour_wet_coat.gdshader`.
+- **Costo:** nessuno in più.
+- **Fonte:** inventata.
+- **Esito in breve:** nel cloud immagine identica; guadagno da misurare sul PC
+- **Problema:** il velo ridisegna per intero i pezzi vicini al mare, e anche dove aggiunge zero (asciutto, o sotto la superficie) calcola luci e riflessi.
+- **Come funziona:** dove non c'è niente da scurire né da far brillare il punto viene scartato (`discard`) prima delle luci.
+- **Come si usa:** la voce "bagnato solo dove serve" di `harbour_trials` la confronta e la cronometra.
+- **Misurato:** cloud (Compatibility, 960 × 540, piano e muro di prova, 4 viste per 3 istanti): 0 punti diversi.
+- **Limiti:** il guadagno dipende da quanto spesso il PC calcola davvero le luci per i punti asciutti.
+
+### Schiuma e bagnato senza calcoli che si buttano
+- **Che cosa fa:** La schiuma e il bagnato lasciati dal mare (pietra, sabbia, grigio) saltano i conti che non arrivano nell'immagine.
+- **Stato:** in prova
+- **Dove sta:** `tools/godot/harbour_shore_leggero.gdshaderinc`, voce di `tools/godot/harbour_trials.gd`. Il gioco usa ancora `assets/art/shaders/harbour_shore.gdshaderinc`.
+- **Costo:** nessuno in più.
+- **Fonte:** inventata.
+- **Esito in breve:** nel cloud stessi colori solo con un sorteggio diverso; decide il PC
+- **Problema:** sul PC il bagnato valeva 1,8-5,9 ms. Bolle e buchi lontani venivano disegnati e poi sostituiti dalla loro media, e sopra il punto più alto di ogni onda si provavano comunque le ultime quattro onde.
+- **Come funziona:** chi è troppo lontano per vedere bolle e buchi prende subito la media; dove la schiuma è troppo sottile non si tagliano buchi e dove non ci sono bolle non si cercano; sopra l'altezza massima che un'onda può raggiungere in quel punto si esce subito.
+- **Come si usa:** la voce "schiuma e bagnato con le scorciatoie" di `harbour_trials` la confronta e la cronometra.
+- **Misurato:** cloud (Compatibility, 960 × 540, piano e muro di prova, 4 viste per 3 istanti): con un sorteggio a numeri interi, al massimo 16 punti diversi di 1 livello su 255. Con il sorteggio del gioco (un seno) fino a 26.000 punti diversi: il sorteggio cambia valore secondo come il compilatore fa i conti, e le bolle cambiano posto.
+- **Limiti:** entra nel gioco solo se sul PC l'immagine resta quella, da ferma e in movimento, e il guadagno si vede.

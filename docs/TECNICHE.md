@@ -318,12 +318,12 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Argomento | Schede | In gioco | Nel porto di prova |
 |---|---|---|---|
 | [Pioggia e bagnato](#pioggia-e-bagnato) | 6 | 3 | 1 |
-| [Acqua e riva](#acqua-e-riva) | 16 | 8 | 5 |
+| [Acqua e riva](#acqua-e-riva) | 18 | 8 | 5 |
 | [Vento e vita nell'aria](#vento-e-vita-nellaria) | 4 | 4 |  |
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 12 | 8 | 3 |
-| [Luce e ombre](#luce-e-ombre) | 38 | 8 | 20 |
+| [Luce e ombre](#luce-e-ombre) | 39 | 8 | 20 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 6 | 4 |  |
-| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 31 | 9 | 10 |
+| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 32 | 9 | 10 |
 | [Piante](#piante) | 16 | 6 | 3 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 25 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 17 | 6 | 1 |
@@ -370,6 +370,8 @@ Schede complete: [tecniche/acqua.md](tecniche/acqua.md)
 | <a id="acqua-viva"></a>[Acqua viva](tecniche/acqua.md#acqua-viva) | in prova | Fa rispondere l'acqua a corpi e ostacoli, con onde che si propagano. |
 | <a id="vasche-dellacqua"></a>[Vasche dell'acqua](tecniche/acqua.md#vasche-dellacqua) | strumento in uso | Mette la nostra acqua sotto cieli fotografati, accanto a quella vera, per vedere che cosa non torna. |
 | <a id="acqua-a-strati-dipinti"></a>[Acqua a strati dipinti](tecniche/acqua.md#acqua-a-strati-dipinti) | scartata | Acqua dipinta a pochi strati di schiuma, come nei disegni animati. |
+| <a id="velo-bagnato-solo-dove-serve"></a>[Velo bagnato solo dove serve](tecniche/acqua.md#velo-bagnato-solo-dove-serve) | in prova | Il velo d'acqua sopra pietra e legno rinuncia subito ai punti asciutti, senza calcolarne le luci. |
+| <a id="schiuma-e-bagnato-senza-calcoli-che-si-buttano"></a>[Schiuma e bagnato senza calcoli che si buttano](tecniche/acqua.md#schiuma-e-bagnato-senza-calcoli-che-si-buttano) | in prova | La schiuma e il bagnato lasciati dal mare (pietra, sabbia, grigio) saltano i conti che non arrivano nell'immagine. |
 
 ### Vento e vita nell'aria
 
@@ -416,6 +418,7 @@ Schede complete: [tecniche/luce.md](tecniche/luce.md)
 | <a id="luce-dombra-dal-cielo-dipinto"></a>[Luce d'ombra dal cielo dipinto](tecniche/luce.md#luce-dombra-dal-cielo-dipinto) | in gioco | Colora le ombre con l'azzurro del cielo da sopra e il riflesso del suolo da sotto. |
 | <a id="stanze-con-luce-nei-vertici-e-tabelle"></a>[Stanze con luce nei vertici e tabelle](tecniche/luce.md#stanze-con-luce-nei-vertici-e-tabelle) | in gioco | Illumina le stanze con una luce calcolata prima e poche tabelle da regolare. |
 | <a id="ombra-di-un-edificio-affidata-a-forme-piene"></a>[Ombra di un edificio affidata a forme piene](tecniche/luce.md#ombra-di-un-edificio-affidata-a-forme-piene) | nel porto di prova | Forme semplici e invisibili fanno l'ombra al posto di migliaia di pietre. |
+| <a id="sagome-dombra-con-meno-triangoli"></a>[Sagome d'ombra con meno triangoli](tecniche/luce.md#sagome-dombra-con-meno-triangoli) | in prova | Le forme che non si vedono e fanno solo ombra passano prima a un livello di dettaglio più leggero. |
 | <a id="luce-rimbalzata-sotto-i-portici"></a>[Luce rimbalzata sotto i portici](tecniche/luce.md#luce-rimbalzata-sotto-i-portici) | nel porto di prova | Due luci deboli imitano il sole che rimbalza dal lastricato sotto la loggia. |
 | <a id="luce-fredda-dal-cielo-aperto"></a>[Luce fredda dal cielo aperto](tecniche/luce.md#luce-fredda-dal-cielo-aperto) | nel porto di prova | Quando il sole è dietro le case, illumina i fronti con la luce del cielo. |
 | <a id="lanterne-con-lamine-di-corno"></a>[Lanterne con lamine di corno](tecniche/luce.md#lanterne-con-lamine-di-corno) | nel porto di prova | La luce della lanterna esce dalle lamine e fa ombre vere. |
@@ -471,6 +474,7 @@ Schede complete: [tecniche/superfici.md](tecniche/superfici.md)
 | <a id="rive-e-rupi-posate-sul-modello-grigio"></a>[Rive e rupi posate sul modello grigio](tecniche/superfici.md#rive-e-rupi-posate-sul-modello-grigio) | nel porto di prova | Riveste rupi, spiaggia e promontorio del porto grigio senza spostare le misure collaudate a piedi. |
 | <a id="suoli-cuciti-dalle-tavole-approvate"></a>[Suoli cuciti dalle tavole approvate](tecniche/superfici.md#suoli-cuciti-dalle-tavole-approvate) | in gioco | Ricava i terreni che si ripetono dalle tavole approvate, senza giunte visibili. |
 | <a id="sabbia-della-spiaggia-a-cinque-stati-con-orme"></a>[Sabbia della spiaggia a cinque stati, con orme](tecniche/superfici.md#sabbia-della-spiaggia-a-cinque-stati-con-orme) | nel porto di prova | Sabbia asciutta, compatta, increspata, con conchiglie e smossa, con le orme di uno stivale che l'onda cancella. |
+| <a id="sabbia-senza-i-conti-che-non-si-vedono"></a>[Sabbia senza i conti che non si vedono](tecniche/superfici.md#sabbia-senza-i-conti-che-non-si-vedono) | in prova | La sabbia salta i sorteggi che non arrivano nell'immagine e cerca le orme solo nel riquadro dove ce ne sono. |
 | <a id="libreria-di-materiali-3d"></a>[Libreria di materiali 3D](tecniche/superfici.md#libreria-di-materiali-3d) | in gioco | Una raccolta di pietre, legni e suoli con rilievo, uguale per tutte le terre. |
 | <a id="superfici-proprie-di-stillmere"></a>[Superfici proprie di Stillmere](tecniche/superfici.md#superfici-proprie-di-stillmere) | in gioco | Dà a Stillmere le sue superfici, diverse da quelle delle altre terre. |
 | <a id="atlante-con-volume-e-rocce-della-libreria"></a>[Atlante con volume e rocce della libreria](tecniche/superfici.md#atlante-con-volume-e-rocce-della-libreria) | in gioco | Fa sporgere pietre, tavole e tegole delle case e dà grana vera alle rocce, senza toccare i modelli. |

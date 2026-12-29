@@ -79,6 +79,19 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** cinque superfici da 1,9 m; increspature e calpestio da un nodo shader di Material Maker; conchiglie e sassolini disegnati in Python. Nel porto lo stato è scelto da quota sul mare e bagnato di `shore_at`; le orme sono mappe di altezza che agiscono solo su normale e colore, quindi geometria e collisioni non si muovono.
 - **Limiti:** un rumore fine sul bordo dell'orma diventa a denti di sega; il bagnato non va dipinto nella texture; la scansione di gusci triti da sola sembrava terra screpolata.
 
+### Sabbia senza i conti che non si vedono
+- **Che cosa fa:** La sabbia salta i sorteggi che non arrivano nell'immagine e cerca le orme solo nel riquadro dove ce ne sono.
+- **Stato:** in prova
+- **Dove sta:** `tools/godot/sabbia_leggera.gdshader`, voci "sabbia ..." di `tools/godot/harbour_trials.gd`; il riquadro lo dà `harbour_sand.gd`. Il gioco usa ancora `sabbia.gdshader`.
+- **Costo:** nessuno in più.
+- **Fonte:** inventata.
+- **Esito in breve:** nel cloud immagine uguale; guadagno da misurare sul PC
+- **Problema:** con 48 orme a terra ogni punto di sabbia, anche lontano, le scorre tutte cinque volte. Le misure fatte finora non lo vedono, perché nella scena di prova Wren non cammina.
+- **Come funziona:** fuori dal riquadro che contiene le orme il giro si salta; le conchiglie, il calpestio e il pezzo girato si sorteggiano solo dove possono comparire.
+- **Come si usa:** le voci di `harbour_trials` la confrontano e la cronometrano, anche con 48 orme lontane.
+- **Misurato:** cloud (Compatibility, 960 × 540, piano e muro di prova con 20 orme, 4 viste per 3 istanti, sorteggio a numeri interi): al massimo 1 livello su 255 di differenza.
+- **Limiti:** dentro il riquadro il costo delle orme resta; il guadagno dai soli sorteggi è probabilmente piccolo.
+
 ### Libreria di materiali 3D
 - **Che cosa fa:** Una raccolta di pietre, legni e suoli con rilievo, uguale per tutte le terre.
 - **Stato:** in gioco. In uso in parte: alcuni strati fanno da suolo in alcune terre. Lo shader con rilievo e ombra propria e i 35 pezzi modulari non sono ancora montati in nessun livello.
