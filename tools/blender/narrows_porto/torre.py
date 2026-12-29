@@ -5,7 +5,8 @@
 Come funziona: nel pozzo della torre l'acqua entra dal basso e porta su e giù un barile. La sua fune passa sul
 tamburo sotto il piano del fuoco ed esce dalla feritoia sopra la tavola: la freccia di bronzo scende quando la marea
 sale. Chi tiene acceso il fuoco entra dalla porta verde, sale la scala dentro e arriva al piano da una botola.
-Chi cura il fuoco dall'esterno passa dal ripiano accanto alla porta e sale i pioli fino alla galleria.
+Chi cura il fuoco dall'esterno sale la scala di pietra che gira intorno al fusto (`scala_a_giro.py`), che porta alla galleria.
+La pietra scura della scogliera, i cantonali chiari e la calce che li copriva sono raccontati lì, con tutti i segni del tempo.
 Come si regge: ottagono di pietra che si stringe salendo, piantato sullo sperone della riva (`narrows_porto_verde/posa_porto.py`); gli spigoli sono pietre
 intere piegate, una lunga e una corta. Quaranta mensole di pietra portano la galleria, più larga del fusto: due passi e mezzo fra il fuoco e la balaustra. Otto colonne agli
 spigoli portano l'architrave, un masso per lato, e questo il tetto; un lamierino sotto il colmo ferma le scintille.
@@ -27,8 +28,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 import gru_ruota as gr  # noqa: E402
 import pezzi_veri as pv  # noqa: E402
 import pianta  # noqa: E402
+import scala_a_giro as sg  # noqa: E402
 from gru_ruota import CANAPA, FERRO, QUERCIA, borchia  # noqa: E402
-from pezzi_veri import Cantiere, corsi, onda, tinta_pietra  # noqa: E402
+from pezzi_veri import Cantiere, corsi, tinta_pietra  # noqa: E402
 
 X, Y, RAGGIO, _ = pianta.TORRE
 COLLO, MENSOLE, GALLERIA = pianta.TORRE_COLLO, pianta.TORRE_MENSOLE, pianta.TORRE_GALLERIA
@@ -39,8 +41,8 @@ COLONNA, GRONDA, COLMO = 3.44, pianta.TORRE_GRONDA + 0.02, pianta.TORRE_COLMO  #
 BRONZO = np.array([0.50, 0.43, 0.27])
 OCRA = np.array([0.74, 0.58, 0.30])
 MALTA = np.array([0.50, 0.46, 0.41])
-# lati: 0 guarda la scala (est), 2 il paese, 4 il largo a ovest, 6 il mare; il 7 sta fra il mare e la gru
-PORTA, MAREA, LARGO, PIOLI = 0, 6, 4, pianta.LATO_PIOLI
+# lati: 0 guarda la scala (est), 2 il paese, 4 il largo a ovest, 6 il mare; il 7, fra il mare e la gru, ha il varco della balaustra
+PORTA, MAREA, LARGO, VARCO = 0, 6, 4, pianta.LATO_VARCO
 # aperture: lato, mezza larghezza, da che quota, a che quota
 APERTURE = [(PORTA, 0.52, SOGLIA, 7.72), (PORTA, 0.15, 14.62, 15.14), (MAREA, 0.15, 14.62, 15.14), (2, 0.15, 12.30, 12.84),
             (2, 0.15, 9.40, 9.94), (5, 0.15, 12.30, 12.84), (5, 0.15, 9.40, 9.94), (4, 0.15, 14.62, 15.14), (3, 0.15, 7.0, 7.52)]
@@ -75,7 +77,7 @@ def su_spigolo(k, t, y, z, ap=None):
 
 def rete(z, k=None):
     """Quanto è fitta la rete di una pietra, per quanto le si arriva vicino: a portata di mano o lungo i pioli, sopra la testa, lassù."""
-    return 1.0 if z < 7.5 else 2.2 if z < 9.0 else 3.4 if k == PIOLI else 9.0
+    return 1.0 if z < 7.5 else 2.2 if z < 9.0 else 3.4 if k == VARCO else 9.0
 
 
 def rotto(k, z):
@@ -152,7 +154,7 @@ def pietrame(c, k, a, b, z0, z1):
             def porta(p, s=s, da=da):
                 t = s + 0.008 + p[:, 0]
                 return su_spigolo(k, t, 0.055 + p[:, 1] + 0.10 * np.clip(1 - np.abs(t) / 0.28, 0, 1), da + 0.006 + p[:, 2])
-            pv.blocco(c, "pietra", (e - s - 0.016, 0.14, su - da - 0.012), porta, 0.035, 0.07, 0.010, 0.020, tinta_pietra(c, 0.74), dentro=0.45, senza=((1, 1),))
+            pv.blocco(c, "pietra", (e - s - 0.016, 0.14, su - da - 0.012), porta, 0.035, 0.07, 0.010, 0.020, sg.tono_scuro(c, 0.9), dentro=0.45, senza=((1, 1),))
 
 
 def tempo(z):
@@ -176,7 +178,7 @@ def fusto(c):
             if not fascia and rotto(k, zm) > CADE:
                 pietrame(c, k, a, b, z0, z1)
             else:
-                pietra_piegata(c, k, a, b, z0, z1, tinta_pietra(c, 1.06) * tempo(zm), muschio * c.a_caso(0, 1), 0.055 if fascia else c.a_caso(0.006, 0.026))
+                pietra_piegata(c, k, a, b, z0, z1, sg.tono_chiaro(c, tempo(zm)), muschio * c.a_caso(0, 1), 0.055 if fascia else c.a_caso(0.006, 0.026))
             orli[k, 1], orli[(k + 1) % 8, 0] = mezzo - a, -mezzo + b
         for k in range(8):
             tagli = [orli[k]]
@@ -185,7 +187,7 @@ def fusto(c):
                     tagli = [(orli[k, 0], -m - 0.0), (m + 0.0, orli[k, 1])]
                 elif lato == k and a < zm < a + 0.40 and z0 < a + 0.05:  # l'architrave, un pezzo solo
                     g = m + (0.26 if m > 0.3 else 0.17)
-                    pietra_dritta(c, k, -g, g, z0, z1, tinta_pietra(c, 1.10) * tempo(zm), 0, 0.034)
+                    pietra_dritta(c, k, -g, g, z0, z1, sg.tono_chiaro(c, 1.04 * tempo(zm)), 0, 0.034)
                     tagli = [(orli[k, 0], -g), (g, orli[k, 1])]
             for s, fine in tagli:
                 while fine - s > 0.05:
@@ -195,7 +197,7 @@ def fusto(c):
                         buchi.append((k, s, e, z0, z1))
                         s = e
                         continue
-                    pietra_dritta(c, k, s, e, z0, z1, tinta_pietra(c) * tempo(zm), muschio * c.a_caso(0, 1), 0.05 if fascia else c.a_caso(-0.006, 0.018))
+                    pietra_dritta(c, k, s, e, z0, z1, (sg.tono_chiaro if fascia else sg.tono_scuro)(c, tempo(zm)), muschio * c.a_caso(0, 1), 0.05 if fascia else c.a_caso(-0.006, 0.018))
                     s = e
     # la malta dietro le pietre, con i vuoti delle aperture, delle pietre cadute e degli spigoli rotti
     vuoti = [(lato, -m, m, da, a) for lato, m, da, a in APERTURE] + buchi
@@ -288,12 +290,15 @@ def scala(c):
             q0, q1 = SUOLO + j * 0.36 if j else SUOLO - 0.02, SUOLO + (j + 1) * 0.36
             da = x0 + 0.06 - max(0, j - 1) * 0.60
             fine = X + float(lama(max(q1, PIEDE))) + 0.02
-            if y0 < y:  # dalla parte del mare si ferma contro il ripiano dei pioli
+            if y0 < y:  # dalla parte del mare si ferma contro il ripiano
                 fine = pianta.RIPIANO[1]
             s = da
             while s - fine > 0.05:
                 e = s - c.a_caso(0.32, 0.68)
                 e = fine if e - fine < 0.24 else e
+                if y0 > y and q0 > SOGLIA and (s + e) / 2 < -0.40:  # da qui parte la scala a giro
+                    s = e
+                    continue
                 sbalza = c.a_caso(0.0, 0.016)
                 usa = lambda p, e=e, q0=q0, sb=sbalza, y0=y0: np.stack([e + 0.005 + p[:, 0], y0 - sb + p[:, 1] * (0.2 + 2 * sb) / 0.2, q0 + 0.005 + p[:, 2]], 1)
                 pv.blocco(c, "pietra", (s - e - 0.010, 0.2, q1 - q0 - 0.010), usa, 0.028, 0.24, 0.004, 0.009,
@@ -350,31 +355,8 @@ def tavola_di_marea(c):
         c.aggiungi("ferro", q, [[0, 1, 2, 3]], np.array([[(0, 0), (0.1, 0.2), (0.2, 0), (0.1, 0)]]), BRONZO * 1.1, False)
 
 
-def pioli(c):
-    """Due montanti di quercia in tre pezzi giuntati, i pioli incastrati, staffe di ferro che la tengono staccata dal muro."""
-    k, fuori = PIOLI, GALLERIA + 0.10
-    dove = lambda x, z, ap=fuori: su_lato(k, np.array([x]), np.zeros(1), np.array([z]), ap)[0]
-    giunte = [SOGLIA, 9.62, 13.61, PIANO + 0.12]
-    for x in (-0.25, 0.25):
-        for z0, z1 in zip(giunte[:-1], giunte[1:]):
-            gr.legno(dove(x, z0), dove(x, z1), 0.065, 0.075, c, c.a_caso(0.85, 1.05), passo=0.5)
-        for z in giunte[1:-1]:  # la giunta: una stecca dietro e due legature di ferro
-            gr.legno(dove(x, z - 0.30, fuori - 0.07), dove(x, z + 0.30, fuori - 0.07), 0.06, 0.05, c, 0.8)
-            for q in (-0.2, 0.2):
-                pv.anello(c, np.zeros(3), 0.066, 0.008, lambda p, d=dove(x, z + q, fuori - 0.03): p + d, "ferro", FERRO, 12, 5)
-    n = int((PIANO - 0.10 - SOGLIA) / 0.30)
-    for i in range(n):
-        z = SOGLIA + (i + 0.5) * 0.30
-        storto = c.a_caso(-0.010, 0.010)
-        gr.legno(dove(-0.285, z - storto), dove(0.285, z + storto), 0.042, 0.042, c, c.a_caso(0.80, 1.20), passo=0.2, tondo=0.014)
-    for z in (6.9, 9.1, 11.3, 13.0, 15.0, 16.1):
-        for x in (-0.25, 0.25):
-            muro = float(lama(z)) - 0.06
-            pv.filo(c, np.stack([dove(x * 1.16, z, fuori + 0.05), dove(x * 1.16, z, fuori - 0.06), dove(x * 1.16, z - 0.03, (fuori + muro) / 2), dove(x * 1.16, z - 0.05, muro)]), 0.013, "ferro", FERRO, 6)
-
-
 def ripiano(c):
-    """Il ripiano dei pioli: muratura piena dallo scoglio, lastre, parapetto. L'angolo verso il mare è rotto dal gelo."""
+    """Il ripiano da cui si legge la marea: muratura piena dallo scoglio, lastre, parapetto. L'angolo verso il mare è rotto dal gelo."""
     x0, x1, y0, y1, q = pianta.RIPIANO
     cima, s = q + 0.90, 0.25
     faccia = {  # nome: dove comincia, da che parte corre, da che parte entra
@@ -515,12 +497,15 @@ def mensole(c):
 
 
 def balaustra(c):
-    """Tre corsi e una copertina fra le colonne; dove arrivano i pioli un varco, con due maniglie di ferro."""
+    """Tre corsi e una copertina fra le colonne; dove arriva la scala a giro un varco."""
     largo, esterno = 0.20, GALLERIA
     for k in range(8):
         m = esterno * TAN - 0.13
-        tratti = [(-m, -pianta.VARCO_PIOLI), (pianta.VARCO_PIOLI, m)] if k == PIOLI else [(-m, m)]
+        tratti = [(-m, -pianta.VARCO), (pianta.VARCO, m)] if k == VARCO else [(-m, m)]
         for a, b in tratti:
+            # l'anima di malta: senza, fra un corso e l'altro si vedeva il cielo
+            anima = lambda p, k=k, a=a: su_lato(k, a + 0.03 + p[:, 0], 0.035 + p[:, 1], PIANO + p[:, 2], esterno)
+            gr.cassa(c, "pietra", (b - a - 0.06, largo - 0.07, 0.90), anima, 0.01, 0.4, 0.0, 0.0, MALTA * 0.75)
             z = PIANO - 0.004
             for j, h in enumerate((0.31, 0.29, 0.28)):
                 s = a
@@ -545,9 +530,6 @@ def balaustra(c):
                 if not (k == 5 and s < 0.1 < e):  # una copertina manca, dal lato del vento
                     pv.blocco(c, "pietra", (e - s - 0.008, largo + 0.06, 0.115), usa, 0.022, 0.09 if scheggia > 0.05 else 0.2, 0.004, 0.007, tinta_pietra(c, 1.08), dentro=0.25, muschio=0.35 * c.a_caso(0, 1), senza=((2, 0),))
                 s = e
-    for x in (-pianta.VARCO_PIOLI + 0.07, pianta.VARCO_PIOLI - 0.07):
-        q = np.array([(0.10, 0.02), (0.10, 0.55), (0.10, 0.92), (0.03, 1.02), (-0.06, 0.98), (-0.09, 0.80), (-0.09, 0.30), (-0.09, -0.10), (0.02, -0.14)])
-        pv.filo(c, su_lato(PIOLI, np.full(len(q), x), q[:, 0], PIANO + q[:, 1], esterno), 0.014, "ferro", FERRO, 7)
 
 
 def lanterna(c):
@@ -684,20 +666,6 @@ def tetto(c):
                    (0.185, z1 + 0.438), (0.15, z1 + 0.525), (0.07, z1 + 0.586), (0.03, z1 + 0.647), (0.0, z1 + 0.700)], centro, "ferro", BRONZO, 24)
 
 
-def licheni(c):
-    """L'ocra della tavola: a chiazze sul muro, fitta al piede e dove l'acqua cola dalle fasce e dal piano del fuoco."""
-    for i, (p, f, uv, tinta, liscio) in enumerate(c.parti["pietra"]):
-        z = p[:, 2]
-        chiazze = onda(p, 51, 1.5) * 0.75 + onda(p, 52, 0.40) * 0.45
-        colate = onda(p * (1, 1, 0.16), 53, 0.45)
-        cola = sum(np.clip((z - q + h) / h, 0, 1) * (z < q + 0.1) for q, h in ((FASCIA - 0.05, 2.2), (MENSOLE, 1.6)))
-        quanto = chiazze + 0.75 * np.exp(-np.maximum(z - PIEDE, 0) / 2.2) + 0.55 * cola * np.clip(colate + 0.2, 0, 1) - 0.62
-        quanto = 0.55 * np.clip(quanto / 0.45, 0, 1)[:, None]
-        tinta = np.asarray(tinta, float) * np.ones((len(p), 1))
-        ocra = OCRA * (1 + 0.25 * onda(p, 54, 0.7))[:, None] * np.clip(tinta.mean(1, keepdims=True) / 0.85, 0.35, 1.1)
-        c.parti["pietra"][i] = (p, f, uv, tinta * (1 - quanto) + ocra * quanto, liscio)
-
-
 MEZZO = 9.40  # da qui in su il fusto è un pezzo a parte: dalla banchina basta la sua versione lontana
 
 
@@ -709,10 +677,12 @@ def parte_del_fusto(c, alta):
 
 def muro_alto(c):
     parte_del_fusto(c, True)
+    sg.intonaco(c, MEZZO, MENSOLE + 0.04, 0.16 if pv.blocco is gr.cassa else 0.055)
 
 
 def muro_basso(c):
     parte_del_fusto(c, False)
+    sg.intonaco(c, sg.CALCE_DA, MEZZO + 0.02, 0.16 if pv.blocco is gr.cassa else 0.055)
     porta_verde(c)
     tavola_di_marea(c)
 
@@ -733,10 +703,10 @@ def tinta_media(c):
 
 
 def tutto(prefisso, conti):
-    for i, nome, fai in ((0, "TorreMuro", muro_basso), (0, "TorreMuroAlto", muro_alto), (1, "TorreScala", scala), (2, "TorreFuoco", lanterna), (3, "TorreTetto", tetto), (4, "TorreRipiano", ripiano), (5, "TorrePioli", pioli)):
+    for i, nome, fai in ((0, "TorreMuro", muro_basso), (0, "TorreMuroAlto", muro_alto), (1, "TorreScala", scala), (2, "TorreFuoco", lanterna), (3, "TorreTetto", tetto), (4, "TorreRipiano", ripiano), (7, "TorreGiro", sg.scala)):
         c = Cantiere(900 + i)
         fai(c)
-        licheni(c)
+        sg.intemperie(c, nome in ("TorreFuoco", "TorreTetto"))
         if not prefisso:
             medie[nome] = tinta_media(c)
         elif medie[nome].any():  # senza giunte scure la pietra lontana verrebbe più chiara: il cambio si vedrebbe
@@ -750,7 +720,7 @@ def ombre(conti):
     """Corpi pieni un dito dentro le pietre: la stessa ombra dei blocchi, con cento triangoli."""
     t = np.linspace(0, 2 * math.pi, 9)[:-1] + math.pi / 8
     otto = lambda ap, z: np.stack([X + np.cos(t) * ap / math.cos(math.pi / 8), Y + np.sin(t) * ap / math.cos(math.pi / 8), np.full(8, z)], 1)
-    muro, alto, fuoco, sopra, base = Cantiere(0), Cantiere(0), Cantiere(0), Cantiere(0), Cantiere(0)
+    muro, alto, fuoco, sopra, base, passi = Cantiere(0), Cantiere(0), Cantiere(0), Cantiere(0), Cantiere(0), Cantiere(0)
     gr.prisma(muro, otto(float(lama(PIEDE)) - 0.04, PIEDE - 1), otto(float(lama(MEZZO)) - 0.04, MEZZO))
     gr.prisma(alto, otto(float(lama(MEZZO)) - 0.04, MEZZO), otto(COLLO - 0.04, MENSOLE))
     gr.prisma(alto, otto(COLLO - 0.04, MENSOLE), otto(COLLO - 0.04, MURO_ALTO))
@@ -762,7 +732,7 @@ def ombre(conti):
         giro = [np.array([X, Y]) + d * (COLONNA + a) + n * b for a, b in ((-0.15, -0.15), (0.15, -0.15), (0.15, 0.15), (-0.15, 0.15))]
         gr.prisma(fuoco, [(*q, PIANO - 0.05) for q in giro], [(*q, PIANO + 2.62) for q in giro])
         m = GALLERIA * TAN - 0.05
-        for a, b in ((-m, -pianta.VARCO_PIOLI), (pianta.VARCO_PIOLI, m)) if k == PIOLI else ((-m, m),):
+        for a, b in ((-m, -pianta.VARCO), (pianta.VARCO, m)) if k == VARCO else ((-m, m),):
             giro = su_lato(k, np.array([a, a, b, b]), np.array([0.17, 0.03, 0.03, 0.17]), np.full(4, PIANO), GALLERIA)[:, :2]
             gr.prisma(fuoco, [(*q, PIANO - 0.05) for q in giro], [(*q, PIANO + 0.96) for q in giro])
         giro = su_lato(k, np.array([-m, -m, m, m]), np.array([0.36, 0.04, 0.04, 0.36]), np.full(4, PIANO), GALLERIA)[:, :2]
@@ -773,7 +743,8 @@ def ombre(conti):
         a, b, d, e = a + 0.04, b - 0.04, d + 0.04, e - 0.04
         giro = [(a, d), (b, d), (b, e), (a, e)]
         gr.prisma(base, [(*v, 0.0 if z == q else q - 0.1) for v in giro], [(*v, z - 0.05) for v in giro])
-    for c, nome in ((muro, "Ombra_TorreMuro"), (alto, "Ombra_TorreMuroAlto"), (fuoco, "Ombra_TorreFuoco"), (sopra, "Ombra_TorreTetto"), (base, "Ombra_TorreRipiano")):
+    sg.ombra(passi)
+    for c, nome in ((muro, "Ombra_TorreMuro"), (alto, "Ombra_TorreMuroAlto"), (fuoco, "Ombra_TorreFuoco"), (sopra, "Ombra_TorreTetto"), (base, "Ombra_TorreRipiano"), (passi, "Ombra_TorreGiro")):
         o = c.finisci(nome)
         conti[nome] = sum(len(p.vertices) - 2 for p in o.data.polygons)
 
@@ -791,6 +762,8 @@ def costruisci():
 
 
 if __name__ == "__main__":
-    costruisci()
+    import torre  # la stessa copia che usa scala_a_giro
+
+    torre.costruisci()
     bpy.ops.export_scene.gltf(filepath=sys.argv[1], export_format="GLB", export_yup=True, export_vertex_color="ACTIVE",
                               export_all_vertex_colors=False, export_tangents=False, export_materials="EXPORT")

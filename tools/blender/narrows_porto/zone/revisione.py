@@ -149,11 +149,10 @@ def cava(z):
 
 
 def torre(z):
-    """15: la torre e i suoi pioli stanno in pianta.py; qui la prova di chi sale e gira intorno al fuoco."""
+    """15: la torre e la scala a giro stanno in pianta.py; qui la prova di chi sale e gira intorno al fuoco."""
     (cx, cy), q = P.TORRE[:2], P.TORRE_PIANO
-    uscita = P.SCALE_A_PIOLI["Pioli della torre"][3]
     giro = [(cx + 2.1 * math.cos(math.radians(g)), cy + 2.1 * math.sin(math.radians(g)), q) for g in (0, 45, 90, 135, 180, 225, 270)]
-    _prova(z, "In cima alla torre", (0.6, 4, 4.3), (-1.25, 4, 5.4), (-1.2, 1.4, P.RIPIANO[4]), uscita, *giro)
+    _prova(z, "In cima alla torre", (0.6, 4, 4.3), (-1.05, 4, 5.4), *P.GIRO.cammino(), *giro)
 
 
 def spiaggia(z):

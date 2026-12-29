@@ -84,6 +84,8 @@ def main(uscita):
             # Godot vuole le facce in senso orario
             p["facce"] = [i for f in me.loop_triangles for i in reversed(f.vertices)]
             p["concavo"] = nome in CONCAVI
+        if nome.startswith("piano di "):
+            del p["materiale"]  # regge il corpo e non si vede
         pezzi.append(p)
         if nome == "balaustra della torre":
             q = [c + (PARAPETTO_FERMA - 1.0 if i % 3 == 1 and c > P.TORRE_PIANO + 0.5 else 1.0 if i % 3 == 1 else 0) for i, c in enumerate(p["vertici"])]
@@ -102,7 +104,7 @@ def main(uscita):
         pezzi.append(dict(nome="piano di " + nome, vertici=[c for p in v for c in p], concavo=False,
                           facce=[0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7]))
     for p in pezzi:
-        if p["nome"] in P.SCALE:
+        if p["nome"] in P.SCALE or p["nome"] == "Scala a giro":
             p["gradino"] = True
     for nome, (x0, x1, y0, y1, z0, z1) in LIMITI.items():
         pezzi.append(dict(nome=nome, scatola=punto(x0, y1, z0) + punto(x1, y0, z1)))
@@ -115,6 +117,8 @@ def main(uscita):
         luoghi={n: dict(punto=punto(x, y, z), gradi=round(math.degrees(math.atan2(-dx, dy)), 1))
                 for n, (x, y, z, (dx, dy)) in LUOGHI.items()},
     )
+    # le salite che cambiano quota lungo la via: ogni punto ha la sua
+    dati["salite"] = {"Scala a giro della torre": [punto(*q) for q in [(0.6, 4.0, 4.5), (-1.05, 4.0, 5.6), *P.GIRO.cammino()]]}
     dati["scale_a_pioli"] = [dict(nome=n, piede=punto(*piede), cima=punto(*cima), verso=[round(v[0], 4), round(-v[1], 4)], uscita=punto(*uscita))
                              for n, (piede, cima, v, uscita) in P.SCALE_A_PIOLI.items()]
     righe = json.dumps(dati, ensure_ascii=False).replace('{"nome"', '\n{"nome"')

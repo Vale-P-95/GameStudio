@@ -13,6 +13,10 @@ const REACHED := 0.35
 const STUCK_TICKS := 90
 ## Height she may be from where the route ends (m): one ends halfway up a stair, on the slope.
 const HEIGHT_SLACK := 0.4
+## On the open stairs of the tower the camera keeps at least this far from her (m).
+const CLOSEST_CAMERA := 2.0
+## Up to here she turns on the small landing of the door, between its walls (m).
+const DOOR_LANDING := 6.5
 
 
 ## A Wren on her route.
@@ -63,14 +67,19 @@ func after() -> void:
 	_level.free()
 
 
+func _walk_of(title: String, corners: Array) -> Walk:
+	var walk := Walk.new()
+	walk.title = title
+	for corner: Array in corners:
+		walk.corners.append(NarrowsPorto.point_of(corner))
+	return walk
+
+
 func _walk_all(back: bool) -> void:
 	var walks: Array[Walk] = []
 	for title: String in _level.data["percorsi"]:
 		var route: Dictionary = _level.data["percorsi"][title]
-		var walk := Walk.new()
-		walk.title = title
-		for corner: Array in route["punti"]:
-			walk.corners.append(NarrowsPorto.point_of(corner))
+		var walk := _walk_of(title, route["punti"])
 		walk.corners[-1].y = route["arrivo"]
 		if back:
 			walk.corners.reverse()
@@ -112,6 +121,35 @@ func test_every_route_there() -> void:
 
 func test_every_route_back() -> void:
 	await _walk_all(true)
+
+
+## The stone stairs that wind around the light tower, broken stretch included: up and down on foot,
+## with the camera of the game behind her and never pushed against her back.
+func test_the_winding_stairs_of_the_tower_up_and_down() -> void:
+	for title: String in _level.data["salite"]:
+		for back: bool in [false, true]:
+			var walk := _walk_of(title, _level.data["salite"][title])
+			if back:
+				walk.corners.reverse()
+			walk.wren = PLAYER.instantiate()
+			walk.wren.read_device_input = false
+			walk.wren.position = walk.corners[0] + Vector3.UP * 0.1
+			_level.add_child(walk.wren)
+			NarrowsPorto.welcome(walk.wren)
+			await PhysicsTicks.run(self, 20)
+			var closest := INF
+			while not walk.is_over():
+				walk.step()
+				await get_tree().physics_frame
+				var eye: Vector3 = walk.wren.camera_rig.pcam.global_position
+				if walk.wren.global_position.y > DOOR_LANDING:
+					var waist := walk.wren.global_position + Vector3.UP
+					closest = minf(closest, eye.distance_to(waist))
+			var end := walk.wren.global_position
+			walk.wren.free()
+			assert_str(walk.fault).is_empty()
+			assert_float(end.y).is_equal_approx(walk.corners[-1].y, HEIGHT_SLACK)
+			assert_float(closest).is_greater(CLOSEST_CAMERA)
 
 
 func test_every_place_has_ground_and_room() -> void:

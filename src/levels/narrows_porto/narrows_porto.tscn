@@ -184,13 +184,13 @@ far_shadows = true
 [node name="Torre" type="Node3D" parent="." node_paths=PackedStringArray("sun")]
 script = ExtResource("23_tower")
 model = ExtResource("24_torre")
-replaces = PackedStringArray("torre", "lanterna", "colonna", "cupola", "soglia della torre", "Scala della torre", "muro scala della torre", "balaustra della torre", "ripiano dei pioli", "piede del ripiano", "parapetto del ripiano", "Pioli della torre")
+replaces = PackedStringArray("torre", "lanterna", "colonna", "cupola", "soglia della torre", "Scala della torre", "muro scala della torre", "balaustra della torre", "ripiano della torre", "piede del ripiano", "parapetto del ripiano", "Scala a giro", "arrivo della scala a giro", "corda della scala")
 fire_at = Vector3(-5, 18.48, -4)
 far_from = Dictionary[String, float]({
 "TorreFuoco": 13.0,
+"TorreGiro": 20.0,
 "TorreMuro": 24.0,
 "TorreMuroAlto": 16.0,
-"TorrePioli": 20.0,
 "TorreRipiano": 22.0,
 "TorreScala": 22.0,
 "TorreTetto": 14.0
