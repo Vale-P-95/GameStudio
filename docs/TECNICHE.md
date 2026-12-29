@@ -324,7 +324,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Luce e ombre](#luce-e-ombre) | 37 | 8 | 19 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 6 | 4 |  |
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 31 | 9 | 10 |
-| [Piante](#piante) | 15 | 6 | 2 |
+| [Piante](#piante) | 16 | 6 | 3 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 25 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 17 | 6 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
@@ -517,6 +517,7 @@ Schede complete: [tecniche/piante.md](tecniche/piante.md)
 | <a id="chiome-come-volumi"></a>[Chiome come volumi](tecniche/piante.md#chiome-come-volumi) | spenta | Tratta la chioma come una massa piena, più scura all'interno. |
 | <a id="masse-di-piante-nel-modello-grigio"></a>[Masse di piante nel modello grigio](tecniche/piante.md#masse-di-piante-nel-modello-grigio) | strumento in uso | Decide posti e quantità delle piante con forme semplici, prima di modellarle. |
 | <a id="corteccia-da-immagine-generata-o-da-scansione-pura"></a>[Corteccia da immagine generata o da scansione pura](tecniche/piante.md#corteccia-da-immagine-generata-o-da-scansione-pura) | scartata | Usava come corteccia una sola immagine, senza altezza vera. |
+| <a id="pini-sfumati-senza-colorare-il-nascosto"></a>[Pini sfumati senza colorare il nascosto](tecniche/piante.md#pini-sfumati-senza-colorare-il-nascosto) | nel porto di prova | Tiene i bordi sfumati delle chiome dei pini senza colorare le foglie coperte da altre foglie. |
 
 ### Wren: pelle, capelli, occhi e abiti
 

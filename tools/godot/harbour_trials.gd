@@ -8,7 +8,8 @@
 ## the change saves; in "senza occlusion culling" and "ombre intere delle piante basse" read its
 ## sign turned (a negative number is what the game saves). The voices of harbour_cost (shadows of
 ## the sun, of the open sky and of the lamps, the sea...) are measured by harbour_cost itself.
-## The two voices of the pines only say where their cost lies: both change the picture.
+## "ombre dei pini" and "bordi sfumati dei pini" only say where their cost lies: both change the
+## picture. In "pini che colorano anche il nascosto" read the sign turned, as above.
 ## For each view it writes the picture of each change beside the one without it, of the very same
 ## instant, and counts the points that differ; "controllo" is how many differ with no change at all.
 ## Look at them before believing a saving. With `insieme` every view is only measured whole.
@@ -19,6 +20,7 @@ const FULL_PLANT_SHADOWS := "ombre intere delle piante basse"
 const PINE_SHADOWS := "ombre dei pini"
 const SOFT_PINES := "bordi sfumati dei pini"
 const HARDER := "ombre un po' meno morbide"
+const OVERDRAWN_PINES := "pini che colorano anche il nascosto"
 const PINE_MATERIAL := "foglie_alte"
 const LOW_LEAVES := "res://assets/art/environments/narrows_riva/foglie_porto.gdshader"
 ## Places nearer than this (m) are the same one.
@@ -85,6 +87,12 @@ func _say_pines() -> void:
 	_say(PINE_SHADOWS, shadows)
 	var leaves := load(TideCorner.MATERIALS % PINE_MATERIAL) as ShaderMaterial
 	_say(SOFT_PINES, [[leaves, &"shader", load(LOW_LEAVES)]])
+	# The pines as they were, to read the saving and compare the two pictures.
+	var before := Shader.new()
+	before.code = leaves.shader.code.replace("depth_draw_opaque", "depth_draw_always")
+	if before.code == leaves.shader.code:
+		_fail("il materiale dei pini non è quello che la prova si aspetta")
+	_say(OVERDRAWN_PINES, [[leaves, &"shader", before]])
 
 
 ## The middle of every lit room too, with the places of an earlier run or with new ones. In a room
