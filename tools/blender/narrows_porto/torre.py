@@ -10,6 +10,7 @@ La pietra scura della scogliera, i cantonali chiari e la calce che li copriva so
 Come si regge: ottagono di pietra che si stringe salendo, piantato sullo sperone della riva (`narrows_porto_verde/posa_porto.py`); gli spigoli sono pietre
 intere piegate, una lunga e una corta. Quaranta mensole di pietra portano la galleria, più larga del fusto: due passi e mezzo fra il fuoco e la balaustra. Otto colonne agli
 spigoli portano l'architrave, un masso per lato, e questo il tetto; un lamierino sotto il colmo ferma le scintille.
+I gradini posano su un contrafforte pieno che gira con loro fino al fondale (`base_scala.py`).
 Danni (`TOLTE`, `ROTTI`): il vento di mare consuma gli spigoli a sud e a ovest, il sale stacca qualche pietra, il gelo ha
 aperto l'angolo del parapetto del ripiano: le due pietre cadute sono ancora lì accanto. Le mensole e le colonne sono sane.
 
@@ -29,6 +30,7 @@ import gru_ruota as gr  # noqa: E402
 import pezzi_veri as pv  # noqa: E402
 import pianta  # noqa: E402
 import scala_a_giro as sg  # noqa: E402
+import base_scala as bs  # noqa: E402  (dopo scala_a_giro)
 from gru_ruota import CANAPA, FERRO, QUERCIA, borchia  # noqa: E402
 from pezzi_veri import Cantiere, corsi, tinta_pietra  # noqa: E402
 
@@ -678,11 +680,13 @@ def parte_del_fusto(c, alta):
 def muro_alto(c):
     parte_del_fusto(c, True)
     sg.intonaco(c, MEZZO, MENSOLE + 0.04, 0.16 if pv.blocco is gr.cassa else 0.055)
+    bs.alleggerisci(c)
 
 
 def muro_basso(c):
     parte_del_fusto(c, False)
     sg.intonaco(c, sg.CALCE_DA, MEZZO + 0.02, 0.16 if pv.blocco is gr.cassa else 0.055)
+    bs.alleggerisci(c)
     porta_verde(c)
     tavola_di_marea(c)
 
@@ -692,10 +696,10 @@ OMBRA_DELLE_GIUNTE = np.array([0.80, 0.80, 0.75])
 medie = {}
 
 
-def tinta_media(c):
+def tinta_media(c, materiale="pietra"):
     """Il colore della pietra, pesato sulla superficie."""
     somma, area = np.zeros(3), 1e-9
-    for p, f, _, tinta, _ in c.parti["pietra"]:
+    for p, f, _, tinta, _ in c.parti[materiale]:
         q, t = np.asarray(p)[np.asarray(f)], np.asarray(tinta)[np.asarray(f)].mean(1)
         a = np.linalg.norm(np.cross(q[:, 2] - q[:, 0], q[:, -1] - q[:, 1]), axis=1)
         somma, area = somma + (t * a[:, None]).sum(0), area + a.sum()
@@ -703,15 +707,20 @@ def tinta_media(c):
 
 
 def tutto(prefisso, conti):
-    for i, nome, fai in ((0, "TorreMuro", muro_basso), (0, "TorreMuroAlto", muro_alto), (1, "TorreScala", scala), (2, "TorreFuoco", lanterna), (3, "TorreTetto", tetto), (4, "TorreRipiano", ripiano), (7, "TorreGiro", sg.scala)):
+    for i, nome, fai in ((0, "TorreMuro", muro_basso), (0, "TorreMuroAlto", muro_alto), (1, "TorreScala", scala), (2, "TorreFuoco", lanterna), (3, "TorreTetto", tetto), (4, "TorreRipiano", ripiano), (7, "TorreGiro", sg.scala),
+                         (8, "TorreBase", bs.verso_il_paese), (9, "TorreBaseMare", bs.verso_il_largo)):
         c = Cantiere(900 + i)
         fai(c)
-        sg.intemperie(c, nome in ("TorreFuoco", "TorreTetto"))
-        if not prefisso:
-            medie[nome] = tinta_media(c)
-        elif medie[nome].any():  # senza giunte scure la pietra lontana verrebbe più chiara: il cambio si vedrebbe
-            giusta = OMBRA_DELLE_GIUNTE * medie[nome] / tinta_media(c)
-            c.parti["pietra"] = [(p, f, uv, t * giusta, liscio) for p, f, uv, t, liscio in c.parti["pietra"]]
+        if not nome.startswith("TorreBase"):  # la base ha il suo, con la marea
+            sg.intemperie(c, nome in ("TorreFuoco", "TorreTetto"))
+        for m in bs.PIETRE:
+            if not c.parti[m]:
+                continue
+            if not prefisso:
+                medie[nome, m] = tinta_media(c, m)
+            elif medie[nome, m].any():  # senza giunte scure la pietra lontana verrebbe più chiara: il cambio si vedrebbe
+                giusta = OMBRA_DELLE_GIUNTE * medie[nome, m] / tinta_media(c, m)
+                c.parti[m] = [(p, f, uv, t * giusta, liscio) for p, f, uv, t, liscio in c.parti[m]]
         o = c.finisci(prefisso + nome)
         conti[prefisso + nome] = sum(len(p.vertices) - 2 for p in o.data.polygons)
 
@@ -720,7 +729,7 @@ def ombre(conti):
     """Corpi pieni un dito dentro le pietre: la stessa ombra dei blocchi, con cento triangoli."""
     t = np.linspace(0, 2 * math.pi, 9)[:-1] + math.pi / 8
     otto = lambda ap, z: np.stack([X + np.cos(t) * ap / math.cos(math.pi / 8), Y + np.sin(t) * ap / math.cos(math.pi / 8), np.full(8, z)], 1)
-    muro, alto, fuoco, sopra, base, passi = Cantiere(0), Cantiere(0), Cantiere(0), Cantiere(0), Cantiere(0), Cantiere(0)
+    muro, alto, fuoco, sopra, base, passi, sotto = Cantiere(0), Cantiere(0), Cantiere(0), Cantiere(0), Cantiere(0), Cantiere(0), Cantiere(0)
     gr.prisma(muro, otto(float(lama(PIEDE)) - 0.04, PIEDE - 1), otto(float(lama(MEZZO)) - 0.04, MEZZO))
     gr.prisma(alto, otto(float(lama(MEZZO)) - 0.04, MEZZO), otto(COLLO - 0.04, MENSOLE))
     gr.prisma(alto, otto(COLLO - 0.04, MENSOLE), otto(COLLO - 0.04, MURO_ALTO))
@@ -744,7 +753,8 @@ def ombre(conti):
         giro = [(a, d), (b, d), (b, e), (a, e)]
         gr.prisma(base, [(*v, 0.0 if z == q else q - 0.1) for v in giro], [(*v, z - 0.05) for v in giro])
     sg.ombra(passi)
-    for c, nome in ((muro, "Ombra_TorreMuro"), (alto, "Ombra_TorreMuroAlto"), (fuoco, "Ombra_TorreFuoco"), (sopra, "Ombra_TorreTetto"), (base, "Ombra_TorreRipiano"), (passi, "Ombra_TorreGiro")):
+    bs.ombra(sotto)
+    for c, nome in ((muro, "Ombra_TorreMuro"), (alto, "Ombra_TorreMuroAlto"), (fuoco, "Ombra_TorreFuoco"), (sopra, "Ombra_TorreTetto"), (base, "Ombra_TorreRipiano"), (passi, "Ombra_TorreGiro"), (sotto, "Ombra_TorreBase")):
         o = c.finisci(nome)
         conti[nome] = sum(len(p.vertices) - 2 for p in o.data.polygons)
 

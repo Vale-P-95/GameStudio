@@ -109,6 +109,7 @@ class GIRO:
     GRADINI, DA, A, ARRIVO = 60, 14.0, 304.0, 326.0
     LARGA, IN_CIMA = 1.15, 4.62  # quanto sporge la lastra dal muro; in cima, la distanza dall'asse
     ALZATA, PASSO = (TORRE_PIANO - RIPIANO[4]) / GRADINI, (A - DA) / GRADINI
+    BASE, FINE_BASE = 1.05, 256.0  # quanto è spesso il muro sotto i gradini, e dove si ferma: da lì in poi un arco e un peduccio
     ROVINA = {31: 0.98, 32: 0.74, 33: 0.62, 34: 0.60, 35: 0.70, 36: 0.92}  # gradino: quanto ne resta contro il muro
 
     @staticmethod
@@ -124,6 +125,35 @@ class GIRO:
     @classmethod
     def quota(cls, i):
         return RIPIANO[4] + (i + 1) * cls.ALZATA
+
+    @classmethod
+    def facciata(cls, z):
+        """La faccia del muro che porta i gradini: parallela al fusto, fino al fondale. Accetta anche liste di quote."""
+        import numpy as np
+        return np.maximum(TORRE[2] - (np.asarray(z, float) - RIPIANO[4]) * (TORRE[2] - TORRE_COLLO) / (TORRE_MENSOLE - RIPIANO[4]), TORRE_COLLO) + cls.BASE
+
+    @classmethod
+    def linea(cls, g):
+        """La pendenza della scala: passa sotto le lastre, dal pianerottolo alla galleria."""
+        return RIPIANO[4] + (g - cls.DA) / cls.PASSO * cls.ALZATA
+
+    @classmethod
+    def spicchi_della_base(cls):
+        """Il muro sotto i gradini in pezzi pieni: da quanti gradi a quanti, la quota della cima ai due capi e quanto cala verso l'orlo."""
+        cala = {168.75: 0.25, 180.0: 0.70, 191.25: 0.10}  # dove il cordone è caduto resta il pietrame in pendenza
+        tagli = [cls.DA] + [q for q in (22.5 + 45 * k for k in range(6))] + [cls.FINE_BASE]
+        for a, b in zip(tagli[:-1], tagli[1:]):
+            n = max(1, round((b - a) / 11))
+            for i in range(n):
+                p, q = a + (b - a) * i / n, a + (b - a) * (i + 1) / n
+                yield p, q, cls.linea(p) - 0.22, cls.linea(q) - 0.22, cala.get(p, 0.0), cala.get(q, 0.0)
+
+    @classmethod
+    def nella_base(cls, x, y, z, margine=0.25):
+        """Vero se il punto sta dentro il muro che porta la scala: lì non cresce niente."""
+        g = math.degrees(math.atan2(y - TORRE[1], x - TORRE[0])) % 360
+        ap = math.hypot(x - TORRE[0], y - TORRE[1]) * math.cos(math.radians((g + 22.5) % 45 - 22.5))
+        return cls.DA - 6 < g < cls.FINE_BASE and ap < float(cls.facciata(z)) + margine
 
     @classmethod
     def orlo(cls, z):
@@ -307,6 +337,11 @@ def _scala_a_giro(maglia):
         spicchio("piano di Scala a giro", a - g.PASSO, a, z - g.ALZATA, z, g.muro(z) - 0.1, prima, g.resta(i), 0.2)
     spicchio("arrivo della scala a giro", g.A - g.PASSO, 315.0, TORRE_PIANO, TORRE_PIANO, 3.3, g.IN_CIMA, g.IN_CIMA, 0.2)
     spicchio("arrivo della scala a giro", 315.0, g.ARRIVO, TORRE_PIANO, TORRE_PIANO, 3.3, g.IN_CIMA, g.IN_CIMA, 0.2)
+    # il muro che porta la scala, dal fondale alle lastre, e il corso che lo unisce alla banchina
+    for a, b, za, zb, ca, cb in g.spicchi_della_base():
+        giu = float(g.facciata(-1.5))
+        maglia("base della scala a giro", [g.punto(q, r, z) for q, r, z in ((a, 3.0, -1.5), (a, giu, -1.5), (b, giu, -1.5), (b, 3.0, -1.5), (a, 2.7, za), (a, float(g.facciata(za)), za - ca), (b, float(g.facciata(zb)), zb - cb), (b, 2.7, zb))], scatola, "muro")
+    maglia("raccordo della base", [(x, y, z) for z in (-1.5, BANCHINA) for x, y in ((-0.62, 5.0), (0.0, 5.0), (0.0, 6.05), (-0.62, 6.05))], scatola, "piano")
     ritti = g.ritti()
     for (i, a, za, ra), (j, b, zb, rb) in zip(ritti[:-1], ritti[1:]):
         if not g.strappo(i, j):

@@ -1,7 +1,7 @@
 """La scala di pietra che gira intorno alla torre della luce, la calce del fusto e i segni del tempo. La usa `torre.py`.
 
 La scala. Chi cura il fuoco esce sul pianerottolo della porta verde, piega verso il paese e gira intorno alla torre in senso
-antiorario: sessanta gradini, quattro quinti di giro. Ogni gradino è una lastra infilata nel muro per una spanna, con una mensola sotto.
+antiorario: sessanta gradini, quattro quinti di giro. Ogni gradino è una lastra infilata nel muro per una spanna, che posa sul contrafforte di `base_scala.py`.
 Il giro passa sopra la tavola di marea e non copre nessuna feritoia, e arriva al varco della balaustra che guarda la gru. In cima la
 galleria sporge: lì le lastre si allungano, così la testa di Wren resta fuori dalle mensole. Il corrimano è una cima passata negli
 occhielli di ritti di ferro. Il tratto rovinato è a ponente, dove battono le onde del largo: mancano le punte di sei gradini e la cima è
@@ -39,6 +39,12 @@ def polo(g, ap, z):
     return np.stack([t.X + np.cos(np.radians(g)) * r, t.Y + np.sin(np.radians(g)) * r, z], -1)
 
 
+def raddrizza(c):
+    """Nei pezzi scritti "verso fuori" lungo il giro le facce nascono a rovescio: Godot mostrerebbe il dentro della pietra."""
+    p, f, uv, tinta, liscio = c.parti["pietra"][-1]
+    c.parti["pietra"][-1] = (p, f[:, ::-1], uv[:, ::-1], tinta, liscio)
+
+
 def lastra(c, g0, g1, dentro, orlo, z, tinta, rotta=False, consumo=0.018):
     """Una lastra dal muro all'orlo, incavata dai passi; se è rotta la punta è a scaglie."""
     largo = math.radians(g1 - g0) * (dentro + orlo) / 2
@@ -53,6 +59,7 @@ def lastra(c, g0, g1, dentro, orlo, z, tinta, rotta=False, consumo=0.018):
         passi = consumo * np.exp(-(((dentro + v) - (G.muro(z) + 0.62)) / 0.30) ** 2) * (p[:, 2] > SPESSA * 0.5)
         return polo(g0 + u * (g1 - g0), dentro + v, z - SPESSA + p[:, 2] - passi)
     pv.blocco(c, "pietra", (largo, lunga, SPESSA), porta, 0.022, 0.13, 0.004, 0.008, tinta, dentro=0.28, muschio=0.12 * c.a_caso(0, 1), senza=((1, 0),))
+    raddrizza(c)
 
 
 def mensola(c, g0, g1, z, sporge, alta, tinta):
@@ -65,6 +72,15 @@ def mensola(c, g0, g1, z, sporge, alta, tinta):
         sbalzo = v * (0.20 + (sporge - 0.20) * np.sin(np.clip(h, 0, 1) * math.pi / 2) ** 0.9)
         return polo(g0 + u * (g1 - g0), muro + sbalzo, z - SPESSA - alta + p[:, 2])
     pv.blocco(c, "pietra", (largo, sporge, alta), porta, 0.020, 0.15, 0.003, 0.006, tinta, dentro=0.3, senza=((1, 0), (2, 1)))
+    raddrizza(c)
+
+
+def senza_traccia(c, fai):
+    """Fa scorrere i numeri a caso senza tenere i pezzi."""
+    prima = {m: len(v) for m, v in c.parti.items()}
+    fai()
+    for m, v in c.parti.items():
+        del v[prima[m]:]
 
 
 def scala(c):
@@ -73,12 +89,12 @@ def scala(c):
         z, g = G.quota(i), G.DA + i * G.PASSO
         orlo, muro, rotta = G.orlo(z), G.muro(z), i in G.ROVINA
         lastra(c, g + 0.05, g + G.PASSO + 0.55, muro - 0.05, G.resta(i) + (0 if rotta else c.a_caso(-0.02, 0.02)), z - c.a_caso(0, 0.008), tono_chiaro(c, 0.98), rotta)
-        if not rotta or G.ROVINA[i] > 0.7:
-            mensola(c, g + G.PASSO * 0.14, g + G.PASSO * 0.88, z, min((orlo - muro) * 0.70, G.ROVINA.get(i, 9) * 0.7), 0.24 + 0.26 * (orlo - muro - G.LARGA) / 0.6, tono_chiaro(c, 0.92))
+        if not rotta or G.ROVINA[i] > 0.7:  # le mensole di prima: ora c'è il contrafforte. Restano i loro numeri a caso, così le lastre approvate non cambiano
+            senza_traccia(c, lambda: mensola(c, g + G.PASSO * 0.14, g + G.PASSO * 0.88, z, min((orlo - muro) * 0.70, G.ROVINA.get(i, 9) * 0.7), 0.24 + 0.26 * (orlo - muro - G.LARGA) / 0.6, tono_chiaro(c, 0.92)))
     giri = np.linspace(G.A, G.ARRIVO, 5)
     for a, b in zip(giri[:-1], giri[1:]):
         lastra(c, a + 0.06, b - 0.06, 3.40, G.IN_CIMA, t.PIANO, tono_chiaro(c, 1.0), consumo=0.0)
-        mensola(c, a + 1.3, b - 1.3, t.PIANO, 1.45, 0.62, tono_chiaro(c, 0.94))
+        senza_traccia(c, lambda: mensola(c, a + 1.3, b - 1.3, t.PIANO, 1.45, 0.62, tono_chiaro(c, 0.94)))
     ferro = np.array([0.30, 0.20, 0.14])  # mangiato dal sale
     ritti = []
     for i, g, z, ap in G.ritti():
