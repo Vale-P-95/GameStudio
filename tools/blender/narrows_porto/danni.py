@@ -275,7 +275,11 @@ def _mordi(parte, x, y, verso, morsi, piano):
     return [(p, f[~vive], u[~vive], c, liscio), (p, f[vive], piatta[f[vive]], c, False)]
 
 
-def _caduti(blocco, can, x, y, verso, piano, quanti, seme):
+# di solito i pezzi restano davanti allo spigolo; dove lì si passa, si dice dove stanno (x, y): contro il muro, non sulla soglia
+DA_PARTE = {"scala: l'arrivo in terrazza, carichi urtati all'uscita": (27.28, 23.24)}
+
+
+def _caduti(blocco, can, x, y, verso, piano, quanti, seme, fuori_passo=None):
     """I pezzi dello spigolo ai suoi piedi: qualche blocco spezzato e le sue schegge."""
     caso = np.random.default_rng(seme)
     n = np.array(verso, float) / np.linalg.norm(verso)
@@ -285,6 +289,8 @@ def _caduti(blocco, can, x, y, verso, piano, quanti, seme):
         m = np.array((lato, lato * caso.uniform(0.7, 1.0), lato * caso.uniform(0.5, 0.75)))
         giro = caso.uniform(-1.2, 1.2)
         posto = np.array((x, y)) + n * caso.uniform(0.02, 0.30) + fianco * caso.uniform(-0.32, 0.32)
+        if fuori_passo:
+            posto = np.array(fuori_passo) + caso.uniform(-1, 1, 2) * (0.12, 0.07)
         giri = np.array(((math.cos(giro), math.sin(giro), 0), (-math.sin(giro), math.cos(giro), 0), (0, 0, 1)))
         s = int(caso.integers(1 << 31))
 
@@ -310,7 +316,7 @@ def avvolgi_finisci(finisci, blocco):
                 CONTA[perche] = CONTA.get(perche, 0) + 1
                 if i not in _FATTI:
                     _FATTI.add(i)
-                    _caduti(blocco, can, x, y, verso, piano, 7 if piano == BANCHINA else 5, 41 + i)
+                    _caduti(blocco, can, x, y, verso, piano, 7 if piano == BANCHINA else 5, 41 + i, DA_PARTE.get(perche))
         return finisci(can, nome, *altri, **kw)
 
     return rotto

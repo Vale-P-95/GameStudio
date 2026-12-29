@@ -43,9 +43,10 @@ SCHEDE = {
     "Casa 2": dict(zoccolo=0.95, cantonali=3.05, porta="aperta", sporti=(0.3, 0.4, 0.4, 0.4), trave=3.12, comignolo=1.75,
                    finestre=[("davanti", 1.70, 1.60, 0.85, 1.35, "vera", None), ("davanti", 5.60, 1.40, 1.0, 1.20, "vera", None),
                              ("davanti", 1.95, 0.85, 4.15, 0.95, "persiane", (0.95, 1.0)), ("davanti", 5.45, 0.85, 4.15, 0.95, "persiane", (1.0, 0.9))]),
+    # la finestra bassa a levante sta scostata dallo spigolo, con l'anta di destra socchiusa: oltre c'è il cantonale
     "Casa 3": dict(zoccolo=2.95, cantonali=2.95, porta="verde", sporti=(0.3, 0.19, 0.4, 0.4), tettoia=dict(largo=1.95, fuori=0.8, basso=2.68, alto=3.1),
                    est_da=3.9,
-                   finestre=[("davanti", 0.92, 0.5, 1.2, 0.66, "grata", None), ("davanti", 4.0, 0.62, 1.15, 0.85, "persiane", (0.42, 0.98)),
+                   finestre=[("davanti", 0.92, 0.5, 1.2, 0.66, "grata", None), ("davanti", 3.8, 0.62, 1.15, 0.85, "persiane", (0.42, 0.55)),
                              ("davanti", 0.95, 0.55, 3.42, 0.62, "persiane", (1.0, 0.97))]),
 }
 
