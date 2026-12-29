@@ -3,7 +3,9 @@
 ##
 ## Usage:
 ##   godot --path . --disable-vsync res://tools/godot/harbour_walk.tscn -- <folder> [WxH]
-##   [narrows_noon|narrows_dusk]
+##   [narrows_noon|narrows_dusk] [limite=30] [vsync]
+## With `limite=` the frames are held to so many a second, as the option of the game does; with
+## `vsync` they also wait for the screen, as in the game.
 ## Every route is walked twice, at her walking speed counted per frame, so that two runs draw the
 ## same pictures: the first time may pay for paints not yet ready, the second may not.
 ## She is put down frame by frame, without her physics: what is timed is the drawing.
@@ -41,6 +43,11 @@ func _ready() -> void:
 		get_tree().quit(1)
 		return
 	await _open_level()
+	for arg in args:
+		if arg.begins_with("limite="):
+			Engine.max_fps = int(arg.trim_prefix("limite="))
+	if args.has("vsync"):
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
 	var routes: Dictionary = _level.data["percorsi"]
 	for light: String in _lights:
 		if _level.current_preset != light:

@@ -40,6 +40,13 @@ const REBUILT := "FSR 2 qualità (67%)"
 const FULL_SIZE := Vector2i(2560, 1440)
 ## The share of each side that FSR 2 calls "Quality".
 const QUALITY_SCALE := 0.67
+## The sizes harbour_options tries besides that one.
+const SMALLER: Dictionary[String, float] = {
+	"FSR 2 al 77%": 0.77,
+	"FSR 2 al 67%": 0.67,
+	"FSR 2 al 59%": 0.59,
+	"FSR 2 al 50%": 0.5,
+}
 const POINTS := 3
 ## The worst points are as far apart as this (m), or they would be the same one.
 const APART := 9.0
@@ -677,7 +684,9 @@ func _measure(light: String, spot: Vector4, title: String) -> void:
 ## Whether a voice is drawn at the scale it should: the whole screen, but for those that try
 ## something else.
 static func is_true_size(title: String, scale: float) -> bool:
-	return is_equal_approx(scale, {REBUILT: QUALITY_SCALE, FEWER: 0.5}.get(title, 1.0))
+	var tried := {REBUILT: QUALITY_SCALE, FEWER: 0.5}
+	tried.merge(SMALLER)
+	return is_equal_approx(scale, tried.get(title, 1.0))
 
 
 ## The driver and what holds the pace: a run with other values is not to be set beside this one.
