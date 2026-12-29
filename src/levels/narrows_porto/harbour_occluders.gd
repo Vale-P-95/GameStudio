@@ -1,6 +1,5 @@
-## Builds occluders for a place out of the simple solid shapes it already has, so that occlusion
-## culling can be tried without touching the level. Used only by the trial: nothing in the game
-## loads it.
+## Builds occluders for a place out of the simple solid shapes it already has, for occlusion
+## culling: what stands behind them is not drawn.
 extends RefCounted
 
 ## Triangles one occluder may have: the processor draws each of them at every frame.
@@ -20,8 +19,12 @@ static func add(holder: Node3D, meshes: Array) -> Dictionary:
 	largest.sort_custom(
 		func(a: MeshInstance3D, b: MeshInstance3D) -> bool: return _size_of(a) > _size_of(b)
 	)
+	# Copies of one shape are made simple once: it is the slow part of the loading.
+	var shapes: Dictionary[Mesh, ArrayOccluder3D] = {}
 	for drawn: MeshInstance3D in largest:
-		var shape := simple(drawn.mesh.get_faces(), HEAVIEST)
+		if not shapes.has(drawn.mesh):
+			shapes[drawn.mesh] = simple(drawn.mesh.get_faces(), HEAVIEST)
+		var shape := shapes[drawn.mesh]
 		var count := 0
 		if shape != null:
 			@warning_ignore("integer_division")
@@ -77,22 +80,3 @@ static func _fewer(arrays: Array, most: int) -> PackedInt32Array:
 static func _size_of(drawn: MeshInstance3D) -> float:
 	var box := drawn.global_transform * drawn.get_aabb()
 	return box.size.length_squared()
-
-
-## Points of `a` and `b`, of the same size, that differ by more than `by` in any colour (0-255).
-static func different(a: Image, b: Image, by := 8) -> int:
-	var left := a.duplicate() as Image
-	var right := b.duplicate() as Image
-	left.convert(Image.FORMAT_RGB8)
-	right.convert(Image.FORMAT_RGB8)
-	var one := left.get_data()
-	var two := right.get_data()
-	var count := 0
-	for i in range(0, one.size(), 3):
-		if (
-			absi(one[i] - two[i]) > by
-			or absi(one[i + 1] - two[i + 1]) > by
-			or absi(one[i + 2] - two[i + 2]) > by
-		):
-			count += 1
-	return count

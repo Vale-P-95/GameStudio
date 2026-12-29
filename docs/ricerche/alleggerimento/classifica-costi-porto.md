@@ -112,3 +112,13 @@ I guadagni si sovrappongono (piante e ombre soprattutto), quindi non li sommo. S
 | Porta al tramonto | 25,4 ms | circa 20-22 ms | 16,7 ms |
 
 **Così non si arriva a 60 fps in questi due punti.** Sulla rupe, anche togliendo del tutto la riva restano circa 18 ms. Per chiudere la distanza serve disegnare meno pixel (FSR 2 al 67% ha risparmiato 11,8 ms sulla rupe e 6 alla porta, sulla scena di oggi), e quello cambia l'immagine: va guardato e scelto da te.
+
+## Interventi avviati il 29/12
+
+Valerio ha scelto l'1 e il 2. Prove nel cloud (disegno senza scheda video, quindi niente millisecondi):
+
+- **Occlusion culling nel gioco:** nelle viste provate i punti diversi stanno sotto quelli che cambiano da soli tra due scatti. Aggiunge 2-4 secondi al caricamento nel cloud.
+- **Ombre leggere delle piante basse:** immagine invariata allo stesso modo. Sulla rupe 0,8 milioni di triangoli in meno (13%) e disegni quasi dimezzati; sulla banchina quasi nulla.
+- **Pini:** non ancora alleggeriti. La misura sul PC deve prima dire se pesano le ombre o i bordi delle foglie contro il cielo (due voci nuove in `harbour_trials`).
+
+Il guadagno in millisecondi è da misurare.

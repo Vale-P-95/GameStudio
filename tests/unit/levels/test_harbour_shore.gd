@@ -104,3 +104,29 @@ func test_only_rocks_within_reach_are_solid() -> void:
 	var zones: Array[Rect2] = [Rect2(0.0, 0.0, 10.0, 5.0)]
 	assert_bool(HarbourShore.can_be_reached(Vector3(3.0, 20.0, 2.0), zones)).is_true()
 	assert_bool(HarbourShore.can_be_reached(Vector3(3.0, 0.0, 6.0), zones)).is_false()
+
+
+func test_the_light_shadows_of_the_low_plants_can_be_made_whole_again() -> void:
+	var shore := (load(SCENE) as PackedScene).instantiate()
+	var plants := shore.get_node("Plants") as ShorePlants
+	# Alone in the tree: the plants are laid when it is ready.
+	shore.remove_child(plants)
+	shore.free()
+	add_child(auto_free(plants))
+	assert_bool(plants.lightened).is_true()
+	assert_int(_casting(plants)).is_greater(0)
+	var light := _casting(plants)
+	plants.lightened = false
+	# Every plant throws its own shadow again, the far ones too.
+	assert_int(_casting(plants)).is_greater(light)
+	plants.lightened = true
+	assert_int(_casting(plants)).is_equal(light)
+
+
+## The plants that both show and throw their own shadow.
+func _casting(plants: ShorePlants) -> int:
+	return plants.get_children().reduce(
+		func(count: int, drawn: MeshInstance3D) -> int:
+			return count + int(drawn.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_ON),
+		0
+	)
