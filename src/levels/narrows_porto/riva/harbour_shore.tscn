@@ -11,6 +11,12 @@
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/riva/harbour_boulders.tres" id="set_boulders"]
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/riva/harbour_plants.tres" id="set_plants"]
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/riva/harbour_pines.tres" id="set_pines"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/riva/trial_trees.gd" id="full_trees"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_riva/alberi_porto.glb" id="lib_alberi_porto"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/riva/harbour_trial_trees.tres" id="set_trees"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/riva/harbour_trial_feet.tres" id="set_feet"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/riva/harbour_trial_tufts.tres" id="set_tufts"]
+[ext_resource type="Material" path="res://assets/art/environments/narrows_riva/prato.tres" id="mat_prato"]
 
 [node name="HarbourShore" type="Node3D" node_paths=PackedStringArray("solid_rocks", "trees")]
 script = ExtResource("1_shore")
@@ -49,3 +55,23 @@ script = ExtResource("3_plants")
 library = ExtResource("lib_piante_rupe")
 planting = ExtResource("set_pines")
 until = PackedFloat32Array(9, 60, 700)
+
+[node name="TrialTrees" type="Node3D" parent="." node_paths=PackedStringArray("makes_room")]
+script = ExtResource("full_trees")
+trunk_radius = Dictionary[String, float]({
+"corbezzolo": 0.32,
+"gomena": 0.5,
+"leccio": 0.4
+})
+library = ExtResource("lib_alberi_porto")
+planting = ExtResource("set_trees")
+until = PackedFloat32Array(14, 45, 700)
+feet = ExtResource("set_feet")
+earth_material = ExtResource("mat_prato")
+makes_room = NodePath("../Plants")
+
+[node name="TrialTufts" type="Node3D" parent="."]
+script = ExtResource("3_plants")
+library = ExtResource("lib_piante_rupe")
+planting = ExtResource("set_tufts")
+until = PackedFloat32Array(8, 26, 60)

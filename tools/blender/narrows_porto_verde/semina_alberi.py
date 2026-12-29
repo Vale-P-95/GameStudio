@@ -1,11 +1,11 @@
-"""Dove stanno i tre alberi di prova accanto ai pini del porto, e la terra attorno a ogni piede.
+"""Dove stanno i tre alberi pieni accanto ai pini del porto, e la terra attorno a ogni piede.
 
     python3 semina_alberi.py
 
 Scrive in src/levels/narrows_porto/riva/: harbour_trial_trees.tres (i posti), harbour_trial_feet.tres (la forma del terreno
 sotto ogni albero, letta da riva_porto.glb, e la terra che copre le radici) e harbour_trial_tufts.tres (erba fra le radici).
 Si rilancia ogni volta che un albero si sposta: radici e terra seguono il prato di quel punto e di nessun altro.
-Il lato sopravvento di ogni albero guarda il vento del porto (WindField.direction_degrees = 20), con qualche grado di differenza.
+Ogni Hawserwood e' girato in modo che la sua chioma non tocchi quella di un pino: se si sposta, si ricontrolla.
 """
 import math
 from pathlib import Path
@@ -19,12 +19,12 @@ from mathutils.kdtree import KDTree
 from alberi_porto import SPECIE
 
 VENTO = 20.0
-POSTI = (  # specie, x, z, gradi in piu' del vento, misura
-    ("gomena", -18.1, -52.9, 0, 1.0),  # nel mezzo del promontorio, accanto al sentiero: 6 m da ogni orlo
-    ("gomena", 54.3, -24.3, -14, 0.92),  # terrazza media, 3,5 m dietro l'orlo sopra la spiaggia
+POSTI = (  # specie, x, z, gradi oltre VENTO, misura
+    ("gomena", -16.4, -49.2, -130, 1.0),  # promontorio, nella radura accanto al sentiero: 4 m dall'orlo, 60 cm fra le chiome
+    ("gomena", 54.3, -24.3, -280, 0.92),  # terrazza media, 3 m dietro l'orlo sopra la spiaggia
     ("leccio", 47.5, -35.5, 25, 1.0),
     ("leccio", 42.0, -61.0, -60, 0.9),  # terrazza alta
-    ("corbezzolo", 54.6, -9.8, 10, 1.0),  # terrazza bassa, accanto ai due pini
+    ("corbezzolo", 54.8, -8.8, -80, 1.0),  # terrazza bassa, accanto ai due pini
     ("corbezzolo", 46.5, -23.2, 140, 0.9),
 )
 RADICE = Path(__file__).resolve().parents[3]

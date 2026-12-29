@@ -1,12 +1,12 @@
 # Alberi del porto
 
-Tre alberi in prova accanto ai pini marittimi (29/12/2026). Fino alla scelta di Valerio nessun pino si toglie.
+Tre alberi accanto ai pini marittimi, nel porto che si gioca (29/12/2026). Fino alla scelta di Valerio nessun pino si toglie.
 
 | Albero | Nome nel gioco | Dove sta bene | A che cosa serve (proposta) |
 |---|---|---|---|
 | Corbezzolo | Strawberry tree | terrazze riparate, vicino alle case | frutti rossi e arancio: si raccolgono, e il colore segna da lontano una terrazza abitata |
 | Leccio | Holm oak | terrazze larghe | ombra piena e riparo dalla pioggia, punto di sosta |
-| Albero gomena | **Hawserwood** (proposta) | in mezzo al promontorio e alle terrazze, dove il vento arriva pieno ma le radici hanno terra attorno: mai a ridosso del dirupo (Valerio, 29/12) | si legge il tempo guardando la chioma |
+| Albero gomena | **Hawserwood** (proposta) | in mezzo al promontorio e alle terrazze, dove il vento arriva pieno ma le radici hanno terra attorno: mai a ridosso del dirupo e con la chioma staccata da quella dei pini (Valerio, 29/12) | si legge il tempo guardando la chioma |
 
 ## Hawserwood
 

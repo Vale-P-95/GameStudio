@@ -1,6 +1,5 @@
-## Trees put beside the pines of the harbour to be judged, with trunks that stop who walks.
-## They live in a scene of their own (narrows_porto_alberi.tscn): the harbour is not touched until
-## one of them is chosen.
+## The full trees that stand among the pines of the harbour, with trunks that stop who walks and
+## roots laid on the ground of each place. Which of them stay is still to be chosen.
 class_name TrialTrees
 extends ShorePlants
 
