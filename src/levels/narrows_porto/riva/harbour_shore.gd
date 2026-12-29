@@ -52,7 +52,7 @@ func _ready() -> void:
 	for rocks in solid_rocks:
 		for i in rocks.planting.kinds.size():
 			var place := rocks.planting.places[i]
-			if can_be_reached(place.origin, reach):
+			if can_be_reached(place.origin, reach) and not rocks.is_cleared(place.origin):
 				var mesh := rocks.mesh_of(rocks.planting.kinds[i], ShorePlants.LEVELS - 1)
 				_add_solid(body, _faces_at(mesh, place), Transform3D.IDENTITY)
 	if trees != null:
