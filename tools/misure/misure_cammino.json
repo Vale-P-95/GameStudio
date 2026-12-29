@@ -1,0 +1,52 @@
+[
+ {
+  "nome": "cammino-qhd",
+  "titolo": "Regolarità camminando, QHD",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "33b0bf00f",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_walk.tscn",
+   "--",
+   "{uscita}",
+   "2560x1440"
+  ],
+  "minuti": 30,
+  "attesi": [
+   "cammino.md",
+   "cammino.json"
+  ],
+  "pagina": "cammino.md",
+  "spazio_gb": 0.1
+ },
+ {
+  "nome": "cammino-fhd",
+  "titolo": "Regolarità camminando, Full HD",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "33b0bf00f",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_walk.tscn",
+   "--",
+   "{uscita}",
+   "1920x1080"
+  ],
+  "minuti": 30,
+  "attesi": [
+   "cammino.md",
+   "cammino.json"
+  ],
+  "pagina": "cammino.md",
+  "spazio_gb": 0.1
+ }
+]
