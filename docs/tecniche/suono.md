@@ -68,3 +68,27 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** provata.
 - **Come funziona:** Suono d'ambiente su un bus di prova, registrato insieme all'ambiente e alla musica.
 - **Esito:** Dice di quanti dB un suono della scena sta sopra o sotto il sottofondo a 9 m da Wren, per tutte le terre in pochi minuti.
+
+### Suoni del porto che respirano e dipendono dal posto
+- **Che cosa fa:** nel porto si sente solo ciò che c'è vicino a Wren, e mare e vento salgono e quasi si spengono invece di restare sempre uguali.
+- **Stato:** nel porto di prova. Suoni di base; lo studio del suono è da fare dopo il 1/1/2027.
+- **Dove sta:** `src/levels/narrows_porto/harbour_audio.gd`, luoghi e livelli in `data/porto_suoni.json`; prove in `tests/unit/levels/test_harbour_audio.gd` e `tests/integration/levels/test_harbour_play.gd`.
+- **Costo:** nessuna texture; non misurato sul processore.
+- **Fonte:** inventata, con registrazioni ElevenLabs già nel repo: nessun suono nuovo.
+- **Esito in breve:** nessun sottofondo fisso, volumi separati per gruppo
+- **Problema:** un letto d'ambiente uguale dappertutto stanca e copre passi e musica.
+- **Come funziona:** punti lungo la riva, sulle alture, fra i pini, in cantina, al relitto e a ogni fuoco. Due onde lente di durata diversa muovono il livello (`breath`), così il giro non si ripete a orecchio. Dentro una casa l'aria aperta scende di 15 dB in 0,8 secondi. Di notte il mare è quieto e i gabbiani tacciono. Livelli misurati con la registrazione del gioco, musica spenta: onde e vento fra −33 e −41 LUFS a seconda del posto, tema a circa −33 LUFS quando suona, con 90–180 secondi di silenzio fra una ripresa e l'altra (prima la musica copriva il mare di 35 dB sulla spiaggia).
+- **Come si usa:** si aggiunge un punto nel file dei dati. Il campo `gruppo` sceglie il volume delle opzioni (`Sea`, `Gulls`, altrimenti `Ambience`).
+- **Limiti:** i muri non fermano il suono, conta solo se chi ascolta è in una stanza elencata in `chiusi`.
+
+### Passi letti dal nome del pezzo
+- **Che cosa fa:** i passi di Wren suonano sabbia, pietra, legno, erba, ghiaia o aghi secondo il pezzo del porto che ha sotto.
+- **Stato:** nel porto di prova.
+- **Dove sta:** `src/levels/narrows_porto/harbour_floors.gd`, tabella `passi` in `data/porto_suoni.json`.
+- **Costo:** un raggio per passo.
+- **Fonte:** inventata.
+- **Esito in breve:** una tabella sola per 1.687 pezzi
+- **Problema:** tutto il porto è un corpo unico con una forma per pezzo: ogni passo suonava come erba.
+- **Come funziona:** un raggio trova la forma, la forma porta il nome del pezzo; il nome vince sul materiale dove erba o ghiaia coprono la roccia.
+- **Come si usa:** un pezzo nuovo prende il passo del suo materiale; se è coperto da altro si aggiunge il nome in `pezzi`.
+- **Limiti:** segue i pezzi, non le macchie dipinte sul terreno.

@@ -125,6 +125,7 @@ def palco(c):
         corda(c, np.stack([x + np.cos(a) * r, y + (a / a[-1] - 0.5) * 0.15, Q + 2.785 + np.sin(a) * r], 1), 0.021, CENERE)
 
 
+COLLO, PENDE = 1.105, 0.845  # dal fondo del sacco al collo, dal collo alla trave
 PROFILO = [(0.0, 0.0), (0.10, 0.004), (0.18, 0.028), (0.232, 0.080), (0.262, 0.17), (0.272, 0.32), (0.264, 0.50), (0.252, 0.68), (0.232, 0.82), (0.185, 0.94), (0.115, 1.02), (0.056, 1.07), (0.046, 1.105),
            (0.052, 1.135), (0.084, 1.185), (0.102, 1.215)]
 
@@ -154,11 +155,11 @@ def pelle_del_sacco(a, z, r, vecchio):
 
 
 def sacco(c, k):
-    """Un sacco di tela da vela pieno di stoppa. Nasce attorno al punto della trave da cui pende, cosi' puo' dondolare.
+    """Un sacco di tela da vela pieno di stoppa. Nasce attorno al collo, dove lo stringe la fune: li' si piega quando dondola.
 
     Il primo e' vecchio: sbiadito, ammaccato, con una toppa. Il secondo e' nuovo e ha gia' una scucitura da cui esce la stoppa.
     """
-    vecchio, giu = k == 0, -1.95  # il fondo, sotto l'attacco
+    vecchio, giu = k == 0, -COLLO  # il fondo, sotto il collo
     n, m = (14, 14) if orti.LONTANO else (120, 110)
     pr = curva(PROFILO, m)
     a = np.linspace(0, 2 * math.pi, n + 1)
@@ -182,8 +183,6 @@ def sacco(c, k):
         return np.stack([np.cos(ang) * rr + 0.012 * np.sin(z * 3 + k), np.sin(ang) * rr, z + giu], -1)
 
     giri(c, (0.012 * math.sin(3.3 + k), 0, giu + 1.105), (0, 0, 1), 0.050, 0.0085, 5, ORO if not vecchio else CENERE)
-    corda(c, [(0.012 * math.sin(3.3 + k), 0, giu + 1.08), (0.004, 0, giu + 1.5), (0, 0, -0.02)], 0.022, CENERE)
-    giri(c, (0.004, 0, giu + 1.33), (0, 0, 1), 0.024, 0.009, 4, CENERE)
     if orti.LONTANO:
         return
     for z in np.arange(0.16, 0.92, 0.030):  # i punti della cucitura, in filo cerato
@@ -209,6 +208,12 @@ def sacco(c, k):
             t = np.linspace(0, 1, 6)[:, None]
             verso = fuori * c.a_caso(0.015, 0.045) + np.r_[c.caso.normal(0, 0.016, 2), 0]
             pv.filo(c, da + verso * t + np.array([0, 0, -1.0]) * t ** 2 * c.a_caso(0.02, 0.085) + 0.004 * np.sin(t * 9 + z * 90), 0.0013, colore=ORO * c.a_caso(0.95, 1.15), k=3)
+
+
+def corda_del_sacco(c, k):
+    """La fune dalla trave al collo del sacco, un pezzo a parte: nasce sotto la trave e gira li'. Il capo si perde nella bocca del sacco."""
+    corda(c, [(0.012 * math.sin(3.3 + k), 0, -PENDE - 0.025), (0.004, 0, -PENDE + 0.395), (0, 0, -0.02)], 0.022, CENERE)
+    giri(c, (0.004, 0, -PENDE + 0.225), (0, 0, 1), 0.024, 0.009, 4, CENERE)
 
 
 # ---------------------------------------------------------------- lo strumento
@@ -602,7 +607,7 @@ def semina(suolo, cartella):
 # ---------------------------------------------------------------- insieme
 
 def costruisci(lavori, seme, perni=None):
-    """Ogni pezzo da vicino e da lontano. `perni`: dove sta l'origine di quelli che un giorno si muoveranno."""
+    """Ogni pezzo da vicino e da lontano. `perni`: dove sta l'origine di quelli che si muovono."""
     conti, far = {}, {}
     for prefisso in ("", "Lontano_"):
         orti.LONTANO = bool(prefisso)
@@ -627,7 +632,11 @@ if __name__ == "__main__":
     bpy.ops.wm.read_factory_settings(use_empty=True)
     lavori = {"Palco": palco, "Sacco0": lambda c: sacco(c, 0), "Sacco1": lambda c: sacco(c, 1), "Ruota": ruota, "Slitta": slitta, "Fune": fune, "Tettoia": tettoia, "Canapa": canapa}
     lavori |= {f"Cavalletto{k}": (lambda c, k=k: cavalletto(c, k)) for k in range(3)}
-    costruisci(lavori, 1700, {f"Sacco{k}": (SACCHI_X, y, Q + 2.70) for k, y in enumerate(SACCHI_Y)})
+    lavori |= {f"CordaSacco{k}": (lambda c, k=k: corda_del_sacco(c, k)) for k in range(2)}
+    trave_sotto = Q + 2.70
+    perni = {f"Sacco{k}": (SACCHI_X, y, trave_sotto - PENDE) for k, y in enumerate(SACCHI_Y)}
+    perni |= {f"CordaSacco{k}": (SACCHI_X, y, trave_sotto) for k, y in enumerate(SACCHI_Y)}
+    costruisci(lavori, 1700, perni)
     bpy.ops.export_scene.gltf(filepath=str(modelli / "corderia.glb"), **orti.FILE)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     suolo = terreno()

@@ -104,6 +104,18 @@ msgstr "Audio"
 msgid "UI.AUDIO.TITLE"
 msgstr "Audio"
 
+msgid "UI.AUDIO.MASTER"
+msgstr "Volume generale"
+
+msgid "UI.AUDIO.SEA"
+msgstr "Mare e onde"
+
+msgid "UI.AUDIO.GULLS"
+msgstr "Gabbiani"
+
+msgid "UI.AUDIO.STEPS"
+msgstr "Passi di Wren"
+
 msgid "UI.AUDIO.MUSIC"
 msgstr "Musica"
 
@@ -111,7 +123,7 @@ msgid "UI.AUDIO.EFFECTS"
 msgstr "Effetti"
 
 msgid "UI.AUDIO.AMBIENCE"
-msgstr "Ambiente"
+msgstr "Vento e ambiente"
 
 msgid "UI.AUDIO.VOICE"
 msgstr "Voce"
@@ -151,6 +163,9 @@ msgstr "Clic destro"
 
 msgid "KEY.MOUSE_3"
 msgstr "Clic centrale"
+
+msgid "UI.HUD.BLOW_HORN"
+msgstr "Suona il corno [{key}]"
 
 msgid "UI.HUD.GATHER_PROMPT"
 msgstr "Raccogli: {name} [{key}]"
@@ -1192,6 +1207,30 @@ msgstr "Terre di prova"
 
 msgid "UI.MENU.CONTINUE"
 msgstr "Continua"
+
+msgid "UI.MENU.HARBOUR"
+msgstr "Il porto (in lavorazione)"
+
+msgid "UI.MENU.PICTURE"
+msgstr "Grafica e prestazioni"
+
+msgid "UI.OPTIONS.CAMERA_VIEW"
+msgstr "Camera alle spalle di Wren"
+
+msgid "UI.CAMERA.VIEW.STANDARD"
+msgstr "Standard"
+
+msgid "UI.CAMERA.VIEW.NEAR"
+msgstr "Vicina"
+
+msgid "UI.CAMERA.VIEW.MEDIUM"
+msgstr "Media"
+
+msgid "UI.CAMERA.VIEW.FAR"
+msgstr "Lontana"
+
+msgid "UI.CAMERA.VIEW.CENTRED"
+msgstr "Centrata"
 
 msgid "UI.MENU.NEW_GAME"
 msgstr "Nuova partita"

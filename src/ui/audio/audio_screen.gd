@@ -1,4 +1,5 @@
-## Volume screen, opened from the book: four sliders and the mono switch
+## Volume screen, opened from the book: a slider and a silence switch for each
+## group of sounds, and the mono switch
 ## (design/audio/direzione-audio.md, "Accessibilità"). Changes are heard while
 ## the slider moves and saved on close.
 class_name AudioScreen
@@ -8,7 +9,11 @@ extends CanvasLayer
 signal closed
 
 const LABELS: Dictionary[StringName, String] = {
+	&"Master": "UI.AUDIO.MASTER",
 	&"Music": "UI.AUDIO.MUSIC",
+	&"Sea": "UI.AUDIO.SEA",
+	&"Gulls": "UI.AUDIO.GULLS",
+	&"Steps": "UI.AUDIO.STEPS",
 	&"SFX": "UI.AUDIO.EFFECTS",
 	&"Ambience": "UI.AUDIO.AMBIENCE",
 	&"Voice": "UI.AUDIO.VOICE",
@@ -56,6 +61,7 @@ func _build() -> HSlider:
 			body, LABELS[bus], Vector3(0.0, 1.0, STEP), volumes.value_of(bus), _set_volume.bind(bus)
 		)
 		slider.name = String(bus)
+		_add_silence(slider, bus)
 		if first == null:
 			first = slider
 	var mono := MenuSheet.row(body, "UI.AUDIO.MONO", Callable())
@@ -67,6 +73,30 @@ func _build() -> HSlider:
 	)
 	OptionsPage.footer(body, close, hub)
 	return first
+
+
+## Turns a group off and on: with the mouse on its button, or with a press while its slider is
+## chosen, since left and right move the slider.
+func _add_silence(slider: HSlider, bus: StringName) -> void:
+	var switch := Button.new()
+	switch.name = "Silence"
+	switch.focus_mode = Control.FOCUS_NONE
+	switch.add_theme_font_size_override("font_size", roundi(UiKit.px(28)))
+	switch.custom_minimum_size.x = UiKit.px(120)
+	switch.text = MenuSheet.on_off(not volumes.is_muted(bus))
+	switch.pressed.connect(
+		func() -> void:
+			volumes.set_muted(bus, not volumes.is_muted(bus))
+			switch.text = MenuSheet.on_off(not volumes.is_muted(bus))
+	)
+	UiSounds.click(switch)
+	slider.get_parent().add_child(switch)
+	slider.gui_input.connect(
+		func(event: InputEvent) -> void:
+			if event.is_action_pressed("ui_accept"):
+				slider.accept_event()
+				switch.pressed.emit()
+	)
 
 
 func _set_volume(value: float, bus: StringName) -> void:

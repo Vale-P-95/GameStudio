@@ -10,12 +10,17 @@ const ZONES := "res://src/levels/narrows_porto/data/zone_grigio.json"
 ## Only bodies stop there: neither the camera nor her hands on a ledge ask this layer.
 const BODY_LAYER := 1 << 2
 
+## What of the plan the sacks that swing stand for.
+const SACKS: Array[String] = ["sacco da colpire", "corda del sacco"]
+
 const LANTERN_COLOR := Color(1.0, 0.72, 0.42)
 const LANTERN_REACH := 11.0
 
 ## In the shaft of the hoist the rock keeps the camera near her: a wide view, from higher up, with
 ## her and the sling at the side of the picture.
 @export var ride_view: CameraView
+## Other narrow shafts where the camera does the same: around the ladders beside the hoist.
+@export var shafts: Array[AABB] = []
 ## Walls to climb whose holds are in a finished model: not painted any more, just as solid.
 @export var finished_walls: PackedStringArray = []
 
@@ -29,6 +34,7 @@ var _rides := false
 func _ready() -> void:
 	data = JSON.parse_string(FileAccess.get_file_as_string(ZONES))
 	_build()
+	_hang_sacks()
 	_fill_sea()
 	_light()
 	for spec: Dictionary in data["trasporti"]:
@@ -40,6 +46,8 @@ func _ready() -> void:
 		var gate := ZoneGate.new()
 		add_child(gate)
 		gate.build(spec, _surface("legno"))
+		if spec.has("modello"):
+			_dress(gate, spec["modello"])
 		gates.append(gate)
 	_stand_ladders()
 	for spec: Dictionary in data["pareti"]:
@@ -59,20 +67,47 @@ func _ready() -> void:
 	herbs.name = "HerbGarden"
 	herbs.setup(player)
 	add_child(herbs)
-	choose_view(first_view, true)
-	go_to(start_place)
-	add_child(PauseMenu.new())
-	GameSession.graphics.apply_picture(get_viewport(), self)
+	_start_playing()
+	audio.hear_ways(carriers, gates)
 
 
 func _physics_process(delta: float) -> void:
 	super(delta)
 	if player == null or ride_view == null or carriers.is_empty():
 		return
-	var rides := carriers[0].carries(player.global_position)
+	var at := player.global_position
+	var rides := carriers[0].carries(at)
+	rides = rides or shafts.any(func(shaft: AABB) -> bool: return shaft.has_point(at))
 	if rides != _rides:
 		_rides = rides
 		player.camera_rig.use_view(ride_view if rides else view)
+
+
+## The sacks of the plan stand still: the ones that swing take their place, body and all.
+func _hang_sacks() -> void:
+	var sacks := find_children("*", "HangingSack", false, false)
+	sacks = sacks.filter(func(sack: HangingSack) -> bool: return sack.has_node(sack.corner))
+	if sacks.is_empty():
+		return
+	for shape in $Collisions.get_children():
+		if SACKS.any(func(title: String) -> bool: return shape.name.begins_with(title)):
+			shape.free()
+	for sack: HangingSack in sacks:
+		sack.hang(sack.get_node(sack.corner))
+
+
+## Gives a gate the two meshes of a finished corner that show it shut and open.
+func _dress(gate: ZoneGate, spec: Dictionary) -> void:
+	var corner := get_node_or_null(NodePath(spec["nodo"]))
+	if corner == null:
+		return
+	var looks: Array[Array] = [[], []]
+	for prefix: String in ["", FinishedCorner.FAR, FinishedCorner.SHADOW + "_"]:
+		looks[0].append(corner.find_child(prefix + spec["chiuso"], true, false))
+		looks[1].append(corner.find_child(prefix + spec["aperto"], true, false))
+	gate.wear(
+		Array(looks[0], TYPE_OBJECT, &"Node3D", null), Array(looks[1], TYPE_OBJECT, &"Node3D", null)
+	)
 
 
 ## The cellar has no daylight past its mouth: lanterns lead from there to the hoist.

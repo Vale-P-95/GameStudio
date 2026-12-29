@@ -1,9 +1,16 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://src/levels/narrows_porto/zone/alarm_horn.gd" id="30_horn"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/discesa.glb" id="27_descent"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/discesa_terra.glb" id="28_turf"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/discesa_piante.tres" id="29_tufts"]
 [ext_resource type="PackedScene" path="res://src/levels/narrows_porto/narrows_porto.tscn" id="1_harbour"]
 [ext_resource type="Script" path="res://src/levels/narrows_porto/zone/narrows_zone.gd" id="2_zone"]
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/view_ride.tres" id="3_ride"]
 [ext_resource type="Script" path="res://src/levels/narrows_porto/finished_corner.gd" id="4_corner"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/zone/hanging_sack.gd" id="24_sack"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/scaletta.glb" id="25_ladders"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/scaletta_terra.glb" id="26_court"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/cengia.glb" id="5_ledge"]
 [ext_resource type="Script" path="res://src/levels/narrows_porto/riva/shore_plants.gd" id="6_plants"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_riva/piante_rupe.glb" id="7_library"]
@@ -27,6 +34,7 @@
 [node name="NarrowsZone" instance=ExtResource("1_harbour")]
 script = ExtResource("2_zone")
 ride_view = ExtResource("3_ride")
+shafts = Array[AABB]([AABB(4.8, 7.6, -65.5, 3.4, 15.2, 2.6)])
 finished_walls = PackedStringArray("Parete dell'altopiano")
 tints = Dictionary[String, Color]({
 "aiuola": Color(0.3, 0.38, 0.2, 1),
@@ -105,6 +113,9 @@ far_from = Dictionary[String, float]({
 "ParapettoZona2": 19.0,
 "ParapettoZona20": 20.0,
 "ParapettoZona21": 16.0,
+"ParapettoZona22": 22.0,
+"ParapettoZona23": 20.0,
+"ParapettoZona24": 16.0,
 "ParapettoZona3": 17.0,
 "ParapettoZona4": 16.0,
 "ParapettoZona5": 17.0,
@@ -119,6 +130,30 @@ far_from = Dictionary[String, float]({
 })
 far_shadows = true
 
+[node name="Scaletta" type="Node3D" parent="."]
+script = ExtResource("4_corner")
+model = ExtResource("25_ladders")
+replaces = PackedStringArray("Scaletta, prima rampa", "Scaletta, seconda rampa", "Scaletta, terza rampa", "ripiano della scaletta", "assito della scaletta", "montante della scaletta", "ringhiera della botola", "parete della cantina", "roccia della cantina", "pilastro della cantina", "gradino della bocca", "gradini della vasca")
+far_from = Dictionary[String, float]({
+"Bocca": 15.0,
+"BotolaAperta": 15.0,
+"BotolaChiusa": 15.0,
+"Grotta": 26.0,
+"Nicchia": 20.0,
+"Pilastri": 20.0,
+"Rampa0": 19.0,
+"Rampa1": 19.0,
+"Rampa2": 18.0,
+"Ripiano0": 17.0,
+"Ripiano1": 17.0,
+"Soglie": 17.0
+})
+far_shadows = true
+
+[node name="ScalettaTerra" type="Node3D" parent="."]
+script = ExtResource("13_shore")
+model = ExtResource("26_court")
+
 [node name="ProtezioniPiante" type="Node3D" parent="."]
 script = ExtResource("6_plants")
 library = ExtResource("7_library")
@@ -128,7 +163,7 @@ light_above = 1500
 far_unshaded_under = 0.7
 
 [node name="HarbourShore" parent="." index="20"]
-leaves = PackedStringArray("prato_est_media", "prato_veleria", "prato_promontorio")
+leaves = PackedStringArray("prato_est_media", "prato_veleria", "prato_promontorio", "prato_locanda")
 
 [node name="Rocks" parent="HarbourShore" index="1"]
 clearings = Array[PackedVector2Array]([PackedVector2Array(-27.4, -48.4, -24.1, -48.4, -24.1, -58.9, -27.4, -58.9)])
@@ -204,6 +239,8 @@ far_from = Dictionary[String, float]({
 "Cavalletto0": 15.0,
 "Cavalletto1": 15.0,
 "Cavalletto2": 15.0,
+"CordaSacco0": 15.0,
+"CordaSacco1": 15.0,
 "Fune": 18.0,
 "Palco": 17.0,
 "Ruota": 15.0,
@@ -213,6 +250,22 @@ far_from = Dictionary[String, float]({
 "Tettoia": 16.0
 })
 far_shadows = true
+
+[node name="Sacco0" type="Node3D" parent="." node_paths=PackedStringArray("neighbour")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 19.7, -44.85)
+script = ExtResource("24_sack")
+corner = NodePath("../Corderia")
+rope_mesh = &"CordaSacco0"
+bag_mesh = &"Sacco0"
+neighbour = NodePath("../Sacco1")
+
+[node name="Sacco1" type="Node3D" parent="." node_paths=PackedStringArray("neighbour")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 19.7, -46.15)
+script = ExtResource("24_sack")
+corner = NodePath("../Corderia")
+rope_mesh = &"CordaSacco1"
+bag_mesh = &"Sacco1"
+neighbour = NodePath("../Sacco0")
 
 [node name="CorderiaTerra" type="Node3D" parent="."]
 script = ExtResource("13_shore")
@@ -257,6 +310,43 @@ planting = ExtResource("23_grass")
 until = PackedFloat32Array(8, 26, 140)
 light_above = 1500
 far_unshaded_under = 0.7
+
+[node name="Discesa" type="Node3D" parent="."]
+script = ExtResource("4_corner")
+model = ExtResource("27_descent")
+replaces = PackedStringArray("Testa della discesa", "contrafforte", "Discesa alta", "Discesa media", "Discesa bassa", "Ripiano di ponente", "Ripiano di levante", "muro della discesa")
+far_from = Dictionary[String, float]({
+"FuneAlta": 20.0,
+"FuneBassa": 20.0,
+"FuneMedia": 20.0,
+"Levante": 17.0,
+"MuroAlta": 21.0,
+"MuroBassa": 21.0,
+"MuroMedia": 21.0,
+"Ponente": 17.0,
+"RampaAlta": 21.0,
+"RampaBassa": 21.0,
+"RampaMedia": 21.0,
+"Rupe": 30.0
+})
+far_shadows = true
+
+[node name="DiscesaTerra" type="Node3D" parent="."]
+script = ExtResource("13_shore")
+model = ExtResource("28_turf")
+grounds = PackedStringArray("prato_contrafforte")
+
+[node name="DiscesaPiante" type="Node3D" parent="."]
+script = ExtResource("6_plants")
+library = ExtResource("7_library")
+planting = ExtResource("29_tufts")
+until = PackedFloat32Array(8, 26, 140)
+light_above = 1500
+far_unshaded_under = 0.7
+
+[node name="Corno" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.1, 27, -51.15)
+script = ExtResource("30_horn")
 
 [node name="Sea" parent="." index="13"]
 map_path = "res://src/levels/narrows_porto/data/zone_mare.bin"

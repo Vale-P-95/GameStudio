@@ -104,6 +104,18 @@ msgstr "Sound"
 msgid "UI.AUDIO.TITLE"
 msgstr "Sound"
 
+msgid "UI.AUDIO.MASTER"
+msgstr "Overall volume"
+
+msgid "UI.AUDIO.SEA"
+msgstr "Sea and waves"
+
+msgid "UI.AUDIO.GULLS"
+msgstr "Gulls"
+
+msgid "UI.AUDIO.STEPS"
+msgstr "Wren's steps"
+
 msgid "UI.AUDIO.MUSIC"
 msgstr "Music"
 
@@ -111,7 +123,7 @@ msgid "UI.AUDIO.EFFECTS"
 msgstr "Effects"
 
 msgid "UI.AUDIO.AMBIENCE"
-msgstr "Ambience"
+msgstr "Wind and surroundings"
 
 msgid "UI.AUDIO.VOICE"
 msgstr "Voice"
@@ -151,6 +163,9 @@ msgstr "Right click"
 
 msgid "KEY.MOUSE_3"
 msgstr "Middle click"
+
+msgid "UI.HUD.BLOW_HORN"
+msgstr "Blow the horn [{key}]"
 
 msgid "UI.HUD.GATHER_PROMPT"
 msgstr "Pick up {name} [{key}]"
@@ -1192,6 +1207,30 @@ msgstr "Test lands"
 
 msgid "UI.MENU.CONTINUE"
 msgstr "Continue"
+
+msgid "UI.MENU.HARBOUR"
+msgstr "The harbour (work in progress)"
+
+msgid "UI.MENU.PICTURE"
+msgstr "Graphics and performance"
+
+msgid "UI.OPTIONS.CAMERA_VIEW"
+msgstr "Camera behind Wren"
+
+msgid "UI.CAMERA.VIEW.STANDARD"
+msgstr "Standard"
+
+msgid "UI.CAMERA.VIEW.NEAR"
+msgstr "Near"
+
+msgid "UI.CAMERA.VIEW.MEDIUM"
+msgstr "Medium"
+
+msgid "UI.CAMERA.VIEW.FAR"
+msgstr "Far"
+
+msgid "UI.CAMERA.VIEW.CENTRED"
+msgstr "Centred"
 
 msgid "UI.MENU.NEW_GAME"
 msgstr "New game"

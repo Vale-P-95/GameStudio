@@ -330,9 +330,9 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 29 | 14 | 5 |
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
-| [Edifici e oggetti](#edifici-e-oggetti) | 17 | 5 | 12 |
+| [Edifici e oggetti](#edifici-e-oggetti) | 20 | 5 | 15 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
-| [Suono e musica](#suono-e-musica) | 7 | 3 |  |
+| [Suono e musica](#suono-e-musica) | 9 | 3 | 2 |
 | [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 22 |  |  |
 
 ### Pioggia e bagnato
@@ -668,6 +668,9 @@ Schede complete: [tecniche/edifici.md](tecniche/edifici.md)
 | <a id="protezioni-che-si-vedono-al-posto-delle-barriere-invisibili"></a>[Protezioni che si vedono al posto delle barriere invisibili](tecniche/edifici.md#protezioni-che-si-vedono-al-posto-delle-barriere-invisibili) | nel porto di prova | Reti ad asciugare, vele, graticci, sbarre e una siepe dove Wren non può passare, così il limite ha una ragione che si legge. |
 | <a id="orti-a-secco-dentro-il-porto-con-terreno-e-piante-propri"></a>[Orti a secco dentro il porto, con terreno e piante propri](tecniche/edifici.md#orti-a-secco-dentro-il-porto-con-terreno-e-piante-propri) | nel porto di prova | Muretti a secco, aiuole coltivate, rastrelliere di stoccafisso, vasca con sorgente e canaletta, muro della strada con gli appigli per arrampicarsi. |
 | <a id="corderia-e-vedetta-pietrame-tagliato-attorno-alle-aperture-legno-di-barca-sacchi-di-tela"></a>[Corderia e vedetta: pietrame tagliato attorno alle aperture, legno di barca, sacchi di tela](tecniche/edifici.md#corderia-e-vedetta-pietrame-tagliato-attorno-alle-aperture-legno-di-barca-sacchi-di-tela) | nel porto di prova | Lo strumento che torce le funi con lo spiazzo dei sacchi dietro la veleria, e la capanna di guardia sul ciglio con gradini, tetto praticabile, corno d'allarme e sperone di roccia. |
+| <a id="discesa-agli-scogli-e-scaletta-del-montacarichi-gradini-di-tre-pietre-rupe-a-terrazze-botola-che-si-apre-da-sotto"></a>[Discesa agli scogli e scaletta del montacarichi: gradini di tre pietre, rupe a terrazze, botola che si apre da sotto](tecniche/edifici.md#discesa-agli-scogli-e-scaletta-del-montacarichi-gradini-di-tre-pietre-rupe-a-terrazze-botola-che-si-apre-da-sotto) | nel porto di prova | Le tre rampe che dal ciglio della vedetta scendono alla secca, e le tre scale a pioli dietro il montacarichi, dalla cantina al cortile della locanda. |
+| <a id="corno-dallarme-uno-squillo-di-sintesi-con-la-risposta-delle-scogliere"></a>[Corno d'allarme: uno squillo di sintesi con la risposta delle scogliere](tecniche/edifici.md#corno-dallarme-uno-squillo-di-sintesi-con-la-risposta-delle-scogliere) | nel porto di prova | Dal tetto della vedetta Wren suona il corno: uno squillo di tre secondi e quattro echi sempre più sordi. |
+| <a id="sacco-che-dondola-doppio-pendolo-smorzato-senza-corpo-solido"></a>[Sacco che dondola: doppio pendolo smorzato, senza corpo solido](tecniche/edifici.md#sacco-che-dondola-doppio-pendolo-smorzato-senza-corpo-solido) | nel porto di prova | I due sacchi della corderia si piegano al collo e oscillano quando Wren li colpisce o ci passa contro. |
 | <a id="piante-da-raccogliere-negli-orti"></a>[Piante da raccogliere negli orti](tecniche/edifici.md#piante-da-raccogliere-negli-orti) | nel porto di prova | quattro piante curative con sagoma e colore diversi, riconoscibili da lontano, da raccogliere o masticare per un effetto a tempo. |
 
 ### Modelli, Blender e tavole
@@ -705,6 +708,8 @@ Schede complete: [tecniche/suono.md](tecniche/suono.md)
 | <a id="varianti-ricavate-dal-suono-che-piace"></a>[Varianti ricavate dal suono che piace](tecniche/suono.md#varianti-ricavate-dal-suono-che-piace) | strumento in uso | Crea varianti di un suono approvato senza cambiarne il carattere. |
 | <a id="suoni-misurati-nel-gioco-vero"></a>[Suoni misurati nel gioco vero](tecniche/suono.md#suoni-misurati-nel-gioco-vero) | strumento in uso | Registra nel gioco quanto un gesto si sente sopra l'ambiente. |
 | <a id="suono-dambiente-misurato-contro-musica-e-sottofondo"></a>[Suono d'ambiente misurato contro musica e sottofondo](tecniche/suono.md#suono-dambiente-misurato-contro-musica-e-sottofondo) | strumento in uso | Dice di quanto un suono della scena sta sopra o sotto il sottofondo. |
+| <a id="suoni-del-porto-che-respirano-e-dipendono-dal-posto"></a>[Suoni del porto che respirano e dipendono dal posto](tecniche/suono.md#suoni-del-porto-che-respirano-e-dipendono-dal-posto) | nel porto di prova | nel porto si sente solo ciò che c'è vicino a Wren, e mare e vento salgono e quasi si spengono invece di restare sempre uguali. |
+| <a id="passi-letti-dal-nome-del-pezzo"></a>[Passi letti dal nome del pezzo](tecniche/suono.md#passi-letti-dal-nome-del-pezzo) | nel porto di prova | i passi di Wren suonano sabbia, pietra, legno, erba, ghiaia o aghi secondo il pezzo del porto che ha sotto. |
 
 ### Strumenti di misura e controllo
 

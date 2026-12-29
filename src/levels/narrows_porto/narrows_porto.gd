@@ -2,12 +2,15 @@
 ## test place apart from the land in the game, which it does not touch. Everything comes from
 ## data/porto_grigio.json, written by tools/blender/narrows_porto/esporta.py from the one plan.
 ##
-## The camera is over Wren's shoulder and its distance is chosen while playing:
+## The camera is over Wren's shoulder: the view is chosen in the options (Game) or while playing:
 ## B the next view, mouse wheel nearer and farther, K and L Wren nearer to the middle and to the
 ## left, N the next place. On the gamepad the view changes with Select.
 ## H changes the light (LIGHTS), J lets the hours run and stops them.
 class_name NarrowsPorto
 extends Node3D
+
+## She rested at `poi_id` and the light is now `preset_name` (PlayKit saves).
+signal rested(poi_id: String, preset_name: String)
 
 const HarbourOccluders := preload("harbour_occluders.gd")
 const PLAYER := preload("res://src/gameplay/player/player.tscn")
@@ -48,6 +51,9 @@ const RUNG_GAP := 0.3
 const HATCH_TURN := 0.45
 const HATCH_NEAR := 1.2
 
+## Seconds the words about camera and light stay on screen after a change.
+const WORDS_TIME := 7.0
+
 @export var with_player := true
 ## The views to choose from, and the one of the start.
 @export var views: Array[CameraView] = []
@@ -72,6 +78,7 @@ var data: Dictionary = {}
 ## What the occlusion culling of the walls was built from (see HarbourOccluders.add).
 var occluded: Dictionary = {}
 var player: Player
+var audio: HarbourAudio
 ## The view in use: a copy, so that the wheel does not change the one it comes from.
 var view: CameraView
 ## What DayNightCycle asks of a land.
@@ -88,6 +95,8 @@ var _shares_before: Array[Viewport.PositionalShadowAtlasQuadrantSubdiv] = []
 var _firm := Transform3D.IDENTITY
 var _hatch_time := 0.0
 var _hatch_yaw := NAN
+var _words_left := 0.0
+var _floors: HarbourFloors
 
 @onready var _clock: DayNightCycle = $DayNightCycle
 @onready var _sea: HarbourSea = $Sea
@@ -112,10 +121,30 @@ func _ready() -> void:
 	welcome(player)
 	_sea.welcome(player)
 	($Sand as HarbourSand).walker = player
-	choose_view(first_view, true)
+	_start_playing()
+
+
+## Camera, first place, sounds and pause menu, once Wren is in.
+func _start_playing() -> void:
+	choose_view(first_view if first_view > 0 else GameSession.camera.view, true)
+	GameSession.camera.view_changed.connect(choose_view)
 	go_to(start_place)
+	audio = HarbourAudio.new()
+	audio.name = "HarbourAudio"
+	add_child(audio)
+	audio.set_up(self, _clock)
+	_floors = HarbourFloors.new(data["pezzi"], audio.said["passi"])
+	var inn := HarbourRest.new()
+	inn.name = "HarbourRest"
+	inn.set_up(self)
+	add_child(inn)
 	add_child(PauseMenu.new())
 	GameSession.graphics.apply_picture(get_viewport(), self)
+
+
+## What is under `at`, for the steps (PlayerSounds).
+func ground_floor(at: Vector3) -> String:
+	return _floors.under(get_world_3d().direct_space_state, at, WORLD_LAYER) if _floors else ""
 
 
 func _exit_tree() -> void:
@@ -161,6 +190,8 @@ func _physics_process(delta: float) -> void:
 	elif player.is_on_floor() and player.state == Player.State.MOVE and _is_firm():
 		_firm = player.global_transform
 	_note_place()
+	_words_left -= delta
+	_words.visible = _words_left > 0.0
 	_look_down_the_hatch(delta)
 
 
@@ -173,11 +204,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key != null and key.pressed:
 		match key.physical_keycode:
 			KEY_B when not key.echo:
-				choose_view(_view_index + 1)
+				GameSession.camera.step_view()
 			KEY_N when not key.echo:
 				go_to(_next_place())
 			KEY_H when not key.echo:
-				show_light(LIGHTS.keys()[(LIGHTS.keys().find(current_preset) + 1) % LIGHTS.size()])
+				next_light()
 			KEY_J when not key.echo:
 				_clock.day_minutes = 0.0 if _clock.day_minutes > 0.0 else RUNNING_DAY
 			KEY_K:
@@ -190,7 +221,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif button.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			nudge_view(DISTANCE_STEP, 0.0)
 	elif pad != null and pad.pressed and pad.button_index == JOY_BUTTON_BACK:
-		choose_view(_view_index + 1)
+		GameSession.camera.step_view()
 
 
 ## Puts the camera in view `index` of `views`, counting around.
@@ -217,6 +248,11 @@ func _filter_shadows() -> void:
 		if not _open_sky.visible and not DayNightCycle.is_day(_clock.time_of_day):
 			quality = RenderingServer.SHADOW_QUALITY_SOFT_ULTRA
 	RenderingServer.directional_soft_shadow_filter_set_quality(quality)
+
+
+## The light after this one.
+func next_light() -> void:
+	show_light(LIGHTS.keys()[(LIGHTS.keys().find(current_preset) + 1) % LIGHTS.size()])
 
 
 ## Moves the clock to one of LIGHTS and stops it there.
@@ -306,6 +342,7 @@ func _note_place() -> void:
 
 
 func _say_view() -> void:
+	_words_left = WORDS_TIME
 	var far := "%.2f m" % view.slow_distance
 	if view.fast_distance != view.slow_distance:
 		far = "%.2f m piano, %.2f m in corsa" % [view.slow_distance, view.fast_distance]

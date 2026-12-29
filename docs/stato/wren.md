@@ -5,7 +5,7 @@
 > - **Fatto, non ancora nel gioco:** volto e corpo definitivi per Godot, approvati da Valerio il 28/12, in [`assets/art/3d/characters/wren/definitivo/`](../../assets/art/3d/characters/wren/definitivo/LEGGIMI.md): materiali, tre versioni per la distanza, ombra leggera per le lanterne. Gli occhi non si toccano più.
 > - **Misurato sul PC il 29/12:** alla distanza di gioco il Wren definitivo pesa come quello di oggi; in primo piano costa 4,5 ms in QHD. **Da fare:** montarlo nel gioco.
 > - **Animazioni (D-081, D-091), giudicate in Godot il 29/12:** approvate camminata, corsa corretta, salto, capriola, colpo pesante rifatto (come base), salto lungo, discesa dall'alto e Wren fermo. Colpo leggero tenuto per ora; mani approvate per il momento. Collo e ombra dei capelli sul viso risolti. Lavoro nella PR 890.
-> - **Prossimo passo:** scavalco. Le pose sono state bocciate due volte per le gambe innaturali: prima studio delle gambe e correzione del ginocchio, poi pose nuove con video veri accanto, tavola e video lento. Dopo: appiglio e arrampicata insieme, scala a pioli.
+> - **Prossimo passo:** scavalco. Pose approvate il 29/12 alla terza versione, fatta su riprese vere (PR 890): correggere solo il ginocchio destro della posa 4, che si chiude troppo e si deforma, poi animare. Dopo, in una sessione nuova: appiglio e arrampicata insieme, infine scala a pioli. Ogni animazione parte da video veri dello stesso movimento (D-094).
 
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 

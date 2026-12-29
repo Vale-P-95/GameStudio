@@ -45,6 +45,7 @@ func build(spec: Dictionary, material: Material) -> void:
 	_platform = AnimatableBody3D.new()
 	_platform.collision_layer = LAYER_WORLD
 	_platform.position = near
+	_platform.set_meta(&"floor", "wood")
 	var deck := BoxMesh.new()
 	deck.size = Vector3(side, THICKNESS, side)
 	deck.material = material

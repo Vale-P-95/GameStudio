@@ -1,0 +1,1 @@
+Sintesi con tools/audio/alarm_horn.py, 29/12/2026, nessun credito. Mono, picco -6 dBFS. Provvisorio: il suono si rivede nello studio audio.
