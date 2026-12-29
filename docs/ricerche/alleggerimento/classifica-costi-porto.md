@@ -68,10 +68,12 @@ Sotto 0,6 ms di media: rocce della rupe, torre, nebbia, angolo delle pozze, gru,
 
 | Prova | Guadagno misurato | Immagine | Esito |
 |---|---|---|---|
-| Occlusion culling acceso | fino a 1,4 ms (porta 0,7, banchina 0,7, loggia 1,4); nulla sulla rupe | Non deve cambiare (controllo con le immagini in coda) | Da tenere |
-| Filtro delle ombre meno morbido | 1,4-4,4 ms in 11 viste su 16; 0,2-0,35 in 4; una misura scartata (rupe A al tramonto, 2,8 in Full HD) | Cambia le ombre | Solo dopo il tuo sì sul confronto |
-| Focolare con ombra ferma | al massimo 0,4 ms | Si giudica in movimento | Non vale |
-| Ombre del sole fino a 90 m | da -0,5 a +0,4 ms | Cambia le ombre lontane | Scartata |
+| Occlusion culling acceso | fino a 1,4 ms (porta 0,7, banchina 0,7, loggia 1,4); nulla sulla rupe | Identica: 0 punti diversi in tutte le 16 viste | Da tenere |
+| Filtro delle ombre meno morbido | 1,4-4,4 ms in 11 viste su 16; 0,2-0,35 in 4; una misura scartata (rupe A al tramonto, 2,8 in Full HD) | Cambia le ombre in 10 viste su 16, fino al 3,3% dei punti (B al tramonto) | Solo dopo il tuo sì sul confronto |
+| Focolare con ombra ferma | al massimo 0,4 ms | 0 punti diversi da ferma; si giudica in movimento | Non vale |
+| Ombre del sole fino a 90 m | da -0,5 a +0,4 ms | Cambia le ombre lontane, fino al 4,2% dei punti (A di giorno) | Scartata |
+
+I punti diversi sono contati contro la scena com'è, in QHD (3.686.400 punti), con il controllo a 0 in tutte le viste.
 
 Sulle ombre a 90 m: la misura controlla che il gioco non rimetta la distanza, ma in diversi punti i triangoli aumentano. La mia ipotesi è che le fasce d'ombra, ravvicinate, facciano disegnare più volte gli stessi pezzi. Non l'ho verificata.
 
@@ -90,7 +92,7 @@ Sono viste diverse dai punti A-D, misurate in momenti diversi: non si sommano al
 
 | # | Elemento e dove | Tecnica | Guadagno in QHD | Rischio per l'immagine |
 |---|---|---|---|---|
-| 1 | Porta, banchina, stanze | Occlusion culling con sagome semplici | **Misurato**: 0,5-1,4 ms dove ci sono muri; nulla sulla rupe | Molto basso |
+| 1 | Porta, banchina, stanze | Occlusion culling con sagome semplici | **Misurato**: 0,5-1,4 ms dove ci sono muri; nulla sulla rupe | Nessuno nelle viste provate: 0 punti diversi |
 | 2 | Pini e piante basse, rupe | Carte ritagliate sulla forma, meno strati, livelli di dettaglio più vicini, niente ombra ai pezzi piccoli | **Stimato**: 5-9 ms in tutto sulla rupe | Medio: sagoma delle chiome e passaggi di livello |
 | 3 | Ombre del sole, ovunque | Sagome d'ombra semplici per rocce, stanze verso il mare e piante lontane | **Stimato**: 1-3 ms (la voce intera costa 2-11) | Basso-medio: forma delle ombre |
 | 4 | Filtro delle ombre, ovunque | Un gradino in meno di morbidezza | **Misurato**: 1,4-4,4 ms nella maggior parte delle viste | Si vede: ombre meno morbide. Decidi tu sul confronto |
