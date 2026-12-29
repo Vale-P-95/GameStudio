@@ -17,6 +17,12 @@
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_riva/ortaggi.glb" id="15_greens"]
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/orti_plants.tres" id="16_greens"]
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/orti_erba.tres" id="17_grass"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/corderia.glb" id="18_ropewalk"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/corderia_terra.glb" id="19_yard"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/corderia_erba.tres" id="20_grass"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/vedetta.glb" id="21_lookout"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/vedetta_terra.glb" id="22_ground"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/vedetta_erba.tres" id="23_grass"]
 
 [node name="NarrowsZone" instance=ExtResource("1_harbour")]
 script = ExtResource("2_zone")
@@ -85,6 +91,7 @@ far_shadows = true
 script = ExtResource("4_corner")
 model = ExtResource("10_fences")
 replaces = PackedStringArray("sbarra della porta, Casa 1", "sbarra della porta, Casa 3", "sbarra della porta del sale")
+leaves = PackedStringArray("ParapettoZona14", "ParapettoZona15", "ParapettoZona16", "ParapettoZona17", "ParapettoZona18", "ParapettoZona19")
 far_from = Dictionary[String, float]({
 "GraticciLoggia": 21.0,
 "GraticciRimessa": 20.0,
@@ -95,12 +102,6 @@ far_from = Dictionary[String, float]({
 "ParapettoZona11": 16.0,
 "ParapettoZona12": 20.0,
 "ParapettoZona13": 23.0,
-"ParapettoZona14": 16.0,
-"ParapettoZona15": 16.0,
-"ParapettoZona16": 16.0,
-"ParapettoZona17": 15.0,
-"ParapettoZona18": 15.0,
-"ParapettoZona19": 22.0,
 "ParapettoZona2": 19.0,
 "ParapettoZona20": 20.0,
 "ParapettoZona21": 16.0,
@@ -127,13 +128,19 @@ light_above = 1500
 far_unshaded_under = 0.7
 
 [node name="HarbourShore" parent="." index="20"]
-leaves = PackedStringArray("prato_est_media")
+leaves = PackedStringArray("prato_est_media", "prato_veleria", "prato_promontorio")
+
+[node name="Rocks" parent="HarbourShore" index="1"]
+clearings = Array[PackedVector2Array]([PackedVector2Array(-27.4, -48.4, -24.1, -48.4, -24.1, -58.9, -27.4, -58.9)])
+
+[node name="Boulders" parent="HarbourShore" index="2"]
+clearings = Array[PackedVector2Array]([PackedVector2Array(-27.4, -48.4, -24.1, -48.4, -24.1, -58.9, -27.4, -58.9)])
 
 [node name="Plants" parent="HarbourShore" index="3"]
-cleared = PackedVector2Array(30.42, -19.17, 41.32, -19.17, 50.05, -31.35, 51.9, -31.35, 51.9, -52.42, 30.42, -52.42)
+clearings = Array[PackedVector2Array]([PackedVector2Array(30.42, -19.17, 41.32, -19.17, 50.05, -31.35, 51.9, -31.35, 51.9, -52.42, 30.42, -52.42), PackedVector2Array(5.4, -33.4, 27, -33.4, 27, -49, 5.4, -49), PackedVector2Array(-36, -47.4, -23.9, -47.4, -23.9, -58.9, -27.1, -58.9, -27.1, -57.3, -36, -57.3)])
 
 [node name="Pines" parent="HarbourShore" index="4"]
-cleared = PackedVector2Array(30.42, -19.17, 41.32, -19.17, 50.05, -31.35, 51.9, -31.35, 51.9, -52.42, 30.42, -52.42)
+clearings = Array[PackedVector2Array]([PackedVector2Array(30.42, -19.17, 41.32, -19.17, 50.05, -31.35, 51.9, -31.35, 51.9, -52.42, 30.42, -52.42), PackedVector2Array(5.4, -33.4, 27, -33.4, 27, -49, 5.4, -49), PackedVector2Array(-33.5, -50, -25.3, -50, -25.3, -57.6, -33.5, -57.6)])
 
 [node name="Orti" type="Node3D" parent="."]
 script = ExtResource("4_corner")
@@ -183,6 +190,70 @@ far_unshaded_under = 0.7
 script = ExtResource("6_plants")
 library = ExtResource("7_library")
 planting = ExtResource("17_grass")
+until = PackedFloat32Array(8, 26, 140)
+light_above = 1500
+far_unshaded_under = 0.7
+
+[node name="Corderia" type="Node3D" parent="."]
+script = ExtResource("4_corner")
+model = ExtResource("18_ropewalk")
+replaces = PackedStringArray("ruota della corderia", "cavalletto della corderia", "fune in lavoro", "slitta della corderia", "tettoia della corderia", "palco dei sacchi", "sacco da colpire", "corda del sacco")
+solids = PackedVector4Array(5.6, 17, -48.62, 0.2, 8.06, 17, -48.62, 0.2)
+far_from = Dictionary[String, float]({
+"Canapa": 16.0,
+"Cavalletto0": 15.0,
+"Cavalletto1": 15.0,
+"Cavalletto2": 15.0,
+"Fune": 18.0,
+"Palco": 17.0,
+"Ruota": 15.0,
+"Sacco0": 15.0,
+"Sacco1": 15.0,
+"Slitta": 15.0,
+"Tettoia": 16.0
+})
+far_shadows = true
+
+[node name="CorderiaTerra" type="Node3D" parent="."]
+script = ExtResource("13_shore")
+model = ExtResource("19_yard")
+
+[node name="CorderiaErba" type="Node3D" parent="."]
+script = ExtResource("6_plants")
+library = ExtResource("7_library")
+planting = ExtResource("20_grass")
+until = PackedFloat32Array(8, 26, 140)
+light_above = 1500
+far_unshaded_under = 0.7
+
+[node name="Vedetta" type="Node3D" parent="."]
+script = ExtResource("4_corner")
+model = ExtResource("21_lookout")
+replaces = PackedStringArray("sperone della vedetta", "capanna della vedetta", "panca della vedetta", "braciere della vedetta", "tetto della vedetta", "Gradini della vedetta", "Pianerottolo della vedetta", "sostegno del corno", "corno")
+far_from = Dictionary[String, float]({
+"Arredo": 16.0,
+"Corno": 15.0,
+"Lastre": 19.0,
+"MuroEst": 17.0,
+"MuroNord": 17.0,
+"MuroOvest": 17.0,
+"MuroSud": 17.0,
+"Parapetti": 18.0,
+"Scala": 18.0,
+"Sperone": 24.0,
+"Tetto": 18.0
+})
+far_shadows = true
+
+[node name="VedettaTerra" type="Node3D" parent="."]
+script = ExtResource("13_shore")
+model = ExtResource("22_ground")
+grounds = PackedStringArray("prato_vedetta")
+
+[node name="VedettaErba" type="Node3D" parent="."]
+script = ExtResource("6_plants")
+library = ExtResource("7_library")
+planting = ExtResource("23_grass")
 until = PackedFloat32Array(8, 26, 140)
 light_above = 1500
 far_unshaded_under = 0.7
