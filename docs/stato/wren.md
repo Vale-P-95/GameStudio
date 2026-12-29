@@ -6,7 +6,7 @@
 > - **Misurato sul PC il 29/12:** alla distanza di gioco il Wren definitivo pesa come quello di oggi; in primo piano costa 4,5 ms in QHD. **Da fare:** montarlo nel gioco.
 > - **Animazioni (D-081, D-091), giudicate in Godot il 29/12:** approvate camminata, corsa corretta, salto, capriola, colpo pesante rifatto (come base), salto lungo, discesa dall'alto e Wren fermo. Colpo leggero tenuto per ora; mani approvate per il momento. Collo e ombra dei capelli sul viso risolti. Lavoro nella PR 890.
 > - **Scavalco dei muretti animato (29/12, PR 890), non ancora nel gioco:** pose approvate da Valerio, movimento da corsa a corsa per 0,35, 0,9 e 1,2 m, in attesa del suo parere sul video. [Scheda](../tecniche/animazioni.md#scavalco-dei-muretti), [fotogrammi](../../production/qa/evidence/wren-definitivo/scavalco-animazione.jpg). Corretti anche [ginocchio e risvolto dello stivale](../tecniche/wren.md#ginocchio-e-risvolto-dello-stivale) nel modello definitivo.
-> - **Prossimo passo, in una sessione nuova:** appiglio e arrampicata insieme, infine scala a pioli (vedetta, corderia, cengia; la torre avrà una scala di pietra). Ogni animazione parte da video veri dello stesso movimento (D-094).
+> - **Prossimo passo, in una sessione nuova:** appiglio e arrampicata insieme, infine scala a pioli (torre e vedetta hanno gradini di pietra, D-089). Ogni animazione parte da video veri dello stesso movimento (D-094).
 > - **Da fare nel gioco:** montare modello e mosse; gesti da fermo; spinta propria per il salto lungo (3,2 m/s invece di 5); scavalco da 0,67 s invece di 0,4 (`vault_time`), con le tre altezze mescolate.
 
 Stato al 29/12/2026. Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
