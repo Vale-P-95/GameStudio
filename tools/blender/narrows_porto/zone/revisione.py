@@ -7,11 +7,10 @@ import math
 
 from shapely.geometry import Polygon, box
 
+import pianta as P
+
 BANCHINA, TERRAZZA, VELERIA, LOCANDA = 3.5, 10.5, 17.0, 23.0
-ALTOPIANO, CENGIA, CAVA, SPERONE = 19.0, 0.5, 14.0, 5.6
-# torre: centro; mezza larghezza alla base, sotto le mensole e in galleria; quota della galleria e della gronda
-TORRE, FUSTO, COLLO, GALLERIA, BALCONE, GRONDA = (-5.0, 4.0), 3.4, 2.8, 3.4, 17.5, 20.8
-LATO_DEI_PIOLI = 7
+ALTOPIANO, CENGIA, CAVA = 19.0, 0.5, 14.0
 
 pareti, scale, prove, argini = [], [], {}, []
 
@@ -150,55 +149,11 @@ def cava(z):
 
 
 def torre(z):
-    """8 e 15: la torre con le misure della tavola approvata, e in cima il posto per girare intorno al fuoco."""
-    cx, cy = TORRE
-    vecchie = ("sperone", "torre", "lanterna", "colonna", "cupola")
-    z.pezzi[:] = [p for p in z.pezzi if p["nome"] not in vecchie]
-
-    def ottagono(nome, r0, r1, z0, z1, materiale):
-        """Misure in mezzo ai lati, non sugli spigoli."""
-        z.solido(nome, [_spigolo(i, r, q) for i in range(8) for r, q in ((r0, z0), (r1, z1))], materiale)
-
-    z.cilindro("sperone", (cx, cy, -1.5), (cx, cy, SPERONE), 5.4, FUSTO + 0.1, "roccia", 10)
-    ottagono("fusto della torre", FUSTO, COLLO, SPERONE, BALCONE - 1.2, "muro")
-    ottagono("mensole della torre", COLLO, GALLERIA, BALCONE - 1.2, BALCONE - 0.4, "muro")
-    ottagono("galleria della torre", GALLERIA, GALLERIA, BALCONE - 0.4, BALCONE, "piano")
-    z.cilindro("braciere", (cx, cy, BALCONE), (cx, cy, BALCONE + 0.9), 0.45, 0.55, "legno", 10)
-    for i in range(8):
-        x, y, _ = _spigolo(i, GALLERIA - 0.18, 0)
-        z.cilindro("colonna della torre", (x, y, BALCONE), (x, y, GRONDA), 0.16, 0.16, "muro", 8)
-    ottagono("cupola della torre", GALLERIA + 0.35, 0.15, GRONDA, GRONDA + 1.9, "tetto")
-
-    # balaustra; dove arrivano i pioli resta un varco di un metro
-    for i in range(8):
-        for t0, t1 in (((0, 0.31), (0.69, 1)) if i == LATO_DEI_PIOLI else ((0, 1),)):
-            for nome, q0, q1, materiale in (("balaustra della torre", 0, 1.0, "muro"), ("ferma al parapetto", 1.0, 1.3, None)):
-                punti = []
-                for r in (GALLERIA - 0.2, GALLERIA):
-                    a, b = _spigolo(i, r, 0), _spigolo(i + 1, r, 0)
-                    punti += [(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, BALCONE + q) for t in (t0, t1) for q in (q0, q1)]
-                z.solido(nome, punti, materiale)
-
-    # ripiano in muratura accanto alla porta, da cui partono i pioli
-    z.taglia(("muro scala della torre",), -1.7, -0.7, 2.9, 3.3, 3, 7)
-    z.prisma("ripiano dei pioli", Polygon([(-3.8, 0), (-0.7, 0), (-0.7, 3.2), (-1.7, 3.2), (-3.8, 1.2)]), -1.5, SPERONE, "piano")
-    z.parapetto(-3.8, -0.7, -0.25, 0, SPERONE)
-    z.parapetto(-0.7, -0.45, -0.25, 3.2, SPERONE)
-    z.parapetto(-4.05, -3.8, -0.25, 1.1, SPERONE)
-
-    def verso_i_pioli(r, q):
-        return cx + r * math.sqrt(0.5), cy - r * math.sqrt(0.5), q
-    s = math.sqrt(0.5)
-    _scala(z, "Pioli della torre", verso_i_pioli(GALLERIA + 0.1, SPERONE), verso_i_pioli(GALLERIA + 0.1, BALCONE), (s, -s), verso_i_pioli(GALLERIA - 0.9, BALCONE))
-    giro = [(cx + 2.1 * math.cos(math.radians(g)), cy + 2.1 * math.sin(math.radians(g)), BALCONE) for g in (0, 45, 90, 135, 180, 225, 270)]
-    _prova(z, "In cima alla torre", (0.6, 4, 4.3), (-1.25, 4, 5.4), (-1.2, 1.4, SPERONE), verso_i_pioli(GALLERIA - 0.9, BALCONE), *giro)
-    z.luogo("Piede dei pioli", -1.2, 1.4, SPERONE, -1, 0.3)
-
-
-def _spigolo(i, r, q):
-    a = math.radians(45 * i - 22.5)
-    r /= math.cos(math.radians(22.5))
-    return TORRE[0] + r * math.cos(a), TORRE[1] + r * math.sin(a), q
+    """15: la torre e i suoi pioli stanno in pianta.py; qui la prova di chi sale e gira intorno al fuoco."""
+    (cx, cy), q = P.TORRE[:2], P.TORRE_PIANO
+    uscita = P.SCALE_A_PIOLI["Pioli della torre"][3]
+    giro = [(cx + 2.1 * math.cos(math.radians(g)), cy + 2.1 * math.sin(math.radians(g)), q) for g in (0, 45, 90, 135, 180, 225, 270)]
+    _prova(z, "In cima alla torre", (0.6, 4, 4.3), (-1.25, 4, 5.4), (-1.2, 1.4, P.RIPIANO[4]), uscita, *giro)
 
 
 def spiaggia(z):

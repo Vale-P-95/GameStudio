@@ -20,10 +20,6 @@ tints = Dictionary[String, Color]({
 "wren": Color(0.7, 0.4, 0.12, 1)
 })
 
-[node name="Torre" parent="." index="15"]
-visible = false
-replaces = PackedStringArray()
-
 [node name="Sea" parent="." index="13"]
 map_path = "res://src/levels/narrows_porto/data/zone_mare.bin"
 edges_path = "res://src/levels/narrows_porto/data/zone_sponde.bin"

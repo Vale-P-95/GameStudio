@@ -22,7 +22,7 @@ QUI = Path(__file__).parent
 sys.path[:0] = [str(QUI), str(QUI.parent / "narrows_porto")]
 import pezzi_veri as pv  # noqa: E402
 import rupe_strati as st  # noqa: E402
-from pianta import MINIMO, PERCORSI  # noqa: E402
+from pianta import MINIMO, PERCORSI, RIPIANO, TORRE  # noqa: E402
 
 PORTO, MODELLI, USCITA, POSE = json.loads(Path(sys.argv[1]).read_text()), *map(Path, sys.argv[2:5])
 caso = np.random.default_rng(28)
@@ -502,13 +502,16 @@ for prato, x0, x1, z0, z1, quante in (("locanda", 1.6, 26.5, -65.6, -49.8, 420),
         if any(a < x < b and c < z < d for a, b, c, d in case_) or caso.random() > math.exp(-max(margine, 0) / 0.5):
             continue
         pianta("festuca_" + "abc"[int(caso.integers(3))], x, z, caso.uniform(0.6, 1.0), prato, 0.05)
-# sullo sperone, attorno alla torre
-for _ in range(900):
-    a, r = caso.uniform(0, 6.28), caso.uniform(2.85, 4.4)
-    x, z = -4.5 + math.sin(a) * r, -4.0 + math.cos(a) * r
+# sullo sperone, attorno al piede della torre e del suo ripiano: a caso per conto proprio, così il resto delle piante non cambia posto
+sorte = np.random.default_rng(31)
+for _ in range(1400):
+    a, r = sorte.uniform(0, 6.28), sorte.uniform(TORRE[2] + 0.05, TORRE[2] + 2.0)
+    x, z = TORRE[0] + math.sin(a) * r, -TORRE[1] + math.cos(a) * r
+    if RIPIANO[0] - 0.1 < x < 0 and -RIPIANO[3] < z < 0.1 - RIPIANO[2]:
+        continue
     y, n = sotto(x, z, 12, 9)
-    if y and n.y > 0.75 and y > 3.4 and libero(x, z, 0.1, "Alla torre"):
-        piante.metti("festuca_" + "abc"[int(caso.integers(3))], x, y - 0.03, z, caso.uniform(0, 6.28), caso.uniform(0.6, 1.0))
+    if y and n.y > 0.75 and y > 3.0 and libero(x, z, 0.1, "Alla torre"):
+        piante.metti("festuca_" + "abc"[int(sorte.integers(3))], x, y - 0.03, z, sorte.uniform(0, 6.28), sorte.uniform(0.6, 1.0))
 # sulle cenge delle rupi, fuori dagli spruzzi: ciuffi d'erba, erica e armeria dove la roccia fa un gradino
 cerca = [(caso.uniform(*x), caso.uniform(*z)) for x, z, n in (((40, 60), (-7.5, 0.5), 2600), ((30, 60), (-22, -17), 1200), ((1, 27), (-52, -46.5), 1100), ((-3, 2.5), (-66, -49), 900), ((2, 6.5), (-49, -33), 700),
                                                              ((-33, -22), (-49, -43.5), 700), ((-11, -5), (-62, -45), 900), ((28, 60), (-60, -55), 900), ((1, 28), (-70, -64.5), 900)) for _ in range(n)]
