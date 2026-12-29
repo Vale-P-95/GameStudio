@@ -188,3 +188,16 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** nostra; tavole 2-5 e 4.
 - **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/protezioni-2026-12-29.jpg)
 - **Errori da non rifare:** la prima rete, tesa e a maglie uguali, sembrava una recinzione metallica moderna; dopo la riva nuova il gioco non disegnava più i parapetti grigi delle zone, che però fermavano ancora Wren.
+
+### Orti a secco dentro il porto, con terreno e piante propri
+- **Che cosa fa:** Muretti a secco, aiuole coltivate, rastrelliere di stoccafisso, vasca con sorgente e canaletta, muro della strada con gli appigli per arrampicarsi.
+- **Stato:** nel porto di prova dal 29/12, solo nella scena con le zone nuove (nodi `Orti`, `OrtiTerra`, `Ortaggi`, `OrtiErba`).
+- **Dove sta:** [orti](../../tools/blender/narrows_porto/zone/orti.py), [materiali](../../tools/blender/narrows_porto/zone/materiali_orti.py), [foglie](../../tools/blender/narrows_porto_verde/foglie_orto.py) e [ortaggi](../../tools/blender/narrows_porto_verde/ortaggi.py); prove `test_the_gardens_have_the_plateau_to_themselves` e `test_every_rack_is_seen_where_it_stops_her`. Da rilanciare dopo `zone.py`.
+- **Come funziona:** `HarbourShore.leaves` toglie il prato dell'altopiano, `ShorePlants.cleared` toglie cespugli e pini dentro un poligono, `NarrowsZone.finished_walls` tiene solida la parete da scalare senza disegnare il riquadro giallo. Il terreno nuovo è spianato dentro gli orti e si raccorda al vecchio al bordo.
+- **Muro della strada:** nasce intero, poi ogni sasso va al suo tratto, così fra un tratto e l'altro non resta una giunta dritta. Pancia, corsi fuori bolla e un rappezzo di scaglie scure dal bordo storto raccontano una frana. Attorno agli appigli le pietre sono più scure, così le lastre chiare si leggono da lontano.
+- **Superfici nuove:** pietra con licheni e terra d'orto da scansioni, quercia argentata dal sole, pelle e carne dello stoccafisso; il pesce si muove al vento (`stoccafisso.gdshader`).
+- **Ortaggi:** cavoli, cavolo marino in fiore, porri, cipolle, fave: tre forme e tre livelli ciascuno, un solo foglio di foglie.
+- **Costo:** circa 520 mila triangoli da vicino divisi in 24 pezzi, 27 MB di modelli. Texture: circa 159 MB in BC7, calcolati dalle dimensioni. Millisecondi e memoria sul PC non misurati.
+- **Fonte:** nostra; tavola 1 (due riquadri in alto) e tavola 2 di orti, corderia e vedetta. Scansioni Poly Haven, CC0.
+- **Immagine:** [tavola, prima e dopo](../../production/qa/evidence/narrows-porto/orti-2026-12-29.jpg)
+- **Errori da non rifare:** legature di corda modellate a nodo costavano 200 mila triangoli a rastrelliera, ora sono giri di filo leggeri; un muro fatto a tratti separati mostrava una riga verticale a ogni giunta; le sei rastrelliere erano finite su una fila sola (E-280).
