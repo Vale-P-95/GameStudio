@@ -1,7 +1,9 @@
 # Classifica dei costi del porto
 
 Chiesta da Valerio il 28/12/2026. Misure fatte sul suo PC (GTX 1660 Super, driver 621.47, versione `8ba45038a`) nella notte del 29/12. Traguardo: 16,7 ms a 2560 × 1440 (D-086). Millisecondi di scheda video.
-Dati: [porto in QHD](dati/porto-qhd-2026-12-29.md), [stanze, Full HD, Wren e meteo](dati/stanze-fullhd-wren-meteo-2026-12-29.md). Le tecniche sono nelle [candidate](tecniche-degli-studi.md).
+Dati: [porto in QHD](misure-2026-12-29/porto_qhd_risparmi.md), [stanze, Full HD, Wren e meteo](misure-2026-12-29/stanze_fullhd_wren_meteo.md), [prove, acqua e sabbia](misure-2026-12-29/prove_acqua_sabbia.md).
+
+**Attenzione:** i totali e la classifica sono presi prima dell'acqua e della sabbia nuove (vedi in fondo): oggi sulla riva si spende di più. Le tecniche sono nelle [candidate](tecniche-degli-studi.md).
 
 **La vegetazione è la prima cosa da guardare:** pini (voce 2) e piante basse (voce 4) stanno tra le prime quattro, e sulla rupe al tramonto arrivano a 12,6 e 11,2 ms.
 
@@ -62,15 +64,49 @@ Sotto 0,6 ms di media: rocce della rupe, torre, nebbia, angolo delle pozze, gru,
 - Il Wren definitivo pesa come quello di oggi alla distanza di gioco; in primo piano costa 4,5 ms in QHD (luce sotto la pelle 1,1, punte dei capelli 0,6).
 - Della pioggia pesa il bagnato delle superfici: 2,1-3,6 ms in QHD. Gocce, schizzi e gronde non si distinguono dal rumore.
 
-## Ordine di lavoro proposto
+## Prove di alleggerimento (QHD)
 
-1. Pini e piante basse sulla rupe (con chi cura piante e rocce).
-2. Ombre del sole: sagome, piante e distanza.
-3. Ombre delle luci alla porta, di sera.
-4. Vernici delle stanze e bagnato.
+| Prova | Guadagno misurato | Immagine | Esito |
+|---|---|---|---|
+| Occlusion culling acceso | fino a 1,4 ms (porta 0,7, banchina 0,7, loggia 1,4); nulla sulla rupe | Identica: 0 punti diversi in tutte le 16 viste | Da tenere |
+| Filtro delle ombre meno morbido | 1,4-4,4 ms in 11 viste su 16; 0,2-0,35 in 4; una misura scartata (rupe A al tramonto, 2,8 in Full HD) | Cambia le ombre in 10 viste su 16, fino al 3,3% dei punti (B al tramonto) | Solo dopo il tuo sì sul confronto |
+| Focolare con ombra ferma | al massimo 0,4 ms | 0 punti diversi da ferma; si giudica in movimento | Non vale |
+| Ombre del sole fino a 90 m | da -0,5 a +0,4 ms | Cambia le ombre lontane, fino al 4,2% dei punti (A di giorno) | Scartata |
 
-Dopo ogni modifica si rifà la stessa misura, stessi punti e stesse luci, e qui si aggiunge la colonna del dopo.
+I punti diversi sono contati contro la scena com'è, in QHD (3.686.400 punti), con il controllo a 0 in tutte le viste.
 
-## Ancora in arrivo
+Sulle ombre a 90 m: la misura controlla che il gioco non rimetta la distanza, ma in diversi punti i triangoli aumentano. La mia ipotesi è che le fasce d'ombra, ravvicinate, facciano disegnare più volte gli stessi pezzi. Non l'ho verificata.
 
-Le prove di occlusion culling, ombre a 90 m, focolare fermo e filtro delle ombre (`harbour_trials`), in QHD e Full HD.
+## Acqua e sabbia nuove (QHD, viste della riva)
+
+| Novità | Quanto costa in più, misurato | Note |
+|---|---|---|
+| Acqua | da 2,2 a 6,5 ms | Il bagnato delle superfici da solo 1,8-5,9 ms |
+| Sabbia | da 1,0 a 4,0 ms; 4,1-5,5 con Wren in acqua | 54 MB di memoria in più |
+
+Sono viste diverse dai punti A-D, misurate in momenti diversi: non si sommano alla tabella qui sopra.
+
+## Proposta: cinque interventi, in quest'ordine
+
+"Misurato" viene dalle prove sul PC. "Stimato" è un mio giudizio a partire da quanto costa la voce intera: **non è una misura**.
+
+| # | Elemento e dove | Tecnica | Guadagno in QHD | Rischio per l'immagine |
+|---|---|---|---|---|
+| 1 | Porta, banchina, stanze | Occlusion culling con sagome semplici | **Misurato**: 0,5-1,4 ms dove ci sono muri; nulla sulla rupe | Nessuno nelle viste provate: 0 punti diversi |
+| 2 | Pini e piante basse, rupe | Carte ritagliate sulla forma, meno strati, livelli di dettaglio più vicini, niente ombra ai pezzi piccoli | **Stimato**: 5-9 ms in tutto sulla rupe | Medio: sagoma delle chiome e passaggi di livello |
+| 3 | Ombre del sole, ovunque | Sagome d'ombra semplici per rocce, stanze verso il mare e piante lontane | **Stimato**: 1-3 ms (la voce intera costa 2-11) | Basso-medio: forma delle ombre |
+| 4 | Filtro delle ombre, ovunque | Un gradino in meno di morbidezza | **Misurato**: 1,4-4,4 ms nella maggior parte delle viste | Si vede: ombre meno morbide. Decidi tu sul confronto |
+| 5 | Bagnato e acqua, riva | Calcolare il bagnato solo dove arriva il mare e con meno onde | **Stimato**: 1-3 ms sulla riva | Basso-medio: l'asciugatura |
+
+**Ordine di lavoro:** 1 è già pronto nella prova e va solo portato nel gioco. Poi 2, che è il più grosso, con chi cura piante e rocce. Poi 3, insieme a 2 perché le piante fanno ombra. 4 appena hai guardato le coppie. 5 con chi cura l'acqua. Dopo ciascuno si rifà la stessa misura.
+
+## Dove si arriva se riescono tutti
+
+I guadagni si sovrappongono (piante e ombre soprattutto), quindi non li sommo. Sono stime.
+
+| Punto | Oggi | Con tutti e cinque, stimato | Traguardo |
+|---|---|---|---|
+| Rupe A al tramonto | 37,4 ms | circa 25-30 ms | 16,7 ms |
+| Porta al tramonto | 25,4 ms | circa 20-22 ms | 16,7 ms |
+
+**Così non si arriva a 60 fps in questi due punti.** Sulla rupe, anche togliendo del tutto la riva restano circa 18 ms. Per chiudere la distanza serve disegnare meno pixel (FSR 2 al 67% ha risparmiato 11,8 ms sulla rupe e 6 alla porta, sulla scena di oggi), e quello cambia l'immagine: va guardato e scelto da te.
