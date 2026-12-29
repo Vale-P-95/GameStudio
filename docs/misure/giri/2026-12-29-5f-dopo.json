@@ -1,0 +1,608 @@
+{
+ "id": "2026-12-29-5f-dopo",
+ "titolo": "Porto dopo gli alleggerimenti, risoluzione piena, e FSR 2 a quattro scale",
+ "commit": "9a9793103",
+ "note": "PC impolverato. CPU: temperatura non registrata. In più rispetto al giro di base: orti, corderia e vedetta in scena.",
+ "viste": [
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 24.56,
+   "memoria_mb": 3056
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 16.73,
+   "memoria_mb": 3056
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 15.22,
+   "memoria_mb": 3056
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 15.13,
+   "memoria_mb": 3056
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 29.45,
+   "memoria_mb": 3056
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 19.23,
+   "memoria_mb": 3056
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 24.75,
+   "memoria_mb": 3056
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 19.5,
+   "memoria_mb": 3056
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 17.07,
+   "memoria_mb": 2908
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 11.11,
+   "memoria_mb": 2908
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 10.15,
+   "memoria_mb": 2908
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 10.18,
+   "memoria_mb": 2908
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 20.18,
+   "memoria_mb": 2908
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 13.21,
+   "memoria_mb": 2908
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 17.19,
+   "memoria_mb": 2908
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 13.06,
+   "memoria_mb": 2908
+  }
+ ],
+ "voci": [
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "FSR 2 al 77%",
+   "risparmio_ms": 4.12
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "FSR 2 al 67%",
+   "risparmio_ms": 6.33
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "FSR 2 al 59%",
+   "risparmio_ms": 7.97
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "FSR 2 al 50%",
+   "risparmio_ms": 9.72
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "FSR 2 al 77%",
+   "risparmio_ms": 1.97
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "FSR 2 al 67%",
+   "risparmio_ms": 3.73
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "FSR 2 al 59%",
+   "risparmio_ms": 5.05
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "FSR 2 al 50%",
+   "risparmio_ms": 6.37
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "FSR 2 al 77%",
+   "risparmio_ms": 1.78
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "FSR 2 al 67%",
+   "risparmio_ms": 3.34
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "FSR 2 al 59%",
+   "risparmio_ms": 4.4
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "FSR 2 al 50%",
+   "risparmio_ms": 5.5
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "FSR 2 al 77%",
+   "risparmio_ms": 2.18
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "FSR 2 al 67%",
+   "risparmio_ms": 3.74
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "FSR 2 al 59%",
+   "risparmio_ms": 4.84
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "FSR 2 al 50%",
+   "risparmio_ms": 5.84
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "FSR 2 al 77%",
+   "risparmio_ms": 5.71
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "FSR 2 al 67%",
+   "risparmio_ms": 8.75
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "FSR 2 al 59%",
+   "risparmio_ms": 10.65
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "FSR 2 al 50%",
+   "risparmio_ms": 12.94
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "FSR 2 al 77%",
+   "risparmio_ms": 2.8
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "FSR 2 al 67%",
+   "risparmio_ms": 4.86
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "FSR 2 al 59%",
+   "risparmio_ms": 6.4
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "FSR 2 al 50%",
+   "risparmio_ms": 8.0
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "FSR 2 al 77%",
+   "risparmio_ms": 3.82
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "FSR 2 al 67%",
+   "risparmio_ms": 6.09
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "FSR 2 al 59%",
+   "risparmio_ms": 7.67
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "FSR 2 al 50%",
+   "risparmio_ms": 9.23
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "FSR 2 al 77%",
+   "risparmio_ms": 3.79
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "FSR 2 al 67%",
+   "risparmio_ms": 5.69
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "FSR 2 al 59%",
+   "risparmio_ms": 7.12
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "FSR 2 al 50%",
+   "risparmio_ms": 8.53
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "FSR 2 al 77%",
+   "risparmio_ms": 2.46
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "FSR 2 al 67%",
+   "risparmio_ms": 3.83
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "FSR 2 al 59%",
+   "risparmio_ms": 4.88
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "FSR 2 al 50%",
+   "risparmio_ms": 5.99
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "FSR 2 al 77%",
+   "risparmio_ms": 1.2
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "FSR 2 al 67%",
+   "risparmio_ms": 2.2
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "FSR 2 al 59%",
+   "risparmio_ms": 2.93
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "FSR 2 al 50%",
+   "risparmio_ms": 3.77
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "FSR 2 al 77%",
+   "risparmio_ms": 1.1
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "FSR 2 al 67%",
+   "risparmio_ms": 1.98
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "FSR 2 al 59%",
+   "risparmio_ms": 2.62
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "FSR 2 al 50%",
+   "risparmio_ms": 3.21
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "FSR 2 al 77%",
+   "risparmio_ms": 1.56
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "FSR 2 al 67%",
+   "risparmio_ms": 2.42
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "FSR 2 al 59%",
+   "risparmio_ms": 3.09
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "FSR 2 al 50%",
+   "risparmio_ms": 3.79
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "FSR 2 al 77%",
+   "risparmio_ms": 3.61
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "FSR 2 al 67%",
+   "risparmio_ms": 5.34
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "FSR 2 al 59%",
+   "risparmio_ms": 6.5
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "FSR 2 al 50%",
+   "risparmio_ms": 7.89
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "FSR 2 al 77%",
+   "risparmio_ms": 1.86
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "FSR 2 al 67%",
+   "risparmio_ms": 3.08
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "FSR 2 al 59%",
+   "risparmio_ms": 4.05
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "FSR 2 al 50%",
+   "risparmio_ms": 5.01
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "FSR 2 al 77%",
+   "risparmio_ms": 2.45
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "FSR 2 al 67%",
+   "risparmio_ms": 3.72
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "FSR 2 al 59%",
+   "risparmio_ms": 4.64
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "FSR 2 al 50%",
+   "risparmio_ms": 5.51
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "FSR 2 al 77%",
+   "risparmio_ms": 2.58
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "FSR 2 al 67%",
+   "risparmio_ms": 3.71
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "FSR 2 al 59%",
+   "risparmio_ms": 4.57
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "FSR 2 al 50%",
+   "risparmio_ms": 5.37
+  }
+ ],
+ "cammino": [],
+ "gradi_max": 81.6,
+ "mhz_min": 1830.0,
+ "prove": true,
+ "sensori": {
+  "gpu_gradi": {
+   "media": 77.3,
+   "max": 81.7
+  },
+  "gpu_uso": {
+   "media": 92.2,
+   "max": 100.0
+  },
+  "gpu_watt": {
+   "media": 117.0,
+   "max": 128.9
+  },
+  "gpu_mhz": {
+   "media": 1849.0,
+   "max": 1905.0
+  },
+  "gpu_memoria_mb": {
+   "media": 4713.9,
+   "max": 5192.0
+  },
+  "cpu_uso": {
+   "media": 9.4,
+   "max": 23.2
+  },
+  "cpu_mhz": {
+   "media": 4250.0,
+   "max": 4280.1
+  },
+  "ram_mb": {
+   "media": 11726.5,
+   "max": 12150.1
+  }
+ }
+}

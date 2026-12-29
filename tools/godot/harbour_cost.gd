@@ -369,7 +369,10 @@ func _find_voices() -> void:
 	):
 		if lamp.get_parent() not in keepers:
 			keepers.append(lamp.get_parent())
-		if lamp.get_parent() is FinishedCorner and not lamp.shadow_enabled:
+		# Known by the corner that made them: by day the lanterns throw no shadow either, and they
+		# went by mistake among the bounced lights (E-285).
+		var corner := lamp.get_parent() as FinishedCorner
+		if corner != null and lamp in corner.get("_lamps"):
 			bounced.append([lamp, &"visible", false])
 			continue
 		local.append([lamp, &"visible", false])
