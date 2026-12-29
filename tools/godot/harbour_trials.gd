@@ -20,6 +20,8 @@ const FAR_SHADOWS := "ombre del sole oltre 90 m"
 const MOVING_FIRE := "ombra del focolare in movimento"
 const FULL_FILTER := "filtro delle ombre pieno"
 const NEAR_REACH := 90.0
+## Places nearer than this (m) are the same one.
+const SAME := 2.0
 
 var _seen: Array[Dictionary] = []
 var _made: Dictionary = {}
@@ -94,16 +96,23 @@ func _find_voices() -> void:
 	_say(FULL_FILTER, [[filter, &"lower", true]])
 
 
-## The dearest points of the routes, and the middle of every lit room.
-func _worst_spots() -> Array[Vector4]:
-	print("HARBOUR|cerco i punti peggiori")
-	var spots := await super()
-	var rooms: Array[Vector4] = []
+## The middle of every lit room too, with the places of an earlier run or with new ones. In a room
+## the eye may come too near to see Wren: it is not a fault of the run.
+func _more_spots(spots: Array[Vector4]) -> Array[Vector4]:
+	var middles: Array[Vector4] = []
 	for room: LitRoom in _level.find_children("*", "LitRoom", false, false):
 		var middle := room.transform * room.inside.get_center()
 		var low := (room.transform * room.inside.position).y
-		rooms.append(Vector4(middle.x, low, middle.z, 0.0))
-	spots.append_array(_standing(rooms))
+		middles.append(Vector4(middle.x, low, middle.z, 0.0))
+	for room_spot in _standing(middles):
+		var there := spots.filter(
+			func(at: Vector4) -> bool: return _place(at).distance_to(_place(room_spot)) < SAME
+		)
+		if there.is_empty():
+			spots.append(room_spot)
+			_rooms.append(room_spot)
+		else:
+			_rooms.append_array(there)
 	return spots
 
 
