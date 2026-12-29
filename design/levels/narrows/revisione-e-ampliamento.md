@@ -12,7 +12,7 @@ Wren completa da sola i 10 percorsi con salti e arrampicate (`test_every_climb_a
 
 Cambi rispetto alla pianta approvata, nati costruendo:
 - **Tetti, tolti (Valerio, 29/12, dopo il video):** in questo scenario non ci si cammina. Con il salto ci si arrivava comunque da veleria, terrazza delle reti, scale e altopiano, anche sopra i parapetti chiusi: otto barriere invisibili (`argini`) fermano Wren e non la telecamera, e `test_nobody_gets_on_a_roof` prova 16 punti. Nel modello finito al loro posto serve qualcosa di visibile: rete stesa, graticcio, muro più alto. Lo stesso passaggio resta aperto nella scena del solo porto (`narrows_porto.tscn`), che qui non si tocca.
-- **Mosse dei tetti a terra:** scavalco e salto sono sulla cengia, la capriola nella caduta di 4 m dalla strada agli orti. Manca una discesa rapida dalla veleria: proposta, la scala accanto al montacarichi.
+- **Mosse dei tetti a terra:** scavalco e salto sono sulla cengia, la capriola nella caduta di 4 m dalla strada agli orti. Discesa rapida dal cortile alla cantina: la scaletta accanto al montacarichi, fatta il 29/12, con la botola che si apre da sotto.
 - **Vedetta:** il suo tetto piano con parapetto resta, perché è un posto di guardia con la sua scala.
 - **Torre, misure riviste (Valerio, 29/12):** tabella qui sotto. **Dal 29/12 niente pioli:** Valerio ha scelto una scala di pietra che gira intorno al fusto (60 gradini, larga 1,15 m, corda e tratto rovinato) e la calce consumata su pietra scura.
 - **Cengia:** masso e varco sono sul percorso obbligato per la cantina. Chi cade in acqua torna sull'ultimo punto asciutto.
@@ -32,7 +32,7 @@ Cambi rispetto alla pianta approvata, nati costruendo:
 
 Le misure della tavola sono lette dall'immagine sulla sagoma dell'uomo (1,75 m). [Prima e dopo](../../../production/qa/evidence/narrows-porto/torre-grigia-prima-dopo-2026-12-29.jpg). La torre finita (`torre_luce.glb`) ha ancora le misure vecchie: nella scena delle zone è nascosta, il modello nuovo è il primo della lista qui sotto. **Torre e percorsi confermati da Valerio il 29/12.**
 
-Restano fuori: interno della veleria, portone (con le saline), scala accanto al montacarichi, reazione dei sacchi ai colpi.
+Restano fuori: interno della veleria, portone (con le saline).
 
 ## Ordine dei modelli finiti
 
@@ -45,7 +45,7 @@ Proposta del 29/12/2026, dopo la conferma del grigio. Prima ciò che sta sul per
 | 3 | Reti, graticci e muri al posto delle otto barriere dei tetti; parapetti mancanti; sbarre alle porte chiuse; scale alte in pietra: **fatte il 29/12**, da misurare sul PC | tavola 2-5 | |
 | 4 | Barca sotto la gru e barca a remi sulle guide | tavola 7 | **Finite il 29/12** |
 | 5 | Orti, rastrelliere, parete dell'altopiano: **fatti il 29/12**, da misurare sul PC | tavola 1 di orti, corderia e vedetta | Appiglio, arrampicata |
-| 6 | Corderia con i sacchi: **fatta il 29/12**, da misurare sul PC. Scala accanto al montacarichi: ancora da fare | grigio approvato il 29/12, tavola 2 per materiali e oggetti | Scala a pioli |
+| 6 | Corderia con i sacchi: **fatta il 29/12**, da misurare sul PC. Scala accanto al montacarichi, sacchi che dondolano e discesa agli scogli: **fatti il 29/12** | grigio approvato il 29/12, tavola 2 per materiali e oggetti | Scala a pioli |
 | 7 | Capanna della vedetta: **fatta il 29/12** con lo sperone di roccia, da misurare sul PC | grigio approvato il 29/12, tavola 2 per materiali e oggetti | nessuna, si sale a piedi |
 
 **Aggiunte al grigio il 29/12**, perché ogni cosa abbia un uso: vasca degli orti ai piedi del muro della strada, riempita da una piccola sorgente della rupe, mucchio d'alghe per concime, tettoia sulla ruota della corderia. Nei modelli finiti il prato dell'altopiano va spianato attorno alle aiuole: oggi le copre.

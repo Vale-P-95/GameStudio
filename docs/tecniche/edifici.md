@@ -217,6 +217,37 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Immagine:** [tavola, grigio e modelli finiti](../../production/qa/evidence/narrows-porto/corderia-vedetta-2026-12-29.jpg)
 - **Errori da non rifare:** la canapa con la trama della corda sembrava una bambola di paglia: le fibre sciolte usano la vena del legno; la legatura di una matassa va attorno ai suoi fianchi, non nel vuoto in mezzo; un ripiano di roccia lasciato piano dal voxel sembra una mensola: va mosso anche in altezza.
 
+### Discesa agli scogli e scaletta del montacarichi: gradini di tre pietre, rupe a terrazze, botola che si apre da sotto
+- **Che cosa fa:** Le tre rampe che dal ciglio della vedetta scendono alla secca, e le tre scale a pioli dietro il montacarichi, dalla cantina al cortile della locanda.
+- **Stato:** nel porto di prova dal 29/12, solo nella scena con le zone nuove (nodi `Discesa`, `DiscesaTerra`, `DiscesaPiante`, `Scaletta`, `ScalettaTerra`).
+- **Dove sta:** [discesa](../../tools/blender/narrows_porto/zone/discesa.py), [scaletta](../../tools/blender/narrows_porto/zone/scaletta.py), botola in `botole` di [revisione](../../tools/blender/narrows_porto/zone/revisione.py) e [zone_gate.gd](../../src/levels/narrows_porto/zone/zone_gate.gd); prove `test_every_new_route_there`, `test_every_new_route_back`, `test_the_ladders_beside_the_hoist_take_her_down_once_the_hatch_is_open`.
+- **Come funziona:** la rupe è un pezzo solo a terrazze, rimagliato e mosso col `rilievo()` della riva; quanto può uscire o rientrare dipende dal posto: al filo dove si cammina, rotta verso il mare, ferma sotto il parapetto che ci poggia. Lo spostamento passa per una tangente iperbolica: tagliato di netto lasciava pareti lisce.
+- **Materiali con un motivo:** rampa alta in lastre di scisto, quella di mezzo scavata nella roccia e consumata al centro, quella bassa in arenaria mangiata dal sale con le alghe in fondo; fune negli anelli dalla parte della rupe, in basso il ferro è marcito e la fune non c'è più; beccucci per l'acqua dei ripiani; copertine cadute e rifatte.
+- **Scaletta:** pioli lisci dove si mettono i piedi, tre cambiati, lanterne accese ai ripiani, nicchia a colpi di piccone. La botola si apre solo da sotto: la scorciatoia si guadagna.
+- **Cantina e pozzo:** `grotta()` scolpisce l'aria (unione di volumi, poi `rilievo()` verso fuori, normali girate) e fa pareti, volta e pavimento in un pezzo solo; la roccia si ritira e non sporge mai, così Wren tocca ancora il grigio. Botti, barca, bitte e casotto restano grigi.
+- **Costo:** discesa 422 mila triangoli da vicino in 11 pezzi più 70 mila di rupe; scaletta 188 mila in 9 pezzi più 47 mila di nicchia, grotta e pilastri; versioni lontane a parte. Nessuna texture nuova. Millisecondi e memoria sul PC non misurati.
+- **Fonte:** nostra; forma del grigio invariata, materiali dalle tavole della secca e della corderia.
+- **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/discesa-scaletta-2026-12-29.jpg)
+- **Errori da non rifare:** E-282 e E-283.
+
+### Corno d'allarme: uno squillo di sintesi con la risposta delle scogliere
+- **Che cosa fa:** Dal tetto della vedetta Wren suona il corno: uno squillo di tre secondi e quattro echi sempre più sordi.
+- **Stato:** nel porto di prova dal 29/12, nodo `Corno`; suono provvisorio, da rivedere nello studio audio.
+- **Dove sta:** [alarm_horn.gd](../../src/levels/narrows_porto/zone/alarm_horn.gd), [sintesi](../../tools/audio/alarm_horn.py); prova `test_the_horn_is_blown_from_the_roof`.
+- **Come funziona:** parziali che si aprono con la forza del fiato, attacco che sale alla nota, aria al bocchino, risonanze sotto i 1500 Hz. Non si risuona finché gli echi non sono finiti.
+- **Costo:** un file mono da 6 secondi, nessun credito.
+- **Fonte:** nostra.
+- **Errori da non rifare:** nessuno finora. Controllato con le misure del segnale, non ancora ascoltato in gioco.
+
+### Sacco che dondola: doppio pendolo smorzato, senza corpo solido
+- **Che cosa fa:** I due sacchi della corderia si piegano al collo e oscillano quando Wren li colpisce o ci passa contro.
+- **Stato:** nel porto di prova dal 29/12, nodi `Sacco0` e `Sacco1`.
+- **Dove sta:** [hanging_sack.gd](../../src/levels/narrows_porto/zone/hanging_sack.gd); prove `test_hanging_sack.gd` e `test_her_sword_swings_the_sack_and_her_shoulder_moves_it`.
+- **Come funziona:** due tratti, corda e sacco, integrati nel passo fisso. Il colpo arriva dal hurtbox come a un nemico: circa 8° un fendente leggero, 23° uno pesante. Chi ci cammina contro lo spinge piano.
+- **Costo:** due pendoli, fermi quando non oscillano; nessuna texture. Millisecondi non misurati.
+- **Fonte:** nostra.
+- **Errori da non rifare:** un corpo solido qui diventa una sporgenza e Wren ci si arrampica sopra.
+
 ### Piante da raccogliere negli orti
 - **Che cosa fa:** quattro piante curative con sagoma e colore diversi, riconoscibili da lontano, da raccogliere o masticare per un effetto a tempo.
 - **Stato:** nel porto di prova dal 29/12, scena con le zone nuove; da approvare sulle immagini.

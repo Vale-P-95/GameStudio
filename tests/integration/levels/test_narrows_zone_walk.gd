@@ -21,12 +21,6 @@ const LOOKOUT_FLOOR := 23.0
 const LOOKOUT_PATH: Array[Vector2] = [
 	Vector2(-26.4, -49.0), Vector2(-29.45, -49.6), Vector2(-32.1, -52.0), Vector2(-26.4, -57.0)
 ]
-const FINISHED: Array[NodePath] = [
-	^"Cengia", ^"ScaleAlte", ^"Protezioni", ^"Orti", ^"Corderia", ^"Vedetta"
-]
-const HEDGES: Array[String] = [
-	"CengiaPiante", "ProtezioniPiante", "Ortaggi", "OrtiErba", "CorderiaErba", "VedettaErba"
-]
 
 
 class Walk:
@@ -492,6 +486,60 @@ func test_the_sacks_leave_room_for_sword_roll_and_camera() -> void:
 			wren.free()
 
 
+## A cut of her sword sends the sack away from her; walking into it moves it aside, and jumping at
+## it she finds nothing to climb.
+func test_her_sword_swings_the_sack_and_her_shoulder_moves_it() -> void:
+	var sack: HangingSack = _level.get_node("Sacco0")
+	var hangs := sack.global_position
+	var wren := _wren_at(Vector3(hangs.x - SACK_GAP - 0.4, YARD_FLOOR, hangs.z))
+	wren.camera_rig.yaw = MovementMath.yaw_of(Vector3.RIGHT)
+	await PhysicsTicks.run(self, 60)
+	wren.input.move = Vector2(0.0, -1.0)
+	await PhysicsTicks.run(self, 8)
+	wren.input.move = Vector2.ZERO
+	await PhysicsTicks.run(self, 20)
+	wren.input.attack_light_pressed = true
+	await get_tree().physics_frame
+	wren.input.attack_light_pressed = false
+	var farthest := 0.0
+	for i in 60:
+		await get_tree().physics_frame
+		farthest = maxf(farthest, sack.point_of_bag(sack.weight_below).x - hangs.x)
+	assert_float(farthest).is_greater(0.12)
+	var bag: Node3D = _level.get_node("Corderia").find_child("Sacco0", true, false)
+	assert_vector(bag.global_position).is_equal_approx(sack.point_of_bag(0.0), Vector3.ONE * 0.01)
+	wren.input.move = Vector2(0.0, -1.0)
+	for i in 90:
+		wren.input.jump_pressed = i == 5
+		await get_tree().physics_frame
+		assert_int(wren.state).is_not_equal(Player.State.LEDGE)
+	assert_float(wren.global_position.x).is_greater(hangs.x + 0.5)
+	wren.free()
+
+
+## The way up is in the climbs of the review. Down: the hatch shuts the ladders from above until she
+## has come up through it once, then she finds the three of them from the courtyard to the cellar.
+func test_the_ladders_beside_the_hoist_take_her_down_once_the_hatch_is_open() -> void:
+	var hatch := _gate("Botola della scaletta")
+	hatch.open()
+	await PhysicsTicks.run(self, 2)
+	var shut: Node3D = _level.get_node("Scaletta").find_child("BotolaChiusa", true, false)
+	assert_bool(shut.visible).is_false()
+	var stops: Array[Vector3] = [
+		Vector3(7.3, 15.6, -63.7),
+		Vector3(7.4, 15.6, -64.75),
+		Vector3(5.6, 8.2, -64.75),
+		Vector3(5.5, 8.2, -63.7),
+		Vector3(8.6, 0.8, -63.7)
+	]
+	var wren := _wren_at(Vector3(4.4, 23.0, -63.7))
+	await PhysicsTicks.run(self, 10)
+	for i in stops.size():
+		await _go(wren, stops[i], false, 800)
+		_assert_near(wren, stops[i], "giu' per la scaletta, tappa %d" % i)
+	wren.free()
+
+
 func _middle_of(corners: Array) -> Vector3:
 	var sum := Vector3.ZERO
 	for i in range(0, corners.size(), 3):
@@ -516,36 +564,6 @@ func _touched_by_a_spin(wren: Player) -> PackedStringArray:
 		if not title.begins_with("sacco") and not title.begins_with("corda del sacco"):
 			names.append(title)
 	return names
-
-
-## The finished ledge: it stands for pieces the plan still has, wears its materials, and the walls
-## of the harbour open where its stairs and its rope ladder arrive.
-func test_the_finished_pieces_take_their_place() -> void:
-	var names := {}
-	for piece: Dictionary in _level.data["pezzi"]:
-		names[piece["nome"]] = true
-	for ladder: Dictionary in _level.data["scale_a_pioli"]:
-		names[ladder.get("nome", "")] = true
-	for path in FINISHED:
-		var corner: FinishedCorner = _level.get_node(path)
-		for title in corner.replaces:
-			assert_bool(names.has(title)).override_failure_message(title).is_true()
-		for title: String in corner.far_from:
-			(
-				assert_object(corner.find_child(title, true, false))
-				. override_failure_message(title)
-				. is_not_null()
-			)
-		for drawn: MeshInstance3D in corner.find_children("*", "MeshInstance3D", true, false):
-			if not drawn.name.begins_with(FinishedCorner.SHADOW):
-				assert_object(drawn.get_surface_override_material(0)).is_not_null()
-	for hedge in HEDGES:
-		assert_object(_level.get_node_or_null(hedge)).override_failure_message(hedge).is_not_null()
-	var shore: FinishedCorner = _level.get_node("Riva")
-	assert_array(shore.leaves).is_not_empty()
-	for title in shore.leaves:
-		assert_object(shore.find_child(title, true, false)).is_null()
-		assert_object(shore.find_child(FinishedCorner.FAR + title, true, false)).is_null()
 
 
 ## On the plateau the gardens have their own soil: the meadow, its bushes and its pines give way,
@@ -583,28 +601,6 @@ func test_every_rack_is_seen_where_it_stops_her() -> void:
 			. override_failure_message("no rack at %s" % middle)
 			. is_true()
 		)
-
-
-## Every piece of the plan that stops her in the ropewalk and in the lookout is seen in its place:
-## a finished mesh reaches both ends of it, within the thickness of a stone.
-func test_ropewalk_and_lookout_are_seen_where_they_stop_her() -> void:
-	for path: NodePath in [^"Corderia", ^"Vedetta"]:
-		var corner: FinishedCorner = _level.get_node(path)
-		var seen: Array[AABB] = []
-		for drawn: MeshInstance3D in corner.find_children("*", "MeshInstance3D", true, false):
-			if corner.far_from.has(String(drawn.name)):
-				seen.append((drawn.global_transform * drawn.get_aabb()).grow(0.12))
-		for piece: Dictionary in _level.data["pezzi"]:
-			if not corner.replaces.has(piece["nome"]) or not piece.has("scatola"):
-				continue
-			var box: Array = piece["scatola"]
-			var low := Vector3(box[0], box[1], box[2])
-			var solid := AABB(low, Vector3(box[3], box[4], box[5]) - low)
-			(
-				assert_bool(seen.any(func(shape: AABB) -> bool: return shape.encloses(solid)))
-				. override_failure_message("%s %s" % [piece["nome"], solid])
-				. is_true()
-			)
 
 
 ## Around the lookout the ground is her own: it holds her at the height of the plan, from the

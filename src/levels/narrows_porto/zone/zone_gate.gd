@@ -14,6 +14,9 @@ const BARS := 6
 
 var is_open := false
 
+var _shut: Array[Node3D] = []
+var _ajar: Array[Node3D] = []
+
 
 ## Raises it from an entry of "cancelli" in the layout, painted with `material`. Call once.
 func build(spec: Dictionary, material: Material) -> void:
@@ -64,7 +67,21 @@ func open() -> void:
 	is_open = true
 	for child in get_children():
 		child.queue_free()
+	for piece in _shut:
+		piece.visible = false
+	for piece in _ajar:
+		piece.visible = true
 	opened.emit()
+
+
+## Finished pieces to show in place of its plain planks: `shut` until it opens, `ajar` from then on.
+func wear(shut: Array[Node3D], ajar: Array[Node3D]) -> void:
+	_shut = shut
+	_ajar = ajar
+	for piece in _ajar:
+		piece.visible = false
+	for planks: MeshInstance3D in find_children("*", "MeshInstance3D", false, false):
+		planks.queue_free()
 
 
 func _draw(size: Vector3, at: Vector3, material: Material) -> void:
