@@ -13,6 +13,7 @@
 ## instant, and counts the points that differ; "controllo" is how many differ with no change at all.
 ## "sabbia con le scorciatoie" is on trial too. "48 orme" is what the prints of a walk cost (a row
 ## far from the eye, seen nowhere), with the sand of the game and with the one on trial.
+## "sagome d'ombra" are on trial as well: the shadow shapes at a coarser level of detail.
 ## In a few views the camera also walks sideways, to count how much each way of drawing flickers.
 ## With `insieme` every view is only measured whole.
 extends "res://tools/godot/harbour_cost.gd"
@@ -27,6 +28,10 @@ const SHORT_TRODDEN := "sabbia con le scorciatoie e 48 orme"
 const SAND_ON_TRIAL := preload("res://tools/godot/sabbia_leggera.gdshader")
 ## Where the made-up prints lie (x, z, m): out of every view, they only cost.
 const AWAY := 10000.0
+const SIMPLER := "sagome d'ombra più semplici"
+const SIMPLEST := "sagome d'ombra molto più semplici"
+## How much earlier the meshes that only throw a shadow go to a coarser level of detail.
+const SHADE_BIAS := {SIMPLER: 0.5, SIMPLEST: 0.2}
 const SURF := "res://assets/art/shaders/harbour_shore.gdshaderinc"
 const SHORT_INCLUDE := "res://tools/godot/harbour_shore_leggero.gdshaderinc"
 ## The shaders that paint the surf of the shore on what stands by the water.
@@ -100,6 +105,7 @@ func _find_voices() -> void:
 		shortened.append([shader, &"code", code])
 	_say(SHORT_SURF, shortened)
 	_say_sand()
+	_say_shades()
 
 
 ## The sand on trial, and what the prints cost with the sand of the game and with that one.
@@ -117,6 +123,23 @@ func _say_sand() -> void:
 	_say(SHORT_SAND, short)
 	_say(TRODDEN, trodden)
 	_say(SHORT_TRODDEN, short + trodden + [box])
+
+
+## The meshes that are never seen and only throw a shadow (rooms, finished corners, heavy plants
+## and rocks), drawn with fewer triangles by the levels of detail they already have.
+func _say_shades() -> void:
+	var shades := _level.find_children("*", "MeshInstance3D", true, false).filter(
+		func(drawn: MeshInstance3D) -> bool:
+			return drawn.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	)
+	if shades.is_empty():
+		_fail("nessuna sagoma d'ombra: la prova non dice niente")
+	print("HARBOUR|SHADES|%d sagome" % shades.size())
+	for title: String in SHADE_BIAS:
+		var changes: Array = []
+		for drawn: MeshInstance3D in shades:
+			changes.append([drawn, &"lod_bias", SHADE_BIAS[title]])
+		_say(title, changes)
 
 
 ## The middle of every lit room too, with the places of an earlier run or with new ones. In a room
@@ -184,7 +207,9 @@ func _compare(light: String, spot: Vector4) -> void:
 ## much it flickers.
 func _walk(name_of: String) -> void:
 	var start := _camera.global_transform
-	for title: String in ["", OVERDRAWN_PINES, SOFTER_DAY, SHORT_SURF, SHORT_SAND]:
+	for title: String in [
+		"", OVERDRAWN_PINES, SOFTER_DAY, SHORT_SURF, SHORT_SAND, SIMPLER, SIMPLEST
+	]:
 		var changes: Array = _voices.get(title, [])
 		var before: Array = []
 		for change: Array in changes:

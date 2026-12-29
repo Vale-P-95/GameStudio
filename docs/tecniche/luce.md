@@ -130,6 +130,18 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** Ombra di un edificio dettagliato affidata a scatole e falde piene che nessuno vede (`Ombra`, solo ombre); pietre, ardesie e lastre non entrano nel passaggio delle ombre.
 - **Esito:** 56 triangoli al posto di circa 350 mila, e il sole basso non filtra fra le pietre. Sul PC, davanti alla loggia al tramonto, da 13,8 a 8,2 ms (insieme alla correzione del sole).
 
+### Sagome d'ombra con meno triangoli
+- **Che cosa fa:** Le forme che non si vedono e fanno solo ombra passano prima a un livello di dettaglio più leggero.
+- **Stato:** in prova
+- **Dove sta:** voci "sagome d'ombra ..." di `tools/godot/harbour_trials.gd` (`lod_bias` 0,5 e 0,2).
+- **Costo:** nessuno in più: i livelli di dettaglio li ha già fatti l'importazione.
+- **Fonte:** adattata. È il `lod_bias` di Godot.
+- **Esito in breve:** da misurare sul PC, con il confronto delle ombre
+- **Problema:** le sagome d'ombra delle stanze hanno da 114.000 a 360.000 triangoli e il sole le ridisegna in più fasce.
+- **Come funziona:** `lod_bias` sotto 1 fa scegliere prima il livello più grossolano; vale solo per chi ha `SHADOWS_ONLY`, quindi niente di visibile cambia forma.
+- **Come si usa:** le voci di `harbour_trials` le confrontano e le cronometrano, anche in movimento.
+- **Limiti:** un muro d'ombra semplificato può lasciar filtrare luce in una stanza o spostare il bordo di un'ombra; lo dirà il confronto.
+
 ### Luce rimbalzata sotto i portici
 - **Che cosa fa:** Due luci deboli imitano il sole che rimbalza dal lastricato sotto la loggia.
 - **Stato:** nel porto di prova. Usata nella loggia.

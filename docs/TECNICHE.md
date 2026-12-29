@@ -321,7 +321,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Acqua e riva](#acqua-e-riva) | 17 | 8 | 5 |
 | [Vento e vita nell'aria](#vento-e-vita-nellaria) | 4 | 4 |  |
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 12 | 8 | 3 |
-| [Luce e ombre](#luce-e-ombre) | 38 | 8 | 20 |
+| [Luce e ombre](#luce-e-ombre) | 39 | 8 | 20 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 6 | 4 |  |
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 32 | 9 | 10 |
 | [Piante](#piante) | 16 | 6 | 3 |
@@ -417,6 +417,7 @@ Schede complete: [tecniche/luce.md](tecniche/luce.md)
 | <a id="luce-dombra-dal-cielo-dipinto"></a>[Luce d'ombra dal cielo dipinto](tecniche/luce.md#luce-dombra-dal-cielo-dipinto) | in gioco | Colora le ombre con l'azzurro del cielo da sopra e il riflesso del suolo da sotto. |
 | <a id="stanze-con-luce-nei-vertici-e-tabelle"></a>[Stanze con luce nei vertici e tabelle](tecniche/luce.md#stanze-con-luce-nei-vertici-e-tabelle) | in gioco | Illumina le stanze con una luce calcolata prima e poche tabelle da regolare. |
 | <a id="ombra-di-un-edificio-affidata-a-forme-piene"></a>[Ombra di un edificio affidata a forme piene](tecniche/luce.md#ombra-di-un-edificio-affidata-a-forme-piene) | nel porto di prova | Forme semplici e invisibili fanno l'ombra al posto di migliaia di pietre. |
+| <a id="sagome-dombra-con-meno-triangoli"></a>[Sagome d'ombra con meno triangoli](tecniche/luce.md#sagome-dombra-con-meno-triangoli) | in prova | Le forme che non si vedono e fanno solo ombra passano prima a un livello di dettaglio più leggero. |
 | <a id="luce-rimbalzata-sotto-i-portici"></a>[Luce rimbalzata sotto i portici](tecniche/luce.md#luce-rimbalzata-sotto-i-portici) | nel porto di prova | Due luci deboli imitano il sole che rimbalza dal lastricato sotto la loggia. |
 | <a id="luce-fredda-dal-cielo-aperto"></a>[Luce fredda dal cielo aperto](tecniche/luce.md#luce-fredda-dal-cielo-aperto) | nel porto di prova | Quando il sole è dietro le case, illumina i fronti con la luce del cielo. |
 | <a id="lanterne-con-lamine-di-corno"></a>[Lanterne con lamine di corno](tecniche/luce.md#lanterne-con-lamine-di-corno) | nel porto di prova | La luce della lanterna esce dalle lamine e fa ombre vere. |
