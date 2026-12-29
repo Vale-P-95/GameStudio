@@ -1,0 +1,109 @@
+[
+ {
+  "nome": "interventi",
+  "titolo": "Occlusion culling, piante basse, pini e ombre meno morbide, QHD",
+  "ramo": "claude/project-thread-dpawcq",
+  "commit": "d881713b1",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_trials.tscn",
+   "--",
+   "{uscita}",
+   "2560x1440",
+   "punti={uscita}/../../giro-uscita/porto/costi.json"
+  ],
+  "minuti": 40,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.3
+ },
+ {
+  "nome": "porto-ora",
+  "titolo": "Porto di oggi, QHD",
+  "ramo": "claude/project-thread-dpawcq",
+  "commit": "d881713b1",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_cost.tscn",
+   "--",
+   "{uscita}",
+   "2560x1440",
+   "insieme",
+   "punti={uscita}/../../giro-uscita/porto/costi.json"
+  ],
+  "minuti": 20,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.3
+ },
+ {
+  "nome": "porto-senza-danni",
+  "titolo": "Porto di oggi senza i danni della PR 932, QHD",
+  "ramo": "claude/project-thread-dpawcq",
+  "commit": "f81826544",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_cost.tscn",
+   "--",
+   "{uscita}",
+   "2560x1440",
+   "insieme",
+   "punti={uscita}/../../giro-uscita/porto/costi.json"
+  ],
+  "minuti": 20,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.3
+ },
+ {
+  "nome": "porto-ora-fhd",
+  "titolo": "Porto di oggi, Full HD",
+  "ramo": "claude/project-thread-dpawcq",
+  "commit": "d881713b1",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_cost.tscn",
+   "--",
+   "{uscita}",
+   "1920x1080",
+   "insieme",
+   "punti={uscita}/../../giro-uscita/porto/costi.json"
+  ],
+  "minuti": 20,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.3
+ }
+]
