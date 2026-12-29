@@ -492,6 +492,37 @@ func test_the_sacks_leave_room_for_sword_roll_and_camera() -> void:
 			wren.free()
 
 
+## A cut of her sword sends the sack away from her; walking into it moves it aside, and jumping at
+## it she finds nothing to climb.
+func test_her_sword_swings_the_sack_and_her_shoulder_moves_it() -> void:
+	var sack: HangingSack = _level.get_node("Sacco0")
+	var hangs := sack.global_position
+	var wren := _wren_at(Vector3(hangs.x - SACK_GAP - 0.4, YARD_FLOOR, hangs.z))
+	wren.camera_rig.yaw = MovementMath.yaw_of(Vector3.RIGHT)
+	await PhysicsTicks.run(self, 60)
+	wren.input.move = Vector2(0.0, -1.0)
+	await PhysicsTicks.run(self, 8)
+	wren.input.move = Vector2.ZERO
+	await PhysicsTicks.run(self, 20)
+	wren.input.attack_light_pressed = true
+	await get_tree().physics_frame
+	wren.input.attack_light_pressed = false
+	var farthest := 0.0
+	for i in 60:
+		await get_tree().physics_frame
+		farthest = maxf(farthest, sack.point_of_bag(sack.weight_below).x - hangs.x)
+	assert_float(farthest).is_greater(0.12)
+	var bag: Node3D = _level.get_node("Corderia").find_child("Sacco0", true, false)
+	assert_vector(bag.global_position).is_equal_approx(sack.point_of_bag(0.0), Vector3.ONE * 0.01)
+	wren.input.move = Vector2(0.0, -1.0)
+	for i in 90:
+		wren.input.jump_pressed = i == 5
+		await get_tree().physics_frame
+		assert_int(wren.state).is_not_equal(Player.State.LEDGE)
+	assert_float(wren.global_position.x).is_greater(hangs.x + 0.5)
+	wren.free()
+
+
 func _middle_of(corners: Array) -> Vector3:
 	var sum := Vector3.ZERO
 	for i in range(0, corners.size(), 3):
@@ -546,6 +577,20 @@ func test_the_finished_pieces_take_their_place() -> void:
 	for title in shore.leaves:
 		assert_object(shore.find_child(title, true, false)).is_null()
 		assert_object(shore.find_child(FinishedCorner.FAR + title, true, false)).is_null()
+
+
+## A mesh with a twin for far away needs the distance where they change places: without it both are
+## drawn on top of each other, and the smooth one shows between the stones as white joints.
+func test_no_mesh_is_drawn_together_with_its_far_twin() -> void:
+	for corner: FinishedCorner in _level.find_children("*", "FinishedCorner", true, false):
+		for far: MeshInstance3D in corner.find_children(
+			FinishedCorner.FAR + "*", "MeshInstance3D", true, false
+		):
+			(
+				assert_float(far.visibility_range_begin)
+				. override_failure_message("%s: %s senza distanza" % [corner.name, far.name])
+				. is_greater(1.0)
+			)
 
 
 ## On the plateau the gardens have their own soil: the meadow, its bushes and its pines give way,

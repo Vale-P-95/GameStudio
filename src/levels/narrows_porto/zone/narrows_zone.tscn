@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://src/levels/narrows_porto/zone/narrows_zone.gd" id="2_zone"]
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/view_ride.tres" id="3_ride"]
 [ext_resource type="Script" path="res://src/levels/narrows_porto/finished_corner.gd" id="4_corner"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/zone/hanging_sack.gd" id="24_sack"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/cengia.glb" id="5_ledge"]
 [ext_resource type="Script" path="res://src/levels/narrows_porto/riva/shore_plants.gd" id="6_plants"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_riva/piante_rupe.glb" id="7_library"]
@@ -105,6 +106,9 @@ far_from = Dictionary[String, float]({
 "ParapettoZona2": 19.0,
 "ParapettoZona20": 20.0,
 "ParapettoZona21": 16.0,
+"ParapettoZona22": 22.0,
+"ParapettoZona23": 20.0,
+"ParapettoZona24": 16.0,
 "ParapettoZona3": 17.0,
 "ParapettoZona4": 16.0,
 "ParapettoZona5": 17.0,
@@ -204,6 +208,8 @@ far_from = Dictionary[String, float]({
 "Cavalletto0": 15.0,
 "Cavalletto1": 15.0,
 "Cavalletto2": 15.0,
+"CordaSacco0": 15.0,
+"CordaSacco1": 15.0,
 "Fune": 18.0,
 "Palco": 17.0,
 "Ruota": 15.0,
@@ -213,6 +219,22 @@ far_from = Dictionary[String, float]({
 "Tettoia": 16.0
 })
 far_shadows = true
+
+[node name="Sacco0" type="Node3D" parent="." node_paths=PackedStringArray("neighbour")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 19.7, -44.85)
+script = ExtResource("24_sack")
+corner = NodePath("../Corderia")
+rope_mesh = &"CordaSacco0"
+bag_mesh = &"Sacco0"
+neighbour = NodePath("../Sacco1")
+
+[node name="Sacco1" type="Node3D" parent="." node_paths=PackedStringArray("neighbour")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 19.7, -46.15)
+script = ExtResource("24_sack")
+corner = NodePath("../Corderia")
+rope_mesh = &"CordaSacco1"
+bag_mesh = &"Sacco1"
+neighbour = NodePath("../Sacco0")
 
 [node name="CorderiaTerra" type="Node3D" parent="."]
 script = ExtResource("13_shore")

@@ -10,6 +10,9 @@ const ZONES := "res://src/levels/narrows_porto/data/zone_grigio.json"
 ## Only bodies stop there: neither the camera nor her hands on a ledge ask this layer.
 const BODY_LAYER := 1 << 2
 
+## What of the plan the sacks that swing stand for.
+const SACKS: Array[String] = ["sacco da colpire", "corda del sacco"]
+
 const LANTERN_COLOR := Color(1.0, 0.72, 0.42)
 const LANTERN_REACH := 11.0
 
@@ -29,6 +32,7 @@ var _rides := false
 func _ready() -> void:
 	data = JSON.parse_string(FileAccess.get_file_as_string(ZONES))
 	_build()
+	_hang_sacks()
 	_fill_sea()
 	_light()
 	for spec: Dictionary in data["trasporti"]:
@@ -69,6 +73,18 @@ func _physics_process(delta: float) -> void:
 	if rides != _rides:
 		_rides = rides
 		player.camera_rig.use_view(ride_view if rides else view)
+
+
+## The sacks of the plan stand still: the ones that swing take their place, body and all.
+func _hang_sacks() -> void:
+	var sacks := find_children("*", "HangingSack", false, false)
+	if sacks.is_empty():
+		return
+	for shape in $Collisions.get_children():
+		if SACKS.any(func(title: String) -> bool: return shape.name.begins_with(title)):
+			shape.free()
+	for sack: HangingSack in sacks:
+		sack.hang(sack.get_node(sack.corner))
 
 
 ## The cellar has no daylight past its mouth: lanterns lead from there to the hoist.
