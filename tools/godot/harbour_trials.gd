@@ -15,6 +15,8 @@
 ## far from the eye, seen nowhere), with the sand of the game and with the one on trial.
 ## "sagome d'ombra" are on trial as well: the shadow shapes at a coarser level of detail.
 ## "bagnato solo dove serve" is on trial too.
+## The game as it is is measured before and after every voice (rows of costi.json, with the heat and
+## the clock of the card): a voice is to be set beside the two rows next to it.
 ## In a few views the camera also walks sideways, to count how much each way of drawing flickers.
 ## With `insieme` every view is only measured whole.
 extends "res://tools/godot/harbour_cost.gd"
@@ -144,6 +146,17 @@ func _say_shades() -> void:
 		for drawn: MeshInstance3D in shades:
 			changes.append([drawn, &"lod_bias", SHADE_BIAS[title]])
 		_say(title, changes)
+
+
+## The game as it is before every voice, and once more at the end: each trial has its "before" and
+## its "after" at a few seconds, so a card that heats and slows down weighs on both alike.
+func _round(light: String, spot: Vector4) -> void:
+	if not _sees_wren() and not spot in _rooms:
+		_fail("Wren non è nell'immagine in %s" % spot_name(spot))
+	for title in _voices:
+		await _measure(light, spot, WHOLE)
+		await _without(light, spot, title)
+	await _measure(light, spot, WHOLE)
 
 
 ## The middle of every lit room too, with the places of an earlier run or with new ones. In a room

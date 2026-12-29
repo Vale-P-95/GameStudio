@@ -382,6 +382,14 @@
 /assets/art/environments/library3d/boulder_mossy.json
 /assets/art/environments/library3d/bronze_riveted.json
 /assets/art/environments/library3d/canvas_patched.json
+/assets/art/environments/library3d/canvas_patched_albedo_height.webp
+/assets/art/environments/library3d/canvas_patched_albedo_height.webp.import
+/assets/art/environments/library3d/canvas_patched_normal_rough.webp
+/assets/art/environments/library3d/canvas_patched_normal_rough.webp.import
+/assets/art/environments/library3d/canvas_patched_shade_high.webp
+/assets/art/environments/library3d/canvas_patched_shade_high.webp.import
+/assets/art/environments/library3d/canvas_patched_shade_low.webp
+/assets/art/environments/library3d/canvas_patched_shade_low.webp.import
 /assets/art/environments/library3d/carved_frieze.json
 /assets/art/environments/library3d/carved_painted_panel.json
 /assets/art/environments/library3d/cedar_cleft_rock.json
