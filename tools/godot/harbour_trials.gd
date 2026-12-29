@@ -4,50 +4,48 @@
 ##
 ##   godot --path . --disable-vsync res://tools/godot/harbour_trials.tscn -- <folder> [WxH]
 ##   [punti=costi.json]
-## In costi.md the row "tutto acceso" is the game as it is. In the other rows "Risparmio ms" is what
-## the change saves; in "senza occlusion culling" and "ombre intere delle piante basse" read its
-## sign turned (a negative number is what the game saves). The voices of harbour_cost (shadows of
-## the sun, of the open sky and of the lamps, the sea...) are measured by harbour_cost itself.
-## "ombre dei pini" and "bordi sfumati dei pini" only say where their cost lies: both change the
-## picture. In "pini che colorano anche il nascosto" read the sign turned, as above.
+## In costi.md the row "tutto acceso" is the game as it is. "pini che colorano anche il nascosto"
+## and "ombre di giorno morbide come prima" put back what was there: read "Risparmio ms" with the
+## sign turned (a negative number is what the game saves). "torre" is what the tower costs.
 ## For each view it writes the picture of each change beside the one without it, of the very same
 ## instant, and counts the points that differ; "controllo" is how many differ with no change at all.
-## Look at them before believing a saving. With `insieme` every view is only measured whole.
+## In a few views the camera also walks sideways, to count how much each way of drawing flickers.
+## With `insieme` every view is only measured whole.
 extends "res://tools/godot/harbour_cost.gd"
 
-const CULLING := "occlusion culling"
-const FULL_PLANT_SHADOWS := "ombre intere delle piante basse"
-const PINE_SHADOWS := "ombre dei pini"
-const SOFT_PINES := "bordi sfumati dei pini"
-const HARDER := "ombre un po' meno morbide"
 const OVERDRAWN_PINES := "pini che colorano anche il nascosto"
+const SOFTER_DAY := "ombre di giorno morbide come prima"
+const TOWER := "torre"
 const PINE_MATERIAL := "foglie_alte"
-const LOW_LEAVES := "res://assets/art/environments/narrows_riva/foglie_porto.gdshader"
+## The view of the tower, as in the table of places.
+const TOWER_SPOT := Vector4(2.6, 3.6, -7.0, deg_to_rad(149.0))
+## The camera walks in the first views of the measure (the pines) and in that of the tower.
+const WALKED_VIEWS := 2
+const STEPS := 9
+const STEP := 0.04
 ## Places nearer than this (m) are the same one.
 const SAME := 2.0
 
 var _seen: Array[Dictionary] = []
 var _made: Dictionary = {}
+var _walked: Array[Dictionary] = []
+var _seen_views: Array[String] = []
 
 
-## The filter of the shadows is not a property of anything: this makes it one. `lower` takes one
-## step of softness away from what the game asks by day or at dusk.
+## The filter of the shadows is not a property of anything: this makes it one. `softer` gives the
+## day back the softest shadows it had; at dusk nothing changes.
 class Filter:
 	var level: Node
-	var lower := false:
+	var softer := false:
 		set(value):
-			lower = value
+			softer = value
 			if not value:
 				level.call(&"_filter_shadows")
 				return
-			var dusk: bool = level.get_node("OpenSky").visible
-			RenderingServer.directional_soft_shadow_filter_set_quality(
-				(
-					RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
-					if dusk
-					else RenderingServer.SHADOW_QUALITY_SOFT_HIGH
+			if not level.get_node("OpenSky").visible:
+				RenderingServer.directional_soft_shadow_filter_set_quality(
+					RenderingServer.SHADOW_QUALITY_SOFT_ULTRA
 				)
-			)
 
 
 func _open_level() -> void:
@@ -65,34 +63,16 @@ func _open_level() -> void:
 
 
 func _find_voices() -> void:
-	_say(CULLING, [[get_viewport(), &"use_occlusion_culling", false]])
-	var plants: ShorePlants = _level.get_node("HarbourShore/Plants")
-	_say(FULL_PLANT_SHADOWS, [[plants, &"lightened", false]])
-	_say_pines()
-	var filter := Filter.new()
-	filter.level = _level
-	_say(HARDER, [[filter, &"lower", true]])
-
-
-## Where the cost of the pines lies: their shadows, or their leaves against the sky.
-func _say_pines() -> void:
-	var shadows: Array = []
-	for drawn: MeshInstance3D in _level.get_node("HarbourShore/Pines").find_children(
-		"*", "MeshInstance3D", true, false
-	):
-		if drawn.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:
-			shadows.append([drawn, &"visible", false])
-		else:
-			shadows.append([drawn, &"cast_shadow", GeometryInstance3D.SHADOW_CASTING_SETTING_OFF])
-	_say(PINE_SHADOWS, shadows)
 	var leaves := load(TideCorner.MATERIALS % PINE_MATERIAL) as ShaderMaterial
-	_say(SOFT_PINES, [[leaves, &"shader", load(LOW_LEAVES)]])
-	# The pines as they were, to read the saving and compare the two pictures.
 	var before := Shader.new()
 	before.code = leaves.shader.code.replace("depth_draw_opaque", "depth_draw_always")
 	if before.code == leaves.shader.code:
 		_fail("il materiale dei pini non è quello che la prova si aspetta")
 	_say(OVERDRAWN_PINES, [[leaves, &"shader", before]])
+	var filter := Filter.new()
+	filter.level = _level
+	_say(SOFTER_DAY, [[filter, &"softer", true]])
+	_say(TOWER, [[_level.get_node("Torre"), &"visible", false]])
 
 
 ## The middle of every lit room too, with the places of an earlier run or with new ones. In a room
@@ -112,6 +92,7 @@ func _more_spots(spots: Array[Vector4]) -> Array[Vector4]:
 			_rooms.append(room_spot)
 		else:
 			_rooms.append_array(there)
+	spots.append_array(_standing([TOWER_SPOT]))
 	return spots
 
 
@@ -142,10 +123,44 @@ func _compare(light: String, spot: Vector4) -> void:
 	var again := _different(as_it_is, await _picture())
 	_seen.append({"vista": name_of, "voce": "controllo", "punti_diversi": again})
 	print("HARBOUR|IMAGE|%s|controllo|%d punti diversi" % [name_of, again])
+	if not _seen_views.has(spot_name(spot)):
+		_seen_views.append(spot_name(spot))
+	var tower := Vector2(spot.x, spot.z).distance_to(Vector2(TOWER_SPOT.x, TOWER_SPOT.z)) < SAME
+	if _seen_views.find(spot_name(spot)) < WALKED_VIEWS or tower:
+		await _walk(name_of)
+	_found["moto"] = _walked
 	_found["occlusori"] = _made
 	_found["immagini"] = _seen
 	Engine.time_scale = pace
 	get_tree().paused = false
+
+
+## The camera walks sideways a few steps, with the game as it is and then with each of the two ways
+## it had before: how many points jump from one step to the next is how much it flickers.
+func _walk(name_of: String) -> void:
+	var start := _camera.global_transform
+	for title: String in ["", OVERDRAWN_PINES, SOFTER_DAY]:
+		var changes: Array = _voices.get(title, [])
+		var before: Array = []
+		for change: Array in changes:
+			before.append(change[0].get(change[1]))
+			change[0].set(change[1], change[2])
+		var last: Image = null
+		var jumps := 0
+		for step in STEPS:
+			_camera.global_transform = start.translated(start.basis.x * step * STEP)
+			var picture := await _picture()
+			if last != null:
+				jumps += _different(last, picture, 32)
+			last = picture
+		for i in changes.size():
+			changes[i][0].set(changes[i][1], before[i])
+		var how := "com'è" if title.is_empty() else title
+		@warning_ignore("integer_division")
+		var each := jumps / (STEPS - 1)
+		_walked.append({"vista": name_of, "voce": how, "salti": each})
+		print("HARBOUR|MOTO|%s|%s|%d salti a passo" % [name_of, how, each])
+	_camera.global_transform = start
 
 
 ## The picture now, after the shadows of the sun have been fitted to what they reach.

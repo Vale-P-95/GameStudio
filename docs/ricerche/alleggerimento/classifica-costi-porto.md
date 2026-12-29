@@ -138,7 +138,7 @@ Porto di `d881713b1` (con barche e spigoli rotti, senza la torre nuova della PR 
 | Ombre leggere delle piante basse (guadagno) | 0-0,4 ms | 0-0,9 ms | Poco, da tenere |
 | Ombre dei pini (costo) | 0-0,4 ms | 0-0,3 ms | Non è lì il costo |
 | Bordi sfumati dei pini (costo) | 5,7-8,2 ms in due viste, circa 0 altrove | 6,9-9,6 ms in due viste | Il bersaglio: serve un modo più leggero che dia la stessa immagine |
-| Ombre un po' meno morbide (guadagno) | 1,5-4,0 ms | 0,2-4,7 ms | Decide Valerio |
+| Ombre un po' meno morbide (guadagno) | 1,5-4,0 ms | 0,2-4,7 ms | Scelte da Valerio solo di giorno, nel gioco dal 29/12 |
 
 I danni della PR 932 non hanno un costo misurabile (entro 0,3 ms, in più e in meno). Differenze sotto 0,3 ms non sono affidabili. Al tramonto i triangoli non coincidono fra il giro degli interventi e il porto di oggi: confrontare le voci solo dentro lo stesso giro. Il materiale delle tele non si è caricato (manca `canvas_patched_normal_rough.webp` nella copia parziale, da aggiungere a `tools/misure/percorsi.txt`): il loro costo non è contato.
 

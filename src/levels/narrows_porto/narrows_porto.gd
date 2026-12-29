@@ -208,14 +208,14 @@ func apply_quality(high: bool) -> void:
 	_filter_shadows()
 
 
-## At dusk two lights pay for the samples, and one step less is not seen: the sun is behind the
-## houses, and the open sky has wide shadows with no edge.
+## One step below the softest by day, where it is hardly seen and saves 1,5-4 ms (chosen by Valerio,
+## 29/12: by day only). With a low sun it was already so; by night the softest stay.
 func _filter_shadows() -> void:
 	var quality := RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
-	if _high_quality and _open_sky.visible:
+	if _high_quality:
 		quality = RenderingServer.SHADOW_QUALITY_SOFT_HIGH
-	elif _high_quality:
-		quality = RenderingServer.SHADOW_QUALITY_SOFT_ULTRA
+		if not _open_sky.visible and not DayNightCycle.is_day(_clock.time_of_day):
+			quality = RenderingServer.SHADOW_QUALITY_SOFT_ULTRA
 	RenderingServer.directional_soft_shadow_filter_set_quality(quality)
 
 
