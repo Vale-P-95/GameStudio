@@ -36,6 +36,16 @@ func test_cliff_and_rocks_have_all_their_levels() -> void:
 				assert_array(names).contains([found.left(-1) + str(level)])
 
 
+func test_the_leaves_of_the_cliff_come_cut_from_the_import() -> void:
+	var path := "res://assets/art/environments/narrows_riva/piante_rupe.glb"
+	var built: Node = auto_free((load(path) as PackedScene).instantiate())
+	var cut := 0
+	for found: MeshInstance3D in built.find_children("*", "MeshInstance3D", true, false):
+		if found.mesh.has_meta(ShorePlants.LeafTrim.DRAWN):
+			cut += 1
+	assert_int(cut).is_greater(0)
+
+
 func test_no_gap_between_levels() -> void:
 	var until: PackedFloat32Array = [6.0, 18.0, 70.0]
 	for level in ShorePlants.LEVELS - 1:

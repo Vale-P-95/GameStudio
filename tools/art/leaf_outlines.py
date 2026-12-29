@@ -2,7 +2,7 @@
 """Il contorno stretto di ogni pezzo del foglio delle foglie del porto, per ritagliare le carte.
 
     python3 tools/art/leaf_outlines.py assets/art/environments/narrows_riva/foglie_porto_colore.webp \\
-        tools/godot/leaf_trim_outlines.json
+        src/levels/narrows_porto/riva/leaf_outlines.json
 
 Ogni contorno ha pochi vertici (4, 5, 6 o 8), sta dentro il riquadro del pezzo e contiene tutto quello che
 lo shader disegna, anche nelle copie ridotte che si usano da lontano: l'immagine resta la stessa e si

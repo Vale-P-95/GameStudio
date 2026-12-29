@@ -1,6 +1,6 @@
 extends GdUnitTestSuite
 
-const LeafTrim := preload("res://tools/godot/leaf_trim.gd")
+const LeafTrim := preload("res://src/levels/narrows_porto/riva/leaf_trim.gd")
 const LEAVES := "res://assets/art/environments/narrows_riva/foglie_rupe.tres"
 ## The box of ginestrone_a on the sheet.
 const BOX := Rect2(256.0 / 2048.0, 0.5, 384.0 / 2048.0, 640.0 / 2048.0)

@@ -1,13 +1,15 @@
 ## Cuts the cards of the leaves on the shape drawn on them: the empty corners of a card are paid
 ## for as much as its leaf, and more so where cards lie one behind the other. The picture stays.
-## The outlines (leaf_trim_outlines.json) hold everything the leaf shader draws, down to its small
+## The outlines (leaf_outlines.json) hold everything the leaf shader draws, down to its small
 ## copies for far away; tools/art/leaf_outlines.py makes them.
 extends RefCounted
 
-const OUTLINES := "res://tools/godot/leaf_trim_outlines.json"
+const OUTLINES := "res://src/levels/narrows_porto/riva/leaf_outlines.json"
 const SHEET := 2048.0
+## Meta of a mesh whose leaves were cut by leaf_import.gd: its triangles before the cut.
+const DRAWN := &"triangles_drawn"
 ## Materials of the plants that wear the sheet of the leaves.
-const LEAVES: Array[String] = ["foglie_alte.tres", "foglie_rupe.tres"]
+const LEAVES: Array[String] = ["foglie_alte", "foglie_rupe"]
 ## Corners of the outline of each piece: as few as cut enough. A card has four.
 const CORNERS := {
 	"ginestrone_a": 4,
@@ -61,6 +63,10 @@ static func trim(mesh: ArrayMesh) -> ArrayMesh:
 		var pressed := mesh.surface_get_format(i) & Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES
 		made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], levels, pressed)
 		made.surface_set_material(i, mesh.surface_get_material(i))
+		made.surface_set_name(i, mesh.surface_get_name(i))
+	made.resource_name = mesh.resource_name
+	# The trunks throw their shadow with it; the leaves, cut out by their shader, do not use it.
+	made.shadow_mesh = mesh.shadow_mesh
 	return made
 
 
@@ -93,7 +99,13 @@ static func _at(corners: PackedVector2Array, weights: Vector3) -> Vector2:
 
 static func _wears_leaves(mesh: ArrayMesh, i: int) -> bool:
 	var material := mesh.surface_get_material(i)
-	return material != null and material.resource_path.get_file() in LEAVES
+	if material == null:
+		return false
+	# Fresh from the importer it has only a name; dressed by ShorePlants, only a file.
+	return (
+		material.resource_name in LEAVES
+		or material.resource_path.get_file().get_basename() in LEAVES
+	)
 
 
 ## The far levels of a surface: from which length of an edge on, and the corners of each.
