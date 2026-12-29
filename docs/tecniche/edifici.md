@@ -166,7 +166,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 ### Cengia di roccia sul filo del grigio
 - **Che cosa fa:** Una strada bassa di roccia viva sotto un muro di terrazza: masso caduto, tratto crollato da saltare, scala di pietra, scala di corda, anelli e cime.
 - **Stato:** nel porto di prova dal 29/12, solo nella scena con le zone nuove (`narrows_zone.tscn`, nodi `Cengia` e `CengiaPiante`).
-- **Dove sta:** [script](../../tools/blender/narrows_porto/zone/cengia.py): `cengia.py USCITA.glb PIANTE.tres`; prova `test_the_finished_ledge_takes_its_place` e i percorsi "Lungo la cengia", "Ritorno per la cengia", "Su per la scala di corda". Da rilanciare dopo `zone.py`.
+- **Dove sta:** [script](../../tools/blender/narrows_porto/zone/cengia.py): `cengia.py USCITA.glb PIANTE.tres`; prova `test_the_finished_pieces_take_their_place` e i percorsi "Lungo la cengia", "Ritorno per la cengia", "Su per la scala di corda". Da rilanciare dopo `zone.py`.
 - **Come funziona:** il volume grigio si rimaglia a 8,5 cm e si scolpisce con gli stessi strati della rupe (`rupe_strati.py`, calcolati dal posto nel mondo): roccia nuova e vecchia continuano l'una nell'altra. Dove Wren mette i piedi la superficie scende al massimo di qualche centimetro dal filo delle collisioni, che restano quelle del grigio; sott'acqua la roccia è libera di sporgere e rientrare.
 - **La funzione decide la forma:** il masso viene dalla nicchia che si vede sopra di lui, con i bordi sui piani degli strati; ha gli strati storti perché è caduto. I doccioni scolano la terrazza e lasciano la striscia scura sul muro. La roccia si abbassa dietro la scala di corda, così i pioli si leggono sulle pietre chiare. Accanto al varco la rupe scende dritta (`posa_porto.py`, gruppo veleria): prima aveva un gradino basso che sembrava una strada.
 - **Parapetti con un varco:** `leaves` in `FinishedCorner` toglie da un modello già fatto i pezzi che un altro sostituisce. I due parapetti finiti chiudevano la scala e la scala di corda.
@@ -174,3 +174,17 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** nostra; tavole 7 e 8, tavola di dettaglio della cantina.
 - **Immagine:** [cengia finita](../../production/qa/evidence/narrows-porto/cengia-2026-12-29.jpg)
 - **Errori da non rifare:** una nicchia fatta con un ovale sembrava un uovo; un anello su una pietra quadrata applicata sembrava incollato, ora la roccia ha una faccia piana dove si inchioda la piastra; con `replaces` sparisce tutto il pezzo grigio, quindi anche il pavimento sopra: va rifatto insieme al muro.
+
+### Protezioni che si vedono al posto delle barriere invisibili
+- **Che cosa fa:** Reti ad asciugare, vele, graticci, sbarre e una siepe dove Wren non può passare, così il limite ha una ragione che si legge.
+- **Stato:** nel porto di prova dal 29/12, solo nella scena con le zone nuove (nodi `Protezioni`, `ProtezioniPiante`, `ScaleAlte`).
+- **Dove sta:** [protezioni](../../tools/blender/narrows_porto/zone/protezioni.py): `protezioni.py USCITA.glb PIANTE.tres`; [scale alte](../../tools/blender/narrows_porto/zone/scale_alte.py): `scale_alte.py USCITA.glb`. Le barriere (`argini`) stanno in `zone/revisione.py`; prove `test_nobody_gets_on_a_roof` e `test_the_finished_pieces_take_their_place`. Da rilanciare dopo `zone.py`.
+- **Come funziona:** la collisione resta la barriera del grigio, il modello le dà un motivo: la veleria stende vele e reti da rattoppare, i pescatori le reti al vento, i graticci riparano la scala, il ginestrone chiude il ciglio alle pecore. Il muro accanto alla casa 3 sale oltre la gronda anche nel grigio. I pali stanno nello spessore del parapetto, quindi nessuno ci cammina contro.
+- **Rete da pesca:** tenuta su in punti a distanze diverse, ricade a festoni; vicino ai legacci le maglie si stringono e scendono a colonna, in basso si ammucchia sul muro.
+- **Vela:** i due lembi fanno le stesse pieghe nello stesso verso, altrimenti si attraversano; toppe e ferzi seguono la stessa superficie.
+- **Graticcio:** verghe che passano davanti e dietro ai paletti, un pannello per gradone.
+- **Scale alte:** usano i gradini di `scala_porta.py`, che accetta altre misure cambiandone le variabili (`prepara`).
+- **Costo:** protezioni 762 mila triangoli da vicino in 29 pezzi e 92 mila da lontano, 45 MB; scale alte 173 mila e 40 mila, 11 MB. Nessuna texture nuova. Millisecondi e memoria video da misurare sul PC.
+- **Fonte:** nostra; tavole 2-5 e 4.
+- **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/protezioni-2026-12-29.jpg)
+- **Errori da non rifare:** la prima rete, tesa e a maglie uguali, sembrava una recinzione metallica moderna; dopo la riva nuova il gioco non disegnava più i parapetti grigi delle zone, che però fermavano ancora Wren.
