@@ -30,9 +30,27 @@ Cambi rispetto alla pianta approvata, nati costruendo:
 | Altezza sotto il tetto | 2,0 m | 3,3 m | circa 2,4 m | La telecamera sta a 3-3,2 m da Wren |
 | Pioli | 8,4 m | 11,9 m | non ci sono | circa 7 s di salita |
 
-Le misure della tavola sono lette dall'immagine sulla sagoma dell'uomo (1,75 m). [Prima e dopo](../../../production/qa/evidence/narrows-porto/torre-grigia-prima-dopo-2026-12-29.jpg). La torre finita (`torre_luce.glb`) ha ancora le misure vecchie: nella scena delle zone è nascosta, il modello nuovo si fa dopo il sì di Valerio.
+Le misure della tavola sono lette dall'immagine sulla sagoma dell'uomo (1,75 m). [Prima e dopo](../../../production/qa/evidence/narrows-porto/torre-grigia-prima-dopo-2026-12-29.jpg). La torre finita (`torre_luce.glb`) ha ancora le misure vecchie: nella scena delle zone è nascosta, il modello nuovo è il primo della lista qui sotto. **Torre e percorsi confermati da Valerio il 29/12.**
 
 Restano fuori: interno della veleria, portone (con le saline), scala accanto al montacarichi, reazione dei sacchi ai colpi.
+
+## Ordine dei modelli finiti
+
+Proposta del 29/12/2026, dopo la conferma del grigio. Prima ciò che sta sul percorso obbligato o ha già una tavola approvata.
+
+| Passo | Cosa | Tavola | Mossa di Wren che serve |
+| --- | --- | --- | --- |
+| 1 | Torre nuova con pioli, ripiano e galleria | tavola 1, c'è; pioli e mensole sono aggiunte | Scala a pioli |
+| 2 | Cengia: masso, varco, scala di corda, anelli d'ormeggio | tavole 7 e 8, per roccia e attrezzi | Scavalco, scala, arrampicata |
+| 3 | Reti, graticci e muri al posto delle otto barriere dei tetti; parapetti mancanti; sbarre alle porte chiuse | tavola 2-5 | |
+| 4 | Barca sotto la gru e barca a remi sulle guide | tavola 7 | |
+| 5 | Orti, rastrelliere, parete dell'altopiano | manca | Appiglio, arrampicata |
+| 6 | Corderia con i sacchi, scala accanto al montacarichi | manca | Scala a pioli |
+| 7 | Capanna della vedetta | manca | Scala a pioli |
+
+Per i passi 5-7 serve una sola tavola con più viste: brief e crediti si mostrano a Valerio prima di generare. Ogni passo si misura sul PC in ms e memoria video prima del successivo.
+
+**Animazioni:** le quattro mosse sono in coda nel lavoro su Wren, dopo colpo pesante, Wren fermo e i due salti. Ordine consigliato per la mappa: scavalco, scala a pioli (la più usata: torre, vedetta, cengia, cantina, relitto), appiglio, arrampicata. Fino ad allora valgono quelle del vecchio Wren.
 
 ## Zone vuote
 
