@@ -1,6 +1,6 @@
 # Porto di The Narrows: revisione della mappa e ampliamento a passi
 
-Proposta del 29/12/2026, **in attesa del sì di Valerio**: niente è modellato. Pagina con le piante: https://claude.ai/artifact/RUrSFEv6ThrDKew5XgJ5YD. Base: D-079 e [costruire-le-zone.md](costruire-le-zone.md). Fonti: [ricerca](../../../docs/ricerche/revisione-mappa-porto/README.md).
+Proposta del 29/12/2026. **Valerio ha scelto il 29/12 di partire dalla revisione in grigio** (passo 0); molo, saline e ciglio si decidono dopo averla provata. Pagina con le piante: https://claude.ai/artifact/RUrSFEv6ThrDKew5XgJ5YD. Base: D-079 e [costruire-le-zone.md](costruire-le-zone.md). Fonti: [ricerca](../../../docs/ricerche/revisione-mappa-porto/README.md).
 
 Misure prese dal modello grigio del 28/12 (`zone_grigio.json`, `porto_grigio.json`). Coordinate di gioco: x verso est, z verso sud, y in alto. Percorsi non provati camminando, millisecondi non misurati.
 
