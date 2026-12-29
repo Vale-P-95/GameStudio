@@ -10,7 +10,6 @@ import argparse
 import json
 import math
 import sys
-from itertools import pairwise
 from pathlib import Path
 
 import bpy
@@ -34,6 +33,7 @@ sys.path[:0] = [str(QUI), str(PEZZI)]
 
 import pezzi_veri as P
 
+from crepe import distanza, spacca
 from rompi import consuma_gradino, scheggia
 
 # che cosa si rompe e perché: (x, y, z) del centro, raggi
@@ -51,6 +51,7 @@ CREPE = [  # casa che ha ceduto dal lato del mare: dal davanzale in giù e dall'
 SCROSTI = [  # intonaco caduto: (x, z, raggio x, raggio z)
     (0.40, 1.80, 0.46, 0.34), (2.15, 1.55, 0.30, 0.19), (3.75, 2.55, 0.26, 0.55), (1.85, 3.14, 0.48, 0.16), (3.55, 1.62, 0.26, 0.28),
 ]
+FONDO = -0.93  # il fondale al piede del muro di banchina
 ARDESIE = [((3.55, -0.12, 3.35), 0.34), ((3.85, 0.20, 3.55), 0.22), ((0.9, 0.55, 3.75), 0.20)]  # vento di mare
 
 BLOCCO = P.blocco
@@ -64,30 +65,12 @@ def in_vista(w, centro, raggi):
 
 
 def distanza_crepa(x, z):
-    """Distanza dalla crepa più vicina, verso (da che lato) e larghezza in quel punto."""
-    d = np.full(len(x), 9.0)
-    lato = np.ones(len(x))
-    largo = np.zeros(len(x))
-    q = np.stack([x, z], 1)
-    for linea in CREPE:
-        punti = np.array(linea)
-        for k, (a, b) in enumerate(pairwise(punti)):
-            t = np.clip((q - a) @ (b - a) / ((b - a) @ (b - a)), 0, 1)
-            v = q - (a + t[:, None] * (b - a))
-            dd = np.linalg.norm(v, axis=1)
-            meglio = dd < d
-            d = np.where(meglio, dd, d)
-            croce = (b - a)[0] * v[:, 1] - (b - a)[1] * v[:, 0]
-            lato = np.where(meglio, np.sign(croce) + (croce == 0), lato)
-            lungo = 1 - (k + t) / (len(punti) - 1)  # si apre dove nasce, si chiude in punta
-            largo = np.where(meglio, 0.008 + 0.022 * np.sin(np.pi * (0.15 + 0.8 * (1 - lungo))), largo)
-    d += 0.007 * np.sin(x * 57 + z * 31) * np.sin(z * 43)
-    return np.clip(d, 0, None), lato, largo
+    return distanza(CREPE, x, z)
 
 
 def crepa(q):
     """Apre la crepa nei punti di una faccia rivolta a -y: ritorna i punti e quanto scurirli."""
-    d, lato, largo = distanza_crepa(q[:, 0], q[:, 2])
+    d, lato, largo, _ = distanza_crepa(q[:, 0], q[:, 2])
     davanti = q[:, 1] < 0.09
     dentro = np.where(davanti, np.clip(1 - d / (largo + 1e-9), 0, 1) * (largo > 0), 0)
     q = q.copy()
@@ -124,19 +107,17 @@ def blocco(can, materiale, misure, posa, tondo=0.02, passo=0.16, *altri, **kw):
                "ciglio": [(0, (0, 1)), (1, (1, 0)), (1, (1, 1)), (2, (0, 0))]}.get(ZONA, [(0, (0, 0)), (0, (0, 1)), (2, (0, 0)), (2, (1, 0))])
     davanti = {"spigolo": ((1, 0), (0, 0)), "selciato": ((2, 0), (1, 0))}.get(ZONA, ((1, 0), (2, 0)))
     punti = porta(np.stack(np.meshgrid(*[np.linspace(0, v, 9) for v in m], indexing="ij"), -1).reshape(-1, 3))
-    spaccata = ZONA in ("casa", "spigolo") and vicino_crepa(punti)
+    cade = any(in_vista(w, np.array(c), np.array(r)) for c, r, _ in TOLTE)
+    spaccata = ZONA in ("casa", "spigolo") and not cade and vicino_crepa(punti)
     rompe = caso.random() < min(1.0, forza * 1.5)
     if spaccata:
-        passo = 0.035
+        passo = 0.028
     entrato = []
 
     def nuova(p, porta=porta):
         q = scheggia(p, m, np.random.default_rng(seme + 1), forza, spigoli, 0.095 if forza >= 0.9 else 0.065, davanti=davanti) if rompe else p
         ombra = 1 - 0.22 * np.clip(np.linalg.norm(q - p, axis=1) / 0.03, 0, 1)
         q = porta(q)
-        if spaccata:
-            q, buio = crepa(q)
-            ombra = ombra * buio
         entrato.append(ombra)
         return q
 
@@ -150,7 +131,12 @@ def blocco(can, materiale, misure, posa, tondo=0.02, passo=0.16, *altri, **kw):
         BLOCCO(can, materiale, misure, nuova, tondo, passo, *altri, **kw)
     finally:
         can.aggiungi = aggiungi
-    if any(in_vista(w, np.array(c), np.array(r)) for c, r, _ in TOLTE):
+    if spaccata:
+        can.parti[materiale][-1], fianchi = spacca(CREPE, can.parti[materiale][-1])
+        if fianchi:
+            can.parti[materiale].append(fianchi)
+            can.parti[materiale][-2:] = can.parti[materiale][-2:][::-1]  # il pezzo resta l'ultimo
+    if cade:
         CADUTE.append((materiale, can.parti[materiale].pop()))
 
 
@@ -223,8 +209,6 @@ def pelle(can, x0, x1, z0, z1, buchi):
         colore *= (1 - 0.30 * np.clip(1 - orlo / 0.35, 0, 1))[:, None]  # alone di umido attorno alle cadute
         cola = np.clip(P.onda(np.c_[x * 6, 0 * x, z * 0.5], 13, 1.0), 0, 1) * np.clip((z - 2.3) / 0.9, 0, 1)
         colore *= (1 - 0.28 * cola)[:, None]  # colature sotto la gronda
-        p, buio = crepa(p)
-        colore *= buio[:, None]
     nz = len(zs)
     # il bordo caduto segue la linea, non la griglia: i punti appena fuori scivolano sul contorno
     griglia = p.reshape(len(xs), nz, 3).copy()
@@ -245,6 +229,10 @@ def pelle(can, x0, x1, z0, z1, buchi):
             facce.append(q)
     facce = np.array(facce)
     can.aggiungi("intonaco", p, facce, p[facce][:, :, [0, 2]], colore)
+    if DOPO:
+        can.parti["intonaco"][-1], fianchi = spacca(CREPE, can.parti["intonaco"][-1])
+        if fianchi:
+            can.parti["intonaco"].append(fianchi)
     # lo spessore del bordo: senza, l'intonaco caduto sembra disegnato
     usate = {}
     for f in facce:
@@ -262,14 +250,16 @@ def pelle(can, x0, x1, z0, z1, buchi):
 def posa_cadute(can):
     """Appoggia a terra, o in acqua, i pezzi usciti dal loro posto."""
     pietre = [c for c in CADUTE if c[0] != "ardesia"]
-    dove = [(6.55, -2.30, 0.05), (6.45, -2.62, -0.62), (6.15, -1.15, 0.0), (6.75, -1.45, 0.0), (5.95, -2.75, -0.68),
-            (3.95, -0.45, 0.0), (3.55, -0.62, 0.0), (0.42, -0.50, 0.0), (5.30, -2.75, -0.60), (6.90, -2.55, -0.66), (5.55, -1.0, 0.0)]
+    dove = [(4.55, -1.62, 0.0), (6.42, -2.66, FONDO), (6.15, -1.15, 0.0), (6.75, -1.45, 0.0), (5.95, -2.72, FONDO),
+            (3.95, -0.45, 0.0), (3.55, -0.62, 0.0), (0.42, -0.50, 0.0), (5.30, -2.70, FONDO), (6.10, -2.70, FONDO + 0.2), (5.55, -1.0, 0.0)]
     dove += [(6.2 + 0.2 * i, -1.6, 0.0) for i in range(20)]
     lastre = [(3.4, -0.75, 0.0), (3.75, -0.95, 0.0), (1.2, -0.62, 0.0)]
     for lista, posti in ((pietre, dove), ([c for c in CADUTE if c[0] == "ardesia"], lastre)):
         for i, ((mat, (p, f, u, c, l)), posto) in enumerate(zip(lista, posti)):
             caso = np.random.default_rng(100 + i)
-            giro = Euler((caso.uniform(-0.35, 0.35), caso.uniform(-0.35, 0.35), caso.uniform(-1.4, 1.4))).to_matrix()
+            in_acqua = posto[2] < -0.3
+            storto = 0.3 if in_acqua else 0.03  # a terra un blocco sta sulla sua faccia, non in bilico
+            giro = Euler((caso.uniform(-storto, storto), caso.uniform(-storto, storto), caso.uniform(-1.0, 1.0) if in_acqua else caso.uniform(-0.25, 0.25))).to_matrix()
             if mat == "ardesia":  # l'ardesia sta sul tetto inclinata: a terra si stende
                 giro = Euler((-math.atan2(1.05, 1.6), 0, 0)).to_matrix()
                 giro = Euler((0, 0, caso.uniform(-2, 2))).to_matrix() @ giro
@@ -422,7 +412,8 @@ def mondo_e_acqua():
     acqua.use_nodes = True
     n, l = acqua.node_tree.nodes, acqua.node_tree.links
     b = n["Principled BSDF"]
-    b.inputs["Base Color"].default_value, b.inputs["Roughness"].default_value = (0.015, 0.075, 0.085, 1), 0.08
+    b.inputs["Base Color"].default_value, b.inputs["Roughness"].default_value = (0.25, 0.62, 0.62, 1), 0.06
+    b.inputs["Transmission Weight"].default_value, b.inputs["IOR"].default_value = 0.9, 1.33
     rumore, rilievo, dove = n.new("ShaderNodeTexNoise"), n.new("ShaderNodeBump"), n.new("ShaderNodeNewGeometry")
     rumore.inputs["Scale"].default_value = 2.2
     rilievo.inputs["Distance"].default_value = 0.07
@@ -430,6 +421,11 @@ def mondo_e_acqua():
     l.new(rumore.outputs["Fac"], rilievo.inputs["Height"])
     l.new(rilievo.outputs["Normal"], b.inputs["Normal"])
     bpy.context.object.data.materials.append(acqua)
+    bpy.ops.mesh.primitive_plane_add(size=60, location=(3.5, -32.3, FONDO))
+    fondale = bpy.data.materials.new("fondale")
+    fondale.use_nodes = True
+    fondale.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.10, 0.09, 0.055, 1)
+    bpy.context.object.data.materials.append(fondale)
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
     s.collection.objects.link(cam)
     s.camera = cam

@@ -297,7 +297,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** Rovina un edificio e un muretto: crepa, pietre uscite dal muro e rimaste ai piedi o in acqua, intonaco a chiazze, ardesie volate via.
 - **Stato:** in prova. Solo un angolo campione, non montata nel porto.
 - **Dove sta:** [scena prima e dopo](../../tools/blender/bordi_vissuti/rovina.py).
-- **Costo:** triangoli da 63.076 a 89.204 (+41%) sull'angolo campione, nessun materiale né texture in più. Millisecondi non misurati.
+- **Costo:** triangoli da 63.076 a 92.496 (+47%) sull'angolo campione, nessun materiale né texture in più. Millisecondi non misurati.
 - **Fonte:** inventata.
 - **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/porto-rovinato-2026-12-29.jpg)
 - **Come funziona:** ogni danno è un dato con posizione e motivo (cime sul muretto, sale alla base, cedimento dal lato del mare, vento sul tetto). I pezzi caduti sono quelli tolti dal loro posto; la griglia si infittisce solo sulle pietre attraversate dalla crepa.
