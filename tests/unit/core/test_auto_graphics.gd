@@ -73,6 +73,7 @@ func test_choosing_by_hand_starts_from_what_is_on_screen() -> void:
 	var settings := GraphicsSettings.new(create_temp_dir("auto").path_join("s.cfg"))
 	settings.auto = true
 	settings.auto_step = 3
+	settings.upscaler = GraphicsSettings.Upscaler.SHARP
 	var viewport: SubViewport = auto_free(SubViewport.new())
 	viewport.size = QHD
 	add_child(viewport)
@@ -84,8 +85,20 @@ func test_choosing_by_hand_starts_from_what_is_on_screen() -> void:
 	assert_float(GraphicsSettings.SCALES[settings.render_scale]).is_equal(0.75)
 
 
+func test_the_game_starts_at_two_thirds_rebuilt_over_time() -> void:
+	var settings := GraphicsSettings.new()
+	var viewport: SubViewport = auto_free(SubViewport.new())
+	add_child(viewport)
+	settings.apply_picture(viewport)
+	assert_int(viewport.scaling_3d_mode).is_equal(Viewport.SCALING_3D_MODE_FSR2)
+	assert_float(viewport.scaling_3d_scale).is_equal_approx(0.67, 0.001)
+	assert_int(viewport.msaa_3d).is_equal(Viewport.MSAA_DISABLED)
+
+
 func test_at_full_size_the_picture_is_left_as_it_was() -> void:
 	var settings := GraphicsSettings.new()
+	settings.render_scale = 0
+	settings.upscaler = GraphicsSettings.Upscaler.SHARP
 	var viewport: SubViewport = auto_free(SubViewport.new())
 	add_child(viewport)
 	settings.apply_picture(viewport)

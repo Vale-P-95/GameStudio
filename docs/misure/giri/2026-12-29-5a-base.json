@@ -1,0 +1,4964 @@
+{
+ "id": "2026-12-29-5a-base",
+ "titolo": "Porto di sera, voce per voce, e camminata",
+ "commit": "b7c4fa1fd",
+ "note": "PC impolverato. CPU: temperatura non registrata. È il «prima» della pulizia: si ripete identico dopo. Al tramonto la voce «luce indiretta» è in realtà delle lanterne (E-285).",
+ "viste": [
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 24.79,
+   "memoria_mb": 3023
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 16.94,
+   "memoria_mb": 3029
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 15.24,
+   "memoria_mb": 3029
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 15.13,
+   "memoria_mb": 3029
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 30.85,
+   "memoria_mb": 3026
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 20.48,
+   "memoria_mb": 3026
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 24.7,
+   "memoria_mb": 3058
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 19.51,
+   "memoria_mb": 3058
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 17.32,
+   "memoria_mb": 2874
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 11.21,
+   "memoria_mb": 2881
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 10.22,
+   "memoria_mb": 2881
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 10.22,
+   "memoria_mb": 2881
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 21.24,
+   "memoria_mb": 2878
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 13.65,
+   "memoria_mb": 2878
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 17.4,
+   "memoria_mb": 2910
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 13.26,
+   "memoria_mb": 2910
+  }
+ ],
+ "voci": [
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "ombre del sole",
+   "risparmio_ms": 5.54
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "luce del cielo aperto e sua ombra",
+   "risparmio_ms": 0.23
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "luci locali e loro ombre",
+   "risparmio_ms": 0.71
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "sole ombre delle luci locali",
+   "risparmio_ms": 0.29
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "luce indiretta",
+   "risparmio_ms": 0.26
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "occlusione ambientale",
+   "risparmio_ms": 5.69
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "volume e nebbia",
+   "risparmio_ms": 0.61
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "riflessi",
+   "risparmio_ms": 1.01
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "acqua",
+   "risparmio_ms": 1.44
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "piante",
+   "risparmio_ms": 0.11
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "rocce della rupe",
+   "risparmio_ms": 0.46
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "massi della riva",
+   "risparmio_ms": 0.0
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "piante basse della riva",
+   "risparmio_ms": 7.94
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "pini",
+   "risparmio_ms": 5.23
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "angolo delle pozze",
+   "risparmio_ms": -0.25
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "tutta la riva",
+   "risparmio_ms": 10.75
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "torre",
+   "risparmio_ms": 0.02
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "gru",
+   "risparmio_ms": -0.12
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "scala e scivolo",
+   "risparmio_ms": -0.13
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "Wren da vicino",
+   "risparmio_ms": 0.57
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "post-effetti",
+   "risparmio_ms": 1.1
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "antialiasing",
+   "risparmio_ms": 3.67
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "fondale fuori dalle ombre",
+   "risparmio_ms": -0.53
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "posti in più per le ombre",
+   "risparmio_ms": -0.35
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "tre quarti dei pixel",
+   "risparmio_ms": 13.13
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "FSR 2 qualità (67%)",
+   "risparmio_ms": 6.29
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "ombre del sole",
+   "risparmio_ms": 3.26
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "luce del cielo aperto e sua ombra",
+   "risparmio_ms": 0.12
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "luci locali e loro ombre",
+   "risparmio_ms": 0.7
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "sole ombre delle luci locali",
+   "risparmio_ms": 0.13
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "luce indiretta",
+   "risparmio_ms": 0.13
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "occlusione ambientale",
+   "risparmio_ms": 3.76
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "volume e nebbia",
+   "risparmio_ms": 0.36
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "riflessi",
+   "risparmio_ms": 0.59
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "acqua",
+   "risparmio_ms": 2.43
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "piante",
+   "risparmio_ms": 0.09
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "rocce della rupe",
+   "risparmio_ms": 0.14
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "massi della riva",
+   "risparmio_ms": 0.09
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "piante basse della riva",
+   "risparmio_ms": 1.74
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "pini",
+   "risparmio_ms": 3.61
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "angolo delle pozze",
+   "risparmio_ms": 0.1
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "tutta la riva",
+   "risparmio_ms": 3.42
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "torre",
+   "risparmio_ms": 0.23
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "gru",
+   "risparmio_ms": 0.1
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "scala e scivolo",
+   "risparmio_ms": -0.91
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "Wren da vicino",
+   "risparmio_ms": 0.84
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "post-effetti",
+   "risparmio_ms": 1.41
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "antialiasing",
+   "risparmio_ms": 2.24
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "fondale fuori dalle ombre",
+   "risparmio_ms": -0.2
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "posti in più per le ombre",
+   "risparmio_ms": 0.01
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "tre quarti dei pixel",
+   "risparmio_ms": 9.56
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "FSR 2 qualità (67%)",
+   "risparmio_ms": 3.79
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "ombre del sole",
+   "risparmio_ms": 2.45
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "luce del cielo aperto e sua ombra",
+   "risparmio_ms": 0.01
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "luci locali e loro ombre",
+   "risparmio_ms": 2.05
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "sole ombre delle luci locali",
+   "risparmio_ms": 0.95
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "luce indiretta",
+   "risparmio_ms": 0.6
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "occlusione ambientale",
+   "risparmio_ms": 2.58
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "volume e nebbia",
+   "risparmio_ms": 0.05
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "riflessi",
+   "risparmio_ms": 0.58
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "acqua",
+   "risparmio_ms": 0.87
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "piante",
+   "risparmio_ms": 0.09
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "rocce della rupe",
+   "risparmio_ms": 0.24
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "massi della riva",
+   "risparmio_ms": 0.05
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "piante basse della riva",
+   "risparmio_ms": 0.14
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "pini",
+   "risparmio_ms": 0.09
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "angolo delle pozze",
+   "risparmio_ms": 0.14
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "tutta la riva",
+   "risparmio_ms": 0.24
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "torre",
+   "risparmio_ms": 0.05
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "gru",
+   "risparmio_ms": -0.02
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "scala e scivolo",
+   "risparmio_ms": 0.12
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "Wren da vicino",
+   "risparmio_ms": 1.12
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "post-effetti",
+   "risparmio_ms": 1.5
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "antialiasing",
+   "risparmio_ms": 2.03
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "fondale fuori dalle ombre",
+   "risparmio_ms": -0.18
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "posti in più per le ombre",
+   "risparmio_ms": 0.05
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "tre quarti dei pixel",
+   "risparmio_ms": 8.22
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "FSR 2 qualità (67%)",
+   "risparmio_ms": 3.37
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "ombre del sole",
+   "risparmio_ms": 2.75
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "luce del cielo aperto e sua ombra",
+   "risparmio_ms": 0.06
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "luci locali e loro ombre",
+   "risparmio_ms": 1.24
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "sole ombre delle luci locali",
+   "risparmio_ms": 0.07
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "luce indiretta",
+   "risparmio_ms": 0.56
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "occlusione ambientale",
+   "risparmio_ms": 2.27
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "volume e nebbia",
+   "risparmio_ms": 0.28
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "riflessi",
+   "risparmio_ms": 0.47
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "acqua",
+   "risparmio_ms": 2.56
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "piante",
+   "risparmio_ms": -0.03
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "rocce della rupe",
+   "risparmio_ms": 0.07
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "massi della riva",
+   "risparmio_ms": 0.04
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "piante basse della riva",
+   "risparmio_ms": 0.03
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "pini",
+   "risparmio_ms": -0.07
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "angolo delle pozze",
+   "risparmio_ms": 0.27
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "tutta la riva",
+   "risparmio_ms": 0.5
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "torre",
+   "risparmio_ms": 0.95
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "gru",
+   "risparmio_ms": 0.31
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "scala e scivolo",
+   "risparmio_ms": -0.21
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "Wren da vicino",
+   "risparmio_ms": 1.05
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "post-effetti",
+   "risparmio_ms": 1.41
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "antialiasing",
+   "risparmio_ms": 2.45
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "fondale fuori dalle ombre",
+   "risparmio_ms": -0.3
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "posti in più per le ombre",
+   "risparmio_ms": 0.04
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "tre quarti dei pixel",
+   "risparmio_ms": 8.31
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "FSR 2 qualità (67%)",
+   "risparmio_ms": 3.66
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "ombre del sole",
+   "risparmio_ms": 5.15
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "luce del cielo aperto e sua ombra",
+   "risparmio_ms": 5.26
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "luci locali e loro ombre",
+   "risparmio_ms": 0.29
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "sole ombre delle luci locali",
+   "risparmio_ms": -0.15
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "luce indiretta",
+   "risparmio_ms": 0.12
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "occlusione ambientale",
+   "risparmio_ms": 5.78
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "volume e nebbia",
+   "risparmio_ms": 0.4
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "riflessi",
+   "risparmio_ms": 0.96
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "acqua",
+   "risparmio_ms": 1.63
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "piante",
+   "risparmio_ms": -0.04
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "rocce della rupe",
+   "risparmio_ms": 0.15
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "massi della riva",
+   "risparmio_ms": -0.13
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "piante basse della riva",
+   "risparmio_ms": 10.39
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "pini",
+   "risparmio_ms": 7.2
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "angolo delle pozze",
+   "risparmio_ms": 0.06
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "tutta la riva",
+   "risparmio_ms": 14.04
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "torre",
+   "risparmio_ms": -0.03
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "gru",
+   "risparmio_ms": 0.13
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "scala e scivolo",
+   "risparmio_ms": 0.04
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "Wren da vicino",
+   "risparmio_ms": 0.92
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "post-effetti",
+   "risparmio_ms": 1.53
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "antialiasing",
+   "risparmio_ms": 4.65
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "fondale fuori dalle ombre",
+   "risparmio_ms": -0.04
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "posti in più per le ombre",
+   "risparmio_ms": 0.07
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "tre quarti dei pixel",
+   "risparmio_ms": 16.56
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "FSR 2 qualità (67%)",
+   "risparmio_ms": 8.35
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "ombre del sole",
+   "risparmio_ms": 2.94
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "luce del cielo aperto e sua ombra",
+   "risparmio_ms": 3.29
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "luci locali e loro ombre",
+   "risparmio_ms": 0.83
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "sole ombre delle luci locali",
+   "risparmio_ms": 0.05
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "luce indiretta",
+   "risparmio_ms": -0.07
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "occlusione ambientale",
+   "risparmio_ms": 3.56
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "volume e nebbia",
+   "risparmio_ms": 0.38
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "riflessi",
+   "risparmio_ms": 0.58
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "acqua",
+   "risparmio_ms": 2.76
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "piante",
+   "risparmio_ms": 0.01
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "rocce della rupe",
+   "risparmio_ms": 0.04
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "massi della riva",
+   "risparmio_ms": 0.12
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "piante basse della riva",
+   "risparmio_ms": 2.1
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "pini",
+   "risparmio_ms": 4.95
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "angolo delle pozze",
+   "risparmio_ms": -0.06
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "tutta la riva",
+   "risparmio_ms": 4.59
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "torre",
+   "risparmio_ms": 0.26
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "gru",
+   "risparmio_ms": 0.04
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "scala e scivolo",
+   "risparmio_ms": -1.01
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "Wren da vicino",
+   "risparmio_ms": 1.01
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "post-effetti",
+   "risparmio_ms": 1.52
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "antialiasing",
+   "risparmio_ms": 2.62
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "fondale fuori dalle ombre",
+   "risparmio_ms": -0.17
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "posti in più per le ombre",
+   "risparmio_ms": 0.1
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "tre quarti dei pixel",
+   "risparmio_ms": 11.54
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "FSR 2 qualità (67%)",
+   "risparmio_ms": 5.31
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "ombre del sole",
+   "risparmio_ms": 4.28
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "luce del cielo aperto e sua ombra",
+   "risparmio_ms": 2.68
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "luci locali e loro ombre",
+   "risparmio_ms": 2.75
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "sole ombre delle luci locali",
+   "risparmio_ms": 0.55
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "luce indiretta",
+   "risparmio_ms": 5.0
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "occlusione ambientale",
+   "risparmio_ms": 2.61
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "volume e nebbia",
+   "risparmio_ms": 0.23
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "riflessi",
+   "risparmio_ms": 0.72
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "acqua",
+   "risparmio_ms": 0.79
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "piante",
+   "risparmio_ms": -0.06
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "rocce della rupe",
+   "risparmio_ms": 0.72
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "massi della riva",
+   "risparmio_ms": 0.01
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "piante basse della riva",
+   "risparmio_ms": 0.52
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "pini",
+   "risparmio_ms": -0.11
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "angolo delle pozze",
+   "risparmio_ms": 0.48
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "tutta la riva",
+   "risparmio_ms": 1.86
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "torre",
+   "risparmio_ms": -0.0
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "gru",
+   "risparmio_ms": 0.06
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "scala e scivolo",
+   "risparmio_ms": 0.06
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "Wren da vicino",
+   "risparmio_ms": 3.3
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "post-effetti",
+   "risparmio_ms": 1.38
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "antialiasing",
+   "risparmio_ms": 2.37
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "fondale fuori dalle ombre",
+   "risparmio_ms": -0.6
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "posti in più per le ombre",
+   "risparmio_ms": 0.26
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "tre quarti dei pixel",
+   "risparmio_ms": 11.55
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "FSR 2 qualità (67%)",
+   "risparmio_ms": 5.92
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "ombre del sole",
+   "risparmio_ms": 2.15
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "luce del cielo aperto e sua ombra",
+   "risparmio_ms": 2.69
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "luci locali e loro ombre",
+   "risparmio_ms": 1.92
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "sole ombre delle luci locali",
+   "risparmio_ms": -0.03
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "luce indiretta",
+   "risparmio_ms": 2.32
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "occlusione ambientale",
+   "risparmio_ms": 2.18
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "volume e nebbia",
+   "risparmio_ms": 0.43
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "riflessi",
+   "risparmio_ms": 0.47
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "acqua",
+   "risparmio_ms": 2.96
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "piante",
+   "risparmio_ms": -0.05
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "rocce della rupe",
+   "risparmio_ms": 0.22
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "massi della riva",
+   "risparmio_ms": 0.03
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "piante basse della riva",
+   "risparmio_ms": 0.02
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "pini",
+   "risparmio_ms": -0.05
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "angolo delle pozze",
+   "risparmio_ms": 0.47
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "tutta la riva",
+   "risparmio_ms": 0.77
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "torre",
+   "risparmio_ms": 1.57
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "gru",
+   "risparmio_ms": 0.47
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "scala e scivolo",
+   "risparmio_ms": -0.13
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "Wren da vicino",
+   "risparmio_ms": 1.84
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "post-effetti",
+   "risparmio_ms": 1.44
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "antialiasing",
+   "risparmio_ms": 2.87
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "fondale fuori dalle ombre",
+   "risparmio_ms": -0.35
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "posti in più per le ombre",
+   "risparmio_ms": -0.04
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "tre quarti dei pixel",
+   "risparmio_ms": 10.73
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "FSR 2 qualità (67%)",
+   "risparmio_ms": 5.68
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "ombre del sole",
+   "risparmio_ms": 3.98
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "luce del cielo aperto e sua ombra",
+   "risparmio_ms": 0.16
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "luci locali e loro ombre",
+   "risparmio_ms": 0.32
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "sole ombre delle luci locali",
+   "risparmio_ms": 0.11
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "luce indiretta",
+   "risparmio_ms": 0.11
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "occlusione ambientale",
+   "risparmio_ms": 3.47
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "volume e nebbia",
+   "risparmio_ms": 0.31
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "riflessi",
+   "risparmio_ms": 0.54
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "acqua",
+   "risparmio_ms": 0.84
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "piante",
+   "risparmio_ms": -0.02
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "rocce della rupe",
+   "risparmio_ms": 0.29
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "massi della riva",
+   "risparmio_ms": -0.04
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "piante basse della riva",
+   "risparmio_ms": 6.03
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "pini",
+   "risparmio_ms": 3.53
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "angolo delle pozze",
+   "risparmio_ms": -0.1
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "tutta la riva",
+   "risparmio_ms": 8.23
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "torre",
+   "risparmio_ms": 0.02
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "gru",
+   "risparmio_ms": -0.08
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "scala e scivolo",
+   "risparmio_ms": -0.08
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "Wren da vicino",
+   "risparmio_ms": 0.28
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "post-effetti",
+   "risparmio_ms": 0.61
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "antialiasing",
+   "risparmio_ms": 2.47
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "fondale fuori dalle ombre",
+   "risparmio_ms": -0.43
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "posti in più per le ombre",
+   "risparmio_ms": -0.24
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "tre quarti dei pixel",
+   "risparmio_ms": 8.17
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "FSR 2 qualità (67%)",
+   "risparmio_ms": 3.86
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "ombre del sole",
+   "risparmio_ms": 2.15
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "luce del cielo aperto e sua ombra",
+   "risparmio_ms": -0.01
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "luci locali e loro ombre",
+   "risparmio_ms": 0.41
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "sole ombre delle luci locali",
+   "risparmio_ms": -0.04
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "luce indiretta",
+   "risparmio_ms": -0.07
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "occlusione ambientale",
+   "risparmio_ms": 2.13
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "volume e nebbia",
+   "risparmio_ms": 0.07
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "riflessi",
+   "risparmio_ms": 0.22
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "acqua",
+   "risparmio_ms": 1.41
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "piante",
+   "risparmio_ms": -0.1
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "rocce della rupe",
+   "risparmio_ms": -0.0
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "massi della riva",
+   "risparmio_ms": -0.09
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "piante basse della riva",
+   "risparmio_ms": 1.49
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "pini",
+   "risparmio_ms": 2.2
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "angolo delle pozze",
+   "risparmio_ms": -0.01
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "tutta la riva",
+   "risparmio_ms": 2.65
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "torre",
+   "risparmio_ms": 0.02
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "gru",
+   "risparmio_ms": -0.09
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "scala e scivolo",
+   "risparmio_ms": -0.6
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "Wren da vicino",
+   "risparmio_ms": 0.45
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "post-effetti",
+   "risparmio_ms": 0.74
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "antialiasing",
+   "risparmio_ms": 1.41
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "fondale fuori dalle ombre",
+   "risparmio_ms": -0.28
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "posti in più per le ombre",
+   "risparmio_ms": 0.01
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "tre quarti dei pixel",
+   "risparmio_ms": 5.68
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "FSR 2 qualità (67%)",
+   "risparmio_ms": 2.18
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "ombre del sole",
+   "risparmio_ms": 1.64
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "luce del cielo aperto e sua ombra",
+   "risparmio_ms": -0.0
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "luci locali e loro ombre",
+   "risparmio_ms": 1.3
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "sole ombre delle luci locali",
+   "risparmio_ms": 0.67
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "luce indiretta",
+   "risparmio_ms": 0.37
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "occlusione ambientale",
+   "risparmio_ms": 1.61
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "volume e nebbia",
+   "risparmio_ms": 0.15
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "riflessi",
+   "risparmio_ms": 0.41
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "acqua",
+   "risparmio_ms": 0.58
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "piante",
+   "risparmio_ms": 0.05
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "rocce della rupe",
+   "risparmio_ms": 0.17
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "massi della riva",
+   "risparmio_ms": -0.03
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "piante basse della riva",
+   "risparmio_ms": 0.02
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "pini",
+   "risparmio_ms": 0.03
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "angolo delle pozze",
+   "risparmio_ms": 0.19
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "tutta la riva",
+   "risparmio_ms": 0.31
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "torre",
+   "risparmio_ms": 0.04
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "gru",
+   "risparmio_ms": -0.03
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "scala e scivolo",
+   "risparmio_ms": 0.12
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "Wren da vicino",
+   "risparmio_ms": 0.68
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "post-effetti",
+   "risparmio_ms": 0.8
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "antialiasing",
+   "risparmio_ms": 1.25
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "fondale fuori dalle ombre",
+   "risparmio_ms": -0.16
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "posti in più per le ombre",
+   "risparmio_ms": 0.07
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "tre quarti dei pixel",
+   "risparmio_ms": 4.93
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "FSR 2 qualità (67%)",
+   "risparmio_ms": 2.0
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "ombre del sole",
+   "risparmio_ms": 1.87
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "luce del cielo aperto e sua ombra",
+   "risparmio_ms": -0.05
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "luci locali e loro ombre",
+   "risparmio_ms": 0.71
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "sole ombre delle luci locali",
+   "risparmio_ms": -0.07
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "luce indiretta",
+   "risparmio_ms": 0.38
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "occlusione ambientale",
+   "risparmio_ms": 1.29
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "volume e nebbia",
+   "risparmio_ms": 0.13
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "riflessi",
+   "risparmio_ms": 0.31
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "acqua",
+   "risparmio_ms": 1.62
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "piante",
+   "risparmio_ms": -0.06
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "rocce della rupe",
+   "risparmio_ms": 0.02
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "massi della riva",
+   "risparmio_ms": -0.05
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "piante basse della riva",
+   "risparmio_ms": -0.04
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "pini",
+   "risparmio_ms": 0.04
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "angolo delle pozze",
+   "risparmio_ms": 0.29
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "tutta la riva",
+   "risparmio_ms": 0.53
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "torre",
+   "risparmio_ms": 0.66
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "gru",
+   "risparmio_ms": 0.33
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "scala e scivolo",
+   "risparmio_ms": -0.04
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "Wren da vicino",
+   "risparmio_ms": 0.62
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "post-effetti",
+   "risparmio_ms": 0.86
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "antialiasing",
+   "risparmio_ms": 1.68
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "fondale fuori dalle ombre",
+   "risparmio_ms": -0.23
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "posti in più per le ombre",
+   "risparmio_ms": 0.05
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "tre quarti dei pixel",
+   "risparmio_ms": 5.16
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "voce": "FSR 2 qualità (67%)",
+   "risparmio_ms": 2.47
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "ombre del sole",
+   "risparmio_ms": 3.63
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "luce del cielo aperto e sua ombra",
+   "risparmio_ms": 3.52
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "luci locali e loro ombre",
+   "risparmio_ms": 0.24
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "sole ombre delle luci locali",
+   "risparmio_ms": -0.1
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "luce indiretta",
+   "risparmio_ms": -0.06
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "occlusione ambientale",
+   "risparmio_ms": 3.37
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "volume e nebbia",
+   "risparmio_ms": 0.37
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "riflessi",
+   "risparmio_ms": 0.57
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "acqua",
+   "risparmio_ms": 0.88
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "piante",
+   "risparmio_ms": -0.07
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "rocce della rupe",
+   "risparmio_ms": 0.19
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "massi della riva",
+   "risparmio_ms": 0.06
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "piante basse della riva",
+   "risparmio_ms": 7.79
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "pini",
+   "risparmio_ms": 4.66
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "angolo delle pozze",
+   "risparmio_ms": -0.08
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "tutta la riva",
+   "risparmio_ms": 10.68
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "torre",
+   "risparmio_ms": 0.15
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "gru",
+   "risparmio_ms": 0.01
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "scala e scivolo",
+   "risparmio_ms": -0.1
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "Wren da vicino",
+   "risparmio_ms": 0.51
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "post-effetti",
+   "risparmio_ms": 0.87
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "antialiasing",
+   "risparmio_ms": 3.16
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "fondale fuori dalle ombre",
+   "risparmio_ms": -0.26
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "posti in più per le ombre",
+   "risparmio_ms": -0.06
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "tre quarti dei pixel",
+   "risparmio_ms": 10.3
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "FSR 2 qualità (67%)",
+   "risparmio_ms": 5.36
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "ombre del sole",
+   "risparmio_ms": 1.92
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "luce del cielo aperto e sua ombra",
+   "risparmio_ms": 2.31
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "luci locali e loro ombre",
+   "risparmio_ms": 0.55
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "sole ombre delle luci locali",
+   "risparmio_ms": 0.06
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "luce indiretta",
+   "risparmio_ms": 0.01
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "occlusione ambientale",
+   "risparmio_ms": 2.21
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "volume e nebbia",
+   "risparmio_ms": 0.16
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "riflessi",
+   "risparmio_ms": 0.42
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "acqua",
+   "risparmio_ms": 1.83
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "piante",
+   "risparmio_ms": 0.03
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "rocce della rupe",
+   "risparmio_ms": 0.14
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "massi della riva",
+   "risparmio_ms": 0.0
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "piante basse della riva",
+   "risparmio_ms": 1.87
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "pini",
+   "risparmio_ms": 3.06
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "angolo delle pozze",
+   "risparmio_ms": -0.02
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "tutta la riva",
+   "risparmio_ms": 3.66
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "torre",
+   "risparmio_ms": 0.17
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "gru",
+   "risparmio_ms": 0.04
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "scala e scivolo",
+   "risparmio_ms": -0.54
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "Wren da vicino",
+   "risparmio_ms": 0.67
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "post-effetti",
+   "risparmio_ms": 0.79
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "antialiasing",
+   "risparmio_ms": 1.7
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "fondale fuori dalle ombre",
+   "risparmio_ms": -0.07
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "posti in più per le ombre",
+   "risparmio_ms": 0.06
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "tre quarti dei pixel",
+   "risparmio_ms": 6.9
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "FSR 2 qualità (67%)",
+   "risparmio_ms": 2.15
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "ombre del sole",
+   "risparmio_ms": 3.69
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "luce del cielo aperto e sua ombra",
+   "risparmio_ms": 1.88
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "luci locali e loro ombre",
+   "risparmio_ms": 2.11
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "sole ombre delle luci locali",
+   "risparmio_ms": 0.74
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "luce indiretta",
+   "risparmio_ms": 3.75
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "occlusione ambientale",
+   "risparmio_ms": 1.63
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "volume e nebbia",
+   "risparmio_ms": 0.2
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "riflessi",
+   "risparmio_ms": 0.4
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "acqua",
+   "risparmio_ms": 0.72
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "piante",
+   "risparmio_ms": 0.01
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "rocce della rupe",
+   "risparmio_ms": 0.75
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "massi della riva",
+   "risparmio_ms": 0.09
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "piante basse della riva",
+   "risparmio_ms": 0.72
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "pini",
+   "risparmio_ms": 0.07
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "angolo delle pozze",
+   "risparmio_ms": 0.35
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "tutta la riva",
+   "risparmio_ms": 1.81
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "torre",
+   "risparmio_ms": 0.12
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "gru",
+   "risparmio_ms": 0.03
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "scala e scivolo",
+   "risparmio_ms": 0.2
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "Wren da vicino",
+   "risparmio_ms": 2.6
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "post-effetti",
+   "risparmio_ms": 0.85
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "antialiasing",
+   "risparmio_ms": 1.63
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "fondale fuori dalle ombre",
+   "risparmio_ms": -0.49
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "posti in più per le ombre",
+   "risparmio_ms": 0.2
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "tre quarti dei pixel",
+   "risparmio_ms": 6.95
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "FSR 2 qualità (67%)",
+   "risparmio_ms": 2.53
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "ombre del sole",
+   "risparmio_ms": 1.69
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "luce del cielo aperto e sua ombra",
+   "risparmio_ms": 2.03
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "luci locali e loro ombre",
+   "risparmio_ms": 1.31
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "sole ombre delle luci locali",
+   "risparmio_ms": 0.21
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "luce indiretta",
+   "risparmio_ms": 1.79
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "occlusione ambientale",
+   "risparmio_ms": 1.51
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "volume e nebbia",
+   "risparmio_ms": 0.35
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "riflessi",
+   "risparmio_ms": 0.42
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "acqua",
+   "risparmio_ms": 2.05
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "piante",
+   "risparmio_ms": 0.1
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "rocce della rupe",
+   "risparmio_ms": 0.2
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "massi della riva",
+   "risparmio_ms": 0.12
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "piante basse della riva",
+   "risparmio_ms": 0.19
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "pini",
+   "risparmio_ms": 0.15
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "angolo delle pozze",
+   "risparmio_ms": 0.49
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "tutta la riva",
+   "risparmio_ms": 0.89
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "torre",
+   "risparmio_ms": 1.17
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "gru",
+   "risparmio_ms": 0.52
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "scala e scivolo",
+   "risparmio_ms": 0.13
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "Wren da vicino",
+   "risparmio_ms": 1.28
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "post-effetti",
+   "risparmio_ms": 0.95
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "antialiasing",
+   "risparmio_ms": 2.13
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "fondale fuori dalle ombre",
+   "risparmio_ms": -0.15
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "posti in più per le ombre",
+   "risparmio_ms": 0.2
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "tre quarti dei pixel",
+   "risparmio_ms": 6.59
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "voce": "FSR 2 qualità (67%)",
+   "risparmio_ms": 3.8
+  }
+ ],
+ "cammino": [
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Dalla spiaggia alla porta",
+   "passaggio": "primo",
+   "medio_ms": 15.4681775700935,
+   "p95_ms": 16.708,
+   "p99_ms": 17.752,
+   "massimo_ms": 19.069,
+   "scatti": 0,
+   "oltre_16_7": 11,
+   "oltre_33_3": 0,
+   "memoria_mb": 3022.76809692383
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Dalla spiaggia alla porta",
+   "passaggio": "secondo",
+   "medio_ms": 15.4966401869159,
+   "p95_ms": 16.669,
+   "p99_ms": 17.049,
+   "massimo_ms": 17.319,
+   "scatti": 0,
+   "oltre_16_7": 10,
+   "oltre_33_3": 0,
+   "memoria_mb": 3022.7742767334
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Dalla porta alle case",
+   "passaggio": "primo",
+   "medio_ms": 15.0482663043478,
+   "p95_ms": 17.352,
+   "p99_ms": 17.59,
+   "massimo_ms": 18.276,
+   "scatti": 0,
+   "oltre_16_7": 50,
+   "oltre_33_3": 0,
+   "memoria_mb": 3022.78045654297
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Dalla porta alle case",
+   "passaggio": "secondo",
+   "medio_ms": 14.9179782608696,
+   "p95_ms": 17.031,
+   "p99_ms": 17.419,
+   "massimo_ms": 17.945,
+   "scatti": 0,
+   "oltre_16_7": 41,
+   "oltre_33_3": 0,
+   "memoria_mb": 3022.78045654297
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Strada delle case",
+   "passaggio": "primo",
+   "medio_ms": 11.8896496062992,
+   "p95_ms": 14.01,
+   "p99_ms": 14.381,
+   "massimo_ms": 14.516,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 3022.78663635254
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Strada delle case",
+   "passaggio": "secondo",
+   "medio_ms": 12.0428779527559,
+   "p95_ms": 14.182,
+   "p99_ms": 14.777,
+   "massimo_ms": 15.9,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 3022.78663635254
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Dalle case alla veleria",
+   "passaggio": "primo",
+   "medio_ms": 15.1717923076923,
+   "p95_ms": 16.719,
+   "p99_ms": 17.328,
+   "massimo_ms": 17.452,
+   "scatti": 0,
+   "oltre_16_7": 14,
+   "oltre_33_3": 0,
+   "memoria_mb": 3022.78663635254
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Dalle case alla veleria",
+   "passaggio": "secondo",
+   "medio_ms": 14.9976384615385,
+   "p95_ms": 16.402,
+   "p99_ms": 17.245,
+   "massimo_ms": 17.778,
+   "scatti": 0,
+   "oltre_16_7": 6,
+   "oltre_33_3": 0,
+   "memoria_mb": 3022.78663635254
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Dalla veleria alla locanda",
+   "passaggio": "primo",
+   "medio_ms": 15.6334153846154,
+   "p95_ms": 16.967,
+   "p99_ms": 17.291,
+   "massimo_ms": 17.395,
+   "scatti": 0,
+   "oltre_16_7": 44,
+   "oltre_33_3": 0,
+   "memoria_mb": 3022.78663635254
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Dalla veleria alla locanda",
+   "passaggio": "secondo",
+   "medio_ms": 15.6818423076923,
+   "p95_ms": 17.045,
+   "p99_ms": 17.342,
+   "massimo_ms": 17.416,
+   "scatti": 0,
+   "oltre_16_7": 59,
+   "oltre_33_3": 0,
+   "memoria_mb": 3022.78663635254
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Dalla locanda al ponte",
+   "passaggio": "primo",
+   "medio_ms": 16.5275794392523,
+   "p95_ms": 17.583,
+   "p99_ms": 17.793,
+   "massimo_ms": 18.176,
+   "scatti": 0,
+   "oltre_16_7": 104,
+   "oltre_33_3": 0,
+   "memoria_mb": 3022.78663635254
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Dalla locanda al ponte",
+   "passaggio": "secondo",
+   "medio_ms": 16.5266168224299,
+   "p95_ms": 17.359,
+   "p99_ms": 18.039,
+   "massimo_ms": 18.123,
+   "scatti": 0,
+   "oltre_16_7": 101,
+   "oltre_33_3": 0,
+   "memoria_mb": 3022.78663635254
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Uscita a piedi",
+   "passaggio": "primo",
+   "medio_ms": 13.1907383966245,
+   "p95_ms": 15.184,
+   "p99_ms": 16.125,
+   "massimo_ms": 16.406,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 3022.78663635254
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Uscita a piedi",
+   "passaggio": "secondo",
+   "medio_ms": 13.2049156118143,
+   "p95_ms": 15.137,
+   "p99_ms": 16.164,
+   "massimo_ms": 16.336,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 3022.78663635254
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Lungo la banchina",
+   "passaggio": "primo",
+   "medio_ms": 14.6192910216718,
+   "p95_ms": 15.952,
+   "p99_ms": 16.35,
+   "massimo_ms": 16.56,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 3022.78663635254
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Lungo la banchina",
+   "passaggio": "secondo",
+   "medio_ms": 14.5764303405573,
+   "p95_ms": 15.834,
+   "p99_ms": 16.362,
+   "massimo_ms": 16.57,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 3022.78663635254
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Alla rimessa",
+   "passaggio": "primo",
+   "medio_ms": 16.6478834951456,
+   "p95_ms": 17.982,
+   "p99_ms": 18.373,
+   "massimo_ms": 18.474,
+   "scatti": 0,
+   "oltre_16_7": 114,
+   "oltre_33_3": 0,
+   "memoria_mb": 3028.17683410645
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Alla rimessa",
+   "passaggio": "secondo",
+   "medio_ms": 16.6251844660194,
+   "p95_ms": 18.095,
+   "p99_ms": 18.84,
+   "massimo_ms": 18.887,
+   "scatti": 0,
+   "oltre_16_7": 119,
+   "oltre_33_3": 0,
+   "memoria_mb": 3028.17683410645
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Dentro la loggia",
+   "passaggio": "primo",
+   "medio_ms": 15.1234052287582,
+   "p95_ms": 16.33,
+   "p99_ms": 16.849,
+   "massimo_ms": 16.974,
+   "scatti": 0,
+   "oltre_16_7": 2,
+   "oltre_33_3": 0,
+   "memoria_mb": 3028.17683410645
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Dentro la loggia",
+   "passaggio": "secondo",
+   "medio_ms": 15.0138169934641,
+   "p95_ms": 16.128,
+   "p99_ms": 16.775,
+   "massimo_ms": 16.839,
+   "scatti": 0,
+   "oltre_16_7": 2,
+   "oltre_33_3": 0,
+   "memoria_mb": 3028.17683410645
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Alla torre",
+   "passaggio": "primo",
+   "medio_ms": 13.6402222222222,
+   "p95_ms": 15.582,
+   "p99_ms": 16.68,
+   "massimo_ms": 16.68,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 3028.17683410645
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Alla torre",
+   "passaggio": "secondo",
+   "medio_ms": 13.7320222222222,
+   "p95_ms": 15.722,
+   "p99_ms": 16.652,
+   "massimo_ms": 16.652,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 3028.17683410645
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Alla gru",
+   "passaggio": "primo",
+   "medio_ms": 14.0206956521739,
+   "p95_ms": 17.135,
+   "p99_ms": 17.304,
+   "massimo_ms": 17.304,
+   "scatti": 0,
+   "oltre_16_7": 15,
+   "oltre_33_3": 0,
+   "memoria_mb": 3028.17683410645
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Alla gru",
+   "passaggio": "secondo",
+   "medio_ms": 14.0598405797101,
+   "p95_ms": 17.204,
+   "p99_ms": 17.349,
+   "massimo_ms": 17.349,
+   "scatti": 0,
+   "oltre_16_7": 21,
+   "oltre_33_3": 0,
+   "memoria_mb": 3028.17683410645
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Dentro la casa",
+   "passaggio": "primo",
+   "medio_ms": 15.4558928571429,
+   "p95_ms": 17.397,
+   "p99_ms": 17.939,
+   "massimo_ms": 17.939,
+   "scatti": 0,
+   "oltre_16_7": 19,
+   "oltre_33_3": 0,
+   "memoria_mb": 3028.17683410645
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Dentro la casa",
+   "passaggio": "secondo",
+   "medio_ms": 15.4923571428571,
+   "p95_ms": 17.26,
+   "p99_ms": 17.382,
+   "massimo_ms": 17.382,
+   "scatti": 0,
+   "oltre_16_7": 19,
+   "oltre_33_3": 0,
+   "memoria_mb": 3028.17683410645
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Dentro la locanda",
+   "passaggio": "primo",
+   "medio_ms": 15.7286011080332,
+   "p95_ms": 17.442,
+   "p99_ms": 17.744,
+   "massimo_ms": 18.321,
+   "scatti": 0,
+   "oltre_16_7": 92,
+   "oltre_33_3": 0,
+   "memoria_mb": 3028.17683410645
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Dentro la locanda",
+   "passaggio": "secondo",
+   "medio_ms": 15.9455789473684,
+   "p95_ms": 17.55,
+   "p99_ms": 18.359,
+   "massimo_ms": 18.891,
+   "scatti": 0,
+   "oltre_16_7": 108,
+   "oltre_33_3": 0,
+   "memoria_mb": 3028.17683410645
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Attorno alla tavola della locanda",
+   "passaggio": "primo",
+   "medio_ms": 17.0285911949685,
+   "p95_ms": 18.19,
+   "p99_ms": 18.729,
+   "massimo_ms": 19.232,
+   "scatti": 0,
+   "oltre_16_7": 110,
+   "oltre_33_3": 0,
+   "memoria_mb": 3028.17683410645
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Attorno alla tavola della locanda",
+   "passaggio": "secondo",
+   "medio_ms": 16.8803836477987,
+   "p95_ms": 18.014,
+   "p99_ms": 18.873,
+   "massimo_ms": 19.501,
+   "scatti": 0,
+   "oltre_16_7": 87,
+   "oltre_33_3": 0,
+   "memoria_mb": 3028.17683410645
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Dietro il banco della locanda",
+   "passaggio": "primo",
+   "medio_ms": 15.4297596899225,
+   "p95_ms": 16.629,
+   "p99_ms": 17.103,
+   "massimo_ms": 17.576,
+   "scatti": 0,
+   "oltre_16_7": 6,
+   "oltre_33_3": 0,
+   "memoria_mb": 3028.17683410645
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Dietro il banco della locanda",
+   "passaggio": "secondo",
+   "medio_ms": 15.4307674418605,
+   "p95_ms": 16.685,
+   "p99_ms": 17.032,
+   "massimo_ms": 17.78,
+   "scatti": 0,
+   "oltre_16_7": 5,
+   "oltre_33_3": 0,
+   "memoria_mb": 3028.17683410645
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Ponte di corda",
+   "passaggio": "primo",
+   "medio_ms": 20.5297136150235,
+   "p95_ms": 25.797,
+   "p99_ms": 26.656,
+   "massimo_ms": 26.686,
+   "scatti": 0,
+   "oltre_16_7": 177,
+   "oltre_33_3": 0,
+   "memoria_mb": 3028.17683410645
+  },
+  {
+   "ris": "QHD",
+   "luce": "giorno",
+   "percorso": "Ponte di corda",
+   "passaggio": "secondo",
+   "medio_ms": 20.3695070422535,
+   "p95_ms": 25.817,
+   "p99_ms": 26.464,
+   "massimo_ms": 26.509,
+   "scatti": 0,
+   "oltre_16_7": 177,
+   "oltre_33_3": 0,
+   "memoria_mb": 3028.17683410645
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Dalla spiaggia alla porta",
+   "passaggio": "primo",
+   "medio_ms": 20.0497336448598,
+   "p95_ms": 22.552,
+   "p99_ms": 23.245,
+   "massimo_ms": 23.976,
+   "scatti": 0,
+   "oltre_16_7": 203,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.24421691895
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Dalla spiaggia alla porta",
+   "passaggio": "secondo",
+   "medio_ms": 20.0957757009346,
+   "p95_ms": 22.512,
+   "p99_ms": 23.373,
+   "massimo_ms": 23.568,
+   "scatti": 0,
+   "oltre_16_7": 198,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25039672852
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Dalla porta alle case",
+   "passaggio": "primo",
+   "medio_ms": 18.7591902173913,
+   "p95_ms": 23.065,
+   "p99_ms": 23.334,
+   "massimo_ms": 23.448,
+   "scatti": 0,
+   "oltre_16_7": 114,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Dalla porta alle case",
+   "passaggio": "secondo",
+   "medio_ms": 18.7183152173913,
+   "p95_ms": 23.03,
+   "p99_ms": 23.373,
+   "massimo_ms": 23.443,
+   "scatti": 0,
+   "oltre_16_7": 116,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Strada delle case",
+   "passaggio": "primo",
+   "medio_ms": 13.997905511811,
+   "p95_ms": 15.913,
+   "p99_ms": 16.718,
+   "massimo_ms": 17.099,
+   "scatti": 0,
+   "oltre_16_7": 3,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Strada delle case",
+   "passaggio": "secondo",
+   "medio_ms": 14.0150275590551,
+   "p95_ms": 15.757,
+   "p99_ms": 16.775,
+   "massimo_ms": 16.81,
+   "scatti": 0,
+   "oltre_16_7": 3,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Dalle case alla veleria",
+   "passaggio": "primo",
+   "medio_ms": 16.6799,
+   "p95_ms": 18.083,
+   "p99_ms": 19.003,
+   "massimo_ms": 21.733,
+   "scatti": 0,
+   "oltre_16_7": 111,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Dalle case alla veleria",
+   "passaggio": "secondo",
+   "medio_ms": 16.5285615384615,
+   "p95_ms": 17.948,
+   "p99_ms": 18.615,
+   "massimo_ms": 19.083,
+   "scatti": 0,
+   "oltre_16_7": 95,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Dalla veleria alla locanda",
+   "passaggio": "primo",
+   "medio_ms": 17.1128115384615,
+   "p95_ms": 19.151,
+   "p99_ms": 19.81,
+   "massimo_ms": 20.168,
+   "scatti": 0,
+   "oltre_16_7": 153,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Dalla veleria alla locanda",
+   "passaggio": "secondo",
+   "medio_ms": 17.0319115384615,
+   "p95_ms": 19.113,
+   "p99_ms": 19.758,
+   "massimo_ms": 19.908,
+   "scatti": 0,
+   "oltre_16_7": 153,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Dalla locanda al ponte",
+   "passaggio": "primo",
+   "medio_ms": 19.1794392523364,
+   "p95_ms": 20.886,
+   "p99_ms": 21.488,
+   "massimo_ms": 21.588,
+   "scatti": 0,
+   "oltre_16_7": 213,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Dalla locanda al ponte",
+   "passaggio": "secondo",
+   "medio_ms": 19.0472710280374,
+   "p95_ms": 20.757,
+   "p99_ms": 21.311,
+   "massimo_ms": 21.822,
+   "scatti": 0,
+   "oltre_16_7": 214,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Uscita a piedi",
+   "passaggio": "primo",
+   "medio_ms": 14.9549198312236,
+   "p95_ms": 17.047,
+   "p99_ms": 17.356,
+   "massimo_ms": 17.633,
+   "scatti": 0,
+   "oltre_16_7": 42,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Uscita a piedi",
+   "passaggio": "secondo",
+   "medio_ms": 14.9733966244726,
+   "p95_ms": 17.125,
+   "p99_ms": 17.383,
+   "massimo_ms": 18.15,
+   "scatti": 0,
+   "oltre_16_7": 46,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Lungo la banchina",
+   "passaggio": "primo",
+   "medio_ms": 19.5104024767802,
+   "p95_ms": 21.501,
+   "p99_ms": 21.953,
+   "massimo_ms": 22.436,
+   "scatti": 0,
+   "oltre_16_7": 321,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Lungo la banchina",
+   "passaggio": "secondo",
+   "medio_ms": 19.5811486068111,
+   "p95_ms": 21.717,
+   "p99_ms": 22.184,
+   "massimo_ms": 22.295,
+   "scatti": 0,
+   "oltre_16_7": 323,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Alla rimessa",
+   "passaggio": "primo",
+   "medio_ms": 18.7470582524272,
+   "p95_ms": 20.799,
+   "p99_ms": 21.507,
+   "massimo_ms": 22.025,
+   "scatti": 0,
+   "oltre_16_7": 192,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Alla rimessa",
+   "passaggio": "secondo",
+   "medio_ms": 18.7549611650485,
+   "p95_ms": 21.001,
+   "p99_ms": 21.523,
+   "massimo_ms": 21.746,
+   "scatti": 0,
+   "oltre_16_7": 188,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Dentro la loggia",
+   "passaggio": "primo",
+   "medio_ms": 19.6786470588235,
+   "p95_ms": 22.072,
+   "p99_ms": 22.797,
+   "massimo_ms": 22.831,
+   "scatti": 0,
+   "oltre_16_7": 152,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Dentro la loggia",
+   "passaggio": "secondo",
+   "medio_ms": 19.4963594771242,
+   "p95_ms": 21.828,
+   "p99_ms": 22.497,
+   "massimo_ms": 22.699,
+   "scatti": 0,
+   "oltre_16_7": 150,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Alla torre",
+   "passaggio": "primo",
+   "medio_ms": 16.6576222222222,
+   "p95_ms": 18.585,
+   "p99_ms": 19.397,
+   "massimo_ms": 19.397,
+   "scatti": 0,
+   "oltre_16_7": 44,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Alla torre",
+   "passaggio": "secondo",
+   "medio_ms": 16.6493555555556,
+   "p95_ms": 18.36,
+   "p99_ms": 19.478,
+   "massimo_ms": 19.478,
+   "scatti": 0,
+   "oltre_16_7": 45,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Alla gru",
+   "passaggio": "primo",
+   "medio_ms": 17.9330869565217,
+   "p95_ms": 22.43,
+   "p99_ms": 22.819,
+   "massimo_ms": 22.819,
+   "scatti": 0,
+   "oltre_16_7": 31,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Alla gru",
+   "passaggio": "secondo",
+   "medio_ms": 17.9239565217391,
+   "p95_ms": 22.204,
+   "p99_ms": 23.132,
+   "massimo_ms": 23.132,
+   "scatti": 0,
+   "oltre_16_7": 29,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Dentro la casa",
+   "passaggio": "primo",
+   "medio_ms": 14.5665714285714,
+   "p95_ms": 15.773,
+   "p99_ms": 16.409,
+   "massimo_ms": 16.409,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Dentro la casa",
+   "passaggio": "secondo",
+   "medio_ms": 14.5161071428571,
+   "p95_ms": 15.798,
+   "p99_ms": 16.713,
+   "massimo_ms": 16.713,
+   "scatti": 0,
+   "oltre_16_7": 1,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Dentro la locanda",
+   "passaggio": "primo",
+   "medio_ms": 14.9288504155125,
+   "p95_ms": 17.386,
+   "p99_ms": 18.058,
+   "massimo_ms": 18.856,
+   "scatti": 0,
+   "oltre_16_7": 62,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Dentro la locanda",
+   "passaggio": "secondo",
+   "medio_ms": 14.9766842105263,
+   "p95_ms": 17.635,
+   "p99_ms": 18.159,
+   "massimo_ms": 19.108,
+   "scatti": 0,
+   "oltre_16_7": 51,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Attorno alla tavola della locanda",
+   "passaggio": "primo",
+   "medio_ms": 15.4467547169811,
+   "p95_ms": 17.059,
+   "p99_ms": 17.324,
+   "massimo_ms": 17.714,
+   "scatti": 0,
+   "oltre_16_7": 12,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Attorno alla tavola della locanda",
+   "passaggio": "secondo",
+   "medio_ms": 15.3087358490566,
+   "p95_ms": 16.945,
+   "p99_ms": 17.54,
+   "massimo_ms": 18.836,
+   "scatti": 0,
+   "oltre_16_7": 11,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Dietro il banco della locanda",
+   "passaggio": "primo",
+   "medio_ms": 14.5863953488372,
+   "p95_ms": 16.697,
+   "p99_ms": 17.035,
+   "massimo_ms": 17.744,
+   "scatti": 0,
+   "oltre_16_7": 6,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Dietro il banco della locanda",
+   "passaggio": "secondo",
+   "medio_ms": 14.660007751938,
+   "p95_ms": 16.689,
+   "p99_ms": 16.803,
+   "massimo_ms": 17.563,
+   "scatti": 0,
+   "oltre_16_7": 6,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Ponte di corda",
+   "passaggio": "primo",
+   "medio_ms": 24.9537840375587,
+   "p95_ms": 30.677,
+   "p99_ms": 31.479,
+   "massimo_ms": 31.883,
+   "scatti": 0,
+   "oltre_16_7": 212,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "QHD",
+   "luce": "tramonto",
+   "percorso": "Ponte di corda",
+   "passaggio": "secondo",
+   "medio_ms": 24.7818779342723,
+   "p95_ms": 30.759,
+   "p99_ms": 31.4,
+   "massimo_ms": 31.719,
+   "scatti": 0,
+   "oltre_16_7": 213,
+   "oltre_33_3": 0,
+   "memoria_mb": 3039.25657653809
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Dalla spiaggia alla porta",
+   "passaggio": "primo",
+   "medio_ms": 10.9971308411215,
+   "p95_ms": 13.162,
+   "p99_ms": 13.316,
+   "massimo_ms": 13.587,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2874.43997192383
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Dalla spiaggia alla porta",
+   "passaggio": "secondo",
+   "medio_ms": 10.985453271028,
+   "p95_ms": 13.111,
+   "p99_ms": 13.368,
+   "massimo_ms": 13.688,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2874.4461517334
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Dalla porta alle case",
+   "passaggio": "primo",
+   "medio_ms": 10.3352173913043,
+   "p95_ms": 13.208,
+   "p99_ms": 13.433,
+   "massimo_ms": 13.569,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2874.45233154297
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Dalla porta alle case",
+   "passaggio": "secondo",
+   "medio_ms": 10.3962880434783,
+   "p95_ms": 13.225,
+   "p99_ms": 13.336,
+   "massimo_ms": 13.615,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2874.45233154297
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Strada delle case",
+   "passaggio": "primo",
+   "medio_ms": 8.07205905511811,
+   "p95_ms": 10.359,
+   "p99_ms": 10.514,
+   "massimo_ms": 10.696,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2874.45851135254
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Strada delle case",
+   "passaggio": "secondo",
+   "medio_ms": 8.07041338582677,
+   "p95_ms": 10.284,
+   "p99_ms": 10.595,
+   "massimo_ms": 10.742,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2874.45851135254
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Dalle case alla veleria",
+   "passaggio": "primo",
+   "medio_ms": 10.0930615384615,
+   "p95_ms": 12.166,
+   "p99_ms": 12.618,
+   "massimo_ms": 13.122,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2874.45851135254
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Dalle case alla veleria",
+   "passaggio": "secondo",
+   "medio_ms": 10.1198769230769,
+   "p95_ms": 12.039,
+   "p99_ms": 12.597,
+   "massimo_ms": 12.617,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2874.45851135254
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Dalla veleria alla locanda",
+   "passaggio": "primo",
+   "medio_ms": 10.5347730769231,
+   "p95_ms": 12.882,
+   "p99_ms": 13.103,
+   "massimo_ms": 13.234,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2874.45851135254
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Dalla veleria alla locanda",
+   "passaggio": "secondo",
+   "medio_ms": 10.5534230769231,
+   "p95_ms": 12.833,
+   "p99_ms": 13.197,
+   "massimo_ms": 13.301,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2874.45851135254
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Dalla locanda al ponte",
+   "passaggio": "primo",
+   "medio_ms": 11.0396682242991,
+   "p95_ms": 12.925,
+   "p99_ms": 13.113,
+   "massimo_ms": 13.519,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2874.45851135254
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Dalla locanda al ponte",
+   "passaggio": "secondo",
+   "medio_ms": 11.0374579439252,
+   "p95_ms": 12.786,
+   "p99_ms": 13.034,
+   "massimo_ms": 13.215,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2874.45851135254
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Uscita a piedi",
+   "passaggio": "primo",
+   "medio_ms": 8.64434599156118,
+   "p95_ms": 11.033,
+   "p99_ms": 11.216,
+   "massimo_ms": 11.259,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2874.45851135254
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Uscita a piedi",
+   "passaggio": "secondo",
+   "medio_ms": 8.65289873417721,
+   "p95_ms": 11.311,
+   "p99_ms": 11.511,
+   "massimo_ms": 11.626,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2874.45851135254
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Lungo la banchina",
+   "passaggio": "primo",
+   "medio_ms": 9.84722600619195,
+   "p95_ms": 11.596,
+   "p99_ms": 11.896,
+   "massimo_ms": 15.975,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2874.45851135254
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Lungo la banchina",
+   "passaggio": "secondo",
+   "medio_ms": 9.79865015479875,
+   "p95_ms": 11.583,
+   "p99_ms": 11.878,
+   "massimo_ms": 12.032,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2874.45851135254
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Alla rimessa",
+   "passaggio": "primo",
+   "medio_ms": 11.5462766990291,
+   "p95_ms": 13.519,
+   "p99_ms": 13.999,
+   "massimo_ms": 14.337,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2879.84870910645
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Alla rimessa",
+   "passaggio": "secondo",
+   "medio_ms": 11.5343398058252,
+   "p95_ms": 13.622,
+   "p99_ms": 13.86,
+   "massimo_ms": 14.217,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2879.84870910645
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Dentro la loggia",
+   "passaggio": "primo",
+   "medio_ms": 10.2923464052288,
+   "p95_ms": 12.06,
+   "p99_ms": 12.347,
+   "massimo_ms": 12.547,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2879.84870910645
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Dentro la loggia",
+   "passaggio": "secondo",
+   "medio_ms": 10.2939477124183,
+   "p95_ms": 12.112,
+   "p99_ms": 12.26,
+   "massimo_ms": 12.542,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2879.84870910645
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Alla torre",
+   "passaggio": "primo",
+   "medio_ms": 8.97453333333333,
+   "p95_ms": 11.435,
+   "p99_ms": 11.626,
+   "massimo_ms": 11.626,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2879.84870910645
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Alla torre",
+   "passaggio": "secondo",
+   "medio_ms": 8.99572222222222,
+   "p95_ms": 11.582,
+   "p99_ms": 11.896,
+   "massimo_ms": 11.896,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2879.84870910645
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Alla gru",
+   "passaggio": "primo",
+   "medio_ms": 9.65546376811594,
+   "p95_ms": 13.452,
+   "p99_ms": 13.518,
+   "massimo_ms": 13.518,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2879.84870910645
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Alla gru",
+   "passaggio": "secondo",
+   "medio_ms": 9.68904347826087,
+   "p95_ms": 13.516,
+   "p99_ms": 13.662,
+   "massimo_ms": 13.662,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2879.84870910645
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Dentro la casa",
+   "passaggio": "primo",
+   "medio_ms": 10.7443452380952,
+   "p95_ms": 13.042,
+   "p99_ms": 13.526,
+   "massimo_ms": 13.526,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2879.84870910645
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Dentro la casa",
+   "passaggio": "secondo",
+   "medio_ms": 10.7519761904762,
+   "p95_ms": 12.997,
+   "p99_ms": 13.343,
+   "massimo_ms": 13.343,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2879.84870910645
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Dentro la locanda",
+   "passaggio": "primo",
+   "medio_ms": 11.0777645429363,
+   "p95_ms": 13.303,
+   "p99_ms": 13.773,
+   "massimo_ms": 13.959,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2879.84870910645
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Dentro la locanda",
+   "passaggio": "secondo",
+   "medio_ms": 10.9679916897507,
+   "p95_ms": 13.25,
+   "p99_ms": 13.688,
+   "massimo_ms": 13.854,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2879.84870910645
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Attorno alla tavola della locanda",
+   "passaggio": "primo",
+   "medio_ms": 11.9318427672956,
+   "p95_ms": 13.681,
+   "p99_ms": 14.468,
+   "massimo_ms": 14.641,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2879.84870910645
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Attorno alla tavola della locanda",
+   "passaggio": "secondo",
+   "medio_ms": 11.9088616352201,
+   "p95_ms": 13.707,
+   "p99_ms": 14.263,
+   "massimo_ms": 14.33,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2879.84870910645
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Dietro il banco della locanda",
+   "passaggio": "primo",
+   "medio_ms": 10.8378372093023,
+   "p95_ms": 13.225,
+   "p99_ms": 13.379,
+   "massimo_ms": 13.39,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2879.84870910645
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Dietro il banco della locanda",
+   "passaggio": "secondo",
+   "medio_ms": 10.8898062015504,
+   "p95_ms": 13.008,
+   "p99_ms": 13.394,
+   "massimo_ms": 13.427,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2879.84870910645
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Ponte di corda",
+   "passaggio": "primo",
+   "medio_ms": 14.2549765258216,
+   "p95_ms": 17.883,
+   "p99_ms": 18.4,
+   "massimo_ms": 18.84,
+   "scatti": 0,
+   "oltre_16_7": 38,
+   "oltre_33_3": 0,
+   "memoria_mb": 2879.84870910645
+  },
+  {
+   "ris": "FHD",
+   "luce": "giorno",
+   "percorso": "Ponte di corda",
+   "passaggio": "secondo",
+   "medio_ms": 14.1625352112676,
+   "p95_ms": 17.68,
+   "p99_ms": 17.836,
+   "massimo_ms": 18.624,
+   "scatti": 0,
+   "oltre_16_7": 41,
+   "oltre_33_3": 0,
+   "memoria_mb": 2879.84870910645
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Dalla spiaggia alla porta",
+   "passaggio": "primo",
+   "medio_ms": 13.9896588785047,
+   "p95_ms": 15.975,
+   "p99_ms": 16.339,
+   "massimo_ms": 17.13,
+   "scatti": 0,
+   "oltre_16_7": 1,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.91609191895
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Dalla spiaggia alla porta",
+   "passaggio": "secondo",
+   "medio_ms": 14.0397196261682,
+   "p95_ms": 16.056,
+   "p99_ms": 16.865,
+   "massimo_ms": 17.072,
+   "scatti": 0,
+   "oltre_16_7": 4,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Dalla porta alle case",
+   "passaggio": "primo",
+   "medio_ms": 13.0299076086957,
+   "p95_ms": 16.244,
+   "p99_ms": 16.911,
+   "massimo_ms": 17.247,
+   "scatti": 0,
+   "oltre_16_7": 2,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Dalla porta alle case",
+   "passaggio": "secondo",
+   "medio_ms": 12.8844510869565,
+   "p95_ms": 15.8,
+   "p99_ms": 16.733,
+   "massimo_ms": 16.903,
+   "scatti": 0,
+   "oltre_16_7": 2,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Strada delle case",
+   "passaggio": "primo",
+   "medio_ms": 9.57198818897638,
+   "p95_ms": 12.123,
+   "p99_ms": 12.61,
+   "massimo_ms": 12.967,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Strada delle case",
+   "passaggio": "secondo",
+   "medio_ms": 9.60380708661417,
+   "p95_ms": 12.153,
+   "p99_ms": 12.365,
+   "massimo_ms": 12.574,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Dalle case alla veleria",
+   "passaggio": "primo",
+   "medio_ms": 11.2124384615385,
+   "p95_ms": 13.22,
+   "p99_ms": 13.819,
+   "massimo_ms": 17.884,
+   "scatti": 0,
+   "oltre_16_7": 1,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Dalle case alla veleria",
+   "passaggio": "secondo",
+   "medio_ms": 11.05135,
+   "p95_ms": 13.05,
+   "p99_ms": 13.432,
+   "massimo_ms": 13.742,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Dalla veleria alla locanda",
+   "passaggio": "primo",
+   "medio_ms": 11.4207769230769,
+   "p95_ms": 14.259,
+   "p99_ms": 14.606,
+   "massimo_ms": 14.847,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Dalla veleria alla locanda",
+   "passaggio": "secondo",
+   "medio_ms": 11.4447192307692,
+   "p95_ms": 14.239,
+   "p99_ms": 14.64,
+   "massimo_ms": 14.957,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Dalla locanda al ponte",
+   "passaggio": "primo",
+   "medio_ms": 12.9088457943925,
+   "p95_ms": 14.584,
+   "p99_ms": 15.023,
+   "massimo_ms": 15.904,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Dalla locanda al ponte",
+   "passaggio": "secondo",
+   "medio_ms": 12.8009906542056,
+   "p95_ms": 14.463,
+   "p99_ms": 15.196,
+   "massimo_ms": 15.473,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Uscita a piedi",
+   "passaggio": "primo",
+   "medio_ms": 9.85656962025316,
+   "p95_ms": 12.581,
+   "p99_ms": 13.098,
+   "massimo_ms": 13.303,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Uscita a piedi",
+   "passaggio": "secondo",
+   "medio_ms": 9.88895358649789,
+   "p95_ms": 12.457,
+   "p99_ms": 12.709,
+   "massimo_ms": 13.129,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Lungo la banchina",
+   "passaggio": "primo",
+   "medio_ms": 13.4584458204334,
+   "p95_ms": 15.51,
+   "p99_ms": 16.977,
+   "massimo_ms": 17.276,
+   "scatti": 0,
+   "oltre_16_7": 4,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Lungo la banchina",
+   "passaggio": "secondo",
+   "medio_ms": 13.5342105263158,
+   "p95_ms": 15.634,
+   "p99_ms": 17.381,
+   "massimo_ms": 17.561,
+   "scatti": 0,
+   "oltre_16_7": 7,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Alla rimessa",
+   "passaggio": "primo",
+   "medio_ms": 13.1522572815534,
+   "p95_ms": 15.261,
+   "p99_ms": 15.923,
+   "massimo_ms": 16.68,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Alla rimessa",
+   "passaggio": "secondo",
+   "medio_ms": 13.1914466019417,
+   "p95_ms": 15.455,
+   "p99_ms": 16.125,
+   "massimo_ms": 16.337,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Dentro la loggia",
+   "passaggio": "primo",
+   "medio_ms": 13.7016339869281,
+   "p95_ms": 15.585,
+   "p99_ms": 16.457,
+   "massimo_ms": 16.723,
+   "scatti": 0,
+   "oltre_16_7": 1,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Dentro la loggia",
+   "passaggio": "secondo",
+   "medio_ms": 13.7502745098039,
+   "p95_ms": 15.747,
+   "p99_ms": 16.774,
+   "massimo_ms": 16.89,
+   "scatti": 0,
+   "oltre_16_7": 2,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Alla torre",
+   "passaggio": "primo",
+   "medio_ms": 10.8982,
+   "p95_ms": 13.059,
+   "p99_ms": 13.234,
+   "massimo_ms": 13.234,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Alla torre",
+   "passaggio": "secondo",
+   "medio_ms": 10.9732666666667,
+   "p95_ms": 13.221,
+   "p99_ms": 13.494,
+   "massimo_ms": 13.494,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Alla gru",
+   "passaggio": "primo",
+   "medio_ms": 12.4235652173913,
+   "p95_ms": 15.76,
+   "p99_ms": 16.708,
+   "massimo_ms": 16.708,
+   "scatti": 0,
+   "oltre_16_7": 1,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Alla gru",
+   "passaggio": "secondo",
+   "medio_ms": 12.3439420289855,
+   "p95_ms": 15.805,
+   "p99_ms": 16.836,
+   "massimo_ms": 16.836,
+   "scatti": 0,
+   "oltre_16_7": 2,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Dentro la casa",
+   "passaggio": "primo",
+   "medio_ms": 9.90514285714286,
+   "p95_ms": 11.754,
+   "p99_ms": 12.187,
+   "massimo_ms": 12.187,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Dentro la casa",
+   "passaggio": "secondo",
+   "medio_ms": 9.95892857142858,
+   "p95_ms": 11.851,
+   "p99_ms": 12.112,
+   "massimo_ms": 12.112,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Dentro la locanda",
+   "passaggio": "primo",
+   "medio_ms": 10.6991745152355,
+   "p95_ms": 13.435,
+   "p99_ms": 14.545,
+   "massimo_ms": 14.996,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Dentro la locanda",
+   "passaggio": "secondo",
+   "medio_ms": 10.7144127423823,
+   "p95_ms": 13.519,
+   "p99_ms": 14.269,
+   "massimo_ms": 14.449,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Attorno alla tavola della locanda",
+   "passaggio": "primo",
+   "medio_ms": 10.9402704402516,
+   "p95_ms": 12.922,
+   "p99_ms": 13.867,
+   "massimo_ms": 13.935,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Attorno alla tavola della locanda",
+   "passaggio": "secondo",
+   "medio_ms": 10.876534591195,
+   "p95_ms": 12.833,
+   "p99_ms": 13.569,
+   "massimo_ms": 13.611,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Dietro il banco della locanda",
+   "passaggio": "primo",
+   "medio_ms": 10.6886279069767,
+   "p95_ms": 13.535,
+   "p99_ms": 13.872,
+   "massimo_ms": 13.954,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Dietro il banco della locanda",
+   "passaggio": "secondo",
+   "medio_ms": 10.6777984496124,
+   "p95_ms": 13.717,
+   "p99_ms": 13.825,
+   "massimo_ms": 14.473,
+   "scatti": 0,
+   "oltre_16_7": 0,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Ponte di corda",
+   "passaggio": "primo",
+   "medio_ms": 17.150323943662,
+   "p95_ms": 21.153,
+   "p99_ms": 22.246,
+   "massimo_ms": 22.52,
+   "scatti": 0,
+   "oltre_16_7": 153,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  },
+  {
+   "ris": "FHD",
+   "luce": "tramonto",
+   "percorso": "Ponte di corda",
+   "passaggio": "secondo",
+   "medio_ms": 17.4724178403756,
+   "p95_ms": 22.679,
+   "p99_ms": 23.7,
+   "massimo_ms": 23.925,
+   "scatti": 0,
+   "oltre_16_7": 156,
+   "oltre_33_3": 0,
+   "memoria_mb": 2890.92227172852
+  }
+ ],
+ "gradi_max": 81.7,
+ "mhz_min": 1830.0,
+ "sensori": {
+  "gpu_gradi": {
+   "media": 77.2,
+   "max": 82.0
+  },
+  "gpu_uso": {
+   "media": 93.9,
+   "max": 100.0
+  },
+  "gpu_watt": {
+   "media": 114.8,
+   "max": 128.8
+  },
+  "gpu_mhz": {
+   "media": 1849.0,
+   "max": 1890.0
+  },
+  "gpu_memoria_mb": {
+   "media": 4453.7,
+   "max": 4933.0
+  }
+ }
+}

@@ -208,3 +208,16 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Misurato:** cloud (Compatibility, 960 × 540, soli pini, bordi 2x): cambia lo 0,08% dei punti oltre 8 livelli su 255, punti isolati sui bordi (controllo: 0); sfarfallio con la camera in movimento uguale (19,39 contro 19,40 e 13,84 contro 13,84 su 255).
 - **Misurato sul PC (29/12, GTX 1660 Super, QHD, 18 viste):** 0,84 ms in media e fino a 5,57 in meno; cambiano punti isolati in 4 viste ([dati](../ricerche/alleggerimento/dati/giro-2026-12-29-pomeriggio.md)).
 - **Limiti:** nella frangia di due aghi sovrapposti vince l'ultimo disegnato e non il più vicino. Non provato con Forward+ né sul PC.
+
+### Foglie ritagliate sulla forma
+- **Che cosa fa:** Le carte che portano le foglie delle piante basse seguono la forma della foglia, così la scheda disegna meno punti trasparenti.
+- **Stato:** nel porto di prova.
+- **Dove sta:** `src/levels/narrows_porto/riva/leaf_trim.gd`, `leaf_import.gd`, `leaf_outlines.json`; contorni da `tools/art/leaf_outlines.py`. PR 955.
+- **Costo:** 0,26 ms in meno di media in QHD e 0,05 in Full HD; sulla rupe A 1,00 e 0,47 di giorno, 0,90 e 0,29 al tramonto (GTX 1660 Super, 29/12/2026).
+- **Fonte:** adattata (ritaglio delle carte di vegetazione, pratica comune).
+- **Esito in breve:** guadagno sulla rupe, differenza che a occhio non si vede
+- **Problema:** gran parte di ogni carta è vuota, ma la scheda la controlla lo stesso, più volte dove le piante si coprono.
+- **Come funziona:** all'importazione della libreria ogni carta diventa un poligono attorno al contorno della sua foglia.
+- **Misurato:** a vento fermo sulla rupe A cambiano 21.735 punti su 3,7 milioni (0,6%), sparsi; il colore medio resta uguale.
+- **Limiti:** l'immagine non è identica punto per punto.
+- **Provato e scartato:** lo stesso sugli aghi dei pini: 0,06 ms in QHD e 0,02 in Full HD, troppo poco.

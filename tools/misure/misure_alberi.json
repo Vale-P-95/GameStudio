@@ -1,0 +1,79 @@
+[
+ {
+  "nome": "alberi-qhd",
+  "titolo": "Alberi nuovi e pini, QHD",
+  "ramo": "claude/project-thread-3kgwkx",
+  "commit": "33355ac7e99508646e7ff4ad64e5b734c7669f43",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_trees.tscn",
+   "--",
+   "{uscita}",
+   "2560x1440"
+  ],
+  "minuti": 25,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.3,
+  "prove": true
+ },
+ {
+  "nome": "alberi-fhd",
+  "titolo": "Alberi nuovi e pini, Full HD",
+  "ramo": "claude/project-thread-3kgwkx",
+  "commit": "33355ac7e99508646e7ff4ad64e5b734c7669f43",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_trees.tscn",
+   "--",
+   "{uscita}",
+   "1920x1080"
+  ],
+  "minuti": 25,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.3,
+  "prove": true
+ },
+ {
+  "nome": "alberi-memoria",
+  "titolo": "Memoria degli alberi nuovi",
+  "ramo": "claude/project-thread-3kgwkx",
+  "commit": "33355ac7e99508646e7ff4ad64e5b734c7669f43",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_trees.tscn",
+   "--",
+   "{uscita}",
+   "1920x1080",
+   "memoria"
+  ],
+  "minuti": 25,
+  "attesi": [
+   "memoria.json"
+  ],
+  "spazio_gb": 0.3,
+  "prove": true
+ }
+]

@@ -1253,6 +1253,9 @@ msgstr "Risoluzione 3D"
 msgid "UI.GRAPHICS.AA"
 msgstr "Antialiasing"
 
+msgid "UI.GRAPHICS.AA_TEMPORAL"
+msgstr "Affidato a FSR 2.2"
+
 msgid "UI.GRAPHICS.VSYNC"
 msgstr "Sincronia verticale"
 
@@ -3208,6 +3211,9 @@ msgstr "Gioco"
 
 msgid "UI.OPTIONS.VIDEO"
 msgstr "Video"
+
+msgid "UI.OPTIONS.PERFORMANCE"
+msgstr "Prestazioni"
 
 msgid "UI.OPTIONS.AUDIO"
 msgstr "Audio"

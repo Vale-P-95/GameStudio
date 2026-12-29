@@ -132,6 +132,7 @@ Valerio ha risposto "Ok per tutto" alle otto domande del coordinatore. Le prime 
 | D-090 | 29/12/2026 | Danni agli edifici: spigoli rotti, crepe e pietre mancanti, pochi per zona e solo dove c'è un motivo. Riferimento: lo spigolo della rimessa verso il mare. Metodo nostro in Blender, nessun componente a pagamento | Valerio, chat del progetto, 29/12/2026 | Approvata |
 | D-091 | 29/12/2026 | Animazioni nuove di Wren: riferimenti veri, controllo dello scheletro, pose chiave da approvare, poi l'animazione. Ordine: scavalco, appiglio e arrampicata insieme, scala a pioli. Wren fermo ha una posa viva e ogni tanto un gesto, che qualsiasi tasto interrompe; mai in combattimento. Il colpo pesante rifatto è la base e sostituisce la versione A scelta il 28/12 | Valerio, chat del progetto, 29/12/2026 | Approvata |
 | D-092 | 29/12/2026 | Ombre del sole meno morbide solo di giorno; al tramonto restano come sono | Valerio, chat del progetto, 29/12/2026 | Approvata |
+| D-093 | 29/12/2026 | FSR 2 al 67% di partenza, regolabile da un menu Prestazioni. Si tengono gli alleggerimenti più efficaci; le ombre non devono risultare seghettate né tremolanti | Valerio, chat del progetto, 29/12/2026 | Approvata |
 
 ## Proposte aperte (decide Valerio)
 

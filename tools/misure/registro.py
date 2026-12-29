@@ -147,6 +147,16 @@ def confronto(giri, ris):
     return tabella(["Vista (ms)"] + [g["id"] for g in con], righe)
 
 
+SENSORI = (
+    ("gpu_gradi", "GPU °C"), ("cpu_gradi", "CPU °C"), ("gpu_uso", "GPU %"), ("cpu_uso", "CPU %"), ("gpu_watt", "GPU W"),
+    ("gpu_mhz", "GPU MHz"), ("cpu_mhz", "CPU MHz"), ("gpu_memoria_mb", "Memoria video MB"), ("ram_mb", "RAM MB"),
+)
+
+
+def coppia(valore):
+    return f"{valore['media']:.0f} / {valore['max']:.0f}" if valore else "–"
+
+
 def pagina(giri):
     righe = [
         "# Registro delle misure sul PC",
@@ -165,6 +175,10 @@ def pagina(giri):
         ["Giro", "Che cosa", "Commit", "Temperatura massima", "Limiti di confronto"],
         [[g["id"], g["titolo"], g.get("commit", "–"), f"{g['gradi_max']:.0f} °C" if g.get("gradi_max") else "non annotata", g.get("note", "–")] for g in giri],
     )
+    con_sensori = [g for g in giri if g.get("sensori")]
+    if con_sensori:
+        righe += ["", "## Temperature, uso e consumo", "", "Media / massimo mentre la scheda video lavora (uso oltre il 50%). «–»: non registrato.", ""]
+        righe += tabella(["Giro", *(nome for _, nome in SENSORI)], [[g["id"], *(coppia(g["sensori"].get(c)) for c, _ in SENSORI)] for g in con_sensori])
     righe += ["", "## Dove siamo", ""] + stato_di_oggi(giri)
     for ris in ("QHD", "FHD"):
         con_voci = any(v["ris"] == ris for g in giri if not g.get("prove") for v in g.get("voci", []))

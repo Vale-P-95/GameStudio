@@ -228,7 +228,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Costo:** discesa 422 mila triangoli da vicino in 11 pezzi più 70 mila di rupe; scaletta 188 mila in 9 pezzi più 47 mila di nicchia, grotta e pilastri; versioni lontane a parte. Nessuna texture nuova. Millisecondi e memoria sul PC non misurati.
 - **Fonte:** nostra; forma del grigio invariata, materiali dalle tavole della secca e della corderia.
 - **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/discesa-scaletta-2026-12-29.jpg)
-- **Errori da non rifare:** E-282 e E-283.
+- **Errori da non rifare:** E-286 e E-287.
 
 ### Corno d'allarme: uno squillo di sintesi con la risposta delle scogliere
 - **Che cosa fa:** Dal tetto della vedetta Wren suona il corno: uno squillo di tre secondi e quattro echi sempre più sordi.
