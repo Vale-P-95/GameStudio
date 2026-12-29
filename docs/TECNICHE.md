@@ -47,12 +47,12 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Acqua e riva](#acqua-e-riva) | 16 | 8 | 5 |
 | [Vento e vita nell'aria](#vento-e-vita-nellaria) | 4 | 4 |  |
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 10 | 8 | 1 |
-| [Luce e ombre](#luce-e-ombre) | 33 | 8 | 16 |
+| [Luce e ombre](#luce-e-ombre) | 34 | 8 | 16 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 6 | 4 |  |
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 24 | 9 | 4 |
 | [Piante](#piante) | 14 | 6 | 1 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 25 | 1 |  |
-| [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 18 | 6 | 1 |
+| [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 20 | 6 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 8 | 4 | 1 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 22 | 12 | 1 |
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
@@ -164,6 +164,7 @@ Schede complete: [tecniche/luce.md](tecniche/luce.md)
 | <a id="macchie-di-sole-sotto-le-chiome"></a>[Macchie di sole sotto le chiome](tecniche/luce.md#macchie-di-sole-sotto-le-chiome) | scartata | Disegnava a terra le macchie di sole che filtrano fra le foglie. |
 | <a id="ombre-che-si-allargano-con-la-distanza"></a>[Ombre che si allargano con la distanza](tecniche/luce.md#ombre-che-si-allargano-con-la-distanza) | scartata | Sfumava le ombre quanto più erano lontane da ciò che le fa. |
 | <a id="strati-di-luce-salvati-senza-schermo"></a>[Strati di luce salvati senza schermo](tecniche/luce.md#strati-di-luce-salvati-senza-schermo) | scartata | Salvava la luce delle stanze direttamente da Godot senza schermo. |
+| <a id="ombra-dei-capelli-da-una-forma-liscia"></a>[Ombra dei capelli da una forma liscia](tecniche/luce.md#ombra-dei-capelli-da-una-forma-liscia) | in prova | Toglie il tremolio dell'ombra dei capelli sul viso di Wren nei primi piani. |
 
 ### Nebbia, fumo e raggi
 
@@ -282,6 +283,8 @@ Schede complete: [tecniche/animazioni.md](tecniche/animazioni.md)
 | <a id="camminata-dal-movimento-catturato"></a>[Camminata dal movimento catturato](tecniche/animazioni.md#camminata-dal-movimento-catturato) | in prova | Una camminata ricavata da un movimento umano catturato, con i piedi fermi a terra. |
 | <a id="mani-naturali-nel-passo"></a>[Mani naturali nel passo](tecniche/animazioni.md#mani-naturali-nel-passo) | in prova | Orienta palmi e dita in modo naturale mentre Wren cammina. |
 | <a id="pose-chiave-costruite-da-zero"></a>[Pose chiave costruite da zero](tecniche/animazioni.md#pose-chiave-costruite-da-zero) | in prova | Costruisce le pose di un colpo a mano, senza movimento catturato, per approvarle ferme prima di animarle. |
+| <a id="salti-da-pose-chiave-agganciati-a-unaltra-mossa"></a>[Salti da pose chiave agganciati a un'altra mossa](tecniche/animazioni.md#salti-da-pose-chiave-agganciati-a-unaltra-mossa) | in prova | Costruisce salto lungo in corsa e discesa dall'alto, che partono e finiscono dentro corsa o posa ferma senza scatti. |
+| <a id="posa-viva-da-fermo-e-gesti"></a>[Posa viva da fermo e gesti](tecniche/animazioni.md#posa-viva-da-fermo-e-gesti) | in prova | Tiene vivo Wren quando sta fermo, con respiro, peso che passa da una gamba all'altra e tre gesti. |
 | <a id="salti-capriole-e-colpi-da-movimento-catturato"></a>[Salti, capriole e colpi da movimento catturato](tecniche/animazioni.md#salti-capriole-e-colpi-da-movimento-catturato) | in prova | Salti, capriole e colpi di spada ricavati da movimenti catturati. |
 | <a id="guardia-degli-scarponi"></a>[Guardia degli scarponi](tecniche/animazioni.md#guardia-degli-scarponi) | in prova | Evita che gli scarponi entrino negli scalini, guardando un attimo avanti. |
 | <a id="controllo-delle-clip-con-keyframe-coach"></a>[Controllo delle clip con `keyframe-coach`](tecniche/animazioni.md#controllo-delle-clip-con-keyframe-coach) | strumento in uso | Controlla se in un'animazione i piedi entrano a terra o la ripetizione scatta. |

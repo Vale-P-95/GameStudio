@@ -377,3 +377,14 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** provata.
 - **Come funziona:** Strati di luce salvati da Godot senza schermo come `Texture2DArray`.
 - **Esito:** Il disegno finto della modalità senza schermo salva una risorsa vuota: meglio un EXR a strisce con l'importatore `2d_array_texture`.
+
+### Ombra dei capelli da una forma liscia
+- **Che cosa fa:** Toglie il tremolio dell'ombra dei capelli sul viso di Wren nei primi piani.
+- **Stato:** in prova. Non è nel gioco; serve solo ai primi piani con ombre fini.
+- **Dove sta:** `tools/blender/wren/anima/ombra_capelli.py`. PR 890.
+- **Costo:** 9.000 triangoli nelle ombre, al posto delle ciocche. Millisecondi non misurati.
+- **Fonte:** pratica comune, script nostro
+- **Problema:** le ciocche sono più sottili di un punto della mappa delle ombre: la loro ombra compare e sparisce a ogni passo.
+- **Come funziona:** i capelli diventano un volume a cubetti di 6 mm, lisciato e rientrato di 18 mm; le ciocche si vedono ma non fanno ombra, la fa il volume, che segue l'osso della testa. Con un rientro di 6 mm l'ombra sulla tempia era troppo larga.
+- **Misurato (29/12, GTX 1660 Super, rientro 6 mm):** variazione fra fotogrammi su tempia e guancia, con testa ferma nell'inquadratura: ciocche 1,61, forma liscia 0,45, nessuna ombra dei capelli 0,23.
+- **Con il sole del porto:** 0,22 in tutti e tre i casi. Le ombre coprono 130 m e la prima fascia è larga circa 12 m: l'ombra dei capelli sul viso non si disegna, quindi non trema ma manca. Misurato con quei valori nella scena di prova, non nel porto intero.

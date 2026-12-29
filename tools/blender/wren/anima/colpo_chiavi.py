@@ -8,7 +8,6 @@ una rotazione sola del pugno, non due direzioni separate: il filo non puo' ribal
 """
 
 import json
-import math
 import os
 import sys
 

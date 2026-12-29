@@ -15,7 +15,6 @@ import sys
 
 import bpy
 import numpy as np
-from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../corpo"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

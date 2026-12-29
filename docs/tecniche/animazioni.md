@@ -175,8 +175,8 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Pose chiave costruite da zero
 - **Che cosa fa:** Costruisce le pose di un colpo a mano, senza movimento catturato, per approvarle ferme prima di animarle.
-- **Stato:** in prova. Aspetta il parere di Valerio sulle pose del colpo pesante.
-- **Dove sta:** `tools/blender/wren/anima/chiavi.py`, scheda `anima/schede/pesante_pose.json`, scatti con `prototypes/wren-animazioni/prova.tscn`. PR 890.
+- **Stato:** in prova. Le sei pose del colpo pesante sono approvate da Valerio (29/12); il colpo animato aspetta il suo parere.
+- **Dove sta:** `tools/blender/wren/anima/chiavi.py` (pose), `colpo_chiavi.py` (movimento), scheda `anima/schede/pesante_pose.json`, scatti con `prototypes/wren-animazioni/prova.tscn`. PR 890.
 - **Costo:** nessuno in gioco.
 - **Fonte:** pratica comune, script nostro
 - **Problema:** il primo colpo pesante veniva da una battuta di baseball, con mani e lama guidate sopra un corpo che faceva altro: senza coordinazione né peso.
@@ -184,7 +184,30 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Limiti del polso:** lo script misura piega e giro di ogni polso e cerca come girare il pugno sul manico. Sopra i 50° circa la posa si corregge spostando mani, lama e gomiti.
 - **Misurato (sei pose):** mani sul manico entro 0,1 mm, polsi fra 1° e 57°, lama ad almeno 30 mm dal corpo.
 - **Braccio davanti al petto:** se il braccio attraversa il petto oltre il davanti (provato a 85°) la manica rientra nella giacca. Lo script stampa l'angolo (`traversa`); sotto i 30° circa la spalla resta pulita, senza toccare scheletro e pesi.
+- **Dalle pose al movimento:** `colpo_chiavi.py` dà a ogni parte i suoi tempi (`schede/pesante_tempi.json`): parte il bacino, poi petto, mani e lama. Il pugno gira lungo gli archi fra le chiavi, il piede dietro ruota sull'avampiede. Durata 1,55 s, impatto a 0,645 s, punta a 21-22 m/s, filo entro 15° dalla direzione del moto, lama mai a meno di 30 mm dal corpo.
 - **Fonti lette:** [colpi di spada a due mani](../ricerche/colpi-di-spada/README.md).
+
+### Salti da pose chiave agganciati a un'altra mossa
+- **Che cosa fa:** Costruisce salto lungo in corsa e discesa dall'alto, che partono e finiscono dentro corsa o posa ferma senza scatti.
+- **Stato:** in prova. Aspetta il parere di Valerio (29/12).
+- **Dove sta:** `tools/blender/wren/anima/salti.py`, schede `salto_lungo.json` e `discesa.json`, scena `prototypes/wren-animazioni/salti.tscn`. PR 890.
+- **Costo:** nessuno in gioco oltre alla clip.
+- **Fonte:** inventata, si appoggia alle pose chiave
+- **Problema:** un salto costruito a parte non si attacca alla corsa: gambe e braccia si trovano in un punto diverso del passo.
+- **Come funziona:** le prime e le ultime chiavi sono fotogrammi veri della corsa o della posa ferma, quelle in mezzo sono pose date a mano. Il salto lungo stacca di sinistro e atterra di destro, così il passo continua da dove era. I piedi si muovono dal punto sotto l'avampiede: il tallone sale e scende senza farli scivolare. Giacca, capelli e dita ai due capi tornano quelli della mossa vicina.
+- **Tempi presi dal gioco:** salto a 5 m/s, gravità 9,8 che in discesa vale 1,6 volte: 0,91 s di volo e 5,5 m a 6 m/s. Discesa da 3 m: 0,75 s di volo.
+- **Misurato:** piede d'appoggio fermo entro 2 mm; mani e avambracci fuori dai vestiti nel salto lungo, nella discesa al massimo 5 mm lontano dai capi della clip.
+
+### Posa viva da fermo e gesti
+- **Che cosa fa:** Tiene vivo Wren quando sta fermo, con respiro, peso che passa da una gamba all'altra e tre gesti.
+- **Stato:** in prova. Aspetta il parere di Valerio (29/12). La logica che la accende nel gioco non è ancora scritta.
+- **Dove sta:** `tools/blender/wren/anima/fermo.py`, occhi e palpebre in `prototypes/wren-animazioni/volto.gd`. PR 890.
+- **Costo:** non misurato.
+- **Fonte:** inventata
+- **Problema:** un personaggio fermo e immobile sembra un manichino.
+- **Come funziona:** il ciclo dura 16 s, con quattro respiri e un cambio di gamba non simmetrico. Ogni gesto (si guarda intorno, si sistema la giacca, scioglie la spalla) è lo stesso ciclo dal secondo zero con un movimento sopra: alla fine il ciclo riprende dallo stesso secondo. Prima si muovono gli occhi, poi la testa, poi il busto. Occhi e palpebre stanno in un file a parte, un valore per fotogramma.
+- **Come si accende (deciso con Valerio):** un gesto dopo 6-8 s senza comandi, mai due volte lo stesso di fila; qualsiasi tasto lo interrompe subito; niente gesti in combattimento; la telecamera non si muove da sola.
+- **Misurato:** mani nei vestiti al massimo 3 mm; 17 mm per i fotogrammi in cui le dita prendono e lasciano la giacca.
 
 ### Salti, capriole e colpi da movimento catturato
 - **Che cosa fa:** Salti, capriole e colpi di spada ricavati da movimenti catturati.

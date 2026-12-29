@@ -21,3 +21,4 @@ Come nascono le animazioni: [TECNICHE](../../docs/TECNICHE.md#salti-capriole-e-c
 
 ## Prove brevi
 `prova.tscn` legge `prova.json` (elenco di scene o di pose ferme, formato in testa a `prova.gd`) e salva i fotogrammi in PNG nella cartella data con `dove=`. Serve per confronti prima e dopo e per le pose chiave, senza rifare tutto il film.
+Una scena con `seq` mette più mosse in fila e muove anche occhi e palpebre. `salti.tscn` fa lo stesso su una banchina con un varco di 4,6 m e un bordo alto 3 m, con la traiettoria di salto del gioco.
