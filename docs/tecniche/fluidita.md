@@ -305,3 +305,27 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** Wren fa ombra con una copia ridotta che si vede solo nelle ombre. Il fuoco guarda solo la sagoma della stanza e chi ci sta dentro. La sua mappa ha due facce invece di sei, tranne nella locanda. Sole e cielo ridisegnano la sagoma di una stanza solo se le si è entro 10 m. Da 10 a 15 m di distanza l'ombra del fuoco smette anche di oscillare, e la luce ferma tiene quella già disegnata.
 - **Come si usa:** una lampada nuova dentro una stanza deve vedere `LitRoom.SHAPE_LAYER`; una di fuori può escluderlo.
 - **Provato e scartato:** togliere l'occlusione ambientale dentro le stanze cambia un poco i colori di Wren; due facce sole nella locanda disegnano righe sulle pareti lontane.
+
+### Muri che nascondono nel porto
+- **Che cosa fa:** Quello che sta dietro muri, tetti e rocce non viene disegnato (occlusion culling).
+- **Stato:** nel porto di prova.
+- **Dove sta:** `src/levels/narrows_porto/harbour_occluders.gd`, `narrows_porto.gd`.
+- **Costo:** sagome semplici fatte al caricamento, al massimo 40.000 triangoli in tutto, disegnate dal processore. Guadagno: 0,5-1,4 ms di scheda video vicino ai muri, nulla sulla rupe (GTX 1660 Super, 2560 × 1440, 29/12/2026, [misure](../ricerche/alleggerimento/dati/prove-acqua-sabbia-2026-12-29.md)).
+- **Fonte:** funzione di Godot; le sagome ricavate dalle forme d'ombra sono nostre.
+- **Esito in breve:** immagine identica in 16 viste ferme, 0,5-1,4 ms in meno vicino ai muri
+- **Problema:** il porto disegnava anche stanze e piante coperte dai muri.
+- **Come funziona:** le forme grigie, le forme d'ombra di case e stanze e le rocce lontane, rese semplici, fanno da schermo.
+- **Come si usa:** agisce da sola nel porto. `tools/godot/harbour_trials.tscn` la spegne per confronto.
+- **Limiti:** controllata con immagini ferme: in movimento va guardata. Nelle Pianure non dava guadagno (E-74). Non nasconde le ombre.
+
+### Ombre leggere delle piante basse
+- **Che cosa fa:** I ciuffi d'erba gettano l'ombra con la forma più semplice, e quelli lontani non ne gettano.
+- **Stato:** nel porto di prova.
+- **Dove sta:** `src/levels/narrows_porto/riva/shore_plants.gd` (`light_above`, `far_unshaded_under`), `harbour_shore.tscn`.
+- **Costo:** nessuna memoria in più. Guadagno sul PC **non misurato**.
+- **Fonte:** pratica comune (ombre con un livello di dettaglio più basso).
+- **Esito in breve:** meno triangoli d'ombra, guadagno da misurare
+- **Problema:** le piante basse portano 6-9 milioni di triangoli, e il sole li disegna più volte per le ombre.
+- **Come funziona:** sopra 1.500 triangoli il ciuffo vicino proietta il secondo livello; il terzo livello, oltre 26 m, non proietta per le piante più basse di 70 cm.
+- **Come si usa:** `lightened = false` rimette le ombre intere, per il confronto.
+- **Limiti:** le ombre dei fili vicini cambiano disegno: da guardare sulle immagini.

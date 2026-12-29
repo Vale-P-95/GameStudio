@@ -9,6 +9,7 @@
 class_name NarrowsPorto
 extends Node3D
 
+const HarbourOccluders := preload("harbour_occluders.gd")
 const PLAYER := preload("res://src/gameplay/player/player.tscn")
 const LAYOUT := "res://src/levels/narrows_porto/data/porto_grigio.json"
 const SURFACE := preload("res://src/levels/narrows_porto/greybox.gdshader")
@@ -68,6 +69,8 @@ const HATCH_NEAR := 1.2
 @export var tints: Dictionary[String, Color] = {}
 
 var data: Dictionary = {}
+## What the occlusion culling of the walls was built from (see HarbourOccluders.add).
+var occluded: Dictionary = {}
 var player: Player
 ## The view in use: a copy, so that the wheel does not change the one it comes from.
 var view: CameraView
@@ -100,6 +103,7 @@ func _ready() -> void:
 	_light()
 	_share_shadow_map()
 	_stand_ladders()
+	_hide_what_walls_cover()
 	if not with_player:
 		$Overlay.visible = false
 		return
@@ -115,9 +119,38 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	get_viewport().use_occlusion_culling = false
 	for quarter in _shares_before.size():
 		get_viewport().set_positional_shadow_atlas_quadrant_subdiv(quarter, _shares_before[quarter])
 	_shares_before.clear()
+
+
+## Occlusion culling: walls, roofs and far rocks, made simple, hide what stands behind them.
+func _hide_what_walls_cover() -> void:
+	var holder := Node3D.new()
+	holder.name = "Occluders"
+	add_child(holder)
+	occluded = HarbourOccluders.add(holder, _solid_meshes())
+	get_viewport().use_occlusion_culling = true
+
+
+## The opaque shapes that hide: the grey pieces, the shadow shapes of the finished corners and of
+## the rooms (walls and roofs made simple) and the far rocks of the cliff. Plants stay out: their
+## shadow shapes are fuller than what is seen.
+func _solid_meshes() -> Array:
+	var meshes: Array = find_children("Drawn_*", "MeshInstance3D", false, false)
+	var makers: Array = find_children("*", "FinishedCorner", false, false)
+	makers.append_array(find_children("*", "LitRoom", false, false))
+	for maker: Node in makers:
+		for drawn: MeshInstance3D in maker.find_children("*", "MeshInstance3D", true, false):
+			if drawn.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:
+				meshes.append(drawn)
+	var rocks := get_node_or_null("HarbourShore/Rocks")
+	if rocks != null:
+		for drawn: MeshInstance3D in rocks.find_children("*", "MeshInstance3D", true, false):
+			if drawn.visibility_range_begin > 0.0:
+				meshes.append(drawn)
+	return meshes
 
 
 func _physics_process(delta: float) -> void:

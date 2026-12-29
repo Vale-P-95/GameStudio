@@ -41,6 +41,8 @@ script = ExtResource("3_plants")
 library = ExtResource("lib_piante_rupe")
 planting = ExtResource("set_plants")
 until = PackedFloat32Array(8, 26, 140)
+light_above = 1500
+far_unshaded_under = 0.7
 
 [node name="Pines" type="Node3D" parent="."]
 script = ExtResource("3_plants")
