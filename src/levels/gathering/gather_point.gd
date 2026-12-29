@@ -6,6 +6,8 @@ extends Area3D
 const REACH := 2.0
 ## One model per item (tools/blender/gather_plants.py).
 const MODELS := "res://assets/art/3d/props/gather/gather_%s.glb"
+## Leaf veins and relief shared by the orchard plants, so they are not packed in every model.
+const LEAF := "res://assets/art/3d/props/gather/venature_orto%s.png"
 const OUTLINE := "res://assets/art/shaders/ink_outline.gdshader"
 ## Thinner than the outline of a tree: these are hand-sized things.
 const OUTLINE_WIDTH := 0.003
@@ -50,7 +52,11 @@ func _build_look(own: String) -> void:
 		for node in model.find_children("*", "MeshInstance3D", true, false):
 			var drawn := (node as MeshInstance3D).mesh
 			for surface in drawn.get_surface_count():
-				(drawn.surface_get_material(surface) as BaseMaterial3D).vertex_color_use_as_albedo = true
+				var leaf := drawn.surface_get_material(surface) as BaseMaterial3D
+				leaf.vertex_color_use_as_albedo = true
+				leaf.albedo_texture = load(LEAF % "")
+				leaf.normal_enabled = true
+				leaf.normal_texture = load(LEAF % "_normali")
 		return
 	var ink := ShaderMaterial.new()
 	ink.shader = load(OUTLINE)
