@@ -18,14 +18,19 @@ import crepe
 from rompi import scheggia
 
 # assi di Blender del porto: x a est, y verso la rupe, z in alto.
-# Gli spigoli rotti: (x, y dello spigolo, verso in cui guarda, morsi (quota, mezza altezza, fondo), perché).
+BANCHINA = 3.5
+# Gli spigoli rotti: (x, y dello spigolo, verso in cui guarda, morsi (quota, mezza altezza, fondo),
+# piano su cui cadono i pezzi, perché).
 # Lo spigolo perde pietra davvero, malta compresa, e quello che manca sta a pezzi ai suoi piedi.
 MORSI_GRANDI = ((3.62, 0.34, 0.17), (4.62, 0.42, 0.25), (5.45, 0.16, 0.10))
 ROTTURE = [
-    (26.98, 9.89, (-1, -1), ((3.95, 0.30, 0.16), (4.72, 0.36, 0.21)), "porta del porto: i mozzi dei carri battono sullo stipite"),
-    (33.67, 9.99, (-1, -1), MORSI_GRANDI, "rimessa: le barche tirate dentro urtano il pilastro"),
-    (34.33, 9.99, (1, -1), ((3.70, 0.30, 0.14), (4.35, 0.34, 0.20)), "rimessa: le barche tirate dentro urtano il pilastro"),
-    (39.00, 9.99, (1, -1), ((3.62, 0.34, 0.24), (4.00, 0.34, 0.26), (5.38, 0.48, 0.36)), "rimessa: lo spigolo verso il mare, sale, gelo e onde"),  # in mezzo resta sano: lì è murato l'anello
+    (26.98, 9.89, (-1, -1), ((3.95, 0.30, 0.16), (4.72, 0.36, 0.21)), BANCHINA, "porta del porto: i mozzi dei carri battono sullo stipite"),
+    (33.67, 9.99, (-1, -1), MORSI_GRANDI, BANCHINA, "rimessa: le barche tirate dentro urtano il pilastro"),
+    (34.33, 9.99, (1, -1), ((3.70, 0.30, 0.14), (4.35, 0.34, 0.20)), BANCHINA, "rimessa: le barche tirate dentro urtano il pilastro"),
+    (39.00, 9.99, (1, -1), ((3.62, 0.34, 0.24), (4.00, 0.34, 0.26), (5.38, 0.48, 0.36)), BANCHINA, "rimessa: lo spigolo verso il mare, sale, gelo e onde"),  # in mezzo resta sano: lì è murato l'anello
+    # l'arrivo della scala in terrazza e l'angolo della Casa 3, dove Wren passa rasente
+    (26.96, 23.08, (-1, 1), ((10.80, 0.30, 0.20), (11.45, 0.42, 0.32)), 10.50, "scala: l'arrivo in terrazza, carichi urtati all'uscita"),
+    (26.47, 25.53, (1, -1), ((10.92, 0.42, 0.30), (11.98, 0.38, 0.26)), 10.50, "casa 3: l'angolo sul passaggio delle reti"),
 ]
 # (centro, raggi, dove finisce (x, y, z del piano), giro in radianti, perché)
 TOLTE = [
@@ -232,7 +237,7 @@ def _oltre(p, x, y, verso, morsi):
     return np.where(vicino & (taglio > 0), (p - (x, y, 0)) @ n + taglio, -9.0), n
 
 
-def _mordi(parte, x, y, verso, morsi):
+def _mordi(parte, x, y, verso, morsi, piano):
     """Taglia lo spigolo: i punti oltre la frattura rientrano fin quasi sulla frattura. Le facce rotte restano a spigolo vivo.
 
     Ne resta un quinto di rilievo: schiacciarli tutti sullo stesso piano farebbe combaciare davanti e dietro delle pietre.
@@ -252,12 +257,17 @@ def _mordi(parte, x, y, verso, morsi):
         p, f, u, c, liscio = _fitti(parte, tocca)
     oltre, n = _oltre(p, x, y, verso, morsi)
     oltre = np.clip(oltre, 0, None)
+    nuovo = piano != BANCHINA
+    if nuovo:  # il suolo e i gradini su cui si cammina non si toccano
+        oltre[p[:, 2] < piano + 0.03] = 0
     if not (oltre > 0).any():
         return [parte]
     # la malta (le parti a spigolo vivo) sta un dito più dentro: se no, schiacciata contro le pietre, le buca
     dietro = 0.0 if liscio else 0.035 * np.clip(oltre / 0.05, 0, 1)
     p = p - (0.82 * oltre + dietro)[:, None] * n
     rotti = np.clip(oltre / 0.04, 0, 1)[:, None]
+    if nuovo:  # qui i muri sono scuri di muschio e malta: senza pietra chiara la rottura sembra una macchia
+        c = c + rotti * (np.maximum(c, 0.85) - c)
     c = c * (1 - rotti + rotti * np.array((0.92, 0.85, 0.74)))  # il cuore della pietra, fresco, e la terra della malta
     vive = (oltre[f] > 0.02).all(1)
     # sulla frattura la trama si rimette di piatto: trascinata coi punti si stirerebbe
@@ -265,7 +275,7 @@ def _mordi(parte, x, y, verso, morsi):
     return [(p, f[~vive], u[~vive], c, liscio), (p, f[vive], piatta[f[vive]], c, False)]
 
 
-def _caduti(blocco, can, x, y, verso, quanti, seme):
+def _caduti(blocco, can, x, y, verso, piano, quanti, seme):
     """I pezzi dello spigolo ai suoi piedi: qualche blocco spezzato e le sue schegge."""
     caso = np.random.default_rng(seme)
     n = np.array(verso, float) / np.linalg.norm(verso)
@@ -280,7 +290,7 @@ def _caduti(blocco, can, x, y, verso, quanti, seme):
 
         def posa(p, m=m, giri=giri, posto=posto, s=s):
             q = scheggia(p, m, np.random.default_rng(s), 1.0, profonda=0.09, lunga=0.2)
-            return (q - m * (0.5, 0.5, 0)) @ giri + (*posto, 3.495)
+            return (q - m * (0.5, 0.5, 0)) @ giri + (*posto, piano - 0.005)
 
         blocco(can, "pietra", tuple(m), posa, 0.012, 0.08, 0.006, 0.012, np.array((0.78, 0.72, 0.62)) * caso.uniform(0.85, 1.05))
 
@@ -289,10 +299,10 @@ def avvolgi_finisci(finisci, blocco):
     def rotto(can, nome, *altri, **kw):
         if os.environ.get("SENZA_DANNI") or nome.startswith(("Lontano", "Ombra")) or not can.parti.get("pietra"):
             return finisci(can, nome, *altri, **kw)
-        for i, (x, y, verso, morsi, perche) in enumerate(ROTTURE):
+        for i, (x, y, verso, morsi, piano, perche) in enumerate(ROTTURE):
             parti, toccato = [], False
             for parte in can.parti["pietra"]:
-                nuove = _mordi(parte, x, y, verso, morsi)
+                nuove = _mordi(parte, x, y, verso, morsi, piano)
                 toccato |= nuove[0] is not parte
                 parti += nuove
             can.parti["pietra"] = parti
@@ -300,7 +310,7 @@ def avvolgi_finisci(finisci, blocco):
                 CONTA[perche] = CONTA.get(perche, 0) + 1
                 if i not in _FATTI:
                     _FATTI.add(i)
-                    _caduti(blocco, can, x, y, verso, 7, 41 + i)
+                    _caduti(blocco, can, x, y, verso, piano, 7 if piano == BANCHINA else 5, 41 + i)
         return finisci(can, nome, *altri, **kw)
 
     return rotto
