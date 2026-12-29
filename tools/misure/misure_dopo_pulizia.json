@@ -1,0 +1,43 @@
+[
+ {
+  "nome": "zona-base",
+  "titolo": "Porto allargato senza le protezioni (base), QHD",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "7efe6bce8",
+  "comando": [
+   "{python}",
+   "{qui}/misura_zona.py",
+   "{godot}",
+   "{copia}",
+   "{uscita}"
+  ],
+  "minuti": 30,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.3
+ },
+ {
+  "nome": "zona-protezioni",
+  "titolo": "Porto allargato con protezioni di tetti e scale (PR 944), QHD",
+  "ramo": "claude/project-thread-n0ztus",
+  "commit": "2e28f0d2f",
+  "comando": [
+   "{python}",
+   "{qui}/misura_zona.py",
+   "{godot}",
+   "{copia}",
+   "{uscita}",
+   "punti={uscita}/../zona-base/costi.json"
+  ],
+  "minuti": 30,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.3
+ }
+]
