@@ -1,0 +1,125 @@
+{
+ "id": "2026-12-29-3-porto",
+ "titolo": "Porto dopo gli interventi",
+ "commit": "d881713b1",
+ "note": "Con barche e spigoli rotti, senza la torre nuova. Scheda al più 81 °C.",
+ "prove": false,
+ "viste": [
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 32.75,
+   "memoria_mb": 3032
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 21.92,
+   "memoria_mb": 3032
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 16.62,
+   "memoria_mb": 3032
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 16.83,
+   "memoria_mb": 3032
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 36.12,
+   "memoria_mb": 3032
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 24.43,
+   "memoria_mb": 3032
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 24.88,
+   "memoria_mb": 3032
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 19.75,
+   "memoria_mb": 3032
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 22.06,
+   "memoria_mb": 2884
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 14.3,
+   "memoria_mb": 2884
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 11.0,
+   "memoria_mb": 2884
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 11.32,
+   "memoria_mb": 2884
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 24.31,
+   "memoria_mb": 2884
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 15.88,
+   "memoria_mb": 2884
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 17.27,
+   "memoria_mb": 2884
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 13.22,
+   "memoria_mb": 2884
+  }
+ ],
+ "voci": [],
+ "cammino": [],
+ "gradi_max": 78.5,
+ "mhz_min": 1845.0
+}

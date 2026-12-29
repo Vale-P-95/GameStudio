@@ -11,7 +11,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
   | Mattina | 28-60 fps | 41-90 fps |
   | Pomeriggio | 33-67 fps | 48-99 fps |
 
-  Di giorno tre viste su quattro in QHD stanno intorno ai 60. Al tramonto no: la rupe è a 30,3 ms, il traguardo è 16,7 (D-086). Alleggeriti a parità di immagine pini, piante basse, sabbia, schiuma e bagnato; ombre meno morbide solo di giorno (D-092). Scartate le sagome d'ombra semplici. **Prossimo passo:** finire letture, ricerche e video, poi un nuovo piano (D-088).
+  Di giorno tre viste su quattro in QHD stanno intorno ai 60. Al tramonto no: la rupe è a 30,3 ms, il traguardo è 16,7 (D-086). Alleggeriti a parità di immagine pini, piante basse, sabbia, schiuma e bagnato; ombre meno morbide solo di giorno (D-092). Scartate le sagome d'ombra semplici. **Prossimo passo:** finire letture, ricerche e video, poi un nuovo piano (D-088). Tutte le prove, con classifica e confronti, nel [registro delle misure](../misure/REGISTRO.md); il piano proposto è [qui](../ricerche/alleggerimento/piano-2026-12-29.md).
 - **Superfici con volume nelle sette terre (26/12):** atlanti degli edifici con altezza vera, rupi, massi e dieci terreni rifatti ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)). Millisecondi in QHD da misurare sul PC.
 - Nuvole e sfondi lontani cotti con la luce in tutte le terre (26/12): meno conti nello shader del cielo, circa 11 MB in più per terra, 69 in meno a Eight Vales. Millisecondi in QHD da misurare sul PC.
 - Acqua di tutte le terre rifatta nell'aspetto (26/12): rive ferme e bagnate, fondali visibili, riflessi veri ([scheda](../TECNICHE.md#riva-ferma-e-acqua-limpida)). Costo in QHD da misurare. Dopo viene il movimento: onde nelle altre terre, scie, spruzzi, nuoto di Wren.
@@ -48,4 +48,5 @@ Un giro unico di misure sul PC, poi decidere quali tecniche accendere.
 - [tecniche](../TECNICHE.md)
 - [errori](../ERRORI.md)
 - [misure](../tech/misure-prestazioni.md)
+- [registro delle misure](../misure/REGISTRO.md)
 - [memoria texture](../tech/memoria-texture.md)

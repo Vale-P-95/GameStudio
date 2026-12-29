@@ -7,7 +7,7 @@ Che cosa pesa davvero nel porto, misurato il 29/12: [classifica dei costi](class
 Ricerca del 25/12/2026, chiesta da Valerio. **Niente installato, provato o misurato di nuovo**: i numeri nostri sono quelli già nel repo.
 Non ripete [ottimizzazione](../../tech/ottimizzazione-godot-gtx1660.md), [tecniche nuove](../../tech/tecniche-nuove-rendering-2026-12.md) e [memoria texture](../../tech/memoria-texture.md).
 
-Altre pagine: [vegetazione fitta e fotogrammi stabili](vegetazione-e-stabilita.md) (29/12: studi, fattibilità in Godot 4.7, proposte per la rupe) e [classifica dei costi](classifica-costi-porto.md).
+Il [piano di ottimizzazione proposto](piano-2026-12-29.md), il [registro delle misure](../../misure/REGISTRO.md) e le altre pagine: [vegetazione fitta e fotogrammi stabili](vegetazione-e-stabilita.md) (29/12: studi, fattibilità in Godot 4.7, proposte per la rupe) e [classifica dei costi](classifica-costi-porto.md).
 
 ## In breve
 

@@ -1,0 +1,1482 @@
+{
+ "id": "2026-12-29-1-notte",
+ "titolo": "Porto e riva, voce per voce",
+ "commit": "8ba45038a",
+ "note": "Prima di ogni alleggerimento, prima della torre nuova e delle barche.",
+ "prove": false,
+ "viste": [
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 34.41,
+   "memoria_mb": null
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 37.47,
+   "memoria_mb": null
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 22.99,
+   "memoria_mb": null
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 25.03,
+   "memoria_mb": null
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 17.88,
+   "memoria_mb": null
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 25.4,
+   "memoria_mb": null
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 18.12,
+   "memoria_mb": null
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 20.44,
+   "memoria_mb": null
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 22.77,
+   "memoria_mb": null
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 25.36,
+   "memoria_mb": null
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 14.57,
+   "memoria_mb": null
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 16.2,
+   "memoria_mb": null
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 11.65,
+   "memoria_mb": null
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 18.35,
+   "memoria_mb": null
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 11.87,
+   "memoria_mb": null
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 13.82,
+   "memoria_mb": null
+  }
+ ],
+ "voci": [
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "tre quarti dei pixel",
+   "risparmio_ms": 19.03
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "tre quarti dei pixel",
+   "risparmio_ms": 13.08
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "tre quarti dei pixel",
+   "risparmio_ms": 9.22
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "tre quarti dei pixel",
+   "risparmio_ms": 9.61
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "tre quarti dei pixel",
+   "risparmio_ms": 20.39
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "tre quarti dei pixel",
+   "risparmio_ms": 14.05
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "tre quarti dei pixel",
+   "risparmio_ms": 11.64
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "tre quarti dei pixel",
+   "risparmio_ms": 10.83
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "tutta la riva",
+   "risparmio_ms": 17.23
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "tutta la riva",
+   "risparmio_ms": 6.95
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "tutta la riva",
+   "risparmio_ms": 1.11
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "tutta la riva",
+   "risparmio_ms": 1.47
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "tutta la riva",
+   "risparmio_ms": 19.42
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "tutta la riva",
+   "risparmio_ms": 8.15
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "tutta la riva",
+   "risparmio_ms": 3.39
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "tutta la riva",
+   "risparmio_ms": 1.6
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "FSR 2 qualità (67%)",
+   "risparmio_ms": 10.91
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "FSR 2 qualità (67%)",
+   "risparmio_ms": 6.46
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "FSR 2 qualità (67%)",
+   "risparmio_ms": 4.19
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "FSR 2 qualità (67%)",
+   "risparmio_ms": 5.06
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "FSR 2 qualità (67%)",
+   "risparmio_ms": 11.78
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "FSR 2 qualità (67%)",
+   "risparmio_ms": 7.18
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "FSR 2 qualità (67%)",
+   "risparmio_ms": 6.06
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "FSR 2 qualità (67%)",
+   "risparmio_ms": 5.83
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "ombre del sole",
+   "risparmio_ms": 11.24
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "ombre del sole",
+   "risparmio_ms": 6.77
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "ombre del sole",
+   "risparmio_ms": 3.68
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "ombre del sole",
+   "risparmio_ms": 4.3
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "ombre del sole",
+   "risparmio_ms": 6.18
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "ombre del sole",
+   "risparmio_ms": 3.56
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "ombre del sole",
+   "risparmio_ms": 4.55
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "ombre del sole",
+   "risparmio_ms": 2.16
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "pini",
+   "risparmio_ms": 11.4
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "pini",
+   "risparmio_ms": 7.59
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "pini",
+   "risparmio_ms": -0.09
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "pini",
+   "risparmio_ms": 0.2
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "pini",
+   "risparmio_ms": 12.61
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "pini",
+   "risparmio_ms": 8.62
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "pini",
+   "risparmio_ms": 0.28
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "pini",
+   "risparmio_ms": -0.1
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "occlusione ambientale",
+   "risparmio_ms": 5.84
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "occlusione ambientale",
+   "risparmio_ms": 3.92
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "occlusione ambientale",
+   "risparmio_ms": 2.92
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "occlusione ambientale",
+   "risparmio_ms": 2.71
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "occlusione ambientale",
+   "risparmio_ms": 5.55
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "occlusione ambientale",
+   "risparmio_ms": 3.71
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "occlusione ambientale",
+   "risparmio_ms": 2.74
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "occlusione ambientale",
+   "risparmio_ms": 2.4
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "piante basse della riva",
+   "risparmio_ms": 9.71
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "piante basse della riva",
+   "risparmio_ms": 1.95
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "piante basse della riva",
+   "risparmio_ms": -0.06
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "piante basse della riva",
+   "risparmio_ms": 0.14
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "piante basse della riva",
+   "risparmio_ms": 11.22
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "piante basse della riva",
+   "risparmio_ms": 2.5
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "piante basse della riva",
+   "risparmio_ms": 0.9
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "piante basse della riva",
+   "risparmio_ms": 0.12
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "antialiasing",
+   "risparmio_ms": 4.6
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "antialiasing",
+   "risparmio_ms": 2.72
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "antialiasing",
+   "risparmio_ms": 2.33
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "antialiasing",
+   "risparmio_ms": 2.92
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "antialiasing",
+   "risparmio_ms": 4.84
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "antialiasing",
+   "risparmio_ms": 2.78
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "antialiasing",
+   "risparmio_ms": 2.31
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "antialiasing",
+   "risparmio_ms": 3.07
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "acqua",
+   "risparmio_ms": 1.65
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "acqua",
+   "risparmio_ms": 2.73
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "acqua",
+   "risparmio_ms": 0.54
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "acqua",
+   "risparmio_ms": 3.19
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "acqua",
+   "risparmio_ms": 1.67
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "acqua",
+   "risparmio_ms": 2.9
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "acqua",
+   "risparmio_ms": 0.84
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "acqua",
+   "risparmio_ms": 3.4
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "luci locali e loro ombre",
+   "risparmio_ms": 0.62
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "luci locali e loro ombre",
+   "risparmio_ms": 0.66
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "luci locali e loro ombre",
+   "risparmio_ms": 2.35
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "luci locali e loro ombre",
+   "risparmio_ms": 1.59
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "luci locali e loro ombre",
+   "risparmio_ms": 0.38
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "luci locali e loro ombre",
+   "risparmio_ms": 0.84
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "luci locali e loro ombre",
+   "risparmio_ms": 2.95
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "luci locali e loro ombre",
+   "risparmio_ms": 1.93
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "post-effetti",
+   "risparmio_ms": 1.42
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "post-effetti",
+   "risparmio_ms": 1.4
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "post-effetti",
+   "risparmio_ms": 1.48
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "post-effetti",
+   "risparmio_ms": 1.52
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "post-effetti",
+   "risparmio_ms": 1.29
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "post-effetti",
+   "risparmio_ms": 1.52
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "post-effetti",
+   "risparmio_ms": 1.22
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "post-effetti",
+   "risparmio_ms": 1.42
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "Wren da vicino",
+   "risparmio_ms": 0.84
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "Wren da vicino",
+   "risparmio_ms": 0.85
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "Wren da vicino",
+   "risparmio_ms": 1.23
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "Wren da vicino",
+   "risparmio_ms": 1.17
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "Wren da vicino",
+   "risparmio_ms": 0.81
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "Wren da vicino",
+   "risparmio_ms": 0.94
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "Wren da vicino",
+   "risparmio_ms": 2.29
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "Wren da vicino",
+   "risparmio_ms": 1.47
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "luce indiretta",
+   "risparmio_ms": 0.04
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "luce indiretta",
+   "risparmio_ms": -0.06
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "luce indiretta",
+   "risparmio_ms": 0.6
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "luce indiretta",
+   "risparmio_ms": 0.49
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "luce indiretta",
+   "risparmio_ms": 0.02
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "luce indiretta",
+   "risparmio_ms": -0.02
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "luce indiretta",
+   "risparmio_ms": 4.66
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "luce indiretta",
+   "risparmio_ms": 2.24
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "luce del cielo aperto e sua ombra",
+   "risparmio_ms": -0.05
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "luce del cielo aperto e sua ombra",
+   "risparmio_ms": 0.01
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "luce del cielo aperto e sua ombra",
+   "risparmio_ms": -0.07
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "luce del cielo aperto e sua ombra",
+   "risparmio_ms": 0.09
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "luce del cielo aperto e sua ombra",
+   "risparmio_ms": 2.99
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "luce del cielo aperto e sua ombra",
+   "risparmio_ms": 1.86
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "luce del cielo aperto e sua ombra",
+   "risparmio_ms": 0.81
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "luce del cielo aperto e sua ombra",
+   "risparmio_ms": 1.08
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "riflessi",
+   "risparmio_ms": 1.03
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "riflessi",
+   "risparmio_ms": 0.75
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "riflessi",
+   "risparmio_ms": 0.53
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "riflessi",
+   "risparmio_ms": 0.56
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "riflessi",
+   "risparmio_ms": 1.1
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "riflessi",
+   "risparmio_ms": 0.95
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "riflessi",
+   "risparmio_ms": 0.4
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "riflessi",
+   "risparmio_ms": 0.45
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "rocce della rupe",
+   "risparmio_ms": 0.43
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "rocce della rupe",
+   "risparmio_ms": 0.21
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "rocce della rupe",
+   "risparmio_ms": 0.65
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "rocce della rupe",
+   "risparmio_ms": 0.82
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "rocce della rupe",
+   "risparmio_ms": 0.39
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "rocce della rupe",
+   "risparmio_ms": 0.2
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "rocce della rupe",
+   "risparmio_ms": 0.98
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "rocce della rupe",
+   "risparmio_ms": 0.71
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "torre",
+   "risparmio_ms": 0.23
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "torre",
+   "risparmio_ms": 0.19
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "torre",
+   "risparmio_ms": 0.19
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "torre",
+   "risparmio_ms": 1.19
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "torre",
+   "risparmio_ms": 0.09
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "torre",
+   "risparmio_ms": 0.16
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "torre",
+   "risparmio_ms": 0.28
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "torre",
+   "risparmio_ms": 1.37
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "volume e nebbia",
+   "risparmio_ms": 0.61
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "volume e nebbia",
+   "risparmio_ms": 0.21
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "volume e nebbia",
+   "risparmio_ms": 0.21
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "volume e nebbia",
+   "risparmio_ms": 0.35
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "volume e nebbia",
+   "risparmio_ms": 0.64
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "volume e nebbia",
+   "risparmio_ms": 0.51
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "volume e nebbia",
+   "risparmio_ms": 0.16
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "volume e nebbia",
+   "risparmio_ms": 0.39
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "sole ombre delle luci locali",
+   "risparmio_ms": 0.04
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "sole ombre delle luci locali",
+   "risparmio_ms": -0.07
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "sole ombre delle luci locali",
+   "risparmio_ms": 0.91
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "sole ombre delle luci locali",
+   "risparmio_ms": -0.01
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "sole ombre delle luci locali",
+   "risparmio_ms": 0.04
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "sole ombre delle luci locali",
+   "risparmio_ms": 0.03
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "sole ombre delle luci locali",
+   "risparmio_ms": 1.22
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "sole ombre delle luci locali",
+   "risparmio_ms": -0.11
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "angolo delle pozze",
+   "risparmio_ms": 0.2
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "angolo delle pozze",
+   "risparmio_ms": -0.07
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "angolo delle pozze",
+   "risparmio_ms": 0.39
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "angolo delle pozze",
+   "risparmio_ms": 0.55
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "angolo delle pozze",
+   "risparmio_ms": -0.04
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "angolo delle pozze",
+   "risparmio_ms": -0.05
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "angolo delle pozze",
+   "risparmio_ms": 0.55
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "angolo delle pozze",
+   "risparmio_ms": 0.41
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "gru",
+   "risparmio_ms": -0.04
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "gru",
+   "risparmio_ms": -0.07
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "gru",
+   "risparmio_ms": 0.03
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "gru",
+   "risparmio_ms": 0.54
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "gru",
+   "risparmio_ms": -0.01
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "gru",
+   "risparmio_ms": 0.02
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "gru",
+   "risparmio_ms": -0.04
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "gru",
+   "risparmio_ms": 0.56
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "massi della riva",
+   "risparmio_ms": 0.1
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "massi della riva",
+   "risparmio_ms": 0.05
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "massi della riva",
+   "risparmio_ms": 0.02
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "massi della riva",
+   "risparmio_ms": 0.08
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "massi della riva",
+   "risparmio_ms": -0.02
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "massi della riva",
+   "risparmio_ms": -0.05
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "massi della riva",
+   "risparmio_ms": -0.27
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "massi della riva",
+   "risparmio_ms": 0.0
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "piante",
+   "risparmio_ms": 0.04
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "piante",
+   "risparmio_ms": 0.16
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "piante",
+   "risparmio_ms": -0.06
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "piante",
+   "risparmio_ms": 0.08
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "piante",
+   "risparmio_ms": -0.08
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "piante",
+   "risparmio_ms": -0.09
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "piante",
+   "risparmio_ms": -0.35
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "piante",
+   "risparmio_ms": -0.16
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "scala e scivolo",
+   "risparmio_ms": 0.11
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "scala e scivolo",
+   "risparmio_ms": -0.99
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "scala e scivolo",
+   "risparmio_ms": 0.13
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "voce": "scala e scivolo",
+   "risparmio_ms": 0.06
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "scala e scivolo",
+   "risparmio_ms": 0.09
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "scala e scivolo",
+   "risparmio_ms": -1.29
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "scala e scivolo",
+   "risparmio_ms": 0.03
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "voce": "scala e scivolo",
+   "risparmio_ms": -0.27
+  }
+ ],
+ "cammino": [],
+ "riassunto": [
+  "Stanze, Full HD e QHD, fps medi:",
+  "",
+  "| Vista | QHD 12:30 | QHD 18:24 | Full HD 12:30 | Full HD 18:24 | Triangoli nelle ombre 18:24 (M) |",
+  "|---|---|---|---|---|---|",
+  "| casa, fuoco | 49,6 | 60,7 | 72,4 | 88,2 | 3,0 |",
+  "| casa, finestre | 50,9 | 56,3 | 74,6 | 80,7 | 5,6 |",
+  "| rimessa, fondo | 49,1 | 53,6 | 72,0 | 78,5 | 4,6 |",
+  "| rimessa, mare | 52,2 | 45,9 | 76,3 | 63,2 | 14,9 |",
+  "| loggia, ovest | 54,2 | 50,2 | 78,9 | 71,1 | 7,3 |",
+  "| loggia, mare | 51,7 | 42,2 | 75,2 | 57,5 | 17,1 |",
+  "| locanda, camino | 53,7 | 65,4 | 77,7 | 93,4 | 4,8 |",
+  "| locanda, mare | 49,9 | 58,8 | 70,9 | 81,5 | 6,2 |"
+ ]
+}

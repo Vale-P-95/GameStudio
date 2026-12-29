@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-29-1b-acqua",
+ "titolo": "Acqua e sabbia, prima e dopo",
+ "commit": "02d6af04b",
+ "note": "Mediane; viste proprie, non confrontabili con A-D.",
+ "prove": true,
+ "viste": [],
+ "voci": [],
+ "cammino": [],
+ "riassunto": [
+  "Acqua, ms di scheda video in QHD:",
+  "",
+  "| Vista | Senza mare | Prima | Dopo | Differenza | di cui bagnato |",
+  "|---|---|---|---|---|---|",
+  "| tramonto, acqua da vicino | 14,70 | 17,83 | 22,49 | +4,66 | 5,42 |",
+  "| tramonto, mare aperto | 13,26 | 16,15 | 20,47 | +4,32 | 3,37 |",
+  "| tramonto, riva e torre | 15,23 | 16,62 | 18,86 | +2,24 | 1,76 |",
+  "| tramonto, spiaggia bagnata | 13,79 | 14,21 | 20,44 | +6,23 | 4,59 |",
+  "| giorno, acqua da vicino | 13,16 | 15,95 | 20,53 | +4,58 | 3,48 |",
+  "| giorno, mare aperto | 11,84 | 15,22 | 19,76 | +4,54 | 4,54 |",
+  "| giorno, riva e torre | 14,25 | 15,36 | 19,20 | +3,84 | 2,60 |",
+  "| giorno, spiaggia bagnata | 13,16 | 13,56 | 20,06 | +6,50 | 5,91 |"
+ ]
+}

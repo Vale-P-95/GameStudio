@@ -1,0 +1,141 @@
+{
+ "id": "2026-12-29-4-pomeriggio",
+ "titolo": "Porto di oggi, con la torre nuova",
+ "commit": "bf6692dba",
+ "note": "Torre nuova in scena (scala e materiali diversi). PC impolverato: media 77 °C, massimo 83,6 °C, 1785-1920 MHz.",
+ "prove": true,
+ "gradi_max": 83.6,
+ "mhz_min": 1785,
+ "viste": [
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 24.83,
+   "memoria_mb": 3000
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 30.26,
+   "memoria_mb": 3000
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 16.73,
+   "memoria_mb": 3000
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 20.31,
+   "memoria_mb": 3000
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 14.99,
+   "memoria_mb": 3000
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 24.6,
+   "memoria_mb": 3000
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 15.19,
+   "memoria_mb": 3000
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 20.09,
+   "memoria_mb": 3000
+  },
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 17.34,
+   "memoria_mb": 2900
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 21.03,
+   "memoria_mb": 2900
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 11.19,
+   "memoria_mb": 2900
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 13.52,
+   "memoria_mb": 2900
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 10.12,
+   "memoria_mb": 2900
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 17.32,
+   "memoria_mb": 2900
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "FHD",
+   "ms": 10.33,
+   "memoria_mb": 2900
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "FHD",
+   "ms": 13.23,
+   "memoria_mb": 2900
+  }
+ ],
+ "voci": [],
+ "cammino": [],
+ "riassunto": [
+  "Risparmio per cambio, ms di scheda video su 18 viste in QHD (dal file del giro).",
+  "",
+  "| Voce | Media | Min | Max |",
+  "|---|---|---|---|",
+  "| pini che colorano anche il nascosto | -0,844 | -5,574 | +0,082 |",
+  "| ombre di giorno morbide come prima | -0,868 | -3,064 | +0,113 |",
+  "| torre | +0,420 | -0,012 | +2,261 |",
+  "| schiuma e bagnato con le scorciatoie | +0,064 | -0,036 | +0,287 |",
+  "| bagnato solo dove serve | +0,026 | -0,119 | +0,249 |",
+  "| sabbia con le scorciatoie | +0,002 | -0,140 | +0,170 |",
+  "| 48 orme, sabbia di prima | -0,261 | -1,062 | +0,255 |",
+  "| sabbia con le scorciatoie e 48 orme | +0,019 | -0,065 | +0,191 |",
+  "| sagome d'ombra più semplici | -0,004 | -0,146 | +0,088 |",
+  "| sagome d'ombra molto più semplici | +0,023 | -0,125 | +0,133 |"
+ ]
+}

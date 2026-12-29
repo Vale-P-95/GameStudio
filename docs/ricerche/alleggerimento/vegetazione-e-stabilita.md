@@ -54,4 +54,4 @@ Lette in parte:
 - [Rendering di Far Cry 5](https://www.advances.realtimerendering.com/s2018/The%20Challenges%20of%20Rendering%20an%20Open%20World%20in%20Far%20Cry%205%20(With%20Notes).pdf): il testo ricevuto non parla di vegetazione né di forme d'ombra
 - [Ambienti di The Last of Us Part II](https://80.lv/articles/how-naughty-dog-created-the-immersive-world-of-the-last-of-us-part-ii): intervista, senza tecniche di disegno
 
-Non leggibili da qui: le trascrizioni su YouTube (YouTube chiede l'accesso), e la pagina di Humus sul ritaglio delle carte.
+Le trascrizioni di YouTube non si leggono dal cloud ma dal browser dell'app sul PC: l'intervento di Horizon Zero Dawn è stato poi letto alla fonte, vedi [il piano](piano-2026-12-29.md). La pagina di Humus sul ritaglio delle carte non è leggibile.

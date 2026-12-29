@@ -197,13 +197,14 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Pini sfumati senza colorare il nascosto
 - **Che cosa fa:** Tiene i bordi sfumati delle chiome dei pini senza colorare le foglie coperte da altre foglie.
-- **Stato:** nel porto di prova. Guadagno da misurare sul PC.
+- **Stato:** nel porto di prova.
 - **Dove sta:** `assets/art/environments/narrows_riva/chiome_porto.gdshader`; la voce "pini che colorano anche il nascosto" di `tools/godot/harbour_trials.gd` la confronta con la versione di prima.
 - **Costo:** nessuno in più.
 - **Fonte:** inventata, dopo aver letto il codice di Godot 4.7.2 (`scene_shader_forward_clustered`).
-- **Esito in breve:** immagine uguale nel cloud; i millisecondi li dirà il PC
+- **Esito in breve:** immagine uguale nel cloud; sul PC fino a 5,6 ms in meno
 - **Problema:** i bordi sfumati mettono le chiome nella passata dei trasparenti, dove `depth_draw_always` faceva scrivere la profondità a ogni foglia. Sul PC costavano 6-10 ms in due viste (29/12).
 - **Come funziona:** Godot disegna già prima la sola profondità della parte piena degli aghi. Con `depth_draw_opaque` la passata dei colori la legge senza riscriverla, e la scheda può scartare le foglie nascoste prima di colorarle.
 - **Come si usa:** `render_mode cull_disabled, depth_draw_opaque, alpha_to_coverage;`
 - **Misurato:** cloud (Compatibility, 960 × 540, soli pini, bordi 2x): cambia lo 0,08% dei punti oltre 8 livelli su 255, punti isolati sui bordi (controllo: 0); sfarfallio con la camera in movimento uguale (19,39 contro 19,40 e 13,84 contro 13,84 su 255).
+- **Misurato sul PC (29/12, GTX 1660 Super, QHD, 18 viste):** 0,84 ms in media e fino a 5,57 in meno; cambiano punti isolati in 4 viste ([dati](../ricerche/alleggerimento/dati/giro-2026-12-29-pomeriggio.md)).
 - **Limiti:** nella frangia di due aghi sovrapposti vince l'ultimo disegnato e non il più vicino. Non provato con Forward+ né sul PC.

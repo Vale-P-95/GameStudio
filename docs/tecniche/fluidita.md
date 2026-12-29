@@ -329,3 +329,13 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** sopra 1.500 triangoli il ciuffo vicino proietta il secondo livello; il terzo livello, oltre 26 m, non proietta per le piante più basse di 70 cm.
 - **Come si usa:** `lightened = false` rimette le ombre intere, per il confronto.
 - **Limiti:** le ombre dei fili vicini cambiano disegno: da guardare sulle immagini.
+
+### Regolarità misurata camminando
+- **Che cosa fa:** Misura la durata di ogni fotogramma lungo i percorsi del porto, per trovare gli scatti che le medie nascondono.
+- **Stato:** in prova. Sul PC non ancora usato.
+- **Dove sta:** [prova](../../tools/godot/harbour_walk.gd) e [registro delle misure](../misure/REGISTRO.md).
+- **Costo:** nessuno nel gioco.
+- **Fonte:** adattata dal banco del porto.
+- **Come funziona:** Wren viene posato fotogramma per fotogramma lungo ogni percorso alla velocità di camminata (7,5 cm a fotogramma), due volte; si scrivono media, 95° e 99° percentile, massimo, scatti e i punti peggiori.
+- **Limiti:** la fisica e le animazioni di Wren non girano, si misura il disegno.
+
