@@ -442,3 +442,24 @@ func test_every_climb_and_jump_of_the_review() -> void:
 		climb.wren.free()
 	assert_int(tries.size()).is_greater(9)
 	assert_str("\n".join(faults)).is_empty()
+
+
+## The finished ledge: it stands for pieces the plan still has, wears its materials, and the walls
+## of the harbour open where its stairs and its rope ladder arrive.
+func test_the_finished_ledge_takes_its_place() -> void:
+	var names := {}
+	for piece: Dictionary in _level.data["pezzi"]:
+		names[piece["nome"]] = true
+	for ladder: Dictionary in _level.data["scale_a_pioli"]:
+		names[ladder.get("nome", "")] = true
+	var ledge: FinishedCorner = _level.get_node("Cengia")
+	for title in ledge.replaces:
+		assert_bool(names.has(title)).override_failure_message(title).is_true()
+	for drawn: MeshInstance3D in ledge.find_children("*", "MeshInstance3D", true, false):
+		if not drawn.name.begins_with(FinishedCorner.SHADOW):
+			assert_object(drawn.get_surface_override_material(0)).is_not_null()
+	var shore: FinishedCorner = _level.get_node("Riva")
+	assert_array(shore.leaves).is_not_empty()
+	for title in shore.leaves:
+		assert_object(shore.find_child(title, true, false)).is_null()
+		assert_object(shore.find_child(FinishedCorner.FAR + title, true, false)).is_null()

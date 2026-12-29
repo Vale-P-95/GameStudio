@@ -30,6 +30,9 @@ const MATERIALS := "res://assets/art/environments/narrows_porto/%s.tres"
 @export var sun_only: PackedStringArray = []
 ## The pieces of the grey plan it takes the place of. They are not drawn, and stay solid.
 @export var replaces: PackedStringArray = []
+## Meshes of the model left out, because where it stands something else takes their place: a parapet
+## that opens onto a ladder.
+@export var leaves: PackedStringArray = []
 ## Round things it adds where Wren walks: the middle of the base, with the radius (m) in w.
 @export var solids: PackedVector4Array = []
 ## How tall those are (m).
@@ -71,6 +74,11 @@ var _time := 0.0
 func _ready() -> void:
 	var built := model.instantiate()
 	add_child(built)
+	for title in leaves:
+		for prefix: String in ["", FAR, SHADOW + "_"]:
+			var left_out := built.find_child(prefix + title, true, false)
+			if left_out != null:
+				left_out.free()
 	for drawn: MeshInstance3D in built.find_children("*", "MeshInstance3D", true, false):
 		if drawn.name.begins_with(SHADOW):
 			drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
@@ -171,6 +179,8 @@ func _is_in_a_room(at: Vector3) -> bool:
 ## Shows each mesh called FAR only from its distance on, and the near one only up to there.
 func _split_by_distance(built: Node) -> void:
 	for title in far_from:
+		if leaves.has(title):
+			continue
 		var near := built.find_child(title, true, false) as GeometryInstance3D
 		var far := built.find_child(FAR + title, true, false) as GeometryInstance3D
 		near.visibility_range_end = far_from[title]

@@ -15,6 +15,35 @@ PENDENZA = (0.16, -0.10)  # quanto salgono gli strati andando verso est e verso 
 _caso = np.random.default_rng(7)
 
 
+def rumore(p, s, seme=0):
+    """Rumore di valore, liscio, da -1 a 1; `p` (n, 2 o 3) in metri, `s` quante volte al metro."""
+    p = np.asarray(p, float)
+    if p.shape[-1] == 2:
+        p = np.c_[p, np.zeros(len(p))]
+    q = p * s + 1000 + seme * 17.3
+    i = np.floor(q).astype(np.int64)
+    f = q - i
+    f = f * f * (3 - 2 * f)
+    tot = 0
+    for k in range(8):
+        d = np.array([k & 1, k >> 1 & 1, k >> 2])
+        a = i + d
+        h = (a[:, 0] * 374761393 + a[:, 1] * 668265263 + a[:, 2] * 1274126177 + seme * 9176) & 0xFFFFFFFF
+        h = ((h ^ (h >> 13)) * 1274126177) & 0xFFFFFFFF
+        h = ((h ^ (h >> 16)) & 0xFFFF) / 32767.5 - 1
+        tot = tot + h * np.prod(np.where(d, f, 1 - f), 1)
+    return tot
+
+
+def frattale(p, s, seme=0, n=4):
+    return sum(rumore(p, s * 2.03 ** k, seme + k) / 2 ** k for k in range(n))
+
+
+def sfuma(t, a, b):
+    t = np.clip((np.asarray(t, float) - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
 def _confini(spessori, da, a):
     q, giro = [da], 0
     while q[-1] < a:
