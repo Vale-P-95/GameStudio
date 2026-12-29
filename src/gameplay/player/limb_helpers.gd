@@ -23,9 +23,10 @@ const SEGMENTS := {
 const JOINTS := {"elbow": "forearm", "knee": "shin", "deltoid": "upper_arm", "glute": "thigh"}
 
 ## How far (metres) each half bone moves out when the joint is bent at 90 degrees.
+## A negative value draws it in: the cloth at the knee would swell otherwise.
 @export var bulge: Dictionary[String, float] = {
 	"elbow": 0.006,
-	"knee": 0.006,
+	"knee": -0.014,
 	"deltoid": 0.006,
 	"glute": 0.012,
 }

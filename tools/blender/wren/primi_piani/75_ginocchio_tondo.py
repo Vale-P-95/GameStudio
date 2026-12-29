@@ -3,7 +3,7 @@
 
 Oltre i 90 gradi il ginocchio diventava una scatola con lo spigolo, dietro si apriva un buco sopra lo stivale e la stoffa bucava il
 risvolto (segnalato da Valerio, 29/12). La causa era nei pesi: la stessa sfumatura davanti e dietro. Qui davanti la piega si distende su
-18 cm e segue un arco; dietro si chiude in pochi centimetri, come una grinza vera, e la coscia arriva fino al risvolto. Braghe e stivale
+quasi 18 cm e segue un arco; dietro si chiude in pochi centimetri, come una grinza vera, e la coscia arriva fino al risvolto. Braghe e stivale
 usano la stessa regola dietro il polpaccio, cosi' il cuoio cede insieme alla stoffa e nessuno dei due buca l'altro. Vale anche per i LOD.
 La spinta della rotula sta in `aiuti` di ../scheletro.py e in `bulge` di src/gameplay/player/limb_helpers.gd: si cambiano insieme.
 """
@@ -16,9 +16,9 @@ import bpy
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-DAVANTI = (0.14, 0.055)  # metri sopra e sotto il ginocchio in cui la stoffa passa dalla coscia allo stinco
+DAVANTI = (0.12, 0.055)  # metri sopra e sotto il ginocchio in cui la stoffa passa dalla coscia allo stinco
 DIETRO = (0.035, 0.045)
-MEZZO = (0.80, 0.25)  # quanto prende l'osso di mezzo, davanti e dietro
+MEZZO = (0.60, 0.25)  # quanto prende l'osso di mezzo, davanti e dietro
 CEDE = 0.18  # quanto cede dietro il risvolto dello stivale
 
 

@@ -347,16 +347,26 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Ginocchio e risvolto dello stivale
 - **Che cosa fa:** Tiene pulito il ginocchio di Wren quando la gamba si chiude molto.
-- **Stato:** in prova. Fatta il 29/12 dopo la segnalazione di Valerio, poi rifatta lo stesso giorno perché oltre i 90° era ancora deforme. La seconda versione è provata in Blender su corsa, scavalco e arrampicata; in Godot è da guardare.
-- **Dove sta:** `tools/blender/wren/primi_piani/74_risvolto_stivale.py` e `75_ginocchio_tondo.py`, applicati a `assets/art/3d/characters/wren/definitivo/` e ai `.blend` delle mosse; spinta della rotula in `aiuti` di `tools/blender/wren/scheletro.py` e in `bulge` di `src/gameplay/player/limb_helpers.gd` (6 mm in tutti e due). PR 890 e 953.
+- **Stato:** in prova. Fatta il 29/12 dopo la segnalazione di Valerio, poi rifatta lo stesso giorno perché oltre i 90° era ancora deforme, e smagrita perché Valerio la vedeva gonfia. Provata in Blender su camminata, corsa, scavalco e arrampicata; in Godot è da guardare.
+- **Dove sta:** `tools/blender/wren/primi_piani/74_risvolto_stivale.py` e `75_ginocchio_tondo.py`, applicati a `assets/art/3d/characters/wren/definitivo/` e ai `.blend` delle mosse; spinta della rotula in `aiuti` di `tools/blender/wren/scheletro.py` e in `bulge` di `src/gameplay/player/limb_helpers.gd` (rientra di 14 mm in tutti e due). PR 890 e 953.
 - **Costo:** stesse texture e stesse ossa; il file del modello cresce di circa 0,1 MB.
 - **Fonte:** inventata
 - **Problema:** il risvolto prendeva fino al 45% del movimento da coscia e ginocchio: a gamba piegata il cuoio si schiacciava e il ginocchio si appiattiva.
-- **Come funziona:** i pesi cambiano intorno alla gamba. Davanti la stoffa passa dalla coscia allo stinco su quasi 20 cm e segue un arco; dietro ci passa in 8 cm, come una grinza vera, e la coscia arriva fino allo stivale. Dietro il polpaccio il risvolto cede del 18% e la stoffa sotto fa lo stesso, così nessuno dei due buca l'altro. La stoffa che ora si scopre sotto il risvolto, nera nella texture, prende quella buona di sopra.
+- **Come funziona:** i pesi cambiano intorno alla gamba. Davanti la stoffa passa dalla coscia allo stinco su quasi 18 cm e segue un arco; dietro ci passa in 8 cm, come una grinza vera, e la coscia arriva fino allo stivale. Dietro il polpaccio il risvolto cede del 18% e la stoffa sotto fa lo stesso, così nessuno dei due buca l'altro. La stoffa che ora si scopre sotto il risvolto, nera nella texture, prende quella buona di sopra.
 - **Confronto:** [il ginocchio dello scavalco, dopo](../../production/qa/evidence/wren-definitivo/scavalco-ginocchio-corretto.jpg).
-- **Confronto della seconda versione:** [quattro pose, prima e dopo](../../production/qa/evidence/wren-definitivo/ginocchio-tondo.jpg).
+- **Confronto della seconda versione:** [quattro pose, prima e dopo](../../production/qa/evidence/wren-definitivo/ginocchio-tondo.jpg). Versione smagrita: [salita e orlo](../../production/qa/evidence/wren-definitivo/ginocchio-asciutto-orlo.jpg), [camminata e corsa](../../production/qa/evidence/wren-definitivo/ginocchio-camminata-corsa.jpg).
 - **Trappole:** le mosse salvate prima hanno pesi e chiavi del ginocchio vecchi: si passano da `75_ginocchio_tondo.py mossa.blend uscita.blend`, che riscrive tutti e due.
-- **Scartato:** rotula spinta fuori di 18 mm oltre i 60°: nascondeva l'appiattimento ma faceva uno spigolo.
+- **Scartato:** rotula spinta fuori di 18 mm oltre i 60°: nascondeva l'appiattimento ma faceva uno spigolo. Spinta di 6 mm in fuori con la curva di 20 cm: tondo ma gonfio.
+
+### Orlo del farsetto senza punte
+- **Che cosa fa:** Tiene l'orlo del farsetto una linea pulita quando le cosce si alzano.
+- **Stato:** in prova. Fatta il 29/12, provata in Blender su salita e scavalco; in Godot è da guardare.
+- **Dove sta:** `tools/blender/wren/primi_piani/77_orlo_liscio.py`, applicato a `assets/art/3d/characters/wren/definitivo/` e ai `.blend` delle mosse. PR 953.
+- **Costo:** nessuno: cambiano solo i pesi.
+- **Fonte:** inventata
+- **Problema:** punti a pochi millimetri avevano pesi diversi di un decimo, che a coscia alzata diventano quasi un centimetro.
+- **Come funziona:** i pesi si mediano su 3 cm di stoffa e valgono per i due strati del farsetto, per i LOD e per le braghe che stanno sotto. Al centro il gluteo si divide fra bacino e coscia, così bastano quattro ossa.
+- **Scartato:** mediare solo il farsetto: al centro le braghe lo bucavano. Togliere di netto il quinto osso: faceva una tacca nel mezzo.
 
 ### Avambraccio dentro la manica
 - **Che cosa fa:** Toglie la macchia scura che si apriva nella piega del gomito a braccio piegato.

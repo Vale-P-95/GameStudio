@@ -51,7 +51,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 6 | 4 |  |
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 24 | 9 | 4 |
 | [Piante](#piante) | 14 | 6 | 1 |
-| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 29 | 1 |  |
+| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 30 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 23 | 6 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 8 | 4 | 1 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 22 | 12 | 1 |
@@ -264,6 +264,7 @@ Schede complete: [tecniche/wren.md](tecniche/wren.md)
 | <a id="ombra-leggera-per-le-lanterne"></a>[Ombra leggera per le lanterne](tecniche/wren.md#ombra-leggera-per-le-lanterne) | in prova | Una copia di Wren di 27 mila triangoli che proietta soltanto l'ombra delle lanterne, al posto dei 302 mila del corpo intero. |
 | <a id="vita-chiusa-sotto-farsetto-e-giacca"></a>[Vita chiusa sotto farsetto e giacca](tecniche/wren.md#vita-chiusa-sotto-farsetto-e-giacca) | in prova | Toglie i buchi neri che si aprivano in vita quando Wren si piega o alza una gamba. |
 | <a id="ginocchio-e-risvolto-dello-stivale"></a>[Ginocchio e risvolto dello stivale](tecniche/wren.md#ginocchio-e-risvolto-dello-stivale) | in prova | Tiene pulito il ginocchio di Wren quando la gamba si chiude molto. |
+| <a id="orlo-del-farsetto-senza-punte"></a>[Orlo del farsetto senza punte](tecniche/wren.md#orlo-del-farsetto-senza-punte) | in prova | Tiene l'orlo del farsetto una linea pulita quando le cosce si alzano. |
 | <a id="avambraccio-dentro-la-manica"></a>[Avambraccio dentro la manica](tecniche/wren.md#avambraccio-dentro-la-manica) | in prova | Toglie la macchia scura che si apriva nella piega del gomito a braccio piegato. |
 | <a id="collo-cucito-alla-testa"></a>[Collo cucito alla testa](tecniche/wren.md#collo-cucito-alla-testa) | in prova | Toglie dal collo di Wren le striature simili a cicatrici, le macchie e la riga orizzontale. |
 
