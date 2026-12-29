@@ -13,6 +13,8 @@
 - `scale_alte.glb` e `protezioni.glb`: da `zone/scale_alte.py` e `zone/protezioni.py`, che scrive anche le piante `src/levels/narrows_porto/zone/fence_plants.tres`.
 - `orti.glb` e `orti_terra.glb`: da `python zone/orti.py assets/art/environments/narrows_porto src/levels/narrows_porto/zone`, che scrive anche
   `orti_plants.tres` e `orti_erba.tres` e stampa le distanze di `far_from`. Si rilancia se cambia `zone_grigio.json`, `riva_porto.glb` o `ortaggi.glb`.
+- `corderia.glb`, `corderia_terra.glb`, `vedetta.glb`, `vedetta_terra.glb`: da `zone/corderia.py` e `zone/vedetta.py`, stessi argomenti degli orti; scrivono anche
+  `corderia_erba.tres` e `vedetta_erba.tres` e stampano `far_from`. Si rilanciano se cambia `zone_grigio.json` o `riva_porto.glb`.
 - `gru_ruota.glb`, `torre_luce.glb`: da `gru_ruota.py` e `torre.py`, con dentro anche le versioni lontane (`Lontano_*`). I pezzi
   della gru nascono attorno al loro perno; se cambia un perno, `gru_ruota.py --perni` dà i numeri per il nodo `Gru`.
 - `riva_scivolo.glb`: scala sull'acqua, scivolo, spalle e parapetti, da `riva.py`, che stampa anche le distanze di `far_from`.
@@ -34,6 +36,11 @@
 | terra_orto | 4K (orm 2K) | [farm_soil](https://polyhaven.com/a/farm_soil), [brown_mud_02](https://polyhaven.com/a/brown_mud_02), con `zone/materiali_orti.py` | 48 MB |
 | quercia_argento | 4K (orm 2K) | fatta da `zone/materiali_orti.py` | 48 MB |
 | stoccafisso (si muove al vento) | un foglio, 1K | nessuna, fatto da `zone/materiali_orti.py` | 4 MB |
+| scisto | 1,6 m, 4K (orm 2K) | [tiger_rock](https://polyhaven.com/a/tiger_rock), con `zone/materiali_corderia.py` | 48 MB |
+| arenaria | 1,7 m, 4K (orm 2K) | [rock_2](https://polyhaven.com/a/rock_2), con `zone/materiali_corderia.py` | 48 MB |
+| legno_barca | 0,8 m, 2K | [wood_peeling_paint_weathered](https://polyhaven.com/a/wood_peeling_paint_weathered), con `zone/materiali_corderia.py` | 16 MB |
+| tela_sacco | 0,8 m, 2K | [rough_linen](https://polyhaven.com/a/rough_linen), con `zone/materiali_corderia.py` | 16 MB |
+| corno_bue | un corno, 1K | nessuna, fatto da `zone/materiali_corderia.py` | 4 MB |
 | corda (cime, rete, vimini) | 0,12 m, 512 | nessuna, fatta dallo script | 0,7 MB |
 | vimini (ceste da lontano) | 8 stecche per 8 file, 256 | nessuna, fatta dallo script | 0,2 MB |
 

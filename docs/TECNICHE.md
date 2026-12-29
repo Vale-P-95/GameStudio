@@ -330,7 +330,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 26 | 12 | 4 |
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
-| [Edifici e oggetti](#edifici-e-oggetti) | 15 | 5 | 10 |
+| [Edifici e oggetti](#edifici-e-oggetti) | 16 | 5 | 11 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
 | [Suono e musica](#suono-e-musica) | 7 | 3 |  |
 | [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 22 |  |  |
@@ -662,6 +662,7 @@ Schede complete: [tecniche/edifici.md](tecniche/edifici.md)
 | <a id="cengia-di-roccia-sul-filo-del-grigio"></a>[Cengia di roccia sul filo del grigio](tecniche/edifici.md#cengia-di-roccia-sul-filo-del-grigio) | nel porto di prova | Una strada bassa di roccia viva sotto un muro di terrazza: masso caduto, tratto crollato da saltare, scala di pietra, scala di corda, anelli e cime. |
 | <a id="protezioni-che-si-vedono-al-posto-delle-barriere-invisibili"></a>[Protezioni che si vedono al posto delle barriere invisibili](tecniche/edifici.md#protezioni-che-si-vedono-al-posto-delle-barriere-invisibili) | nel porto di prova | Reti ad asciugare, vele, graticci, sbarre e una siepe dove Wren non può passare, così il limite ha una ragione che si legge. |
 | <a id="orti-a-secco-dentro-il-porto-con-terreno-e-piante-propri"></a>[Orti a secco dentro il porto, con terreno e piante propri](tecniche/edifici.md#orti-a-secco-dentro-il-porto-con-terreno-e-piante-propri) | nel porto di prova | Muretti a secco, aiuole coltivate, rastrelliere di stoccafisso, vasca con sorgente e canaletta, muro della strada con gli appigli per arrampicarsi. |
+| <a id="corderia-e-vedetta-pietrame-tagliato-attorno-alle-aperture-legno-di-barca-sacchi-di-tela"></a>[Corderia e vedetta: pietrame tagliato attorno alle aperture, legno di barca, sacchi di tela](tecniche/edifici.md#corderia-e-vedetta-pietrame-tagliato-attorno-alle-aperture-legno-di-barca-sacchi-di-tela) | nel porto di prova | Lo strumento che torce le funi con lo spiazzo dei sacchi dietro la veleria, e la capanna di guardia sul ciglio con gradini, tetto praticabile, corno d'allarme e sperone di roccia. |
 
 ### Modelli, Blender e tavole
 
