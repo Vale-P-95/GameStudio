@@ -92,10 +92,10 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** Le onde sanno dov'è la riva: girano verso la spiaggia, si alzano, si rompono e bagnano la sabbia.
 - **Stato:** nel porto di prova. Nel porto grigio di Narrows (PR 889). Le terre del gioco non cambiano.
 - **Dove sta:** `src/levels/narrows_porto/harbour_sea.gd`, `assets/art/shaders/harbour_sea.gdshader`, `assets/art/shaders/harbour_waves.gdshaderinc`, `tools/blender/narrows_porto/mare.py`; prove `tests/unit/levels/test_harbour_light_and_sea.gd`. PR 889.
-- **Costo:** Mappa 256 x 256 da 512 KB. Millisecondi sul PC **non misurati** (stima 0,8-1,5 ms con il mare a tutto schermo: la parte cara sono i riflessi, 24 passi).
+- **Costo:** Mappa 256 x 256 da 512 KB. L'acqua nuova intera, bagnato compreso, costa da 2,2 a 6,5 ms più di quella di prima; i riflessi da soli fino a 3,6 ms ([misure](../ricerche/alleggerimento/misure-2026-12-29/prove_acqua_sabbia.md), GTX 1660 Super, 2560 × 1440, 29/12/2026).
 - **Fonte:** inventata qui, da fisica nota (equazione dell'iconale, conservazione dell'energia, rottura sul basso fondale). Fonti in `docs/ricerche/acqua-cielo-meteo/`.
 - **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/luce-e-mare-2026-12-27.jpg)
-- **Esito in breve:** onde, schiuma e sabbia bagnata coerenti senza simulazioni; costo da misurare
+- **Esito in breve:** onde, schiuma e sabbia bagnata coerenti senza simulazioni; costo misurato
 - **Problema:** le onde del gioco vicino a riva si spengono soltanto: nessuna gira verso la spiaggia, si alza, si rompe o bagna la sabbia.
 - **Come funziona:** uno script calcola una volta sola, casella per casella, quando arriva l'onda lunga, quanto è alta, dove si rompe e quanto è fondo. Nel gioco basta leggere quella mappa: l'onda è `coseno(tempo - arrivo)`, quindi le creste si piegano da sole attorno agli scogli e verso la riva. La schiuma nasce dove l'onda si rompe e si consuma con il tempo passato dalla cresta, senza simulazioni. La sabbia legge la stessa mappa e sa da quanto è stata bagnata: scura e lucida, poi asciutta. Il colore viene dai metri d'acqua attraversati (il rosso si perde per primo), il riflesso dall'angolo.
 - **Come si usa:** `python3 tools/blender/narrows_porto/mare.py` rifà la mappa quando cambia la pianta; nodo `HarbourSea`; chi deve bagnarsi include `harbour_waves.gdshaderinc` e riceve i valori da `HarbourSea.tell()`.
@@ -123,10 +123,10 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** Sabbia, muri e pali restano bagnati dove è arrivata l'ultima onda e poi si asciugano.
 - **Stato:** nel porto di prova. Nel porto grigio di Narrows e nelle vasche.
 - **Dove sta:** `assets/art/shaders/harbour_shore.gdshaderinc`, `assets/art/shaders/harbour_wet_coat.gdshader`, `src/levels/narrows_porto/greybox.gdshader`. PR 897.
-- **Costo:** Nessuna memoria in più. Millisecondi sul PC **non misurati**: `python tools/godot/harbour_water_bench.py GODOT CARTELLA` misura prima e dopo, con il caso `senza_bagnato`, e filma Wren che attraversa l'acqua.
+- **Costo:** Nessuna memoria in più. Da 1,8 a 5,9 ms secondo la vista: è la parte più cara dell'acqua nuova, da alleggerire a parità di immagine ([misure](../ricerche/alleggerimento/misure-2026-12-29/prove_acqua_sabbia.md), GTX 1660 Super, 2560 × 1440, 29/12/2026).
 - **Fonte:** inventata qui, dall'idea di Valerio del bagnasciuga (28/12/2026).
 - **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/riva-bagnata-2026-12-28.jpg)
-- **Esito in breve:** sabbia, muri e pali si bagnano e si asciugano con l'onda vera, senza mappe da aggiornare; costo sul PC da misurare
+- **Esito in breve:** sabbia, muri e pali si bagnano e si asciugano con l'onda vera, senza mappe da aggiornare; costo misurato
 - **Problema:** il bagnato seguiva solo l'onda in corso, e la sabbia tornava asciutta in un attimo. Una mappa del bagnato da aggiornare a ogni fotogramma avrebbe voluto memoria e un passaggio in più.
 - **Come funziona:** le onde del mare sono una formula, quindi ogni punto può calcolare da solo quando è uscito dall'acqua. Per le ultime quattro onde lo shader inverte la curva dell'onda, trova l'istante in cui l'acqua è scesa sotto quel punto e per quanto l'ha coperto. Chi è stato coperto meno si asciuga prima: per questo il bordo alto si asciuga per primo (4 secondi) e quello basso per ultimo (17). Ne escono tre valori: quanto è scuro, quanto è lucido (il lucido sparisce a metà dell'asciugatura) e la schiuma rimasta dove l'onda si è fermata.
 - **Muri, pali, scogli:** stessa funzione, con uno schizzo diverso per ogni onda sopra la cresta. Sui pezzi già finiti si stende una mano d'acqua trasparente (`material_overlay`) che scurisce e luccica senza toccare i loro materiali: la mette `HarbourSea.wet()`, solo su ciò che l'acqua raggiunge.
