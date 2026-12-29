@@ -4,18 +4,32 @@ class_name ShorePlants
 extends Node3D
 
 const LEVELS := 3
-## A nearest level with more triangles than this throws the shadow of the next one: the shadow
-## falls the same, and the sun draws every shape several times.
-const HEAVY := 4000
 
 ## All the plants, one mesh for each shape and level: armeria_a_l0, armeria_a_l1 and so on.
 @export var library: PackedScene
 @export var planting: ShorePlanting
 ## Where each level gives way to the next (m); the last number is where the plant is gone.
 @export var until: PackedFloat32Array = [6.0, 18.0, 70.0]
+## A nearest level with more triangles than this throws the shadow of the next one: the shadow
+## falls the same, and the sun draws every shape several times.
+@export var heavy := 4000
+## Triangles above which the shadow is made light only while `lightened`.
+@export var light_above := 0
+## Plants lower than this (m) throw no shadow at the farthest level while `lightened`: too small
+## to be seen there.
+@export var far_unshaded_under := 0.0
+
+## The lighter shadows of `light_above` and `far_unshaded_under`, or the whole ones to compare.
+var lightened := true:
+	set(value):
+		lightened = value
+		_shade()
 
 var _meshes: Dictionary[String, Mesh] = {}
-var _heavy: Dictionary[String, bool] = {}
+var _triangles: Dictionary[String, int] = {}
+## [drawn, its shadow] of the plants whose shadow is light only while `lightened`.
+var _pairs: Array[Array] = []
+var _far: Array[MeshInstance3D] = []
 
 
 func _ready() -> void:
@@ -33,18 +47,49 @@ func _ready() -> void:
 				drawn.visibility_range_end_margin = 8.0
 				drawn.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 			add_child(drawn)
-			if level == 0 and _is_heavy(planting.kinds[i]):
-				drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-				var shade := drawn.duplicate() as MeshInstance3D
-				shade.mesh = mesh_of(planting.kinds[i], 1)
-				shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
-				add_child(shade)
+			if level == 0:
+				_split_shadow(drawn, planting.kinds[i])
+			elif level == LEVELS - 1 and drawn.mesh.get_aabb().size.y < far_unshaded_under:
+				_far.append(drawn)
+	_shade()
 
 
-func _is_heavy(kind: String) -> bool:
-	if not _heavy.has(kind):
-		_heavy[kind] = mesh_of(kind, 0).get_faces().size() / 3 > HEAVY
-	return _heavy[kind]
+## Gives the nearest level the shadow of the next one, if its shape is heavy.
+func _split_shadow(drawn: MeshInstance3D, kind: String) -> void:
+	var triangles := _triangles_of(kind)
+	var light := light_above > 0 and triangles > light_above and triangles <= heavy
+	if triangles <= heavy and not light:
+		return
+	var shade := drawn.duplicate() as MeshInstance3D
+	shade.mesh = mesh_of(kind, 1)
+	shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(shade)
+	if light:
+		_pairs.append([drawn, shade])
+
+
+func _shade() -> void:
+	for pair in _pairs:
+		(pair[0] as MeshInstance3D).cast_shadow = (
+			GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			if lightened
+			else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		)
+		(pair[1] as MeshInstance3D).visible = lightened
+	for drawn in _far:
+		drawn.cast_shadow = (
+			GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			if lightened
+			else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		)
+
+
+func _triangles_of(kind: String) -> int:
+	if not _triangles.has(kind):
+		@warning_ignore("integer_division")
+		_triangles[kind] = mesh_of(kind, 0).get_faces().size() / 3
+	return _triangles[kind]
 
 
 ## The mesh of a shape at one level of detail.
