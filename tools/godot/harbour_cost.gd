@@ -692,7 +692,14 @@ func _measure(light: String, spot: Vector4, title: String) -> void:
 	var frame_times: Array[float] = []
 	var card_times: Array[float] = []
 	var processor_times: Array[float] = []
-	var last := Time.get_ticks_usec()
+	# What the game works at between the start of a frame and its drawing. TIME_PROCESS would not do:
+	# the engine renews it once a second, with the worst frame of that second.
+	var turn: Array[int] = [Time.get_ticks_usec(), 0]
+	var on_drawing := func() -> void: turn[1] = Time.get_ticks_usec() - turn[0]
+	RenderingServer.frame_pre_draw.connect(on_drawing)
+	await get_tree().process_frame
+	turn[0] = Time.get_ticks_usec()
+	var last := turn[0]
 	for i in frames:
 		await get_tree().process_frame
 		var now := Time.get_ticks_usec()
@@ -703,13 +710,15 @@ func _measure(light: String, spot: Vector4, title: String) -> void:
 		var on_card := _gpu_ms()
 		var draws := RenderingServer.viewport_get_measured_render_time_cpu(screen)
 		draws += RenderingServer.get_frame_setup_time_cpu()
-		var plays := Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
+		var plays := turn[1] / 1000.0
+		turn[0] = now
 		gpu += on_card
 		drawing += draws
 		playing += plays
 		frame_times.append(spent)
 		card_times.append(on_card)
 		processor_times.append(draws + plays)
+	RenderingServer.frame_pre_draw.disconnect(on_drawing)
 	var by_frame := stats(frame_times)
 	var by_card := stats(card_times)
 	var by_processor := stats(processor_times)
