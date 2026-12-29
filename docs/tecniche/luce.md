@@ -130,6 +130,19 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** Ombra di un edificio dettagliato affidata a scatole e falde piene che nessuno vede (`Ombra`, solo ombre); pietre, ardesie e lastre non entrano nel passaggio delle ombre.
 - **Esito:** 56 triangoli al posto di circa 350 mila, e il sole basso non filtra fra le pietre. Sul PC, davanti alla loggia al tramonto, da 13,8 a 8,2 ms (insieme alla correzione del sole).
 
+### Sagome d'ombra con meno triangoli
+- **Che cosa fa:** Le forme che non si vedono e fanno solo ombra passano prima a un livello di dettaglio più leggero.
+- **Stato:** scartata
+- **Dove sta:** niente nel codice.
+- **Costo:** nessuno in più: i livelli di dettaglio li ha già fatti l'importazione.
+- **Fonte:** adattata. È il `lod_bias` di Godot.
+- **Esito in breve:** nessun guadagno misurato
+- **Problema:** le sagome d'ombra delle stanze hanno da 114.000 a 360.000 triangoli e il sole le ridisegna in più fasce.
+- **Come funziona:** `lod_bias` sotto 1 fa scegliere prima il livello più grossolano; vale solo per chi ha `SHADOWS_ONLY`, quindi niente di visibile cambia forma.
+- **Come si usa:** non si usa.
+- **Misurato:** PC (GTX 1660 Super, 2560 × 1440), 5.808 sagome con `lod_bias` 0,5 e 0,2, 18 viste: −0,00 e +0,02 ms in media, fra −0,15 e +0,13, cioè rumore ([misure](../ricerche/alleggerimento/dati/giro-2026-12-29-pomeriggio.md)).
+- **Limiti:** i millisecondi non cambiano: il costo delle ombre in quelle viste non sta nei triangoli di queste sagome.
+
 ### Luce rimbalzata sotto i portici
 - **Che cosa fa:** Due luci deboli imitano il sole che rimbalza dal lastricato sotto la loggia.
 - **Stato:** nel porto di prova. Usata nella loggia.
@@ -377,3 +390,54 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** provata.
 - **Come funziona:** Strati di luce salvati da Godot senza schermo come `Texture2DArray`.
 - **Esito:** Il disegno finto della modalità senza schermo salva una risorsa vuota: meglio un EXR a strisce con l'importatore `2d_array_texture`.
+
+### Sole che entra in una stanza cotta solo dalle sue aperture
+- **Che cosa fa:** Dentro una stanza il sole batte solo dove passa davvero da una porta o da una finestra.
+- **Stato:** nel porto di prova. Nelle quattro stanze.
+- **Dove sta:** [room_surface.gdshaderinc](../../src/levels/narrows_porto/room_surface.gdshaderinc).
+- **Costo:** millisecondi non misurati da soli.
+- **Fonte:** inventata.
+- **Esito in breve:** niente lame di sole negli angoli chiusi
+- **Problema:** le ombre in tempo reale lasciano passare lame di sole nelle fessure degli angoli.
+- **Come funziona:** lo shader segue il raggio fino al muro di facciata e guarda se cade in uno dei sei rettangoli delle aperture.
+
+### Candele senza lampade
+- **Che cosa fa:** Le candele accese illuminano la stanza senza aggiungere una sola luce in tempo reale.
+- **Stato:** nel porto di prova. Nella locanda.
+- **Dove sta:** [cuoci_luce.py](../../tools/blender/narrows_porto/cuoci_luce.py), [candle_flames.gd](../../src/levels/narrows_porto/candle_flames.gd).
+- **Costo:** nessuna luce in più per nove candele; le fiamme sono un disegno solo. Millisecondi non misurati da soli.
+- **Fonte:** inventata.
+- **Esito in breve:** nove candele, zero luci in tempo reale
+- **Come funziona:** ogni candela vale un ventesimo del fuoco ed è calcolata nello stesso strato di luce; nel gioco resta la goccia di fiamma.
+
+### Riflessi del mare sulle volte
+- **Che cosa fa:** La luce del sole rimbalzata dal mare corre sui soffitti delle stanze aperte sull'acqua.
+- **Stato:** nel porto di prova. Nella loggia e nella rimessa.
+- **Dove sta:** [room_surface.gdshaderinc](../../src/levels/narrows_porto/room_surface.gdshaderinc).
+- **Costo:** millisecondi non misurati da soli.
+- **Fonte:** adattata.
+- **Esito in breve:** una stanza sull'acqua si riconosce dal soffitto
+- **Come funziona:** due onde di luce si incrociano, solo dove arriva la luce del sole rimbalzata già calcolata.
+
+### Pulizia della luce calcolata nei punti
+- **Che cosa fa:** Toglie puntini e macchie dalla luce calcolata in Blender, senza ricalcolarla.
+- **Stato:** strumento in uso. Per le quattro stanze del porto.
+- **Dove sta:** [cuoci_luce.py](../../tools/blender/narrows_porto/cuoci_luce.py), [pezzi_veri.py](../../tools/blender/narrows_porto/pezzi_veri.py).
+- **Costo:** nessuno nel gioco.
+- **Fonte:** adattata.
+- **Esito in breve:** pareti pulite senza nuovi calcoli
+- **Come funziona:** un punto non supera la terza più chiara delle vicine; sulle pareti lisce segue una media larga che rispetta gli spigoli. Il fondo dei giunti è diviso in quadretti da 30 cm, perché con quattro angoli soli la luce del mare arrivava fin nell'ombra.
+- **Provato e scartato:** la mediana, che lasciava chiazze scure.
+
+### Ombre del sole un gradino meno morbide di giorno
+- **Che cosa fa:** Di giorno filtra le ombre del sole del porto con meno campioni. Con il sole basso era già così, di notte restano le più morbide.
+- **Stato:** nel porto di prova. Scelta da Valerio il 29/12.
+- **Dove sta:** `_filter_shadows` in `src/levels/narrows_porto/narrows_porto.gd` (`SHADOW_QUALITY_SOFT_HIGH`); la voce "ombre di giorno morbide come prima" di `tools/godot/harbour_trials.gd` la confronta con quella di prima.
+- **Costo:** nessuno in più.
+- **Fonte:** inventata (impostazione del motore).
+- **Esito in breve:** 1,5-4 ms in meno di giorno, bordi delle ombre un po' più netti
+- **Problema:** di giorno il porto usava il filtro più morbido (`SOFT_ULTRA`).
+- **Come funziona:** `SOFT_HIGH` di giorno e, come prima, con il sole basso, quindi tra giorno e alba o tramonto non cambia nulla; `SOFT_ULTRA` resta di notte.
+- **Come si usa:** niente da fare, è automatico.
+- **Misurato:** PC (GTX 1660 Super, 2560 × 1440), da fermo: 1,5-4,0 ms di giorno.
+- **Limiti:** in movimento non ancora controllate: il prossimo giro sul PC conta i punti che saltano fra un passo e l'altro.

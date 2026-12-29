@@ -1,0 +1,124 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://src/levels/narrows_porto/narrows_porto.tscn" id="1_harbour"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/zone/narrows_zone.gd" id="2_zone"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/view_ride.tres" id="3_ride"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/finished_corner.gd" id="4_corner"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/cengia.glb" id="5_ledge"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/riva/shore_plants.gd" id="6_plants"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_riva/piante_rupe.glb" id="7_library"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/ledge_plants.tres" id="8_ledge"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/scale_alte.glb" id="9_stairs"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/protezioni.glb" id="10_fences"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/fence_plants.tres" id="11_fences"]
+
+[node name="NarrowsZone" instance=ExtResource("1_harbour")]
+script = ExtResource("2_zone")
+ride_view = ExtResource("3_ride")
+tints = Dictionary[String, Color]({
+"aiuola": Color(0.3, 0.38, 0.2, 1),
+"appiglio": Color(0.9, 0.62, 0.16, 1),
+"legno": Color(0.42, 0.32, 0.22, 1),
+"muro": Color(0.6, 0.58, 0.54, 1),
+"piano": Color(0.46, 0.45, 0.43, 1),
+"roccia": Color(0.33, 0.33, 0.34, 1),
+"sabbia": Color(0.62, 0.54, 0.4, 1),
+"tetto": Color(0.24, 0.28, 0.34, 1),
+"vela": Color(0.72, 0.58, 0.36, 1),
+"wren": Color(0.7, 0.4, 0.12, 1)
+})
+
+[node name="Riva" parent="." index="12"]
+leaves = PackedStringArray("Parapetto0", "Parapetto2")
+
+[node name="Cengia" type="Node3D" parent="."]
+script = ExtResource("4_corner")
+model = ExtResource("5_ledge")
+replaces = PackedStringArray("Cengia", "cordolo", "masso caduto", "Scala della cengia", "Scala di corda", "Terrazza delle reti")
+far_from = Dictionary[String, float]({
+"Attrezzi": 27.0,
+"FronteNord": 34.0,
+"Masso1": 23.0,
+"MuroOvest": 28.0,
+"MuroSud": 30.0,
+"ParapettoCorda0": 25.0,
+"ParapettoCorda1": 23.0,
+"ParapettoScala0": 21.0,
+"ParapettoScala1": 23.0,
+"Roccia2": 32.0,
+"Roccia3": 33.0,
+"Roccia4": 27.0,
+"Roccia5": 26.0,
+"Roccia6": 23.0,
+"ScalaCengia": 23.0,
+"Terrazza": 30.0
+})
+far_shadows = true
+
+[node name="CengiaPiante" type="Node3D" parent="."]
+script = ExtResource("6_plants")
+library = ExtResource("7_library")
+planting = ExtResource("8_ledge")
+until = PackedFloat32Array(8, 26, 140)
+light_above = 1500
+far_unshaded_under = 0.7
+
+[node name="ScaleAlte" type="Node3D" parent="."]
+script = ExtResource("4_corner")
+model = ExtResource("9_stairs")
+replaces = PackedStringArray("Testa della scala", "Case, prima rampa", "Case, seconda rampa", "Alta, prima rampa", "Alta, seconda rampa", "Pianerottolo delle case", "Pianerottolo della veleria", "Pianerottolo alto", "muro scala a valle", "muro scala a monte", "riempimento")
+far_from = Dictionary[String, float]({
+"ScaleAlteGradini": 31.0,
+"ScaleAlteMuri": 30.0,
+"ScaleAlteTerra": 19.0
+})
+far_shadows = true
+
+[node name="Protezioni" type="Node3D" parent="."]
+script = ExtResource("4_corner")
+model = ExtResource("10_fences")
+replaces = PackedStringArray("sbarra della porta, Casa 1", "sbarra della porta, Casa 3", "sbarra della porta del sale")
+far_from = Dictionary[String, float]({
+"GraticciLoggia": 21.0,
+"GraticciRimessa": 20.0,
+"ParapettoCava": 21.0,
+"ParapettoZona0": 16.0,
+"ParapettoZona1": 15.0,
+"ParapettoZona10": 17.0,
+"ParapettoZona11": 16.0,
+"ParapettoZona12": 20.0,
+"ParapettoZona13": 23.0,
+"ParapettoZona14": 16.0,
+"ParapettoZona15": 16.0,
+"ParapettoZona16": 16.0,
+"ParapettoZona17": 15.0,
+"ParapettoZona18": 15.0,
+"ParapettoZona19": 22.0,
+"ParapettoZona2": 19.0,
+"ParapettoZona20": 20.0,
+"ParapettoZona21": 16.0,
+"ParapettoZona3": 17.0,
+"ParapettoZona4": 16.0,
+"ParapettoZona5": 17.0,
+"ParapettoZona6": 25.0,
+"ParapettoZona7": 18.0,
+"ParapettoZona8": 17.0,
+"ParapettoZona9": 16.0,
+"RetiTerrazza": 24.0,
+"RetiTesta": 16.0,
+"Sbarre": 22.0,
+"StesaVeleria": 25.0
+})
+far_shadows = true
+
+[node name="ProtezioniPiante" type="Node3D" parent="."]
+script = ExtResource("6_plants")
+library = ExtResource("7_library")
+planting = ExtResource("11_fences")
+until = PackedFloat32Array(8, 26, 140)
+light_above = 1500
+far_unshaded_under = 0.7
+
+[node name="Sea" parent="." index="13"]
+map_path = "res://src/levels/narrows_porto/data/zone_mare.bin"
+edges_path = "res://src/levels/narrows_porto/data/zone_sponde.bin"

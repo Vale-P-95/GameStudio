@@ -1,0 +1,91 @@
+[
+ {
+  "nome": "sabbia",
+  "titolo": "Sabbia, prima e dopo",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "c0583bdcc",
+  "comando": [
+   "{python}",
+   "{copia}/tools/godot/sand_bench.py",
+   "{godot}",
+   "{uscita}"
+  ],
+  "minuti": 30,
+  "attesi": [
+   "confronto.md"
+  ],
+  "pagina": "confronto.md",
+  "spazio_gb": 0.1
+ },
+ {
+  "nome": "acqua",
+  "titolo": "Acqua, prima e dopo",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "02d6af04b",
+  "comando": [
+   "{python}",
+   "{copia}/tools/godot/harbour_water_bench.py",
+   "{godot}",
+   "{uscita}",
+   "--senza-film"
+  ],
+  "minuti": 50,
+  "attesi": [
+   "confronto.md"
+  ],
+  "pagina": "confronto.md",
+  "spazio_gb": 0.6
+ },
+ {
+  "nome": "prove",
+  "titolo": "Prove di alleggerimento",
+  "ramo": "claude/project-thread-dpawcq",
+  "commit": "3e8926025",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_trials.tscn",
+   "--",
+   "{uscita}",
+   "2560x1440",
+   "punti={uscita}/../../giro-uscita/porto/costi.json"
+  ],
+  "minuti": 40,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.2
+ },
+ {
+  "nome": "prove-fhd",
+  "titolo": "Prove di alleggerimento, Full HD",
+  "ramo": "claude/project-thread-dpawcq",
+  "commit": "3e8926025",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_trials.tscn",
+   "--",
+   "{uscita}",
+   "1920x1080",
+   "punti={uscita}/../../giro-uscita/porto/costi.json"
+  ],
+  "minuti": 40,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.2
+ }
+]

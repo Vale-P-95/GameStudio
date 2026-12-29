@@ -92,10 +92,10 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** Le onde sanno dov'è la riva: girano verso la spiaggia, si alzano, si rompono e bagnano la sabbia.
 - **Stato:** nel porto di prova. Nel porto grigio di Narrows (PR 889). Le terre del gioco non cambiano.
 - **Dove sta:** `src/levels/narrows_porto/harbour_sea.gd`, `assets/art/shaders/harbour_sea.gdshader`, `assets/art/shaders/harbour_waves.gdshaderinc`, `tools/blender/narrows_porto/mare.py`; prove `tests/unit/levels/test_harbour_light_and_sea.gd`. PR 889.
-- **Costo:** Mappa 256 x 256 da 512 KB. Millisecondi sul PC **non misurati** (stima 0,8-1,5 ms con il mare a tutto schermo: la parte cara sono i riflessi, 24 passi).
+- **Costo:** Mappa 256 x 256 da 512 KB. L'acqua nuova intera, bagnato compreso, costa da 2,2 a 6,5 ms più di quella di prima; i riflessi da soli fino a 3,6 ms ([misure](../ricerche/alleggerimento/dati/prove-acqua-sabbia-2026-12-29.md), GTX 1660 Super, 2560 × 1440, 29/12/2026).
 - **Fonte:** inventata qui, da fisica nota (equazione dell'iconale, conservazione dell'energia, rottura sul basso fondale). Fonti in `docs/ricerche/acqua-cielo-meteo/`.
 - **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/luce-e-mare-2026-12-27.jpg)
-- **Esito in breve:** onde, schiuma e sabbia bagnata coerenti senza simulazioni; costo da misurare
+- **Esito in breve:** onde, schiuma e sabbia bagnata coerenti senza simulazioni; costo misurato
 - **Problema:** le onde del gioco vicino a riva si spengono soltanto: nessuna gira verso la spiaggia, si alza, si rompe o bagna la sabbia.
 - **Come funziona:** uno script calcola una volta sola, casella per casella, quando arriva l'onda lunga, quanto è alta, dove si rompe e quanto è fondo. Nel gioco basta leggere quella mappa: l'onda è `coseno(tempo - arrivo)`, quindi le creste si piegano da sole attorno agli scogli e verso la riva. La schiuma nasce dove l'onda si rompe e si consuma con il tempo passato dalla cresta, senza simulazioni. La sabbia legge la stessa mappa e sa da quanto è stata bagnata: scura e lucida, poi asciutta. Il colore viene dai metri d'acqua attraversati (il rosso si perde per primo), il riflesso dall'angolo.
 - **Come si usa:** `python3 tools/blender/narrows_porto/mare.py` rifà la mappa quando cambia la pianta; nodo `HarbourSea`; chi deve bagnarsi include `harbour_waves.gdshaderinc` e riceve i valori da `HarbourSea.tell()`.
@@ -115,7 +115,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Schiuma:** non più celle. Le linee dove un rumore fine cambia segno danno i filamenti; quattro letture lungo il verso della risacca li stirano mentre invecchiano; sul fronte un rotolo pieno. Il rumore riparte a ogni onda, quindi si legge con `textureGrad`, altrimenti si vede una riga sottile sulla giunta.
 - **Pioggia, galleggianti, fondo:** cerchi a griglia (una goccia per casella, tre strati) entro 16 metri, oltre solo superficie più opaca; un oggetto portato con `carry()` sale con le onde e ne manda di sue; la rete di luce si allarga e si sfoca con la profondità.
 - **Come si usa:** `mare.py` rifà anche questa mappa. `lapping` regola le onde contro gli ostacoli (0 le spegne), `ripple_strength` la scia delle luci.
-- **Misurato:** 512 KB in più di memoria video. Millisecondi sul PC **non misurati**: più letture di texture per punto, e calcoli per ogni luce. La misura è pronta: `tools/godot/harbour_water_bench.tscn` accende e spegne ogni parte, con Wren in scena.
+- **Misurato:** 512 KB in più di memoria video. Millisecondi sul PC **non misurati**: più letture di texture per punto, e calcoli per ogni luce. La misura è pronta: `python tools/godot/harbour_water_bench.py GODOT CARTELLA` accende e spegne ogni parte, con Wren in scena.
 - **Limiti:** la mappa copre 128 metri attorno alla banchina e vale solo per cose ferme; l'acqua si piega contro i pali ma la superficie non vi sale; fuori dallo schermo il riflesso è indovinato dal bordo dell'immagine; quattro galleggianti al massimo.
 - **Imparato:** un tetto unico alla forza delle scintille brucia di bianco il sole lontano: lì i punti si fondono, e il tetto va abbassato con la distanza. Un colore misurato su un fondo neutro va ricontrollato nella scena vera.
 
@@ -123,21 +123,22 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** Sabbia, muri e pali restano bagnati dove è arrivata l'ultima onda e poi si asciugano.
 - **Stato:** nel porto di prova. Nel porto grigio di Narrows e nelle vasche.
 - **Dove sta:** `assets/art/shaders/harbour_shore.gdshaderinc`, `assets/art/shaders/harbour_wet_coat.gdshader`, `src/levels/narrows_porto/greybox.gdshader`. PR 897.
-- **Costo:** Nessuna memoria in più. Millisecondi sul PC **non misurati**: `python tools/godot/harbour_water_bench.py GODOT CARTELLA` misura prima e dopo, con il caso `senza_bagnato`, e filma Wren che attraversa l'acqua.
+- **Costo:** Nessuna memoria in più. Da 1,8 a 5,9 ms secondo la vista: è la parte più cara dell'acqua nuova, da alleggerire a parità di immagine ([misure](../ricerche/alleggerimento/dati/prove-acqua-sabbia-2026-12-29.md), GTX 1660 Super, 2560 × 1440, 29/12/2026).
 - **Fonte:** inventata qui, dall'idea di Valerio del bagnasciuga (28/12/2026).
 - **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/riva-bagnata-2026-12-28.jpg)
-- **Esito in breve:** sabbia, muri e pali si bagnano e si asciugano con l'onda vera, senza mappe da aggiornare; costo sul PC da misurare
+- **Esito in breve:** sabbia, muri e pali si bagnano e si asciugano con l'onda vera, senza mappe da aggiornare; costo misurato
 - **Problema:** il bagnato seguiva solo l'onda in corso, e la sabbia tornava asciutta in un attimo. Una mappa del bagnato da aggiornare a ogni fotogramma avrebbe voluto memoria e un passaggio in più.
 - **Come funziona:** le onde del mare sono una formula, quindi ogni punto può calcolare da solo quando è uscito dall'acqua. Per le ultime quattro onde lo shader inverte la curva dell'onda, trova l'istante in cui l'acqua è scesa sotto quel punto e per quanto l'ha coperto. Chi è stato coperto meno si asciuga prima: per questo il bordo alto si asciuga per primo (4 secondi) e quello basso per ultimo (17). Ne escono tre valori: quanto è scuro, quanto è lucido (il lucido sparisce a metà dell'asciugatura) e la schiuma rimasta dove l'onda si è fermata.
 - **Muri, pali, scogli:** stessa funzione, con uno schizzo diverso per ogni onda sopra la cresta. Sui pezzi già finiti si stende una mano d'acqua trasparente (`material_overlay`) che scurisce e luccica senza toccare i loro materiali: la mette `HarbourSea.wet()`, solo su ciò che l'acqua raggiunge.
 - **Risalita e rimbalzo:** la risalita sulla spiaggia è passata da 6 a 13 cm di altezza, cioè 2-3 metri di sabbia. Contro un muro l'onda cresce fino al 60 per cento, perché quella che arriva e quella che torna si sommano: è scritto nella mappa da `mare.py` e non costa nulla mentre si gioca. Rallentare e alzarsi sul basso fondale c'era già, dalla stessa mappa.
+- **Come si misura:** a 2560 × 1440 con scala 3D al 100%: grafica automatica, scala salvata e v-sync si mettono da parte, e se l'immagine esce più piccola il comando si ferma. Per il confronto scambia per qualche minuto i file dell'acqua, e li rimette anche se viene fermato (`--rimetti` dopo uno spegnimento). `--prova` arriva in fondo in fretta. **Trappola per ogni film:** con `--write-movie` Godot ignora `--resolution` e gira a 1152 × 648, la finestra del progetto; la dimensione va messa in `override.cfg`.
 - **Come si usa:** `drying` (secondi in alto e in basso), `spray_up` (schizzo sui muri), `RISALITA` e `RIMBALZO` in `mare.py`.
 - **Limiti:** vale solo per onde da formula; la pioggia e gli spruzzi di Wren non bagnano la sabbia; Wren esce dall'acqua asciutta.
-- **Imparato:** un rumore a celle lascia sempre una rete, anche piegato e mescolato: la schiuma sulla sabbia usa invece un rumore morbido, con fili dove attraversa la metà e grumi dove sale, e sparisce a chiazze. Un velo lucido su un muro in ombra riflette il cielo del tramonto e lo fa sembrare acceso: sui muri il lucido va quasi tolto.
+- **Imparato:** un rumore a celle lascia sempre una rete, anche piegato e mescolato: fili bianchi e grumi, visti da vicino sulla sabbia vera, sembravano vermicelli disegnati. Il velo semitrasparente provato dopo, fatto di rumori mescolati, da vicino sembrava nebbia. Ora la schiuma è una pellicola bianca con fori rotondi di quattro grandezze (da 1,5 a 19 cm), calcolati nello shader senza texture: più la pellicola si assottiglia, più i fori si allargano, finché restano solo bollicine sciolte. Tutto ciò che la indebolisce (tempo, bordo alto, acqua ancora sopra) deve allargare i fori, non abbassare la trasparenza, altrimenti sfoca. Ogni fila di fori scorre di una quantità propria, o si vede la griglia. Il bordo alto del bagnato sfuma negli ultimi 3 cm di dislivello, altrimenti è una riga scura; e la schiuma comincia a posarsi 0,7 secondi prima che l'acqua se ne vada, altrimenti sul fronte si vede un taglio. Anche la schiuma dell'onda che sale aveva una riga dritta parallela alla riva: il disegno cambiava onda proprio sulla cresta, e poco prima veniva stirato in tratti diagonali. Il fronte deve appartenere già all'onda che arriva, con un disturbo morbido che lo divide in lobi. Un velo lucido su un muro in ombra riflette il cielo del tramonto e lo fa sembrare acceso: sui muri il lucido va quasi tolto.
 
 ### Riva del porto: marea, massi e alghe
 - **Che cosa fa:** Disegna su muro, massi e sabbia le fasce lasciate dalla marea, con balani, licheni e alghe.
-- **Stato:** nel porto di prova. Nell'angolo campione sotto lo scolo della banchina.
+- **Stato:** nel porto di prova. Dall'angolo campione sotto lo scolo a tutta la riva.
 - **Dove sta:** `tools/blender/narrows_porto_verde/`, `assets/art/environments/narrows_riva/`, `src/levels/narrows_porto/riva/`. PR 899.
 - **Costo:** Cloud, inquadratura della tavola a 1280×720: 50 disegni e 1,27 milioni di triangoli con le ombre. Memoria delle texture 108 MB in BC7, calcolata dalle dimensioni. Millisecondi sul PC non misurati.
 - **Fonte:** inventata, con massi e sabbia da scansioni CC0.
@@ -199,3 +200,29 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Perché era stata proposta:** un video mostra l'acqua di Wind Waker, dipinta con pochi strati di schiuma, leggera per la scheda.
 - **Perché no:** Valerio (25/12/2026): non gli piace, vuole acqua «verosimile e realistica, proseguendo ciò che stavamo già facendo». Mai provata nel gioco.
 - **Che cosa si fa invece:** si prosegue con l'acqua di oggi (`storybook_water.gdshader`, `storybook_brook.gdshader`) e con [Acqua viva](#acqua-viva). Decisione D-068.
+
+### Velo bagnato solo dove serve
+- **Che cosa fa:** Il velo d'acqua sopra pietra e legno rinuncia subito ai punti asciutti, senza calcolarne le luci.
+- **Stato:** nel porto di prova
+- **Dove sta:** `assets/art/shaders/harbour_wet_coat.gdshader`.
+- **Costo:** nessuno in più.
+- **Fonte:** inventata.
+- **Esito in breve:** immagine identica sul PC, guadagno piccolo
+- **Problema:** il velo ridisegna per intero i pezzi vicini al mare, e anche dove aggiunge zero (asciutto, o sotto la superficie) calcola luci e riflessi.
+- **Come funziona:** dove non c'è niente da scurire né da far brillare il punto viene scartato (`discard`) prima delle luci.
+- **Come si usa:** niente da fare, è automatico.
+- **Misurato:** PC (GTX 1660 Super, 2560 × 1440), 0 punti diversi in 18 viste, da fermo e in movimento; 0,03 ms in media, fino a 0,25 nella vista della torre ([misure](../ricerche/alleggerimento/dati/giro-2026-12-29-pomeriggio.md)). Cloud: 0 punti diversi.
+- **Limiti:** il guadagno è vicino al rumore tranne dove si vede molto velo.
+
+### Schiuma e bagnato senza calcoli che si buttano
+- **Che cosa fa:** La schiuma e il bagnato lasciati dal mare (pietra, sabbia, grigio) saltano i conti che non arrivano nell'immagine.
+- **Stato:** nel porto di prova
+- **Dove sta:** `assets/art/shaders/harbour_shore.gdshaderinc` (`shore_at`, `shore_holes`, `shore_bubbles`).
+- **Costo:** nessuno in più.
+- **Fonte:** inventata.
+- **Esito in breve:** immagine identica sul PC, guadagno piccolo
+- **Problema:** sul PC il bagnato valeva 1,8-5,9 ms. Bolle e buchi lontani venivano disegnati e poi sostituiti dalla loro media, e sopra il punto più alto di ogni onda si provavano comunque le ultime quattro onde.
+- **Come funziona:** chi è troppo lontano per vedere bolle e buchi prende subito la media; dove la schiuma è troppo sottile non si tagliano buchi e dove non ci sono bolle non si cercano; sopra l'altezza massima che un'onda può raggiungere in quel punto si esce subito.
+- **Come si usa:** niente da fare, è automatico.
+- **Misurato:** PC (GTX 1660 Super, 2560 × 1440), 0 punti diversi in 18 viste, da fermo e in movimento; 0,06 ms in media, fino a 0,29 ([misure](../ricerche/alleggerimento/dati/giro-2026-12-29-pomeriggio.md)). Nel cloud i colori coincidono solo con un sorteggio a numeri interi.
+- **Limiti:** il guadagno è vicino al rumore in molte viste.

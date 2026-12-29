@@ -1,0 +1,269 @@
+{
+	"source": "Luci del porto nuovo, dallo studio approvato il 27/12/2026 (D-074, assets/ai-generated/prompts/luce-narrows-2026-12-27.md). Mezzogiorno e tramonto sono tarati, e ritoccati il 28/12/2026 sul confronto con cieli veri (approvato da Valerio, docs/ricerche/acqua-cielo-meteo/confronto-cielo.md); alba, mattino e notte sono quelli della Narrows di oggi, da rifare",
+	"atmosphere": {},
+	"day_cycle": {
+		"clouds": {
+			"set": "cumuli",
+			"count": 30,
+			"size": [
+				0.8,
+				1.7
+			],
+			"gain": 1.02
+		},
+		"cloud_place": [
+			0.73,
+			0.21
+		],
+		"source": "richiesta di Valerio del 22/12/2026: giorno e notte (D-056)",
+		"moon": {
+			"azimuth": 12,
+			"elevation": 15,
+			"size": 10,
+			"glint": 0.9
+		},
+		"exposure": [
+			1.0,
+			1.0,
+			1.1
+		],
+		"keys": [
+			{
+				"hour": 0,
+				"preset": "narrows_night",
+				"sky_top": "#13224A",
+				"sky_horizon": "#3A6690",
+				"cloud_coverage": 0.25,
+				"cloud_shade": "#22375C",
+				"ground": "#2C4564",
+				"cloud_light": "#5F87B1",
+				"horizon_curve": 0.7,
+				"far_side": 0.0,
+				"far_side_color": "#B4C2C6",
+				"sky_light": 0.5
+			},
+			{
+				"hour": 4.8,
+				"preset": "narrows_night",
+				"sky_top": "#1C2850",
+				"sky_horizon": "#5A6494",
+				"cloud_coverage": 0.25,
+				"cloud_shade": "#263A5E",
+				"ground": "#2C4564",
+				"cloud_light": "#7486B4",
+				"horizon_curve": 0.7,
+				"far_side": 0.0,
+				"far_side_color": "#B4C2C6",
+				"sky_light": 0.5
+			},
+			{
+				"hour": 6.4,
+				"preset": "narrows_dawn",
+				"sky_top": "#1070C4",
+				"sky_horizon": "#DCE6D8",
+				"cloud_light": "#FFE8C8",
+				"cloud_coverage": 0.3,
+				"horizon_curve": 0.36,
+				"fog_color": "#BCC8C8",
+				"ambient_color": "#8490A4",
+				"cloud_shade": "#5A89AE",
+				"ground": "#8D9696",
+				"far_side": 0.0,
+				"far_side_color": "#B4C2C6",
+				"sky_light": 0.5
+			},
+			{
+				"hour": 8.5,
+				"preset": "narrows_morning",
+				"sky_top": "#0A66BE",
+				"sky_horizon": "#B4DEE2",
+				"cloud_light": "#FFE9C8",
+				"cloud_coverage": 0.38,
+				"horizon_curve": 0.4,
+				"cloud_shade": "#BCAEA8",
+				"ground": "#947A64",
+				"far_side": 0.0,
+				"far_side_color": "#B4C2C6",
+				"sky_light": 0.5
+			},
+			{
+				"hour": 10.5,
+				"preset": "narrows_morning",
+				"sky_top": "#0A66BE",
+				"sky_horizon": "#B4DEE2",
+				"cloud_light": "#FFE9C8",
+				"cloud_coverage": 0.38,
+				"horizon_curve": 0.4,
+				"cloud_shade": "#BCAEA8",
+				"ground": "#947A64",
+				"far_side": 0.0,
+				"far_side_color": "#B4C2C6",
+				"sky_light": 0.5
+			},
+			{
+				"hour": 11.5,
+				"preset": "narrows_noon",
+				"sky_top": "#1A55A6",
+				"sky_horizon": "#A6CCE2",
+				"cloud_light": "#FFF6E6",
+				"cloud_shade": "#8E9DB4",
+				"cloud_coverage": 0.4,
+				"horizon_curve": 0.45,
+				"ground": "#A8957C",
+				"ambient_color": "#C8C4C0",
+				"ambient_energy": 0.66,
+				"energy": 3.1,
+				"light_color": "#FFEFD6",
+				"fog_color": "#BCD6E6",
+				"fog_density": 0.0006,
+				"far_side": 0.0,
+				"far_side_color": "#B4C2C6",
+				"sky_light": 0.5
+			},
+			{
+				"hour": 14.5,
+				"preset": "narrows_noon",
+				"sky_top": "#1A55A6",
+				"sky_horizon": "#A6CCE2",
+				"cloud_light": "#FFF6E6",
+				"cloud_shade": "#8E9DB4",
+				"cloud_coverage": 0.4,
+				"horizon_curve": 0.45,
+				"ground": "#A8957C",
+				"ambient_color": "#C8C4C0",
+				"ambient_energy": 0.66,
+				"energy": 3.1,
+				"light_color": "#FFEFD6",
+				"fog_color": "#BCD6E6",
+				"fog_density": 0.0006,
+				"far_side": 0.0,
+				"far_side_color": "#B4C2C6",
+				"sky_light": 0.5
+			},
+			{
+				"hour": 18.3,
+				"preset": "narrows_dusk",
+				"sky_top": "#38649E",
+				"sky_horizon": "#FFAE68",
+				"cloud_light": "#FFC296",
+				"cloud_shade": "#66708A",
+				"cloud_coverage": 0.36,
+				"horizon_curve": 0.42,
+				"ground": "#8C8274",
+				"ambient_color": "#B3A78B",
+				"ambient_energy": 0.6,
+				"energy": 3.4,
+				"light_color": "#FFA04C",
+				"fog_color": "#C6B4A2",
+				"fog_density": 0.0007,
+				"far_side": 1.0,
+				"far_side_color": "#B4C2C6",
+				"sky_light": 0.2
+			},
+			{
+				"hour": 18.8,
+				"preset": "narrows_dusk",
+				"sky_top": "#38649E",
+				"sky_horizon": "#FFAE68",
+				"cloud_light": "#FFC296",
+				"cloud_shade": "#66708A",
+				"cloud_coverage": 0.36,
+				"horizon_curve": 0.42,
+				"ground": "#8C8274",
+				"ambient_color": "#B3A78B",
+				"ambient_energy": 0.6,
+				"energy": 3.4,
+				"light_color": "#FFA04C",
+				"fog_color": "#C6B4A2",
+				"fog_density": 0.0007,
+				"far_side": 1.0,
+				"far_side_color": "#B4C2C6",
+				"sky_light": 0.2
+			},
+			{
+				"hour": 21.5,
+				"preset": "narrows_night",
+				"sky_top": "#172A55",
+				"sky_horizon": "#3F6C98",
+				"cloud_coverage": 0.25,
+				"cloud_shade": "#243B60",
+				"ground": "#2C4564",
+				"cloud_light": "#628BB6",
+				"horizon_curve": 0.7,
+				"far_side": 0.0,
+				"far_side_color": "#B4C2C6",
+				"sky_light": 0.5
+			}
+		],
+		"preset_hours": {
+			"narrows_noon": 13.0,
+			"narrows_dusk": 18.4
+		},
+		"fog_sun_scatter": 0.12,
+		"sky_light": 0.5,
+		"lamp_day": 0.9,
+		"ground_drop": 0.3,
+		"sun_path": {
+			"latitude": 66,
+			"tilt": 23.4
+		}
+	},
+	"presets": {
+		"narrows_dawn": {
+			"moment": 1,
+			"light_color": "#FFB072",
+			"energy": 1.2,
+			"rot_x": -12,
+			"rot_y": 70,
+			"ambient_color": "#7C86BC",
+			"ambient_energy": 0.6,
+			"fog_color": "#C9BFD8",
+			"fog_density": 0.0009
+		},
+		"narrows_morning": {
+			"moment": 2,
+			"light_color": "#FFC27C",
+			"energy": 1.3,
+			"rot_x": -27,
+			"rot_y": 45,
+			"ambient_color": "#B0A9AC",
+			"ambient_energy": 0.6,
+			"fog_color": "#8CC4D8",
+			"fog_density": 0.0007
+		},
+		"narrows_noon": {
+			"moment": 3,
+			"light_color": "#FFC88C",
+			"energy": 1.3,
+			"rot_x": -60,
+			"rot_y": 5,
+			"ambient_color": "#B0A9AC",
+			"ambient_energy": 0.6,
+			"fog_color": "#8CC4D8",
+			"fog_density": 0.0007
+		},
+		"narrows_dusk": {
+			"moment": 4,
+			"light_color": "#FF9A54",
+			"energy": 1.4,
+			"rot_x": -10,
+			"rot_y": 280,
+			"ambient_color": "#9C88A4",
+			"ambient_energy": 0.68,
+			"fog_color": "#D8AFA4",
+			"fog_density": 0.0008
+		},
+		"narrows_night": {
+			"moment": 5,
+			"light_color": "#A4C4EE",
+			"energy": 0.85,
+			"rot_x": -35,
+			"rot_y": 200,
+			"ambient_color": "#44689C",
+			"ambient_energy": 0.95,
+			"fog_color": "#3A5C86",
+			"fog_density": 0.0008
+		}
+	},
+	"scene_presets": {}
+}

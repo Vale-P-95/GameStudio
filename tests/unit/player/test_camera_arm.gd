@@ -148,3 +148,41 @@ func test_a_post_before_a_wall_leaves_the_room_up_to_the_wall() -> void:
 	var space := await _space()
 	var free := _arm.free_length(space, HOLD, Vector2.ZERO, WANTED, true)
 	assert_float(free).is_between(3.6, 4.0)
+
+
+## Walks from in front of a door in a wall to deep in the room behind it, looking ahead.
+func _through_a_door(follows: bool) -> Dictionary:
+	_arm.through_doors = follows
+	for side: float in [-1.0, 1.0]:
+		_add_box(Vector3(side * 3.6, 2.0, 0.0), Vector3(6.0, 4.0, 0.5))
+	var space := await _space()
+	return await _play(
+		space,
+		2.0,
+		func(time: float) -> Dictionary:
+			return {"hold": Vector3(0.0, 1.5, maxf(2.0 - time * 4.5, -2.5)), "look": Vector2.ZERO}
+	)
+
+
+func test_the_lens_comes_in_through_the_door_after_her() -> void:
+	var seen := await _through_a_door(true)
+	assert_float(seen["jump"]).is_less(JUMP)
+	# She stops 2.5 m past the middle of the wall: the lens stands on her side of it.
+	assert_float(_arm.length).is_less(2.4)
+	assert_float(seen["shortest"]).is_greater(CameraArm.DOOR_ROOM)
+
+
+func test_without_following_the_lens_waits_outside_the_door() -> void:
+	await _through_a_door(false)
+	assert_float(_arm.length).is_equal_approx(WANTED, 0.01)
+
+
+func test_the_walls_of_a_lane_are_not_a_door() -> void:
+	_arm.through_doors = true
+	for side: float in [-1.0, 1.0]:
+		_add_box(Vector3(side * 1.6, 2.0, 0.0), Vector3(1.0, 4.0, 30.0))
+	var space := await _space()
+	_arm.reset(space, HOLD, Vector2.ZERO, WANTED)
+	for i in 30:
+		_arm.step(space, HOLD, Vector2.ZERO, WANTED, FRAME)
+	assert_float(_arm.length).is_equal_approx(WANTED, 0.01)

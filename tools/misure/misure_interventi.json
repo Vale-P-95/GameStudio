@@ -1,0 +1,82 @@
+[
+ {
+  "nome": "interventi",
+  "titolo": "Prove in corso (pini, ombre, acqua, sabbia, bagnato) e torre, QHD, anche in movimento",
+  "ramo": "claude/project-thread-dpawcq",
+  "commit": "bf6692dba",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_trials.tscn",
+   "--",
+   "{uscita}",
+   "2560x1440",
+   "punti={uscita}/../../giro-uscita/porto/costi.json"
+  ],
+  "minuti": 150,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.3
+ },
+ {
+  "nome": "porto-ora",
+  "titolo": "Porto di oggi, QHD",
+  "ramo": "claude/project-thread-dpawcq",
+  "commit": "bf6692dba",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_cost.tscn",
+   "--",
+   "{uscita}",
+   "2560x1440",
+   "insieme",
+   "punti={uscita}/../../giro-uscita/porto/costi.json"
+  ],
+  "minuti": 20,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.3
+ },
+ {
+  "nome": "porto-ora-fhd",
+  "titolo": "Porto di oggi, Full HD",
+  "ramo": "claude/project-thread-dpawcq",
+  "commit": "bf6692dba",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_cost.tscn",
+   "--",
+   "{uscita}",
+   "1920x1080",
+   "insieme",
+   "punti={uscita}/../../giro-uscita/porto/costi.json"
+  ],
+  "minuti": 20,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.3
+ }
+]

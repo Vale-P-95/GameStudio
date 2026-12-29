@@ -1,9 +1,13 @@
 # Alleggerire il gioco senza perdere qualità
 
+Che cosa pesa davvero nel porto, misurato il 29/12: [classifica dei costi](classifica-costi-porto.md).
+
 > Che cosa di questa ricerca è nel gioco, in prova o scartato: schede [fluidita](../../tecniche/fluidita.md) e [indice delle tecniche](../../TECNICHE.md).
 
 Ricerca del 25/12/2026, chiesta da Valerio. **Niente installato, provato o misurato di nuovo**: i numeri nostri sono quelli già nel repo.
 Non ripete [ottimizzazione](../../tech/ottimizzazione-godot-gtx1660.md), [tecniche nuove](../../tech/tecniche-nuove-rendering-2026-12.md) e [memoria texture](../../tech/memoria-texture.md).
+
+Altre pagine: [vegetazione fitta e fotogrammi stabili](vegetazione-e-stabilita.md) (29/12: studi, fattibilità in Godot 4.7, proposte per la rupe) e [classifica dei costi](classifica-costi-porto.md).
 
 ## In breve
 
@@ -83,4 +87,40 @@ Lette in parte:
 - [Decima: visibilità di Horizon Zero Dawn](https://www.guerrilla-games.com/media/News/Files/GCAP2017_DecimaVisibility.pdf): solo un riassunto automatico
 - Video [Where every millisecond counts](https://www.youtube.com/watch?v=d8HF2WPcHqU) (SceneTree): solo i passi cercati per parole; riguarda visori e telefoni, poco utile per noi
 
-Solo trovate: [ombre di Cyberpunk 2077](https://history.siggraph.org/learning/shadows-optimizations-in-cyberpunk-2077-by-dybisz-and-witanowski) (letto il riassunto; chiede un motore compilato da noi).
+Solo trovate: [ombre memorizzate di CryEngine](https://www.cryengine.com/docs/static/engines/cryengine-3/categories/1114113/pages/21267738) e [corpi semplici per le ombre](https://www.cryengine.com/docs/static/engines/cryengine-3/categories/1114113/pages/21268752): la pagina non restituisce il testo.
+
+## Le ombre di sera nel porto nuovo (28/12/2026)
+
+Il porto a 2560 × 1440 di sera costa 23 ms nella rimessa, contro i 16,7 che servono per 60 fps. Contati i triangoli nel cloud:
+la vista ne disegna circa 1 milione, le ombre da 3,4 a 7,5 milioni. I millisecondi si misurano sul PC con
+`tools/misure/giro_misure.py`; fino ad allora queste sono prove, non tecniche approvate.
+
+| Prova | Triangoli in meno per fotogramma | Immagine | Stato |
+|---|---|---|---|
+| Fondale del mare fuori dalle ombre (`harbour_sea.gd`) | 1,9 - 3,1 milioni | a tempo fermo, insieme alla riga sotto: identica in 11 confronti su 12 (mezzogiorno e sera; spiaggia, acqua bassa, strada, promontorio), 75 pixel nell'altro | nel gioco, manca il PC |
+| Otto posti grandi per le ombre delle luci (`narrows_porto.gd`) | circa 1 milione dove si vedono più di quattro luci; sul PC forse meno | bordi delle ombre delle lanterne appena diversi da vicino | nel gioco, manca il PC |
+| Corpo leggero di Wren per le sole lanterne | fino a 1,4 milioni | da provare | aspetta il corpo leggero |
+| Fuochi che oscillano senza rifare l'ombra ogni volta | fino a 1,5 milioni | da provare | lavoro delle stanze |
+| Ombre fisse e mobili in memorie separate | - | - | scartata: Godot 4.7 non la offre senza modificare il motore |
+
+Perché le luci si ridisegnavano anche a gioco fermo: ogni luce a tutto tondo occupa due riquadri nella mappa delle ombre. Con la
+divisione di partenza i riquadri grandi sono otto, cioè quattro luci; le altre provano a prendersi un posto grande appena possono, e chi
+cambia posto si ridisegna. Il motore aspetta almeno mezzo secondo prima di spostare una luce: nel cloud, dove un fotogramma dura
+di più, accade a ogni fotogramma; sul PC sarebbe uno scatto ogni tanto.
+
+Per confrontare due immagini il gioco in pausa non basta: le nuvole continuano a passare e cambiano la luce. Serve anche
+`Engine.time_scale` quasi a zero (zero esatto rompe le posizioni).
+
+Fonti:
+- [Shadows Optimizations in Cyberpunk 2077](https://history.siggraph.org/wp-content/uploads/2022/06/2021-Talks-Dybisz_Shadows-Optimizations-in-Cyberpunk-2077.pdf)
+  (CD Projekt RED, SIGGRAPH 2021, letto): corpi diversi dei personaggi per le ombre, oggetti fissi e mobili separati, tetto alle luci locali con ombra. Non dà millisecondi.
+- [CSM Scrolling](https://advances.realtimerendering.com/s2012/insomniac/Acton-CSM_Scrolling(Siggraph2012).pdf) (Insomniac, SIGGRAPH 2012, riassunto automatico):
+  l'ombra delle cose ferme si tiene da un fotogramma all'altro; circa il 70% della geometria fissa non va ridisegnata.
+- [Knockout City, un fotogramma smontato](https://velanstudios.com/post/knockout-city-frame-breakdown) (Velan Studios, riassunto automatico): una fascia d'ombra disegnata solo al caricamento, occlusione a metà risoluzione. Senza tempi.
+- [Ombre in Unity HDRP](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.1/manual/Shadows-in-HDRP) (riassunto automatico): ombre tenute in memoria per luce, e che cosa succede quando i posti finiscono.
+- Sorgente di Godot 4.7.2 (letti i passi): [renderer_scene_cull.cpp](https://github.com/godotengine/godot/blob/4.7.2-stable/servers/rendering/renderer_scene_cull.cpp),
+  [light_storage.cpp](https://github.com/godotengine/godot/blob/4.7.2-stable/servers/rendering/renderer_rd/storage_rd/light_storage.cpp): quando un'ombra si ridisegna e come si assegnano i posti.
+
+## Misure sul PC del 29/12/2026
+
+Tabelle in [dati](dati/), prese sulla GTX 1660 Super: porto voce per voce, stanze con Full HD e Wren, [prove di alleggerimento, acqua e sabbia](dati/prove-acqua-sabbia-2026-12-29.md). La lettura d'insieme è nella [classifica dei costi](classifica-costi-porto.md).

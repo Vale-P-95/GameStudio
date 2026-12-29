@@ -82,6 +82,8 @@ const MIN_PIVOT := 0.7
 @export_flags_3d_physics var wall_mask := 129
 ## Height kept over the water while she looks up from it (m).
 @export var water_gap := 0.2
+## Seconds to go from a view to another (`use_view`).
+@export var view_time := 0.35
 @export_group("Close to a wall")
 ## With less room than this behind her the view starts to move beside her head (m).
 @export var close_from := 1.9
@@ -171,6 +173,12 @@ var _lock_floor := Vector2.ZERO
 var _on_pad := false
 var _base_spring := 5.0
 var _base_offset := Vector3(0, 1.5, 0)
+## Metres over her right shoulder in normal play.
+var _base_side := 0.0
+## The view asked for, null for the one of the scene, and the speeds on the way to it
+## (distance, side, height, field of view).
+var _view: CameraView
+var _view_speed := Vector4.ZERO
 
 
 func _ready() -> void:
@@ -184,6 +192,63 @@ func _ready() -> void:
 		# All that the addon did on its own is done here.
 		pcam.follow_damping = false
 		pcam.collision_mask = 0
+
+
+## Stands behind her as `view` says from now on: gliding there, or at once.
+func use_view(view: CameraView, at_once := false) -> void:
+	_view = view
+	_arm.through_doors = view != null
+	_view_speed = Vector4.ZERO
+	if at_once:
+		_ease_view(0.0)
+		pcam.fov = _base_fov
+
+
+## Moves the distance, the side, the height and the width of the view toward the ones asked for.
+func _ease_view(delta: float) -> void:
+	if _view == null:
+		return
+	var body := pcam.follow_target as CharacterBody3D
+	var speed := 0.0 if body == null else Vector2(body.velocity.x, body.velocity.z).length()
+	var distance := _view.distance_at(speed, _room_across())
+	# Pushed in by a wall she keeps her place in the picture.
+	var near := distance if delta <= 0.0 else minf(distance, _arm.length)
+	var screen := pcam.get_viewport().get_visible_rect().size
+	var side := _view.side_at(speed, near, screen.x / maxf(screen.y, 1.0))
+	var goal := Vector4(distance, side, _view.height, _view.fov_at(speed))
+	var now := Vector4(_base_spring, _base_side, _base_offset.y, _base_fov)
+	if delta <= 0.0:
+		now = goal
+	else:
+		for i in 4:
+			var moved := MovementMath.smooth_damp(now[i], goal[i], _view_speed[i], view_time, delta)
+			now[i] = moved.x
+			_view_speed[i] = moved.y
+	_base_spring = now.x
+	_base_side = now.y
+	_base_offset.y = now.z
+	_base_fov = now.w
+
+
+## Metres from what is on her left to what is on her right, as the camera sees them; asked only
+## by a view that comes nearer in a narrow place.
+func _room_across() -> float:
+	if _view.narrow_room <= 0.0:
+		return INF
+	var middle := pcam.follow_target.global_position + Vector3.UP * _view.height
+	var reach := _view.narrow_room * CameraView.NARROW_FADE
+	var aside := shoulder_offset(Vector3.RIGHT * reach, yaw)
+	var query := PhysicsRayQueryParameters3D.create(middle, middle + aside, wall_mask)
+	var body := pcam.follow_target as CollisionObject3D
+	if body != null:
+		query.exclude = [body.get_rid()]
+	var space := pcam.get_world_3d().direct_space_state
+	var room := 0.0
+	for way: float in [1.0, -1.0]:
+		query.to = middle + aside * way
+		var hit := space.intersect_ray(query)
+		room += reach if hit.is_empty() else middle.distance_to(hit["position"])
+	return room
 
 
 func _input(event: InputEvent) -> void:
@@ -239,6 +304,7 @@ func _process(delta: float) -> void:
 		_turn(turn)
 	pitch = clampf(pitch, deg_to_rad(min_pitch_degrees), deg_to_rad(max_pitch_degrees))
 	_focus_left = maxf(_focus_left - delta, 0.0)
+	_ease_view(delta)
 	_update_fov(delta)
 	_update_giant_view(delta)
 	_update_aim_view(delta)
@@ -415,7 +481,10 @@ func _place(delta: float) -> void:
 	var over := feet + Vector3.UP * CHEST
 	var middle := _arm.slide(space, _arm.rise(space, over, feet + _offset), _hold)
 	_update_close_view(space, middle, 0.0 if cut else delta)
-	var beside := shoulder_offset(aim_shoulder * ease(aim_blend, -2.0), _view_yaw())
+	var aim := ease(aim_blend, -2.0)
+	# Squeezed by a wall or aiming, the view has a side of its own.
+	var side := Vector3.RIGHT * _base_side * (1.0 - _close_blend) * (1.0 - aim)
+	var beside := shoulder_offset(aim_shoulder * aim + side, _view_yaw())
 	beside += _shoulder(_close_side) * _close_blend
 	var up := _arm.slide(space, middle, middle + Vector3.UP * beside.y)
 	_watch_water(0.0 if cut else delta)
@@ -584,7 +653,9 @@ func _wider() -> float:
 ## Widens the view while sprinting: 0.3 s out, 0.5 s back. Off with the
 ## reduce-camera-motion option.
 func _update_fov(delta: float) -> void:
-	var kick := sprint_fov_kick if sprinting else 0.0
+	# A view that opens by itself with her speed needs no more.
+	var is_open := _view != null and _view.fast_fov > _view.slow_fov
+	var kick := sprint_fov_kick if sprinting and not is_open else 0.0
 	if GameSession.accessibility.reduce_camera_motion:
 		kick = 0.0
 	if aiming:

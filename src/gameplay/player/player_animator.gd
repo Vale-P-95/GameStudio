@@ -140,8 +140,7 @@ const AnimationEdits := preload("res://src/gameplay/player/animation_edits.gd")
 ## and its animations only, added to the AnimationPlayer as "combat/<clip>".
 const COMBAT_PACK := preload("res://assets/art/3d/characters/wren/char_wren_blade_combat.glb")
 const COMBAT_LIBRARY := &"combat"
-## Clips a family swaps in for the body's while its weapon is in hand, when the
-## combat pack has them: family -> state -> clip.
+## Clips a family in hand swaps in for the body's, if the pack has them: family, state, clip.
 const FAMILY_CLIPS := {
 	&"pole":
 	{
@@ -171,8 +170,7 @@ const RISE_TIME_MIN := 0.2
 const RISE_TIME_MAX := 0.55
 ## Fall speed (m/s) from which the knees give on touchdown.
 const DIP_MIN_SPEED := 2.0
-## Off the floor for less than this and not falling fast (steps going down) is
-## still walking: no flight pose.
+## Off the floor for less than this and not falling fast is still walking (steps down).
 const AIR_GRACE := 0.12
 const AIR_GRACE_SPEED := 3.5
 ## Gameplay states in which the feet are put on the ground.
@@ -186,6 +184,7 @@ const PLANTED_STATES: Array[Player.State] = [
 	Player.State.TOOL,
 	Player.State.SKID,
 	Player.State.LAND_HARD,
+	Player.State.WORK,
 ]
 ## Back step of a family with its own, instead of the body's Dodge_Back.
 const FAMILY_BACK_STEPS := {&"blade": &"combat/Dodge_Back"}
@@ -258,8 +257,7 @@ const PUSH_FULL_ACCEL := 25.0
 const PUSH_RATE := 10.0
 const DEFAULT_TIMES := {&"jump": 0.4, &"land": 0.45, &"skid": 0.2, &"hit": 0.33}
 const XFADE := 0.12
-## How fast the gait blend follows the ground speed, per second. A sudden
-## change of speed would otherwise jump between gait poses.
+## How fast the gait blend follows a sudden change of ground speed, per second.
 const GAIT_FOLLOW_RATE := 10.0
 ## Seconds of the blend into a state, when XFADE is not right: blows and
 ## reactions snap in faster, the return to standing eases out.
@@ -314,6 +312,7 @@ const STATE_CLIPS := {
 	Player.State.AIM: &"aim",
 	Player.State.TOOL: &"use",
 	Player.State.BOW: &"bow",
+	Player.State.WORK: &"crank",
 }
 
 @export var player: Player
@@ -382,6 +381,7 @@ func _physics_process(delta: float) -> void:
 	elif _aim_lift > 0.0:
 		_lift_model(move_toward(_aim_lift, 0.0, delta))
 	_hold_string(delta)
+	tree.set(&"parameters/crank/at/seek_request", AnimationEdits.crank_time(player.work.angle))
 	_push_pitch(delta)
 	_air_time = 0.0 if player.is_on_floor() else _air_time + delta
 	var grounded := is_grounded(_air_time, player.velocity.y)
@@ -402,7 +402,7 @@ func _physics_process(delta: float) -> void:
 	# A jump leaves the state as it was, so the take-off is picked up here.
 	if wanted == &"jump" and current == &"move":
 		_take_off()
-	elif wanted != current and wanted in [&"move", &"fall", &"guard"]:
+	elif wanted != current and wanted in [&"move", &"fall", &"guard", &"crank"]:
 		_go(wanted)
 	_was_on_floor = player.is_on_floor()
 
@@ -972,7 +972,8 @@ func _build_tree() -> void:
 		_machine.add_node(id, anim)
 	_emphasise(&"bow", player.stats.bow_emphasis, EMPHASIS_BONES)
 	_emphasise(&"skid", player.stats.skid_emphasis, SKID_EMPHASIS_BONES)
-	var ids: Array[StringName] = [&"move"]
+	_machine.add_node(&"crank", AnimationEdits.crank_tree(animation_player))
+	var ids: Array[StringName] = [&"move", &"crank"]
 	ids.append_array(CLIPS.keys())
 	for id: StringName in STEP_CLIPS:
 		if animation_player.has_animation(STEP_CLIPS[id]):

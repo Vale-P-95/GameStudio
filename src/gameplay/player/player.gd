@@ -32,7 +32,7 @@ signal stone_thrown(stone: SlingStone)
 
 ## States after SKID are the traversal moves (piano del moveset, mosse 5-10):
 ## VAULT and LEDGE drive the body along a path, CLIMB moves on a marked wall,
-## SLIDE runs low, ROLL and LAND_HARD follow a high fall.
+## SLIDE runs low, ROLL and LAND_HARD follow a high fall, WORK keeps both hands on a machine.
 enum State {
 	MOVE,
 	DODGE,
@@ -51,6 +51,7 @@ enum State {
 	AIM,
 	TOOL,
 	BOW,
+	WORK,
 }
 enum Queued { NONE, LIGHT, HEAVY, GUARD }
 
@@ -93,6 +94,8 @@ var belt: QuickToolBelt
 var pouch: SlingPouch
 ## Uses the belt's tools (mosse 28-31).
 var tools := PlayerTools.new(self)
+## Both hands on a machine: a crank, a windlass.
+var work := PlayerWork.new(self)
 ## Aims and shoots the sling or the bow (mosse 20-21).
 var shooter := PlayerShooter.new(self)
 
@@ -240,6 +243,8 @@ func _physics_process(delta: float) -> void:
 			shooter.process(delta)
 		State.TOOL:
 			tools.process(delta)
+		State.WORK:
+			work.process()
 		State.BOW:
 			velocity = MovementMath.approach(velocity, Vector3.ZERO, stats.acceleration, delta)
 			if _state_time >= stats.bow_time:

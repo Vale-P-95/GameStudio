@@ -9,19 +9,20 @@ import math
 
 import bpy
 import numpy as np
+from scipy.spatial import cKDTree
 
 import pezzi_veri as V
 from pezzi_veri import BRUNO, anello, blocco, filo, onda, tornito
 
-V.LATI.update({"vernice": 0.7, "panno": 0.5, "coccio": 1.0, "vimini": 0.12, "tavole": 0.7, "calce": 2.0, "corteccia": 0.7})
-V.CURVA.update({"vernice": 1.6, "panno": 2.2, "coccio": 2.2, "vimini": 1.45, "tavole": 1.6, "corteccia": 1.8})
+V.LATI.update({"vernice": 0.7, "panno": 0.5, "coccio": 1.0, "vimini": 0.12, "tavole": 0.7, "calce": 2.0, "corteccia": 0.32, "assi": 2.0, "testa": 1.0, "acqua": 1.0, "sale": 1.0})
+V.CURVA.update({"vernice": 1.6, "panno": 2.2, "coccio": 2.2, "vimini": 1.45, "tavole": 1.6, "corteccia": 1.8, "assi": 1.6, "testa": 1.6})
 
 MIELE = np.array([1.10, 0.88, 0.66])
 CASTAGNO = np.array([0.90, 0.67, 0.47])
 BLU = np.array([0.50, 0.73, 0.95])
 CORDA = np.array([0.74, 0.60, 0.42])
-OCRA = np.array([0.66, 0.44, 0.17])
-LINO = np.array([0.80, 0.74, 0.63])
+OCRA = np.array([0.66, 0.55, 0.30])
+LINO = np.array([0.93, 0.87, 0.77])
 CALCE = np.array([1.0, 0.94, 0.84])
 
 
@@ -136,6 +137,9 @@ def tavola(can, misure, posa, colore=MIELE, materiale="tavole", tondo=0.006, pas
 
     blocco(can, materiale, m, porta, tondo, passo, 0.0008, 0.002, np.asarray(colore) * can.a_caso(0.82, 1.12) * (1, can.a_caso(0.97, 1.02), can.a_caso(0.93, 1.03)),
            fibra=fibra, dentro=0.25, senza=senza)
+    if materiale == "assi":  # questa trama ha la vena lungo u
+        p, f, u, c, l = can.parti["assi"][-1]
+        can.parti["assi"][-1] = (p, f, u[..., ::-1], c, l)
 
 
 def anta_a_doghe(can, larga, alta, posa, colore=BLU, spesso=0.032, traverse=(0.13, 0.86), cinghie=False, anello_a=None, specchio=False):
@@ -167,6 +171,29 @@ def anta_a_doghe(can, larga, alta, posa, colore=BLU, spesso=0.032, traverse=(0.1
         filo(can, giro(np.array([(x + 0.062 * math.sin(t), -0.028 - 0.006 * math.cos(t), z - 0.012 + 0.062 * math.cos(t)) for t in np.linspace(0, 2 * math.pi, 21)])), 0.0085, "ferro", (0.16, 0.15, 0.145), 7)
     if specchio:
         rigira(can, prima)
+
+
+def raddrizza(can):
+    """Un pezzo chiuso con le facce verso l'interno nel gioco è nero: si vede il suo rovescio e la luce calcolata sta dentro al legno.
+
+    È chiuso se le sue facce guardano da tutte le parti in egual misura: contare gli spigoli liberi non basta, perché una
+    parete fitta ne ha meno del 2% e veniva girata verso il muro."""
+    for parti in can.parti.values():
+        for k, (p, f, u, col, l) in enumerate(parti):
+            if len(f) < 6:
+                continue
+            t = np.concatenate([f[:, [0, 1, 2]], f[:, [0, 2, 3]]]) if f.shape[1] == 4 else f
+            soli, dove = np.unique(np.round(p, 5), axis=0, return_inverse=True)
+            t = dove.ravel()[t]
+            t = t[(t[:, 0] != t[:, 1]) & (t[:, 1] != t[:, 2]) & (t[:, 0] != t[:, 2])]
+            _, volte = np.unique(np.sort(np.concatenate([t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]]), 1), axis=0, return_counts=True)
+            q = soli - soli.mean(0)
+            if not len(t):
+                continue
+            area = np.cross(q[t[:, 1]] - q[t[:, 0]], q[t[:, 2]] - q[t[:, 0]])
+            chiuso = (volte == 1).mean() < 0.02 and np.linalg.norm(area.sum(0)) < 0.02 * np.linalg.norm(area, axis=1).sum()
+            if chiuso and (np.cross(q[t[:, 0]], q[t[:, 1]]) * q[t[:, 2]]).sum() < -1e-8:
+                parti[k] = (p, f[:, ::-1], u[:, ::-1], col, l)
 
 
 def pesa_normali(o):
@@ -239,51 +266,84 @@ def filo_grosso(can, punti, raggi, materiale="corda", colore=CORDA, k=8, storto=
     g = 2 * math.pi * r.max()
     for i in range(len(p) - 1):
         for j in range(k):
-            f.append([i * k + j, (i + 1) * k + j, (i + 1) * k + (j + 1) % k, i * k + (j + 1) % k])
-            uv.append([(j / k * g, s[i]), (j / k * g, s[i + 1]), ((j + 1) / k * g, s[i + 1]), ((j + 1) / k * g, s[i])])
+            f.append([i * k + j, i * k + (j + 1) % k, (i + 1) * k + (j + 1) % k, (i + 1) * k + j])
+            uv.append([(j / k * g, s[i]), ((j + 1) / k * g, s[i]), ((j + 1) / k * g, s[i + 1]), (j / k * g, s[i + 1])])
     can.aggiungi(materiale, q, f, np.array(uv) + can.caso.random(2), colore)
     if tappi:
         for i, verso in ((0, 1), (len(p) - 1, -1)):
             a = np.concatenate([q[i * k:(i + 1) * k], q[i * k:(i + 1) * k].mean(0)[None] - verso * t[i] * r[i] * 0.08])
-            e = np.array([[j, (j + 1) % k, k] for j in range(k)])[:, ::verso]
+            e = np.array([[j, (j + 1) % k, k] for j in range(k)])[:, ::-verso]
             piatto = np.stack([np.r_[np.cos(b), 0], np.r_[np.sin(b), 0]], 1) * r[i]
             can.aggiungi(materiale, a, e, piatto[e], np.asarray(colore) * np.r_[np.full(k, 0.85), 1.1][:, None] if np.ndim(colore) == 1 else (0.6, 0.5, 0.4), False)
 
 
-def ceppo(can, da, a, raggio, colore=(0.42, 0.33, 0.26), taglio=(0.86, 0.68, 0.48), spaccato=False):
-    """Ceppo da ardere con la corteccia a solchi e la testa chiara; `spaccato`: mezzo tronco aperto dal cuneo."""
+def ceppo(can, da, a, raggio, colore=(0.50, 0.42, 0.35), taglio=(0.86, 0.68, 0.48), spaccato=False, fitto=1, arso=False):
+    """Ceppo da ardere. La corteccia è a placche vere, più lunghe che larghe, alte qualche millimetro sui solchi;
+    le teste segate hanno le crepe del legno che si asciuga; `spaccato`: aperto dal cuneo, con le fibre a schegge."""
     da, a = np.asarray(da, float), np.asarray(a, float)
     base, lungo = assi_di(da, a)
-    k, m = 18, max(4, int(lungo / 0.05))
+    giro = 2 * math.pi * raggio
+    k, m = max(20, int(giro / 0.0072 * fitto)), max(6, int(lungo / 0.011 * fitto))
     b, s = np.linspace(0, 2 * math.pi, k, endpoint=False), np.linspace(0, lungo, m)
     S, B = np.meshgrid(s, b, indexing="ij")
-    f0 = can.a_caso(0, 6)
-    r = raggio * (1 + 0.07 * np.sin(B * 2 + f0) + 0.04 * np.sin(B * 3 - f0)) * (1 + 0.05 * np.sin(S * 14 + f0))
-    solco = np.sin(B * 9 + np.sin(S * 22 + f0) * 0.9 + f0)
-    r = r * (1 + 0.055 * solco)
+    f0, seme = can.a_caso(0, 6), int(can.caso.integers(1 << 30))
+    # placche: celle allungate lungo il ceppo, dal bordo della cella nasce il solco
+    largo, alta = 0.025, 0.070
+    quante = max(8, int(giro * lungo / (largo * alta)))
+    semi = np.c_[can.caso.uniform(0, lungo, quante) / alta, can.caso.uniform(0, giro, quante) / largo]
+    semi = np.concatenate([semi + (0, d * giro / largo) for d in (-1, 0, 1)])
+    storto = np.stack([S.ravel(), np.cos(B).ravel() * raggio, np.sin(B).ravel() * raggio], 1)
+    dove = np.c_[S.ravel() / alta, (B.ravel() * raggio + 0.006 * onda(storto, seme, 0.05)) / largo]
+    vicine, quale = cKDTree(semi).query(dove, 2)
+    placca = liscia(0.03, 0.26, vicine[:, 1] - vicine[:, 0]).reshape(m, k)
+    scaglia = np.sin(quale[:, 0] % quante * 12.9898).reshape(m, k)  # ogni placca sta più o meno alta
+    r = raggio * (1 + 0.06 * np.sin(B * 2 + f0) + 0.03 * np.sin(B * 3 - f0)) * (1 + 0.03 * np.sin(S * 14 + f0))
+    fondo = min(0.0055, raggio * 0.11)
+    fine = onda(storto * (0.5, 1, 1), seme + 1, 0.012).reshape(m, k)
+    r = r + fondo * (placca * (0.85 + 0.35 * scaglia) - 0.75) + 0.0007 * fine * placca
+    if spaccato or arso:
+        r = np.where((S < 0.012) | (S > lungo - 0.012), r - fondo * 0.4, r)
     y, z = np.cos(B) * r, np.sin(B) * r
+    piatto = np.zeros((m, k), bool)
     if spaccato:
-        z = np.minimum(z, raggio * (0.12 + 0.06 * np.sin(S * 19 + y * 60)))
+        quota = raggio * (0.12 + 0.05 * np.sin(S * 11 + f0)) + 0.0022 * onda(np.c_[S.ravel() * 0.12, y.ravel(), S.ravel() * 0], seme + 2, 0.010).reshape(m, k)
+        piatto = z > quota
+        z = np.minimum(z, quota)
     p = np.stack([S, y, z], -1).reshape(-1, 3)
-    f = [[i * k + j, i * k + (j + 1) % k, (i + 1) * k + (j + 1) % k, (i + 1) * k + j] for i in range(m - 1) for j in range(k)]
-    uv = [[(j / k * 6.28 * raggio, s[i]), ((j + 1) / k * 6.28 * raggio, s[i]), ((j + 1) / k * 6.28 * raggio, s[i + 1]), (j / k * 6.28 * raggio, s[i + 1])] for i in range(m - 1) for j in range(k)]
-    c = np.asarray(colore, float) * (1 + 0.28 * solco.reshape(-1, 1)) * can.a_caso(0.8, 1.2)
-    if spaccato:
-        piatto = (z.ravel() > raggio * 0.05)[:, None]
-        c = np.where(piatto, np.asarray(taglio) * 0.85, c)
+    f = np.array([[i * k + j, i * k + (j + 1) % k, (i + 1) * k + (j + 1) % k, (i + 1) * k + j] for i in range(m - 1) for j in range(k)])
+    tondo = max(1, round(giro / 0.32)) * 0.32  # un numero intero di ripetizioni: niente giunta
+    uv = np.array([[(j / k * tondo, s[i]), ((j + 1) / k * tondo, s[i]), ((j + 1) / k * tondo, s[i + 1]), (j / k * tondo, s[i + 1])] for i in range(m - 1) for j in range(k)])
+    alto = placca.reshape(-1, 1)
+    c = np.asarray(colore, float) * (1 + 0.12 * scaglia.reshape(-1, 1) + 0.10 * fine.reshape(-1, 1)) * can.a_caso(0.85, 1.12)
+    c = c * alto + np.asarray(colore, float) * (0.42, 0.31, 0.23) * (1 - alto)  # nel solco è bruna e in ombra
     gira = lambda q: q @ base + da
-    can.aggiungi("corteccia", gira(p), f, np.array(uv) + can.caso.random(2), c)
-    for i, verso in ((0, 1), (m - 1, -1)):  # testa con gli anelli di crescita
+    aperte = piatto.ravel()[f].all(1)
+    sposta = can.caso.random(2)
+    can.aggiungi("corteccia", gira(p), f[~aperte], uv[~aperte] + sposta, c)
+    if aperte.any():
+        fibra = 1 + 0.16 * onda(np.c_[p[:, 0] * 0.1, p[:, 1], p[:, 0] * 0], seme + 3, 0.012)[:, None]
+        can.aggiungi("tavole", gira(p), f[aperte], np.stack([p[f[aperte]][:, :, 1], p[f[aperte]][:, :, 0]], -1) + sposta, np.asarray(taglio) * fibra * can.a_caso(0.85, 1.05))
+    crepe = [(can.a_caso(0, 2 * math.pi), can.a_caso(0.45, 1.0)) for _ in range(5)]
+    for i, verso in ((0, 1), (m - 1, -1)):  # testa segata: cuscino leggero e crepe a raggi che si chiudono verso il cuore
         bordo = p[i * k:(i + 1) * k]
         mezzo = bordo.mean(0)
-        giri = [bordo] + [mezzo + (bordo - mezzo) * t for t in (0.93, 0.66, 0.36)] + [mezzo[None]]
-        q = np.concatenate(giri)
-        tinte = np.concatenate([np.full(k, t) for t in (0.45, 1.0, 0.86, 1.02)] + [[0.7]])[:, None] * np.asarray(taglio) * can.a_caso(0.85, 1.08)
-        g = np.array([[n * k + j, (n + 1) * k + j, (n + 1) * k + (j + 1) % k, n * k + (j + 1) % k] for n in range(3) for j in range(k)])
-        e = np.array([[3 * k + j, 4 * k, 3 * k + (j + 1) % k] for j in range(k)])
+        quote = (1.0, 0.955, 0.80, 0.62, 0.42, 0.22)
+        giri, tinte = [], []
+        for t in quote:
+            q = mezzo + (bordo - mezzo) * t
+            spacco = sum(np.where(np.abs((b - g + math.pi) % (2 * math.pi) - math.pi) < math.pi / k * 1.05, np.clip((t - 1 + l) * 3, 0, 1), 0) for g, l in crepe).clip(0, 1) * (t < 0.99)
+            q[:, 0] += verso * (0.0045 * spacco - 0.0015 * (t < 0.99))
+            giri.append(q)
+            tinte.append((0.42 if t == 1.0 else 1.0) * (1 - 0.80 * spacco))
+        q = np.concatenate([*giri, mezzo[None]])
+        tinte = np.r_[np.concatenate(tinte), 0.9][:, None] * np.asarray(taglio) * can.a_caso(0.85, 1.08)
+        n = len(quote)
+        g = np.array([[h * k + j, (h + 1) * k + j, (h + 1) * k + (j + 1) % k, h * k + (j + 1) % k] for h in range(n - 1) for j in range(k)])
+        e = np.array([[(n - 1) * k + j, n * k, (n - 1) * k + (j + 1) % k] for j in range(k)])
+        disco = 0.5 + 0.47 * q[:, 1:] / np.abs(bordo[:, 1:]).max()  # la tavola degli anelli è un disco solo
         for h in (g, e):
             h = h if verso > 0 else h[:, ::-1]
-            can.aggiungi("tavole", gira(q), h, q[h][:, :, 1:] * 0.5, tinte, False)
+            can.aggiungi("testa", gira(q), h, disco[h], tinte, False)
 
 
 # ---------------------------------------------------------------- calce
@@ -327,7 +387,8 @@ def parete_calce(can, x0, x1, z0, z1, posa, buchi=(), angoli=(True, True), passo
     c = CALCE * (1 + 0.05 * onda(q, s + 5, 0.9) + 0.03 * onda(q, s + 6, 0.25))[:, None]
     if tono:
         c = c * tono(p)
-    can.aggiungi(materiale, mondo, f, p[f][:, :, [0, 2]] + can.caso.random(2) * 4, c)
+    # l'altezza è quella vera: nei timpani `posa` schiaccia la parete sotto la falda e la calce verrebbe stirata
+    can.aggiungi(materiale, mondo, f, np.stack([p[:, 0], mondo[:, 2]], 1)[f] + can.caso.random(2) * 4, c)
 
 
 def spalla(can, posa, alta, fondo=0.46, sporge=0.0, lato=1, chiara=1.12):
@@ -397,6 +458,7 @@ def brocca(can, dove, alta=0.24, pancia=0.085, collo=0.045, colore=(0.74, 0.42, 
     r[9:] = np.array([1.0, 1.10, 1.28, 1.10, 0.92, 0.86, 0.3]) * collo
     H = np.interp(np.linspace(0, 8, 23), np.arange(9), h[:9])
     R = np.interp(np.linspace(0, 8, 23), np.arange(9), r[:9]) * (1 + 0.006 * np.sin(np.arange(23) * 2.4 + seme))
+    H = H ** (1 + 0.22 * math.sin(seme * 5))  # chi ha la pancia alta e chi bassa: nessun vaso è uguale all'altro
     pr = np.stack([np.r_[R, r[9:]], np.r_[H, h[9:]] * alta], 1)
     co, se = math.cos(gira), math.sin(gira)
 
@@ -408,7 +470,7 @@ def brocca(can, dove, alta=0.24, pancia=0.085, collo=0.045, colore=(0.74, 0.42, 
     c = np.asarray(colore) * can.a_caso(0.85, 1.1)
     tinte = np.repeat(c[None], len(pr), 0) * (1 + 0.05 * np.sin(np.arange(len(pr)) * 1.7 + seme))[:, None]
     if smalto is not None:
-        tinte = np.where(pr[:, 1:] < alta * 0.42, np.asarray(smalto), tinte)
+        tinte = tinte + (np.asarray(smalto) - tinte) * (1 - liscia(alta * 0.10, alta * 0.46, pr[:, 1:]))
     tinte[-2:] *= 0.4
     tornito(can, pr, posa, "coccio", c, spicchi, tinte)
     for m in range(manici):
@@ -490,8 +552,9 @@ def cade(punti, facce, fermi=(), urti=(), fotogrammi=90, peso=0.35, rigida=0.6, 
     return q.reshape(-1, 3)
 
 
-def stoffa(can, punti, nu, nv, misure, colore, tinta=None, materiale="panno", orlo=True, chiusa=False):
-    """Mette nel cantiere una stoffa a griglia (nu × nv punti), con l'orlo cucito un po' più scuro."""
+def stoffa(can, punti, nu, nv, misure, colore, tinta=None, materiale="panno", orlo=True, rovescia=False):
+    """Mette nel cantiere una stoffa a griglia (nu × nv punti), con l'orlo cucito un po' più scuro.
+    Il dritto è quello da cui u gira verso v in senso antiorario; `rovescia` lo mette dall'altra parte."""
     p = np.asarray(punti, float)
     I, J = np.meshgrid(np.arange(nu - 1), np.arange(nv - 1), indexing="ij")
     I, J = I.ravel(), J.ravel()
@@ -504,4 +567,5 @@ def stoffa(can, punti, nu, nv, misure, colore, tinta=None, materiale="panno", or
         c = c * np.where(bordo, 0.80, 1.0)[:, None]
     if tinta is not None:
         c = tinta(g, c)
+    f = f[:, ::-1] if rovescia else f
     can.aggiungi(materiale, p, f, g[f], c)

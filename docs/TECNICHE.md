@@ -6,6 +6,280 @@ Da leggere con le immagini: [pagina delle tecniche](https://claude.ai/artifact/E
 
 Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita solo il numero (E-nn).
 
+**In questa pagina:** [tabella](#tabella-stato-al-25122026) · [nel gioco](#tecniche-nel-gioco) · [pronte ma spente](#tecniche-pronte-ma-spente) · [in prova](#tecniche-in-prova) · [Blender e modelli](#blender-modelli-e-immagini) · [strumenti di misura](#strumenti-per-misurare-e-controllare) · [scartate](#scartate) · [trovate, da provare](#trovate-non-ancora-provate) · [come si aggiorna](#quando-si-aggiorna)
+
+## Tabella (stato al 25/12/2026)
+
+**Origine.** *Trovata*: tecnica o strumento di altri, usato com'è. *Adattata*: idea nota, riscritta per il nostro gioco. *Inventata*: costruita da noi. È un nostro giudizio: non abbiamo verificato che nessun altro l'abbia già fatta.
+
+**Stato.** *In uso*: agisce nel gioco, o lo strumento si usa. *Spenta*: il codice è in `main` ma non agisce. *In prova*: prototipo o ramo aperto. *Scartata*: provata e abbandonata.
+
+### Luce, superfici e ambiente
+
+| Tecnica | Origine | Stato | Perché, in breve | Dettagli |
+|---|---|---|---|---|
+| Collaudatore nel cloud con OpenGL invece della scheda simulata | provata | in uso | con lavapipe il controllo degli oggetti supera i 16 GB in Cedar Deep e Hollow Plains; con OpenGL passa | [README del collaudatore](../tools/godot/playtester/README.md) |
+| Oggetti sospesi cercati nella scena (scatole che non arrivano a terra né a un appoggio) | inventata | scartata | quasi tutti falsi allarmi: sfondi, ghiaccio sull'acqua, cose appese a muri più grandi di 25 m | — |
+| Suoli cuciti dalle tavole | adattata | in uso | terreni vicini alle tavole e più leggeri | [scheda](#suoli-cuciti-dalle-tavole-approvate) |
+| Libreria di 99 materiali 3D | adattata | in uso in parte | suolo di molte terre, rupi e massi; i pezzi modulari non sono ancora montati | [scheda](#libreria-di-materiali-3d) |
+| Un solo lettore audio per tutte le tende (e uno per le api) | inventata | in uso | il suono va al pezzo mosso più vicino e sfuma prima di spostarsi: una terra intera costa tre lettori | `src/levels/audio/air_sounds.gd` |
+| Suono di una linea (crepaccio) che scorre sotto chi ascolta | inventata | in uso | un solo lettore sta nel punto della linea più vicino e lo segue: niente catena di lettori lungo 200 m | `src/levels/audio/air_sounds.gd` (`add_crack`) |
+| Fasi dei colpi di un gesto prese dallo script che lo anima | inventata | in uso | la mano più veloce dà un solo momento per giro; i gesti hanno da 2 a 7 colpi e le loro fasi sono già scritte nello script Blender | `src/gameplay/villagers/work_sounds.gd` (`STROKES`) |
+| Varianti di un suono che piace, ricavate dal suono stesso | provata | in uso | rigenerare con un prompt nuovo cambia carattere (due lotti scartati); altezza, durata e sovrapposizione dei file buoni, o lo stesso prompt con lo spettro portato su quello di partenza, restano vicini | `assets/ai-generated/prompts/audio-lotto-2026-12-26-5.md` |
+| Colle di zolla: erba sui pendii ripidi | inventata | in uso | un colle resta erboso anche a 60 gradi e la rupe esce solo dove è a picco, senza toccare altezze né modelli | [scheda](#colle-di-zolla) |
+| Atlante con volume per gli edifici | inventata | in uso | intonaci, pietre, tavole e tetti di tutte le case si scavano e si fanno ombra senza toccare un modello | [scheda](#atlante-con-volume-e-rocce-della-libreria) |
+| Roccia della libreria sotto la tinta di un masso | inventata | in uso | rupi, massi e sassi prendono grana e fratture vere e tengono i colori della terra | [scheda](#atlante-con-volume-e-rocce-della-libreria) |
+| Base del masso che prende la terra | trovata | in uso | bordo irregolare di polvere e ombra di contatto, nessuna memoria | [prova](ricerche/video-youtube/prove/roccia_al_suolo.md) |
+| Suoni misurati nel gioco vero, senza schermo | provata | in uso | un registratore per bus, Wren messo accanto a chi lavora, volume del gesto contro l'ambiente; si lancia come scena, perché con `-s` i caricamenti automatici mancano e Wren non si compila | `/mnt/project-files/audio/prova-gioco/` |
+| Suono d'ambiente su un bus di prova, registrato insieme all'ambiente e alla musica | provata | in uso | dice di quanti dB un suono della scena sta sopra o sotto il sottofondo a 9 m da Wren, per tutte le terre in pochi minuti | `/mnt/project-files/audio/prova-ambienti/` |
+| Rilievo vero: pietre ritagliate | adattata | in uso | muri e fontana delle Pianure senza cuscini gonfi | [scheda](#pietre-ritagliate-una-per-una) |
+| Rilievo vero: suolo | adattata | spenta | cambia a colpo d'occhio; manca la misura sul PC | [scheda](#rilievo-vero-delle-superfici) |
+| Superfici proprie di Stillmere | adattata | in uso | ogni terra ha le sue superfici | [scheda](#superfici-proprie-di-stillmere) |
+| Nuvole cotte con volume vero | adattata | in uso | cumuli, veli e nubi cariche come nelle tavole, meno conti di prima | [scheda](#nuvole-e-sfondi-lontani-cotti-con-la-luce) |
+| Nuvole una per una che nascono, viaggiano e si sciolgono | inventata qui | in uso | un cielo mai uguale, senza volumi calcolati nel gioco | [scheda](#nuvole-che-vivono) |
+| Sole e luna rotondi in tutto lo schermo | inventata qui | in uso | un obiettivo largo non li allunga più a uovo ai bordi, senza costo misurabile | [scheda](#sole-e-luna-rotondi) |
+| Striscia di nuvole cotta attorno all'orizzonte | inventata qui | scartata il 27/12 | la stessa striscia sei volte e quasi ferma: una tavola dipinta | [scheda](#nuvole-che-vivono) |
+| Sfondi lontani cotti con rilievo vero | adattata | in uso | catene, rupi e boschi fino a 24 km senza un triangolo | [scheda](#nuvole-e-sfondi-lontani-cotti-con-la-luce) |
+| Guglie scolpite, ritratti di alberi veri e costruzioni del kit a mezza distanza | adattata | in uso | il vuoto di Eight Vales ha roccia, cedri e una fortezza veri a 200-700 m, con meno triangoli di prima | [scheda](#mezza-distanza-scolpita) |
+| Umore di luce delle stanze | inventata | in uso | giorno e notte diversi, sole dalle finestre e angoli freddi in 115 stanze senza una luce in più | [scheda](#umore-di-luce-delle-stanze) |
+| Tavolozza della terra | adattata | in uso | ombre, contrasto e colori verso le tavole, una lettura per punto | [scheda](#tavolozza-della-terra) |
+| Sfumature senza bande (debanding) | trovata | in uso | un'impostazione di Godot; il cielo l'aveva già, il resto no | [scheda](#sfumature-senza-bande) |
+| Luce d'ombra dal cielo dipinto | adattata | in uso | l'ombra prende azzurro da sopra e colore del suolo da sotto | [scheda](#luce-dombra-dal-cielo-dipinto) |
+| Cortecce con rilievo inciso nel tronco | adattata | in uso | tutti gli alberi di `trees/` rifatti, 34 ricette, 30 cortecce nel gioco; millisecondi non misurati | [scheda](#cortecce-con-rilievo-inciso-nel-tronco) |
+| Chiome a rametti dal bordo ritagliato | inventata | in uso | chiome piene senza buchi né legno nudo, rametti veri al posto delle cupole di carta; millisecondi non misurati sul PC | [scheda](#chiome-a-rametti-dal-bordo-ritagliato) |
+| Toni di luce, ombra e singola foglia nelle chiome | inventata | in uso | chiome non più di un solo verde, coste e tessuto leggibili da vicino; millisecondi da misurare sul PC | [scheda](#toni-di-luce-ombra-e-singola-foglia-nelle-chiome) |
+| Luce del cielo che sa che cosa la copre | adattata | spenta | resa approvata; PR 720 aspetta la misura sul PC | [scheda](#luce-del-cielo-che-sa-che-cosa-la-copre) |
+| Luce che attraversa chiome e prato | adattata | spenta | netta da vicino e a mezzogiorno; costo non misurato | [scheda](#luce-che-attraversa-i-materiali) |
+| Luce nelle stoffe | adattata | in prova | sette pezzi pronti | [scheda](#luce-nelle-stoffe) |
+| Ombre morbide che non tremano | inventata | in uso | bordi sfumati a ogni distanza e sole che gira a ogni fotogramma, senza letture in più | [scheda](#ombre-morbide-che-non-tremano) |
+| Ombre d'orizzonte | adattata | spenta | ombre lontane con meno disegni; costo non misurato | [scheda](#ombre-dorizzonte) |
+| Ciuffi e conche nel prato | adattata | spenta | scelta da Valerio; si accende dopo la misura in QHD | [scheda](#ciuffi-e-conche-nel-prato) |
+| Chiome come volumi | adattata | spenta | scelta da Valerio; si accende dopo la misura in QHD | [scheda](#chiome-come-volumi) |
+| Ombre di contatto | adattata | spenta | da vicino i fili d'erba sfarfallano | [scheda](#ombre-di-contatto) |
+| Micro-ombre a terra e prato più fermo | adattata | in prova | prato migliorato; micro-ombre mai avviate | [scheda](#prato-più-fermo-e-micro-ombre-a-terra) |
+| Geometria fitta da vicino | adattata | in prova | suolo delle Pianure e pelle del Tarantasio cambiano a colpo d'occhio; costo non misurato | [scheda](#geometria-che-si-infittisce-da-vicino) |
+| Raggi dipinti che seguono il sole | inventata | in uso | coni leggeri che puntano sempre al sole disegnato in cielo e si allungano quando è basso (`light_shafts.gd`); prima avevano un angolo fisso e non tornavano | Cedar Deep, qualità bassa compresa |
+| Aria con volume e nebbia | adattata | nel gioco a Cedar Deep, spenta | raggi e profondità netti; sul PC costava 2,3 ms in QHD, troppo: alleggerita, da rimisurare | [scheda](#aria-con-volume) |
+| Mare che conosce la riva: arrivo, altezza e rottura delle onde calcolati una volta in una mappa | inventata | in prova | onde, schiuma e sabbia bagnata coerenti senza simulazioni; costo da misurare | [scheda](#mare-che-conosce-la-riva) |
+| Sole con il suo vero percorso (latitudine e stagione) e raggio dipinto nell'arco | adattata | in prova nel porto grigio | porta il tramonto dentro l'arco; costo nullo | [scheda](#sole-con-il-suo-vero-percorso) |
+| Acqua viva | adattata | in prova | funziona in una scena a parte; costo non misurato | [scheda](#acqua-viva) |
+| Riva ferma e acqua limpida | inventata | in uso | la riva non avanza più di metri, il fondale si vede e il bordo si scioglie; costo sul PC da misurare | [scheda](#riva-ferma-e-acqua-limpida) |
+| Acqua senza copia dello schermo | adattata | in uso | fiumi, sorgenti e polle senza specchio non pagano più lo specchio | [scheda](#acqua-senza-copia-dello-schermo) |
+| Torrente a pozze e salti | adattata | in uso | il Cedar Run scende a gradini fra massi veri, come nelle tavole | [scheda](#torrente-a-pozze-e-salti) |
+| Grotta nella roccia scolpita | inventata | in uso | una grotta con volta, dove si entra a piedi, dentro una terra all'aperto | [scheda](#grotta-nella-roccia-scolpita-dentro-una-terra-allaperto) |
+| Aggiungere un luogo senza spostare il bosco | inventata | in uso | un sentiero o un oggetto nuovo non rimescola gli alberi già approvati | [scheda](#aggiungere-un-luogo-senza-spostare-il-bosco) |
+| Radure morbide nella semina | inventata | in uso | una polla sta fra le radici di un cedro senza far sparire i cedri attorno | [scheda](#radure-morbide-nella-semina) |
+| Meteo vivo | adattata | in prova | coerente, ma forse troppo caro | [scheda](#meteo-vivo) |
+| Fumo illuminato da sei lati | adattata | spenta | bello in controluce, quasi uguale negli altri casi | [scheda](#fumo-illuminato-da-sei-lati) |
+| Impronte su neve e fango | adattata | spenta | il terreno non le legge ancora | [scheda](#impronte-su-neve-e-fango) |
+| Orme disegnate lungo i giri dei paesani | inventata | in uso a Floe | le piste dicono dove si cammina, senza calcoli mentre si gioca | [scheda](#orme-disegnate-lungo-i-giri-dei-paesani) |
+| Erba che sente chi passa | adattata | spenta | manca la prova in uno scontro vero | [scheda](#terreno-che-sente-chi-passa) |
+| Acqua sotto un villaggio | adattata | in uso | palafitte con i piedi nell'acqua | [scheda](#acqua-sotto-un-villaggio) |
+
+### Fluidità e memoria
+
+| Tecnica | Origine | Stato | Perché, in breve | Dettagli |
+|---|---|---|---|---|
+| Compressione BC7 delle texture | trovata | in uso | evita il crash di memoria, sulle copie dove è stata lanciata | [scheda](#compressione-bc7-delle-texture-dei-modelli) |
+| Ombra del sole con metà letture | adattata | in uso | 0,6-1,4 ms in meno sul PC | [scheda](#ombra-del-sole-con-metà-letture) |
+| Dissolvenza in lontananza | adattata | in uso | niente più comparse a blocchi | [scheda](#dissolvenza-in-lontananza) |
+| Stesso punto di misura per i dettagli | inventata | in uso | le case non spariscono correndo | [scheda](#stesso-punto-di-misura-per-i-livelli-di-dettaglio) |
+| Cambio in dissolvenza fra modello vicino e lontano | inventata | in uso | case, rocce, oggetti e persone non cambiano più modello in un fotogramma | [scheda](#cambio-in-dissolvenza-fra-modello-vicino-e-lontano) |
+| Scambio di terra con le raccolte svuotate | inventata | in uso | due terre mai in memoria insieme; sul PC da misurare | [scheda](#scambio-di-terra-con-le-raccolte-svuotate) |
+| Vernici di una terra preparate in caricamento | adattata | in uso | nessun fermo la prima volta che si incontra una vernice | [scheda](#vernici-di-una-terra-preparate-in-caricamento) |
+| Luce che scivola nei momenti della trama | inventata | in uso | sole, cielo e pioggia non cambiano più in un fotogramma | [scheda](#luce-che-scivola-nei-momenti-della-trama) |
+| Effetti preparati in caricamento | adattata | in uso | evita lo scatto al primo effetto; non misurato | [scheda](#effetti-preparati-in-caricamento) |
+| Erba: ciuffi invisibili saltati | adattata | in uso | immagine quasi uguale; millisecondi non misurati | [scheda](#erba-meno-lavoro-per-ciò-che-non-si-vede) |
+| Terreno: un passaggio dove è uniforme | adattata | in uso | fino a 0,5 ms in meno sul PC | [scheda](#terreno-un-passaggio-dove-il-suolo-è-uniforme) |
+| Terreno: solo gli strati che si vedono | inventata | in uso | un terzo di letture in meno a Cedar Deep, stessa immagine; circa 1,2 ms in meno alle Pianure | [scheda](#terreno-solo-gli-strati-che-si-vedono) |
+| Massi e radici con ombra leggera | adattata | in uso | triangoli delle ombre quasi dimezzati sul torrente di Cedar Deep, stessa immagine; sul PC nessun guadagno misurabile | [scheda](#massi-e-radici-con-ombra-leggera) |
+| Memoria del suolo | adattata | in uso a Floe | aiuta dall'alto, non a piedi; usa molta memoria | [scheda](#memoria-del-suolo) |
+| Grafica automatica | adattata | spenta | aspetta il confronto di Valerio | [scheda](#grafica-automatica) |
+| Foglie disegnate come solide | inventata | in prova | meno colori ripetuti sulle chiome | [scheda](#foglie-disegnate-come-solide) |
+| Bordi pieni, colori su un quarto dei punti | adattata | spenta | immagine più morbida; sul PC toglie 5,6-6,3 ms in Cedar Deep | [scheda](#bordi-pieni-colori-su-un-quarto-dei-punti) |
+| Scelta pianta per pianta ("setaccio") | adattata | spenta | 21-58% di triangoli in meno; millisecondi non misurati | [scheda](#scelta-pianta-per-pianta-sulla-scheda-grafica-setaccio) |
+| Texture caricate solo quando servono | adattata | in prova | da 672 a 251 MB nel corridoio di prova | [scheda](#texture-caricate-solo-quando-servono) |
+| Regista del fotogramma | adattata | in prova | nessuno scatto attuale nasce da lì | [scheda](#regista-del-fotogramma) |
+| Lontananza in cartolina | adattata | in prova | si rompe guardando dall'alto | [scheda](#lontananza-in-cartolina) |
+
+### Animazione e telecamera
+
+| Tecnica | Origine | Stato | Perché, in breve | Dettagli |
+|---|---|---|---|---|
+| Turni d'attacco e caratteri di gruppo | adattata | in uso | scontri con più creature leggibili, senza file d'attesa | [scheda](#turni-dattacco-e-caratteri-di-gruppo) |
+| Appoggio e peso delle creature | adattata | in uso | piedi a terra e corpo che anticipa le curve | [scheda](#appoggio-e-peso-delle-creature) |
+| Memoria della posa | inventata | in uso | carne e muscoli vivi su dieci creature | [scheda](#memoria-della-posa-animazione-viva) |
+| Transizioni a inerzia e piedi a terra di Wren | adattata | in uso | il piede d'appoggio non scivola | [scheda](#transizioni-a-inerzia-e-piedi-a-terra-di-wren) |
+| Passaggi per inerzia dei paesani | adattata | in uso | movimenti bruschi da 51 a 11 | [scheda](#passaggi-per-inerzia-dei-paesani) |
+| Telecamera che prevede gli ostacoli | adattata | in uso | scatti gravi da 3518 a 265 | [scheda](#telecamera-che-prevede-gli-ostacoli) |
+| Dissolvenza davanti all'obiettivo | adattata | in uso | mobili e lampade spariscono prima di coprire Wren | [scheda](#dissolvenza-davanti-allobiettivo) |
+| Studio di animazione da video | adattata | in prova | la profondità da una sola camera è debole | [scheda](#studio-di-animazione-da-video) |
+| Stoffa simulata una volta sola | inventata | in uso | panni e stendardi con pieghe vere, mai uguali fra loro | [scheda](#stoffa-simulata-una-volta-sola) |
+| Pezzi del kit che ondeggiano per scatole | inventata | in uso | insegne, lanterne, drappi e corde si muovono senza riesportare i modelli | [scheda](#pezzi-del-kit-che-ondeggiano-per-scatole) |
+| Vita dell'aria (stormi, pulviscolo, sciami) | inventata | in uso | le terre restano vive a Wren ferma, un disegno per gruppo | [scheda](#vita-dellaria-stormi-pulviscolo-sciami) |
+| Luce di Cycles nei vertici per i modelli grigi | inventata | in uso | video di prova con luce vera senza rendere ogni fotogramma | [scheda](#luce-di-cycles-nei-vertici-per-i-modelli-grigi) |
+| Ossa di torsione e mezze ossa alle giunture | adattata | in prova | braccia e gambe non si strizzano più nelle pose estreme | [scheda](#ossa-di-torsione-e-mezze-ossa-alle-giunture) |
+| Flow (code, stendardi, mantelli) | trovata | in prova | da tenere per le code; per i panni ha vinto la simulazione | [scheda](#flow-code-stendardi-e-mantelli-che-ondeggiano) |
+
+### Blender, modelli e immagini
+
+| Tecnica | Origine | Stato | Perché, in breve | Dettagli |
+|---|---|---|---|---|
+| Dal concept al modello di una creatura | adattata | in uso | quattro viste evitano fianchi inventati | [scheda](#dal-concept-al-modello-di-una-creatura) |
+| Isole UV grandi con xatlas | trovata | in uso | niente migliaia di schegge | [scheda](#isole-uv-grandi-con-xatlas) |
+| Kit dei contenitori | inventata | in uso | 56 modelli animati senza crediti | [scheda](#kit-dei-contenitori) |
+| Buca asciutta nel terreno a un metro | inventata | in uso | una fossa di 1,2 m entra in un terreno con un'altezza per metro senza che si veda lo scavo | [scheda](#buca-asciutta-nel-terreno-a-un-metro) |
+| Coppia di attrezzi con due metà diverse | adattata | in uso | il compasso diviso ha l'arco in una mano e la vite nell'altra | [scheda](#coppia-di-attrezzi-con-due-metà-diverse) |
+| Luoghi con una funzione, letti da un elenco | inventata | in uso | banchi, soste, vedette e pesca si aggiungono a una terra senza codice nuovo | [scheda](#luoghi-con-una-funzione-letti-da-un-elenco) |
+| Confronto fra quattro modelli Higgsfield | trovata | in uso | si resta su Muse: quasi pari, un ottavo del costo | [scheda](#modelli-di-higgsfield-per-le-tavole) |
+| Musica dal filmato delle tavole | trovata | in uso | il filmato dà melodia e sviluppo; il solo testo è rimasto fermo | [scheda](#musica-dal-filmato-delle-tavole) |
+| Ucupaint | trovata | solo a mano | da codice il risultato è piatto | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
+| Facce che nessuno vede | adattata | in uso | meno triangoli a pari aspetto | [scheda](#facce-che-nessuno-vede) |
+| Modello leggero ricavato da quello ricco | inventata | in uso | pietre, tegole, edera ed erbe restano uguali quando un pezzo cambia modello | [scheda](#modello-leggero-ricavato-da-quello-ricco) |
+| Controllo delle comparse tra i livelli di dettaglio | inventata | in uso | trova edera, erbe e pietre che cambiano avvicinandosi, e ferma le PR che le peggiorano | [scheda](#controllo-delle-comparse-tra-i-livelli-di-dettaglio) |
+| Oggetti di scena da vicino a doghe, vimini e funi | inventata | in uso | 55 oggetti con giunti veri, senza texture nuove né crediti | [scheda](#oggetti-di-scena-da-vicino-a-doghe-vimini-e-funi) |
+| Ricomporre un borgo sulla sua tavola | inventata | in uso | stessa inquadratura della tavola, pezzi spostati dai dati | [scheda](#ricomporre-un-borgo-sulla-sua-tavola) |
+| Stanze con luce nei vertici e tabelle | inventata | in uso | 115 interni senza texture proprie, regolati da poche tabelle | [scheda](#stanze-con-luce-nei-vertici-e-tabelle) |
+| Scala ad angolo con il vano aperto | adattata | in uso | Wren e telecamera salgono senza toccare il soffitto, in stanze di 6 m | [scheda](#scala-ad-angolo-con-il-vano-aperto) |
+| Controllo delle scale interne | inventata | in uso | Pendenza, passaggio, altezza sopra la testa, imbocco e telecamera di ogni rampa in mezzo minuto | [scheda](#controllo-delle-scale-interne) |
+| Controllo delle soglie senza aprire la terra | inventata | in uso | Dice in meno di un minuto se davanti a ogni porta visitabile c'è pavimento e posto per Wren | [scheda](#controllo-delle-soglie-senza-aprire-la-terra) |
+
+### Strumenti di misura e controllo
+
+| Tecnica | Origine | Stato | Perché, in breve | Dettagli |
+|---|---|---|---|---|
+| Sonda del borgo | inventata | in uso | dice quale parte pesa | [scheda](#sonda-del-borgo) |
+| Mappa dei costi | inventata | in uso | stessa misura per ogni terra | [scheda](#mappa-dei-costi) |
+| Laboratorio della luce | inventata | in uso | prova luce e colori di una terra senza ricaricarla | [scheda](#laboratorio-della-luce) |
+| Lente dei costi | inventata | in uso | trova gli oggetti sprecati | [scheda](#lente-dei-costi) |
+| Camminata anti pop-in | inventata | in uso | ha trovato uno scatto ogni 0,4 s | [scheda](#camminata-anti-pop-in-popin_walk) |
+| Collaudatore automatico | inventata | in uso | 64 difetti nel primo giro a Stillmere | [scheda](#collaudatore-automatico) |
+| Collaudatore della telecamera | inventata | in uso | misura la vista in ogni ambiente | [scheda](#collaudatore-della-telecamera) |
+| Import riusato e test in parallelo nella CI | adattata | in uso | un giro completo era arrivato a 70 minuti | [scheda](#import-riusato-e-test-in-parallelo-nella-ci) |
+| Controllo delle radici sospese | inventata | in uso | ha trovato 8 cedri giganti con radici in aria | [scheda](#controllo-delle-radici-sospese) |
+| Controllo degli accessi | inventata | in uso | scale ed edifici sospesi, porte ostacolate e piani senza collisione: 109 segnalazioni nel primo giro | [scheda](#controllo-degli-accessi) |
+| Controllo delle clip (`keyframe-coach`) | trovata | in uso | utile, ma con falsi allarmi noti | [scheda](#controllo-delle-clip-con-keyframe-coach) |
+
+#### Giudice alla cieca contro il concept
+- **Stato:** in prova.
+- **Problema:** chi ha costruito un luogo non vede più che cosa lo distingue dalla tavola.
+- **Come funziona:** un agente nuovo vede concept e schermata come A e B, senza sapere altro, e nomina le tre cose che tradiscono la più debole.
+- **Come si usa:** [coppie_giudice.py](ricerche/video-youtube/prove/coppie_giudice.py) e le domande nella [prova](ricerche/video-youtube/prove/giudice_alla_cieca.md); poi controllo a occhio.
+- **Misurato:** sette terre, un agente, circa 94 mila token; circa metà delle 21 segnalazioni non era nelle pagine di stato.
+- **Limiti:** riconosce sempre il concept; risente di camera diversa e ritagli piccoli.
+- **Dove sta:** `docs/ricerche/video-youtube/prove/`.
+
+### Controllo dei pezzi sospesi
+- **Stato:** in uso.
+- **Problema:** nei modelli montati da script un pezzo può restare a mezz'aria e nessuno lo nota.
+- **Come funziona:** divide il modello in pezzi collegati e segnala quelli sopra il terreno che non stanno entro 3 cm da un altro e non lo attraversano.
+- **Come si usa:** `python3 docs/ricerche/video-youtube/prove/pezzi_sospesi.py modello.glb` (serve `bpy`).
+- **Misurato:** 12 case in 22 secondi; confermato a occhio il difetto dei camini di Narrows.
+- **Limiti:** non distingue i pezzi sospesi di proposito; presume il terreno a quota 0.
+- **Correggere senza riesportare:** quando il difetto è lo stesso in molti modelli si spostano solo i vertici dentro il `.glb` (numpy), LOD compresi, e si corregge anche il generatore: triangoli, UV e materiali restano identici. Per i camini: `python3 tools/pipelines/chimney_collar_fix.py --check <cartella>` elenca i difetti, senza `--check` li corregge; rifarlo è innocuo.
+- **Dove sta:** `docs/ricerche/video-youtube/prove/pezzi_sospesi.py`.
+
+### Controllo degli accessi
+- **Origine:** inventata
+- **Stato:** in uso, nei test di ogni PR.
+- **Problema:** scale che finivano a mezz'aria, oggetti davanti alle porte, assi che non reggevano Wren (Valerio, 27/12/2026); case intere sollevate da terra.
+- **Come funziona:** trova le scale nei modelli dalle file di pioli, poi in ogni terra guarda con raggi che cosa c'è sotto il piede, se in cima si sta in piedi, che cosa sta davanti alle porte e quali piani raggiungibili non hanno collisione. Di ogni edificio guarda anche la base: se oltre il 40% ha più di 60 cm d'aria sotto, è sospeso.
+- **Come si usa:** `godot --headless --path . -s res://tools/godot/access_audit/run.gd -- <terra>`; con `floors` per i pavimenti.
+- **Misurato:** 12.000 pezzi in 7 terre, 10-30 secondi l'una, nel cloud (27/12).
+- **Limiti:** non guarda le stanze interne; una scala in un modello nuovo si vede solo dopo `tools/audit/find_ladders.py`; una casa a cavallo di un salto, sospesa per meno del 40% della base, non viene segnalata.
+- **Dove sta:** [tools/godot/access_audit/](../tools/godot/access_audit/README.md), `tests/integration/levels/test_building_access.gd`.
+
+### Facce rovesce nei modelli
+- **Stato:** in uso.
+- **Problema:** una faccia girata al contrario si vede in Blender e nelle anteprime, ma nel gioco sparisce e al suo posto appare il guscio seppia del contorno: la scalinata del borgo sembrava di tronchi scuri (E-220).
+- **Come funziona:** 40.000 raggi dall'alto e da ognuno dei quattro lati; conta quanti colpiscono per primo il retro di una faccia. Erba e stoffe, che hanno due facce, non contano.
+- **Come si usa:** `python tools/pipelines/facce_rovesce.py modello.glb` (servono numpy ed embreex, circa un secondo a modello). Sotto il 3% va bene.
+- **Limiti:** il retro dei muri di contenimento sta nella terra e risulta alto senza essere un errore.
+- **Dove sta:** `tools/pipelines/facce_rovesce.py`.
+
+### Anteprima veloce della tavola
+- **Stato:** in uso a Stillmere.
+- **Problema:** aprire la terra per una foto costa 5-6 minuti: troppo per decidere dove spostare una torre.
+- **Come funziona:** legge le posizioni dei pezzi e i modelli lontani, e li disegna a tinte piatte dalla telecamera della tavola, con la pianta accanto.
+- **Come si usa:** `python tools/pipelines/anteprima_tavola.py pezzi.json uscita.jpg` (numpy e Pillow, circa un secondo).
+- **Limiti:** niente terreno, acqua, luce e texture: serve per masse, altezze e sovrapposizioni. La foto vera resta obbligatoria.
+- **Dove sta:** `tools/pipelines/anteprima_tavola.py`.
+
+## Scartate: non rifarle senza un motivo nuovo
+
+| Tecnica | Origine | Stato | Perché, in breve | Dettagli |
+|---|---|---|---|---|
+| Pennellate ancorate in lontananza | inventata | scartata | Valerio: non basta pennellare, serve tridimensionalità | [scheda](#pennellate-ancorate-in-lontananza) |
+| Pennellata d'inchiostro sui colpi | adattata | scartata | Valerio: sembra una macchia nera sul corpo | [scheda](#memoria-della-posa-animazione-viva) |
+| Macchie di sole sotto le chiome | adattata | scartata | sull'erba fitta diventano puntini | [scheda](#macchie-di-sole-sotto-le-chiome) |
+| Acqua a strati dipinti (come Wind Waker) | trovata | scartata | Valerio: l'acqua deve essere verosimile e realistica | [scheda](#acqua-a-strati-dipinti) |
+| Gradoni e sponde prefabbricati nel torrente | inventata | scartata | sembravano oggetti posati e costavano un cedro gigante | [scheda](#torrente-a-pozze-e-salti) |
+| Settimo strato di ghiaia nel terreno | adattata | scartata | il terreno accetta al massimo sei strati da 2048: usciva a scacchi | [scheda](#torrente-a-pozze-e-salti) |
+| Luce morbida cotta nei modelli | trovata | scartata | su paesano e casa la differenza quasi non si vede | [scheda](#luce-morbida-cotta-nei-modelli) |
+| Precisione di calcolo adattiva (VRS) | trovata | scartata | 0 ms guadagnati sul PC | [scheda](#precisione-di-calcolo-adattiva-vrs) |
+| Godot 4.8 per lo streaming | trovata | scartata per ora | arriva in ritardo ed è sperimentale | [scheda](#passare-a-godot-48-per-il-caricamento-delle-texture) |
+| HairMesh | trovata | scartata per ora | capelli peggiori di quelli di oggi | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
+| Marionette (Animatica) | trovata | scartata per ora | Valerio, 25/12: non lo usiamo; serve se si anima a mano | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
+| Sculta | trovata | scartata per ora | niente texture né scheletri | [scheda](#addon-e-strumenti-di-blender-non-adottati) |
+| Giudice alla cieca contro il concept | adattata | in prova | trova differenze non annotate; una prova sola | [scheda](#giudice-alla-cieca-contro-il-concept) |
+| Controllo dei pezzi sospesi nei modelli | inventata | in uso | ha trovato le pietre staccate in cima ai camini di Narrows e pezzi staccati in 107 edifici controllati | [scheda](#controllo-dei-pezzi-sospesi) |
+| Facce rovesce nei modelli | inventata | in uso | trova i pezzi che nel gioco sembrano di un altro materiale | [scheda](#facce-rovesce-nei-modelli) |
+| Anteprima veloce della tavola | inventata | in uso | la composizione si giudica in un secondo, senza aprire il gioco | [scheda](#anteprima-veloce-della-tavola) |
+| Contatto col suolo per le rocce | adattata | in prova | la base passa nel terreno, senza memoria; visto su un masso di prova | [prova](ricerche/video-youtube/prove/roccia_al_suolo.md) |
+| Sfaccettature nella normale (pennellate) | adattata | scartata | sembra una mimetica | [prova](ricerche/video-youtube/README.md#prove) |
+| Filtro Kuwahara sulle texture | trovata | scartata | quasi invisibile sui materiali della libreria | [prova](ricerche/video-youtube/README.md#prove) |
+| Coni, tessellazione e ritaglio dei bordi | adattata | scartata | più letture, sassi arrotondati, contorno scoperto | [scheda](#rilievo-vero-delle-superfici) |
+| Volume alle articolazioni (dual quaternion) | adattata | messa da parte | la differenza si nota poco | [scheda](#memoria-della-posa-animazione-viva) |
+| Luce in pelle e capelli di Wren, piume e ali | adattata | scartata | nessun guadagno visibile | [scheda](#luce-che-attraversa-i-materiali) |
+| Human Shaders di MatMADNESS (pelle, occhio, velo umido) | trovata | da provare | adatta a un volto realistico; dichiarata per Godot 4.5, non più mantenuta, costo non noto. Il tentativo precedente sulla pelle era su un volto senza pori | [ricerca](ricerche/primo-scenario/README.md) |
+| Modello grigio misurato in Blender come fonte unica: misure, controllo dei percorsi, pianta quotata e guida di inquadratura per le tavole | inventata | usata | trova gli errori prima di modellare (scala impossibile, pavimento mancante) senza crediti. Come guida per GPT funziona sulle viste ravvicinate; una vista d'insieme opposta a quella del riferimento viene ignorata | [script](../tools/blender/narrows_porto/), [tavole](../assets/ai-generated/prompts/tavole-porto-narrows-2-2026-12-27.md) |
+| Modello grigio portato in Godot come dati (`esporta.py` → `porto_grigio.json`): la scena costruisce da sola maglie e collisioni, senza `.glb` | inventata | usata nel porto di prova | un solo file di testo da 130 kB, si rigenera in due secondi quando cambia `pianta.py`. Camminando si trovano difetti che i raggi non vedono: fessure accanto alle scale e un vuoto di 25 m dietro la locanda | [scena](../src/levels/narrows_porto/narrows_porto.gd) |
+| Scale con un piano liscio per il corpo e i gradini veri solo per i piedi (strato a parte letto da `FootPlanter`) | adattata | usata nel porto di prova | contro ogni alzata Wren rallentava e la salita era a scatti (circa 2,1 m/s); sul piano sale costante a 3,3 m/s e i tremolii misurati della telecamera passano da 5 a 0. Da valutare per le scale delle altre terre | [scena](../src/levels/narrows_porto/narrows_porto.gd) |
+| Piedi sui gradini veri (`FootPlanter.follow_steps`): l'altezza del gradino resta nel mondo, lo scarpone si sposta sulla pedata per non entrare nell'alzata, la gamba si apre e si piega a velocità limitata | nostra | usata nel porto di prova | errore mediano sotto la suola vicino a 0; punta nell'alzata da 10 cm a quasi 0 al passo; ginocchio da 64° a 36° per fotogramma scendendo di corsa. Scartato: altezza misurata dal corpo che sale (ritardo di 10-18 cm). Le misure dello scarpone sono due valori da rifare con il corpo nuovo | [codice](../src/gameplay/player/foot_planter.gd) |
+| Telecamera dietro la spalla che tiene Wren a una frazione fissa della larghezza (`CameraView`), con distanza e campo che crescono con la velocità e si accorciano fra i muri | adattata | usata nel porto di prova, scelta da Valerio il 27/12 | la soglia dei passaggi stretti deve sfumare, non scattare: la larghezza misurata cambia a ogni giro dello sguardo. Le altre terre tengono la telecamera di prima | [dati](../src/data/camera_view.gd) |
+| Telecamera che segue Wren attraverso porte e arcate: se ai due lati dello sguardo c'è lo stesso muro, la lente guarda da un'apertura e rientra dalla parte di lei (`CameraArm.through_doors`) | inventata | usata nel porto di prova | locanda: da un salto di 2,0 m in un fotogramma a 0,6; loggia: da 0,8 a 0,6. Le pareti di un vicolo non contano, perché non guardano verso di lei. Resta uno scatto ai gradini della gru, dove si gira fra due muri. Accesa solo con le viste nuove (`CameraView`) | [braccio](../src/gameplay/player/camera_arm.gd) |
+| Passi in acqua letti dai piedi: ogni piede che rompe la superficie lancia gocce e un anello nello shader del mare (`WadingFeet`, `WaterSplash`), con l'onda calcolata anche in gioco (`HarbourSwell`) | inventata | usata nel porto di prova | niente oggetti nuovi a ogni passo: due emettitori tengono 400 particelle. La forza segue la velocità del piede. Costo sul PC da misurare | [codice](../src/vfx/wading_feet.gd) |
+| Ombre che si allargano con la distanza (`light_angular_distance` 0,5) con sfumatura 2 e filtro massimo | provata | **scartata** | nel cloud sembrava pulita, sulla GTX 1660 Super lascia gradini e puntini, costa fino a 1,8 ms in più e al tramonto fa entrare il sole nelle stanze chiuse. Con angolo 0 e sfumatura 1 le ombre sono pulite; mappa da 8192 non serve | [scena](../src/levels/narrows_porto/narrows_porto.gd) |
+| Ombra di un edificio dettagliato affidata a scatole e falde piene che nessuno vede (`Ombra`, solo ombre); pietre, ardesie e lastre non entrano nel passaggio delle ombre | adattata | usata nella loggia | 56 triangoli al posto di circa 350 mila, e il sole basso non filtra fra le pietre. Sul PC, davanti alla loggia al tramonto, da 13,8 a 8,2 ms (insieme alla correzione del sole) | [scena](../src/levels/narrows_porto/finished_corner.gd) |
+| Intonaco scrostato con spessore: parallasse profonda sulla mappa di altezza e riga d'ombra dipinta sotto ogni scaglia | adattata | usata nella loggia | la profondità in Godot si conta in unità di UV: su un materiale da 4 m basta `heightmap_scale` 0,35 | [materiali](../assets/art/environments/narrows_porto/README.md) |
+| Edificio costruito pietra per pietra da script (`pezzi_veri.py`): blocchi smussati e storti, conci d'arco, ardesie, assi, botti a doghe, vimini intrecciato, ognuno con la sua tinta nei vertici e la grana girata a caso | inventata | usata nel primo angolo del porto | si rifà in 6 secondi dalle misure della pianta, quindi una correzione degli spazi non butta via niente. 470 mila triangoli per loggia, lastricato e oggetti, zero crediti. Le pietre vanno tagliate sul dorso dell'arco: con giunti inclinati vengono schegge | [script](../tools/blender/narrows_porto/angolo_loggia.py) |
+| Un sotto-agente per edificio, tutti con la stessa libreria di pezzi, lo stesso esempio approvato, un tetto di triangoli e un'anteprima in Cycles da 30 secondi (`anteprima.py`) | inventata | usata per porta, scala, rimessa e case | quattro edifici in circa 16 minuti, nello stesso stile senza uniformarli dopo; ognuno scrive solo file propri e la scena la monta una sola sessione | [script](../tools/blender/narrows_porto/) |
+| Scansioni libere CC0 di Poly Haven rielaborate in `materiali_veri.py`: intonaco a scaglie con rumore e celle, ardesia con licheni, pietra neutralizzata | adattata | usata nel primo angolo del porto | più vicine alle tavole delle superfici dipinte di `library3d`; 4K compresse BC7, 167 MB per quattro materiali condivisi da tutto il porto | [materiali](../assets/art/environments/narrows_porto/README.md) |
+| Luce rimbalzata sotto i portici: due luci senza ombra che seguono altezza e colore del sole (`FinishedCorner`) | adattata | usata nella loggia | senza, l'interno prende solo l'azzurro del cielo e di giorno sembra cupo. Tre luci costavano 0,7 ms sul PC | [scena](../src/levels/narrows_porto/finished_corner.gd) |
+| Ardesie da lontano cotte in una texture che si ripete, con cambio netto (`far_from` in `FinishedCorner`) | nostra | usata per tetti (24 m) e ceste (8 m) | lastre e vimini più fini di un pixel tremolano a ogni passo, le mipmap no; 4 MB in tutto. Le lastre di bordo sono ripetute identiche dall'altra parte: nessuna giunta. Scartati: il passaggio a puntini di Godot (si vede attraverso la cesta) e la cesta liscia senza intreccio (sembra un secchio). Il tremolio si misura con `tools/godot/shimmer_check.tscn` | [cottura](../tools/blender/narrows_porto/tetto_lontano.py) |
+| Luce fredda dal cielo aperto quando il sole è dietro le case (`OpenSky`), con meno luce uguale dappertutto | nostra | usata al tramonto nel porto | con la sola luce diffusa il fronte in ombra era piatto; questa ha una direzione e un'ombra, e si spegne di giorno. Usa `SKY_MODE_LIGHT_ONLY`, o il cielo disegna un secondo sole | [scena](../src/levels/narrows_porto/open_sky.gd) |
+| Lanterne con lamine di corno: bagliore nello shader, luce con ombra che parte dentro la lanterna | nostra | usata nel porto | la lanterna stessa non fa ombra, o il corno chiuderebbe la fiamma; scartato: ombra solo da forme semplici (`shadow_caster_mask`), perché risparmia 0,1-1,2 ms ma lascia filtrare la luce fra le pietre e toglie l'ombra a Wren e agli oggetti; senza ombra la luce passava i muri fino alla scala | [modello](../tools/blender/narrows_porto/lanterne.py) |
+| Piedi su gradini veri sotto una rampa liscia (`FootPlanter.follow_steps`) | nostra | usata nel porto di prova | la quota del piede va tenuta nel mondo: misurata dal corpo che sale a 2 m/s e poi ammorbidita, restava indietro di 10-18 cm. Solo il salto da un gradino all'altro si ammorbidisce; il bacino scende quanto serve alle gambe. Niente misure del corpo scritte a mano: vale per ogni scheletro | [codice](../src/gameplay/player/foot_planter.gd) |
+| Camminata nel modello grigio: Blender esporta le maglie, three.js le disegna nel cloud senza scheda grafica, con telecamera in terza persona che evita i muri | inventata | usata | 56 s a 1280x720 in circa 95 s di calcolo, zero crediti. Misura per quanto tempo il protagonista resta nascosto (massimo 0,20 s) e ha trovato due parapetti mancanti e un tramonto che dalla locanda non si vedeva. Le viste fisse servono da guida di inquadratura per le tavole | [script](../tools/blender/narrows_porto/) |
+| Scatti del modello grigio, senza personaggio, montati nella stessa griglia della tavola e allegati a GPT Image come unica fonte di inquadratura; la tavola approvata è l'unica fonte di aspetto | inventata | usata, passo fisso del piano | nelle viste ad altezza giocatore inquadratura e aperture seguono la guida al primo tentativo; la vista dall'alto la segue meno e aggiunge una casetta. Con due immagini di aspetto molto simili alla guida, il riquadro più grande copia quelle | [guide](../tools/blender/narrows_porto/guide/) |
+| Manichino con pose scritte come angoli (`manichino.js`), disegnato in griglia o dentro il porto grigio, come guida per le tavole di movimento | inventata | usata | 25 pose, zero crediti. Camminata, corsa, salto e spada ricopiate al primo tentativo; la posa a testa in giù della capriola è stata ribaltata | [script](../tools/blender/narrows_porto/manichino.js) |
+| Più telecamere sullo stesso percorso (`telecamera.py`): Wren a una frazione fissa della larghezza dello schermo, distanza che cresce con la velocità e si accorcia fra i muri; animazioni vere mescolate sulla falcata misurata | inventata | usata per scegliere la telecamera | sei filmati da 26 s, zero crediti. Per non avere scatti il minimo si cerca su una finestra larga almeno tre volte la sfumatura che segue | [script](../tools/blender/narrows_porto/telecamera.py) |
+| Mano che si chiude da sola (`presa.py`): ogni falange si piega finché tocca il manico, con misure e limiti veri; polso e avambraccio a parte | inventata | usata come guida per la presa | dà angoli delle dita riusabili nello scheletro e mostra che due mani stanno in un manico di 19 cm | [script](../tools/blender/narrows_porto/presa.py) |
+| Luce rimbalzata di una stanza cotta per sorgente (`cuoci_luce.py`): un valore per punto della maglia, otto strati (cielo, fuoco, sole a sei ore) in una sola immagine, pesati ogni fotogramma con colore e forza di adesso | inventata | usata nella casa dei pescatori | la stanza segue l'ora e il respiro del fuoco senza luci finte; 437 mila punti, 10 MB, zero luci aggiunte. Niente UV da impacchettare né cuciture. Va rifatta quando cambia la maglia: `controlla_luce.py` lo dice | [script](../tools/blender/narrows_porto/cuoci_luce.py), [scena](../src/levels/narrows_porto/lit_room.gd) |
+| Occhio che si apre su due livelli: i rimbalzi alzati, il sole diretto abbassato, e solo il resto con l'esposizione | adattata | usata nella casa dei pescatori | una stanza vera è cento volte più buia della banchina: con la sola esposizione o si brucia la finestra o si perde la parete. Così si leggono insieme, come nella tavola | [scena](../src/levels/narrows_porto/lit_room.gd) |
+| Finestre riflesse calcolate come rettangoli esatti nello shader | inventata | usata nella casa dei pescatori | pavimento bagnato e pentole mostrano porta e finestre senza sonde di riflessione; dove non arriva cielo il riflesso si spegne | [shader](../src/levels/narrows_porto/room_surface.gdshaderinc) |
+| Fiamma con un volume: sei lingue seguite dall'occhio in trenta passi, che respirano a 1,5 / √larghezza giri al secondo e muovono insieme luce, ombre e braci | adattata | usata nella casa dei pescatori | un valore solo per fiamma, lampada e strato di luce rimbalzata: il fuoco non sembra incollato | [fuoco](../src/levels/narrows_porto/room_fire.gd) |
+| Trama vista due volte, la seconda 4,3 volte più piccola sopra la prima | adattata | usata nella casa dei pescatori | le superfici da 2 m restano nitide a 40 cm senza texture più grandi | [shader](../src/levels/narrows_porto/room_surface.gdshaderinc) |
+| Grana della luce tolta con la media fra vicini nello spazio, pesata su distanza, verso e differenza, dopo aver escluso i punti murati | adattata | usata in `cuoci_luce.py` | senza, i muri larghi restano a macchie e il cielo di fuori cola negli angoli dalle teste delle assi | [script](../tools/blender/narrows_porto/cuoci_luce.py) |
+| Forma semplice che fa le ombre al posto della stanza: la maglia già cotta ridotta a un quarto dei triangoli (`ombra_stanza.py`), il modello vero non ne fa | adattata | usata nella casa dei pescatori | da 5 a 7 fps in più sul PC con ombre uguali a vista | [script](../tools/blender/narrows_porto/ombra_stanza.py) |
+| Sonda di riflessione usata solo per la luce d'ambiente di chi si muove in una stanza cotta, riempita ogni ora con le tre quote di cielo, fuoco e sole | adattata | usata nella casa dei pescatori | senza, Wren in casa riceve il cielo di fuori e resta azzurro; la sonda va larga 35 cm oltre le pareti, o i piedi restano fuori | [scena](../src/levels/narrows_porto/lit_room.gd) |
+| Ombra morbida di un personaggio sulla luce cotta: poche sfere lungo il corpo che nascondono parte della stanza, calcolate nello shader | adattata | usata nella casa dei pescatori | Wren tocca terra anche dove non arriva luce diretta, senza passate in più | [shader](../src/levels/narrows_porto/room_surface.gdshaderinc) |
+| Personaggio al riparo dal cielo: la tinta d'ombra dei suoi materiali scende al 12% di giorno e al 50% di notte entrando in una stanza cotta, in circa un metro, e torna uguale uscendo | inventata | usata nella casa dei pescatori | la pittura di Wren teneva il colore del sole anche sotto un tetto, e al tramonto era arancio; col 12% anche di notte spariva nel buio | [scena](../src/levels/narrows_porto/lit_room.gd) |
+| Fiamma che si adatta all'occhio: la sua luminosità è divisa per l'apertura del momento | inventata | usata nella casa dei pescatori | di notte la fiamma non diventa una macchia bianca, di giorno non sparisce | [fuoco](../src/levels/narrows_porto/room_fire.gd) |
+| Fuliggine che beve la luce: sotto un certo buio del colore si spengono riflesso e metallo | inventata | usata nella casa dei pescatori | il fondo del paiolo vicino alla fiamma faceva un disco bianco | [shader](../src/levels/narrows_porto/room_surface.gdshaderinc) |
+| Trapianto della luce cotta: dopo un ritocco a un oggetto piccolo ogni punto nuovo prende la luce del vecchio più vicino che guarda dalla stessa parte | inventata | usata in `cuoci_luce.py` | venti secondi al posto di venti minuti; oltre un punto nuovo su venti, o a più di 5 cm, lo script si ferma e chiede la cottura vera | [script](../tools/blender/narrows_porto/cuoci_luce.py) |
+| Atlante dei riflessi a 8 posti al posto dei 64 di fabbrica | adattata | usata in tutto il progetto (`project.godot`) | la prima sonda di una scena prenotava 520 MB di memoria video; la scena che ne usa di più ne ha una | [progetto](../project.godot) |
+| Strati di luce salvati da Godot senza schermo come `Texture2DArray` | provata | **scartata** | il disegno finto della modalità senza schermo salva una risorsa vuota: meglio un EXR a strisce con l'importatore `2d_array_texture` | [scena](../src/levels/narrows_porto/casa_pescatori.tscn) |
+| Testo per tavole di armi scritto come oggetto di scena, senza parole di combattimento | inventata | usata | il primo testo della spada è stato fermato dal controllo di sicurezza di GPT Image; riscritto con la stessa forma e le stesse misure è passato al primo colpo | [testo 4 bis](../assets/ai-generated/prompts/wren-definitive-2026-12-27.md) |
+| Tavola illustrata in grigio e sfocata come allegato di disposizione, quando si ridisegna un luogo in un altro stile | inventata | scartata | tiene posizioni e inquadratura, ma anche le forme fiabesche delle case: a Valerio il risultato è sembrato un filtro sulla vecchia tavola. Se cambiano le forme, si parte dal solo testo, edificio per edificio | [secondo test](../assets/ai-generated/prompts/test-modelli-narrows-2-2026-12-27.md), [porto ripensato](../assets/ai-generated/prompts/porto-narrows-ripensato-2026-12-27.md) |
+| Concept di un luogo in due tempi: prima solo testo, un edificio per riga, poi ritocco con l'immagine scelta allegata e un elenco numerato di modifiche; seconda immagine allegata solo per l'usura dei materiali | provata | usata | tiene inquadratura e posizioni, cambia solo ciò che è elencato. Al primo ritocco i materiali diventano troppo puliti: l'immagine più realistica allegata come riferimento di superficie li riporta indietro | [porto medievale](../assets/ai-generated/prompts/porto-narrows-medievale-2026-12-27.md) |
+| Ritocco economico di una tavola: Muse corregge l'originale di GPT, poi si ritagliano solo le zone chieste, riallineate e sfumate sull'originale | inventata | usata | 0,25 crediti invece di 2; da solo Muse ha tolto anche la cesta della gru e spostato l'inquadratura di 11 pixel, con il ritaglio il resto è intatto. Muse non va bene per disegnare nuovi lati degli stessi edifici: cambia forme e piani | [prova](../assets/ai-generated/prompts/tavole-porto-narrows-2026-12-27.md) |
+| Zone nuove come scena che eredita quella finita: uno script solo legge la pianta esistente, taglia i varchi nei volumi e scrive un secondo file di dati | inventata | usata | chi lavora al porto non viene toccato e i suoi aggiornamenti arrivano da soli; i percorsi scritti nella pianta diventano prove automatiche | `tools/blender/narrows_porto/zone/zone.py` |
+| Film del grigio senza scheda video: volumi nudi, senza pezzi finiti né stanze arredate, ombre dure, niente SSAO (`zone_tour.gd`, opzione `grey=1`) | inventata | usata | da 3 s a un quarto di secondo per immagine a 960x540, con il mare vero; da non usare per misurare la fluidità | `src/levels/narrows_porto/zone/zone_tour.gd` |
+| Pianta e sezioni ricavate tagliando i solidi convessi del grigio (`disegna_relitto.py`), senza disegnarle a mano | inventata | usata | pianta sempre uguale al livello; si rigenera in pochi secondi, zero crediti. I pezzi inclinati o girati vanno riportati prima negli assi della nave | `tools/blender/narrows_porto/zone/` |
+| Altre prove di alleggerimento | adattata | scartate | nessun guadagno, o immagine cambiata | [scheda](#altre-prove-di-alleggerimento) |
+| Corteccia da immagine generata o da scansione pura | adattata | scartata | luce dipinta, niente altezza vera, giunte e bande visibili | [prove](ricerche/cortecce/README.md) |
+| Filo chiaro dipinto sugli spigoli | adattata | messa da parte | si vede poco: la libreria dipinge già cavità e creste | [prova](ricerche/video-youtube/README.md#la-prova-fatta-filo-chiaro-sugli-spigoli) |
 **In questa pagina:** [come si aggiorna](#quando-si-aggiorna) · [modello di scheda](#modello-di-scheda) · [indice](#indice) · [scartate](#scartate) · [trovate, da provare](#trovate-non-ancora-provate)
 
 ## Quando si aggiorna
@@ -44,22 +318,22 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Argomento | Schede | In gioco | Nel porto di prova |
 |---|---|---|---|
 | [Pioggia e bagnato](#pioggia-e-bagnato) | 6 | 3 | 1 |
-| [Acqua e riva](#acqua-e-riva) | 16 | 8 | 5 |
+| [Acqua e riva](#acqua-e-riva) | 18 | 8 | 7 |
 | [Vento e vita nell'aria](#vento-e-vita-nellaria) | 4 | 4 |  |
-| [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 10 | 8 | 1 |
-| [Luce e ombre](#luce-e-ombre) | 33 | 8 | 16 |
+| [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 12 | 8 | 3 |
+| [Luce e ombre](#luce-e-ombre) | 39 | 8 | 20 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 6 | 4 |  |
-| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 24 | 9 | 4 |
-| [Piante](#piante) | 14 | 6 | 1 |
+| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 32 | 9 | 11 |
+| [Piante](#piante) | 16 | 6 | 3 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 25 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 17 | 6 | 1 |
-| [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 8 | 4 | 1 |
-| [Fluidità e memoria](#fluidità-e-memoria) | 22 | 12 | 1 |
+| [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
+| [Fluidità e memoria](#fluidità-e-memoria) | 25 | 12 | 4 |
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
-| [Edifici e oggetti](#edifici-e-oggetti) | 9 | 5 | 4 |
-| [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 14 |  |  |
+| [Edifici e oggetti](#edifici-e-oggetti) | 14 | 5 | 9 |
+| [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
 | [Suono e musica](#suono-e-musica) | 7 | 3 |  |
-| [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 20 |  |  |
+| [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 22 |  |  |
 
 ### Pioggia e bagnato
 
@@ -96,6 +370,8 @@ Schede complete: [tecniche/acqua.md](tecniche/acqua.md)
 | <a id="acqua-viva"></a>[Acqua viva](tecniche/acqua.md#acqua-viva) | in prova | Fa rispondere l'acqua a corpi e ostacoli, con onde che si propagano. |
 | <a id="vasche-dellacqua"></a>[Vasche dell'acqua](tecniche/acqua.md#vasche-dellacqua) | strumento in uso | Mette la nostra acqua sotto cieli fotografati, accanto a quella vera, per vedere che cosa non torna. |
 | <a id="acqua-a-strati-dipinti"></a>[Acqua a strati dipinti](tecniche/acqua.md#acqua-a-strati-dipinti) | scartata | Acqua dipinta a pochi strati di schiuma, come nei disegni animati. |
+| <a id="velo-bagnato-solo-dove-serve"></a>[Velo bagnato solo dove serve](tecniche/acqua.md#velo-bagnato-solo-dove-serve) | nel porto di prova | Il velo d'acqua sopra pietra e legno rinuncia subito ai punti asciutti, senza calcolarne le luci. |
+| <a id="schiuma-e-bagnato-senza-calcoli-che-si-buttano"></a>[Schiuma e bagnato senza calcoli che si buttano](tecniche/acqua.md#schiuma-e-bagnato-senza-calcoli-che-si-buttano) | nel porto di prova | La schiuma e il bagnato lasciati dal mare (pietra, sabbia, grigio) saltano i conti che non arrivano nell'immagine. |
 
 ### Vento e vita nell'aria
 
@@ -124,6 +400,8 @@ Schede complete: [tecniche/cielo.md](tecniche/cielo.md)
 | <a id="sfumature-senza-bande"></a>[Sfumature senza bande](tecniche/cielo.md#sfumature-senza-bande) | in gioco | Toglie le strisce nelle sfumature del cielo e della nebbia. |
 | <a id="sole-con-il-suo-vero-percorso"></a>[Sole con il suo vero percorso](tecniche/cielo.md#sole-con-il-suo-vero-percorso) | nel porto di prova | Il sole segue il percorso vero per latitudine e stagione, e al tramonto passa dentro l'arco. |
 | <a id="porto-sotto-un-cielo-vero"></a>[Porto sotto un cielo vero](tecniche/cielo.md#porto-sotto-un-cielo-vero) | strumento in uso | Illumina il porto con la foto di un cielo vero, per confrontarlo con il nostro. |
+| <a id="tempo-grigio-del-porto"></a>[Tempo grigio del porto](tecniche/cielo.md#tempo-grigio-del-porto) | nel porto di prova | Chiude il cielo del porto con nubi basse o con la foschia, e spegne sole e ombre nette. |
+| <a id="orizzonte-a-due-colori"></a>[Orizzonte a due colori](tecniche/cielo.md#orizzonte-a-due-colori) | nel porto di prova | Al tramonto accende solo il cielo attorno al sole e lascia azzurro quello dalla parte opposta. |
 
 ### Luce e ombre
 
@@ -140,6 +418,7 @@ Schede complete: [tecniche/luce.md](tecniche/luce.md)
 | <a id="luce-dombra-dal-cielo-dipinto"></a>[Luce d'ombra dal cielo dipinto](tecniche/luce.md#luce-dombra-dal-cielo-dipinto) | in gioco | Colora le ombre con l'azzurro del cielo da sopra e il riflesso del suolo da sotto. |
 | <a id="stanze-con-luce-nei-vertici-e-tabelle"></a>[Stanze con luce nei vertici e tabelle](tecniche/luce.md#stanze-con-luce-nei-vertici-e-tabelle) | in gioco | Illumina le stanze con una luce calcolata prima e poche tabelle da regolare. |
 | <a id="ombra-di-un-edificio-affidata-a-forme-piene"></a>[Ombra di un edificio affidata a forme piene](tecniche/luce.md#ombra-di-un-edificio-affidata-a-forme-piene) | nel porto di prova | Forme semplici e invisibili fanno l'ombra al posto di migliaia di pietre. |
+| <a id="sagome-dombra-con-meno-triangoli"></a>[Sagome d'ombra con meno triangoli](tecniche/luce.md#sagome-dombra-con-meno-triangoli) | scartata | Le forme che non si vedono e fanno solo ombra passano prima a un livello di dettaglio più leggero. |
 | <a id="luce-rimbalzata-sotto-i-portici"></a>[Luce rimbalzata sotto i portici](tecniche/luce.md#luce-rimbalzata-sotto-i-portici) | nel porto di prova | Due luci deboli imitano il sole che rimbalza dal lastricato sotto la loggia. |
 | <a id="luce-fredda-dal-cielo-aperto"></a>[Luce fredda dal cielo aperto](tecniche/luce.md#luce-fredda-dal-cielo-aperto) | nel porto di prova | Quando il sole è dietro le case, illumina i fronti con la luce del cielo. |
 | <a id="lanterne-con-lamine-di-corno"></a>[Lanterne con lamine di corno](tecniche/luce.md#lanterne-con-lamine-di-corno) | nel porto di prova | La luce della lanterna esce dalle lamine e fa ombre vere. |
@@ -164,6 +443,11 @@ Schede complete: [tecniche/luce.md](tecniche/luce.md)
 | <a id="macchie-di-sole-sotto-le-chiome"></a>[Macchie di sole sotto le chiome](tecniche/luce.md#macchie-di-sole-sotto-le-chiome) | scartata | Disegnava a terra le macchie di sole che filtrano fra le foglie. |
 | <a id="ombre-che-si-allargano-con-la-distanza"></a>[Ombre che si allargano con la distanza](tecniche/luce.md#ombre-che-si-allargano-con-la-distanza) | scartata | Sfumava le ombre quanto più erano lontane da ciò che le fa. |
 | <a id="strati-di-luce-salvati-senza-schermo"></a>[Strati di luce salvati senza schermo](tecniche/luce.md#strati-di-luce-salvati-senza-schermo) | scartata | Salvava la luce delle stanze direttamente da Godot senza schermo. |
+| <a id="sole-che-entra-in-una-stanza-cotta-solo-dalle-sue-aperture"></a>[Sole che entra in una stanza cotta solo dalle sue aperture](tecniche/luce.md#sole-che-entra-in-una-stanza-cotta-solo-dalle-sue-aperture) | nel porto di prova | Dentro una stanza il sole batte solo dove passa davvero da una porta o da una finestra. |
+| <a id="candele-senza-lampade"></a>[Candele senza lampade](tecniche/luce.md#candele-senza-lampade) | nel porto di prova | Le candele accese illuminano la stanza senza aggiungere una sola luce in tempo reale. |
+| <a id="riflessi-del-mare-sulle-volte"></a>[Riflessi del mare sulle volte](tecniche/luce.md#riflessi-del-mare-sulle-volte) | nel porto di prova | La luce del sole rimbalzata dal mare corre sui soffitti delle stanze aperte sull'acqua. |
+| <a id="pulizia-della-luce-calcolata-nei-punti"></a>[Pulizia della luce calcolata nei punti](tecniche/luce.md#pulizia-della-luce-calcolata-nei-punti) | strumento in uso | Toglie puntini e macchie dalla luce calcolata in Blender, senza ricalcolarla. |
+| <a id="ombre-del-sole-un-gradino-meno-morbide-di-giorno"></a>[Ombre del sole un gradino meno morbide di giorno](tecniche/luce.md#ombre-del-sole-un-gradino-meno-morbide-di-giorno) | nel porto di prova | Di giorno filtra le ombre del sole del porto con meno campioni. Con il sole basso era già così, di notte restano le più morbide. |
 
 ### Nebbia, fumo e raggi
 
@@ -185,8 +469,12 @@ Schede complete: [tecniche/superfici.md](tecniche/superfici.md)
 | Tecnica | Stato | Che cosa fa |
 |---|---|---|
 | <a id="grotta-nella-roccia-scolpita-dentro-una-terra-allaperto"></a>[Grotta nella roccia scolpita, dentro una terra all'aperto](tecniche/superfici.md#grotta-nella-roccia-scolpita-dentro-una-terra-allaperto) | in gioco | Una grotta con la volta, scolpita nella roccia, in cui si entra a piedi dalla terra all'aperto. |
+| <a id="scogli-e-pietrame-da-scansioni-portati-al-colore-del-porto"></a>[Scogli e pietrame da scansioni portati al colore del porto](tecniche/superfici.md#scogli-e-pietrame-da-scansioni-portati-al-colore-del-porto) | nel porto di prova | Porta scansioni di scogli veri al colore del porto e li riveste con la stessa marea degli scogli. |
+| <a id="rupe-a-strati-in-un-pezzo-solo"></a>[Rupe a strati in un pezzo solo](tecniche/superfici.md#rupe-a-strati-in-un-pezzo-solo) | nel porto di prova | Trasforma i blocchi grigi di una rupe in una parete unica, con strati inclinati, fratture e cenge che continuano da un capo all'altro. |
+| <a id="rive-e-rupi-posate-sul-modello-grigio"></a>[Rive e rupi posate sul modello grigio](tecniche/superfici.md#rive-e-rupi-posate-sul-modello-grigio) | nel porto di prova | Riveste rupi, spiaggia e promontorio del porto grigio senza spostare le misure collaudate a piedi. |
 | <a id="suoli-cuciti-dalle-tavole-approvate"></a>[Suoli cuciti dalle tavole approvate](tecniche/superfici.md#suoli-cuciti-dalle-tavole-approvate) | in gioco | Ricava i terreni che si ripetono dalle tavole approvate, senza giunte visibili. |
 | <a id="sabbia-della-spiaggia-a-cinque-stati-con-orme"></a>[Sabbia della spiaggia a cinque stati, con orme](tecniche/superfici.md#sabbia-della-spiaggia-a-cinque-stati-con-orme) | nel porto di prova | Sabbia asciutta, compatta, increspata, con conchiglie e smossa, con le orme di uno stivale che l'onda cancella. |
+| <a id="sabbia-senza-i-conti-che-non-si-vedono"></a>[Sabbia senza i conti che non si vedono](tecniche/superfici.md#sabbia-senza-i-conti-che-non-si-vedono) | nel porto di prova | La sabbia salta i sorteggi che non arrivano nell'immagine e cerca le orme solo nel riquadro dove ce ne sono. |
 | <a id="libreria-di-materiali-3d"></a>[Libreria di materiali 3D](tecniche/superfici.md#libreria-di-materiali-3d) | in gioco | Una raccolta di pietre, legni e suoli con rilievo, uguale per tutte le terre. |
 | <a id="superfici-proprie-di-stillmere"></a>[Superfici proprie di Stillmere](tecniche/superfici.md#superfici-proprie-di-stillmere) | in gioco | Dà a Stillmere le sue superfici, diverse da quelle delle altre terre. |
 | <a id="atlante-con-volume-e-rocce-della-libreria"></a>[Atlante con volume e rocce della libreria](tecniche/superfici.md#atlante-con-volume-e-rocce-della-libreria) | in gioco | Fa sporgere pietre, tavole e tegole delle case e dà grana vera alle rocce, senza toccare i modelli. |
@@ -195,7 +483,11 @@ Schede complete: [tecniche/superfici.md](tecniche/superfici.md)
 | <a id="orme-disegnate-lungo-i-giri-dei-paesani"></a>[Orme disegnate lungo i giri dei paesani](tecniche/superfici.md#orme-disegnate-lungo-i-giri-dei-paesani) | in gioco | Disegna sulla neve le piste lasciate dai giri quotidiani dei paesani. |
 | <a id="base-del-masso-che-prende-la-terra"></a>[Base del masso che prende la terra](tecniche/superfici.md#base-del-masso-che-prende-la-terra) | in gioco | La base del masso si sporca di terra e prende un'ombra dove tocca il suolo. |
 | <a id="intonaco-scrostato-con-spessore"></a>[Intonaco scrostato con spessore](tecniche/superfici.md#intonaco-scrostato-con-spessore) | nel porto di prova | Dà profondità vera ai bordi dell'intonaco caduto. |
+| <a id="pochi-danni-nel-porto-scelti-a-mano"></a>[Pochi danni nel porto, scelti a mano](tecniche/superfici.md#pochi-danni-nel-porto-scelti-a-mano) | in prova | Rompe il muro solo dove c'è un motivo: la facciata della Casa 1 sulla terrazza (crepa che sale dal crollo per le fughe, due pietre cadute ai piedi) quattro spigoli sulla banchina (stipite della porta del porto, due del pilastro di mezzo della rimessa, quello verso il mare) e due più in alto (la testa del muro all'arrivo della scala, l'angolo della Casa 3), con la sagoma che cambia e i blocchi ai piedi. |
 | <a id="scansioni-libere-rielaborate-per-il-porto"></a>[Scansioni libere rielaborate per il porto](tecniche/superfici.md#scansioni-libere-rielaborate-per-il-porto) | nel porto di prova | Parte da fotografie misurate di intonaco, ardesia e pietra e le avvicina alle tavole. |
+| <a id="lastre-del-selciato-e-assi-del-pontile-da-scansioni-a-confronto-con-le-foto"></a>[Lastre del selciato e assi del pontile da scansioni, a confronto con le foto](tecniche/superfici.md#lastre-del-selciato-e-assi-del-pontile-da-scansioni-a-confronto-con-le-foto) | nel porto di prova | Dà al selciato del porto e al pontile una superficie propria, diversa da quella dei muri e delle travi. |
+| <a id="ardesia-dei-tetti-dallo-spacco-di-una-scansione"></a>[Ardesia dei tetti dallo spacco di una scansione](tecniche/superfici.md#ardesia-dei-tetti-dallo-spacco-di-una-scansione) | nel porto di prova | Dà ai tetti del porto lastre grigio azzurre lisce come nella tavola 6, al posto di una superficie granulosa e gialla. |
+| <a id="corda-di-canapa-da-scansione"></a>[Corda di canapa da scansione](tecniche/superfici.md#corda-di-canapa-da-scansione) | nel porto di prova | Dà alle cime del porto trefoli, solchi e fibre presi da una corda vera. |
 | <a id="trama-vista-due-volte"></a>[Trama vista due volte](tecniche/superfici.md#trama-vista-due-volte) | nel porto di prova | Ripete la trama più in piccolo, così la superficie resta nitida da vicino. |
 | <a id="sabbie-della-spiaggia-e-orme"></a>[Sabbie della spiaggia e orme](tecniche/superfici.md#sabbie-della-spiaggia-e-orme) | in prova | Cinque sabbie che si ripetono (asciutta, compatta, increspata, con conchiglie, smossa) e le orme di Wren sull'asciutto e sul bagnato. |
 | <a id="superfici-realistiche-degli-interni-un-nodo-shader-dentro-material-maker"></a>[Superfici realistiche degli interni: un nodo shader dentro Material Maker](tecniche/superfici.md#superfici-realistiche-degli-interni-un-nodo-shader-dentro-material-maker) | in prova | Crea legno, pietra e intonaco realistici per gli interni, con l'usura regolabile. |
@@ -216,6 +508,7 @@ Schede complete: [tecniche/piante.md](tecniche/piante.md)
 | Tecnica | Stato | Che cosa fa |
 |---|---|---|
 | <a id="radure-morbide-nella-semina"></a>[Radure morbide nella semina](tecniche/piante.md#radure-morbide-nella-semina) | in gioco | Apre una radura attorno a un luogo senza cancellare gli alberi vicini. |
+| <a id="piante-del-porto-muri-rupe-e-pini"></a>[Piante del porto: muri, rupe e pini](tecniche/piante.md#piante-del-porto-muri-rupe-e-pini) | nel porto di prova | Fa crescere dalle fughe del muro armeria, finocchio marino, felce e muschio, e in cima alle rupi festuca, ginestrone, erica e pini quasi dritti. |
 | <a id="aggiungere-un-luogo-senza-spostare-il-bosco"></a>[Aggiungere un luogo senza spostare il bosco](tecniche/piante.md#aggiungere-un-luogo-senza-spostare-il-bosco) | in gioco | Aggiunge un sentiero o un oggetto senza rimescolare il bosco già approvato. |
 | <a id="erba-meno-lavoro-per-ciò-che-non-si-vede"></a>[Erba: meno lavoro per ciò che non si vede](tecniche/piante.md#erba-meno-lavoro-per-ciò-che-non-si-vede) | in gioco | Non disegna i ciuffi d'erba che nessuno può vedere. |
 | <a id="cortecce-con-rilievo-inciso-nel-tronco"></a>[Cortecce con rilievo inciso nel tronco](tecniche/piante.md#cortecce-con-rilievo-inciso-nel-tronco) | in gioco | Incide le scanalature della corteccia nella forma del tronco, non solo nel disegno. |
@@ -229,6 +522,7 @@ Schede complete: [tecniche/piante.md](tecniche/piante.md)
 | <a id="chiome-come-volumi"></a>[Chiome come volumi](tecniche/piante.md#chiome-come-volumi) | spenta | Tratta la chioma come una massa piena, più scura all'interno. |
 | <a id="masse-di-piante-nel-modello-grigio"></a>[Masse di piante nel modello grigio](tecniche/piante.md#masse-di-piante-nel-modello-grigio) | strumento in uso | Decide posti e quantità delle piante con forme semplici, prima di modellarle. |
 | <a id="corteccia-da-immagine-generata-o-da-scansione-pura"></a>[Corteccia da immagine generata o da scansione pura](tecniche/piante.md#corteccia-da-immagine-generata-o-da-scansione-pura) | scartata | Usava come corteccia una sola immagine, senza altezza vera. |
+| <a id="pini-sfumati-senza-colorare-il-nascosto"></a>[Pini sfumati senza colorare il nascosto](tecniche/piante.md#pini-sfumati-senza-colorare-il-nascosto) | nel porto di prova | Tiene i bordi sfumati delle chiome dei pini senza colorare le foglie coperte da altre foglie. |
 
 ### Wren: pelle, capelli, occhi e abiti
 
@@ -300,6 +594,7 @@ Schede complete: [tecniche/fisica.md](tecniche/fisica.md)
 | <a id="luce-nelle-stoffe"></a>[Luce nelle stoffe](tecniche/fisica.md#luce-nelle-stoffe) | in prova | Fa passare la luce attraverso tende, vele e panni. |
 | <a id="galleggiamento-degli-oggetti"></a>[Galleggiamento degli oggetti](tecniche/fisica.md#galleggiamento-degli-oggetti) | spenta | Fa galleggiare casse, barche e tronchi secondo il loro peso, seguendo le onde. |
 | <a id="corda-a-punti"></a>[Corda a punti](tecniche/fisica.md#corda-a-punti) | solo studiata | Farebbe muovere una corda tesa fra due pali con il vento e con chi la tocca. |
+| <a id="gru-a-ruota-mossa-da-una-manovella"></a>[Gru a ruota mossa da una manovella](tecniche/fisica.md#gru-a-ruota-mossa-da-una-manovella) | nel porto di prova | Wren, in piedi accanto alla ruota, gira la manovella a due mani e alza o cala il carico; spinge il timone e gira tutta la gru dalla riva alla banchina. |
 
 ### Fluidità e memoria
 
@@ -329,6 +624,9 @@ Schede complete: [tecniche/fluidita.md](tecniche/fluidita.md)
 | <a id="precisione-di-calcolo-adattiva-vrs"></a>[Precisione di calcolo adattiva (VRS)](tecniche/fluidita.md#precisione-di-calcolo-adattiva-vrs) | scartata | Calcolava meno colori nelle zone piatte dell'immagine. |
 | <a id="altre-prove-di-alleggerimento"></a>[Altre prove di alleggerimento](tecniche/fluidita.md#altre-prove-di-alleggerimento) | scartata | Quattro prove per disegnare meno: oggetti coperti, ombre più corte, celle più piccole, letture condivise. |
 | <a id="passare-a-godot-48-per-il-caricamento-delle-texture"></a>[Passare a Godot 4.8 per il caricamento delle texture](tecniche/fluidita.md#passare-a-godot-48-per-il-caricamento-delle-texture) | scartata | Passare a una versione più nuova del motore per caricare le texture a pezzi. |
+| <a id="ombre-leggere-delle-stanze"></a>[Ombre leggere delle stanze](tecniche/fluidita.md#ombre-leggere-delle-stanze) | nel porto di prova | Le ombre di fuoco, cielo e sole ridisegnano solo ciò che possono mostrare, con la stessa immagine. |
+| <a id="muri-che-nascondono-nel-porto"></a>[Muri che nascondono nel porto](tecniche/fluidita.md#muri-che-nascondono-nel-porto) | nel porto di prova | Quello che sta dietro muri, tetti e rocce non viene disegnato (occlusion culling). |
+| <a id="ombre-leggere-delle-piante-basse"></a>[Ombre leggere delle piante basse](tecniche/fluidita.md#ombre-leggere-delle-piante-basse) | nel porto di prova | I ciuffi d'erba gettano l'ombra con la forma più semplice, e quelli lontani non ne gettano. |
 
 ### Telecamera
 
@@ -357,6 +655,11 @@ Schede complete: [tecniche/edifici.md](tecniche/edifici.md)
 | <a id="edificio-costruito-pietra-per-pietra"></a>[Edificio costruito pietra per pietra](tecniche/edifici.md#edificio-costruito-pietra-per-pietra) | nel porto di prova | Uno script mette ogni pietra, tegola e asse, tutte un po' diverse. |
 | <a id="un-aiutante-per-edificio-con-pezzi-comuni"></a>[Un aiutante per edificio con pezzi comuni](tecniche/edifici.md#un-aiutante-per-edificio-con-pezzi-comuni) | nel porto di prova | Più edifici crescono insieme con gli stessi pezzi e restano nello stesso stile. |
 | <a id="ardesie-e-ceste-semplificate-da-lontano"></a>[Ardesie e ceste semplificate da lontano](tecniche/edifici.md#ardesie-e-ceste-semplificate-da-lontano) | nel porto di prova | Da lontano sostituisce tegole e vimini fini con un'immagine che non tremola. |
+| <a id="torre-a-facce-con-pietre-piegate-sugli-spigoli"></a>[Torre a facce con pietre piegate sugli spigoli](tecniche/edifici.md#torre-a-facce-con-pietre-piegate-sugli-spigoli) | nel porto di prova | Una torre ottagonale in cui le pietre d'angolo sono intere, una lunga e una corta, e non due muri accostati. In alto una galleria più larga del fusto, portata da mensole; gli spigoli dal lato del vento sono rotti davvero. |
+| <a id="banchina-scala-e-scivolo-dalla-linea-della-salita"></a>[Banchina, scala e scivolo dalla linea della salita](tecniche/edifici.md#banchina-scala-e-scivolo-dalla-linea-della-salita) | nel porto di prova | Muri, gradini e rampa di pietra che si tagliano da soli sulla pendenza; i bassi sono scuri e verdi dove arriva la marea. |
+| <a id="barche-a-fasciame-asse-per-asse"></a>[Barche a fasciame, asse per asse](tecniche/edifici.md#barche-a-fasciame-asse-per-asse) | nel porto di prova | Due barche a doppia prua, con corsi, costole, caviglie, banchi, vela serrata e cime: una sotto la gru, una sullo scivolo. |
+| <a id="cengia-di-roccia-sul-filo-del-grigio"></a>[Cengia di roccia sul filo del grigio](tecniche/edifici.md#cengia-di-roccia-sul-filo-del-grigio) | nel porto di prova | Una strada bassa di roccia viva sotto un muro di terrazza: masso caduto, tratto crollato da saltare, scala di pietra, scala di corda, anelli e cime. |
+| <a id="protezioni-che-si-vedono-al-posto-delle-barriere-invisibili"></a>[Protezioni che si vedono al posto delle barriere invisibili](tecniche/edifici.md#protezioni-che-si-vedono-al-posto-delle-barriere-invisibili) | nel porto di prova | Reti ad asciugare, vele, graticci, sbarre e una siepe dove Wren non può passare, così il limite ha una ragione che si legge. |
 
 ### Modelli, Blender e tavole
 
@@ -378,6 +681,7 @@ Schede complete: [tecniche/blender.md](tecniche/blender.md)
 | <a id="ritocco-economico-di-una-tavola"></a>[Ritocco economico di una tavola](tecniche/blender.md#ritocco-economico-di-una-tavola) | strumento in uso | Corregge solo un ritaglio della tavola con il modello economico. |
 | <a id="addon-e-strumenti-di-blender-non-adottati"></a>[Addon e strumenti di Blender non adottati](tecniche/blender.md#addon-e-strumenti-di-blender-non-adottati) | scartata | Elenco degli strumenti di Blender valutati e non adottati, con il motivo. |
 | <a id="tavola-illustrata-sfocata-come-disposizione"></a>[Tavola illustrata sfocata come disposizione](tecniche/blender.md#tavola-illustrata-sfocata-come-disposizione) | scartata | Usava la vecchia tavola sfocata per tenere le posizioni in un nuovo stile. |
+| <a id="controllo-di-una-stanza-prima-di-calcolarne-la-luce"></a>[Controllo di una stanza prima di calcolarne la luce](tecniche/blender.md#controllo-di-una-stanza-prima-di-calcolarne-la-luce) | strumento in uso | Trova da solo facce al rovescio, oggetti appesi al nulla, superfici stirate e fessure sul cielo. |
 
 ### Suono e musica
 
@@ -410,6 +714,8 @@ Schede complete: [tecniche/strumenti.md](tecniche/strumenti.md)
 | <a id="controllo-delle-scale-interne"></a>[Controllo delle scale interne](tecniche/strumenti.md#controllo-delle-scale-interne) | strumento in uso | Misura pendenza, larghezza e altezza di ogni scala interna. |
 | <a id="sonda-del-borgo"></a>[Sonda del borgo](tecniche/strumenti.md#sonda-del-borgo) | strumento in uso | Spegne una parte del borgo alla volta e misura quanto pesa. |
 | <a id="mappa-dei-costi"></a>[Mappa dei costi](tecniche/strumenti.md#mappa-dei-costi) | strumento in uso | Fa la stessa misura di velocità in ogni terra, per poterle confrontare. |
+| <a id="costo-del-porto-voce-per-voce-in-qhd"></a>[Costo del porto voce per voce, in QHD](tecniche/strumenti.md#costo-del-porto-voce-per-voce-in-qhd) | strumento in uso | dice quanti millisecondi costano ombre, luci, acqua, riflessi, Wren e il resto nei tre punti più pesanti del porto, a mezzogiorno e al tramonto, a 2560 × 1440. |
+| <a id="giro-delle-misure"></a>[Giro delle misure](tecniche/strumenti.md#giro-delle-misure) | strumento in uso | lancia in fila tutte le misure pronte, ognuna sulla sua versione del gioco, con un solo comando e un solo riepilogo. |
 | <a id="lente-dei-costi"></a>[Lente dei costi](tecniche/strumenti.md#lente-dei-costi) | strumento in uso | Trova gli oggetti disegnati per niente: nascosti, fuori campo o troppo fini. |
 | <a id="camminata-anti-pop-in-popin_walk"></a>[Camminata anti pop-in (`popin_walk`)](tecniche/strumenti.md#camminata-anti-pop-in-popin_walk) | strumento in uso | Fa camminare Wren e segna ogni scatto e ogni comparsa improvvisa. |
 | <a id="collaudatore-della-telecamera"></a>[Collaudatore della telecamera](tecniche/strumenti.md#collaudatore-della-telecamera) | strumento in uso | Misura quando la telecamera entra nei muri, sott'acqua o dentro Wren. |
@@ -428,6 +734,7 @@ Non rifarle senza un motivo nuovo: il perché è nella scheda.
 - Settimo strato di ghiaia nel terreno: in [Torrente a pozze e salti](tecniche/acqua.md#torrente-a-pozze-e-salti)
 - [Acqua a strati dipinti](tecniche/acqua.md#acqua-a-strati-dipinti)
 - Striscia di nuvole cotta attorno all'orizzonte: in [Nuvole che vivono](tecniche/cielo.md#nuvole-che-vivono)
+- [Sagome d'ombra con meno triangoli](tecniche/luce.md#sagome-dombra-con-meno-triangoli)
 - Luce in pelle e capelli di Wren, piume e ali: in [Luce che attraversa i materiali](tecniche/luce.md#luce-che-attraversa-i-materiali)
 - [Luce morbida cotta nei modelli](tecniche/luce.md#luce-morbida-cotta-nei-modelli)
 - [Macchie di sole sotto le chiome](tecniche/luce.md#macchie-di-sole-sotto-le-chiome)

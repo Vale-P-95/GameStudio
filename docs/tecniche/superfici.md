@@ -14,6 +14,48 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** `design/levels/cedar-deep/gen_hollow.py` è l'esempio; le terre che non chiedono queste voci escono identiche.
 - **Limiti:** il buio del fondo è dipinto nei vertici, non segue la luce.
 
+### Scogli e pietrame da scansioni portati al colore del porto
+- **Che cosa fa:** Porta scansioni di scogli veri al colore del porto e li riveste con la stessa marea degli scogli.
+- **Stato:** nel porto di prova. Posa intera del 28/12.
+- **Dove sta:** `tools/blender/narrows_porto_verde/{massi_scansione,rocce_rupe}.py`. PR 899.
+- **Costo:** Memoria 11 MB in BC7 per il lastrone, calcolata dalle dimensioni. Millisecondi sul PC non misurati.
+- **Fonte:** adattata, da scansioni CC0 di Poly Haven.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/porto-fedelta-2026-12-28.jpg)
+- **Problema:** uno scoglio modellato a mano sembra finto, e una scansione africana arancione non sta accanto alla banchina.
+- **Come funziona:** lo stesso script dei massi toglie il colore e tiene luce e rilievo su un grigio caldo; lo shader dei massi aggiunge la grana della pietra e la linea di marea. La scansione si riduce a tre livelli. I ciottoli cadono uno a uno su una mappa di altezze, i grossi per primi.
+- **Come si usa:** [come si rifà](../../assets/art/environments/narrows_riva/README.md); pezzi e posizioni in una lista `ShorePlanting`.
+- **Misurato:** lastrone 15.000, 4.200 e 1.100 triangoli. Texture 11 MB in BC7, calcolati dalle dimensioni. Millisecondi sul PC non misurati.
+- **Limiti:** va bene per pezzi isolati, non per una parete: vedi la rupe a strati qui sotto.
+- **Provato e scartato:** pezzi di rupe scansionati messi in fila sulle pareti (142 pezzi: ognuno ha i suoi strati e la sua ombra, e da lontano la parete è un mucchio di massi tondi; costavano 54 MB in più. Sostituiti dalla rupe a strati), scoglio con la sua sabbia scansionata attorno (macchie grigie sulla sabbia vera: si taglia), lastrone posato sulla sabbia (pareva appoggiato lì: ora affonda del 42%), colletto di sabbia modellata attorno al lastrone (con la sabbia nuova restava un cerchio scuro, e sui prati era sabbia fuori posto), fascia nera con orlo netto (a pixel da lontano: ora sfuma e la muovono le fessure della scansione), ciottoli appoggiati sempre sul più alto (ometti di sassi), ciottoli in chiazze ovali (toppe tutte uguali: ora fasce irregolari al piede della rupe, con gruppi, vuoti e pietre mezze sepolte).
+
+### Rupe a strati in un pezzo solo
+- **Che cosa fa:** Trasforma i blocchi grigi di una rupe in una parete unica, con strati inclinati, fratture e cenge che continuano da un capo all'altro.
+- **Stato:** nel porto di prova. Posa del 28/12.
+- **Dove sta:** `tools/blender/narrows_porto_verde/rupe_strati.py`, chiamato da `posa_porto.py`; `masso_marea.gdshader` con `rupe_fondo.tres`. PR 899.
+- **Costo:** Memoria 11 MB in BC7, 54 in meno dei pezzi scansionati che sostituisce. Millisecondi sul PC non misurati.
+- **Fonte:** inventata, con una scansione CC0 di Poly Haven ([cliff_side](https://polyhaven.com/a/cliff_side)) per la grana.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/porto-fedelta-2026-12-28.jpg)
+- **Problema:** una parete fatta di pezzi accostati si legge come un mucchio di massi: gli strati si interrompono a ogni pezzo.
+- **Come funziona:** i blocchi grigi si fondono in un volume solo. Ogni punto si sposta secondo la sua quota nel mondo, misurata lungo un piano inclinato: banchi di spessore diverso, fessure verticali condivise, gradini ogni 3-6 m. Così strati e fratture passano da una parete all'altra senza cuciture. La cima si arrotonda e si rompe. La grana della scansione si stende dai tre lati con la stessa inclinazione. La maglia si riduce e si divide in tratti da 14 m, che Godot scarta e alleggerisce da solo. Le piante crescono sui gradini; vicino ai percorsi restano solo rilievi piccoli.
+- **Come si usa:** [come si rifà](../../assets/art/environments/narrows_riva/README.md); inclinazione, banchi e gradini sono costanti in cima allo script.
+- **Misurato:** cinque rupi, 227.000 poligoni al livello più vicino. Vista della spiaggia da 6,7 a 5,1 milioni di triangoli disegnati, a 1280×720 nel cloud.
+- **Limiti:** una sola direzione degli strati per tutto il porto. Strapiombi più profondi di circa mezzo metro vanno messi nel modello grigio.
+- **Provato e scartato:** scansione stesa com'è (le sue fasce scure larghe un metro diventavano scie orizzontali da lontano: ora si tolgono le chiazze larghe e restano crepe e grana), fratture verticali tutte aperte uguali (scacchiera: ora circa metà sono strette), strati tutti dello stesso spessore (muro di mattoni), rilievo tagliato vicino ai percorsi (pareti lisce: ora forme grandi smorzate e blocchi piccoli interi), cima piatta del blocco grigio (da lontano era una scatola).
+
+### Rive e rupi posate sul modello grigio
+- **Che cosa fa:** Riveste rupi, spiaggia e promontorio del porto grigio senza spostare le misure collaudate a piedi.
+- **Stato:** nel porto di prova. Posa intera del 28/12.
+- **Dove sta:** `tools/blender/narrows_porto_verde/posa_porto.py`, `src/levels/narrows_porto/riva/harbour_shore.{gd,tscn}`. PR 899.
+- **Costo:** Memoria delle texture da 194 a 172 MB, calcolata dalle dimensioni. Millisecondi sul PC non misurati.
+- **Fonte:** inventata.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/porto-fedelta-2026-12-28.jpg)
+- **Problema:** rivestire decine di metri di rupi e una spiaggia senza spostare di un centimetro le misure già collaudate a piedi, e senza che un masso finisca su un percorso.
+- **Come funziona:** uno script legge le misure del porto in grigio. I blocchi di roccia diventano la [rupe a strati](#rupe-a-strati-in-un-pezzo-solo); pietre sciolte solo al piede. Dove passa il giocatore la terra è battuta e piatta, altrove ha gobbe. Le piante si posano lanciando raggi dall'alto: solo dove c'è terra, non dove esce la roccia, e sulle cenge larghe. Alla fine ogni percorso viene misurato: se una roccia ne occupa uno, lo script si ferma. Nel gioco `HarbourShore` toglie i pezzi grigi che sostituisce e dà collisione vera a spiaggia, promontorio, massi e tronchi raggiungibili.
+- **Come si usa:** [come si rifà](../../assets/art/environments/narrows_riva/README.md).
+- **Misurato:** posa intera in 20 secondi; 58 rocce, 31 massi, 5.600 piante e 13 pini. Texture da 194 a 172 MB, calcolati dalle dimensioni. Ombre dei pezzi pesanti gettate dal secondo livello: vista della rupe est da 9,0 a 7,4 milioni di triangoli, stessa immagine a occhio (cloud, 960×540).
+- **Limiti:** I piani della locanda e della veleria hanno erba e terra provvisorie, finché non si pavimentano.
+- **Provato e scartato:** prato steso intero sotto locanda e veleria (nella locanda copriva il pavimento vero di pochi millimetri, e si camminava sull'erba: ora si apre sulla pianta dei muri, col taglio nascosto sotto di essi e la soglia chiusa), muro della banchina nuovo sopra quello vecchio della loggia (due facce nello stesso punto: la vecchia usciva a macchie chiare dagli orli netti, e sembrava un difetto della fascia di marea; ora il vecchio non si costruisce più, 47.000 triangoli in meno), file di pezzi una sopra l'altra a piombo (sotto restava un vuoto scuro: ora ogni fila arretra e parte più in basso); arco tutto coperto di pezzi scansionati (un mucchio di massi: ora solo ai piedi); rupe di fondo con lo scoglio basso della riva (liscia e marrone: ora una parete fessurata); prato steso fino all'orlo del rettangolo (lembi d'erba sospesi: ora finisce dove finisce la roccia); orlo frastagliato delle scansioni prolungato com'è (il fianco diventava una tenda a strisce: ora l'orlo si distende a ogni passo e ha lo spigolo vivo, e gli spigoli della rupe portano pezzi messi in diagonale); spiaggia con la sola sabbia scansionata (liscia e uguale da lontano: ora increspature del vento a chiazze, gusci sparsi e sabbia asciutta più chiara).
+
 ### Suoli cuciti dalle tavole approvate
 - **Che cosa fa:** Ricava i terreni che si ripetono dalle tavole approvate, senza giunte visibili.
 - **Stato:** in gioco. Nelle sette terre.
@@ -31,11 +73,24 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** Sabbia asciutta, compatta, increspata, con conchiglie e smossa, con le orme di uno stivale che l'onda cancella.
 - **Stato:** nel porto di prova. Materiali e scena di prova in questa cartella di strumenti; il montaggio nel porto è sul ramo del porto.
 - **Dove sta:** `tools/art/material_maker/sand_surfaces.py`, `sand_beach/`; nel porto `sabbia.gdshader` e `harbour_sand.gd`.
-- **Costo:** nel porto circa 54 MB di memoria video in più (calcolati dalle texture importate). Millisecondi non misurati: sul PC `tools/godot/sand_bench.py`.
+- **Costo:** 54 MB di memoria video in più. Da 1,0 a 4,0 ms in più secondo la vista, 4,1-5,5 con Wren in acqua ([misure](../ricerche/alleggerimento/dati/prove-acqua-sabbia-2026-12-29.md), GTX 1660 Super, 2560 × 1440, 29/12/2026).
 - **Fonte:** adattata. Scansioni CC0 per grana e colore.
 - **Problema:** la sabbia del porto era piatta e uguale ovunque.
 - **Come funziona:** cinque superfici da 1,9 m; increspature e calpestio da un nodo shader di Material Maker; conchiglie e sassolini disegnati in Python. Nel porto lo stato è scelto da quota sul mare e bagnato di `shore_at`; le orme sono mappe di altezza che agiscono solo su normale e colore, quindi geometria e collisioni non si muovono.
 - **Limiti:** un rumore fine sul bordo dell'orma diventa a denti di sega; il bagnato non va dipinto nella texture; la scansione di gusci triti da sola sembrava terra screpolata.
+
+### Sabbia senza i conti che non si vedono
+- **Che cosa fa:** La sabbia salta i sorteggi che non arrivano nell'immagine e cerca le orme solo nel riquadro dove ce ne sono.
+- **Stato:** nel porto di prova
+- **Dove sta:** `src/levels/narrows_porto/sabbia.gdshader`; il riquadro delle orme lo dà `harbour_sand.gd`.
+- **Costo:** nessuno in più.
+- **Fonte:** inventata.
+- **Esito in breve:** identica sul PC; le orme non costano più
+- **Problema:** con 48 orme a terra ogni punto di sabbia, anche lontano, le scorre tutte cinque volte. Le misure fatte finora non lo vedono, perché nella scena di prova Wren non cammina.
+- **Come funziona:** fuori dal riquadro che contiene le orme il giro si salta; le conchiglie, il calpestio e il pezzo girato si sorteggiano solo dove possono comparire.
+- **Come si usa:** niente da fare, è automatico.
+- **Misurato:** PC (GTX 1660 Super, 2560 × 1440), 0 punti diversi in 18 viste, da fermo e in movimento. Senza orme il guadagno è nullo; 48 orme costavano 0,26 ms in media e fino a 1,06, con questa versione 0,02 ([misure](../ricerche/alleggerimento/dati/giro-2026-12-29-pomeriggio.md)).
+- **Limiti:** misurato con orme lontane: dentro il riquadro delle orme vere il costo resta.
 
 ### Libreria di materiali 3D
 - **Che cosa fa:** Una raccolta di pietre, legni e suoli con rilievo, uguale per tutte le terre.
@@ -133,6 +188,18 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** Intonaco scrostato con spessore: parallasse profonda sulla mappa di altezza e riga d'ombra dipinta sotto ogni scaglia.
 - **Esito:** La profondità in Godot si conta in unità di UV: su un materiale da 4 m basta `heightmap_scale` 0,35.
 
+### Pochi danni nel porto, scelti a mano
+- **Che cosa fa:** Rompe il muro solo dove c'è un motivo: la facciata della Casa 1 sulla terrazza (crepa che sale dal crollo per le fughe, due pietre cadute ai piedi) quattro spigoli sulla banchina (stipite della porta del porto, due del pilastro di mezzo della rimessa, quello verso il mare) e due più in alto (la testa del muro all'arrivo della scala, l'angolo della Casa 3), con la sagoma che cambia e i blocchi ai piedi.
+- **Stato:** in prova. Nei pezzi del porto, millisecondi ancora da misurare sul PC.
+- **Dove sta:** `tools/blender/narrows_porto/danni.py` (dati e agganci a `blocco` e a `Cantiere.finisci`), `tools/blender/bordi_vissuti/` (schegge e crepe).
+- **Costo:** nei quattro pezzi 307.286 → 355.828 triangoli (+16%, livelli lontani compresi), dati delle forme circa +2 MB (stima), nessuna texture nuova.
+- **Fonte:** inventata
+- **Esito in breve:** pochi spigoli rotti davvero, ognuno con il suo perché; il resto del muro esce identico
+- **Problema:** muri e spigoli tutti perfetti per un porto antico. Le sole scheggiature sulle facce, con i ciottoli a terra, non si leggevano.
+- **Come funziona:** ogni spigolo rotto è una riga di dati: posizione, verso, morsi (quota, mezza altezza, fondo) e motivo. Si infittiscono solo le facce attraversate dalla frattura, i punti oltre rientrano (ne resta un quinto di rilievo, così davanti e dietro non combaciano), la malta va un dito più dentro, la trama sulle facce rotte si rimette di piatto. Con `SENZA_DANNI=1` i pezzi escono identici byte per byte.
+- **Come si usa:** si aggiunge una riga in `danni.py` e si ricostruisce il pezzo.
+- **Limiti:** uno spigolo si legge quando lo si vede contro il cielo o contro un fondo chiaro; sui muri piccoli, bassi o in ombra sembra una macchia (provate e tolte due teste di muro lungo la scala). Le collisioni restano quelle del porto in grigio. La riva e lo scivolo sono esclusi: lo script di oggi non rigenera il pezzo salvato.
+
 ### Scansioni libere rielaborate per il porto
 - **Che cosa fa:** Parte da fotografie misurate di intonaco, ardesia e pietra e le avvicina alle tavole.
 - **Stato:** nel porto di prova. Usata nel primo angolo del porto.
@@ -142,6 +209,39 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/angolo-loggia-vicino-2026-12-27.jpg)
 - **Come funziona:** Scansioni libere CC0 di Poly Haven rielaborate in `materiali_veri.py`: intonaco a scaglie con rumore e celle, ardesia con licheni, pietra neutralizzata.
 - **Esito:** Più vicine alle tavole delle superfici dipinte di `library3d`; 4K compresse BC7, 167 MB per quattro materiali condivisi da tutto il porto.
+
+### Lastre del selciato e assi del pontile da scansioni, a confronto con le foto
+- **Che cosa fa:** Dà al selciato del porto e al pontile una superficie propria, diversa da quella dei muri e delle travi.
+- **Stato:** nel porto di prova. Lastre e fughe sui modelli della banchina; il pontile è pronto ma non montato.
+- **Dove sta:** `tools/blender/narrows_porto/materiali_esterni.py`, `pontile.py`, `lastricato` in `pezzi_veri.py`; scatti con `tools/godot/harbour_floor_shots.tscn`.
+- **Costo:** calcolato in BC7 con mipmap: lastre 48 MB, assi 48 MB, fughe 3 MB. Millisecondi non misurati.
+- **Fonte:** adattata. Scansioni CC0 di Poly Haven, toni presi dalla tavola dei materiali e da foto vere.
+- **Immagine:** [foto vere e gioco a confronto](../../production/qa/evidence/narrows-porto/esterni-selciato-pontile-2026-12-28.jpg)
+- **Problema:** selciato e muri portavano la stessa pietra, e il legno la stessa vena di travi, porte e mobili.
+- **Come funziona:** della roccia si tiene solo il chiaroscuro, ricolorato grigio caldo come nella tavola 6, con grana di minerali, licheni e terra nelle crepe. Le vene della scansione corrono tutte in diagonale: si girano a chiazze, si smorzano e ogni lastra ha il suo verso e la sua scala. Bordi consumati, fughe di sabbia con terra a chiazze. Le tavole si fanno ritagliando il dentro di ogni asse della scansione, senza i giunti, poi argento lungo la vena, macchie e spacchi. Il pontile ha un'asse per pezzo, con larghezza, storta e tinta sue.
+- **Limiti:** il bagnato (velo scuro, lucido, pozze) lo dà la pioggia del porto (PR 904); con la nuova luce le lastre al sole tendono al crema; la grana a puntini va guardata in movimento; le foto di confronto vengono da un altro luogo e da un'altra luce.
+
+### Ardesia dei tetti dallo spacco di una scansione
+- **Che cosa fa:** Dà ai tetti del porto lastre grigio azzurre lisce come nella tavola 6, al posto di una superficie granulosa e gialla.
+- **Stato:** nel porto di prova, sui tetti vicini e su quelli lontani.
+- **Dove sta:** `ardesia` in `tools/blender/narrows_porto/materiali_esterni.py`; tetti lontani con `tetto_lontano.py`; scatti `tetto` e `tetto_vicino` di `tools/godot/harbour_floor_shots.tscn`.
+- **Costo:** stesse misure di prima (colore e normali 4K, orm 2K): memoria invariata. Millisecondi non misurati.
+- **Fonte:** adattata. Scansione CC0 di Poly Haven `patterned_slate_tiles`, toni dalla tavola dei materiali.
+- **Immagine:** [tetto vero, tavola e gioco a confronto](../../production/qa/evidence/narrows-porto/tetti-ardesia-2026-12-28.jpg)
+- **Problema:** la superficie veniva da una roccia: da asciutta sembrava granito con molto lichene giallo, da bagnata nera e a grani scintillanti.
+- **Come funziona:** dalla scansione si ritagliano solo pezzi interni alle lastre, mai le fughe, e si accostano sfumando: resta lo spacco e spariscono i giunti, che in gioco li fanno le lastre modellate. Colore grigio azzurro rifatto sopra il chiaroscuro, poco lichene, muschio a chiazze, rilievo leggero così l'acqua resta lucida.
+- **Limiti:** al sole resta più chiazzata della tavola; le tinte per lastra stanno nei modelli e non sono cambiate.
+
+### Corda di canapa da scansione
+- **Che cosa fa:** Dà alle cime del porto trefoli, solchi e fibre presi da una corda vera.
+- **Stato:** nel porto di prova.
+- **Dove sta:** `corda` in `tools/blender/narrows_porto/materiali_esterni.py`; scatti `corde` e `corde_vicino` di `tools/godot/harbour_floor_shots.tscn`.
+- **Costo:** due mappe da 1024 invece che da 512: circa 2,8 MB in BC7 con mipmap, 2 MB in più. Millisecondi non misurati.
+- **Fonte:** adattata. Scansione CC0 `Rope001` di ambientCG.
+- **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/corde-2026-12-29.jpg)
+- **Problema:** la fibra era disegnata da formule, con solchi morbidi e tutti uguali.
+- **Come funziona:** la scansione, 2:1, si stringe in un quadrato che si ripete; il colore diventa quasi neutro perché la tinta di ogni cima sta nei vertici, e le pendenze di lato si alzano per compensare.
+- **Limiti:** in gioco la differenza si vede solo da vicino; le spire sul tamburo della gru restano squadrate per la loro forma, non per la mappa.
 
 ### Trama vista due volte
 - **Che cosa fa:** Ripete la trama più in piccolo, così la superficie resta nitida da vicino.

@@ -144,6 +144,27 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Misurato:** la prima corsa sul PC sulla luce del cielo non vale, per un errore nella tecnica misurata (E-132); va rifatta (PR 720).
 - **Limiti:** serve Python; le parti si coprono, quindi la somma non fa il totale. Nel conteggio dei triangoli il motore sbaglia per le piante con livelli di dettaglio (i millisecondi sono giusti).
 
+### Costo del porto voce per voce, in QHD
+- **Che cosa fa:** dice quanti millisecondi costano ombre, luci, acqua, riflessi, Wren e il resto nei tre punti più pesanti del porto, a mezzogiorno e al tramonto, a 2560 × 1440.
+- **Stato:** strumento in uso. Provato per intero nel cloud, prima corsa sul PC da fare (PR 889).
+- **Dove sta:** `tools/godot/harbour_cost.gd`.
+- **Costo:** meno di 8 minuti stimati sul PC.
+- **Fonte:** nostra, dalla [mappa dei costi](#mappa-dei-costi).
+- **Come funziona:** guarda attorno a ogni 5 m dei percorsi e tiene i tre punti peggiori; li disegna interi e senza una voce alla volta; salva la stessa immagine nativa e con FSR 2 al 67%, ferma e con la camera che gira. La corsa non vale se il gioco rimette una voce spenta, se la scala 3D non è quella voluta, se Wren non si vede o se l'immagine non è della misura chiesta.
+- **Come si usa:** `godot --path . --disable-vsync res://tools/godot/harbour_cost.tscn -- <cartella>`. Con `2560x1440 riva` in coda misura invece i tre punti pieni di rocce e piante (rupe est, spiaggia, promontorio) e toglie un gruppo della riva alla volta.
+- **Limiti:** il peggior fotogramma è quello della vista ferma, non della camminata. Le voci si coprono, la somma non fa il totale.
+- **Provato e scartato:** fermare il mondo con `Engine.time_scale = 0` riempie le posizioni di valori non finiti: si mette in pausa. `get_viewport().get_texture().get_size()` conta nelle unità dell'interfaccia: la misura vera si legge dall'immagine. Una `Camera3D` spostata a salti va senza interpolazione fisica, o disegna ancora dal punto prima.
+
+### Giro delle misure
+- **Che cosa fa:** lancia in fila tutte le misure pronte, ognuna sulla sua versione del gioco, con un solo comando e un solo riepilogo.
+- **Stato:** strumento in uso. Provato nel cloud, prima corsa sul PC da fare (PR 889).
+- **Dove sta:** `tools/misure/`, prove in `tests/misure`.
+- **Costo:** la somma delle misure in `tools/misure/misure.json`, più importazione e pause.
+- **Fonte:** nostra.
+- **Come funziona:** porta la copia sul commit di ogni misura, importa, aspetta che la scheda torni a 55 °C e lancia. Rilanciato, salta quelle riuscite sullo stesso commit e con lo stesso driver. Alla fine rimette la copia dov'era.
+- **Come si usa:** si copia `tools/misure` fuori dalla copia di lavoro, poi `python giro_misure.py --godot <Godot console> --copia <copia> --uscita <cartella>`.
+- **Limiti:** si ferma se c'è un altro Godot aperto, se nella copia ci sono modifiche non salvate o se restano meno di 6 GB.
+
 ### Lente dei costi
 - **Che cosa fa:** Trova gli oggetti disegnati per niente: nascosti, fuori campo o troppo fini.
 - **Stato:** strumento in uso. (PR 669).

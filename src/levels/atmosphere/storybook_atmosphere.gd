@@ -76,7 +76,7 @@ static func sky_values(preset: Dictionary) -> Dictionary:
 static func make_sky() -> Sky:
 	var material := ShaderMaterial.new()
 	material.shader = SKY_SHADER
-	material.set_shader_parameter("cloud_noise", _noise_texture(512, 4.0, 4, 11, false))
+	material.set_shader_parameter("cloud_noise", noise_texture(512, 4.0, 4, 11, false))
 	var sky := Sky.new()
 	sky.sky_material = material
 	sky.radiance_size = Sky.RADIANCE_SIZE_64
@@ -103,8 +103,8 @@ static func make_water_material(kind: String = "lake") -> ShaderMaterial:
 	material.set_shader_parameter("shallow_color", Color(spec["shallow"]))
 	material.set_shader_parameter("foam_color", Color(spec["foam"]))
 	material.set_shader_parameter("depth_fade", float(spec["fade"]))
-	material.set_shader_parameter("normal_a", _noise_texture(256, 6.0, 3, 21, true))
-	material.set_shader_parameter("normal_b", _noise_texture(256, 9.0, 2, 37, true))
+	material.set_shader_parameter("normal_a", noise_texture(256, 6.0, 3, 21, true))
+	material.set_shader_parameter("normal_b", noise_texture(256, 9.0, 2, 37, true))
 	if kind == "river":
 		material.set_shader_parameter("foam_distance", 0.12)
 		material.set_shader_parameter("wave_dir_a", Vector2(0.05, 0.02))
@@ -166,7 +166,7 @@ static func build_mist(
 	material.shader = MIST_SHADER
 	material.set_shader_parameter("mist_color", color)
 	material.set_shader_parameter("opacity", opacity)
-	material.set_shader_parameter("mist_noise", _noise_texture(256, 3.0, 3, 53, false))
+	material.set_shader_parameter("mist_noise", noise_texture(256, 3.0, 3, 53, false))
 	var quad := QuadMesh.new()
 	quad.size = size
 	quad.center_offset = Vector3(0.0, size.y * 0.5, 0.0)
@@ -215,7 +215,7 @@ static func build_light_shafts(
 	var material := ShaderMaterial.new()
 	material.shader = SHAFT_SHADER
 	material.set_shader_parameter("shaft_color", color)
-	material.set_shader_parameter("shaft_noise", _noise_texture(128, 8.0, 2, 71, false))
+	material.set_shader_parameter("shaft_noise", noise_texture(128, 8.0, 2, 71, false))
 	for i in points.size():
 		var cone := CylinderMesh.new()
 		cone.top_radius = 0.55 + float(i % 3) * 0.45
@@ -241,7 +241,7 @@ static func build_light_shafts(
 
 ## Seamless noise baked on the spot (no NoiseTexture2D worker thread, so the first frame
 ## already has it and every run gives the same picture).
-static func _noise_texture(
+static func noise_texture(
 	size: int, frequency_scale: float, octaves: int, noise_seed: int, as_normal: bool
 ) -> ImageTexture:
 	var noise := FastNoiseLite.new()

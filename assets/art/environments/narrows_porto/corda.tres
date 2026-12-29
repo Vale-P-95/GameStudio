@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/corda_colore.webp" id="1_colore"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/corda_normali.webp" id="2_normali"]
+
+[resource]
+resource_name = "corda"
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_colore")
+normal_enabled = true
+normal_texture = ExtResource("2_normali")
+roughness = 0.95
+texture_filter = 5

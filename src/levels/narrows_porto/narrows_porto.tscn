@@ -1,0 +1,275 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/narrows_porto/narrows_porto.gd" id="1_level"]
+[ext_resource type="Script" path="res://src/data/camera_view.gd" id="2_view"]
+[ext_resource type="Script" path="res://src/levels/atmosphere/wind_field.gd" id="8_wind"]
+[ext_resource type="Script" path="res://src/levels/atmosphere/day_night_cycle.gd" id="9_day"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/harbour_sea.gd" id="10_sea"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/arch_beam.gd" id="11_beam"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/finished_corner.gd" id="12_corner"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/loggia_pesce.glb" id="13_loggia"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/harbour_crane.gd" id="20_crane"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/light_tower.gd" id="23_tower"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/torre_luce.glb" id="24_torre"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/riva_scivolo.glb" id="25_riva"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/gru_ruota.glb" id="21_gru"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/barche.glb" id="26_barche"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/view_crank.tres" id="22_crank"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/porta_porto.glb" id="14_porta"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/scala_porta.glb" id="15_scala"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/rimessa_barche.glb" id="16_rimessa"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/case_terrazza.glb" id="17_case"]
+[ext_resource type="PackedScene" path="res://src/levels/narrows_porto/casa_pescatori.tscn" id="18_casa"]
+[ext_resource type="PackedScene" path="res://src/levels/narrows_porto/rimessa_interno.tscn" id="18_rimessa"]
+[ext_resource type="PackedScene" path="res://src/levels/narrows_porto/loggia_interno.tscn" id="18_loggia"]
+[ext_resource type="PackedScene" path="res://src/levels/narrows_porto/locanda_interno.tscn" id="18_locanda"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/stenditoi.glb" id="19_stenditoi"]
+[ext_resource type="Resource" path="res://src/resources/player/camera_views/view_near.tres" id="3_near"]
+[ext_resource type="Resource" path="res://src/resources/player/camera_views/view_medium.tres" id="4_medium"]
+[ext_resource type="Resource" path="res://src/resources/player/camera_views/view_far.tres" id="5_far"]
+[ext_resource type="Resource" path="res://src/resources/player/camera_views/view_centred.tres" id="6_centred"]
+[ext_resource type="Resource" path="res://src/resources/player/camera_views/view_live.tres" id="7_live"]
+
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/lanterne.glb" id="18_lanterne"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/open_sky.gd" id="19_open_sky"]
+[ext_resource type="PackedScene" path="res://src/levels/narrows_porto/riva/harbour_shore.tscn" id="20_shore"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/harbour_rain.gd" id="20_rain"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/harbour_weather.gd" id="21_weather"]
+
+[sub_resource type="Environment" id="Env_noon"]
+background_mode = 2
+ambient_light_source = 3
+tonemap_mode = 2
+ssao_enabled = true
+ssao_radius = 1.2
+ssao_light_affect = 0.35
+fog_enabled = true
+fog_sky_affect = 0.0
+glow_enabled = true
+glow_bloom = 0.0
+
+[sub_resource type="LabelSettings" id="Label_words"]
+font_size = 20
+outline_size = 6
+outline_color = Color(0.08, 0.1, 0.12, 0.8)
+
+[sub_resource type="LabelSettings" id="Label_place"]
+font_size = 30
+outline_size = 8
+outline_color = Color(0.08, 0.1, 0.12, 0.8)
+
+[node name="NarrowsPorto" type="Node3D"]
+script = ExtResource("1_level")
+views = Array[ExtResource("2_view")]([ExtResource("7_live"), ExtResource("3_near"), ExtResource("4_medium"), ExtResource("5_far"), ExtResource("6_centred")])
+tints = Dictionary[String, Color]({
+"legno": Color(0.42, 0.32, 0.22, 1),
+"muro": Color(0.6, 0.58, 0.54, 1),
+"piano": Color(0.46, 0.45, 0.43, 1),
+"roccia": Color(0.33, 0.33, 0.34, 1),
+"sabbia": Color(0.62, 0.54, 0.4, 1),
+"tetto": Color(0.24, 0.28, 0.34, 1),
+"wren": Color(0.7, 0.4, 0.12, 1)
+})
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_noon")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+shadow_enabled = true
+
+[node name="OpenSky" type="DirectionalLight3D" parent="." node_paths=PackedStringArray("sun")]
+transform = Transform3D(0.866025, 0.321394, -0.383022, 0, 0.766044, 0.642788, 0.5, -0.55667, 0.663414, 0, 0, 0)
+light_color = Color(0.7, 0.74, 1, 1)
+shadow_enabled = true
+shadow_blur = 2.5
+directional_shadow_mode = 0
+directional_shadow_max_distance = 60.0
+script = ExtResource("19_open_sky")
+sun = NodePath("../Sun")
+
+[node name="Loggia" type="Node3D" parent="." node_paths=PackedStringArray("sun")]
+script = ExtResource("12_corner")
+model = ExtResource("13_loggia")
+casters = PackedStringArray("LoggiaFacciata", "Oggetti", "CestaPronta", "Lontano_CestaPronta")
+replaces = PackedStringArray("Loggia del pesce", "Loggia del pesce tetto", "Loggia del pesce deposito", "Loggia del pesce pavimento", "porta del sale")
+far_from = Dictionary[String, float]({
+"CestaPronta": 8.0,
+"LoggiaArdesie": 24.0
+})
+solids = PackedVector4Array(22.88, 3.5, -9.58, 0.3, 22.62, 3.5, -8.98, 0.27)
+sun = NodePath("../Sun")
+bounces = PackedVector3Array(14.0, 4.1, -11.6, 19.4, 4.1, -11.6)
+
+[node name="Porta" type="Node3D" parent="."]
+script = ExtResource("12_corner")
+model = ExtResource("14_porta")
+casters = PackedStringArray("PortaAnte")
+sun_only = PackedStringArray("PortaAnte")
+replaces = PackedStringArray("porta", "anta")
+
+[node name="Scala" type="Node3D" parent="."]
+script = ExtResource("12_corner")
+model = ExtResource("15_scala")
+casters = PackedStringArray()
+replaces = PackedStringArray("Porta, prima rampa", "Porta, seconda rampa", "muro scala est", "muro scala ovest")
+
+[node name="Rimessa" type="Node3D" parent="." node_paths=PackedStringArray("sun")]
+script = ExtResource("12_corner")
+model = ExtResource("16_rimessa")
+casters = PackedStringArray("RimessaFacciata")
+replaces = PackedStringArray("Rimessa delle barche", "Rimessa delle barche tetto", "Rimessa delle barche pavimento")
+far_from = Dictionary[String, float]({
+"RimessaArdesie": 24.0
+})
+sun = NodePath("../Sun")
+bounces = PackedVector3Array(34, 4.1, -12)
+
+[node name="Case" type="Node3D" parent="."]
+script = ExtResource("12_corner")
+model = ExtResource("17_case")
+casters = PackedStringArray("CaseAperture")
+replaces = PackedStringArray("Casa 1", "Casa 1 tetto", "Casa 1 porta", "Casa 2 tetto", "Casa 3", "Casa 3 tetto", "Casa 3 porta")
+
+[node name="Lanterne" type="Node3D" parent="." node_paths=PackedStringArray("sun")]
+script = ExtResource("12_corner")
+model = ExtResource("18_lanterne")
+casters = PackedStringArray()
+sun = NodePath("../Sun")
+flames = PackedVector3Array(13.18, 5.76, -12.6, 19.82, 5.76, -12.6, 34, 6.19, -14, 23.14, 6, -9.59, 28.12, 6, -9.52)
+
+[node name="CasaPescatori" parent="." node_paths=PackedStringArray("sun", "clock", "picture") instance=ExtResource("18_casa")]
+sun = NodePath("../Sun")
+clock = NodePath("../DayNightCycle")
+picture = NodePath("../WorldEnvironment")
+
+[node name="RimessaInterno" parent="." node_paths=PackedStringArray("sun", "clock", "picture") instance=ExtResource("18_rimessa")]
+sun = NodePath("../Sun")
+clock = NodePath("../DayNightCycle")
+picture = NodePath("../WorldEnvironment")
+
+[node name="LoggiaInterno" parent="." node_paths=PackedStringArray("sun", "clock", "picture") instance=ExtResource("18_loggia")]
+sun = NodePath("../Sun")
+clock = NodePath("../DayNightCycle")
+picture = NodePath("../WorldEnvironment")
+
+[node name="LocandaInterno" parent="." node_paths=PackedStringArray("sun", "clock", "picture") instance=ExtResource("18_locanda")]
+sun = NodePath("../Sun")
+clock = NodePath("../DayNightCycle")
+picture = NodePath("../WorldEnvironment")
+
+[node name="Stenditoi" type="Node3D" parent="."]
+script = ExtResource("12_corner")
+model = ExtResource("19_stenditoi")
+replaces = PackedStringArray("Stenditoio delle reti")
+
+[node name="Gru" type="Node3D" parent="."]
+position = Vector3(7.75, 4.9, -3.4)
+script = ExtResource("20_crane")
+work_view = ExtResource("22_crank")
+model = ExtResource("21_gru")
+replaces = PackedStringArray("base della gru", "Gradini della gru", "Ceste della gru")
+far_from = Dictionary[String, float]({
+"GruArdesie": 20.0,
+"GruBase": 22.0,
+"GruCarico": 10.0,
+"GruCasa": 22.0,
+"GruCeste": 8.0,
+"GruPuleggia": 22.0,
+"GruManovella": 18.0,
+"GruNottolino": 12.0,
+"GruRuota": 22.0
+})
+far_shadows = true
+
+[node name="Torre" type="Node3D" parent="." node_paths=PackedStringArray("sun")]
+script = ExtResource("23_tower")
+model = ExtResource("24_torre")
+replaces = PackedStringArray("torre", "lanterna", "colonna", "cupola", "soglia della torre", "Scala della torre", "muro scala della torre", "balaustra della torre", "ripiano della torre", "piede del ripiano", "parapetto del ripiano", "Scala a giro", "arrivo della scala a giro", "corda della scala")
+fire_at = Vector3(-5, 18.48, -4)
+far_from = Dictionary[String, float]({
+"TorreFuoco": 13.0,
+"TorreGiro": 20.0,
+"TorreMuro": 24.0,
+"TorreMuroAlto": 16.0,
+"TorreRipiano": 22.0,
+"TorreScala": 22.0,
+"TorreTetto": 14.0
+})
+far_shadows = true
+sun = NodePath("../Sun")
+
+[node name="Riva" type="Node3D" parent="."]
+script = ExtResource("12_corner")
+model = ExtResource("25_riva")
+replaces = PackedStringArray("scivolo", "spalla est", "Spalla dello scivolo", "Scala sull'acqua", "muro accanto alla rimessa", "parapetto")
+far_from = Dictionary[String, float]({
+"Parapetto0": 22.0,
+"Parapetto1": 27.0,
+"Parapetto10": 27.0,
+"Parapetto2": 25.0,
+"Parapetto3": 19.0,
+"Parapetto4": 24.0,
+"Parapetto5": 29.0,
+"Parapetto6": 20.0,
+"Parapetto7": 31.0,
+"Parapetto8": 18.0,
+"Parapetto9": 19.0,
+"RivaFianco": 23.0,
+"RivaScala": 20.0,
+"RivaScivolo": 25.0,
+"RivaSpalle": 23.0
+})
+far_shadows = true
+
+[node name="Barche" type="Node3D" parent="."]
+script = ExtResource("12_corner")
+model = ExtResource("26_barche")
+replaces = PackedStringArray("barca a vela", "albero", "puntello", "barca a remi", "rullo")
+far_from = Dictionary[String, float]({
+"BarcaRemi": 18.0,
+"BarcaVela": 22.0,
+"BarcaVelaAlbero": 22.0
+})
+far_shadows = true
+
+[node name="HarbourShore" parent="." instance=ExtResource("20_shore")]
+
+[node name="Sea" type="Node3D" parent="."]
+script = ExtResource("10_sea")
+
+[node name="Rain" type="Node3D" parent="."]
+script = ExtResource("20_rain")
+
+[node name="Weather" type="Node" parent="."]
+script = ExtResource("21_weather")
+
+[node name="ArchBeam" type="MeshInstance3D" parent="." node_paths=PackedStringArray("sun")]
+script = ExtResource("11_beam")
+sun = NodePath("../Sun")
+
+[node name="WindField" type="Node" parent="."]
+script = ExtResource("8_wind")
+vegetation = false
+
+[node name="DayNightCycle" type="Node" parent="."]
+script = ExtResource("9_day")
+day_minutes = 0.0
+low_sun_fill = 1.0
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+
+[node name="PlaceWords" type="Label" parent="Overlay"]
+unique_name_in_owner = true
+offset_left = 28.0
+offset_top = 20.0
+offset_right = 700.0
+offset_bottom = 64.0
+label_settings = SubResource("Label_place")
+
+[node name="Words" type="Label" parent="Overlay"]
+unique_name_in_owner = true
+offset_left = 28.0
+offset_top = 66.0
+offset_right = 1100.0
+offset_bottom = 150.0
+label_settings = SubResource("Label_words")

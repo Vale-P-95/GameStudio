@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/narrows_porto/riva/harbour_shore.gd" id="1_shore"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_riva/riva_porto.glb" id="2_model"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/riva/shore_plants.gd" id="3_plants"]
+[ext_resource type="PackedScene" path="res://src/levels/narrows_porto/riva/tide_corner.tscn" id="4_corner"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_riva/rocce_rupe.glb" id="lib_rocce_rupe"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_riva/massi_riva.glb" id="lib_massi_riva"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_riva/piante_rupe.glb" id="lib_piante_rupe"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/riva/harbour_rocks.tres" id="set_rocks"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/riva/harbour_boulders.tres" id="set_boulders"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/riva/harbour_plants.tres" id="set_plants"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/riva/harbour_pines.tres" id="set_pines"]
+
+[node name="HarbourShore" type="Node3D" node_paths=PackedStringArray("solid_rocks", "trees")]
+script = ExtResource("1_shore")
+model = ExtResource("2_model")
+replaces = PackedStringArray("spiaggia", "rupe est bassa", "rupe est media", "rupe est alta", "rupe dietro", "Uscita a piedi", "Piano della locanda", "Piano della veleria", "sperone", "arco", "tronco", "chioma")
+gives_ground_to = PackedStringArray("spiaggia", "tronco", "chioma")
+grounds = PackedStringArray("spiaggia", "prato_promontorio")
+solid_rocks = [NodePath("Rocks"), NodePath("Boulders")]
+trees = NodePath("Pines")
+reach = Array[Rect2]([Rect2(-12, -9, 76, 50), Rect2(-34, -63, 23, 19)])
+
+[node name="TideCorner" parent="." instance=ExtResource("4_corner")]
+
+[node name="Rocks" type="Node3D" parent="."]
+script = ExtResource("3_plants")
+library = ExtResource("lib_rocce_rupe")
+planting = ExtResource("set_rocks")
+until = PackedFloat32Array(16, 45, 700)
+
+[node name="Boulders" type="Node3D" parent="."]
+script = ExtResource("3_plants")
+library = ExtResource("lib_massi_riva")
+planting = ExtResource("set_boulders")
+until = PackedFloat32Array(14, 40, 700)
+
+[node name="Plants" type="Node3D" parent="."]
+script = ExtResource("3_plants")
+library = ExtResource("lib_piante_rupe")
+planting = ExtResource("set_plants")
+until = PackedFloat32Array(8, 26, 140)
+light_above = 1500
+far_unshaded_under = 0.7
+
+[node name="Pines" type="Node3D" parent="."]
+script = ExtResource("3_plants")
+library = ExtResource("lib_piante_rupe")
+planting = ExtResource("set_pines")
+until = PackedFloat32Array(9, 60, 700)

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tools/godot/_zona/zona_costo.gd" id="1"]
+
+[node name="ZonaCosto" type="Node"]
+script = ExtResource("1")

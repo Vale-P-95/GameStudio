@@ -16,18 +16,44 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 import pezzi_veri as V  # noqa: E402
+import pianta  # noqa: E402
 from pezzi_interni import (BLU, CALCE, CASTAGNO, CORDA, LINO, MIELE, OCRA, anta_a_doghe, brocca, cade, cavicchio, ceppo, chiodo,  # noqa: E402
-                           filo_grosso, liscia, nodo, parete_calce, pesa_normali, rete_appesa, rigira, ritorta, scatola_urto, secchio, sgabello,
+                           filo_grosso, liscia, nodo, parete_calce, pesa_normali, raddrizza, rete_appesa, rigira, ritorta, scatola_urto, secchio, sgabello,
                            spalla, stoffa, tavola, trave_vera)
-from pezzi_veri import Cantiere, anello, blocco, cesta, ciotola, filo, lastricato, onda, pesce, tinta_pietra, tornito  # noqa: E402
+from pezzi_veri import Cantiere, anello, blocco, cesta, ciotola, filo, lastricato, onda, pesce, piano_fitto, tinta_pietra, tornito  # noqa: E402
 
 X0, X1, Y0, Y1, Z = 13.6, 21.0, 25.6, 32.6, 10.5  # i muri fuori, come in pianta
-A, B, C, D, H = X0 + 0.5, X1 - 0.5, Y0 + 0.5, Y1 - 0.5, 3.0
-PIETRE = C + 1.5  # dove finiscono le lastre e cominciano le assi
-GRANDE, PICCOLA, PORTA = (14.5, 16.1, Z + 0.85, Z + 2.2), (18.5, 19.9, Z + 1.0, Z + 2.2), (16.7, 17.9, Z - 0.03, Z + 2.2)
-TRAVI = [C + 0.45 + i * 1.03 for i in range(6)]
-FUOCO = np.array([19.72, 31.42, Z + 0.40])
-SPORGE = 0.42  # quanto rientra il vano: il muro di fuori fa il resto
+A, B, C, D, H = X0 + 0.35, X1 - 0.35, Y0 + 0.5, Y1 + 1.0, 3.4  # il fondo è scavato sotto il piano della veleria
+PIETRE = C + 1.7  # dove finiscono le lastre e cominciano le assi
+GRANDE, PICCOLA, PORTA = (14.5, 16.1, Z + 0.85, Z + 2.2), (18.5, 19.9, Z + 1.0, Z + 2.2), (16.57, 18.03, Z - 0.03, Z + 2.54)
+ASSI = np.array([1.12, 1.04, 0.98])  # la trama è già bruna: la tinta la lascia quasi com'è
+TRAVI = [C + 0.45 + i * 1.05 for i in range(7)]
+SPIGOLO = np.array([0.15, 1.5, 0.0])  # quanto si è spostato l'angolo del focolare da quando la stanza era 6,4 x 6,0
+FUOCO = np.array([19.72, 31.42, Z + 0.40]) + SPIGOLO
+SCALA = (17.0, 31.72, 33.48)  # mezzeria, piede e cima
+BOTOLA = (16.46, 17.54, 32.02)  # dove si apre il soffitto
+LUME = tuple(FUOCO + (0, -0.03, 0.30))  # il cuore della fiamma
+VANI = [(*v, Y0 + 0.03) for v in (GRANDE, PICCOLA, PORTA)]
+DENTRO = ((A, C, Z), (B, D, Z + H))
+SPORGE = pianta.SPALLA_CASA  # quanto rientra il vano: il muro di fuori fa il resto
+FONDI = (Z - 0.03, Z - 0.013)  # sotto le assi e fra le lastre
+
+
+def al_suo_posto(c, fai, sposta, alza=False):
+    """Esegue un pezzo con le misure della stanza di prima e lo porta dove sta ora; `alza`: la cappa arriva al soffitto nuovo."""
+    qui = globals()
+    ora = {k: qui[k] for k in ("A", "B", "D", "H", "TRAVI", "FUOCO")}
+    qui.update(A=14.1, B=20.5, D=32.1, H=3.0, TRAVI=[C + 0.45 + i * 1.03 for i in range(6)], FUOCO=FUOCO - SPIGOLO)
+    prima = {k: len(v) for k, v in c.parti.items()}
+    fai(c)
+    qui.update(ora)
+    for k, v in c.parti.items():
+        for i in range(prima[k], len(v)):
+            p = np.array(v[i][0], float)
+            if alza:
+                z = p[:, 2] - Z - 1.80
+                p[:, 2] += np.where(z > 0, z * (H - 1.80) / (3.0 - 1.80) - z, 0)
+            v[i] = (p + sposta, *v[i][1:])
 
 
 def verso(lato):
@@ -40,7 +66,7 @@ def verso(lato):
 
 def usura(p):
     """Quanto le assi sono scese dove si passa: porta, scala, focolare, tavolo."""
-    giro = np.array([(17.3, 26.0), (17.2, 28.3), (16.6, 30.7)]), np.array([(17.2, 28.3), (18.6, 29.9), (19.7, 30.2)]), np.array([(17.3, 26.8), (19.4, 27.5)])
+    giro = np.array([(17.3, 26.0), (17.2, 28.6), (17.0, 31.6)]), np.array([(17.2, 28.6), (18.7, 31.3), (19.8, 31.7)]), np.array([(17.3, 26.8), (19.4, 27.5)])
     d = np.full(len(p), 9.0)
     for tratto in giro:
         for a, b in zip(tratto[:-1], tratto[1:]):
@@ -56,13 +82,13 @@ def pavimento(c):
     trave_vera(c, (A - 0.06, PIETRE, Z - 0.035), (B + 0.06, PIETRE, Z - 0.035), 0.13, 0.09, CASTAGNO * 1.05, spacchi=1, ascia=0.002)
     file = np.linspace(PIETRE + 0.065, D + 0.08, int(round((D - PIETRE) / 0.205)) + 1)
     travetti = np.arange(A + 0.55, B, 0.92)
-    c.aggiungi("legno", [(A, PIETRE, Z - 0.03), (B, PIETRE, Z - 0.03), (B, D, Z - 0.03), (A, D, Z - 0.03)], [[0, 1, 2, 3]], [[(0, 0), (1, 0), (1, 1), (0, 1)]], (0.10, 0.075, 0.055), False)
+    piano_fitto(c, "legno", A, B, PIETRE, D, Z - 0.03, (0.10, 0.075, 0.055))
     for i, (a, b) in enumerate(zip(file[:-1], file[1:])):
         tagli = [A - 0.08] + sorted(c.caso.choice(travetti[1:-1], size=1 + i % 2, replace=False).tolist()) + [B + 0.08]
         for u, v in zip(tagli[:-1], tagli[1:]):
             if v - u < 0.5:
                 continue
-            tavola(c, (v - u - 0.004, b - a - 0.005, 0.04), (u + 0.002, a, Z - 0.04 - c.a_caso(0, 0.002)), MIELE * 0.86, passo=0.16, conca=0.0022, consumo=usura, senza=((2, 0),))
+            tavola(c, (v - u - 0.004, b - a - 0.005, 0.04), (u + 0.002, a, Z - 0.04 - c.a_caso(0, 0.002)), ASSI, "assi", passo=0.16, conca=0.0022, consumo=usura, senza=((2, 0),))
         for t in travetti:
             for y in (a + 0.045, b - 0.045):
                 q = np.array([(t + c.a_caso(-0.008, 0.008), y + c.a_caso(-0.005, 0.005), Z)])
@@ -70,27 +96,28 @@ def pavimento(c):
 
 
 def soffitto(c):
-    file = np.linspace(A - 0.08, B + 0.08, 26)
+    file = np.linspace(A - 0.08, B + 0.08, 27)
     appoggi = [y for y in TRAVI]
     for i, (a, b) in enumerate(zip(file[:-1], file[1:])):
         giunto = appoggi[(i * 2 + 1) % 4 + 1]
         for u, v in ((C - 0.08, giunto), (giunto, D + 0.08)):
-            if 16.0 < (a + b) / 2 < 17.1 and v > 31.15:  # la botola della scala
-                v = 31.15
+            if BOTOLA[0] < (a + b) / 2 < BOTOLA[1] and v > BOTOLA[2]:
+                v = BOTOLA[2] + 0.02
             if v - u < 0.2:
                 continue
             tavola(c, (b - a - 0.006, v - u - 0.004, 0.03), (a, u, Z + H - c.a_caso(0, 0.003)), MIELE * 0.98, passo=0.3, fibra=1, conca=-0.002, senza=((2, 1),))
-    c.aggiungi("legno", [(X0, Y0, Z + H + 0.032), (X1, Y0, Z + H + 0.032), (X1, Y1, Z + H + 0.032), (X0, Y1, Z + H + 0.032)], [[3, 2, 1, 0]], [[(0, 0), (1, 0), (1, 1), (0, 1)]], (0.08, 0.06, 0.045), False)
+    c.aggiungi("legno", [(X0, Y0, Z + H + 0.032), (X1, Y0, Z + H + 0.032), (X1, D + 0.3, Z + H + 0.032), (X0, D + 0.3, Z + H + 0.032)], [[3, 2, 1, 0]], [[(0, 0), (1, 0), (1, 1), (0, 1)]], (0.08, 0.06, 0.045), False)
     for i, y in enumerate(TRAVI):
-        fine = B + 0.05
-        if y > 30.4 and i == 4:
-            fine = B + 0.05
-        trave_vera(c, (A - 0.05, y, Z + H - 0.10), (fine, y, Z + H - 0.10), 0.16, 0.195, CASTAGNO, spacchi=3, ascia=0.0055, tondo=0.014, passo=0.05, storta=0.010, teste=False)
+        tratti = [(A - 0.05, BOTOLA[0]), (BOTOLA[1], B + 0.05)] if y > BOTOLA[2] else [(A - 0.05, B + 0.05)]  # dove sale la scala la trave si ferma sulla cornice
+        for a, b in tratti:
+            trave_vera(c, (a, y, Z + H - 0.125), (b, y, Z + H - 0.125), 0.18, 0.25, CASTAGNO, spacchi=3, ascia=0.0055, tondo=0.014, passo=0.05, storta=0.010, teste=False)
         for x in np.arange(A + 0.3, B, 0.55):  # cavicchi che tengono le assi
-            cavicchio(c, (x, y - 0.0815 - 0.001, Z + H - 0.07), (0, -1, 0), 0.010, 0.004)
+            if y < BOTOLA[2] or not BOTOLA[0] < x < BOTOLA[1]:
+                cavicchio(c, (x, y - 0.0925, Z + H - 0.08), (0, -1, 0), 0.010, 0.004)
     # botola: cornice e buio sopra
-    for a, b in (((16.02, 31.13, Z + H - 0.02), (17.08, 31.13, Z + H - 0.02)), ((16.02, 31.1, Z + H - 0.02), (16.02, D, Z + H - 0.02)), ((17.08, 31.1, Z + H - 0.02), (17.08, D, Z + H - 0.02))):
-        trave_vera(c, a, b, 0.07, 0.10, CASTAGNO * 0.95, spacchi=0, ascia=0.002, tondo=0.008)
+    x0, x1, y0 = BOTOLA
+    for a, b in (((x0, y0, Z + H - 0.12), (x1, y0, Z + H - 0.12)), ((x0, y0, Z + H - 0.12), (x0, D, Z + H - 0.12)), ((x1, y0, Z + H - 0.12), (x1, D, Z + H - 0.12))):
+        trave_vera(c, a, b, 0.10, 0.23, CASTAGNO * 0.95, spacchi=1, ascia=0.003, tondo=0.010)
 
 
 def muri(c):
@@ -168,7 +195,7 @@ def infissi(c):
     a = np.linspace(0, 2 * math.pi, 25)
     filo(c, q + n0 * (0.016 + 0.006 * np.cos(a))[:, None] + e * (np.sin(a) * 0.064)[:, None] + np.stack([0 * a, 0 * a, np.cos(a) * 0.064 - 0.055], 1), 0.0085, "ferro", (0.16, 0.15, 0.145), 7)
     cavicchio(c, q, n0, 0.020, 0.024, (0.17, 0.16, 0.15), "ferro")
-    for (a, b, z, w), (ga, gb) in ((GRANDE, (164, 150)), (PICCOLA, (168, 162))):
+    for (a, b, z, w), (ga, gb) in ((GRANDE, (164, 120)), (PICCOLA, (130, 162))):
         m = (b - a) / 2
         for x, segno, gradi in ((a + 0.01, 1, ga), (b - 0.01, -1, gb)):
             anta(x, m - 0.012, w - z - 0.02, z + 0.012, gradi, segno, traverse=(0.12, 0.78))
@@ -176,25 +203,41 @@ def infissi(c):
 
 def scala(c):
     """Ripida come sulle barche: gradini incastrati nei fianchi, mangiati al centro da chi scende."""
-    giu, su = np.array([0, 30.85, Z]), np.array([0, 32.0, Z + H - 0.05])
-    for x in (16.12, 16.98):
-        trave_vera(c, giu + (x, 0, 0), su + (x, 0, 0), 0.055, 0.20, CASTAGNO * 1.05, su=(0, -1, 0.4), spacchi=2, ascia=0.003)
-    for i in range(1, 11):
-        t = i / 11
-        q = giu + (su - giu) * t
+    mezzo, piede, cima = SCALA
+    giu, su = np.array([mezzo, piede, Z]), np.array([mezzo, cima, Z + H - 0.03])
+    for s in (-1, 1):
+        trave_vera(c, giu + (s * 0.43, 0, 0), su + (s * 0.43, 0, 0), 0.055, 0.22, CASTAGNO * 1.05, su=(0, -1, 0.5), spacchi=2, ascia=0.003)
+    n = 13
+    for i in range(1, n):
+        q = giu + (su - giu) * (i / n)
 
         def porta(p, q=q):
             u = p[:, 0] / 0.82 * 2 - 1
-            scavo = 0.013 * np.exp(-(u / 0.45) ** 2) * (1 - p[:, 1] / 0.21) * (p[:, 2] > 0.02)
-            return np.stack([p[:, 0] + 16.14, p[:, 1] + q[1] - 0.13, p[:, 2] + q[2] - 0.036 - scavo], 1)
+            scavo = 0.013 * np.exp(-(u / 0.45) ** 2) * (1 - p[:, 1] / 0.23) * (p[:, 2] > 0.02)
+            return np.stack([p[:, 0] + mezzo - 0.41, p[:, 1] + q[1] - 0.14, p[:, 2] + q[2] - 0.036 - scavo], 1)
 
-        blocco(c, "tavole", (0.82, 0.21, 0.036), porta, 0.009, 0.055, 0.0008, 0.0015, MIELE * c.a_caso(0.82, 1.0), fibra=0)
-        for x, s in ((16.092, -1), (17.008, 1)):
+        blocco(c, "tavole", (0.82, 0.23, 0.036), porta, 0.009, 0.055, 0.0008, 0.0015, MIELE * c.a_caso(0.82, 1.0), fibra=0)
+        for s in (-1, 1):
             for dy in (-0.06, 0.03):
-                cavicchio(c, (x, q[1] + dy, q[2] - 0.018), (s, 0, 0), 0.010, 0.005)
+                cavicchio(c, (mezzo + s * 0.458, q[1] + dy, q[2] - 0.018), (s, 0, 0), 0.010, 0.005)
 
 
 # ---------------------------------------------------------------- focolare
+
+def affumica(c):
+    """Il pesce appena messo sul fumo: dorso bruno, pancia color d'oro vecchio."""
+    for i in range(len(c.parti["pesce"]) - 10, len(c.parti["pesce"])):
+        p, f, u, k, l = c.parti["pesce"][i]
+        c.parti["pesce"][i] = (p, f, u, np.clip(k * 1.25 - 0.17, 0.03, 1) * (0.86, 0.72, 0.52), l)
+
+
+def coperte(p):
+    """Punti dei muri nascosti dietro la cappa: nessuno li vede e sono al buio."""
+    t = np.clip((p[:, 2] - Z - 1.72) / (H - 1.72), 0, 1)
+    k = t + 0.05 * np.sin(t * math.pi)
+    v = p - SPIGOLO
+    return (p[:, 2] > Z + 1.76) & (v[:, 0] > 18.98 + 0.75 * k + 0.05) & (v[:, 1] > 30.46 + 0.78 * k + 0.05)
+
 
 def focolare(c):
     x0, x1, y0 = 19.0, B, 30.5
@@ -240,7 +283,7 @@ def focolare(c):
             p = np.stack([sx + 0.09, D + (sy + 0.09 - D) * (1 - u), zb + (zc - zb) * t], 1)
         q = p + (onda(p, 71, 0.6) * 0.010 + onda(p, 72, 0.22) * 0.004)[:, None] * ((0, 1, 0) if faccia in ("davanti", "dentro") else (1, 0, 0))
         f = np.array([[i * m + j, (i + 1) * m + j, (i + 1) * m + j + 1, i * m + j + 1] for i in range(n - 1) for j in range(m - 1)])
-        c.aggiungi("calce", q, f, np.stack([u * 1.5, t * 1.3], 1)[f] + c.caso.random(2), CALCE * 0.97 if faccia in ("davanti", "fianco") else (0.16, 0.13, 0.11))
+        c.aggiungi("calce", q, f, np.stack([q[:, 0 if faccia in ("davanti", "dentro") else 1], q[:, 2]], 1)[f] + c.caso.random(2), CALCE * 0.97 if faccia in ("davanti", "fianco") else (0.16, 0.13, 0.11))
     # la trave di quercia che regge la cappa: lontana dalla fiamma, davanti e di lato
     trave_vera(c, (x0 - 0.10, y0 - 0.02, Z + 1.70), (B + 0.02, y0 - 0.02, Z + 1.70), 0.15, 0.17, CASTAGNO * 0.92, spacchi=3, ascia=0.005, passo=0.045)
     trave_vera(c, (x0 - 0.03, y0 + 0.05, Z + 1.70), (x0 - 0.03, D, Z + 1.70), 0.13, 0.165, CASTAGNO * 0.9, spacchi=2, ascia=0.005, passo=0.045)
@@ -257,11 +300,11 @@ def focolare(c):
     fx, fy, fz = FUOCO
     for i, (a, l) in enumerate(((0.35, 0.34), (1.55, 0.27), (2.75, 0.33), (3.75, 0.36), (5.35, 0.36))):
         d = np.array([math.cos(a), math.sin(a) * 0.85, 0])
-        ceppo(c, FUOCO + d * l + (0, 0, 0.040), FUOCO + d * 0.015 + (0, 0, 0.085 + 0.018 * (i % 3)), c.a_caso(0.034, 0.046), (0.16, 0.135, 0.12), (0.30, 0.24, 0.2))
+        ceppo(c, FUOCO + d * l + (0, 0, 0.040), FUOCO + d * 0.015 + (0, 0, 0.085 + 0.018 * (i % 3)), c.a_caso(0.034, 0.046), (0.16, 0.135, 0.12), (0.30, 0.24, 0.2), arso=True)
     # paiolo alla catena, a un gancio nella cappa
     px, py, pz = fx, fy, Z + 0.86
-    tornito(c, [(0, 0), (0.07, 0.004), (0.125, 0.04), (0.150, 0.10), (0.142, 0.16), (0.128, 0.19), (0.140, 0.205), (0.142, 0.213), (0.132, 0.213), (0.120, 0.19), (0.132, 0.15), (0.13, 0.12), (0, 0.12)],
-            lambda p: p + (px, py, pz), "ferro", (0.13, 0.12, 0.115), 30)
+    tornito(c, [(0, 0), (0.035, 0.001), (0.068, 0.007), (0.098, 0.020), (0.123, 0.040), (0.140, 0.067), (0.149, 0.097), (0.149, 0.125), (0.143, 0.152), (0.134, 0.175), (0.128, 0.190), (0.133, 0.199), (0.140, 0.205), (0.142, 0.213), (0.132, 0.213), (0.120, 0.19), (0.132, 0.15), (0.13, 0.12), (0, 0.12)],
+            lambda p: p + (px, py, pz), "ferro", (0.20, 0.185, 0.175), 64)
     t = np.linspace(0, math.pi, 17)
     filo(c, np.stack([px + 0.145 * np.cos(t), np.full(17, py), pz + 0.18 + 0.19 * np.sin(t)], 1), 0.006, "ferro", (0.14, 0.13, 0.12), 6)
     for i in range(17):
@@ -276,12 +319,15 @@ def focolare(c):
         co, se = math.cos(gira), math.sin(gira)
 
         def appeso(p, x=x, l=l, co=co, se=se):
-            q = np.stack([p[:, 1], -(p[:, 2] - 0.07 * l), p[:, 0] - l * 0.96], 1)
+            q = np.stack([-p[:, 1], -(p[:, 2] - 0.07 * l), p[:, 0] - l * 0.96], 1)
             return np.stack([q[:, 0] * co - q[:, 1] * se + x, q[:, 0] * se + q[:, 1] * co + 30.72, q[:, 2] + Z + 1.47], 1)
 
-        pesce(c, appeso, l)
+        pesce(c, appeso, l, scaglie=True)
+        affumica(c)
         filo(c, [(x, 30.72, Z + 1.565), (x + 0.005, 30.715, Z + 1.50), (x, 30.72, Z + 1.455)], 0.0028, k=5)
     sgabello(c, (18.62, 31.05, Z), 0.38, 0.165, gira=0.3)
+    # il ferro murato nella cappa a cui si aggancia la catena
+    filo_grosso(c, [(px - 0.52, py + 0.012, pz + 0.385 + 17 * 0.044), (B + 0.02, py + 0.012, pz + 0.385 + 17 * 0.044)], [0.011, 0.011], "ferro", (0.15, 0.14, 0.13), 8)
 
 
 # ---------------------------------------------------------------- arredo
@@ -310,7 +356,7 @@ def posto_rete(c):
     for s, z in ((1, alto), (-1, np.zeros(n * m))):
         p = piano + np.stack([0 * u, 0 * u, Z + 0.448 + z - (0.012 * gonfio if s < 0 else 0)], 1)
         if s > 0:
-            stoffa(c, p, n, m, (1.7, 0.47), LINO)
+            stoffa(c, p, n, m, (1.7, 0.47), LINO * (0.74, 0.71, 0.66))
     f = [(x0 + 0.05, y1 - 0.02), (x1 - 0.05, y1 - 0.02)]
     for x, y in f:  # legacci agli angoli
         t = np.linspace(0, 1, 6)
@@ -321,10 +367,10 @@ def posto_rete(c):
                 0.030 + 0.003 * np.sin(np.arange(9) * 2.3), "legno", CASTAGNO * 1.15, 12, 0.002)
     vicina = min(TRAVI, key=lambda y: abs(y - py))
     for x in (14.42, 16.12):
-        ritorta(c, [(x, vicina, Z + H - 0.20), (x, (vicina + py) / 2 + 0.015, Z + H - 0.30), (x, py + 0.02, pz + 0.04)], 0.010)
+        ritorta(c, [(x, vicina, Z + H - 0.255), (x, (vicina + py) / 2 + 0.015, Z + H - 0.36), (x, py + 0.02, pz + 0.04)], 0.010)
         nodo(c, (x, py, pz), (1, 0, 0), 0.036, 0.010, 3)
         a = np.linspace(0, 2 * math.pi, 21)
-        ritorta(c, np.stack([np.full(21, x), vicina + 0.098 * np.sign(np.cos(a)) * np.abs(np.cos(a)) ** 0.5, Z + H - 0.10 + 0.112 * np.sign(np.sin(a)) * np.abs(np.sin(a)) ** 0.5], 1), 0.010)
+        ritorta(c, np.stack([np.full(21, x), vicina + 0.108 * np.sign(np.cos(a)) * np.abs(np.cos(a)) ** 0.5, Z + H - 0.125 + 0.139 * np.sign(np.sin(a)) * np.abs(np.sin(a)) ** 0.5], 1), 0.010)
 
     def stende(u, v):
         x = 14.38 + 1.68 * u
@@ -336,7 +382,7 @@ def posto_rete(c):
         z = np.maximum(z, Z + 0.56 + 0.012 * np.sin(u * 40) + 0.02 * np.sin(v * 50))
         return np.stack([15.22 + (x - 15.22) * stretta, py + dietro + piega, z], -1)
 
-    rete_appesa(c, stende, 1.75, 2.0, 0.062, 0.0030)
+    rete_appesa(c, stende, 1.75, 2.0, 0.082, 0.0036)
     v = np.linspace(0, 1, 60)
     for u0 in (0.0, 1.0):  # le due cimose
         filo(c, stende(0 * v + u0, v), 0.0055, colore=CORDA * 0.8)
@@ -470,7 +516,7 @@ def letto(c):
 
 def culla(c):
     """Pende dalla trave vicino al fuoco: chi ripara la rete la spinge con il piede."""
-    kx, ky, z = 18.0, 29.6, Z + 0.86
+    kx, ky, z = 18.35, 30.75, Z + 0.86
     trave_y = min(TRAVI, key=lambda y: abs(y - ky))
     r, l = 0.25, 0.86
     n = 7
@@ -507,7 +553,7 @@ def culla(c):
         tavola(c, (0.026, l + 0.02, 0.05), (kx + s * r * 0.95 - 0.013, ky - l / 2 - 0.01, z + 0.245), MIELE, passo=0.1, fibra=1)
         for y in (ky - l / 2 + 0.07, ky + l / 2 - 0.07):
             q = np.array([kx + s * r * 0.95, y, z + 0.27])
-            cima = np.array([kx + s * 0.03, trave_y + (0.02 if y > ky else -0.02), Z + H - 0.215])
+            cima = np.array([kx + s * 0.03, trave_y + (0.02 if y > ky else -0.02), Z + H - 0.27])
             t = np.linspace(0, 1, 14)[:, None]
             ritorta(c, q + (0, 0, 0.03) + (cima - q - (0, 0, 0.03)) * t, 0.0105)
             nodo(c, q + (0, 0, 0.035), cima - q, 0.017, 0.009, 3)
@@ -515,17 +561,17 @@ def culla(c):
             ritorta(c, np.stack([np.cos(a) * 0.024, 0 * a, np.sin(a) * 0.040 - 0.004], 1) + q, 0.009)
     for dx in (-0.03, 0.03):  # il giro sulla trave
         a = np.linspace(0, 2 * math.pi, 29)
-        ritorta(c, np.stack([np.full(29, kx + dx), trave_y + 0.100 * np.sign(np.cos(a)) * np.abs(np.cos(a)) ** 0.45, Z + H - 0.10 + 0.118 * np.sign(np.sin(a)) * np.abs(np.sin(a)) ** 0.45], 1), 0.0105)
-    nodo(c, (kx, trave_y, Z + H - 0.235), (1, 0, 0), 0.026, 0.0105, 4)
+        ritorta(c, np.stack([np.full(29, kx + dx), trave_y + 0.110 * np.sign(np.cos(a)) * np.abs(np.cos(a)) ** 0.45, Z + H - 0.125 + 0.145 * np.sign(np.sin(a)) * np.abs(np.sin(a)) ** 0.45], 1), 0.0105)
+    nodo(c, (kx, trave_y, Z + H - 0.29), (1, 0, 0), 0.026, 0.0105, 4)
     # lenzuolo di lino morbido dentro, lasciato cadere nella culla
     n, m = 34, 40
     u, v = np.meshgrid(np.linspace(-1, 1, n), np.linspace(-1, 1, m), indexing="ij")
     u, v = u.ravel(), v.ravel()
-    p = np.stack([kx + u * 0.205, ky + v * 0.375, z + 0.20 + 0.0 * u], 1)
+    p = np.stack([kx + u * 0.205, ky + v * 0.375, z + 0.235 + 0.0 * u], 1)
     p[:, 2] += 0.022 * (1 - u ** 4) * (1 - v ** 6) + onda(p, 21, 0.2) * 0.010 + 0.010 * np.sin(v * 14 + 1.5 * np.sin(u * 3)) * (1 - u ** 2)
     stoffa(c, p, n, m, (0.41, 0.75), LINO * 1.05)
-    p2 = np.stack([kx + u * 0.21, ky - 0.10 + v * 0.27, z + 0.235 + 0.035 * (1 - u ** 4) * (1 - np.abs(v) ** 5) ** 0.5 + 0.0 * u], 1)
-    p2[:, 2] += onda(p2, 23, 0.11) * 0.006 + 0.008 * np.sin(u * 9 + v * 4)
+    p2 = np.stack([kx + u * 0.21, ky - 0.10 + v * 0.27, z + 0.275 + 0.045 * (1 - u ** 4) * (1 - np.abs(v) ** 5) ** 0.5 + 0.0 * u], 1)
+    p2[:, 2] += onda(p2, 23, 0.11) * 0.006 + 0.014 * np.sin(u * 5 + v * 9 + 0.8 * np.sin(v * 5)) * (1 - u ** 4)
     righe = lambda g, col: np.where((np.abs(g[:, 1:] - 0.45) < 0.016) | (np.abs(g[:, 1:] - 0.41) < 0.008), (0.30, 0.38, 0.46), col)
     stoffa(c, p2, n, m, (0.42, 0.54), LINO * 0.92, righe)
 
@@ -546,7 +592,7 @@ def tavolo(c):
     z = Z + 0.79
     for x, y in ((18.88, 0.47), (19.52, 0.55), (20.02, 0.44)):
         ciotola(c, lambda p, x=x, y=y: p + (x, C + y, z), c.a_caso(0.085, 0.10), 0.058, (0.62, 0.42, 0.27))
-    brocca(c, (19.28, C + 0.24, z), 0.25, 0.082, 0.040, (0.80, 0.74, 0.63), 2, 0.4)
+    brocca(c, (19.28, C + 0.24, z), 0.25, 0.082, 0.040, (0.58, 0.51, 0.42), 2, 0.4)
     # pane e coltello: si mangia davvero qui
     t = np.linspace(-math.pi / 2, math.pi / 2, 13)
     pane = np.stack([np.cos(t) * 0.085, np.maximum(np.sin(t) * 0.055, -0.018) + 0.018], 1)
@@ -590,7 +636,7 @@ def mantelle(c):
         z = Z + 1.755 - (0.98 + 0.05 * (i == 1)) * v - 0.030 * (1 - np.cos(f)) * 0.5 * v ** 4 - 0.035 * np.abs(u) ** 1.5 * (1 - v) - 0.02 * v * np.abs(u) + 0.022 * onda(np.stack([u, 0 * u, 0 * u], 1), s + 5, 0.9) * v ** 3
         q = np.stack([A + x, yy, z], 1)
         q += onda(q * (1, 1, 0.5), s + 9, 0.16)[:, None] * (0.005, 0.002, 0.0)
-        stoffa(c, q, n, m, (1.6, 1.0), col, lambda g, k: k * (1 - 0.30 * liscia(0.72, 1.0, g[:, 1:] + 0.05 * np.sin(g[:, :1] * 21))))
+        stoffa(c, q, n, m, (1.6, 1.0), col, lambda g, k: k * (1 - 0.30 * liscia(0.72, 1.0, g[:, 1:] + 0.05 * np.sin(g[:, :1] * 21))), rovescia=True)
         # cappuccio floscio che ricade davanti
         n, m = 26, 16
         u, v = np.meshgrid(np.linspace(-1, 1, n), np.linspace(0, 1, m), indexing="ij")
@@ -599,7 +645,7 @@ def mantelle(c):
         grinza = np.cos(u * 7 + i) * 0.010 * s + 0.012 * np.sin(v * 9 + u * 2 + i)
         p = np.stack([A + 0.085 + 0.050 * s * np.cos(u * 1.5) ** 1.5 + 0.035 * v + grinza, y + np.sin(u * 1.45) * (0.022 + 0.075 * v ** 0.8) + 0.012 * v, Z + 1.80 - (0.30 - 0.07 * np.abs(u) ** 2) * v], 1)
         p += onda(p, 40 + i, 0.09)[:, None] * (0.006, 0.004, 0.003)
-        stoffa(c, p, n, m, (0.5, 0.35), col * 0.97)
+        stoffa(c, p, n, m, (0.5, 0.35), col * 0.97, rovescia=True)
         anello(c, np.zeros(3), 0.018, 0.004, lambda p, y=y: p + (A + 0.095, y, Z + 1.785), "panno", col * 0.8, 12, 5)
     # vaschetta scavata in una lastra, con il beccuccio verso le pietre
     x1, y0, y1 = A + 0.36, 28.12, 29.60
@@ -627,17 +673,25 @@ def sporca(o):
             mat[i] = f.material_index
     nomi = np.array([q.name.split(".")[0] for q in m.materials])[mat]
     # fuliggine: dentro il focolare, più fitta sopra la fiamma e sul fondo
-    dentro = (p[:, 0] > 19.17) & (p[:, 0] < 20.28) & (p[:, 1] > 30.56) & (p[:, 2] > Z + 0.36) & (p[:, 2] < Z + H)
+    v = p - SPIGOLO
+    dentro = (v[:, 0] > 19.17) & (v[:, 0] < np.where(v[:, 1] > 30.82, 20.6, 20.28)) & (v[:, 1] > 30.56) & (p[:, 2] > Z + 0.36) & (p[:, 2] < Z + 1.70)
     d = p - FUOCO
     sale = np.exp(-(np.hypot(d[:, 0], np.maximum(0, -d[:, 1]) * 0.6) / (0.62 + 0.25 * np.clip(d[:, 2], 0, 2))) ** 2)
-    nero = np.where(dentro & np.isin(nomi, ("pietra", "calce")), np.clip(sale * 1.15 + macchia * 0.30 - 0.05, 0, 0.94), 0)
+    nero = np.where(dentro & np.isin(nomi, ("pietra", "calce")), np.clip(0.30 + sale * 0.72 + macchia * np.where(nomi == "calce", 0.07, 0.30), 0, 0.975), 0)
     # fuoco pulito: subito dietro la fiamma la pietra brucia chiara
-    nero *= 1 - 0.55 * np.exp(-(np.hypot(d[:, 0], d[:, 2] - 0.18) / 0.16) ** 2)
+    nero *= 1 - 0.40 * np.exp(-(np.hypot(d[:, 0], d[:, 2] - 0.18) / 0.16) ** 2)
     # sbuffo scuro sul bordo della cappa e sulla trave
-    bordo = (p[:, 1] < 30.62) & (p[:, 1] > 30.3) & (np.abs(p[:, 0] - 19.75) < 0.75) & (p[:, 2] > Z + 1.45) & (p[:, 2] < Z + 2.6)
-    nero = np.maximum(nero, np.where(bordo & np.isin(nomi, ("calce", "legno")), np.exp(-((p[:, 0] - 19.72) / 0.34) ** 2) * liscia(0, 1, 1 - (p[:, 2] - Z - 1.55) / 0.85) * (0.26 + 0.2 * macchia), 0))
-    nero = np.clip(nero, 0, 0.94)[:, None]
-    c[:, :3] = c[:, :3] * (1 - nero) + np.array([0.022, 0.018, 0.015]) * nero
+    bordo = (v[:, 1] < 30.62) & (v[:, 1] > 30.3) & (np.abs(v[:, 0] - 19.75) < 0.75) & (p[:, 2] > Z + 1.45) & (p[:, 2] < Z + 2.6)
+    nero = np.maximum(nero, np.where(bordo & np.isin(nomi, ("calce", "legno")), np.exp(-((v[:, 0] - 19.72) / 0.34) ** 2) * liscia(0, 1, 1 - (p[:, 2] - Z - 1.55) / 0.85) * np.clip(0.20 + 0.25 * macchia, 0, 1), 0))
+    nero = np.clip(nero, 0, 0.975)[:, None]
+    c[:, :3] = c[:, :3] * (1 - nero) + np.array([0.012, 0.0095, 0.008]) * nero
+    # i ceppi nel fuoco: carbone dove le punte si incrociano, legno ancora bruno verso le teste
+    arde = np.where(np.isin(nomi, ("corteccia", "legno", "tavole", "testa")) & (p[:, 2] > Z + 0.40) & (p[:, 2] < Z + 0.56) & dentro,
+                    np.clip(1.25 - np.hypot(d[:, 0], d[:, 1]) / 0.36 + macchia * 0.35, 0, 1), 0)[:, None]
+    c[:, :3] = c[:, :3] * (1 - 0.985 * arde) + np.array([0.006, 0.005, 0.0045]) * arde
+    # il fondo del paiolo è nero di fumo: non fa da specchio alla fiamma
+    fondo = np.where((nomi == "ferro") & (np.hypot(d[:, 0], d[:, 1]) < 0.17), 1 - liscia(Z + 0.89, Z + 0.97, p[:, 2]), 0)[:, None]
+    c[:, :3] *= 1 - 0.25 * fondo
     # cenere chiara sul piano attorno ai ceppi
     cenere = np.where((nomi == "pietra") & (p[:, 2] > Z + 0.38) & (p[:, 2] < Z + 0.42), np.exp(-(np.hypot(d[:, 0], d[:, 1]) / (0.26 + 0.06 * macchia)) ** 4), 0)[:, None] * 0.75
     c[:, :3] = c[:, :3] * (1 - cenere) + np.array([0.42, 0.39, 0.36]) * cenere
@@ -645,12 +699,12 @@ def sporca(o):
     lastre = (nomi == "pietra") & (p[:, 2] < Z + 0.03) & (p[:, 1] < PIETRE)
     porta = np.exp(-(((p[:, 0] - 17.4) / 1.5) ** 2 + ((p[:, 1] - 26.3) / 1.3) ** 2))
     umido = np.where(lastre, np.clip(porta * 1.3 + macchia * 0.55 - 0.25, 0, 1), 0)
-    vasca = (nomi == "pietra") & (p[:, 0] < A + 0.33) & (np.abs(p[:, 1] - 28.86) < 0.70) & (p[:, 2] < Z + 0.07)
+    vasca = (nomi == "pietra") & (p[:, 0] < A + 0.33) & (np.abs(p[:, 1] - 29.21) < 0.70) & (p[:, 2] < Z + 0.07)
     umido = np.maximum(umido, np.where(vasca, 0.9, 0))
     c[:, :3] *= (1 - 0.42 * umido)[:, None]
     # assi: più chiare e lisce dove si cammina, grigie contro i muri
     if True:
-        assi = (nomi == "tavole") & (p[:, 2] < Z + 0.004) & (p[:, 1] > PIETRE)
+        assi = (nomi == "assi") & (p[:, 2] < Z + 0.004) & (p[:, 1] > PIETRE)
         passi = usura(p) / 0.006
         c[:, :3] *= np.where(assi, 0.80 + 0.26 * passi + 0.08 * macchia, 1)[:, None]
         umido = np.maximum(umido, np.where(assi, 0.25 * passi, 0))
@@ -658,8 +712,17 @@ def sporca(o):
     tinta.data.foreach_set("color", np.clip(c, 0, 1).ravel())
 
 
-PARTI = {"Struttura": (pavimento, soffitto, muri, infissi, scala), "Focolare": (focolare,),
-         "Arredo": (posto_rete, letto, culla, tavolo, parete_est, mantelle)}
+PARTI = {"Struttura": (pavimento, soffitto, muri, infissi, scala), "Focolare": (lambda c: al_suo_posto(c, focolare, SPIGOLO, alza=True),),
+         "Arredo": (posto_rete, lambda c: al_suo_posto(c, letto, (-0.15, 1.5, 0)), culla, tavolo, lambda c: al_suo_posto(c, parete_est, (0.15, 0.55, 0)),
+                    lambda c: al_suo_posto(c, mantelle, (-0.15, 0.35, 0)))}
+
+
+def fuori():
+    """La terrazza e il muro di facciata: non si esportano, ma la luce che entra ci ha già rimbalzato sopra."""
+    c = Cantiere(1)
+    for p in ([(6, 19.4, Z - 0.03), (30, 19.4, Z - 0.03), (30, Y0 + 0.1, Z - 0.03), (6, Y0 + 0.1, Z - 0.03)],):
+        c.aggiungi("pietra", p, [[0, 1, 2, 3]], np.array([p])[:, :, :2], (0.95, 0.92, 0.88), False)
+    return c.finisci("Fuori")
 
 
 def costruisci(solo=None):
@@ -671,6 +734,7 @@ def costruisci(solo=None):
         c = Cantiere(500 + i)
         for f in pezzi:
             f(c)
+        raddrizza(c)
         o = c.finisci("Casa" + nome)
         pesa_normali(o)
         sporca(o)

@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/corteccia_colore.webp" id="1_colore"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/corteccia_normali.webp" id="2_normali"]
+
+[resource]
+albedo_color = Color(0.92, 0.88, 0.86, 1)
+albedo_texture = ExtResource("1_colore")
+metallic_specular = 0.25
+roughness = 0.9
+normal_enabled = true
+normal_scale = 1.4
+normal_texture = ExtResource("2_normali")
+texture_filter = 5

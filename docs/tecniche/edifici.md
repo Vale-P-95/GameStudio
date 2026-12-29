@@ -127,3 +127,64 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** nostra.
 - **Come funziona:** Ardesie da lontano cotte in una texture che si ripete, con cambio netto (`far_from` in `FinishedCorner`).
 - **Esito:** Lastre e vimini più fini di un pixel tremolano a ogni passo, le mipmap no; 4 MB in tutto. Le lastre di bordo sono ripetute identiche dall'altra parte: nessuna giunta. Scartati: il passaggio a puntini di Godot (si vede attraverso la cesta) e la cesta liscia senza intreccio (sembra un secchio). Il tremolio si misura con `tools/godot/shimmer_check.tscn`.
+
+### Torre a facce con pietre piegate sugli spigoli
+- **Che cosa fa:** Una torre ottagonale in cui le pietre d'angolo sono intere, una lunga e una corta, e non due muri accostati. In alto una galleria più larga del fusto, portata da mensole; gli spigoli dal lato del vento sono rotti davvero.
+- **Stato:** nel porto di prova. Usata per la torre della luce, rifatta il 29/12 alle misure nuove (22,7 m, galleria a 17,5 m); lo stesso giorno la scala di pietra a giro ha preso il posto dei pioli e il fusto è passato a calce consumata su pietra scura (scelte di Valerio).
+- **Dove sta:** [script](../../tools/blender/narrows_porto/torre.py), dopo ogni modifica alle misure si rilanciano `esporta.py`, `mare.py`, `tetti.py`, `posa_porto.py` e `zone.py`; misure in [pianta.py](../../tools/blender/narrows_porto/pianta.py), [fuoco](../../src/levels/narrows_porto/light_tower.gd). PR 910, 934 e 938. Scala e calce: [scala_a_giro.py](../../tools/blender/narrows_porto/scala_a_giro.py).
+- **Costo:** 456 mila triangoli da vicino (con i pioli 359 mila), 62 mila da lontano, 1.248 per l'ombra. File 22,8 MB (con i pioli 20). Nessuna texture nuova: la calce è quella delle stanze (`interni/intonaco_calce`). Millisecondi da misurare sul PC.
+- **Fonte:** nostra.
+- **Immagine:** [torre finale](../../production/qa/evidence/narrows-porto/torre-calce-scala-2026-12-29.jpg), [con i pioli](../../production/qa/evidence/narrows-porto/torre-finita-2026-12-29.jpg), [prima versione](../../production/qa/evidence/narrows-porto/torre-gru-2026-12-28.jpg)
+- **Come funziona:** ogni pietra d'angolo è un blocco solo, piegato lungo lo spigolo, con una riga di punti proprio sulla piega; i corsi girano alla stessa quota su tutte le facce e si fermano alle quote di porta e feritoie. La rete delle pietre si dirada sopra la testa, ma resta fitta sul lato della gru. Il fusto è diviso in due pezzi a 9,4 m, così dalla banchina la parte alta è già quella lontana.
+- **Danni:** `ROTTI` dice quale spigolo, a che quota e quanto; ogni pietra si rompe a piani inclinati, non a onde, e dove manca più di 15 cm la pietra non c'è e si vede il pietrame. `TOLTE` elenca le quattro pietre uscite dal muro. Le due pietre dell'angolo del parapetto sono quelle posate lì accanto.
+- **Versione lontana e ombra:** lo stesso script, con gli stessi numeri a caso, rifà ogni pezzo a spigoli vivi: stesse tinte negli stessi posti, un ottavo dei triangoli. La tinta lontana si scurisce del 20-25% (`OMBRA_DELLE_GIUNTE`), perché mancano giunte e smussi. L'ombra è un corpo pieno di poche facce, un dito dentro le pietre (`Ombra_<pezzo>` nel modello; senza, la getta la versione lontana: `far_shadows` in `FinishedCorner`).
+- **Scala a giro:** 60 lastre murate con la mensola sotto, misure in `pianta.GIRO`. In cima le lastre si allungano, così la testa resta fuori dalle mensole della galleria. Il corpo di Wren sale su una rampa liscia che tocca gli spigoli dei gradini, i piedi trovano i gradini veri. Nel tratto rovinato restano almeno 60 cm contro il muro. La prova è `test_the_winding_stairs_of_the_tower_up_and_down`, telecamera compresa.
+- **Calce caduta:** una pelle sola, una griglia avvolta alla torre. Dove è sana sta 3 cm fuori dalle pietre, dove è caduta scende dietro: il bordo lo disegnano le pietre stesse. Cade dal lato del vento, al piede e attorno alle lastre murate. Le pietre tutte coperte si tolgono dal modello.
+- **Tinta:** pietra scura nel fusto, cantonali, fasce e gradini chiari: così la torre si stacca dalla banchina, che le somigliava troppo. Il gioco legge la tinta dei vertici lineare: un grigio 0,33 sembra chiaro, per la pietra scura serve circa 0,2. Vicino al bordo della calce la pietra tiene un velo chiaro: senza, da lontano le chiazze sembravano il manto di una mucca. In pieno sole il fuoco dà il 12% della sua luce (`fire_by_day`), la sera tutta.
+- **Errori da non rifare:** con pochi punti la pietra d'angolo tagliava lo spigolo e spuntava la malta; con le rotture fatte di seni la pietra sembrava un cartone delle uova.
+
+### Banchina, scala e scivolo dalla linea della salita
+- **Che cosa fa:** Muri, gradini e rampa di pietra che si tagliano da soli sulla pendenza; i bassi sono scuri e verdi dove arriva la marea.
+- **Stato:** nel porto di prova. Usata per scala sull'acqua, scivolo delle barche, spalle e undici parapetti.
+- **Dove sta:** [script](../../tools/blender/narrows_porto/riva.py). PR 910.
+- **Costo:** 265 mila triangoli da vicino in 14 pezzi, 39 mila da lontano, nessuna texture nuova. Millisecondi da misurare sul PC.
+- **Fonte:** nostra.
+- **Immagine:** [scala e scivolo](../../production/qa/evidence/narrows-porto/scala-scivolo-2026-12-28.jpg)
+- **Come funziona:** lo scivolo nasce in piano, lastre e guide insieme, e poi prende la pendenza; le pietre dei fianchi sopra la linea si schiacciano su di essa e quelle tutte sopra si tolgono. Godot misura la distanza dal centro del pezzo, quindi un muro lungo passa alla versione lontana più tardi: lo script stampa la distanza giusta per ognuno.
+
+### Barche a fasciame, asse per asse
+- **Che cosa fa:** Due barche a doppia prua, con corsi, costole, caviglie, banchi, vela serrata e cime: una sotto la gru, una sullo scivolo.
+- **Stato:** nel porto di prova dal 29/12.
+- **Dove sta:** [script](../../tools/blender/narrows_porto/barche.py), ingombri in `pianta.py` (`BARCA_VELA`, `BARCA_REMI`), nodo `Barche`, prova `test_narrows_boats.gd`.
+- **Come funziona:** una funzione sola dà il punto dello scafo per lunghezza e altezza; ogni asse, costola, orlo e banco la segue, quindi tutto combacia. All'interno i corsi si accavallano di 4 mm: senza, fra le assi passava la luce. Chiglia e dritti sono un corpo solo curvato. Alga solo fuori e sotto la linea dell'acqua, sale e sole sui colori dei vertici. La vela è un tubo con pieghe lunghe, stretto dalle rizze, sul materiale nuovo `tela`.
+- **La funzione decide la forma:** l'albero sta a proravia della stiva perché la gru gira verso est, e lì l'avrebbe urtato; il pennone è brandeggiato verso il mare e nella stiva non ci sono banchi, così la cesta scende fino al paiolato (0,56 m). Sotto l'orlo la gru non gira. La barca a remi poggia su tre rulli di traverso alle guide, con le zeppe, e la trattiene una cima all'anello in banchina.
+- **Collisioni:** scafo cavo a prismi. Le sponde sono larghe 24 cm: Wren cerca l'orlo 20 cm oltre la faccia che tocca, e con sponde sottili non riusciva a salire.
+- **Costo:** 122 mila triangoli da vicino, 12 mila da lontano, circa 11 MB in più di memoria video con la trama della tela, già in libreria, compressa e con mipmap. Millisecondi da misurare sul PC.
+- **Fonte:** nostra; tavola 7.
+- **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/barche-2026-12-29.jpg)
+
+### Cengia di roccia sul filo del grigio
+- **Che cosa fa:** Una strada bassa di roccia viva sotto un muro di terrazza: masso caduto, tratto crollato da saltare, scala di pietra, scala di corda, anelli e cime.
+- **Stato:** nel porto di prova dal 29/12, solo nella scena con le zone nuove (`narrows_zone.tscn`, nodi `Cengia` e `CengiaPiante`).
+- **Dove sta:** [script](../../tools/blender/narrows_porto/zone/cengia.py): `cengia.py USCITA.glb PIANTE.tres`; prova `test_the_finished_pieces_take_their_place` e i percorsi "Lungo la cengia", "Ritorno per la cengia", "Su per la scala di corda". Da rilanciare dopo `zone.py`.
+- **Come funziona:** il volume grigio si rimaglia a 8,5 cm e si scolpisce con gli stessi strati della rupe (`rupe_strati.py`, calcolati dal posto nel mondo): roccia nuova e vecchia continuano l'una nell'altra. Dove Wren mette i piedi la superficie scende al massimo di qualche centimetro dal filo delle collisioni, che restano quelle del grigio; sott'acqua la roccia è libera di sporgere e rientrare.
+- **La funzione decide la forma:** il masso viene dalla nicchia che si vede sopra di lui, con i bordi sui piani degli strati; ha gli strati storti perché è caduto. I doccioni scolano la terrazza e lasciano la striscia scura sul muro. La roccia si abbassa dietro la scala di corda, così i pioli si leggono sulle pietre chiare. Accanto al varco la rupe scende dritta (`posa_porto.py`, gruppo veleria): prima aveva un gradino basso che sembrava una strada.
+- **Parapetti con un varco:** `leaves` in `FinishedCorner` toglie da un modello già fatto i pezzi che un altro sostituisce. I due parapetti finiti chiudevano la scala e la scala di corda.
+- **Costo:** 365 mila triangoli da vicino in 16 pezzi, 87 mila da lontano, file da 24 MB. Nessuna texture nuova: `rupe.tres` usa quelle della riva. Millisecondi e memoria video da misurare sul PC.
+- **Fonte:** nostra; tavole 7 e 8, tavola di dettaglio della cantina.
+- **Immagine:** [cengia finita](../../production/qa/evidence/narrows-porto/cengia-2026-12-29.jpg)
+- **Errori da non rifare:** una nicchia fatta con un ovale sembrava un uovo; un anello su una pietra quadrata applicata sembrava incollato, ora la roccia ha una faccia piana dove si inchioda la piastra; con `replaces` sparisce tutto il pezzo grigio, quindi anche il pavimento sopra: va rifatto insieme al muro.
+
+### Protezioni che si vedono al posto delle barriere invisibili
+- **Che cosa fa:** Reti ad asciugare, vele, graticci, sbarre e una siepe dove Wren non può passare, così il limite ha una ragione che si legge.
+- **Stato:** nel porto di prova dal 29/12, solo nella scena con le zone nuove (nodi `Protezioni`, `ProtezioniPiante`, `ScaleAlte`).
+- **Dove sta:** [protezioni](../../tools/blender/narrows_porto/zone/protezioni.py): `protezioni.py USCITA.glb PIANTE.tres`; [scale alte](../../tools/blender/narrows_porto/zone/scale_alte.py): `scale_alte.py USCITA.glb`. Le barriere (`argini`) stanno in `zone/revisione.py`; prove `test_nobody_gets_on_a_roof` e `test_the_finished_pieces_take_their_place`. Da rilanciare dopo `zone.py`.
+- **Come funziona:** la collisione resta la barriera del grigio, il modello le dà un motivo: la veleria stende vele e reti da rattoppare, i pescatori le reti al vento, i graticci riparano la scala, il ginestrone chiude il ciglio alle pecore. Il muro accanto alla casa 3 sale oltre la gronda anche nel grigio. I pali stanno nello spessore del parapetto, quindi nessuno ci cammina contro.
+- **Rete da pesca:** tenuta su in punti a distanze diverse, ricade a festoni; vicino ai legacci le maglie si stringono e scendono a colonna, in basso si ammucchia sul muro.
+- **Vela:** i due lembi fanno le stesse pieghe nello stesso verso, altrimenti si attraversano; toppe e ferzi seguono la stessa superficie.
+- **Graticcio:** verghe che passano davanti e dietro ai paletti, un pannello per gradone.
+- **Scale alte:** usano i gradini di `scala_porta.py`, che accetta altre misure cambiandone le variabili (`prepara`).
+- **Costo:** protezioni 762 mila triangoli da vicino in 29 pezzi e 92 mila da lontano, 45 MB; scale alte 173 mila e 40 mila, 11 MB. Nessuna texture nuova. Millisecondi e memoria video da misurare sul PC.
+- **Fonte:** nostra; tavole 2-5 e 4.
+- **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/protezioni-2026-12-29.jpg)
+- **Errori da non rifare:** la prima rete, tesa e a maglie uguali, sembrava una recinzione metallica moderna; dopo la riva nuova il gioco non disegnava più i parapetti grigi delle zone, che però fermavano ancora Wren.

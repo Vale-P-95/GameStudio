@@ -292,3 +292,40 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Perché si era provato:** la 4.8 ha un caricamento delle texture già pronto.
 - **Misurato:** cloud, stesso corridoio: 57 fotogrammi sfocati su 466, contro 1 del nostro prototipo.
 - **Perché no:** arriva in ritardo, è sperimentale e chiede una versione più nuova del plugin LimboAI. Si resta alla 4.7.2; da rivedere quando sarà stabile.
+
+### Ombre leggere delle stanze
+- **Che cosa fa:** Le ombre di fuoco, cielo e sole ridisegnano solo ciò che possono mostrare, con la stessa immagine.
+- **Stato:** nel porto di prova. Nelle quattro stanze.
+- **Dove sta:** [plain_shadow.gd](../../src/rendering/plain_shadow.gd), [room_fire.gd](../../src/levels/narrows_porto/room_fire.gd), [lit_room.gd](../../src/levels/narrows_porto/lit_room.gd), [open_sky.gd](../../src/levels/narrows_porto/open_sky.gd).
+- **Costo:** Cloud, con Wren armata, triangoli in tutto il fotogramma: rimessa di sera da 13,8 a 6,3 milioni, casa di sera da 8,1 a 4,8, casa di giorno da 6,5 a 4,4, locanda di sera da 9,3 a 6,7, loggia di sera da 6,9 a 6,0. Millisecondi da misurare sul PC.
+- **Fonte:** adattata.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/ombre-leggere-stanze.jpg)
+- **Esito in breve:** fino alla metà dei triangoli, stessa immagine
+- **Problema:** Wren vestita e armata conta mezzo milione di triangoli e veniva ridisegnata intera in ogni ombra; il fuoco di una stanza ridisegnava tutto il porto.
+- **Come funziona:** Wren fa ombra con una copia ridotta che si vede solo nelle ombre. Il fuoco guarda solo la sagoma della stanza e chi ci sta dentro. La sua mappa ha due facce invece di sei, tranne nella locanda. Sole e cielo ridisegnano la sagoma di una stanza solo se le si è entro 10 m. Da 10 a 15 m di distanza l'ombra del fuoco smette anche di oscillare, e la luce ferma tiene quella già disegnata.
+- **Come si usa:** una lampada nuova dentro una stanza deve vedere `LitRoom.SHAPE_LAYER`; una di fuori può escluderlo.
+- **Provato e scartato:** togliere l'occlusione ambientale dentro le stanze cambia un poco i colori di Wren; due facce sole nella locanda disegnano righe sulle pareti lontane.
+
+### Muri che nascondono nel porto
+- **Che cosa fa:** Quello che sta dietro muri, tetti e rocce non viene disegnato (occlusion culling).
+- **Stato:** nel porto di prova.
+- **Dove sta:** `src/levels/narrows_porto/harbour_occluders.gd`, `narrows_porto.gd`.
+- **Costo:** sagome semplici fatte al caricamento, al massimo 40.000 triangoli in tutto, disegnate dal processore. Guadagno: 0,5-1,4 ms di scheda video vicino ai muri, nulla sulla rupe (GTX 1660 Super, 2560 × 1440, 29/12/2026, [misure](../ricerche/alleggerimento/dati/prove-acqua-sabbia-2026-12-29.md)).
+- **Fonte:** funzione di Godot; le sagome ricavate dalle forme d'ombra sono nostre.
+- **Esito in breve:** immagine identica in 16 viste ferme, 0,5-1,4 ms in meno vicino ai muri
+- **Problema:** il porto disegnava anche stanze e piante coperte dai muri.
+- **Come funziona:** le forme grigie, le forme d'ombra di case e stanze e le rocce lontane, rese semplici, fanno da schermo.
+- **Come si usa:** agisce da sola nel porto. `tools/godot/harbour_trials.tscn` la spegne per confronto.
+- **Limiti:** controllata con immagini ferme: in movimento va guardata. Nelle Pianure non dava guadagno (E-74). Non nasconde le ombre.
+
+### Ombre leggere delle piante basse
+- **Che cosa fa:** I ciuffi d'erba gettano l'ombra con la forma più semplice, e quelli lontani non ne gettano.
+- **Stato:** nel porto di prova.
+- **Dove sta:** `src/levels/narrows_porto/riva/shore_plants.gd` (`light_above`, `far_unshaded_under`), `harbour_shore.tscn`.
+- **Costo:** nessuna memoria in più. Guadagno sul PC **non misurato**.
+- **Fonte:** pratica comune (ombre con un livello di dettaglio più basso).
+- **Esito in breve:** meno triangoli d'ombra, guadagno da misurare
+- **Problema:** le piante basse portano 6-9 milioni di triangoli, e il sole li disegna più volte per le ombre.
+- **Come funziona:** sopra 1.500 triangoli il ciuffo vicino proietta il secondo livello; il terzo livello, oltre 26 m, non proietta per le piante più basse di 70 cm.
+- **Come si usa:** `lightened = false` rimette le ombre intere, per il confronto.
+- **Limiti:** le ombre dei fili vicini cambiano disegno: da guardare sulle immagini.
