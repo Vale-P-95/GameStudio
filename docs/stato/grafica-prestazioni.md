@@ -3,6 +3,15 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Porto di The Narrows, misure del 29/12** (GTX 1660 Super, porto intero, quattro viste di giorno e al tramonto; scene in parte diverse, confronto indicativo):
+
+  | Giro | QHD | Full HD |
+  | --- | --- | --- |
+  | Notte | 26-55 fps | 39-85 fps |
+  | Mattina | 28-60 fps | 41-90 fps |
+  | Pomeriggio | 33-67 fps | 48-99 fps |
+
+  Di giorno tre viste su quattro in QHD stanno intorno ai 60. Al tramonto no: la rupe è a 30,3 ms, il traguardo è 16,7 (D-086). Alleggeriti a parità di immagine pini, piante basse, sabbia, schiuma e bagnato; ombre meno morbide solo di giorno (D-092). Scartate le sagome d'ombra semplici. **Prossimo passo:** finire letture, ricerche e video, poi un nuovo piano (D-088).
 - **Superfici con volume nelle sette terre (26/12):** atlanti degli edifici con altezza vera, rupi, massi e dieci terreni rifatti ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)). Millisecondi in QHD da misurare sul PC.
 - Nuvole e sfondi lontani cotti con la luce in tutte le terre (26/12): meno conti nello shader del cielo, circa 11 MB in più per terra, 69 in meno a Eight Vales. Millisecondi in QHD da misurare sul PC.
 - Acqua di tutte le terre rifatta nell'aspetto (26/12): rive ferme e bagnate, fondali visibili, riflessi veri ([scheda](../TECNICHE.md#riva-ferma-e-acqua-limpida)). Costo in QHD da misurare. Dopo viene il movimento: onde nelle altre terre, scie, spruzzi, nuoto di Wren.

@@ -1,6 +1,17 @@
 # Decisioni aperte per Valerio
 
-21 dicembre 2026 · Raccolte dai documenti della notte, in ordine di urgenza (le prime bloccano più lavoro). Ognuna: opzioni, consiglio, cosa sblocca, dove leggere. Quando ne decidi una, scrivi "D-0NN" in `DECISIONS.md` e togli la riga da qui.
+21 dicembre 2026, aggiornate il 29 dicembre · Raccolte dai documenti della notte, in ordine di urgenza (le prime bloccano più lavoro). Ognuna: opzioni, consiglio, cosa sblocca, dove leggere. Quando ne decidi una, scrivi "D-0NN" in `DECISIONS.md` e togli la riga da qui.
+
+---
+
+## 0. The Narrows, le uniche che servono adesso (29/12/2026)
+
+- **Tavole di orti, corderia e vedetta:** manca il parere sul riquadro in alto a destra della prima tavola e su tutta la seconda. Gli orti sono approvati.
+- **Protezioni dei tetti** (PR 944): parere atteso.
+- **Piano generale:** approvazione finale, che sblocca la PR 887, e conferma che le altre terre restano ferme.
+- **Tramonto:** la rupe costa ancora 30,3 ms in QHD contro 16,7. Il prossimo piano di ottimizzazioni arriva dopo letture, ricerche e video (D-088).
+
+Le voci da 1 a 11 riguardano trama, creature, altre terre e Steam, tutte in pausa dal 27/12: possono aspettare.
 
 ---
 
@@ -13,7 +24,7 @@
 
 ## 2. Quanto fare con Higgsfield (scope e crediti)
 
-- **Opzioni:** **A** solo la demo (11 creature, circa 360 crediti) · **B** circa 50 creature di ruolo in 3D e le altre come pagine illustrate (circa 1.490) · **C** tutte le 104 in 3D (circa 3.140). Saldo ora: 279,5.
+- **Opzioni:** **A** solo la demo (11 creature, circa 360 crediti) · **B** circa 50 creature di ruolo in 3D e le altre come pagine illustrate (circa 1.490) · **C** tutte le 104 in 3D (circa 3.140). Saldo il 21/12: 279,5; il 29/12: 270,92. Creature ferme dal 27/12.
 - **Consiglio:** **B**, partendo da A. Se serve ridurre, tagliare B, non A.
 - **Sblocca:** tutte le creature oltre lo slice. Senza crediti il lavoro sulle terre si ferma dopo circa 10 creature.
 - **Leggi:** [roadmap-produzione.md](roadmap-produzione.md) §5.
