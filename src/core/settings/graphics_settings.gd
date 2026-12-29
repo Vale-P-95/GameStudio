@@ -25,6 +25,8 @@ const UPSCALERS: Array[Viewport.Scaling3DMode] = [
 	Viewport.SCALING_3D_MODE_FSR,
 	Viewport.SCALING_3D_MODE_FSR2,
 ]
+## Raised when the picture the game starts with changes: who never chose another gets the new one.
+const START := 1
 const KEYS: Array[StringName] = [
 	&"fullscreen",
 	&"window_size",
@@ -42,14 +44,15 @@ var fullscreen := false
 ## Index in SIZES.
 var window_size := 0
 var quality := Quality.HIGH
-## Index in SCALES: the share of the screen the 3D picture is drawn at.
-var render_scale := 0
-## Index in MSAA.
+## Index in SCALES: the share of the screen the 3D picture is drawn at. It starts at 67% rebuilt by
+## FSR 2.2 (Valerio, 29/12/2026).
+var render_scale := 3
+## Index in MSAA. Not used while FSR 2.2 rebuilds the picture: it smooths the edges by itself.
 var antialiasing := 1
 var vsync := true
 ## Index in FPS_LIMITS.
 var max_fps := 0
-var upscaler := Upscaler.SHARP
+var upscaler := Upscaler.TEMPORAL
 ## The game picks quality and 3D resolution for this computer (AutoGraphics). `quality` and
 ## `render_scale` keep the player's own choice for when it is switched off.
 var auto := false
@@ -70,6 +73,7 @@ func save() -> void:
 	config.load(_path)
 	for key in KEYS:
 		config.set_value(SECTION, key, get(key))
+	config.set_value(SECTION, "start", START)
 	config.save(_path)
 
 
@@ -78,8 +82,15 @@ func load_saved() -> void:
 	var config := ConfigFile.new()
 	if config.load(_path) != OK:
 		return
+	var first_scale := render_scale
+	var first_upscaler := upscaler
 	for key in KEYS:
 		set(key, config.get_value(SECTION, key, get(key)))
+	if int(config.get_value(SECTION, "start", 0)) < START:
+		# What the game started with before: nobody chose it.
+		if render_scale == 0 and upscaler == Upscaler.SHARP:
+			render_scale = first_scale
+			upscaler = first_upscaler
 	window_size = clampi(window_size, 0, SIZES.size() - 1)
 	quality = clampi(quality, Quality.LOW, Quality.HIGH) as Quality
 	render_scale = clampi(render_scale, 0, SCALES.size() - 1)
@@ -142,6 +153,11 @@ func effective_scale() -> float:
 	return SCALES[render_scale]
 
 
+## The smoothing of the edges on screen: none under FSR 2.2, which does it over time.
+func effective_antialiasing() -> Viewport.MSAA:
+	return Viewport.MSAA_DISABLED if upscaler == Upscaler.TEMPORAL else MSAA[antialiasing]
+
+
 ## Hands the two choices back to the player, starting from what is on screen.
 func stop_automatic() -> void:
 	if not auto:
@@ -168,7 +184,7 @@ func _apply_quality(viewport: Viewport, land: Node) -> void:
 		land.call("apply_quality", effective_quality() != Quality.LOW)
 	SteadySun.map_side = shadow_map_size(land)
 	RenderingServer.directional_shadow_atlas_set_size(SteadySun.map_side, true)
-	viewport.msaa_3d = MSAA[antialiasing]
+	viewport.msaa_3d = effective_antialiasing()
 
 
 func _apply_scale(viewport: Viewport) -> void:

@@ -9,6 +9,7 @@ signal closed
 const TABS: Dictionary[StringName, String] = {
 	&"game": "UI.OPTIONS.GAME",
 	&"video": "UI.OPTIONS.VIDEO",
+	&"performance": "UI.OPTIONS.PERFORMANCE",
 	&"audio": "UI.OPTIONS.AUDIO",
 	&"controls": "UI.OPTIONS.CONTROLS",
 	&"access": "UI.OPTIONS.ACCESS",
@@ -68,6 +69,10 @@ static func _make(id: StringName) -> CanvasLayer:
 	match id:
 		&"video":
 			return GraphicsScreen.new()
+		&"performance":
+			var screen_of_weight := GraphicsScreen.new()
+			screen_of_weight.page = id
+			return screen_of_weight
 		&"audio":
 			return AudioScreen.new()
 		&"controls":
