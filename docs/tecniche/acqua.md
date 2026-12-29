@@ -92,7 +92,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** Le onde sanno dov'è la riva: girano verso la spiaggia, si alzano, si rompono e bagnano la sabbia.
 - **Stato:** nel porto di prova. Nel porto grigio di Narrows (PR 889). Le terre del gioco non cambiano.
 - **Dove sta:** `src/levels/narrows_porto/harbour_sea.gd`, `assets/art/shaders/harbour_sea.gdshader`, `assets/art/shaders/harbour_waves.gdshaderinc`, `tools/blender/narrows_porto/mare.py`; prove `tests/unit/levels/test_harbour_light_and_sea.gd`. PR 889.
-- **Costo:** Mappa 256 x 256 da 512 KB. L'acqua nuova intera, bagnato compreso, costa da 2,2 a 6,5 ms più di quella di prima; i riflessi da soli fino a 3,6 ms ([misure](../ricerche/alleggerimento/misure-2026-12-29/prove_acqua_sabbia.md), GTX 1660 Super, 2560 × 1440, 29/12/2026).
+- **Costo:** Mappa 256 x 256 da 512 KB. L'acqua nuova intera, bagnato compreso, costa da 2,2 a 6,5 ms più di quella di prima; i riflessi da soli fino a 3,6 ms ([misure](../ricerche/alleggerimento/dati/prove-acqua-sabbia-2026-12-29.md), GTX 1660 Super, 2560 × 1440, 29/12/2026).
 - **Fonte:** inventata qui, da fisica nota (equazione dell'iconale, conservazione dell'energia, rottura sul basso fondale). Fonti in `docs/ricerche/acqua-cielo-meteo/`.
 - **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/luce-e-mare-2026-12-27.jpg)
 - **Esito in breve:** onde, schiuma e sabbia bagnata coerenti senza simulazioni; costo misurato
@@ -123,7 +123,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** Sabbia, muri e pali restano bagnati dove è arrivata l'ultima onda e poi si asciugano.
 - **Stato:** nel porto di prova. Nel porto grigio di Narrows e nelle vasche.
 - **Dove sta:** `assets/art/shaders/harbour_shore.gdshaderinc`, `assets/art/shaders/harbour_wet_coat.gdshader`, `src/levels/narrows_porto/greybox.gdshader`. PR 897.
-- **Costo:** Nessuna memoria in più. Da 1,8 a 5,9 ms secondo la vista: è la parte più cara dell'acqua nuova, da alleggerire a parità di immagine ([misure](../ricerche/alleggerimento/misure-2026-12-29/prove_acqua_sabbia.md), GTX 1660 Super, 2560 × 1440, 29/12/2026).
+- **Costo:** Nessuna memoria in più. Da 1,8 a 5,9 ms secondo la vista: è la parte più cara dell'acqua nuova, da alleggerire a parità di immagine ([misure](../ricerche/alleggerimento/dati/prove-acqua-sabbia-2026-12-29.md), GTX 1660 Super, 2560 × 1440, 29/12/2026).
 - **Fonte:** inventata qui, dall'idea di Valerio del bagnasciuga (28/12/2026).
 - **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/riva-bagnata-2026-12-28.jpg)
 - **Esito in breve:** sabbia, muri e pali si bagnano e si asciugano con l'onda vera, senza mappe da aggiornare; costo misurato

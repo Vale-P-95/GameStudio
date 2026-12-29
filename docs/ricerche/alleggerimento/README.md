@@ -121,4 +121,4 @@ Fonti:
 
 ## Misure sul PC del 29/12/2026
 
-Tabelle nella cartella [misure-2026-12-29](misure-2026-12-29/), prese sul PC di Valerio (GTX 1660 Super): `porto_qhd_risparmi.md` (peso di ogni voce), `stanze_fullhd_wren_meteo.md` (stanze, Full HD, Wren, meteo), `prove_acqua_sabbia.md` (filtro delle ombre, occlusion culling, acqua e sabbia prima e dopo).
+Tabelle in [dati](dati/), prese sulla GTX 1660 Super: porto voce per voce, stanze con Full HD e Wren, [prove di alleggerimento, acqua e sabbia](dati/prove-acqua-sabbia-2026-12-29.md). La lettura d'insieme è nella [classifica dei costi](classifica-costi-porto.md).

@@ -73,7 +73,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** Sabbia asciutta, compatta, increspata, con conchiglie e smossa, con le orme di uno stivale che l'onda cancella.
 - **Stato:** nel porto di prova. Materiali e scena di prova in questa cartella di strumenti; il montaggio nel porto è sul ramo del porto.
 - **Dove sta:** `tools/art/material_maker/sand_surfaces.py`, `sand_beach/`; nel porto `sabbia.gdshader` e `harbour_sand.gd`.
-- **Costo:** 54 MB di memoria video in più. Da 1,0 a 4,0 ms in più secondo la vista, 4,1-5,5 con Wren in acqua ([misure](../ricerche/alleggerimento/misure-2026-12-29/prove_acqua_sabbia.md), GTX 1660 Super, 2560 × 1440, 29/12/2026).
+- **Costo:** 54 MB di memoria video in più. Da 1,0 a 4,0 ms in più secondo la vista, 4,1-5,5 con Wren in acqua ([misure](../ricerche/alleggerimento/dati/prove-acqua-sabbia-2026-12-29.md), GTX 1660 Super, 2560 × 1440, 29/12/2026).
 - **Fonte:** adattata. Scansioni CC0 per grana e colore.
 - **Problema:** la sabbia del porto era piatta e uguale ovunque.
 - **Come funziona:** cinque superfici da 1,9 m; increspature e calpestio da un nodo shader di Material Maker; conchiglie e sassolini disegnati in Python. Nel porto lo stato è scelto da quota sul mare e bagnato di `shore_at`; le orme sono mappe di altezza che agiscono solo su normale e colore, quindi geometria e collisioni non si muovono.
