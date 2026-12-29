@@ -348,7 +348,7 @@ voci:
     pr: []
     prove: []
     note: >-
-      Il 28/12/2026 Valerio approva metodo e programma: movimenti catturati con licenza adatta, rifiniti a mano in Blender, passaggi e piedi curati in Godot. Prima tavola e correzioni dello scheletro (98 ossa), poi la sola camminata; una clip di riferimento per il colpo pesante, 35 crediti. Camminata vista da Valerio: ginocchia un po' più distese, mani e dita da rifare, scalini da sistemare. Le sei animazioni si fanno tutte con lo stesso metodo e si giudicano in Godot; la clip da 35 crediti è sospesa. I filmati sul PC si fanno una volta sola, con la versione definitiva di viso e corpo. Viste le sei mosse, Valerio le tiene come base e sceglie leggero B e pesante A; accetta poi corsa, salto, camminata e capriola come base, con correzioni a capriola e busto nella corsa. Il 29/12/2026 vede il video girato sul PC: camminata da tenere, via lo sfarfallio dell'ombra dei capelli; corsa con i gomiti troppo indietro; salto buono come base, ne servono altri due; colpo leggero tenuto per ora; colpo pesante da rifare, da riferimenti di scherma storica e con le pose chiave approvate prima di animare. La clip da 35 crediti resta solo di riserva. Nello stesso giorno approva corsa corretta, pose e animazione del colpo pesante come base, discesa dall'alto, salto lungo alla seconda versione, Wren fermo, collo e, per il momento, le mani. Pose dello scavalco bocciate due volte per le gambe innaturali: prima lo studio delle gambe e video veri accanto, poi tavola e video lento, infine l'animazione. Seguono appiglio e arrampicata insieme, poi scala a pioli. I colpi personalizzati vengono dopo tutte le animazioni di base e la mappa completa.
+      Il 28/12/2026 Valerio approva metodo e programma: movimenti catturati con licenza adatta, rifiniti a mano in Blender, passaggi e piedi curati in Godot. Prima tavola e correzioni dello scheletro (98 ossa), poi la sola camminata; una clip di riferimento per il colpo pesante, 35 crediti. Camminata vista da Valerio: ginocchia un po' più distese, mani e dita da rifare, scalini da sistemare. Le sei animazioni si fanno tutte con lo stesso metodo e si giudicano in Godot; la clip da 35 crediti è sospesa. I filmati sul PC si fanno una volta sola, con la versione definitiva di viso e corpo. Viste le sei mosse, Valerio le tiene come base e sceglie leggero B e pesante A; accetta poi corsa, salto, camminata e capriola come base, con correzioni a capriola e busto nella corsa. Il 29/12/2026 vede il video girato sul PC: camminata da tenere, via lo sfarfallio dell'ombra dei capelli; corsa con i gomiti troppo indietro; salto buono come base, ne servono altri due; colpo leggero tenuto per ora; colpo pesante da rifare, da riferimenti di scherma storica e con le pose chiave approvate prima di animare. La clip da 35 crediti resta solo di riserva. Nello stesso giorno approva corsa corretta, pose e animazione del colpo pesante come base, discesa dall'alto, salto lungo alla seconda versione, Wren fermo, collo e, per il momento, le mani. Pose dello scavalco bocciate due volte per le gambe innaturali: prima lo studio delle gambe e video veri accanto, poi tavola e video lento, infine l'animazione. Alla terza versione, fatta su riprese vere, le pose sono approvate: si corregge solo il ginocchio destro della quarta, poi si anima. Seguono appiglio e arrampicata insieme, poi scala a pioli. I colpi personalizzati vengono dopo tutte le animazioni di base e la mappa completa.
 
   - id: R-016
     titolo: Tracciare richieste, lavoro fatto e lavoro in corso
@@ -791,6 +791,48 @@ voci:
     prove: []
     note: >-
       Decisione D-088. La regola e il registro delle misure li scrive il lavoro sull'alleggerimento.
+
+  - id: R-035
+    titolo: Una sessione per compito, poi si riparte dai documenti
+    origine: Valerio
+    data: '2026-12-29'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi
+    richiesta: >-
+      fanno il loro task e basta, poi la chiudiamo e apriamo una nuova sessione, cosi ha una cronologia vuota e gli diamo in pasto solo i documenti di progetto e qualche istruzione specifica, corretto? Se è cosi, approvo tutto e impsotiamo queste regole trra quelle di progetto, poi aggiorna tutti i documenti di progetto
+    fatto_quando:
+      - Ogni lavoro ha una nota di ripresa di una pagina
+      - Una sessione nuova riparte dai documenti senza rileggere la conversazione
+    stato: in_corso
+    corsia: Regia, registro e misure
+    fasi:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+    pr: []
+    prove: []
+    note: >-
+      Decisione D-093. Il documento di stato è diviso in una parte breve da leggere sempre e una da consultare; modello delle note pronto.
+
+  - id: R-036
+    titolo: Video veri di riferimento per ogni animazione
+    origine: Valerio
+    data: '2026-12-29'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi
+    richiesta: >-
+      Molto meglio usando i video di riferimento, imponiamolo come regola generale per quando generiamo le animazioni.
+    fatto_quando:
+      - Ogni animazione nuova ha accanto un video vero dello stesso movimento
+    stato: in_corso
+    corsia: 'Wren: animazioni e arma'
+    fasi:
+      - 3
+      - 4
+    pr: []
+    prove: []
+    note: >-
+      Decisione D-094. Primo caso: lo scavalco.
 
   - id: O-01
     titolo: Budget di millisecondi e memoria per corsia
