@@ -213,6 +213,38 @@ class Albero:
             pesi += peso
         return somma / pesi
 
+    def rametti(self, lato, centro):
+        """I rametti che rompono il bordo: nascono sulla pelle delle nuvole, solo dove fuori c'e' aria, e puntano ognuno altrove."""
+        r, P, N = self.r, [], []
+        for c, R in self.nuvole:
+            m = int(4 * math.pi * R.prod() ** (2 / 3) / (lato * 0.40) ** 2)
+            d = norma(r.normal(0, 1, (m, 3)))
+            p, n = c + d * R * r.uniform(0.90, 1.08, (m, 1)), norma(d / R)
+            aria = self.dentro(p + n * 0.22, 0.98) > 1
+            aria &= (n[:, 2] > -0.35) | (r.random(m) < 0.4)
+            P.append(p[aria]); N.append(n[aria])
+        P, N = np.vstack(P), np.vstack(N)
+        verso = norma(norma(N * [1, 1, 0.75]) + r.normal(0, 0.34, P.shape) + SU * 0.22)
+        fuori = norma(P - centro + SU * 0.6)
+        m = len(P)
+        return {"p": P, "v": verso, "n": norma(fuori * 0.6 + verso * 0.30 + r.normal(0, 0.20, P.shape)), "luce": self.luce(P, N),
+                "largo": norma(np.cross(verso, r.normal(0, 1, P.shape))), "s": lato * r.uniform(0.48, 0.74, m), "ordine": r.permutation(m) / m,
+                "tono": r.uniform(0.90, 1.14, m), "eta": r.random(m) if self.nome == "gomena" else r.uniform(0, 0.07, m)}
+
+    def stendi(self, q, quota, cresce):
+        """Un rametto e' un rettangolo piegato in punta: piede, gomito e cima, quattro triangoli."""
+        s = q["ordine"] < quota
+        p, v, l, n, g = q["p"][s], q["v"][s], q["largo"][s], q["n"][s], (q["s"][s] * cresce)[:, None]
+        m, x, y, t = len(p), *PEZZI["ciuffo_" + self.nome]
+        giu = norma(np.cross(v, l)) * g * 0.14
+        file = [p + v * g * h - giu * h * h + l * g * k for h in (-0.10, 0.45, 0.90) for k in (-0.5, 0.5)]
+        a = np.tile([[(x + 1 + (t - 2) * u) / LARGO, 1 - (y + 1 + (t - 2) * w) / ALTO] for w in (1, 0.45, 0) for u in (0, 1)], (m, 1))
+        nm = np.stack([norma(n + l * k * 0.35) for _ in range(3) for k in (-1, 1)], 1).reshape(-1, 3)
+        alto = np.clip(p[:, 2] / q["p"][:, 2].max(), 0, 1)
+        c = np.stack([np.c_[q["tono"][s] * 0.5, np.minimum(0.25 + 0.6 * alto + h, 1), q["eta"][s], q["luce"][s] * z] for h, z in ((0, 0.75), (0.03, 0.95), (0.08, 1.0)) for _ in range(2)], 1)
+        f = np.array([[0, 1, 3], [0, 3, 2], [2, 3, 5], [2, 5, 4]])
+        return np.stack(file, 1).reshape(-1, 3), nm, c.reshape(-1, 4), a, (np.arange(m)[:, None, None] * 6 + f).reshape(-1, 3)
+
     def carte(self, lato, copre, interne, tasselli, lontano, comba=0.0):
         """`lato` della carta in metri, `copre` strati di foglie sulla pelle di ogni nuvola."""
         r, P, N, S, quale, ordine, piedi = self.r, [], [], [], [], [], []
@@ -226,7 +258,7 @@ class Albero:
             # la pelle della nuvola e' mossa, e quattro fronde su dieci stanno in piedi: il contorno e' fatto di foglie, non e' una palla
             mossa = 1 + 0.13 * np.sin(d @ r.normal(0, 3.4, 3) + r.uniform(0, 6)) + 0.09 * np.sin(d @ r.normal(0, 6, 3))
             in_piedi = r.random(m) < 0.45
-            p = c + d * R * (mossa * np.where(in_piedi, r.uniform(0.90, 1.0, m), r.uniform(0.80, 1.0, m)))[:, None]
+            p = c + d * R * (mossa * np.where(in_piedi, r.uniform(0.80, 0.94, m), r.uniform(0.76, 0.96, m)))[:, None]
             n = norma(d / R)
             altre = [q for q in self.nuvole if q[0] is not c]
             sepolto = np.zeros(m, bool)
@@ -250,6 +282,9 @@ class Albero:
         eta = soffio if self.nome == "gomena" else r.uniform(0, 0.07, len(P))
         alto = P[:, 2] / P[:, 2].max()
         gira, tess = r.uniform(0, 6.28, len(P)), r.random(len(P))
+        # la luce segue la chioma intera e ogni fronda pende a modo suo: se seguisse la nuvola, ogni nuvola sembrerebbe una palla
+        storta = r.normal(0, 0.20, P.shape)
+        rametti = self.rametti(lato, centro)
         self.liv = []
         for k, (quota, cresce, lati) in enumerate(((1.0, 1.0, 9), (0.50, 1.36, 7), (0.15, 2.30, 6))):
             vv, nn, cc, uv, ff, base = [], [], [], [], [], 0
@@ -270,7 +305,7 @@ class Albero:
                 vv.append(np.vstack([P[i] + w * 0.10 * m, orlo]))
                 piano = norma(ca[:, None] * A + sa[:, None] * B)
                 cielo = w * (0.0 if piedi[i] else 0.16)
-                nm = norma(np.vstack([cielo + N[i] * 0.34 + fuori[i] * 0.55, cielo + N[i] * 0.34 + fuori[i] * 0.55 + piano * 0.22]))
+                nm = norma(np.vstack([cielo + N[i] * 0.18 + fuori[i] * 0.60 + storta[i], cielo + N[i] * 0.18 + fuori[i] * 0.60 + storta[i] + piano * 0.30]))
                 nn.append(nm)
                 # le righe dell'immagine scendono: la v del foglio e' gia' quella di Blender, capovolta
                 uv.append(np.c_[(x + l / 2 + np.r_[0, ca] * l / 2) / LARGO, 1 - (y + l / 2 - np.r_[0, sa] * l / 2) / ALTO])
@@ -279,6 +314,8 @@ class Albero:
                 g = np.arange(lati)
                 ff.append(np.c_[np.zeros(lati, int), g + 1, (g + 1) % lati + 1] + base)
                 base += lati + 1
+            for q, z in zip((vv, nn, cc, uv, ff), self.stendi(rametti, (1.0, 0.60, 0.22)[k], (1.0, 1.25, 1.9)[k])):
+                q.append(z + base if q is ff else z)
             self.liv.append([np.vstack(q) for q in (vv, nn, cc, uv, ff)])
 
 

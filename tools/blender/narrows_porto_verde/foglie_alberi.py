@@ -18,6 +18,8 @@ PEZZI = {  # x, y, lato in pixel; ogni mazzetto e' centrato, il gambo e' dietro
     "corbezzolo_a": (0, 0, T), "corbezzolo_b": (T, 0, T), "leccio_a": (2 * T, 0, T), "leccio_b": (3 * T, 0, T),
     "gomena_a": (0, T, T), "gomena_b": (T, T, T), "frutti": (3 * T, T, T),
     "corbezzolo_l": (2 * T, T, T // 2), "leccio_l": (2 * T + T // 2, T, T // 2), "gomena_l": (2 * T, T + T // 2, T // 2),
+    "ciuffo_corbezzolo": (2 * T + T // 2, T + T // 2, T // 4), "ciuffo_leccio": (2 * T + 3 * T // 4, T + T // 2, T // 4),
+    "ciuffo_gomena": (2 * T + T // 2, T + 3 * T // 4, T // 4),  # rametti con il piede in basso al centro
 }
 L = 512  # lato del disegno di una foglia: picciolo in alto al centro, punta in basso
 
@@ -173,6 +175,20 @@ def fronda(lato, r, fai, rose, foglie_rosa, lunga, stelo, giovani=0.0, frutti=0)
     return M
 
 
+def ciuffo(lato, r, fai, lunga, stelo):
+    """Un rametto solo, visto di lato: foglie staccate lungo il gambo e una rosetta aperta in cima, con il cielo in mezzo."""
+    M, foglie = Mazzetto(lato), [fai(r) for _ in range(5)]
+    piede, cima = np.array([lato * 0.5, lato * 0.99]), np.array([lato * 0.53, lato * 0.47])
+    M.stelo(piede, cima, lato * 0.008, stelo * 0.7, 1)
+    for i, u in enumerate((0.22, 0.38, 0.52, 0.66, 0.80)):
+        p, lato_f = piede + (cima - piede) * u, 1 if i % 2 else -1
+        M.posa(foglie[i], p, -np.pi / 2 + lato_f * r.uniform(0.75, 1.10), lunga * lato * r.uniform(0.85, 1.05), r.uniform(0.75, 1.0), 0.72 + 0.06 * i, 5 + 5 * i)
+    for i, v in enumerate((-1.75, 1.75, -1.0, 1.0, -0.38, 0.42)):
+        l = min(lunga * lato * r.uniform(0.9, 1.08), lato * 0.44)
+        M.posa(foglie[i % 5], cima, -np.pi / 2 + v + r.normal(0, 0.08), l, r.uniform(0.75, 1.0), 0.88 + 0.05 * i, 34 + 5 * i)
+    return M
+
+
 def salva(pezzi, dove):
     c, a = np.zeros((ALTO, LARGO, 3), np.float32), np.zeros((ALTO, LARGO), np.float32)
     n = np.zeros((ALTO, LARGO, 4), np.float32)
@@ -258,15 +274,17 @@ def corteccia(da, dove, nome, scuro, chiaro, forza, licheni, calma=0.0, vero=1.0
 def mazzetti(nome):
     """Un mazzetto per nome: ognuno ha il suo seme, cosi' si rifanno da soli e insieme."""
     cv2.setNumThreads(1)
-    r = np.random.default_rng([29, sorted(PEZZI).index(nome)])
+    r = np.random.default_rng([29, sorted(PEZZI, key=lambda p: (p.startswith("ciuffo"), p)).index(nome)])
     legno, rosso, chiaro = lin("#5A4632"), lin("#7A4030"), lin("#A79B82")
     corb = lambda r: ovale(r, r.uniform(0.34, 0.40), 0.56, lin("#546E2C") * r.uniform(0.85, 1.15), lin("#7E8C45"), lin("#A9A868"), 11, 0.06, 0.15, 0.80, 0.16)
     leccio = lambda r: ovale(r, r.uniform(0.44, 0.52), 0.54, lin("#424E28") * r.uniform(0.85, 1.15), lin("#6E8146"), lin("#8C9A5C"), 9, 0.055, 0.16, 0.58)
     gomena = lambda r: ovale(r, r.uniform(0.54, 0.62), 0.62, lin("#8FA08A") * r.uniform(0.92, 1.08), lin("#B9C2A6"), lin("#D3D3B4"), 8, 0.02, 0.10, 0.60)
-    specie = nome.split("_")[0]
+    specie = nome.removeprefix("ciuffo_").split("_")[0]
     if nome == "frutti":
         return nome, fronda(T, r, corb, 12, 9, 0.31, rosso, 0.25, 8)
     fai, stelo, quante, lunga, giovani = {"corbezzolo": (corb, rosso, 9, 0.31, 0.35), "leccio": (leccio, legno, 9, 0.27, 0.45), "gomena": (gomena, chiaro, 7, 0.46, 0.0)}[specie]
+    if nome.startswith("ciuffo"):
+        return nome, ciuffo(T // 4, r, fai, {"corbezzolo": 0.42, "leccio": 0.37, "gomena": 0.45}[specie], stelo)
     if nome.endswith("_l"):  # da lontano: meno foglie, piu' grandi
         return nome, fronda(T // 2, r, fai, 5 if specie == "gomena" else 9, quante - 1, lunga * 1.25, None, giovani)
     return nome, fronda(T, r, fai, {"corbezzolo": 12, "leccio": 15, "gomena": 7}[specie], quante, lunga, stelo, giovani)
