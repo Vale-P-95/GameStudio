@@ -330,7 +330,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 26 | 12 | 4 |
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
-| [Edifici e oggetti](#edifici-e-oggetti) | 16 | 5 | 11 |
+| [Edifici e oggetti](#edifici-e-oggetti) | 18 | 5 | 13 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
 | [Suono e musica](#suono-e-musica) | 7 | 3 |  |
 | [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 22 |  |  |
@@ -663,6 +663,8 @@ Schede complete: [tecniche/edifici.md](tecniche/edifici.md)
 | <a id="protezioni-che-si-vedono-al-posto-delle-barriere-invisibili"></a>[Protezioni che si vedono al posto delle barriere invisibili](tecniche/edifici.md#protezioni-che-si-vedono-al-posto-delle-barriere-invisibili) | nel porto di prova | Reti ad asciugare, vele, graticci, sbarre e una siepe dove Wren non può passare, così il limite ha una ragione che si legge. |
 | <a id="orti-a-secco-dentro-il-porto-con-terreno-e-piante-propri"></a>[Orti a secco dentro il porto, con terreno e piante propri](tecniche/edifici.md#orti-a-secco-dentro-il-porto-con-terreno-e-piante-propri) | nel porto di prova | Muretti a secco, aiuole coltivate, rastrelliere di stoccafisso, vasca con sorgente e canaletta, muro della strada con gli appigli per arrampicarsi. |
 | <a id="corderia-e-vedetta-pietrame-tagliato-attorno-alle-aperture-legno-di-barca-sacchi-di-tela"></a>[Corderia e vedetta: pietrame tagliato attorno alle aperture, legno di barca, sacchi di tela](tecniche/edifici.md#corderia-e-vedetta-pietrame-tagliato-attorno-alle-aperture-legno-di-barca-sacchi-di-tela) | nel porto di prova | Lo strumento che torce le funi con lo spiazzo dei sacchi dietro la veleria, e la capanna di guardia sul ciglio con gradini, tetto praticabile, corno d'allarme e sperone di roccia. |
+| <a id="discesa-agli-scogli-e-scaletta-del-montacarichi-gradini-di-tre-pietre-rupe-a-terrazze-botola-che-si-apre-da-sotto"></a>[Discesa agli scogli e scaletta del montacarichi: gradini di tre pietre, rupe a terrazze, botola che si apre da sotto](tecniche/edifici.md#discesa-agli-scogli-e-scaletta-del-montacarichi-gradini-di-tre-pietre-rupe-a-terrazze-botola-che-si-apre-da-sotto) | nel porto di prova | Le tre rampe che dal ciglio della vedetta scendono alla secca, e le tre scale a pioli dietro il montacarichi, dalla cantina al cortile della locanda. |
+| <a id="sacco-che-dondola-doppio-pendolo-smorzato-senza-corpo-solido"></a>[Sacco che dondola: doppio pendolo smorzato, senza corpo solido](tecniche/edifici.md#sacco-che-dondola-doppio-pendolo-smorzato-senza-corpo-solido) | nel porto di prova | I due sacchi della corderia si piegano al collo e oscillano quando Wren li colpisce o ci passa contro. |
 
 ### Modelli, Blender e tavole
 
