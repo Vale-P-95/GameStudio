@@ -17,6 +17,8 @@ const NO_SHADOW: Array[String] = ["alghe_l", "prato_", "spiaggia"]
 @export var gives_ground_to: PackedStringArray = []
 ## Meshes of the model to walk on.
 @export var grounds: PackedStringArray = []
+## Meshes of the model left out, because where they stand another ground takes their place.
+@export var leaves: PackedStringArray = []
 ## Rocks that stop her, taken at their middle level of detail.
 @export var solid_rocks: Array[ShorePlants] = []
 ## Trunks that stop her, and how thick they are for each metre of `scale` (m).
@@ -32,6 +34,10 @@ const NO_SHADOW: Array[String] = ["alghe_l", "prato_", "spiaggia"]
 func _ready() -> void:
 	var built := model.instantiate()
 	add_child(built)
+	for title in leaves:
+		var left_out := built.find_child(title, true, false)
+		if left_out != null:
+			left_out.free()
 	var body := StaticBody3D.new()
 	body.name = "Solids"
 	body.collision_mask = 0
@@ -51,7 +57,7 @@ func _ready() -> void:
 				_add_solid(body, _faces_at(mesh, place), Transform3D.IDENTITY)
 	if trees != null:
 		for place in trees.planting.places:
-			if can_be_reached(place.origin, reach):
+			if can_be_reached(place.origin, reach) and not trees.is_cleared(place.origin):
 				var trunk := CylinderShape3D.new()
 				trunk.radius = trunk_radius * place.basis.get_scale().x
 				trunk.height = trunk_height

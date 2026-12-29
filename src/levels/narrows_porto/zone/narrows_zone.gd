@@ -16,6 +16,8 @@ const LANTERN_REACH := 11.0
 ## In the shaft of the hoist the rock keeps the camera near her: a wide view, from higher up, with
 ## her and the sling at the side of the picture.
 @export var ride_view: CameraView
+## Walls to climb whose holds are in a finished model: not painted any more, just as solid.
+@export var finished_walls: PackedStringArray = []
 
 var carriers: Array[ZoneCarrier] = []
 var gates: Array[ZoneGate] = []
@@ -110,13 +112,15 @@ func _mark_wall(spec: Dictionary) -> void:
 	var shape := CollisionShape3D.new()
 	shape.shape = box
 	wall.add_child(shape)
+	add_child(wall)
+	if finished_walls.has(spec["nome"]):
+		return
 	var drawn_box := BoxMesh.new()
 	drawn_box.size = bounds.size
 	drawn_box.material = _surface("appiglio")
 	var drawn := MeshInstance3D.new()
 	drawn.mesh = drawn_box
 	wall.add_child(drawn)
-	add_child(wall)
 
 
 ## One that hangs from a hatch comes down when that is opened.

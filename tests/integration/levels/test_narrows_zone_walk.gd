@@ -4,6 +4,9 @@ extends GdUnitTestSuite
 ## the slide that opens from the quarry only.
 
 const LEVEL := preload("res://src/levels/narrows_porto/zone/narrows_zone.tscn")
+## Among the beds, and on the meadow outside the plot.
+const GARDEN := Vector3(38.0, 19.0, -33.0)
+const MEADOW := Vector3(53.5, 19.0, -30.0)
 const PLAYER := preload("res://src/gameplay/player/player.tscn")
 const HARBOUR := "res://src/levels/narrows_porto/data/porto_grigio.json"
 const REACHED := 0.35
@@ -513,7 +516,7 @@ func test_the_finished_pieces_take_their_place() -> void:
 		names[piece["nome"]] = true
 	for ladder: Dictionary in _level.data["scale_a_pioli"]:
 		names[ladder.get("nome", "")] = true
-	for path: NodePath in [^"Cengia", ^"ScaleAlte", ^"Protezioni"]:
+	for path: NodePath in [^"Cengia", ^"ScaleAlte", ^"Protezioni", ^"Orti"]:
 		var corner: FinishedCorner = _level.get_node(path)
 		for title in corner.replaces:
 			assert_bool(names.has(title)).override_failure_message(title).is_true()
@@ -526,10 +529,47 @@ func test_the_finished_pieces_take_their_place() -> void:
 		for drawn: MeshInstance3D in corner.find_children("*", "MeshInstance3D", true, false):
 			if not drawn.name.begins_with(FinishedCorner.SHADOW):
 				assert_object(drawn.get_surface_override_material(0)).is_not_null()
-	for hedge: String in ["CengiaPiante", "ProtezioniPiante"]:
+	for hedge: String in ["CengiaPiante", "ProtezioniPiante", "Ortaggi", "OrtiErba"]:
 		assert_object(_level.get_node_or_null(hedge)).override_failure_message(hedge).is_not_null()
 	var shore: FinishedCorner = _level.get_node("Riva")
 	assert_array(shore.leaves).is_not_empty()
 	for title in shore.leaves:
 		assert_object(shore.find_child(title, true, false)).is_null()
 		assert_object(shore.find_child(FinishedCorner.FAR + title, true, false)).is_null()
+
+
+## On the plateau the gardens have their own soil: the meadow, its bushes and its pines give way,
+## and the holds of the wall to climb are the finished stones.
+func test_the_gardens_have_the_plateau_to_themselves() -> void:
+	var shore: HarbourShore = _level.get_node("HarbourShore")
+	for title in shore.leaves:
+		assert_object(shore.find_child(title, true, false)).is_null()
+	for growing: String in ["Plants", "Pines"]:
+		var plants: ShorePlants = shore.get_node(growing)
+		assert_bool(plants.is_cleared(GARDEN)).is_true()
+		assert_bool(plants.is_cleared(MEADOW)).is_false()
+	var walls: Array = _level.data["pareti"]
+	for title in _level.finished_walls:
+		(
+			assert_bool(walls.any(func(wall: Dictionary) -> bool: return wall["nome"] == title))
+			. is_true()
+		)
+
+
+## Every rack of the plan stops her, so every one has to be seen where it stands.
+func test_every_rack_is_seen_where_it_stops_her() -> void:
+	var seen: Array[AABB] = []
+	for rack: MeshInstance3D in _level.get_node("Orti").find_children(
+		"Rastrelliera*", "MeshInstance3D", true, false
+	):
+		seen.append(rack.transform * rack.get_aabb())
+	for piece: Dictionary in _level.data["pezzi"]:
+		if piece["nome"] != "rastrelliera del pesce":
+			continue
+		var box: Array = piece["scatola"]
+		var middle := Vector3(box[0] + box[3], box[1] + box[4], box[2] + box[5]) * 0.5
+		(
+			assert_bool(seen.any(func(rack: AABB) -> bool: return rack.has_point(middle)))
+			. override_failure_message("no rack at %s" % middle)
+			. is_true()
+		)

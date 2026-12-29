@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/art/environments/narrows_porto/stoccafisso.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/stoccafisso_colore.webp" id="2_colore"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/stoccafisso_normali.webp" id="3_normali"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/stoccafisso_orm.webp" id="4_orm"]
+
+[resource]
+resource_name = "stoccafisso"
+shader = ExtResource("1_shader")
+shader_parameter/colore = ExtResource("2_colore")
+shader_parameter/normali = ExtResource("3_normali")
+shader_parameter/orm = ExtResource("4_orm")

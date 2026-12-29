@@ -18,6 +18,8 @@ const LEVELS := 3
 ## Plants lower than this (m) throw no shadow at the farthest level while `lightened`: too small
 ## to be seen there.
 @export var far_unshaded_under := 0.0
+## Ground given to something else, as corners (x, z) going round: nothing is planted inside.
+@export var cleared: PackedVector2Array = []
 
 ## The lighter shadows of `light_above` and `far_unshaded_under`, or the whole ones to compare.
 var lightened := true:
@@ -35,6 +37,8 @@ var _far: Array[MeshInstance3D] = []
 func _ready() -> void:
 	_read_library()
 	for i in planting.kinds.size():
+		if is_cleared(planting.places[i].origin):
+			continue
 		for level in LEVELS:
 			var drawn := MeshInstance3D.new()
 			drawn.mesh = mesh_of(planting.kinds[i], level)
@@ -52,6 +56,11 @@ func _ready() -> void:
 			elif level == LEVELS - 1 and drawn.mesh.get_aabb().size.y < far_unshaded_under:
 				_far.append(drawn)
 	_shade()
+
+
+## True if nothing is planted at `at` any more.
+func is_cleared(at: Vector3) -> bool:
+	return cleared.size() > 2 and Geometry2D.is_point_in_polygon(Vector2(at.x, at.z), cleared)
 
 
 ## Gives the nearest level the shadow of the next one, if its shape is heavy.

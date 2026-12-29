@@ -44,7 +44,7 @@ Proposta del 29/12/2026, dopo la conferma del grigio. Prima ciò che sta sul per
 | 2 | Cengia: masso, varco, scala di corda, anelli d'ormeggio, muro e pavimento della terrazza: **fatta il 29/12**, da misurare sul PC | tavole 7 e 8, per roccia e attrezzi | Scavalco, scala, arrampicata |
 | 3 | Reti, graticci e muri al posto delle otto barriere dei tetti; parapetti mancanti; sbarre alle porte chiuse; scale alte in pietra: **fatte il 29/12**, da misurare sul PC | tavola 2-5 | |
 | 4 | Barca sotto la gru e barca a remi sulle guide | tavola 7 | **Finite il 29/12** |
-| 5 | Orti, rastrelliere, parete dell'altopiano | **approvata il 29/12**: si può modellare | Appiglio, arrampicata |
+| 5 | Orti, rastrelliere, parete dell'altopiano: **fatti il 29/12**, da misurare sul PC | tavola 1 di orti, corderia e vedetta | Appiglio, arrampicata |
 | 6 | Corderia con i sacchi, scala accanto al montacarichi | **approvata il 29/12** con lo spiazzo nuovo in grigio | Scala a pioli |
 | 7 | Capanna della vedetta | **approvata il 29/12** nel grigio rifatto | nessuna, si sale a piedi |
 

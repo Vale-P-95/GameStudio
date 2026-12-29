@@ -11,10 +11,17 @@
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/scale_alte.glb" id="9_stairs"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/protezioni.glb" id="10_fences"]
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/fence_plants.tres" id="11_fences"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/orti.glb" id="12_gardens"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/riva/harbour_shore.gd" id="13_shore"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/orti_terra.glb" id="14_soil"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_riva/ortaggi.glb" id="15_greens"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/orti_plants.tres" id="16_greens"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/orti_erba.tres" id="17_grass"]
 
 [node name="NarrowsZone" instance=ExtResource("1_harbour")]
 script = ExtResource("2_zone")
 ride_view = ExtResource("3_ride")
+finished_walls = PackedStringArray("Parete dell'altopiano")
 tints = Dictionary[String, Color]({
 "aiuola": Color(0.3, 0.38, 0.2, 1),
 "appiglio": Color(0.9, 0.62, 0.16, 1),
@@ -119,6 +126,69 @@ until = PackedFloat32Array(8, 26, 140)
 light_above = 1500
 far_unshaded_under = 0.7
 
+[node name="HarbourShore" parent="." index="20"]
+leaves = PackedStringArray("prato_est_media")
+
+[node name="Plants" parent="HarbourShore" index="3"]
+cleared = PackedVector2Array(30.42, -19.17, 41.32, -19.17, 50.05, -31.35, 51.9, -31.35, 51.9, -52.42, 30.42, -52.42)
+
+[node name="Pines" parent="HarbourShore" index="4"]
+cleared = PackedVector2Array(30.42, -19.17, 41.32, -19.17, 50.05, -31.35, 51.9, -31.35, 51.9, -52.42, 30.42, -52.42)
+
+[node name="Orti" type="Node3D" parent="."]
+script = ExtResource("4_corner")
+model = ExtResource("12_gardens")
+replaces = PackedStringArray("muretto dell'orto", "aiuola", "vasca degli orti", "gronda della vasca", "mucchio d'alghe", "rastrelliera del pesce")
+far_from = Dictionary[String, float]({
+"Aiuola0": 19.0,
+"Aiuola1": 19.0,
+"Aiuola2": 20.0,
+"Aiuola3": 20.0,
+"Aiuola4": 21.0,
+"Aiuola5": 21.0,
+"Muretto0": 19.0,
+"Muretto1": 21.0,
+"Muretto2": 21.0,
+"MuroStrada0": 18.0,
+"MuroStrada1": 18.0,
+"MuroStrada2": 18.0,
+"MuroStrada3": 18.0,
+"MuroStrada4": 18.0,
+"MuroStrada5": 18.0,
+"Rastrelliera0": 17.0,
+"Rastrelliera1": 17.0,
+"Rastrelliera2": 17.0,
+"Rastrelliera3": 17.0,
+"Rastrelliera4": 17.0,
+"Rastrelliera5": 17.0,
+"Scesa": 16.0,
+"Sostegni": 16.0,
+"Vasca": 21.0
+})
+far_shadows = true
+
+[node name="OrtiTerra" type="Node3D" parent="."]
+script = ExtResource("13_shore")
+model = ExtResource("14_soil")
+
+[node name="Ortaggi" type="Node3D" parent="."]
+script = ExtResource("6_plants")
+library = ExtResource("15_greens")
+planting = ExtResource("16_greens")
+until = PackedFloat32Array(7, 20, 110)
+light_above = 1000
+far_unshaded_under = 0.7
+
+[node name="OrtiErba" type="Node3D" parent="."]
+script = ExtResource("6_plants")
+library = ExtResource("7_library")
+planting = ExtResource("17_grass")
+until = PackedFloat32Array(8, 26, 140)
+light_above = 1500
+far_unshaded_under = 0.7
+
 [node name="Sea" parent="." index="13"]
 map_path = "res://src/levels/narrows_porto/data/zone_mare.bin"
 edges_path = "res://src/levels/narrows_porto/data/zone_sponde.bin"
+
+[editable path="HarbourShore"]
