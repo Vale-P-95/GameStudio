@@ -417,14 +417,14 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Provato e scartato:** la mediana, che lasciava chiazze scure.
 
 ### Ombre del sole un gradino meno morbide di giorno
-- **Che cosa fa:** Filtra le ombre del sole del porto con meno campioni, di giorno come già al tramonto.
+- **Che cosa fa:** Di giorno filtra le ombre del sole del porto con meno campioni. Con il sole basso era già così, di notte restano le più morbide.
 - **Stato:** nel porto di prova. Scelta da Valerio il 29/12.
 - **Dove sta:** `_filter_shadows` in `src/levels/narrows_porto/narrows_porto.gd` (`SHADOW_QUALITY_SOFT_HIGH`); la voce "ombre di giorno morbide come prima" di `tools/godot/harbour_trials.gd` la confronta con quella di prima.
 - **Costo:** nessuno in più.
 - **Fonte:** inventata (impostazione del motore).
 - **Esito in breve:** 1,5-4 ms in meno di giorno, bordi delle ombre un po' più netti
 - **Problema:** di giorno il porto usava il filtro più morbido (`SOFT_ULTRA`).
-- **Come funziona:** un solo livello di filtro per tutte le ore, quindi nessun passaggio visibile mentre le ore scorrono. Alba, tramonto e notte restano come prima.
+- **Come funziona:** `SOFT_HIGH` di giorno e, come prima, con il sole basso, quindi tra giorno e alba o tramonto non cambia nulla; `SOFT_ULTRA` resta di notte.
 - **Come si usa:** niente da fare, è automatico.
 - **Misurato:** PC (GTX 1660 Super, 2560 × 1440), da fermo: 1,5-4,0 ms di giorno.
 - **Limiti:** in movimento non ancora controllate: il prossimo giro sul PC conta i punti che saltano fra un passo e l'altro.
