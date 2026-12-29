@@ -32,6 +32,9 @@ func watch(who: Player) -> void:
 	player = who
 	for node in who.find_children("*", "Skeleton3D", true, false):
 		var skeleton := node as Skeleton3D
+		# With the final Wren the old body is still there, hidden and still.
+		if who.is_visible_in_tree() and not skeleton.is_visible_in_tree():
+			continue
 		_feet = FootContacts.feet_of(skeleton)
 		if not _feet.is_empty():
 			_skeleton = skeleton
