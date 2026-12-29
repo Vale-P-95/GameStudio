@@ -149,3 +149,14 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** nostra.
 - **Immagine:** [scala e scivolo](../../production/qa/evidence/narrows-porto/scala-scivolo-2026-12-28.jpg)
 - **Come funziona:** lo scivolo nasce in piano, lastre e guide insieme, e poi prende la pendenza; le pietre dei fianchi sopra la linea si schiacciano su di essa e quelle tutte sopra si tolgono. Godot misura la distanza dal centro del pezzo, quindi un muro lungo passa alla versione lontana più tardi: lo script stampa la distanza giusta per ognuno.
+
+### Barche a fasciame, asse per asse
+- **Che cosa fa:** Due barche a doppia prua, con corsi, costole, caviglie, banchi, vela serrata e cime: una sotto la gru, una sullo scivolo.
+- **Stato:** nel porto di prova dal 29/12.
+- **Dove sta:** [script](../../tools/blender/narrows_porto/barche.py), ingombri in `pianta.py` (`BARCA_VELA`, `BARCA_REMI`), nodo `Barche`, prova `test_narrows_boats.gd`.
+- **Come funziona:** una funzione sola dà il punto dello scafo per lunghezza e altezza; ogni asse, costola, orlo e banco la segue, quindi tutto combacia. All'interno i corsi si accavallano di 4 mm: senza, fra le assi passava la luce. Chiglia e dritti sono un corpo solo curvato. Alga solo fuori e sotto la linea dell'acqua, sale e sole sui colori dei vertici. La vela è un tubo con pieghe lunghe, stretto dalle rizze, sul materiale nuovo `tela`.
+- **La funzione decide la forma:** l'albero sta a proravia della stiva perché la gru gira verso est, e lì l'avrebbe urtato; il pennone è brandeggiato verso il mare e nella stiva non ci sono banchi, così la cesta scende fino al paiolato (0,56 m). Sotto l'orlo la gru non gira. La barca a remi poggia su tre rulli di traverso alle guide, con le zeppe, e la trattiene una cima all'anello in banchina.
+- **Collisioni:** scafo cavo a prismi. Le sponde sono larghe 24 cm: Wren cerca l'orlo 20 cm oltre la faccia che tocca, e con sponde sottili non riusciva a salire.
+- **Costo:** 122 mila triangoli da vicino, 12 mila da lontano, circa 11 MB in più di memoria video con la trama della tela, già in libreria, compressa e con mipmap. Millisecondi da misurare sul PC.
+- **Fonte:** nostra; tavola 7.
+- **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/barche-2026-12-29.jpg)

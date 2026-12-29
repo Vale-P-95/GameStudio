@@ -191,6 +191,50 @@ INTERNI = {
 }
 
 
+# l'orlo degli scafi lungo l'asse: (distanza dal centro, mezza larghezza, quota)
+BARCA_VELA = (8.0, -3.2, ((-3.35, 0.05, 1.98), (-2.8, 0.38, 1.89), (-2.2, 0.66, 1.79), (-1.4, 0.93, 1.68), (0.0, 1.07, 1.62),
+                          (1.4, 0.93, 1.68), (2.2, 0.66, 1.79), (2.8, 0.38, 1.89), (3.35, 0.05, 1.98)))
+PAIOLO = 0.56  # il fondo della stiva, dove si ferma la cesta della gru
+BARCA_REMI = (33.5, -0.2, ((-1.95, 0.04, 0.98), (-1.1, 0.55, 0.83), (0.0, 0.76, 0.77), (1.1, 0.55, 0.83), (1.95, 0.04, 0.98)))
+
+
+def barche(maglia, scatola):
+    """Gli ingombri delle due barche di `barche.py`: quella a vela è cava, perché ci scende la cesta e ci si cammina."""
+    def prisma(nome, punti):  # otto punti: quattro sotto e quattro sopra, nello stesso giro
+        maglia(nome, punti, [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], "legno")
+
+    x, y, sezioni = BARCA_VELA
+    for (a, ma, za), (b, mb, zb) in zip(sezioni[:-1], sezioni[1:]):
+        for lato in (-1, 1):
+            # dritti e larghi una spanna: le mani di Wren cercano l'orlo 20 cm oltre la faccia che toccano
+            f = lambda q: max(q - 0.24, 0)
+            ba, bb = ma * 0.96, mb * 0.96
+            prisma("barca a vela", [(x + a, y + lato * ba, 0.45), (x + b, y + lato * bb, 0.45), (x + b, y + lato * f(bb), 0.45), (x + a, y + lato * f(ba), 0.45),
+                                    (x + a, y + lato * ma, za), (x + b, y + lato * mb, zb), (x + b, y + lato * f(mb), zb), (x + a, y + lato * f(ma), za)])
+    scatola("barca a vela", x - 1.95, x + 1.95, y - 0.62, y + 0.62, 0.36, PAIOLO, "legno")
+    scatola("barca a vela", x - 2.9, x + 2.9, y - 0.06, y + 0.06, 0.33, PAIOLO, "legno")
+    scatola("barca a vela", x + 1.45, x + 2.66, y - 0.60, y + 0.60, 1.20, 1.30, "legno")
+    for d, largo, z in ((-2.42, 0.22, 1.42), (-1.90, 0.34, 1.30), (-1.27, 0.22, 1.26)):
+        m = 0.42 if d < -2 else 0.80
+        scatola("barca a vela", x + d - largo / 2, x + d + largo / 2, y - m, y + m, z - 0.05, z, "legno")
+    scatola("albero", x - 1.99, x - 1.81, y - 0.09, y + 0.09, PAIOLO, 6.4, "legno")
+    for d in (-1.45, 1.65):
+        scatola("puntello", x + d - 0.12, x + d + 0.12, y - 0.72, y + 0.72, 0, 0.36, "legno")
+        for lato in (-1, 1):
+            v = [(x + d + i, y + lato * j, k) for k, l, js in ((0, 0.40, (1.02, 1.28)), (1.0, 0.16, (0.90, 1.0))) for i, j in ((-l, js[0]), (l, js[0]), (l, js[1]), (-l, js[1]))]
+            prisma("puntello", v)
+
+    # sui rulli posati di traverso alle guide dello scivolo, tenuta dalla cima all'anello in banchina
+    x, y, sezioni = BARCA_REMI
+    x0, x1, y0, y1, z = SCIVOLO
+    su = lambda v: (v - y0) / (y1 - y0) * z
+    for (a, ma, za), (b, mb, zb) in zip(sezioni[:-1], sezioni[1:]):
+        prisma("barca a remi", [(x + i * m, y + d - h * 0.24, su(y + d - h * 0.24) + h) for alto in (0, 1) for i, m, d, h in
+                                [(i, m if alto else m * 0.55, d, q if alto else 0.15) for i, m, d, q in ((-1, ma, a, za), (1, ma, a, za), (1, mb, b, zb), (-1, mb, b, zb))]])
+    for d in (-1.05, 0.0, 1.10):
+        prisma("rullo", [(x + i, y + d + j, su(y + d + j) + h) for h in (0.0, 0.17) for i, j in ((-1.3, -0.07), (1.3, -0.07), (1.3, 0.07), (-1.3, 0.07))])
+
+
 def costruisci(uscita, viste=True):
     """Costruisce il modello, misura i percorsi e, se richiesto, rende le viste."""
     import bpy
@@ -514,14 +558,12 @@ def costruisci(uscita, viste=True):
         cilindro("tronco", px, py, 0.25, 0.15, LOCANDA, 28, "legno")
         cilindro("chioma", px + 1, py, 2.6, 1.0, 27, 29.4, "tetto", 9)
 
-    # pergola, barca, oggetti
+    # pergola, barche, oggetti
     for px in (2.4, 6, 9.6):
         for py in (49.8, 51.2):
             scatola("pergola", px - 0.09, px + 0.09, py - 0.09, py + 0.09, LOCANDA, 25.6, "legno")
     scatola("pergola", 2, 10, 49.5, 51.5, 25.6, 25.75, "tetto")
-    scatola("barca a vela", 10, 17, -9.5, -7.2, 0.5, 1.7, "legno")
-    cilindro("albero", 13, -8.35, 0.1, 0.08, 1.5, 8.5, "legno")
-    scatola("barca a remi", 36.4, 37.9, 4.6, 8.6, BANCHINA, 4.1, "legno")
+    barche(maglia, scatola)
     for nome, x0, x1, y0, y1, z, h, _ in OGGETTI:
         scatola(nome, x0, x1, y0, y1, z, z + h, "legno")
 
