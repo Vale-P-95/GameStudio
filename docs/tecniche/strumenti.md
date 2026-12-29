@@ -225,14 +225,14 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Film di Godot con prova di un secondo
 - **Che cosa fa:** Gira un filmato con Godot e prima controlla con un secondo di prova che tutto funzioni.
-- **Stato:** strumento in uso. Provato nel cloud, da usare sul PC.
+- **Stato:** strumento in uso, nel cloud e sul PC.
 - **Dove sta:** `prototypes/wren-animazioni/gira.gd`. PR 890.
 - **Costo:** nessuno nel gioco: è uno strumento.
 - **Fonte:** script nostro
 - **Problema:** un giro lungo sul PC può fallire a metà per un file mancante o uno shader rotto, e PowerShell cambia da macchina a macchina.
 - **Come funziona:** `gira.gd` è uno script di Godot, quindi è lo stesso su Linux e Windows. Controlla versione, file e spazio, importa, gira un secondo di film e si ferma se trova errori, un'immagine nera o una durata prevista troppo lunga; poi scrive un filmato per mossa in una cartella nuova, senza cancellare nulla.
 - **Risoluzione:** con `--write-movie` Godot registra alla misura del progetto e ignora `--resolution`: i 2560x1440 stanno in `project.godot`, e lo script si ferma se il primo fotogramma ha un'altra misura.
-- **Misurato:** si ferma con file mancante, schermo assente, tempo scaduto e shader rotto, anche in una cartella con spazi e accenti.
+- **Misurato:** si ferma con file mancante, schermo assente, tempo scaduto e shader rotto, anche in una cartella con spazi e accenti. Sul PC (28-29/12/2026): 3.755 fotogrammi a 2560x1440 in circa 17 minuti, 237 ms l'uno, scheda sotto i 60 °C, 1,5 GB di filmati.
 - **Da ricordare:** i fogli di texture a strati (`Texture2DArray`) vanno spediti con il loro file `.import`: senza, Godot li importa come immagini semplici e il materiale non si carica. Lo script controlla che ci siano.
 - **Cartella dal repository:** `prepara.gd`, accanto, monta la cartella dei film dai file di GitHub e si ferma se un file LFS non è scaricato; niente zip da passare a mano.
 - **Conversione in MP4:** `ffmpeg -threads 1 -i film.ogv ...`. Con più processi in parallelo ffmpeg legge male i filmati Theora a 2560x1440 e lascia quadratini verdi sparsi, diversi a ogni lettura; con uno solo nessuno in quattro prove. Il filmato è sano.
