@@ -19,6 +19,8 @@ const LANTERN_REACH := 11.0
 ## In the shaft of the hoist the rock keeps the camera near her: a wide view, from higher up, with
 ## her and the sling at the side of the picture.
 @export var ride_view: CameraView
+## Other narrow shafts where the camera does the same: around the ladders beside the hoist.
+@export var shafts: Array[AABB] = []
 ## Walls to climb whose holds are in a finished model: not painted any more, just as solid.
 @export var finished_walls: PackedStringArray = []
 
@@ -44,6 +46,8 @@ func _ready() -> void:
 		var gate := ZoneGate.new()
 		add_child(gate)
 		gate.build(spec, _surface("legno"))
+		if spec.has("modello"):
+			_dress(gate, spec["modello"])
 		gates.append(gate)
 	_stand_ladders()
 	for spec: Dictionary in data["pareti"]:
@@ -69,7 +73,9 @@ func _physics_process(delta: float) -> void:
 	super(delta)
 	if player == null or ride_view == null or carriers.is_empty():
 		return
-	var rides := carriers[0].carries(player.global_position)
+	var at := player.global_position
+	var rides := carriers[0].carries(at)
+	rides = rides or shafts.any(func(shaft: AABB) -> bool: return shaft.has_point(at))
 	if rides != _rides:
 		_rides = rides
 		player.camera_rig.use_view(ride_view if rides else view)
@@ -78,6 +84,7 @@ func _physics_process(delta: float) -> void:
 ## The sacks of the plan stand still: the ones that swing take their place, body and all.
 func _hang_sacks() -> void:
 	var sacks := find_children("*", "HangingSack", false, false)
+	sacks = sacks.filter(func(sack: HangingSack) -> bool: return sack.has_node(sack.corner))
 	if sacks.is_empty():
 		return
 	for shape in $Collisions.get_children():
@@ -85,6 +92,18 @@ func _hang_sacks() -> void:
 			shape.free()
 	for sack: HangingSack in sacks:
 		sack.hang(sack.get_node(sack.corner))
+
+
+## Gives a gate the two meshes of a finished corner that show it shut and open.
+func _dress(gate: ZoneGate, spec: Dictionary) -> void:
+	var corner := get_node_or_null(NodePath(spec["nodo"]))
+	if corner == null:
+		return
+	var looks: Array[Array] = [[], []]
+	for prefix: String in ["", FinishedCorner.FAR, FinishedCorner.SHADOW + "_"]:
+		looks[0].append(corner.find_child(prefix + spec["chiuso"], true, false))
+		looks[1].append(corner.find_child(prefix + spec["aperto"], true, false))
+	gate.wear(Array(looks[0], TYPE_OBJECT, &"Node3D", null), Array(looks[1], TYPE_OBJECT, &"Node3D", null))
 
 
 ## The cellar has no daylight past its mouth: lanterns lead from there to the hoist.

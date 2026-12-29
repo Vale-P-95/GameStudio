@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/art/environments/narrows_porto/corno.gdshader" id="1_corno"]
+
+[resource]
+resource_name = "corno_acceso"
+shader = ExtResource("1_corno")
+shader_parameter/lit = 1.0

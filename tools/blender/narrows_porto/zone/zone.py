@@ -427,13 +427,13 @@ def main():
         generato_da="tools/blender/narrows_porto/zone/zone.py", mare=base["mare"], pezzi=pezzi, percorsi=percorsi_tutti, luoghi=base["luoghi"] | luoghi,
         # dove sta da ferma, dove arriva, lato, da che parte si libera e da che parti si sale (x, z)
         # lanterne della cantina: portano dalla bocca al montacarichi
-        lumi=[punto(5.6, 52.6, 3.4), punto(12.6, 58.6, 3.6), punto(8.7, 62.8, 3.4), punto(20.6, 61.5, 3.4)],
+        lumi=[punto(5.6, 52.6, 3.4), punto(12.6, 58.6, 3.6), punto(8.7, 62.8, 3.4), punto(20.6, 61.5, 3.4)] + [punto(5.5, 64.2, 10.9), punto(7.5, 64.2, 18.2)],  # le ultime due nella scaletta
         trasporti=[
             dict(nome="Montacarichi", da=punto(6.5, 61, SALA + 0.03), a=punto(6.5, 61, LOCANDA + 0.02), chiama_da=[3.2, 0.0], chiama_a=[0.0, 3.0]),
             dict(nome="Zattera", da=punto(-22.4, -6, 0.3), a=punto(-10.95, -6, 0.3), chiama_da=[-3.0, 0.0], chiama_a=[3.2, 0.0]),
         ],
         # sbarra e lato da cui si apre (x, z)
-        cancelli=[dict(nome="Cancello dello scivolo", scatola=punto(40.0, 10.0, BANCHINA) + punto(40.25, 4.0, BANCHINA + 2.6), apre=[2.2, 0.0])] + nave[0],
+        cancelli=[dict(nome="Cancello dello scivolo", scatola=punto(40.0, 10.0, BANCHINA) + punto(40.25, 4.0, BANCHINA + 2.6), apre=[2.2, 0.0])] + nave[0] + V.botole,
         scale_a_pioli=nave[1] + V.scale + base["scale_a_pioli"], pareti=V.pareti, argini=V.argini, prove=V.prove, strada_alta=nave[2], porta_della_cabina=nave[3], giro_del_relitto=nave[4], salita_dagli_scogli=nave[5], salita_al_tetto=nave[6],
     )
     (DATI / "zone_grigio.json").write_text(json.dumps(dati, ensure_ascii=False).replace('{"nome"', '\n{"nome"') + "\n")

@@ -22,7 +22,7 @@ const LOOKOUT_PATH: Array[Vector2] = [
 	Vector2(-26.4, -49.0), Vector2(-29.45, -49.6), Vector2(-32.1, -52.0), Vector2(-26.4, -57.0)
 ]
 const FINISHED: Array[NodePath] = [
-	^"Cengia", ^"ScaleAlte", ^"Protezioni", ^"Orti", ^"Corderia", ^"Vedetta"
+	^"Cengia", ^"ScaleAlte", ^"Protezioni", ^"Orti", ^"Corderia", ^"Vedetta", ^"Scaletta"
 ]
 const HEDGES: Array[String] = [
 	"CengiaPiante", "ProtezioniPiante", "Ortaggi", "OrtiErba", "CorderiaErba", "VedettaErba"
@@ -520,6 +520,29 @@ func test_her_sword_swings_the_sack_and_her_shoulder_moves_it() -> void:
 		await get_tree().physics_frame
 		assert_int(wren.state).is_not_equal(Player.State.LEDGE)
 	assert_float(wren.global_position.x).is_greater(hangs.x + 0.5)
+	wren.free()
+
+
+## The way up is in the climbs of the review. Down: the hatch shuts the ladders from above until she
+## has come up through it once, then she finds the three of them from the courtyard to the cellar.
+func test_the_ladders_beside_the_hoist_take_her_down_once_the_hatch_is_open() -> void:
+	var hatch := _gate("Botola della scaletta")
+	hatch.open()
+	await PhysicsTicks.run(self, 2)
+	var shut: Node3D = _level.get_node("Scaletta").find_child("BotolaChiusa", true, false)
+	assert_bool(shut.visible).is_false()
+	var stops: Array[Vector3] = [
+		Vector3(7.3, 15.6, -63.7),
+		Vector3(7.4, 15.6, -64.75),
+		Vector3(5.6, 8.2, -64.75),
+		Vector3(5.5, 8.2, -63.7),
+		Vector3(8.6, 0.8, -63.7)
+	]
+	var wren := _wren_at(Vector3(4.4, 23.0, -63.7))
+	await PhysicsTicks.run(self, 10)
+	for i in stops.size():
+		await _go(wren, stops[i], false, 800)
+		_assert_near(wren, stops[i], "giu' per la scaletta, tappa %d" % i)
 	wren.free()
 
 

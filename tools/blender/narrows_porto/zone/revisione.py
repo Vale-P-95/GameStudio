@@ -13,7 +13,7 @@ BANCHINA, TERRAZZA, VELERIA, LOCANDA = 3.5, 10.5, 17.0, 23.0
 ALTOPIANO, CENGIA, CAVA = 19.0, 0.5, 14.0
 SACCHI = 18.0  # dove stanno i sacchi da colpire, al centro dello spiazzo dietro la veleria
 
-pareti, scale, prove, argini = [], [], {}, []
+pareti, scale, prove, argini, botole = [], [], {}, [], []
 
 
 def costruisci(z):
@@ -23,6 +23,7 @@ def costruisci(z):
     vedetta(z)
     niente_tetti(z)
     cengia(z)
+    scaletta(z)
     cava(z)
     torre(z)
     spiaggia(z)
@@ -35,8 +36,8 @@ def _parete(z, nome, x0, x1, y0, y1, z0, z1):
     pareti.append(dict(nome=nome, scatola=z.punto(x0, y1, z0) + z.punto(x1, y0, z1)))
 
 
-def _scala(z, nome, piede, cima, verso, uscita):
-    scale.append(dict(nome=nome, piede=z.punto(*piede), cima=z.punto(*cima), verso=[verso[0], -verso[1]], uscita=z.punto(*uscita)))
+def _scala(z, nome, piede, cima, verso, uscita, **altro):
+    scale.append(dict(nome=nome, piede=z.punto(*piede), cima=z.punto(*cima), verso=[verso[0], -verso[1]], uscita=z.punto(*uscita), **altro))
 
 
 def _prova(z, nome, *tappe):
@@ -182,6 +183,30 @@ def cengia(z):
     _prova(z, "Lungo la cengia", (2.85, 14.9, CENGIA), (2.9, 20, CENGIA), (2.9, 25, CENGIA), (2.9, 34, CENGIA), (2.9, 39.2, CENGIA, "salta"), (2.9, 48, CENGIA))
     _prova(z, "Ritorno per la cengia", (2.9, 48, CENGIA), (2.9, 39.4, CENGIA), (2.9, 34.2, CENGIA, "salta"), (2.9, 24.6, CENGIA), (2.9, 19.6, CENGIA))
     _prova(z, "Su per la scala di corda", (3.0, 28, CENGIA), (6.1, 28, TERRAZZA))
+
+
+def scaletta(z):
+    """Accanto al montacarichi: tre rampe a pioli e due ripiani in una nicchia dietro il pozzo, per non restare mai
+    chiusi sotto. La botola in cortile si apre da sotto, come il montacarichi: resta una scorciatoia da guadagnare."""
+    x0, x1, y0, y1, sala, basso, alto = 4.9, 8.1, 63.0, 65.4, z.SALA, 8.2, 15.6
+    sud, nord, filo = 63.7, 64.75, 6.5  # le due corsie e il piano dei pioli
+    rupe = ("Piano della locanda",)
+    z.taglia(rupe, x0, x1, y0, y1, basso - 0.2, LOCANDA - 0.6)
+    z.taglia(rupe, 6.45, 7.75, 63.08, 64.32, LOCANDA - 0.6, LOCANDA)
+    z.scatola("ripiano della scaletta", x0, filo - 0.05, y0, y1, basso - 0.16, basso, "legno")
+    z.scatola("ripiano della scaletta", filo + 0.05, x1, y0, y1, alto - 0.16, alto, "legno")
+    z.scatola("assito della scaletta", x0, filo - 0.05, y0 - 0.08, y0, basso, 10.0, "legno")  # di la' si cade nella sala
+    for q in (basso, alto):
+        z.scatola("montante della scaletta", filo - 0.06, filo + 0.06, 64.14, 64.30, q, q + 1.05, "legno")
+    z.scatola("ringhiera della botola", 6.45, 7.86, 64.36, 64.44, LOCANDA, LOCANDA + 1.0, "legno")
+    z.scatola("ringhiera della botola", 7.78, 7.86, 63.0, 64.36, LOCANDA, LOCANDA + 1.0, "legno")
+    botole.append(dict(nome="Botola della scaletta", centro=z.punto(7.1, 63.7, LOCANDA - 0.05), misure=[1.3, 0.1, 1.24], gradi=0.0,
+                       apre=z.punto(7.4, 64.2, alto + 1.0), grata=True, modello=dict(nodo="Scaletta", chiuso="BotolaChiusa", aperto="BotolaAperta")))
+    _scala(z, "Scaletta, prima rampa", (filo, sud, sala), (filo, sud, basso), (1, 0), (5.6, sud, basso))
+    _scala(z, "Scaletta, seconda rampa", (filo, nord, basso), (filo, nord, alto), (-1, 0), (7.5, nord, alto))
+    _scala(z, "Scaletta, terza rampa", (filo, sud, alto), (filo, sud, LOCANDA), (1, 0), (5.6, sud + 0.1, LOCANDA), dopo="Botola della scaletta")
+    _prova(z, "Su per la scaletta del pozzo", (9.2, 61, sala), (9.0, sud, sala), (5.6, sud, basso), (5.5, nord, basso), (7.5, nord, alto), (7.5, sud, alto),
+           (5.6, sud + 0.1, LOCANDA), (3.4, 62, LOCANDA))
 
 
 def cava(z):

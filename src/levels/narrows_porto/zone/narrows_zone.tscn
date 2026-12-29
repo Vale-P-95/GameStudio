@@ -5,6 +5,8 @@
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/view_ride.tres" id="3_ride"]
 [ext_resource type="Script" path="res://src/levels/narrows_porto/finished_corner.gd" id="4_corner"]
 [ext_resource type="Script" path="res://src/levels/narrows_porto/zone/hanging_sack.gd" id="24_sack"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/scaletta.glb" id="25_ladders"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/scaletta_terra.glb" id="26_court"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/cengia.glb" id="5_ledge"]
 [ext_resource type="Script" path="res://src/levels/narrows_porto/riva/shore_plants.gd" id="6_plants"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_riva/piante_rupe.glb" id="7_library"]
@@ -28,6 +30,7 @@
 [node name="NarrowsZone" instance=ExtResource("1_harbour")]
 script = ExtResource("2_zone")
 ride_view = ExtResource("3_ride")
+shafts = Array[AABB]([AABB(4.8, 7.6, -65.5, 3.4, 15.2, 2.6)])
 finished_walls = PackedStringArray("Parete dell'altopiano")
 tints = Dictionary[String, Color]({
 "aiuola": Color(0.3, 0.38, 0.2, 1),
@@ -123,6 +126,27 @@ far_from = Dictionary[String, float]({
 })
 far_shadows = true
 
+[node name="Scaletta" type="Node3D" parent="."]
+script = ExtResource("4_corner")
+model = ExtResource("25_ladders")
+replaces = PackedStringArray("Scaletta, prima rampa", "Scaletta, seconda rampa", "Scaletta, terza rampa", "ripiano della scaletta", "assito della scaletta", "montante della scaletta", "ringhiera della botola")
+far_from = Dictionary[String, float]({
+"Bocca": 15.0,
+"BotolaAperta": 15.0,
+"BotolaChiusa": 15.0,
+"Nicchia": 20.0,
+"Rampa0": 19.0,
+"Rampa1": 19.0,
+"Rampa2": 18.0,
+"Ripiano0": 17.0,
+"Ripiano1": 17.0
+})
+far_shadows = true
+
+[node name="ScalettaTerra" type="Node3D" parent="."]
+script = ExtResource("13_shore")
+model = ExtResource("26_court")
+
 [node name="ProtezioniPiante" type="Node3D" parent="."]
 script = ExtResource("6_plants")
 library = ExtResource("7_library")
@@ -132,7 +156,7 @@ light_above = 1500
 far_unshaded_under = 0.7
 
 [node name="HarbourShore" parent="." index="20"]
-leaves = PackedStringArray("prato_est_media", "prato_veleria", "prato_promontorio")
+leaves = PackedStringArray("prato_est_media", "prato_veleria", "prato_promontorio", "prato_locanda")
 
 [node name="Rocks" parent="HarbourShore" index="1"]
 clearings = Array[PackedVector2Array]([PackedVector2Array(-27.4, -48.4, -24.1, -48.4, -24.1, -58.9, -27.4, -58.9)])
