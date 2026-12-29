@@ -53,12 +53,13 @@ func _accendi_sole() -> void:
 	add_child(sole)
 	sole.light_color = Color("#FFCA88")
 	sole.light_energy = 1.75
-	sole.light_angular_distance = 0.5
+	# con un angolo le ombre vicine non si sfumano e i capelli tremano sul viso (E-267)
+	sole.light_angular_distance = 0.0
 	sole.rotation_degrees = Vector3(-42, 66, 0)
 	sole.shadow_enabled = true
 	sole.shadow_bias = 0.012
 	sole.shadow_normal_bias = 0.5
-	sole.shadow_blur = 0.6
+	sole.shadow_blur = 1.2
 	sole.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	sole.directional_shadow_max_distance = OMBRE
 	sole.directional_shadow_split_1 = 2.2 / OMBRE

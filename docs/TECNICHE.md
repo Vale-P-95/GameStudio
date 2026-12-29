@@ -52,7 +52,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 24 | 9 | 4 |
 | [Piante](#piante) | 14 | 6 | 1 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 25 | 1 |  |
-| [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 17 | 6 | 1 |
+| [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 18 | 6 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 8 | 4 | 1 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 22 | 12 | 1 |
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
@@ -281,6 +281,7 @@ Schede complete: [tecniche/animazioni.md](tecniche/animazioni.md)
 | <a id="pesi-da-un-corpo-pieno"></a>[Pesi da un corpo pieno](tecniche/animazioni.md#pesi-da-un-corpo-pieno) | in prova | Decide quale osso muove ogni punto degli abiti, anche dove sono vuoti o sovrapposti. |
 | <a id="camminata-dal-movimento-catturato"></a>[Camminata dal movimento catturato](tecniche/animazioni.md#camminata-dal-movimento-catturato) | in prova | Una camminata ricavata da un movimento umano catturato, con i piedi fermi a terra. |
 | <a id="mani-naturali-nel-passo"></a>[Mani naturali nel passo](tecniche/animazioni.md#mani-naturali-nel-passo) | in prova | Orienta palmi e dita in modo naturale mentre Wren cammina. |
+| <a id="pose-chiave-costruite-da-zero"></a>[Pose chiave costruite da zero](tecniche/animazioni.md#pose-chiave-costruite-da-zero) | in prova | Costruisce le pose di un colpo a mano, senza movimento catturato, per approvarle ferme prima di animarle. |
 | <a id="salti-capriole-e-colpi-da-movimento-catturato"></a>[Salti, capriole e colpi da movimento catturato](tecniche/animazioni.md#salti-capriole-e-colpi-da-movimento-catturato) | in prova | Salti, capriole e colpi di spada ricavati da movimenti catturati. |
 | <a id="guardia-degli-scarponi"></a>[Guardia degli scarponi](tecniche/animazioni.md#guardia-degli-scarponi) | in prova | Evita che gli scarponi entrino negli scalini, guardando un attimo avanti. |
 | <a id="controllo-delle-clip-con-keyframe-coach"></a>[Controllo delle clip con `keyframe-coach`](tecniche/animazioni.md#controllo-delle-clip-con-keyframe-coach) | strumento in uso | Controlla se in un'animazione i piedi entrano a terra o la ripetizione scatta. |

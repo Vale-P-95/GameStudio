@@ -45,6 +45,7 @@ REGOLE = {
     "braccia": 0.80,  # ampiezza dell'oscillazione
     "gomito": 0.72,  # quanto il gomito si chiude in piu' del minimo
     "apri_braccia": 5.0,  # la giacca e' piu' larga della maglia dell'attore
+    "braccia_avanti": 0.0,  # gradi: sposta in avanti tutta l'oscillazione, se l'attore tiene i gomiti troppo dietro
     "gomito_minimo": 16.0,
     "larghezza_passo": 0.075,  # distanza dei talloni dalla mezzeria, l'uno dall'altro 15 cm
     "punta_fuori": 6.0,
@@ -88,7 +89,7 @@ CORSA = REGOLE | {
     "lembi": 1.3,
 }
 # Corsa di gioco: 6 m/s da una cattura gia' veloce (4,85), con falcata piu' lunga dell'8% e ritmo piu' svelto del 12%.
-VELOCE = CORSA | {"inclina_bacino": 9.0, "inclina_petto": 14.0, "dentro_braccia": 0.45, "falcata": 1.08, "ritmo": 0.88, "stacco": -38.0, "cede": 0.06, "braccia": 0.95, "gomito": 0.88}
+VELOCE = CORSA | {"inclina_bacino": 9.0, "inclina_petto": 14.0, "dentro_braccia": 0.45, "falcata": 1.08, "ritmo": 0.88, "stacco": -38.0, "cede": 0.06, "braccia": 0.95, "gomito": 0.88, "braccia_avanti": 32.0}
 ANDATURE = {"cammina": REGOLE, "trotta": CORSA, "corre": VELOCE}
 
 
@@ -534,7 +535,7 @@ def anima(ob, c, regole, forma, scosta=None):
             z = Quaternion().slerp(z, regole["clavicola"])
             P.metti(f"DEF-shoulder.{q}", r_pet[k] @ np.array(z.to_matrix()))
             # braccio e avambraccio: direzioni della cattura, gomito mai teso
-            apri = giro("Y", -s * regole["apri_braccia"])
+            apri = giro("Y", -s * regole["apri_braccia"]) @ giro("X", -regole["braccia_avanti"])
             u, f = apri @ c["braccio" + q][k], apri @ c["avambraccio" + q][k]
             if regole["dentro_braccia"] < 1:  # la mano va verso il mezzo del corpo, ma non lo attraversa
                 petto = da_vettore(np.array([0, 0, 1]) * c["r_petto"][k][2])

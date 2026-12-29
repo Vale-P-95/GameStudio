@@ -367,7 +367,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Costo:** fino a 1,8 ms in più sul PC. Risoluzione da verificare.
 - **Fonte:** provata.
 - **Come funziona:** Ombre che si allargano con la distanza (`light_angular_distance` 0,5) con sfumatura 2 e filtro massimo.
-- **Esito:** Nel cloud sembrava pulita, sulla GTX 1660 Super lascia gradini e puntini, costa fino a 1,8 ms in più e al tramonto fa entrare il sole nelle stanze chiuse. Con angolo 0 e sfumatura 1 le ombre sono pulite; mappa da 8192 non serve.
+- **Esito:** Nel cloud sembrava pulita, sulla GTX 1660 Super lascia gradini e puntini, costa fino a 1,8 ms in più e al tramonto fa entrare il sole nelle stanze chiuse. Con angolo 0 e sfumatura 1 le ombre sono pulite; mappa da 8192 non serve. Nei primi piani in movimento fa anche tremare l'ombra dei capelli sul viso (E-267, 29/12).
 
 ### Strati di luce salvati senza schermo
 - **Che cosa fa:** Salvava la luce delle stanze direttamente da Godot senza schermo.

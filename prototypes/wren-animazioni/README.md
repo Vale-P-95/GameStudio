@@ -18,3 +18,6 @@ Godot --headless --path <cartella nuova> -s res://gira.gd
 In alternativa la stessa cartella sta nel pacchetto `wren/animazioni/pacchetto-pc/wren-film.zip` dei file del progetto. In ogni inquadratura resta sempre la stessa versione del modello.
 Inquadrature provate nel cloud: [tavola](../../production/qa/evidence/wren-definitivo/film-inquadrature.jpg).
 Come nascono le animazioni: [TECNICHE](../../docs/TECNICHE.md#salti-capriole-e-colpi-da-movimento-catturato).
+
+## Prove brevi
+`prova.tscn` legge `prova.json` (elenco di scene o di pose ferme, formato in testa a `prova.gd`) e salva i fotogrammi in PNG nella cartella data con `dove=`. Serve per confronti prima e dopo e per le pose chiave, senza rifare tutto il film.

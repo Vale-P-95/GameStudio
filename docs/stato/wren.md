@@ -4,9 +4,10 @@
 > - **Fatto (PR 890, non nel gioco):** modello completo in Blender con scheletro da 98 ossa, approvato da Valerio il 28/12; altezza 1,80 m (D-080); materiali dei vestiti (PR 901) montati.
 > - **Fatto, non ancora nel gioco:** volto e corpo definitivi per Godot, approvati da Valerio il 28/12, in [`assets/art/3d/characters/wren/definitivo/`](../../assets/art/3d/characters/wren/definitivo/LEGGIMI.md): materiali, tre versioni per la distanza, ombra leggera per le lanterne. Gli occhi non si toccano più.
 > - **Da fare:** misura del primo piano a 2560x1440 (`tools/godot/wren_closeup_cost.tscn`) nella prova unica sul PC. Capriola e salto con i materiali definitivi sono già provati nel cloud.
-> - **Animazioni (D-081):** sei con lo stesso metodo. Camminata, corsa, salto e capriola corretti dopo il parere di Valerio; colpi scelti da Valerio: leggero a una mano, pesante a spazzata. Un solo giro sul PC, con la versione definitiva di viso e corpo: fatto nella notte del 29/12, sei filmati riusciti e controllati fotogramma per fotogramma, nessuno scatto; video unico nei file del progetto, `wren/animazioni/film-pc/wren-sei-mosse-godot.mp4`. Aspetta il parere di Valerio.
+> - **Animazioni (D-081):** sei con lo stesso metodo. Camminata, corsa, salto e capriola corretti dopo il parere di Valerio; colpi scelti da Valerio: leggero a una mano, pesante a spazzata. Un solo giro sul PC, con la versione definitiva di viso e corpo: fatto nella notte del 29/12, sei filmati riusciti e controllati fotogramma per fotogramma, nessuno scatto; video unico nei file del progetto, `wren/animazioni/film-pc/wren-sei-mosse-godot.mp4`. Parere di Valerio (29/12): camminata, salto e leggero restano; corretti l'ombra dei capelli e i gomiti della corsa.
+> - **In corso (29/12, metodo approvato da Valerio):** colpo pesante da zero, con [pose chiave](../tecniche/animazioni.md#pose-chiave-costruite-da-zero) da approvare ferme; poi Wren fermo (posa viva e tre gesti: sguardo intorno, tracolla, spalla), salto lungo in corsa e discesa dall'alto.
 
-Stato al 28/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
+Stato al 29/12/2026. Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
 - Wren nuovo in 3D (D-066), volto e capelli rifiniti, salto, capriola e frenata da movimento catturato, piedi a terra.

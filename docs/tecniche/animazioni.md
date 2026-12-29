@@ -162,6 +162,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Misurato:** ciclo di 1,067 s, 1,36 m/s, falcata 1,45 m. In appoggio il piede scivola meno di 0,8 mm a fotogramma, tranne il primo contatto; la suola non scende sotto −1 mm.
 - **Scartate:** circa 50 catture (passo irregolare, braccia diverse fra loro, curva). 100STYLE Neutral è lenta, 0,77 m/s, e curva.
 - **Corsa (28/12):** stesso script, regole `VELOCE`, cattura CMU 102_10 (fotogrammi 8-85). Ciclo di 0,567 s, 6,02 m/s come deciso da Valerio, falcata 3,40 m. In appoggio il piede scivola al massimo 1,9 mm a fotogramma.
+- **Gomiti nella corsa (29/12):** l'attore tiene le braccia sempre dietro (fino a 85° dalla verticale). `braccia_avanti` sposta in avanti tutta l'oscillazione di 32°: da 18° davanti a 54° dietro, con il gomito 15 cm sotto la spalla.
 
 ### Mani naturali nel passo
 - **Che cosa fa:** Orienta palmi e dita in modo naturale mentre Wren cammina.
@@ -172,9 +173,21 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Problema:** le mani catturate erano piatte e con i palmi indietro: la cattura non ha le dita, e il giro del polso era preso rispetto a una posa neutra diversa dalla nostra.
 - **Come funziona:** si dice nel mondo dove guarda il palmo (la coscia, un po' indietro) e lo si porta sulla mano con il pollice avanti. Le dita stanno raccolte a cascata, più chiuse verso il mignolo.
 
+### Pose chiave costruite da zero
+- **Che cosa fa:** Costruisce le pose di un colpo a mano, senza movimento catturato, per approvarle ferme prima di animarle.
+- **Stato:** in prova. Aspetta il parere di Valerio sulle pose del colpo pesante.
+- **Dove sta:** `tools/blender/wren/anima/chiavi.py`, scheda `anima/schede/pesante_pose.json`, scatti con `prototypes/wren-animazioni/prova.tscn`. PR 890.
+- **Costo:** nessuno in gioco.
+- **Fonte:** pratica comune, script nostro
+- **Problema:** il primo colpo pesante veniva da una battuta di baseball, con mani e lama guidate sopra un corpo che faceva altro: senza coordinazione né peso.
+- **Come funziona:** la scheda dice dove stanno bacino, busto, testa, piedi, mani e lama. I piedi piatti restano a terra e il tallone si alza ruotando sull'avampiede; gambe e braccia si chiudono con due ossa; la clavicola accompagna la mano; tutte e due le mani tengono il manico.
+- **Limiti del polso:** lo script misura piega e giro di ogni polso e cerca come girare il pugno sul manico. Sopra i 50° circa la posa si corregge spostando mani, lama e gomiti.
+- **Misurato (sei pose):** mani sul manico entro 0,1 mm, polsi fra 2° e 52°, lama ad almeno 30 mm dal corpo.
+- **Fonti lette:** [colpi di spada a due mani](../ricerche/colpi-di-spada/README.md).
+
 ### Salti, capriole e colpi da movimento catturato
 - **Che cosa fa:** Salti, capriole e colpi di spada ricavati da movimenti catturati.
-- **Stato:** in prova. Valerio le tiene come base (28/12), con il leggero a una mano e il pesante a spazzata.
+- **Stato:** in prova. Valerio tiene salto, capriola e colpo leggero come base; il colpo pesante a spazzata è bocciato (29/12) e si rifà da [pose costruite da zero](#pose-chiave-costruite-da-zero).
 - **Dove sta:** `tools/blender/wren/anima/azione.py`, `tocca_corpo.py`, `esporta_colpo.py`, schede in `anima/schede/`, film di prova in `prototypes/wren-animazioni/`. PR 890.
 - **Costo:** non misurato.
 - **Fonte:** pratica comune, script nostro

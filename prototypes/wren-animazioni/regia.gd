@@ -199,7 +199,7 @@ func _mostra(i: int) -> void:
 	_camera.look_at(fuoco + Vector3(0, inq[3], 0))
 	# la stessa versione del modello per tutta l'inquadratura: niente scambi a meta' mossa
 	_materiali.segui(dist - 0.4)
-	_scritta.text = NOMI[mossa] + ("  (rallentato)" if r[3] < 1.0 else "")
+	_scritta.text = NOMI.get(mossa, mossa) + ("  (rallentato)" if r[3] < 1.0 else "")
 
 
 func _process(_delta: float) -> void:
