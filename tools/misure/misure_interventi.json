@@ -2,8 +2,8 @@
  {
   "nome": "interventi",
   "titolo": "Prove in corso (pini, ombre, acqua, sabbia, bagnato) e torre, QHD, anche in movimento",
-  "ramo": "claude/project-thread-d940m1",
-  "commit": "76fc7f794",
+  "ramo": "claude/project-thread-dpawcq",
+  "commit": "bf6692dba",
   "comando": [
    "{godot}",
    "--path",
@@ -17,7 +17,7 @@
    "2560x1440",
    "punti={uscita}/../../giro-uscita/porto/costi.json"
   ],
-  "minuti": 75,
+  "minuti": 150,
   "attesi": [
    "costi.md",
    "costi.json"
@@ -28,8 +28,8 @@
  {
   "nome": "porto-ora",
   "titolo": "Porto di oggi, QHD",
-  "ramo": "claude/project-thread-d940m1",
-  "commit": "76fc7f794",
+  "ramo": "claude/project-thread-dpawcq",
+  "commit": "bf6692dba",
   "comando": [
    "{godot}",
    "--path",
@@ -55,8 +55,8 @@
  {
   "nome": "porto-ora-fhd",
   "titolo": "Porto di oggi, Full HD",
-  "ramo": "claude/project-thread-d940m1",
-  "commit": "76fc7f794",
+  "ramo": "claude/project-thread-dpawcq",
+  "commit": "bf6692dba",
   "comando": [
    "{godot}",
    "--path",
