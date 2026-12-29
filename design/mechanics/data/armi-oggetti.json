@@ -1671,8 +1671,11 @@
     "iron": 2
    },
    "land": 4
-  }
- ],
+  },
+    {"id": "tidewort", "name": "Erba di marea", "kit_limit": [2, 2], "refill": "raccolta negli orti; si usa un tonico alla volta", "effect": "ricarica della stamina +25% per 4 minuti", "recipe": null, "land": 5},
+    {"id": "limpetwort", "name": "Erba patella", "kit_limit": [2, 2], "refill": "raccolta negli orti; si usa un tonico alla volta", "effect": "presa in arrampicata +50% e salita gratis +40% per 5 minuti", "recipe": null, "land": 5},
+    {"id": "harbour_holly", "name": "Agrifoglio del porto", "kit_limit": [2, 2], "refill": "raccolta negli orti; si usa un tonico alla volta", "effect": "danni subiti -10% per 4 minuti", "recipe": null, "land": 5}
+  ],
  "kit_pouches": [
   {
    "id": "pouch_bandage",

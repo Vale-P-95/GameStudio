@@ -16,7 +16,8 @@ var count: int = 1
 var taken: bool = false
 
 
-static func create(id: StringName, amount: int, player_layer: int) -> GatherPoint:
+## `model` draws a plant of its own instead of the item's, without the old ink outline.
+static func create(id: StringName, amount: int, player_layer: int, model := "") -> GatherPoint:
 	var point := GatherPoint.new()
 	point.item_id = id
 	point.count = amount
@@ -28,7 +29,7 @@ static func create(id: StringName, amount: int, player_layer: int) -> GatherPoin
 	collider.shape = shape
 	collider.position.y = 0.8
 	point.add_child(collider)
-	point._build_look()
+	point._build_look(model)
 	return point
 
 
@@ -38,13 +39,19 @@ func set_taken(value: bool) -> void:
 	visible = not value
 
 
-func _build_look() -> void:
-	var path := MODELS % item_id
+func _build_look(own: String) -> void:
+	var path := own if own != "" else MODELS % item_id
 	if not ResourceLoader.exists(path):
 		push_warning("Gather point: no model at %s" % path)
 		return
 	var model := (load(path) as PackedScene).instantiate() as Node3D
 	add_child(model)
+	if own != "":
+		for node in model.find_children("*", "MeshInstance3D", true, false):
+			var drawn := (node as MeshInstance3D).mesh
+			for surface in drawn.get_surface_count():
+				(drawn.surface_get_material(surface) as BaseMaterial3D).vertex_color_use_as_albedo = true
+		return
 	var ink := ShaderMaterial.new()
 	ink.shader = load(OUTLINE)
 	ink.set_shader_parameter("width", OUTLINE_WIDTH)

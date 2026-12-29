@@ -4691,3 +4691,24 @@ msgstr "Scotta. Scotta. Buona. Scotta."
 
 msgid "Night, ducks. I know where you sleep."
 msgstr "Notte, anatre. So dove dormite."
+
+msgid "Tidewort"
+msgstr "Erba di marea"
+
+msgid "Limpetwort"
+msgstr "Erba patella"
+
+msgid "Harbour holly"
+msgstr "Agrifoglio del porto"
+
+msgid "UI.HUD.HERB_PROMPT"
+msgstr "Raccogli: {name} [{key}] (tieni premuto per masticarla)"
+
+msgid "UI.HUD.TONIC_tidewort"
+msgstr "Erba di marea: stamina più rapida"
+
+msgid "UI.HUD.TONIC_limpetwort"
+msgstr "Erba patella: presa più salda"
+
+msgid "UI.HUD.TONIC_harbour_holly"
+msgstr "Agrifoglio del porto: colpi più leggeri"

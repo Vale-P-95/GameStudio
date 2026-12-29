@@ -201,3 +201,13 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** nostra; tavola 1 (due riquadri in alto) e tavola 2 di orti, corderia e vedetta. Scansioni Poly Haven, CC0.
 - **Immagine:** [tavola, prima e dopo](../../production/qa/evidence/narrows-porto/orti-2026-12-29.jpg)
 - **Errori da non rifare:** legature di corda modellate a nodo costavano 200 mila triangoli a rastrelliera, ora sono giri di filo leggeri; un muro fatto a tratti separati mostrava una riga verticale a ogni giunta; le sei rastrelliere erano finite su una fila sola (E-280); con la tinta dei vertici vicina a 1 la vasca bagnata sembrava slavata contro il muro: la pietra umida sta sotto 0,45; dove la pancia del muro rientrava, i sassi sparivano dentro il blocco grigio.
+
+### Piante da raccogliere negli orti
+
+- **Cosa:** quattro piante con sagoma e colore diversi, da riconoscere da lontano: foglie modellate (niente ritagli in trasparenza), colore per vertice moltiplicato per una sola texture di venature 1024 disegnata dallo script; niente contorno disegnato.
+- **Dove:** `tools/blender/narrows_porto/zone/piante_orto.py` → `assets/art/3d/props/gather/gather_orto_*.glb`; posti in `src/levels/narrows_porto/data/orti_erbe.json`; `herb_garden.gd` usa la raccolta, le scorte e la cintura delle altre terre; `src/data/tonic.gd` è l'effetto a tempo.
+- **Costo:** 10, 15, 17 e 8 mila triangoli (erbe, tidewort, limpetwort, agrifoglio), due copie ciascuna. Ms e memoria sul PC da misurare.
+- **Scartato:** la prima limpetwort con foglioline a maglia fitta (178 mila triangoli).
+- **Stato:** nel porto di prova, da approvare sulle immagini.
+- **Fonte:** metodo nostro, sulle tecniche di `ortaggi.py` e sulla raccolta D-057 (`src/levels/gathering/`); richiesta di Valerio del 29/12/2026.
+

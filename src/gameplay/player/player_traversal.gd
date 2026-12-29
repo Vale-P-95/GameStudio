@@ -328,8 +328,8 @@ func process_climb(delta: float) -> void:
 		return
 	_climb_time += delta
 	if is_resting_on_hold():
-		p.grip = minf(p.grip + p.stats.climb_grip_regen * delta, p.stats.climb_grip)
-	elif _climb_time > p.stats.climb_free_time:
+		p.grip = minf(p.grip + p.stats.climb_grip_regen * delta, _max_grip())
+	elif _climb_time > p.stats.climb_free_time * p.tools.tonic.factor("climb_free"):
 		p.grip = maxf(p.grip - delta, 0.0)
 	var right := (-_climb_normal).cross(Vector3.UP).normalized()
 	var climb_up := -p.input.move.y
@@ -352,6 +352,11 @@ func process_climb(delta: float) -> void:
 		p._set_state(Player.State.MOVE)
 
 
+## Seconds of grip with what Wren has chewed.
+func _max_grip() -> float:
+	return p.stats.climb_grip * p.tools.tonic.factor("climb_grip")
+
+
 ## True while Wren overlaps a rest hold (an Area3D in group "climb_rest").
 func is_resting_on_hold() -> bool:
 	for node in p.get_tree().get_nodes_in_group(&"climb_rest"):
@@ -371,7 +376,7 @@ func forget_fall() -> void:
 func on_touchdown(height: float) -> void:
 	if p.state == Player.State.CLIMB:
 		return
-	p.grip = p.stats.climb_grip
+	p.grip = _max_grip()
 	if height > p.stats.fall_damage_height:
 		p.health.spend((height - p.stats.fall_damage_height) * p.stats.fall_damage_per_metre)
 	if p.state != Player.State.MOVE or height < p.stats.roll_fall_height or p.health.current <= 0.0:

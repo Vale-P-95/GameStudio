@@ -1,0 +1,10 @@
+{"points": [
+  {"id": "tidewort_1", "item": "tidewort", "count": 1, "x": 40.1, "y": 19.14, "z": -26.45, "model": "res://assets/art/3d/props/gather/gather_orto_tidewort.glb"},
+  {"id": "tidewort_2", "item": "tidewort", "count": 1, "x": 41.1, "y": 19.14, "z": -26.45, "model": "res://assets/art/3d/props/gather/gather_orto_tidewort.glb"},
+  {"id": "erbe_1", "item": "herbs", "count": 2, "x": 43.7, "y": 19.03, "z": -51.7, "model": "res://assets/art/3d/props/gather/gather_orto_herbs.glb"},
+  {"id": "erbe_2", "item": "herbs", "count": 2, "x": 42.9, "y": 19.03, "z": -51.9, "model": "res://assets/art/3d/props/gather/gather_orto_herbs.glb"},
+  {"id": "patella_1", "item": "limpetwort", "count": 1, "x": 48.9, "y": 20.15, "z": -52.23, "model": "res://assets/art/3d/props/gather/gather_orto_limpetwort.glb"},
+  {"id": "patella_2", "item": "limpetwort", "count": 1, "x": 51.15, "y": 20.6, "z": -52.27, "model": "res://assets/art/3d/props/gather/gather_orto_limpetwort.glb"},
+  {"id": "agrifoglio_1", "item": "harbour_holly", "count": 1, "x": 37.2, "y": 19.03, "z": -20.6, "model": "res://assets/art/3d/props/gather/gather_orto_holly.glb"},
+  {"id": "agrifoglio_2", "item": "harbour_holly", "count": 1, "x": 38.9, "y": 19.03, "z": -20.5, "model": "res://assets/art/3d/props/gather/gather_orto_holly.glb"}
+]}
