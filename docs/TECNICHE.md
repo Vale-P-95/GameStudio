@@ -323,7 +323,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 12 | 8 | 3 |
 | [Luce e ombre](#luce-e-ombre) | 37 | 8 | 19 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 6 | 4 |  |
-| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 30 | 9 | 10 |
+| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 31 | 9 | 10 |
 | [Piante](#piante) | 15 | 6 | 2 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 25 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 17 | 6 | 1 |
@@ -478,6 +478,7 @@ Schede complete: [tecniche/superfici.md](tecniche/superfici.md)
 | <a id="orme-disegnate-lungo-i-giri-dei-paesani"></a>[Orme disegnate lungo i giri dei paesani](tecniche/superfici.md#orme-disegnate-lungo-i-giri-dei-paesani) | in gioco | Disegna sulla neve le piste lasciate dai giri quotidiani dei paesani. |
 | <a id="base-del-masso-che-prende-la-terra"></a>[Base del masso che prende la terra](tecniche/superfici.md#base-del-masso-che-prende-la-terra) | in gioco | La base del masso si sporca di terra e prende un'ombra dove tocca il suolo. |
 | <a id="intonaco-scrostato-con-spessore"></a>[Intonaco scrostato con spessore](tecniche/superfici.md#intonaco-scrostato-con-spessore) | nel porto di prova | Dà profondità vera ai bordi dell'intonaco caduto. |
+| <a id="pochi-danni-nel-porto-scelti-a-mano"></a>[Pochi danni nel porto, scelti a mano](tecniche/superfici.md#pochi-danni-nel-porto-scelti-a-mano) | in prova | Rompe il muro solo dove c'è un motivo: la facciata della Casa 1 sulla terrazza (crepa che sale dal crollo per le fughe, due pietre cadute ai piedi) e quattro spigoli sulla banchina (stipite della porta del porto, due del pilastro di mezzo della rimessa, quello verso il mare), con la sagoma che cambia e i blocchi ai piedi. |
 | <a id="scansioni-libere-rielaborate-per-il-porto"></a>[Scansioni libere rielaborate per il porto](tecniche/superfici.md#scansioni-libere-rielaborate-per-il-porto) | nel porto di prova | Parte da fotografie misurate di intonaco, ardesia e pietra e le avvicina alle tavole. |
 | <a id="lastre-del-selciato-e-assi-del-pontile-da-scansioni-a-confronto-con-le-foto"></a>[Lastre del selciato e assi del pontile da scansioni, a confronto con le foto](tecniche/superfici.md#lastre-del-selciato-e-assi-del-pontile-da-scansioni-a-confronto-con-le-foto) | nel porto di prova | Dà al selciato del porto e al pontile una superficie propria, diversa da quella dei muri e delle travi. |
 | <a id="ardesia-dei-tetti-dallo-spacco-di-una-scansione"></a>[Ardesia dei tetti dallo spacco di una scansione](tecniche/superfici.md#ardesia-dei-tetti-dallo-spacco-di-una-scansione) | nel porto di prova | Dà ai tetti del porto lastre grigio azzurre lisce come nella tavola 6, al posto di una superficie granulosa e gialla. |

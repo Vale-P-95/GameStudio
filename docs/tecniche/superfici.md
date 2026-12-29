@@ -175,6 +175,18 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** Intonaco scrostato con spessore: parallasse profonda sulla mappa di altezza e riga d'ombra dipinta sotto ogni scaglia.
 - **Esito:** La profondità in Godot si conta in unità di UV: su un materiale da 4 m basta `heightmap_scale` 0,35.
 
+### Pochi danni nel porto, scelti a mano
+- **Che cosa fa:** Rompe il muro solo dove c'è un motivo: la facciata della Casa 1 sulla terrazza (crepa che sale dal crollo per le fughe, due pietre cadute ai piedi) e quattro spigoli sulla banchina (stipite della porta del porto, due del pilastro di mezzo della rimessa, quello verso il mare), con la sagoma che cambia e i blocchi ai piedi.
+- **Stato:** in prova. Nei pezzi del porto, millisecondi ancora da misurare sul PC.
+- **Dove sta:** `tools/blender/narrows_porto/danni.py` (dati e agganci a `blocco` e a `Cantiere.finisci`), `tools/blender/bordi_vissuti/` (schegge e crepe).
+- **Costo:** nei tre pezzi 258.146 → 295.434 triangoli (+14%, livelli lontani compresi), dati delle forme circa +1,5 MB (stima), nessuna texture nuova.
+- **Fonte:** inventata
+- **Esito in breve:** pochi spigoli rotti davvero, ognuno con il suo perché; il resto del muro esce identico
+- **Problema:** muri e spigoli tutti perfetti per un porto antico. Le sole scheggiature sulle facce, con i ciottoli a terra, non si leggevano.
+- **Come funziona:** ogni spigolo rotto è una riga di dati: posizione, verso, morsi (quota, mezza altezza, fondo) e motivo. Si infittiscono solo le facce attraversate dalla frattura, i punti oltre rientrano (ne resta un quinto di rilievo, così davanti e dietro non combaciano), la malta va un dito più dentro, la trama sulle facce rotte si rimette di piatto. Con `SENZA_DANNI=1` i tre pezzi escono identici byte per byte.
+- **Come si usa:** si aggiunge una riga in `danni.py` e si ricostruisce il pezzo.
+- **Limiti:** le collisioni restano quelle del porto in grigio. La riva e lo scivolo sono esclusi: lo script di oggi non rigenera il pezzo salvato.
+
 ### Scansioni libere rielaborate per il porto
 - **Che cosa fa:** Parte da fotografie misurate di intonaco, ardesia e pietra e le avvicina alle tavole.
 - **Stato:** nel porto di prova. Usata nel primo angolo del porto.

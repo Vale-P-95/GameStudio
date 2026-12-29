@@ -20,6 +20,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 import pianta  # noqa: E402
+import danni  # noqa: E402
 from pezzi_veri import (BRUNO, GRIGIO, VERDE, Cantiere, anello, arco, assito, blocco, corsi, cuscino, filo, finestra,  # noqa: E402
                         intonacata, muro, scatola, tinta_pietra, trave)
 
@@ -119,15 +120,16 @@ def muro_bucato(c, largo, alto, posa, buchi=(), corso=(0.20, 0.36), **altro):
                     x = b
             for a, b in liberi + [(x, largo)]:
                 if b - a > 0.06:
-                    h, prima, dentro = z1 - z0, len(c.parti["pietra"]), []
+                    h, dentro = z1 - z0, []
 
                     def porta(p, a=a, z0=z0, dentro=dentro):
-                        dentro.append(p[:, 1] > 0.05)
+                        if not danni.SONDA:  # il posto che la pietra avrà fra le parti, e i punti che la malta nasconde
+                            dentro.append((len(c.parti["pietra"]), (p[:, 1] > 0.05) & (not danni.INTERA)))
                         return posa(p + (a, 0, z0))
 
                     muro(c, b - a, h, porta, corso=(h, h + 1e-6), sporco=0,
                          tono=lambda z, z0=z0: sporco(z0 + z), muschio=lambda z, z0=z0: umido(z0 + z), **altro)
-                    for i, sepolti in enumerate(dentro, prima):  # quello che sta dietro la malta non lo vede nessuno
+                    for i, sepolti in dentro:  # quello che sta dietro la malta non lo vede nessuno
                         p, f, u, t_, l = c.parti["pietra"][i]
                         vivi = ~sepolti[f].all(1)
                         c.parti["pietra"][i] = (p, f[vivi], u[vivi], t_, l)
