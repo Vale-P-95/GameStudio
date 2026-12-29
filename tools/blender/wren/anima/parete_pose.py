@@ -78,6 +78,13 @@ def piede_parete(P, q, dove, forma, alto, guarda):
     return {"allungo": round(float(tesa), 2), "ginocchio": round(piega)}
 
 
+def caviglia(P, q):
+    """Gradi della caviglia: + punta giu', - punta verso lo stinco. Dal vero circa da -30 a 45."""
+    stinco = P.d[f"DEF-shin.{q}"] @ (P.coda[f"DEF-shin.{q}"] - P.testa[f"DEF-shin.{q}"])
+    avanti = P.d[f"DEF-foot.{q}"] @ np.array([0, -1.0, 0])
+    return round(90 - math.degrees(math.acos(np.clip(np.dot(verso(stinco), avanti), -1, 1))))
+
+
 def posa(P, x, forma, alto):
     m = {}
     x = dict(x)
@@ -104,6 +111,7 @@ def posa(P, x, forma, alto):
             punto = np.array([px, py, alto + pz + forma[q]["pianta"][2]])
             tesa, piega = S.gamba(P, q, punto, r, rz @ C.giro("X", giu - dita), verso(np.array(guarda, float)), forma)
             m["gamba " + q] = {"allungo": round(float(tesa), 2), "ginocchio": round(piega)}
+        m["gamba " + q] = {**m["gamba " + q], "caviglia": caviglia(P, q)}
     return m
 
 

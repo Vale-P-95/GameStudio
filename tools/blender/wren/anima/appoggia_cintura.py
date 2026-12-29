@@ -17,7 +17,7 @@ PEZZI = {"DEF-borsa": ("w_borsa", -1), "DEF-pendente_1": ("w_pendente_1", 1), "D
 SOPRA = 0.003  # quanto un pezzo morbido puo' affondare nella stoffa
 PENA = 2000.0  # gradi per metro: un millimetro che affonda vale due gradi di giro, cosi' non si ribalta per un'inezia
 AVANTI, FUORI = np.arange(0, 91, 6.0), np.arange(0, 49, 6.0)
-PENDENTE = 48.0  # le linguette sono corte: oltre questo giro starebbero dritte in aria
+PENDENTE = 78.0  # da accovacciato la linguetta si sdraia sulla coscia; oltre starebbe dritta in aria
 
 
 def punti_rigidi(ob, nome_maglia, osso):

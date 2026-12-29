@@ -220,7 +220,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Arrampicata su parete
 - **Che cosa fa:** Fa salire Wren su una parete con gli appigli: mano destra, mano sinistra, piede sinistro, piede destro.
-- **Stato:** in prova. Pose approvate da Valerio (29/12); il movimento aspetta il suo parere. Non nel gioco.
+- **Stato:** approvata da Valerio, pose e movimento (29/12). Non nel gioco.
 - **Dove sta:** `tools/blender/wren/anima/arrampicata.py` (movimento), `parete_pose.py` (pose ferme), scheda `anima/schede/arrampicata.json`. PR 953.
 - **Costo:** nessuno in gioco oltre alla clip.
 - **Fonte:** [quattro fotogrammi di una scalatrice vera e misure sulla sbarra](../ricerche/arrampicata/README.md)
@@ -231,6 +231,18 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Da decidere nel gioco:** la clip sale a 0,49 m/s, `climb_speed` è 1,5. Alla velocità di oggi andrebbe tre volte più in fretta: o si rallenta la salita o si allunga il passo.
 - **Limite:** solo salita; discesa e spostamento di lato mancano. Servono pietre che sporgono circa 5 cm.
 
+### Appiglio e risalita sul bordo
+- **Che cosa fa:** Porta Wren da appeso al bordo a in piedi sopra, già in cammino.
+- **Stato:** in prova. Sei pose ferme da approvare, movimento non ancora fatto (D-094).
+- **Dove sta:** `tools/blender/wren/anima/parete_pose.py` con la scheda `anima/schede/appiglio.json`. PR 953.
+- **Costo:** nessuno in gioco oltre alla clip.
+- **Fonte:** [fotogrammi veri posa per posa](../ricerche/arrampicata/README.md)
+- **Problema:** il nuovo Wren non sa risalire un bordo alto.
+- **Come funziona:** appeso con i piedi sul muro, trazione, petto sopra il bordo, braccia tese, piedi sul bordo, primo passo. Appeso ha le mani pari, così da lì potrà partire anche di lato.
+- **Misurato:** mani a meno di 1 mm dalla presa, caviglie fra -31° e 33°.
+- **Limite:** nelle pose 1, 2 e 4 i polpastrelli entrano nella pietra di 13-16 mm; si corregge nell'animazione. Il video dell'uscita è su un muretto con rincorsa, qui il bordo è a 2,5 m: i tempi vanno allungati.
+- **Confronto:** [le sei pose](../../production/qa/evidence/wren-definitivo/appiglio-pose.jpg)
+
 ### Borsa e linguette appoggiate alla coscia
 - **Che cosa fa:** Tiene la borsa e le linguette della cintura sopra i pantaloni quando la coscia si alza.
 - **Stato:** in prova. Applicata il 29/12 a corsa, salto lungo, discesa, colpo pesante e pose dello scavalco; la camminata non ne aveva bisogno. Capriola, salto e colpo leggero non sono ancora passati di qui.
@@ -239,7 +251,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** inventata
 - **Problema:** con la coscia alta la borsa ci finiva dentro e ne spuntava solo il bordo chiaro, che sembrava pelle tra le gambe.
 - **Come funziona:** a ogni fotogramma prova giri in avanti e in fuori e tiene quello che costa meno: un millimetro che affonda vale due gradi di giro. Dentro o fuori lo decide l'angolo solido delle braghe, che regge anche se il tubo è aperto. Poi il giro si distende nel tempo, senza scendere sotto il minimo.
-- **Misurato:** la borsa non entra più nei pantaloni in corsa e colpo pesante, 4 mm al massimo nel salto lungo e 14 nell'accosciata della discesa, dove una linguetta entra ancora di 40 mm.
+- **Misurato:** la borsa non entra più nei pantaloni in corsa e colpo pesante, 4 mm al massimo nel salto lungo e 14 nell'accosciata della discesa, dove una linguetta entra ancora di 40 mm. Dal 29/12 le linguette possono girare fino a 78° invece di 48°: in salita e appiglio si sdraiano sulla coscia. Le mosse di prima non sono state rifatte con il limite nuovo.
 - **Trappole:** la distanza dalla faccia più vicina, da sola, inganna: vicino al bordo aperto dà per interni punti che sono fuori e la borsa si ribalta.
 
 ### Posa viva da fermo e gesti

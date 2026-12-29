@@ -17,9 +17,10 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 PEZZI = [x + y for x in ("w_farsetto", "w_braghe") for y in ("", "_l1", "_l2")]
 LARGO = 0.03  # metri di stoffa su cui si media
-QUOTE = (1.00, 1.045)  # sotto la prima l'orlo e' tutto mediato, sopra la seconda non cambia
+QUOTE = (1.05, 1.08)  # sotto la prima l'orlo e' tutto mediato, sopra la seconda non cambia
 
 CENTRO = 0.06  # metri dal mezzo in cui il gluteo torna un osso a se'
+COPERTE = 1.10  # fin qui si leggono i pesi del farsetto per le braghe che copre
 SOTTO = (0.93, 0.975)  # fra queste quote le braghe passano dai pesi loro a quelli dell'orlo
 
 
@@ -28,11 +29,17 @@ def liscia(t):
     return t * t * (3 - 2 * t)
 
 
+def quattro(n):
+    """Quattro ossa al massimo, senza scalini: a tutte si toglie il peso della quinta."""
+    n = np.maximum(n - np.sort(n, 1)[:, [-5]], 0)
+    return n / n.sum(1, keepdims=True)
+
+
 class Media:
     """Pesi medi dell'orlo, letti dal farsetto pieno, per angolo attorno alla vita e quota."""
 
-    def __init__(self, pos, w):
-        qui = pos[:, 2] < QUOTE[1] + LARGO
+    def __init__(self, pos, w, fino=QUOTE[1] + LARGO):
+        qui = pos[:, 2] < fino
         self.centro = np.array([0.0, pos[qui, 1].mean()])
         self.q, self.w = self.piano(pos[qui]), w[qui]
 
@@ -40,16 +47,25 @@ class Media:
         a = np.arctan2(*(p[:, :2] - self.centro).T)
         return np.column_stack([np.cos(a) * 0.16, np.sin(a) * 0.16, p[:, 2]])
 
-    def __call__(self, pos, w, ossa, braghe=False):
+    def vicini(self, pos, largo):
+        k = np.exp(-0.5 * ((self.piano(pos)[:, None] - self.q[None]) ** 2).sum(2) / largo**2)
+        return k @ self.w / k.sum(1, keepdims=True)
+
+    def sotto(self, pos, w):
+        """Le braghe coperte prendono i pesi che il farsetto ha gia' avuto in quel punto."""
+        i = np.flatnonzero(pos[:, 2] > SOTTO[0])
+        f = liscia((pos[i, 2] - SOTTO[0]) / (SOTTO[1] - SOTTO[0]))[:, None]
+        esce = w.copy()
+        esce[i] = quattro((1 - f) * w[i] + f * self.vicini(pos[i], LARGO / 2))
+        return esce
+
+    def __call__(self, pos, w, ossa):
         esce = w.copy()
         # la fibbia resta rigida
         fibbia = (np.abs(pos[:, 0]) < 0.05) & (pos[:, 1] < -0.1135) & (pos[:, 2] > 0.995)
-        i = np.flatnonzero((pos[:, 2] < QUOTE[1]) & ((pos[:, 2] > SOTTO[0]) if braghe else ~fibbia))
-        k = np.exp(-0.5 * ((self.piano(pos[i])[:, None] - self.q[None]) ** 2).sum(2) / LARGO**2)
+        i = np.flatnonzero((pos[:, 2] < QUOTE[1]) & ~fibbia)
         f = 1 - liscia((pos[i, 2] - QUOTE[0]) / (QUOTE[1] - QUOTE[0]))[:, None]
-        if braghe:
-            f *= liscia((pos[i, 2] - SOTTO[0]) / (SOTTO[1] - SOTTO[0]))[:, None]
-        n = (1 - f) * w[i] + f * (k @ self.w / k.sum(1, keepdims=True))
+        n = (1 - f) * w[i] + f * self.vicini(pos[i], LARGO)
         bacino, spina = ossa.index("DEF-hips"), ossa.index("DEF-spine.001")
         g = f[:, 0] * n[:, spina]
         n[:, spina] -= g
@@ -60,8 +76,7 @@ class Media:
             n[:, gluteo] -= g
             n[:, bacino] += g / 2
             n[:, coscia] += g / 2
-        n = np.maximum(n - np.sort(n, 1)[:, [-5]], 0)
-        esce[i] = n / n.sum(1, keepdims=True)
+        esce[i] = quattro(n)
         return esce
 
 
@@ -83,8 +98,9 @@ def su_glb(entra, esce):
             pezzi.append((nome, p, a, np.column_stack([x, -z, y]), w / w.sum(1, keepdims=True)))
     pieni = [x for x in pezzi if x[0] == "w_farsetto"]
     media = Media(np.concatenate([x[3] for x in pieni]), np.concatenate([x[4] for x in pieni]))
+    nuovo = Media(np.concatenate([x[3] for x in pieni]), np.concatenate([media(x[3], x[4], ossa) for x in pieni]), COPERTE)
     for nome, p, a, pos, w in pezzi:
-        nuovi = media(pos, w, ossa, "braghe" in nome)
+        nuovi = nuovo.sotto(pos, w) if "braghe" in nome else media(pos, w, ossa)
         cambia = np.abs(nuovi - w).sum(1) > 1e-4
         i4, w4 = vita.quattro(nuovi)
         for k, v in (("JOINTS_0", i4), ("WEIGHTS_0", w4)):
@@ -110,8 +126,10 @@ def su_blend(entra, esce):
                 if x.group in nomi:
                     w[v.index, nomi[x.group]] = x.weight
         w /= np.maximum(w.sum(1, keepdims=True), 1e-9)
-        media = media or Media(pos, w)
-        nuovi = media(pos, w, ossa, "braghe" in nome)
+        if media is None:  # il farsetto pieno e' il primo dei pezzi
+            media = Media(pos, w)
+            nuovo = Media(pos, media(pos, w, ossa), COPERTE)
+        nuovi = nuovo.sotto(pos, w) if "braghe" in nome else media(pos, w, ossa)
         cambia = np.flatnonzero(np.abs(nuovi - w).sum(1) > 1e-4)
         for i in cambia:
             for x in list(o.data.vertices[i].groups):

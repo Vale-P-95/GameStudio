@@ -365,8 +365,8 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Costo:** nessuno: cambiano solo i pesi.
 - **Fonte:** inventata
 - **Problema:** punti a pochi millimetri avevano pesi diversi di un decimo, che a coscia alzata diventano quasi un centimetro.
-- **Come funziona:** i pesi si mediano su 3 cm di stoffa e valgono per i due strati del farsetto, per i LOD e per le braghe che stanno sotto. Al centro il gluteo si divide fra bacino e coscia, così bastano quattro ossa.
-- **Scartato:** mediare solo il farsetto: al centro le braghe lo bucavano. Togliere di netto il quinto osso: faceva una tacca nel mezzo.
+- **Come funziona:** i pesi si mediano su 3 cm di stoffa fino a 1,05 m da terra, sfumano a 1,08 e valgono per i due strati del farsetto, per i LOD e per le braghe che stanno sotto. Al centro il gluteo si divide fra bacino e coscia, così bastano quattro ossa.
+- **Scartato:** mediare solo il farsetto: al centro le braghe lo bucavano. Togliere di netto il quinto osso: faceva una tacca nel mezzo. Sfumare più in basso, fra 1,00 e 1,045 m: restavano due macchie scure fra le pieghe dietro.
 
 ### Avambraccio dentro la manica
 - **Che cosa fa:** Toglie la macchia scura che si apriva nella piega del gomito a braccio piegato.
