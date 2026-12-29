@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ShorePlanting" format=3]
+
+[ext_resource type="Script" path="res://src/levels/narrows_porto/riva/shore_planting.gd" id="1_shore_planting"]
+
+[resource]
+script = ExtResource("1_shore_planting")
+kinds = PackedStringArray("gomena", "gomena", "leccio", "leccio", "corbezzolo", "corbezzolo")
+places = Array[Transform3D]([Transform3D(-0.3420, 0, 0.9397, 0, 1.000, 0, -0.9397, 0, -0.3420, -16.400, 23.069, -49.200), Transform3D(-0.1598, 0, -0.9060, 0, 0.920, 0, 0.9060, 0, -0.1598, 54.300, 19.026, -24.300), Transform3D(0.7071, 0, -0.7071, 0, 1.000, 0, 0.7071, 0, 0.7071, 47.500, 19.356, -35.500), Transform3D(0.6894, 0, 0.5785, 0, 0.900, 0, -0.5785, 0, 0.6894, 42.000, 33.976, -61.000), Transform3D(0.5000, 0, 0.8660, 0, 1.000, 0, -0.8660, 0, 0.5000, 54.800, 12.916, -8.800), Transform3D(-0.8457, 0, -0.3078, 0, 0.900, 0, 0.3078, 0, -0.8457, 46.500, 19.159, -23.200)])
