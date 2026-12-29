@@ -26,23 +26,24 @@
 		"gruppo": "Sea",
 		"giorno": "amb_narrows_surf_01",
 		"notte": "amb_narrows_sea_night_01",
-		"misura": 5.0,
-		"portata": 34.0,
-		"livello": -3.0,
+		"misura": 16.0,
+		"portata": 75.0,
+		"livello": 3.0,
 		"respiro": 23.0,
-		"calma": -9.0,
+		"calma": -7.0,
 		"punti": [
 			[-3.0, 0.0, 3.0], [-3.0, 0.0, 14.0], [61.0, 0.0, 8.0], [-9.0, 0.0, -5.0],
 			[-1.0, 0.0, -17.0], [-1.0, 0.0, -32.0], [2.0, 0.0, -47.0], [-9.0, 0.0, -44.0],
 			[-9.0, 0.0, -61.0], [-34.0, 0.0, -44.0], [-34.0, 0.0, -60.0], [-57.0, 0.0, -36.0],
-			[-44.0, 0.0, -16.0], [-31.0, 0.0, -18.0], [-38.0, 0.0, 4.0], [-24.0, 0.0, 12.0]
+			[-44.0, 0.0, -16.0], [-31.0, 0.0, -18.0], [-38.0, 0.0, 4.0], [-24.0, 0.0, 12.0],
+			[14.0, 0.0, 40.0], [42.0, 0.0, 40.0]
 		]
 	},
 	"vento": {
 		"suoni": ["amb_narrows_cliff_wind_01", "amb_narrows_cliff_wind_02"],
-		"misura": 7.0,
-		"portata": 26.0,
-		"livello": -7.0,
+		"misura": 11.0,
+		"portata": 34.0,
+		"livello": 0.0,
 		"respiro": 37.0,
 		"calma": -40.0,
 		"punti": [
@@ -52,32 +53,32 @@
 	},
 	"pini": {
 		"suoni": ["amb_narrows_pines_01", "amb_narrows_pines_02"],
-		"misura": 4.0,
+		"misura": 6.0,
 		"portata": 20.0,
-		"livello": -4.0,
+		"livello": 0.0,
 		"respiro": 29.0,
 		"calma": -26.0,
 		"punti": [[72.0, 29.0, -60.0], [82.0, 29.0, -59.0]]
 	},
 	"cantina": {
 		"suoni": ["amb_narrows_cave_drips_01"],
-		"misura": 3.5,
-		"portata": 16.0,
-		"livello": -4.0,
+		"misura": 5.0,
+		"portata": 20.0,
+		"livello": 0.0,
 		"respiro": 0.0,
 		"calma": 0.0,
 		"punti": [[11.0, 3.0, -57.0], [19.0, 3.0, -61.0]]
 	},
 	"relitto": {
 		"suoni": ["amb_narrows_wreck_01"],
-		"misura": 4.0,
+		"misura": 5.0,
 		"portata": 20.0,
-		"livello": -3.0,
+		"livello": 0.0,
 		"respiro": 31.0,
 		"calma": -18.0,
 		"punti": [[-44.0, 3.0, -26.0]]
 	},
-	"fuochi": {"suono": "amb_hearth_01", "misura": 1.6, "portata": 9.0, "livello": -4.0},
+	"fuochi": {"suono": "amb_hearth_01", "misura": 3.5, "portata": 12.0, "livello": 3.0},
 	"chiusi": [
 		[13.95, 10.4, -33.6, 6.7, 3.5, 7.5], [11.5, 23.0, -63.5, 13.0, 9.5, 8.0],
 		[10.0, 3.4, -17.4, 13.0, 3.3, 6.8], [29.5, 3.4, -18.35, 9.0, 7.4, 7.75],
@@ -88,7 +89,7 @@
 		"gabbiani": {
 			"gruppo": "Gulls",
 			"suoni": ["sfx_narrows_gull_%02d", "sfx_wildlife_gull_%02d"],
-			"riposo": [16.0, 42.0], "portata": 85.0, "misura": 13.0, "livello": -9.0, "di_giorno": true,
+			"riposo": [16.0, 42.0], "portata": 85.0, "misura": 20.0, "livello": -4.0, "di_giorno": true,
 			"punti": [
 				[24.0, 15.0, 20.0], [-10.0, 18.0, 13.0], [-20.0, 20.0, -20.0], [-46.0, 15.0, -30.0],
 				[14.0, 21.0, 9.0], [-8.0, 32.0, -56.0], [48.0, 24.0, -6.0]

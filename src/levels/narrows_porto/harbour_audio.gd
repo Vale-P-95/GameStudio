@@ -12,6 +12,8 @@ const BED := "res://audio/ambience/%s.ogg"
 const CALL := "res://audio/sfx/%s.wav"
 const GATE := "res://audio/sfx/sfx_door_open_%02d.wav"
 const PULL := "res://audio/sfx/sfx_work_rope_%02d.wav"
+## The theme stays under the waves (dB).
+const THEME_LEVEL := -13.0
 ## The loops of the open air, by their name in the file; the first is the sea.
 const AIR: Array[String] = ["mare", "vento", "pini", "relitto"]
 ## And those that sound under a roof.
@@ -136,6 +138,7 @@ func _theme() -> LandAudio:
 	var theme := LandAudio.new()
 	theme.name = "Theme"
 	theme.music = load(THEME)
+	theme.music_volume_db = THEME_LEVEL
 	return theme
 
 
