@@ -18,6 +18,7 @@ const CULLING := "occlusion culling"
 const FULL_PLANT_SHADOWS := "ombre intere delle piante basse"
 const PINE_SHADOWS := "ombre dei pini"
 const SOFT_PINES := "bordi sfumati dei pini"
+const HARDER := "ombre un po' meno morbide"
 const PINE_MATERIAL := "foglie_alte"
 const LOW_LEAVES := "res://assets/art/environments/narrows_riva/foglie_porto.gdshader"
 ## Places nearer than this (m) are the same one.
@@ -25,6 +26,26 @@ const SAME := 2.0
 
 var _seen: Array[Dictionary] = []
 var _made: Dictionary = {}
+
+
+## The filter of the shadows is not a property of anything: this makes it one. `lower` takes one
+## step of softness away from what the game asks by day or at dusk.
+class Filter:
+	var level: Node
+	var lower := false:
+		set(value):
+			lower = value
+			if not value:
+				level.call(&"_filter_shadows")
+				return
+			var dusk: bool = level.get_node("OpenSky").visible
+			RenderingServer.directional_soft_shadow_filter_set_quality(
+				(
+					RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
+					if dusk
+					else RenderingServer.SHADOW_QUALITY_SOFT_HIGH
+				)
+			)
 
 
 func _open_level() -> void:
@@ -46,6 +67,9 @@ func _find_voices() -> void:
 	var plants: ShorePlants = _level.get_node("HarbourShore/Plants")
 	_say(FULL_PLANT_SHADOWS, [[plants, &"lightened", false]])
 	_say_pines()
+	var filter := Filter.new()
+	filter.level = _level
+	_say(HARDER, [[filter, &"lower", true]])
 
 
 ## Where the cost of the pines lies: their shadows, or their leaves against the sky.
