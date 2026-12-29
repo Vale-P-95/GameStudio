@@ -20,6 +20,14 @@ sidechain = &"Voice"
 resource_name = "Trim"
 volume_db = -6.0
 
+[sub_resource type="AudioEffectAmplify" id="TrimSea"]
+resource_name = "Trim"
+volume_db = -6.0
+
+[sub_resource type="AudioEffectAmplify" id="TrimGulls"]
+resource_name = "Trim"
+volume_db = -6.0
+
 [resource]
 bus/0/name = &"Master"
 bus/0/solo = false
@@ -71,3 +79,25 @@ bus/6/mute = false
 bus/6/bypass_fx = false
 bus/6/volume_db = 0.0
 bus/6/send = &"Master"
+bus/7/name = &"Sea"
+bus/7/solo = false
+bus/7/mute = false
+bus/7/bypass_fx = false
+bus/7/volume_db = 0.0
+bus/7/send = &"Master"
+bus/7/effect/0/effect = SubResource("TrimSea")
+bus/7/effect/0/enabled = true
+bus/8/name = &"Gulls"
+bus/8/solo = false
+bus/8/mute = false
+bus/8/bypass_fx = false
+bus/8/volume_db = 0.0
+bus/8/send = &"Master"
+bus/8/effect/0/effect = SubResource("TrimGulls")
+bus/8/effect/0/enabled = true
+bus/9/name = &"Steps"
+bus/9/solo = false
+bus/9/mute = false
+bus/9/bypass_fx = false
+bus/9/volume_db = 0.0
+bus/9/send = &"Master"

@@ -1,0 +1,59 @@
+extends GdUnitTestSuite
+## What the harbour sounds like: the steps on each piece of it, the breath of sea and wind, and the
+## house walls that keep the open air out.
+
+const LAYOUT := "res://src/levels/narrows_porto/data/zone_grigio.json"
+const ROOM: Array = [[0.0, 0.0, 0.0, 6.0, 3.0, 6.0]]
+
+
+func _said() -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string(HarbourAudio.FILE))
+
+
+func test_each_piece_of_the_harbour_has_its_step() -> void:
+	var pieces: Array = JSON.parse_string(FileAccess.get_file_as_string(LAYOUT))["pezzi"]
+	var floors := HarbourFloors.new(pieces, _said()["passi"])
+	var expected := {
+		"Banchina": &"wren_step_stone",
+		"piano di Porta, prima rampa": &"wren_step_stone",
+		"pontile della spiaggia": &"wren_step_wood",
+		"asse del ponte12": &"wren_step_wood",
+		"spiaggia": &"wren_step_sand",
+		"prato_promontorio": &"wren_step_grass",
+		"Piano della locanda": &"wren_step_grass",
+		"Strada della cava": &"wren_step_gravel",
+		"Pineta": &"wren_step_leaves",
+		"aiuola3": &"wren_step_mud",
+	}
+	for piece: String in expected:
+		var step := PlayerSounds.step_for(floors.of(piece), false)
+		assert_str(String(step)).override_failure_message(piece).is_equal(String(expected[piece]))
+
+
+func test_the_wind_dies_down_and_comes_back() -> void:
+	var lowest := 0.0
+	var highest := -100.0
+	for second in 400:
+		var level := HarbourAudio.breath(second, 37.0, 1.0, -40.0)
+		lowest = minf(lowest, level)
+		highest = maxf(highest, level)
+	assert_float(lowest).is_less(-30.0)
+	assert_float(highest).is_greater(-6.0)
+
+
+func test_walls_keep_the_open_air_out() -> void:
+	assert_float(HarbourAudio.open_air_at(Vector3(3, 1.5, 3), ROOM)).is_equal(0.0)
+	assert_float(HarbourAudio.open_air_at(Vector3(20, 1.5, 3), ROOM)).is_equal(1.0)
+
+
+func test_every_sound_named_exists_and_has_a_bus() -> void:
+	var said := _said()
+	for kind in HarbourAudio.AIR + HarbourAudio.COVERED:
+		var spec: Dictionary = said[kind]
+		for stream: String in spec.get("suoni", [spec.get("giorno"), spec.get("notte")]):
+			assert_bool(ResourceLoader.exists(HarbourAudio.BED % stream)).is_true()
+	for title: String in said["voci"]:
+		for format: String in said["voci"][title]["suoni"]:
+			assert_bool(ResourceLoader.exists(HarbourAudio.CALL % (format % 1))).is_true()
+	for bus in AudioVolumes.BUSES:
+		assert_int(AudioServer.get_bus_index(bus)).is_greater(-1)

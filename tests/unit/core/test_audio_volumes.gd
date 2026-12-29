@@ -22,6 +22,9 @@ func test_the_layout_has_every_bus_and_nothing_skips_the_sliders() -> void:
 		&"UI": &"SFX",
 		&"Ambience": &"Master",
 		&"Voice": &"Master",
+		&"Sea": &"Master",
+		&"Gulls": &"Master",
+		&"Steps": &"Master",
 	}
 	for bus: StringName in sends:
 		var index := AudioServer.get_bus_index(bus)
@@ -48,6 +51,20 @@ func test_zero_mutes_and_moving_back_unmutes() -> void:
 	assert_bool(AudioServer.is_bus_mute(index)).is_true()
 	volumes.set_value(&"SFX", 1.0)
 	assert_bool(AudioServer.is_bus_mute(index)).is_false()
+
+
+func test_a_silenced_group_keeps_its_level_and_is_remembered() -> void:
+	var volumes := AudioVolumes.new(PATH)
+	volumes.set_value(&"Gulls", HALF)
+	volumes.set_muted(&"Gulls", true)
+	volumes.save()
+	var loaded := AudioVolumes.new(PATH)
+	loaded.load_saved()
+	var index := AudioServer.get_bus_index(&"Gulls")
+	assert_bool(AudioServer.is_bus_mute(index)).is_true()
+	loaded.set_muted(&"Gulls", false)
+	assert_bool(AudioServer.is_bus_mute(index)).is_false()
+	assert_float(loaded.value_of(&"Gulls")).is_equal(HALF)
 
 
 func test_values_and_mono_are_remembered() -> void:

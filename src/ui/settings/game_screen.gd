@@ -1,4 +1,4 @@
-## Options, "Game": the language.
+## Options, "Game": the language and where the camera stands behind Wren.
 class_name GameScreen
 extends CanvasLayer
 
@@ -9,6 +9,7 @@ var hub: OptionsHub
 
 var _was_paused := false
 var _language: Button
+var _view: Button
 
 
 func _ready() -> void:
@@ -17,6 +18,8 @@ func _ready() -> void:
 	var body := OptionsPage.build(self, &"game", "UI.OPTIONS.GAME", hub)
 	_language = MenuSheet.row(body, "UI.OPTIONS.LANGUAGE", _next_language)
 	_show_language()
+	_view = MenuSheet.row(body, "UI.OPTIONS.CAMERA_VIEW", _next_view)
+	_show_view()
 	OptionsPage.footer(body, close, hub)
 	_was_paused = get_tree().paused
 	get_tree().paused = true
@@ -38,6 +41,15 @@ func close() -> void:
 func _next_language() -> void:
 	GameSession.language.cycle()
 	_show_language()
+
+
+func _next_view() -> void:
+	GameSession.camera.step_view()
+	_show_view()
+
+
+func _show_view() -> void:
+	_view.text = CameraSettings.VIEWS[GameSession.camera.view]
 
 
 func _show_language() -> void:

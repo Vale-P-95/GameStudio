@@ -332,7 +332,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
 | [Edifici e oggetti](#edifici-e-oggetti) | 17 | 5 | 12 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
-| [Suono e musica](#suono-e-musica) | 7 | 3 |  |
+| [Suono e musica](#suono-e-musica) | 9 | 3 | 2 |
 | [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 22 |  |  |
 
 ### Pioggia e bagnato
@@ -704,6 +704,8 @@ Schede complete: [tecniche/suono.md](tecniche/suono.md)
 | <a id="varianti-ricavate-dal-suono-che-piace"></a>[Varianti ricavate dal suono che piace](tecniche/suono.md#varianti-ricavate-dal-suono-che-piace) | strumento in uso | Crea varianti di un suono approvato senza cambiarne il carattere. |
 | <a id="suoni-misurati-nel-gioco-vero"></a>[Suoni misurati nel gioco vero](tecniche/suono.md#suoni-misurati-nel-gioco-vero) | strumento in uso | Registra nel gioco quanto un gesto si sente sopra l'ambiente. |
 | <a id="suono-dambiente-misurato-contro-musica-e-sottofondo"></a>[Suono d'ambiente misurato contro musica e sottofondo](tecniche/suono.md#suono-dambiente-misurato-contro-musica-e-sottofondo) | strumento in uso | Dice di quanto un suono della scena sta sopra o sotto il sottofondo. |
+| <a id="suoni-del-porto-che-respirano-e-dipendono-dal-posto"></a>[Suoni del porto che respirano e dipendono dal posto](tecniche/suono.md#suoni-del-porto-che-respirano-e-dipendono-dal-posto) | nel porto di prova | nel porto si sente solo ciò che c'è vicino a Wren, e mare e vento salgono e quasi si spengono invece di restare sempre uguali. |
+| <a id="passi-letti-dal-nome-del-pezzo"></a>[Passi letti dal nome del pezzo](tecniche/suono.md#passi-letti-dal-nome-del-pezzo) | nel porto di prova | i passi di Wren suonano sabbia, pietra, legno, erba, ghiaia o aghi secondo il pezzo del porto che ha sotto. |
 
 ### Strumenti di misura e controllo
 

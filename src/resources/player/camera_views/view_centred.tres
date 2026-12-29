@@ -12,3 +12,5 @@ slow_fov = 65.0
 fast_distance = 5.0
 fast_place = 0.5
 fast_fov = 65.0
+narrow_room = 3.4
+narrow_distance = 3.0

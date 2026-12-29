@@ -1,9 +1,12 @@
-## The first screen: choose a land to walk into, or change the options.
+## The first screen: choose a land to walk into, or change the options. For now (29/12/2026) it
+## opens on the harbour, the scene under work.
 class_name MainMenu
 extends Control
 
 ## The land a new game starts in (I-153).
 const START_LAND := "res://src/levels/stillmere/stillmere_world.tscn"
+## The harbour of The Narrows, to be played as it stands. Its own start place is used.
+const HARBOUR := "res://src/levels/narrows_porto/zone/narrows_zone.tscn"
 ## Lands offered only to debug builds, as translation key and scene; a land with a village
 ## adds the open point in its middle (x, z) and the way Wren looks there, in degrees.
 const TEST_LANDS: Array[Array] = [
@@ -65,15 +68,15 @@ func _ready() -> void:
 	add_child(MenuBackdrop.new())
 	_column = MenuSheet.build(self, Color.TRANSPARENT, "", 620)
 	_title(_column)
+	_first = MenuSheet.button(_column, "UI.MENU.HARBOUR", enter.bind(HARBOUR))
+	MenuSheet.button(_column, "UI.MENU.PICTURE", _open_picture)
 	var saves := GameSession.save_service
 	var any := false
 	for slot in SaveService.SLOTS:
 		any = any or saves.has_slot(slot)
 	if saves.latest_slot() >= 0:
-		_first = MenuSheet.button(_column, "UI.MENU.CONTINUE", continue_game)
-	var fresh := MenuSheet.button(_column, "UI.MENU.NEW_GAME", _ask_new_game)
-	if _first == null:
-		_first = fresh
+		MenuSheet.button(_column, "UI.MENU.CONTINUE", continue_game)
+	MenuSheet.button(_column, "UI.MENU.NEW_GAME", _ask_new_game)
 	if any:
 		MenuSheet.button(_column, "UI.MENU.LOAD", _open_slots.bind(SlotsScreen.Mode.LOAD))
 	MenuSheet.button(_column, "UI.MENU.OPTIONS", _open_options)
@@ -162,6 +165,13 @@ func _open_slots(mode: SlotsScreen.Mode) -> void:
 
 func _open_options() -> void:
 	_show(OptionsHub.new())
+
+
+## The options, opened on what weighs on the graphics card.
+func _open_picture() -> void:
+	var hub := OptionsHub.new()
+	hub.tab = &"performance" if OptionsHub.TABS.has(&"performance") else &"video"
+	_show(hub)
 
 
 func _open(screen: Variant) -> void:

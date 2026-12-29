@@ -184,6 +184,7 @@ var _sling_out := false
 
 func _ready() -> void:
 	_feet = _make_player()
+	_feet.bus = &"Steps"
 	_body = _make_player()
 	_page = _make_player()
 	for sound: StringName in TAKES:
