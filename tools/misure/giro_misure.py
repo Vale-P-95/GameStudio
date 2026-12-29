@@ -31,7 +31,8 @@ import sys
 import time
 from pathlib import Path
 
-import registro
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import registro  # noqa: E402
 
 QUI = Path(__file__).resolve().parent
 SPAZIO_MINIMO = 6 * 1024**3
