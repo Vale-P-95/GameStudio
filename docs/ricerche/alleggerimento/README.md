@@ -7,6 +7,8 @@ Che cosa pesa davvero nel porto, misurato il 29/12: [classifica dei costi](class
 Ricerca del 25/12/2026, chiesta da Valerio. **Niente installato, provato o misurato di nuovo**: i numeri nostri sono quelli già nel repo.
 Non ripete [ottimizzazione](../../tech/ottimizzazione-godot-gtx1660.md), [tecniche nuove](../../tech/tecniche-nuove-rendering-2026-12.md) e [memoria texture](../../tech/memoria-texture.md).
 
+Altre pagine: [vegetazione fitta e fotogrammi stabili](vegetazione-e-stabilita.md) (29/12: studi, fattibilità in Godot 4.7, proposte per la rupe) e [classifica dei costi](classifica-costi-porto.md).
+
 ## In breve
 
 - **Non ho trovato nulla che recuperi 3-8 ms in QHD lasciando l'immagine identica.** Quello che lascia l'immagine uguale vale, a stima, frazioni di ms fino a 1-2 ms.
