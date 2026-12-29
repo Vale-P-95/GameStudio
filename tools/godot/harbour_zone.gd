@@ -44,6 +44,11 @@ func _find_voices() -> void:
 		_say(title, changes)
 
 
+## Its places are told above: there is nothing to look for.
+func _worst_spots() -> Array[Vector4]:
+	return []
+
+
 func _more_spots(_spots: Array[Vector4]) -> Array[Vector4]:
 	var spots: Array[Vector4] = []
 	for stand in STANDS:

@@ -9,7 +9,8 @@ const SHEET := 2048.0
 ## Meta of a mesh whose leaves were cut by leaf_import.gd: its triangles before the cut.
 const DRAWN := &"triangles_drawn"
 ## Materials of the plants that wear the sheet of the leaves.
-const LEAVES: Array[String] = ["foglie_alte", "foglie_rupe"]
+## Not the needles of the pines ("foglie_alte"): cutting them saved nothing on the PC.
+const LEAVES: Array[String] = ["foglie_rupe"]
 ## Corners of the outline of each piece: as few as cut enough. A card has four.
 const CORNERS := {
 	"ginestrone_a": 4,

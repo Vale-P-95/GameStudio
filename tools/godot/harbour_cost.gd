@@ -66,6 +66,8 @@ const BUDGET_60 := 16.7
 const BUDGET_30 := 33.3
 ## A frame this many times the median one is a jerk.
 const JERK := 2.0
+## Looking for the dearest points, the card may rest every so many places.
+const REST_EVERY := 10
 const WARM_UP := 30
 const MEASURED := 90
 const LOOKED := 15
@@ -462,6 +464,9 @@ func _worst_spots() -> Array[Vector4]:
 			await _go(light, at)
 			if not _sees_wren():
 				continue
+			if seen.size() % REST_EVERY == 0:
+				# Minutes of looking around without a pause bring the card to its limit.
+				await CardRest.rest(get_tree())
 			await _frames(1 if _software else 5)
 			var gpu := 0.0
 			var looked := 1 if _software else LOOKED
