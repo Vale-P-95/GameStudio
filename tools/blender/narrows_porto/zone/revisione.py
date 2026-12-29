@@ -11,6 +11,7 @@ import pianta as P
 
 BANCHINA, TERRAZZA, VELERIA, LOCANDA = 3.5, 10.5, 17.0, 23.0
 ALTOPIANO, CENGIA, CAVA = 19.0, 0.5, 14.0
+SACCHI = 18.0  # dove stanno i sacchi da colpire, al centro dello spiazzo dietro la veleria
 
 pareti, scale, prove, argini = [], [], {}, []
 
@@ -83,39 +84,71 @@ def altopiano(z):
 
 
 def corderia(z):
-    """2: serve una striscia lunga e dritta; i sacchi appesi sono i primi colpi senza avversario."""
+    """2: la fune si torce sul fianco di ponente, lungo il parapetto e al riparo della vela; i sacchi
+    hanno per se' tutto lo spiazzo dietro la veleria."""
     q = VELERIA
-    z.scatola("ruota della corderia", 6.6, 7.2, 46.5, 48.1, q, q + 1.7, "legno")
-    for x in (11.0, 14.6, 18.2):
-        z.scatola("cavalletto della corderia", x, x + 0.14, 46.8, 47.8, q, q + 0.86, "legno")
-    z.cilindro("fune in lavoro", (7.2, 47.3, q + 0.95), (21.6, 47.3, q + 0.9), 0.05, 0.05, "legno", 6)
-    z.scatola("slitta della corderia", 21.6, 22.9, 46.6, 48.0, q, q + 1.05, "legno")
-    # la ruota e la canapa stanno all'asciutto: una falda contro il muro della locanda
-    for x in (5.7, 8.5):
+    z.scatola("ruota della corderia", 5.65, 7.25, 47.2, 47.8, q, q + 1.7, "legno")
+    for y in (41.0, 43.0, 45.0):
+        z.scatola("cavalletto della corderia", 5.95, 6.95, y, y + 0.14, q, q + 0.86, "legno")
+    z.cilindro("fune in lavoro", (6.45, 47.2, q + 0.95), (6.45, 39.2, q + 0.9), 0.05, 0.05, "legno", 6)
+    z.scatola("slitta della corderia", 5.8, 7.1, 37.9, 39.2, q, q + 1.05, "legno")
+    # la ruota e la canapa stanno all'asciutto: una falda contro la rupe della locanda
+    for x in (5.5, 8.0):
         z.scatola("tettoia della corderia", x, x + 0.16, 45.7, 45.86, q, q + 2.55, "legno")
-    z.solido("tettoia della corderia", [(x, y, h + d) for x in (5.5, 8.86) for y, h in ((45.45, q + 2.5), (49.0, q + 3.4)) for d in (0, 0.14)], "tetto")
-    for x in (12.0, 16.6):
-        z.scatola("palco dei sacchi", x, x + 0.16, 43.3, 43.46, q, q + 2.7, "legno")
-    z.scatola("palco dei sacchi", 11.8, 16.96, 43.3, 43.46, q + 2.7, q + 2.86, "legno")
-    for x in (13.4, 15.2):
-        z.cilindro("sacco da colpire", (x, 43.38, q + 0.75), (x, 43.38, q + 1.85), 0.26, 0.22, "vela", 10)
-    _prova(z, "Attraverso la corderia", (28.2, 39.4, VELERIA), (25.4, 40.5, q), (25.4, 44.9, q), (7.8, 44.9, q))
+    z.solido("tettoia della corderia", [(x, y, h + d) for x in (5.4, 8.36) for y, h in ((45.45, q + 2.5), (49.0, q + 3.4)) for d in (0, 0.14)], "tetto")
+    # di traverso: davanti e dietro ai sacchi restano 7 m per spada, rincorsa, capriola e telecamera
+    x = SACCHI
+    for y in (42.9, 47.94):
+        z.scatola("palco dei sacchi", x - 0.08, x + 0.08, y, y + 0.16, q, q + 2.7, "legno")
+    z.scatola("palco dei sacchi", x - 0.08, x + 0.08, 42.7, 48.3, q + 2.7, q + 2.86, "legno")
+    for y in (44.85, 46.15):
+        z.cilindro("sacco da colpire", (x, y, q + 0.75), (x, y, q + 1.85), 0.26, 0.22, "vela", 10)
+        z.cilindro("corda del sacco", (x, y, q + 1.85), (x, y, q + 2.7), 0.03, 0.03, "legno", 6)
+    _prova(z, "Attraverso la corderia", (28.2, 39.4, VELERIA), (25.4, 40.5, q), (25.4, 45.5, q), (12.0, 45.5, q), (9.0, 44.0, q), (9.1, 34.7, q), (25.2, 34.7, q))
 
 
 def vedetta(z):
-    """3: la capanna di chi avvista i banchi; si guarda dal tetto, che da' sul porto."""
-    q, x0, x1, y0, y1 = LOCANDA, -30.6, -27.2, 50.9, 54.1
-    z.scatola("capanna della vedetta", x0, x1, y0, y1, q, q + 2.5, "muro")
-    z.scatola("tetto della vedetta", x0 - 0.2, x1 + 0.2, y0 - 0.2, y1 + 0.2, q + 2.5, q + 2.75, "tetto")
-    z.scatola("porta della vedetta", x0 + 1.1, x0 + 2.1, y0 - 0.06, y0, q, q + 2.1, "legno")
-    t = q + 2.75
+    """3: chi avvista i banchi sta al riparo alla finestra bassa sul mare; col sole sale sul tetto, da cui
+    si vedono porto, relitto e largo, e col corno chiama le barche."""
+    q, x0, x1, y0, y1 = LOCANDA, -31.6, -27.2, 50.9, 54.9
+    t, m = q + 2.75, 0.4
+    # la rupe finiva a x -28: uno sperone di roccia porta la capanna, che prima sporgeva nel vuoto
+    z.solido("sperone della vedetta", [(x, y, h) for h, a, b, c, d in ((14, -35.5, -27, 50.6, 58), (q, -33, -27, 50.2, 57))
+                                       for x in (a, b) for y in (c, d)], "roccia")
+    for p in z.pezzi:  # il pino ai piedi dei gradini sta piu' in la', come in harbour_pines.tres
+        v = p.get("vertici")
+        if p["nome"] in ("tronco", "chioma") and -30 < min(v[0::3]) < -26 or p["nome"] == "chioma" and max(v[0::3]) < -23.3:
+            p["vertici"] = [round(c + (3.4, 0, -1.4)[i % 3], 3) for i, c in enumerate(v)]
+    # muri: porta aperta a sud, verso il sentiero; finestra bassa a ponente, verso il mare
+    z.scatola("capanna della vedetta", x0, x1, y1 - m, y1, q, t - 0.25, "muro")
+    z.scatola("capanna della vedetta", x1 - m, x1, y0, y1 - m, q, t - 0.25, "muro")
+    z.scatola("capanna della vedetta", x0, -30.1, y0, y0 + m, q, t - 0.25, "muro")
+    z.scatola("capanna della vedetta", -28.8, x1 - m, y0, y0 + m, q, t - 0.25, "muro")
+    z.scatola("capanna della vedetta", -30.1, -28.8, y0, y0 + m, q + 2.15, t - 0.25, "muro")
+    for a, b, h0, h1 in ((y0 + m, 51.9, 0, 2.5), (53.7, y1 - m, 0, 2.5), (51.9, 53.7, 0, 0.75), (51.9, 53.7, 1.6, 2.5)):
+        z.scatola("capanna della vedetta", x0, x0 + m, a, b, q + h0, q + h1, "muro")
+    z.scatola("panca della vedetta", x0 + m, x0 + m + 0.42, 51.7, 53.9, q, q + 0.45, "legno")
+    z.scatola("braciere della vedetta", -28.4, -27.9, 53.7, 54.2, q, q + 0.6, "muro")
+    z.scatola("tetto della vedetta", x0 - 0.2, x1 + 0.2, y0 - 0.2, y1 + 0.2, t - 0.25, t, "tetto")
     z.parapetto(x0 - 0.2, x1 + 0.2, y1 - 0.1, y1 + 0.2, t)
     z.parapetto(x0 - 0.2, x0 + 0.1, y0 - 0.2, y1 - 0.1, t)
     z.parapetto(x0 + 0.1, x1 + 0.2, y0 - 0.2, y0 + 0.1, t)
-    z.parapetto(x1 - 0.1, x1 + 0.2, y0 + 0.1, 51.7, t)
-    z.parapetto(x1 - 0.1, x1 + 0.2, 53.1, y1 - 0.1, t)
-    _scala(z, "Scala della vedetta", (x1 + 0.26, 52.4, q), (x1 + 0.26, 52.4, t), (1, 0), (x1 - 0.7, 52.4, t))
-    _prova(z, "In cima alla vedetta", (-24, 50.6, q), (-25.4, 52.4, q), (x1 - 0.7, 52.4, t))
+    z.parapetto(x1 - 0.1, x1 + 0.2, 52.2, y1 - 0.1, t)
+    # gradini di pietra addossati al fianco di levante: si sale guardando il porto
+    largo, asse = 1.2, x1 + 0.8
+    z.scala("Gradini della vedetta", asse, 52.2 + 15 * z.PEDATA, q, 0, -1, largo, 16, t - q, q, "piano")
+    z.scatola("Pianerottolo della vedetta", x1 + 0.2, x1 + 1.4, y0 - 0.2, 52.2, q, t, "piano")
+    z.parapetto(x1 + 1.4, x1 + 1.65, y0 - 0.2, 52.2, t)
+    z.parapetto(x1 + 0.2, x1 + 1.65, y0 - 0.45, y0 - 0.2, t)
+    # il corno su un cavalletto di legno, nell'angolo che guarda il porto
+    z.scatola("sostegno del corno", -29.75, -29.65, y0 + 0.2, y0 + 0.3, t, t + 1.45, "legno")
+    z.scatola("sostegno del corno", -30.15, -29.25, y0 + 0.2, y0 + 0.3, t + 1.35, t + 1.45, "legno")
+    z.cilindro("corno", (-30.1, y0 + 0.25, t + 1.2), (-29.3, y0 + 0.25, t + 1.2), 0.04, 0.1, "vela", 8)
+    _prova(z, "In cima alla vedetta", (-24, 50.6, q), (-24.6, 57.6, q), (asse, 57.6, q), (asse, 51.7, t), (-28.2, 51.75, t), (-29.4, 52.8, t))
+    # sul ciglio dello sperone un parapetto basso, che non chiude la vista
+    z.parapetto(-33, -32.7, 50.6, 57, q, 0.5)
+    z.parapetto(-32.7, -27, 56.9, 57.2, q, 0.5)
+    _prova(z, "Dentro la vedetta", (-24, 49.8, q), (-29.45, 49.8, q), (-29.45, 52.6, q))
     z.luogo("Vedetta", -25.2, 51.2, q, 1, -0.2)
 
 

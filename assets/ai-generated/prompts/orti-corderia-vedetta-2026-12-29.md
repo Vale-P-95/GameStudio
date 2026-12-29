@@ -1,13 +1,13 @@
 # Orti, corderia e capanna della vedetta: due tavole (29/12/2026)
 
-`gpt_image_2_6`, 16:9, 4K (3840x2160), qualità high, 3,25 crediti a immagine: tre immagini, **9,75 crediti** sui 10 concordati con Valerio. Saldo dopo: 270,92. In attesa del parere di Valerio. Servono solo da guida per modellare, non entrano nel gioco.
+`gpt_image_2_6`, 16:9, 4K (3840x2160), qualità high, 3,25 crediti a immagine: tre immagini, **9,75 crediti** sui 10 concordati con Valerio. Saldo dopo: 270,92. **Pareri di Valerio (29/12):** approvati i due riquadri in alto (orti e scesa) e tutta la tavola di materiali e oggetti; corderia con più spazio attorno ai sacchi, vedetta con gradini di pietra al posto della scala. Per questi due vale il grigio, non il disegno. Servono solo da guida per modellare, non entrano nel gioco.
 Immagini e allegati: cartella condivisa del progetto, `porto-narrows/orti-corderia-vedetta/`.
 
 | Tavola | Job | Allegati | Esito |
 |---|---|---|---|
 | Luoghi, prima | `07799db8-e107-435b-99f2-3e1226c9b67b` | tutti e sei, nell'ordine sotto | scartata: vedetta senza parapetto sul tetto e con acqua che cade col sole, scala che non porta a un varco, gancio della slitta dal lato sbagliato, sacchi macchiati, fagioli più alti del muro |
-| **Luoghi, finale** | `35104b0b-185d-4798-8ccf-6b2fa48da170` | tavola prima; allegato 1; allegato 6 | da mostrare a Valerio |
-| **Materiali e oggetti** | `793c17f9-ea34-4752-931b-821c45f1843b` | luoghi finale; allegato 4; allegato 6 | da mostrare a Valerio |
+| **Luoghi, finale** | `35104b0b-185d-4798-8ccf-6b2fa48da170` | tavola prima; allegato 1; allegato 6 | approvati i due riquadri in alto |
+| **Materiali e oggetti** | `793c17f9-ea34-4752-931b-821c45f1843b` | luoghi finale; allegato 4; allegato 6 | approvata |
 
 ## Allegati: chi decide cosa
 

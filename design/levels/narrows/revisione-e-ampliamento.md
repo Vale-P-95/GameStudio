@@ -44,13 +44,21 @@ Proposta del 29/12/2026, dopo la conferma del grigio. Prima ciò che sta sul per
 | 2 | Cengia: masso, varco, scala di corda, anelli d'ormeggio, muro e pavimento della terrazza: **fatta il 29/12**, da misurare sul PC | tavole 7 e 8, per roccia e attrezzi | Scavalco, scala, arrampicata |
 | 3 | Reti, graticci e muri al posto delle otto barriere dei tetti; parapetti mancanti; sbarre alle porte chiuse; scale alte in pietra: **fatte il 29/12**, da misurare sul PC | tavola 2-5 | |
 | 4 | Barca sotto la gru e barca a remi sulle guide | tavola 7 | **Finite il 29/12** |
-| 5 | Orti, rastrelliere, parete dell'altopiano | manca | Appiglio, arrampicata |
-| 6 | Corderia con i sacchi, scala accanto al montacarichi | manca | Scala a pioli |
-| 7 | Capanna della vedetta | manca | Scala a pioli |
+| 5 | Orti, rastrelliere, parete dell'altopiano | **approvata il 29/12**: si può modellare | Appiglio, arrampicata |
+| 6 | Corderia con i sacchi, scala accanto al montacarichi | **approvata il 29/12** con lo spiazzo nuovo in grigio | Scala a pioli |
+| 7 | Capanna della vedetta | **approvata il 29/12** nel grigio rifatto | nessuna, si sale a piedi |
 
 **Aggiunte al grigio il 29/12**, perché ogni cosa abbia un uso: vasca degli orti ai piedi del muro della strada, riempita da una piccola sorgente della rupe, mucchio d'alghe per concime, tettoia sulla ruota della corderia. Nei modelli finiti il prato dell'altopiano va spianato attorno alle aiuole: oggi le copre.
 
-Per i passi 5-7 le tavole sono fatte il 29/12 e aspettano il parere di Valerio: [prompt, allegati e correzioni](../../../assets/ai-generated/prompts/orti-corderia-vedetta-2026-12-29.md). Ogni passo si misura sul PC in ms e memoria video prima del successivo.
+Per i passi 5-7 le tavole sono fatte il 29/12: [prompt, allegati e correzioni](../../../assets/ai-generated/prompts/orti-corderia-vedetta-2026-12-29.md). Valerio ha approvato orti, scesa dalla strada e materiali con oggetti; ha chiesto più spazio attorno ai sacchi e gradini di pietra alla vedetta.
+
+**Superfici (Valerio, 29/12):** non ripetere sempre le stesse, variare tipi di materiale e colori, renderle vissute e un po' rovinate; se serve se ne creano di nuove con Material Maker.
+
+**Corretto in grigio il 29/12** ([viste](../../../production/qa/evidence/narrows-porto/sacchi-vedetta-grigio-2026-12-29.jpg)):
+
+- **Sacchi:** uno spiazzo loro di circa 16 x 7 m dietro la veleria, telaio di traverso. Davanti e dietro restano 7-8 m; ai lati 3 m. La spada (2,1 m) a giro completo non tocca nulla, la capriola fa i suoi 4 m, la telecamera resta oltre 4,5 m: lo controlla `test_the_sacks_leave_room_for_sword_roll_and_camera`.
+- **Strumento delle corde:** sul fianco di ponente, lungo il parapetto: ruota sotto la tettoia, tre cavalletti, slitta dietro la vela. La fune scende da 14 a 8 m; quelle lunghe si fanno a tratti giuntati. Accanto si gira intorno alla veleria.
+- **Vedetta:** gradini di pietra sul fianco di levante (2,75 m, si sale guardando il porto), porta aperta, finestra bassa sul mare con panca e braciere, corno su un sostegno di legno sul tetto. Sotto c'è uno sperone di roccia: la capanna prima sporgeva nel vuoto. Due pini spostati, uno le cresceva dentro. Il muretto davanti alla finestra è alto 0,5 m, per vedere il mare da seduti. Ogni passo si misura sul PC in ms e memoria video prima del successivo.
 
 **Animazioni:** le quattro mosse sono in coda nel lavoro su Wren, dopo colpo pesante, Wren fermo e i due salti. Ordine consigliato per la mappa: scavalco, scala a pioli (la più usata: vedetta, cengia, relitto), appiglio, arrampicata. Fino ad allora valgono quelle del vecchio Wren.
 
