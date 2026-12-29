@@ -67,9 +67,13 @@ func _rests_at_the_inn(level: NarrowsZone) -> void:
 		await get_tree().physics_frame
 	assert_bool(inn.can_rest()).is_true()
 	level.player.health.spend(10.0)
+	var herbs := (level.get_node("HerbGarden") as HerbGarden).gathering.points
+	assert_array(herbs).is_not_empty()
+	herbs[0].set_taken(true)
 	# The rest itself, without the save that PlayKit ties to the signal.
 	for tie: Dictionary in level.rested.get_connections():
 		level.rested.disconnect(tie["callable"])
 	inn.rest()
 	assert_float(level.player.health.ratio()).is_equal(1.0)
+	assert_bool(herbs[0].taken).is_false()
 	assert_str(level.current_preset).is_not_equal(light)
