@@ -203,12 +203,14 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Pose dello scavalco
 - **Che cosa fa:** Porta Wren sopra un muretto in corsa, con una mano appoggiata e le gambe di lato.
-- **Stato:** in prova. Le prime sei pose sono state respinte da Valerio (29/12): gambe innaturali e una superficie tra le gambe. Rifatte lo stesso giorno, aspettano il suo parere; poi si anima.
+- **Stato:** in prova. Le prime sei pose sono state respinte da Valerio (29/12): gambe innaturali e una superficie tra le gambe. Respinte anche le seconde, rifatte lo stesso giorno: gambe innaturali e deformi. Trovata la causa (sotto); le terze partono dopo il sì di Valerio al piano.
 - **Dove sta:** `tools/blender/wren/anima/scavalco_pose.py`, scheda `anima/schede/scavalco_pose.json`. PR 890.
 - **Costo:** nessuno in gioco oltre alla clip.
 - **Fonte:** [guide di tecnica e catture misurate](../ricerche/scavalco/README.md), pose nostre
 - **Problema:** il nuovo Wren non ha lo scavalco, e le catture disponibili saltano senza mani.
 - **Come funziona:** le pose si danno nel mondo del muretto (0,9 m di altezza, come il masso della cengia, e 0,5 di profondità). La mano poggiata resta nello stesso punto della pietra: palmo in basso, dita stese, polso piegato al massimo di 80°; il braccio si chiude con due ossa. Stacca di sinistro e atterra di destro, come il salto lungo, così il passo della corsa continua. Le gambe passano dal lato opposto alla mano, una dopo l'altra: la destra davanti e quasi tesa, la sinistra dietro con il ginocchio in avanti e il piede in linea, mai sotto il bacino. Il ginocchio non si piega oltre 115° sopra la pietra.
+- **Perché le seconde erano deformi:** nelle pose 3 e 4 la coscia sinistra andava all'indietro di 136° e 154°, contro i 17° naturali; nella 2 la destra saliva a 143° ed era girata di 158° su se stessa, col ginocchio al contrario. `gamba` in `salti.py` ricava il lato del ginocchio dal punto che gli si dice di guardare: quando la coscia lo supera, il lato si ribalta. [Tavola](../../production/qa/evidence/wren-definitivo/scavalco-diagnosi-gambe.jpg).
+- **Controllo:** `tools/blender/wren/anima/angoli_gambe.py` stampa gli angoli di ogni giuntura accanto a quelli naturali ([fonti](../ricerche/scavalco/README.md)).
 - **Misurato:** nessuna parte del corpo nel muretto, mani fuori dai vestiti. Dallo stacco all'arrivo 0,42 s, vicino agli 0,4 s che il gioco usa oggi (`vault_time`).
 - **Da fare quando si anima:** altezze da 0,35 a 1,2 m (il gioco scavalca in quella fascia): la mano segue la cima vera.
 

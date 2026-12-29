@@ -15,6 +15,7 @@ Servono Blender 5.3 come modulo Python (`bpy`), `numpy` e, per i filmati, `WREN_
 | `salti.py` | salto lungo e discesa: `python3 salti.py schede/salto_lungo.json rig.blend uscita.blend`. Accanto a `rig.blend` servono le mosse nominate in `mosse` |
 | `scavalco_pose.py` | pose ferme dello scavalco con la mano sul muretto: `python3 scavalco_pose.py schede/scavalco_pose.json rig.blend uscita.blend` |
 | `appoggia_cintura.py` | borsa e linguette sopra la coscia che si alza: `python3 appoggia_cintura.py mossa.blend uscita.blend [ciclo]` |
+| `angoli_gambe.py` | angoli di anca, ginocchio e caviglia accanto a quelli naturali: `python3 angoli_gambe.py mossa.blend` |
 | `ombra_capelli.py` | forma liscia che fa l'ombra dei capelli nei primi piani |
 | `tocca_corpo.py` | misura mani e avambracci dentro il corpo vestito e allarga le braccia: `python3 tocca_corpo.py mossa.blend` |
 | `esporta_colpo.py` | sorgente, GLB, fasi e traiettoria della lama di un colpo: `python3 esporta_colpo.py colpo.blend spada.glb cartella` |

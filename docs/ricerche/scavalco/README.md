@@ -25,3 +25,18 @@ Ricerca del 29/12/2026 per lo scavalco di Wren nuovo.
 - Velocità media 3,1-3,5 m/s.
 
 Stessa fonte e stesse condizioni delle altre catture: [crediti](../../third-party/art-assets.md). Le catture non sono nel repository e nessun loro fotogramma è nelle pose.
+
+## Escursione naturale delle giunture (29/12, dopo il secondo rifiuto delle pose)
+| Giuntura | Limite | Fonte |
+|---|---|---|
+| Anca in avanti, all'indietro | 130°, 17° | [CDC, uomini 20-44 anni](https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html) |
+| Ginocchio | 138° | CDC |
+| Caviglia, punta su e giù | 13°, 55° | CDC |
+| Anca in fuori, in dentro | 30-50°, 20-30° | [Musculoskeletal Key](https://musculoskeletalkey.com/5-hip-biomechanics) |
+| Coscia che gira su se stessa, in dentro e in fuori | 30-40°, 40-60° | Musculoskeletal Key |
+
+Sono misure lente e da fermi: col peso sopra la caviglia si piega di più, e in corsa le nostre mosse approvate portano l'anca a 24° all'indietro. Contano gli sforamenti grandi e i giri della coscia, che nelle altre cinque mosse provate non ci sono. Lette con il riassunto automatico della pagina.
+
+Negli otto salti veri di sopra, tra 0,45 s prima e dopo il punto più alto: anca al massimo a 98° in avanti e 26° all'indietro, ginocchio a 141°, coscia aperta di lato fino a 47°. I bacini delle catture non hanno lo zero anatomico: qualche grado di differenza è normale.
+
+**Per Wren:** tenersi entro 110° d'anca e 125° di ginocchio, e aprire la coscia di lato invece di alzarla oltre.
