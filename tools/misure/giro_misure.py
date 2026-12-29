@@ -31,6 +31,8 @@ import sys
 import time
 from pathlib import Path
 
+import registro
+
 QUI = Path(__file__).resolve().parent
 SPAZIO_MINIMO = 6 * 1024**3
 FREDDA = 55  # °C a cui la scheda è di nuovo a riposo
@@ -270,9 +272,22 @@ def misura(voce, copia, godot, uscita, pausa):
         elif mancano:
             esito["perche"] = "non ha scritto " + ", ".join(mancano)
         esito["riuscita"] = not esito["perche"]
+        if esito["riuscita"]:
+            per_il_registro(voce, attesi, uscita)
     except Fermo as errore:
         esito["perche"] = str(errore)
     return esito
+
+
+def per_il_registro(voce, attesi, uscita):
+    """Il riassunto della misura per docs/misure/giri, da copiare nel repo (regola D-088)."""
+    file = [f for f in attesi if f.name in ("costi.json", "cammino.json")]
+    if not file:
+        return
+    nome = re.sub(r"[^a-z0-9-]+", "-", voce["nome"].lower())
+    testa = {"id": f"{time.strftime('%Y-%m-%d')}-{nome}", "titolo": voce["titolo"], "commit": voce["commit"], "note": "–", "prove": bool(voce.get("prove"))}
+    dati = [json.loads(f.read_text(encoding="utf-8")) for f in file]
+    registro.salva(testa | registro.riassumi(dati), uscita / "registro")
 
 
 def riepilogo(voci, esiti, uscita):
