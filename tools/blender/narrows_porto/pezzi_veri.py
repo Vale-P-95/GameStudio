@@ -154,6 +154,22 @@ def blocco(can, materiale, misure, posa, tondo=0.02, passo=0.16, ruvido=0.006, g
     can.aggiungi(materiale, mondo, facce, uv, c, liscio)
 
 
+def murato(can, materiale, misure, posa, *modi, oltre, **altri):
+    """Un `blocco` murato: i fianchi più in dentro di `oltre` stanno dietro la malta, e non si fanno."""
+    fondo = []
+
+    def segna(p):
+        fondo.append(p[:, 1].copy())
+        return posa(p)
+    blocco(can, materiale, misure, segna, *modi, **altri)
+    p, f, uv, tinta, liscio = can.parti[materiale][-1]
+    d = p[f]
+    piena = np.linalg.norm(np.cross(d[:, 2] - d[:, 0], d[:, -1] - d[:, 1]), axis=1) > 2e-6  # dove il taglio la schiaccia non resta niente
+    vista = piena & (fondo[-1][f].min(1) < oltre)
+    usati, f2 = np.unique(f[vista], return_inverse=True)
+    can.parti[materiale][-1] = (p[usati], f2.reshape(-1, f.shape[1]), uv[vista], tinta[usati], liscio)
+
+
 # ---------------------------------------------------------------- pietra
 
 CALDE = np.array([(1.00, 0.96, 0.90), (0.93, 0.91, 0.88), (1.06, 0.98, 0.88), (0.86, 0.85, 0.84), (1.0, 0.92, 0.84), (0.95, 0.96, 0.94)])
