@@ -2,6 +2,9 @@ extends GdUnitTestSuite
 ## What every finished piece of the three new places of The Narrows has to respect, whoever made it.
 
 const LEVEL := preload("res://src/levels/narrows_porto/zone/narrows_zone.tscn")
+## The roof of the lookout, and the room inside its parapets (x, z).
+const ROOF := 25.75
+const ROOF_INSIDE := Rect2(-31.5, -54.8, 4.2, 3.8)
 const FINISHED: Array[NodePath] = [
 	^"Cengia",
 	^"ScaleAlte",
@@ -95,3 +98,14 @@ func test_ropewalk_and_lookout_are_seen_where_they_stop_her() -> void:
 				. override_failure_message("%s %s" % [piece["nome"], solid])
 				. is_true()
 			)
+
+
+## The horn of the lookout is blown from the roof beside it, once at a time.
+func test_the_horn_is_blown_from_the_roof() -> void:
+	var horn: AlarmHorn = _level.get_node("Corno")
+	var spot := horn.global_position + horn.stand
+	assert_float(spot.y - ROOF).is_between(0.5, 1.4)
+	assert_bool(ROOF_INSIDE.has_point(Vector2(spot.x, spot.z))).is_true()
+	assert_bool(horn.blow()).is_true()
+	assert_bool(horn.blow()).is_false()
+	assert_str(tr(AlarmHorn.PROMPT)).is_not_equal(AlarmHorn.PROMPT)

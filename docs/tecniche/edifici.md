@@ -227,6 +227,15 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/discesa-scaletta-2026-12-29.jpg)
 - **Errori da non rifare:** E-282 e E-283. Il pozzo del montacarichi e la cantina sul mare non sono ancora modellati: dalla scaletta si vede attraverso.
 
+### Corno d'allarme: uno squillo di sintesi con la risposta delle scogliere
+- **Che cosa fa:** Dal tetto della vedetta Wren suona il corno: uno squillo di tre secondi e quattro echi sempre più sordi.
+- **Stato:** nel porto di prova dal 29/12, nodo `Corno`; suono provvisorio, da rivedere nello studio audio.
+- **Dove sta:** [alarm_horn.gd](../../src/levels/narrows_porto/zone/alarm_horn.gd), [sintesi](../../tools/audio/alarm_horn.py); prova `test_the_horn_is_blown_from_the_roof`.
+- **Come funziona:** parziali che si aprono con la forza del fiato, attacco che sale alla nota, aria al bocchino, risonanze sotto i 1500 Hz. Non si risuona finché gli echi non sono finiti.
+- **Costo:** un file mono da 6 secondi, nessun credito.
+- **Fonte:** nostra.
+- **Errori da non rifare:** nessuno finora. Controllato con le misure del segnale, non ancora ascoltato in gioco.
+
 ### Sacco che dondola: doppio pendolo smorzato, senza corpo solido
 - **Che cosa fa:** I due sacchi della corderia si piegano al collo e oscillano quando Wren li colpisce o ci passa contro.
 - **Stato:** nel porto di prova dal 29/12, nodi `Sacco0` e `Sacco1`.

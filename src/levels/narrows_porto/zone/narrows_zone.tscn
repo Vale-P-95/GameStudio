@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://src/levels/narrows_porto/zone/alarm_horn.gd" id="30_horn"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/discesa.glb" id="27_descent"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/discesa_terra.glb" id="28_turf"]
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/discesa_piante.tres" id="29_tufts"]
@@ -339,6 +340,10 @@ planting = ExtResource("29_tufts")
 until = PackedFloat32Array(8, 26, 140)
 light_above = 1500
 far_unshaded_under = 0.7
+
+[node name="Corno" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.1, 27, -51.15)
+script = ExtResource("30_horn")
 
 [node name="Sea" parent="." index="13"]
 map_path = "res://src/levels/narrows_porto/data/zone_mare.bin"

@@ -152,6 +152,9 @@ msgstr "Clic destro"
 msgid "KEY.MOUSE_3"
 msgstr "Clic centrale"
 
+msgid "UI.HUD.BLOW_HORN"
+msgstr "Suona il corno [{key}]"
+
 msgid "UI.HUD.GATHER_PROMPT"
 msgstr "Raccogli: {name} [{key}]"
 
