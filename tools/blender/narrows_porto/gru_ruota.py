@@ -54,6 +54,8 @@ X_ARRESTO = -0.165
 NOTTOLINO = np.array([OVEST + X_ARRESTO, MANOVELLA[1] + 0.205, MANI + 0.215])
 FUNE, SPESSA = 0.35, 0.019  # il piano della fune, e quanto è grossa
 TAMBURO = 0.17
+CAPO = (0.655, 0.0)  # dove il primo giro lascia la coda: x dalla mezzeria della ruota, e angolo dall'alto verso il braccio (rad)
+MEZZO_VARCO = 0.20  # dalla fune ai due ritti dell'albero: fra loro il cavo si sposta di lato mentre si avvolge
 ALBERO = -1.92
 GRONDA, COLMO, SPORTO, LUNGO = 4.98, 6.12, 0.42, 2.12
 MEZZO = (OVEST + EST) / 2
@@ -71,7 +73,7 @@ VIMINI = np.array([0.55, 0.36, 0.20])
 CALDO = np.array([1.06, 0.96, 0.84])  # la pietra della tavola tira al miele
 
 CRANE = dict(centre=[CX, CY, CIMA], axle=ASSE.tolist(), sheave=PULEGGIA.tolist(), crank=MANOVELLA.tolist(), gear=PIOLI / DENTI, arm=BRACCIO, grip=(sum(PRESA) / 2), teeth=SCATTI, pawl=NOTTOLINO.tolist(), drum=TAMBURO + SPESSA,
-             groove=GOLA + SPESSA, load=GANCIO + BRIGLIA + CESTA_H, quay=SUOLO, turn=GIRO, pole=[TIMONE[0].tolist(), TIMONE[1].tolist()])
+             groove=GOLA + SPESSA, tail=list(CAPO), load=GANCIO + BRIGLIA + CESTA_H, quay=SUOLO, turn=GIRO, pole=[TIMONE[0].tolist(), TIMONE[1].tolist()])
 
 
 def legno(da, a, largo, alto, c, tinta=1.0, **k):
@@ -313,15 +315,15 @@ def casa(c):
 
     # l'albero: due ritti gemelli, la fune passa in mezzo
     for s in (-1, 1):
-        x = FUNE + s * 0.145
+        x = FUNE + s * MEZZO_VARCO
         legno((x, ALBERO, SOGLIA_GIU + 0.02), (x, ALBERO, GRONDA + 0.02), 0.17, 0.24, c, 1.04, su=(0, 1, 0))
         legno((x + s * 0.03, ALBERO - 0.02, 2.02), (FUNE + s * 0.115, PIEDE[1] + (PUNTA - PIEDE)[1] * 0.60, PIEDE[2] + (PUNTA - PIEDE)[2] * 0.60 - 0.04), 0.12, 0.21, c, 0.98, su=(1, 0, 0))
         for zz in (2.12, 3.1, 4.40):
             borchia(c, (x + s * (0.087 + (0.05 if zz < 2.5 else 0)), ALBERO, zz), (s, 0, 0), 0.030)
         legno((x, ALBERO + 0.10, 0.34), (x, -FONDO + 0.05, 0.34), 0.15, 0.18, c, 0.85)
     for zz in (0.74, 1.72):  # le biette che tengono la distanza
-        legno((FUNE, ALBERO - 0.05, zz - 0.09), (FUNE, ALBERO - 0.05, zz + 0.09), 0.13, 0.12, c, 0.9, su=(0, 1, 0))
-        pv.blocco(c, "ferro", (0.50, 0.275, 0.055), (FUNE - 0.25, ALBERO - 0.137, zz - 0.027), 0.006, 0.3, 0.0005, 0.001, FERRO)
+        legno((FUNE, ALBERO - 0.05, zz - 0.09), (FUNE, ALBERO - 0.05, zz + 0.09), 0.24, 0.12, c, 0.9, su=(0, 1, 0))
+        pv.blocco(c, "ferro", (0.61, 0.275, 0.055), (FUNE - 0.305, ALBERO - 0.137, zz - 0.027), 0.006, 0.3, 0.0005, 0.001, FERRO)
     legno((FUNE - 0.36, ALBERO + 0.02, alta - 0.06), (FUNE - 0.36, -FONDO, alta - 0.06), 0.12, 0.15, c, 0.9)
     legno((FUNE + 0.36, ALBERO + 0.02, alta - 0.06), (FUNE + 0.36, -FONDO, alta - 0.06), 0.12, 0.15, c, 0.9)
     legno((FUNE - 0.48, ALBERO + 0.16, alta - 0.06), (FUNE + 0.48, ALBERO + 0.16, alta - 0.06), 0.12, 0.15, c, 0.92)
@@ -348,7 +350,7 @@ def casa(c):
         fascia(c, testa - d * (0.55 + 0.042 * j), d, n, 0.017)
     for s in (-1, 1):
         a = testa - d * 0.62 + n * 0.19 + (s * 0.06, 0, 0)
-        b = np.array([FUNE + s * 0.145, ALBERO + 0.02, GRONDA + 0.06])
+        b = np.array([FUNE + s * MEZZO_VARCO, ALBERO + 0.02, GRONDA + 0.06])
         t = np.linspace(0, 1, 9)[:, None]
         pv.filo(c, a + (b - a) * t - (0, 0, 1) * (0.10 * 4 * t * (1 - t)), 0.016, colore=CANAPA * 0.95, k=5)
         pv.anello(c, np.zeros(3), 0.115, 0.016, lambda p, b=b: p[:, [0, 2, 1]] * (1.05, -1.35, 1) + b - (0, 0.02, 0.02), "corda", CANAPA, 14, 5)
@@ -429,15 +431,17 @@ def ruota(c):
     # l'asse, di un pezzo solo: a est è il tamburo della fune
     o, e = OVEST - ASSE[0], EST - ASSE[0]
     pv.tornito(c, [(0.0, o - 0.19), (0.085, o - 0.185), (0.088, o + 0.11), (0.128, o + 0.13), (0.132, 0.0), (0.140, m + 0.09), (TAMBURO, m + 0.10), (TAMBURO, e - 0.16), (0.128, e - 0.14),
-                   (0.088, e - 0.13), (0.085, e + 0.185), (0.0, e + 0.19)], lungo_x((0, 0, 0)), "legno", QUERCIA * 0.92, 24)
+                   (0.088, e - 0.13), (0.085, e + 0.185), (0.0, e + 0.19)], lungo_x((0, 0, 0)), "legno", QUERCIA * 0.92, 40)
     for x in (o - 0.13, o + 0.10, e - 0.12, e + 0.15):
         pv.tornito(c, [(0.089, -0.02), (0.096, -0.018), (0.096, 0.018), (0.089, 0.02)], lungo_x((x, 0, 0)), "ferro", FERRO, 20)
-    # le spire: la fune esce a metà del tamburo
-    giri, per = 7, 16
-    a = np.linspace(0, 2 * math.pi * giri, giri * per + 1)
-    r = TAMBURO + SPESSA * 0.92
-    inizio = FUNE - ASSE[0] - (giri / 2) * 0.0385
-    pv.filo(c, np.stack([inizio + a / (2 * math.pi) * 0.0385, np.sin(a) * r, -np.cos(a) * r], 1), SPESSA, colore=CANAPA, k=6)
+    # la fune la disegna il gioco (`crane_rope.gd`), perché le spire crescono e calano. Qui c'è chi ne tiene il capo: una
+    # cambretta di ferro a cavallo della coda, e il foro dove la coda entra nel legno
+    def sul_tamburo(x, a, r):
+        return np.array([x, -math.sin(a) * r, math.cos(a) * r])
+    x, a = CAPO[0] - 0.040, CAPO[1] + math.radians(50)
+    t = np.linspace(0, math.pi, 9)
+    pv.filo(c, [sul_tamburo(x + math.cos(k) * 0.029, a, TAMBURO + 0.014 + math.sin(k) * 0.031) if 0 < i < 8 else sul_tamburo(x + math.cos(k) * 0.029, a, TAMBURO - 0.01)
+                for i, k in enumerate(t)], 0.0065, "ferro", FERRO * 1.3, 7)
 
 
 def dente_di_sega(a):
