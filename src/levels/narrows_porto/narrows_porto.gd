@@ -41,6 +41,13 @@ const PLACE_NEAR := 5.0
 ## Parts of the shadow map of the lamps, each shared out by itself.
 const SHADOW_QUARTERS := 4
 
+## Between the rungs of a ladder (m).
+const RUNG_GAP := 0.3
+## The camera turns behind her in this time (s) when she starts down from the top of a ladder: that
+## is, with her feet nearer to it than this (m).
+const HATCH_TURN := 0.45
+const HATCH_NEAR := 1.2
+
 @export var with_player := true
 ## The views to choose from, and the one of the start.
 @export var views: Array[CameraView] = []
@@ -79,6 +86,8 @@ var _high_quality := true
 var _shares_before: Array[Viewport.PositionalShadowAtlasQuadrantSubdiv] = []
 ## Last place where she stood firm, where she comes back after a fall into the sea.
 var _firm := Transform3D.IDENTITY
+var _hatch_time := 0.0
+var _hatch_yaw := NAN
 
 @onready var _clock: DayNightCycle = $DayNightCycle
 @onready var _sea: HarbourSea = $Sea
@@ -93,6 +102,7 @@ func _ready() -> void:
 	_fill_sea()
 	_light()
 	_share_shadow_map()
+	_stand_ladders()
 	_hide_what_walls_cover()
 	if not with_player:
 		$Overlay.visible = false
@@ -143,7 +153,7 @@ func _solid_meshes() -> Array:
 	return meshes
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if player == null:
 		return
 	if player.global_position.y < float(data["mare"]) - DROWNS:
@@ -151,6 +161,7 @@ func _physics_process(_delta: float) -> void:
 	elif player.is_on_floor() and player.state == Player.State.MOVE and _is_firm():
 		_firm = player.global_transform
 	_note_place()
+	_look_down_the_hatch(delta)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -334,6 +345,68 @@ func _surface(material: String) -> ShaderMaterial:
 	surface.shader = SURFACE
 	surface.set_shader_parameter(&"tint", tints.get(material, Color.GRAY))
 	return surface
+
+
+## The ladders of the layout. One that a finished corner draws is only climbed here.
+func _stand_ladders() -> void:
+	var finished: Dictionary[String, bool] = {}
+	for corner: FinishedCorner in find_children("*", "FinishedCorner", false, false):
+		for title in corner.replaces:
+			finished[title] = true
+	for spec: Dictionary in data["scale_a_pioli"]:
+		_stand_ladder(spec, not finished.has(spec.get("nome", "")))
+
+
+## A ladder to climb, drawn in plain wood when it has to `wear` something.
+func _stand_ladder(spec: Dictionary, wear := true) -> KitLadder:
+	var ladder := KitLadder.new()
+	ladder.foot = point_of(spec["piede"])
+	ladder.top = point_of(spec["cima"])
+	ladder.normal = Vector3(spec["verso"][0], 0.0, spec["verso"][1]).normalized()
+	ladder.exit = point_of(spec["uscita"])
+	add_child(ladder)
+	ladder.add_to_group(KitLadder.GROUP)
+	if not wear:
+		return ladder
+	var tall := ladder.top.y - ladder.foot.y
+	var across := ladder.normal.cross(Vector3.UP)
+	var wood := _surface("legno")
+	for side in [-1.0, 1.0]:
+		_draw_pole(
+			ladder, Vector3(0.07, tall, 0.07), across * 0.25 * side + Vector3.UP * tall * 0.5, wood
+		)
+	for i in int(tall / RUNG_GAP):
+		_draw_pole(ladder, Vector3(0.5, 0.05, 0.05), Vector3.UP * (i + 0.5) * RUNG_GAP, wood)
+	return ladder
+
+
+func _draw_pole(ladder: KitLadder, size: Vector3, at: Vector3, material: Material) -> void:
+	var pole := BoxMesh.new()
+	pole.size = size
+	pole.material = material
+	var drawn := MeshInstance3D.new()
+	drawn.mesh = pole
+	drawn.transform = Transform3D(Basis.looking_at(ladder.normal), ladder.foot + at)
+	ladder.add_child(drawn)
+
+
+## Going down a ladder she turns round, and the lens would stay over the deck she came from: it
+## comes round behind her, where the hatch is open, and follows her through it.
+func _look_down_the_hatch(delta: float) -> void:
+	if player.state != Player.State.CLIMB:
+		_hatch_time = 0.0
+		return
+	var starts := _hatch_time <= 0.0
+	_hatch_time += delta
+	if starts:
+		_hatch_yaw = NAN
+		for ladder: KitLadder in get_tree().get_nodes_in_group(KitLadder.GROUP):
+			if ladder.top.distance_to(player.global_position) < HATCH_NEAR:
+				_hatch_yaw = MovementMath.yaw_of(-ladder.normal)
+	if is_nan(_hatch_yaw) or _hatch_time > HATCH_TURN * 3.0:
+		return
+	var turn := 1.0 - exp(-delta * 3.0 / HATCH_TURN)
+	player.camera_rig.yaw = lerp_angle(player.camera_rig.yaw, _hatch_yaw, turn)
 
 
 ## The painted sky, and what the clock needs to light the place.

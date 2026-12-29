@@ -129,14 +129,17 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Esito:** Lastre e vimini più fini di un pixel tremolano a ogni passo, le mipmap no; 4 MB in tutto. Le lastre di bordo sono ripetute identiche dall'altra parte: nessuna giunta. Scartati: il passaggio a puntini di Godot (si vede attraverso la cesta) e la cesta liscia senza intreccio (sembra un secchio). Il tremolio si misura con `tools/godot/shimmer_check.tscn`.
 
 ### Torre a facce con pietre piegate sugli spigoli
-- **Che cosa fa:** Una torre ottagonale in cui le pietre d'angolo sono intere, una lunga e una corta, e non due muri accostati.
-- **Stato:** nel porto di prova. Usata per la torre della luce.
-- **Dove sta:** [script](../../tools/blender/narrows_porto/torre.py), [fuoco](../../src/levels/narrows_porto/light_tower.gd). PR 910.
-- **Costo:** 178 mila triangoli da vicino, 27 mila oltre i 22-24 m, 208 per l'ombra, nessuna texture nuova. Millisecondi da misurare sul PC.
+- **Che cosa fa:** Una torre ottagonale in cui le pietre d'angolo sono intere, una lunga e una corta, e non due muri accostati. In alto una galleria più larga del fusto, portata da mensole; gli spigoli dal lato del vento sono rotti davvero.
+- **Stato:** nel porto di prova. Usata per la torre della luce, rifatta il 29/12 alle misure nuove (22,7 m, galleria a 17,5 m).
+- **Dove sta:** [script](../../tools/blender/narrows_porto/torre.py), dopo ogni modifica alle misure si rilanciano `esporta.py`, `mare.py`, `tetti.py`, `posa_porto.py` e `zone.py`; misure in [pianta.py](../../tools/blender/narrows_porto/pianta.py), [fuoco](../../src/levels/narrows_porto/light_tower.gd). PR 910, poi la PR della torre nuova del 29/12.
+- **Costo:** 359 mila triangoli da vicino (prima 178 mila), ma dalla banchina tetto e galleria sono già quelli lontani: circa 280 mila entro 13 m dalla torre, 177 mila oltre; versione lontana 49 mila, ombra 504. File 20 MB (prima 10), nessuna texture nuova. Millisecondi da misurare sul PC.
 - **Fonte:** nostra.
-- **Immagine:** [torre e gru](../../production/qa/evidence/narrows-porto/torre-gru-2026-12-28.jpg)
-- **Come funziona:** ogni pietra d'angolo è un blocco solo, piegato lungo lo spigolo; i corsi girano alla stessa quota su tutte le facce e si fermano alle quote di porta e feritoie. La rete delle pietre si dirada sopra la testa, le ardesie del tetto sono a spigoli vivi: da dodici metri non si distingue. La roccia sotto è quella a strati della rupe.
-- **Versione lontana e ombra:** lo stesso script, con gli stessi numeri a caso, rifà ogni pezzo a spigoli vivi: stesse tinte negli stessi posti, un ottavo dei triangoli. L'ombra è un corpo pieno di poche facce, un dito dentro le pietre (`Ombra_<pezzo>` nel modello; senza, la getta la versione lontana: `far_shadows` in `FinishedCorner`).
+- **Immagine:** [torre nuova](../../production/qa/evidence/narrows-porto/torre-finita-2026-12-29.jpg), [prima versione](../../production/qa/evidence/narrows-porto/torre-gru-2026-12-28.jpg)
+- **Come funziona:** ogni pietra d'angolo è un blocco solo, piegato lungo lo spigolo, con una riga di punti proprio sulla piega; i corsi girano alla stessa quota su tutte le facce e si fermano alle quote di porta e feritoie. La rete delle pietre si dirada sopra la testa, ma resta fitta lungo i pioli. Il fusto è diviso in due pezzi a 9,4 m, così dalla banchina la parte alta è già quella lontana.
+- **Danni:** `ROTTI` dice quale spigolo, a che quota e quanto; ogni pietra si rompe a piani inclinati, non a onde, e dove manca più di 15 cm la pietra non c'è e si vede il pietrame. `TOLTE` elenca le quattro pietre uscite dal muro. Le due pietre dell'angolo del parapetto sono quelle posate lì accanto.
+- **Versione lontana e ombra:** lo stesso script, con gli stessi numeri a caso, rifà ogni pezzo a spigoli vivi: stesse tinte negli stessi posti, un ottavo dei triangoli. La tinta lontana si scurisce del 20-25% (`OMBRA_DELLE_GIUNTE`), perché mancano giunte e smussi. L'ombra è un corpo pieno di poche facce, un dito dentro le pietre (`Ombra_<pezzo>` nel modello; senza, la getta la versione lontana: `far_shadows` in `FinishedCorner`).
+- **Tinta:** la stessa pietra grigio beige di banchina e case (`tinta_pietra` di `pezzi_veri.py`), con poco lichene ocra al piede. Il primo giro usava il tono miele della gru e la torre sembrava di un altro luogo. In pieno sole il fuoco dà il 12% della sua luce (`fire_by_day`), la sera tutta.
+- **Errori da non rifare:** con pochi punti la pietra d'angolo tagliava lo spigolo e spuntava la malta; con le rotture fatte di seni la pietra sembrava un cartone delle uova.
 
 ### Banchina, scala e scivolo dalla linea della salita
 - **Che cosa fa:** Muri, gradini e rampa di pietra che si tagliano da soli sulla pendenza; i bassi sono scuri e verdi dove arriva la marea.

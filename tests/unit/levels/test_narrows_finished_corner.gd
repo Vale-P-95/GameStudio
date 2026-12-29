@@ -24,6 +24,8 @@ func test_the_corners_take_the_place_of_grey_pieces_that_stay_solid() -> void:
 	var names := {}
 	for piece: Dictionary in level.data["pezzi"]:
 		names[piece["nome"]] = true
+	for ladder: Dictionary in level.data["scale_a_pioli"]:
+		names[ladder.get("nome", "")] = true
 	for corner: FinishedCorner in _corners(level):
 		for title in corner.replaces:
 			assert_bool(names.has(title)).override_failure_message("no piece " + title).is_true()

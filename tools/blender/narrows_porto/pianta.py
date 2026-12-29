@@ -94,7 +94,15 @@ def muro_scala_est():
 
 PORTA_CIMA = 7.9  # cima del muro sopra l'arco della porta del porto
 
-TORRE = (-4.5, 4.0, 2.9, 17.5)  # centro, raggio alla base, quota della lanterna
+TORRE = (-5.0, 4.0, 3.4, 22.7)  # centro, mezza larghezza alla base (in mezzo al lato), quota della cima
+# mezza larghezza sotto le mensole, dove cominciano; mezza larghezza e quota della galleria; gronda, colmo
+TORRE_COLLO, TORRE_MENSOLE, TORRE_GALLERIA, TORRE_PIANO, TORRE_GRONDA, TORRE_COLMO = 2.8, 16.3, 3.4, 17.5, 20.44, 22.0
+# il ripiano da cui partono i pioli, accanto alla porta: x0, x1, y0, y1, quota; il lato dove salgono
+RIPIANO = (-3.6, -0.45, 0.0, 3.2, 5.6)
+LATO_PIOLI, VARCO_PIOLI = 7, 0.52  # mezza larghezza del varco nella balaustra
+_PIOLI = lambda r, z: (TORRE[0] + r * math.sqrt(0.5), TORRE[1] - r * math.sqrt(0.5), z)  # noqa: E731
+# scala a pioli: piede, cima, da che parte guarda, dove si arriva
+SCALE_A_PIOLI = {"Pioli della torre": (_PIOLI(3.5, 5.6), _PIOLI(3.5, 17.5), (math.sqrt(0.5), -math.sqrt(0.5)), _PIOLI(2.5, 17.5))}
 GRU = (7.75, 3.4, 2.85, BANCHINA + 1.4)  # centro, raggio e cima del basamento: il resto è in gru_ruota.py
 SCIVOLO = (31.0, 36.0, -10.0, 4.0, BANCHINA)
 PONTE = (-13.0, 1.0, 51.1, 52.9, LOCANDA)
@@ -472,7 +480,8 @@ def costruisci(uscita, viste=True):
     scatola("rupe est alta", 27, 31, 56, 66, -1.5, 34, "roccia")
     for x0, x1, cima in ((-0.1, 1.7, 5.6), (-1.6, -0.1, 6.6)):
         for y0 in (3.0, 4.8):
-            scatola("muro scala della torre", x0, x1, y0, y0 + 0.2, BANCHINA, cima, "muro")
+            da = max(x0, RIPIANO[1]) if y0 == 3.0 else x0  # verso il mare si apre sul ripiano dei pioli
+            scatola("muro scala della torre", da, x1, y0, y0 + 0.2, BANCHINA, cima, "muro")
 
     # fra la rimessa e la rupe resta un metro vuoto: un muro pieno lo chiude, trovato camminando sul PC
     scatola("muro accanto alla rimessa", 39.0, 40.2, 10.0, 10.5, -1.5, 6.3, "muro")
@@ -485,14 +494,37 @@ def costruisci(uscita, viste=True):
         scatola("parapetto", *a[:4], a[4], a[4] + 1.0, "muro")
 
     # torre, gru, ponte, vela
-    x, y, r, alto = TORRE
-    cilindro("sperone", x, y, r + 1.6, r + 0.3, -1.5, 5.6, "roccia", 10)
-    cilindro("torre", x, y, r, r - 0.6, 5.6, 14, "muro")
-    cilindro("lanterna", x, y, 0.4, 0.4, 14, 15, "legno")
+    x, y, r, _ = TORRE
+    o = 1 / math.cos(math.pi / 8)  # dal mezzo del lato allo spigolo
+    cilindro("sperone", x, y, r + 2.0, r + 0.1, -1.5, 5.6, "roccia", 10)
+    cilindro("torre", x, y, r * o, TORRE_COLLO * o, 5.6, TORRE_MENSOLE, "muro")
+    cilindro("torre", x, y, TORRE_COLLO * o, (TORRE_GALLERIA - 0.1) * o, TORRE_MENSOLE, TORRE_PIANO - 0.4, "muro")
+    cilindro("torre", x, y, TORRE_GALLERIA * o, TORRE_GALLERIA * o, TORRE_PIANO - 0.4, TORRE_PIANO, "muro")
+    cilindro("lanterna", x, y, 0.46, 0.52, TORRE_PIANO, TORRE_PIANO + 1.1, "legno")
+
+    def spigolo(i, ap, q):
+        a = math.pi / 4 * (i - 0.5)
+        return x + ap * o * math.cos(a), y + ap * o * math.sin(a), q
+
     for i in range(8):
-        a = 2 * math.pi * (i + 0.5) / 8
-        cilindro("colonna", x + 1.9 * math.cos(a), y + 1.9 * math.sin(a), 0.16, 0.16, 14, 16, "muro")
-    cilindro("cupola", x, y, 2.6, 0.1, 16, alto, "tetto")
+        cx, cy, _ = spigolo(i, 3.18, 0)
+        cilindro("colonna", cx, cy, 0.18, 0.18, TORRE_PIANO, TORRE_GRONDA - 0.1, "muro")
+        # le falde sono otto lastre: sotto il colmo la telecamera ha posto
+        v = [spigolo(i, 3.75, TORRE_GRONDA), spigolo(i + 1, 3.75, TORRE_GRONDA), (x, y, TORRE_COLMO)]
+        maglia("cupola", [(a, b, c - d) for d in (0.12, 0) for a, b, c in v], [(2, 1, 0), (3, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4), (2, 0, 3, 5)], "tetto")
+        quota = 0.5 - VARCO_PIOLI / (2 * TORRE_GALLERIA * math.tan(math.pi / 8))
+        for t0, t1 in ((0, quota), (1 - quota, 1)) if i == LATO_PIOLI else ((0, 1),):
+            v = []
+            for q in (TORRE_PIANO, TORRE_PIANO + 1.0):
+                for ap, t in ((TORRE_GALLERIA, t0), (TORRE_GALLERIA, t1), (TORRE_GALLERIA - 0.2, t1), (TORRE_GALLERIA - 0.2, t0)):
+                    a, b = spigolo(i, ap, q), spigolo(i + 1, ap, q)
+                    v.append(tuple(a[j] + (b[j] - a[j]) * t for j in range(3)))
+            maglia("balaustra della torre", v, [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], "muro")
+    x0, x1, y0, y1, z = RIPIANO
+    scatola("ripiano dei pioli", x0, x1, y0, y1, -1.5, z, "piano")
+    scatola("piede del ripiano", x1, 0, y0, y1, -1.5, BANCHINA, "piano")
+    for a in ((x0, x1, y0, y0 + 0.25), (x1 - 0.25, x1, y0 + 0.25, y1), (x0, x0 + 0.25, y0 + 0.25, y0 + 0.75)):
+        scatola("parapetto del ripiano", *a, z, z + 1.0, "muro")
     scatola("soglia della torre", -2.3, -1.58, 3.2, 4.8, 3, 5.6, "piano")
     x, y, r, z = GRU
     cilindro("base della gru", x, y, r, r, BANCHINA, z, "muro", 20)

@@ -22,7 +22,7 @@ QUI = Path(__file__).parent
 sys.path[:0] = [str(QUI), str(QUI.parent / "narrows_porto")]
 import pezzi_veri as pv  # noqa: E402
 import rupe_strati as st  # noqa: E402
-from pianta import MINIMO, PERCORSI  # noqa: E402
+from pianta import MINIMO, PERCORSI, RIPIANO, TORRE  # noqa: E402
 
 PORTO, MODELLI, USCITA, POSE = json.loads(Path(sys.argv[1]).read_text()), *map(Path, sys.argv[2:5])
 caso = np.random.default_rng(28)
@@ -414,7 +414,7 @@ def sasso(che, x, z, k=1.0, giu=0.15, gira=None, y=None):
 
 
 # ai piedi della banchina: gruppi di tre, uno grande e due piccoli, mai in fila
-for x, z, m, k in ((1.6, 0.9, "b", 1.25), (2.9, 1.5, "c", 0.8), (0.5, 2.0, "a", 0.5), (6.9, 0.8, "a", 0.8), (8.3, 1.3, "b", 0.75), (5.8, 1.9, "c", 0.55), (10.4, 0.7, "c", 1.0),
+for x, z, m, k in ((1.6, 0.9, "b", 1.25), (2.9, 1.5, "c", 0.8), (0.5, 2.0, "a", 0.5), (6.9, 0.8, "a", 0.8), (8.3, 1.3, "b", 0.75), (5.2, 1.6, "c", 0.55), (10.4, 0.7, "c", 1.0),
                    (37.6, 0.9, "b", 1.1), (39.2, 1.5, "a", 0.9), (38.2, 2.3, "c", 0.7), (44.5, 2.4, "a", 1.0), (46.2, 1.9, "b", 1.2), (47.1, 3.4, "c", 0.7), (52.4, 2.6, "b", 1.35), (53.9, 3.3, "a", 0.7),
                    (57.6, 2.2, "a", 1.1), (56.3, 6.8, "c", 1.1), (57.9, 7.9, "b", 0.9), (-0.9, 3.4, "b", 1.1), (30.4, 0.7, "c", 0.6)):
     if libero(x, z, k * 1.0, "Dalla spiaggia alla porta") and not (30.4 < x < 36.6 and z < 10.5 and z > 1.0):
@@ -502,13 +502,16 @@ for prato, x0, x1, z0, z1, quante in (("locanda", 1.6, 26.5, -65.6, -49.8, 420),
         if any(a < x < b and c < z < d for a, b, c, d in case_) or caso.random() > math.exp(-max(margine, 0) / 0.5):
             continue
         pianta("festuca_" + "abc"[int(caso.integers(3))], x, z, caso.uniform(0.6, 1.0), prato, 0.05)
-# sullo sperone, attorno alla torre
-for _ in range(900):
-    a, r = caso.uniform(0, 6.28), caso.uniform(2.85, 4.4)
-    x, z = -4.5 + math.sin(a) * r, -4.0 + math.cos(a) * r
+# sullo sperone, attorno al piede della torre e del suo ripiano: a caso per conto proprio, così il resto delle piante non cambia posto
+sorte = np.random.default_rng(31)
+for _ in range(1400):
+    a, r = sorte.uniform(0, 6.28), sorte.uniform(TORRE[2] + 0.05, TORRE[2] + 2.0)
+    x, z = TORRE[0] + math.sin(a) * r, -TORRE[1] + math.cos(a) * r
+    if RIPIANO[0] - 0.1 < x < 0 and -RIPIANO[3] < z < 0.1 - RIPIANO[2]:
+        continue
     y, n = sotto(x, z, 12, 9)
-    if y and n.y > 0.75 and y > 3.4 and libero(x, z, 0.1, "Alla torre"):
-        piante.metti("festuca_" + "abc"[int(caso.integers(3))], x, y - 0.03, z, caso.uniform(0, 6.28), caso.uniform(0.6, 1.0))
+    if y and n.y > 0.75 and y > 3.0 and libero(x, z, 0.1, "Alla torre"):
+        piante.metti("festuca_" + "abc"[int(sorte.integers(3))], x, y - 0.03, z, sorte.uniform(0, 6.28), sorte.uniform(0.6, 1.0))
 # sulle cenge delle rupi, fuori dagli spruzzi: ciuffi d'erba, erica e armeria dove la roccia fa un gradino
 cerca = [(caso.uniform(*x), caso.uniform(*z)) for x, z, n in (((40, 60), (-7.5, 0.5), 2600), ((30, 60), (-22, -17), 1200), ((1, 27), (-52, -46.5), 1100), ((-3, 2.5), (-66, -49), 900), ((2, 6.5), (-49, -33), 700),
                                                              ((-33, -22), (-49, -43.5), 700), ((-11, -5), (-62, -45), 900), ((28, 60), (-60, -55), 900), ((1, 28), (-70, -64.5), 900)) for _ in range(n)]

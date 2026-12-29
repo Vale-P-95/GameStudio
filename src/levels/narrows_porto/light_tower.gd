@@ -10,8 +10,8 @@ extends FinishedCorner
 ## Strength of its light at one metre after dark, and how far it reaches (m).
 @export var fire_energy := 9.0
 @export var fire_range := 26.0
-## The share of it left by day: enough to warm the underside of the roof.
-@export_range(0.0, 1.0) var fire_by_day := 0.8
+## The share of it left by day: in full sun a fire hardly warms the stone around it.
+@export_range(0.0, 1.0) var fire_by_day := 0.12
 ## How far the eye is open outdoors, by day and by night (`RoomFire.eye`).
 @export var eye_by_day := 0.16
 @export var eye_by_night := 1.5

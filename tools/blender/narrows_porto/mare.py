@@ -74,7 +74,7 @@ def muri(pezzi, mare, x, z):
         if y0 < mare < y1 - 0.2:
             pieno |= (x > x0) & (x < x1) & (z > z0) & (z < z1)
     # lo sperone della torre e i due piedi dell'arco (pianta.py: la galleria e' in diagonale)
-    pieno |= (x > -8.8) & (x < -0.2) & (z > -8.5) & (z < 0.5)
+    pieno |= (x > -9.8) & (x < -0.2) & (z > -8.8) & (z < 0.8)
     asse = -16.5 + (-45.0 - z) / 17.0 * -8.5
     pieno |= (z > -62) & (z < -45) & (x > -33) & (x < -8) & (np.abs(x - asse) > 5.5)
     return pieno

@@ -31,6 +31,8 @@ LUOGHI = {
     "Loggia del pesce": (14.8, 8.4, P.BANCHINA, (0, 1)),
     "Rimessa delle barche": (33.0, 8.6, P.BANCHINA, (0, 1)),
     "Torre": (2.6, 7.0, P.BANCHINA, (-0.6, -1)),
+    "Piede dei pioli": (-1.2, 1.4, P.RIPIANO[4], (-1, 0.3)),
+    "Galleria della torre": (-2.7, 4.0, P.TORRE_PIANO, (1, 0.3)),
     "Porta del porto": (25.5, 8.4, P.BANCHINA, (0, 1)),
     "Strada delle case": (24.2, 24.35, P.TERRAZZA, (-1, 0)),
     "Terrazza delle reti": (13.2, 21.5, P.TERRAZZA, (-0.3, -1)),
@@ -83,7 +85,10 @@ def main(uscita):
             p["facce"] = [i for f in me.loop_triangles for i in reversed(f.vertices)]
             p["concavo"] = nome in CONCAVI
         pezzi.append(p)
-        if nome == "parapetto":
+        if nome == "balaustra della torre":
+            q = [c + (PARAPETTO_FERMA - 1.0 if i % 3 == 1 and c > P.TORRE_PIANO + 0.5 else 1.0 if i % 3 == 1 else 0) for i, c in enumerate(p["vertici"])]
+            pezzi.append(dict(nome="ferma al parapetto", vertici=[round(c, 3) for c in q], facce=p["facce"], concavo=False))
+        if nome in ("parapetto", "parapetto del ripiano"):
             s = p["scatola"]
             pezzi.append(dict(nome="ferma al parapetto", scatola=s[:1] + [s[4]] + s[2:4]
                               + [round(s[4] - 1.0 + PARAPETTO_FERMA, 3)] + s[5:]))
@@ -110,6 +115,8 @@ def main(uscita):
         luoghi={n: dict(punto=punto(x, y, z), gradi=round(math.degrees(math.atan2(-dx, dy)), 1))
                 for n, (x, y, z, (dx, dy)) in LUOGHI.items()},
     )
+    dati["scale_a_pioli"] = [dict(nome=n, piede=punto(*piede), cima=punto(*cima), verso=[round(v[0], 4), round(-v[1], 4)], uscita=punto(*uscita))
+                             for n, (piede, cima, v, uscita) in P.SCALE_A_PIOLI.items()]
     righe = json.dumps(dati, ensure_ascii=False).replace('{"nome"', '\n{"nome"')
     Path(uscita).write_text(righe + "\n")
     print(f"{len(pezzi)} pezzi, {Path(uscita).stat().st_size / 1000:.0f} kB in {uscita}")
