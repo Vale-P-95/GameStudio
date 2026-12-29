@@ -76,7 +76,7 @@ def metti_clavicola(P, q, petto, polso):
     v = petto.T @ verso(polso - P.posto(f"DEF-upper_arm.{q}"))
     s = LATO[q]
     su = 24.0 * max(0.0, v[2] + 0.35)
-    avanti = 20.0 * max(0.0, -v[1]) + 12.0 * max(0.0, -v[0] * s)
+    avanti = 18.0 * max(0.0, -v[1]) + 26.0 * max(0.0, -v[0] * s)
     P.metti(nome, petto @ C.giro("Z", -s * avanti) @ C.giro("Y", -s * su))
     return su, avanti
 
@@ -120,6 +120,8 @@ def metti_braccio(P, q, arma, manico, lama, filo, gomito, petto, libero=180.0):
         "pugno_girato": giri[i],
         "nocche": mano @ C.MANI.asse[q],
         "clavicola": clav,
+        # quanto il braccio attraversa il petto oltre il davanti: sopra i 30 gradi la manica rientra nella giacca
+        "traversa": math.degrees(math.atan2(-LATO[q] * (petto.T @ u)[0], -(petto.T @ u)[1])),
     }
 
 

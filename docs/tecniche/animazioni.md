@@ -182,7 +182,8 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Problema:** il primo colpo pesante veniva da una battuta di baseball, con mani e lama guidate sopra un corpo che faceva altro: senza coordinazione né peso.
 - **Come funziona:** la scheda dice dove stanno bacino, busto, testa, piedi, mani e lama. I piedi piatti restano a terra e il tallone si alza ruotando sull'avampiede; gambe e braccia si chiudono con due ossa; la clavicola accompagna la mano; tutte e due le mani tengono il manico.
 - **Limiti del polso:** lo script misura piega e giro di ogni polso e cerca come girare il pugno sul manico. Sopra i 50° circa la posa si corregge spostando mani, lama e gomiti.
-- **Misurato (sei pose):** mani sul manico entro 0,1 mm, polsi fra 2° e 52°, lama ad almeno 30 mm dal corpo.
+- **Misurato (sei pose):** mani sul manico entro 0,1 mm, polsi fra 1° e 57°, lama ad almeno 30 mm dal corpo.
+- **Braccio davanti al petto:** se il braccio attraversa il petto oltre il davanti (provato a 85°) la manica rientra nella giacca. Lo script stampa l'angolo (`traversa`); sotto i 30° circa la spalla resta pulita, senza toccare scheletro e pesi.
 - **Fonti lette:** [colpi di spada a due mani](../ricerche/colpi-di-spada/README.md).
 
 ### Salti, capriole e colpi da movimento catturato
