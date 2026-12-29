@@ -31,7 +31,7 @@ LUOGHI = {
     "Loggia del pesce": (14.8, 8.4, P.BANCHINA, (0, 1)),
     "Rimessa delle barche": (33.0, 8.6, P.BANCHINA, (0, 1)),
     "Torre": (2.6, 7.0, P.BANCHINA, (-0.6, -1)),
-    "Piede dei pioli": (-1.2, 1.4, P.RIPIANO[4], (-1, 0.3)),
+    "Piede dei pioli": (-0.2, 1.4, P.RIPIANO[4], (-1, -0.6)),
     "Galleria della torre": (-2.7, 4.0, P.TORRE_PIANO, (1, 0.3)),
     "Porta del porto": (25.5, 8.4, P.BANCHINA, (0, 1)),
     "Strada delle case": (24.2, 24.35, P.TERRAZZA, (-1, 0)),
