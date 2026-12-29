@@ -27,8 +27,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 import gru_ruota as gr  # noqa: E402
 import pezzi_veri as pv  # noqa: E402
 import pianta  # noqa: E402
-from gru_ruota import CANAPA, FERRO, QUERCIA, borchia, tinta_pietra  # noqa: E402
-from pezzi_veri import Cantiere, corsi, onda  # noqa: E402
+from gru_ruota import CANAPA, FERRO, QUERCIA, borchia  # noqa: E402
+from pezzi_veri import Cantiere, corsi, onda, tinta_pietra  # noqa: E402
 
 X, Y, RAGGIO, _ = pianta.TORRE
 COLLO, MENSOLE, GALLERIA = pianta.TORRE_COLLO, pianta.TORRE_MENSOLE, pianta.TORRE_GALLERIA
@@ -37,7 +37,7 @@ PIEDE, SOGLIA, PIANO = 3.45, 5.6, pianta.TORRE_PIANO  # da dove si vede il muro,
 TAN = math.tan(math.pi / 8)
 COLONNA, GRONDA, COLMO = 3.44, pianta.TORRE_GRONDA + 0.02, pianta.TORRE_COLMO  # distanza delle colonne dall'asse, e le quote del tetto
 BRONZO = np.array([0.50, 0.43, 0.27])
-OCRA = np.array([0.80, 0.55, 0.17])
+OCRA = np.array([0.74, 0.58, 0.30])
 MALTA = np.array([0.50, 0.46, 0.41])
 # lati: 0 guarda la scala (est), 2 il paese, 4 il largo a ovest, 6 il mare; il 7 sta fra il mare e la gru
 PORTA, MAREA, LARGO, PIOLI = 0, 6, 4, pianta.LATO_PIOLI
@@ -691,8 +691,8 @@ def licheni(c):
         chiazze = onda(p, 51, 1.5) * 0.75 + onda(p, 52, 0.40) * 0.45
         colate = onda(p * (1, 1, 0.16), 53, 0.45)
         cola = sum(np.clip((z - q + h) / h, 0, 1) * (z < q + 0.1) for q, h in ((FASCIA - 0.05, 2.2), (MENSOLE, 1.6)))
-        quanto = chiazze + 0.75 * np.exp(-np.maximum(z - PIEDE, 0) / 2.2) + 0.55 * cola * np.clip(colate + 0.2, 0, 1) - 0.42
-        quanto = 0.72 * np.clip(quanto / 0.45, 0, 1)[:, None]
+        quanto = chiazze + 0.75 * np.exp(-np.maximum(z - PIEDE, 0) / 2.2) + 0.55 * cola * np.clip(colate + 0.2, 0, 1) - 0.62
+        quanto = 0.55 * np.clip(quanto / 0.45, 0, 1)[:, None]
         tinta = np.asarray(tinta, float) * np.ones((len(p), 1))
         ocra = OCRA * (1 + 0.25 * onda(p, 54, 0.7))[:, None] * np.clip(tinta.mean(1, keepdims=True) / 0.85, 0.35, 1.1)
         c.parti["pietra"][i] = (p, f, uv, tinta * (1 - quanto) + ocra * quanto, liscio)
