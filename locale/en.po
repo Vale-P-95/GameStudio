@@ -3124,3 +3124,24 @@ msgstr "Fonts"
 
 msgid "UI.KEY.ENTER"
 msgstr "Enter"
+
+msgid "Tidewort"
+msgstr "Tidewort"
+
+msgid "Limpetwort"
+msgstr "Limpetwort"
+
+msgid "Harbour holly"
+msgstr "Harbour holly"
+
+msgid "UI.HUD.HERB_PROMPT"
+msgstr "Gather: {name} [{key}] (hold to chew it)"
+
+msgid "UI.HUD.TONIC_tidewort"
+msgstr "Tidewort: quicker stamina"
+
+msgid "UI.HUD.TONIC_limpetwort"
+msgstr "Limpetwort: surer grip"
+
+msgid "UI.HUD.TONIC_harbour_holly"
+msgstr "Harbour holly: softer blows"

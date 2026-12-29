@@ -55,6 +55,10 @@ func _ready() -> void:
 	add_child(player)
 	welcome(player)
 	_sea.welcome(player)
+	var herbs := HerbGarden.new()
+	herbs.name = "HerbGarden"
+	herbs.setup(player)
+	add_child(herbs)
 	_start_playing()
 	audio.hear_ways(carriers, gates)
 
