@@ -1,7 +1,8 @@
 """Raccoglie le mosse approvate del Wren definitivo in un solo GLB per il gioco, con le strade e le misure.
 
-Uso: python3 al_gioco_nuovo.py <cartella wren/animazioni> <rig.blend> uscita.glb uscita.json
+Uso: python3 al_gioco_nuovo.py <cartella wren/animazioni> <rig.blend> uscita.glb uscita.json [Nome=file ...]
 
+Con Nome=file (senza .blend) scrive solo quelle mosse: cosi' estrazione e rinfodero stanno in wren_spada.glb.
 Le mosse stanno gia' tutte sullo scheletro definitivo: qui si toglie dal bacino solo la strada che nel gioco fa il corpo
 (corsa del salto, spinta dei colpi, percorso della capriola, altezza del volo) cosi' i piedi restano dove li mette la mossa.
 """
@@ -94,7 +95,8 @@ def main():
     import prova_presa
 
     letto, tutto = {}, {}
-    for nome, file in MOSSE.items():
+    scelte = dict(x.split("=") for x in sys.argv[5:]) or MOSSE
+    for nome, file in scelte.items():
         bpy.ops.wm.open_mainfile(filepath=f"{cartella}/{file}.blend", load_ui=False)
         ob, n = rig(), bpy.context.scene.frame_end + 1
         dati = {"fps": FPS, "dura": round((n - 1) / FPS, 4)}
@@ -102,6 +104,9 @@ def main():
         m = f"{cartella}/{file}_moto.json"
         if os.path.exists(m):
             dati |= {k: v for k, v in json.load(open(m)).items() if k in ("fasi", "cima", "profondo", "faccia_davanti", "faccia", "bordo", "avanti", "su")}
+        m = f"{cartella}/{file}_fodero.json"  # fodero e corsa della spada, da estrae.py
+        if os.path.exists(m):
+            dati |= json.load(open(m))
         riposo = ob.data.bones["DEF-hips"].matrix_local.to_3x3()
         pose = []
         for f in range(n):
