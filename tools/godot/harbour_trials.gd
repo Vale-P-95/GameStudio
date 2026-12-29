@@ -14,6 +14,7 @@
 ## "sabbia con le scorciatoie" is on trial too. "48 orme" is what the prints of a walk cost (a row
 ## far from the eye, seen nowhere), with the sand of the game and with the one on trial.
 ## "sagome d'ombra" are on trial as well: the shadow shapes at a coarser level of detail.
+## "bagnato solo dove serve" is on trial too.
 ## In a few views the camera also walks sideways, to count how much each way of drawing flickers.
 ## With `insieme` every view is only measured whole.
 extends "res://tools/godot/harbour_cost.gd"
@@ -32,6 +33,8 @@ const SIMPLER := "sagome d'ombra più semplici"
 const SIMPLEST := "sagome d'ombra molto più semplici"
 ## How much earlier the meshes that only throw a shadow go to a coarser level of detail.
 const SHADE_BIAS := {SIMPLER: 0.5, SIMPLEST: 0.2}
+const DRY_COAT := "bagnato solo dove serve"
+const COAT_ON_TRIAL := preload("res://tools/godot/harbour_wet_coat_leggero.gdshader")
 const SURF := "res://assets/art/shaders/harbour_shore.gdshaderinc"
 const SHORT_INCLUDE := "res://tools/godot/harbour_shore_leggero.gdshaderinc"
 ## The shaders that paint the surf of the shore on what stands by the water.
@@ -104,6 +107,7 @@ func _find_voices() -> void:
 			_fail("uno shader della riva non include più la schiuma: %s" % shader.resource_path)
 		shortened.append([shader, &"code", code])
 	_say(SHORT_SURF, shortened)
+	_say(DRY_COAT, [[HarbourSea.WET_COAT, &"code", COAT_ON_TRIAL.code]])
 	_say_sand()
 	_say_shades()
 
@@ -208,7 +212,7 @@ func _compare(light: String, spot: Vector4) -> void:
 func _walk(name_of: String) -> void:
 	var start := _camera.global_transform
 	for title: String in [
-		"", OVERDRAWN_PINES, SOFTER_DAY, SHORT_SURF, SHORT_SAND, SIMPLER, SIMPLEST
+		"", OVERDRAWN_PINES, SOFTER_DAY, SHORT_SURF, DRY_COAT, SHORT_SAND, SIMPLER, SIMPLEST
 	]:
 		var changes: Array = _voices.get(title, [])
 		var before: Array = []

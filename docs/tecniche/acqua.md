@@ -201,6 +201,19 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Perché no:** Valerio (25/12/2026): non gli piace, vuole acqua «verosimile e realistica, proseguendo ciò che stavamo già facendo». Mai provata nel gioco.
 - **Che cosa si fa invece:** si prosegue con l'acqua di oggi (`storybook_water.gdshader`, `storybook_brook.gdshader`) e con [Acqua viva](#acqua-viva). Decisione D-068.
 
+### Velo bagnato solo dove serve
+- **Che cosa fa:** Il velo d'acqua sopra pietra e legno rinuncia subito ai punti asciutti, senza calcolarne le luci.
+- **Stato:** in prova
+- **Dove sta:** `tools/godot/harbour_wet_coat_leggero.gdshader`, voce di `tools/godot/harbour_trials.gd`. Il gioco usa ancora `assets/art/shaders/harbour_wet_coat.gdshader`.
+- **Costo:** nessuno in più.
+- **Fonte:** inventata.
+- **Esito in breve:** nel cloud immagine identica; guadagno da misurare sul PC
+- **Problema:** il velo ridisegna per intero i pezzi vicini al mare, e anche dove aggiunge zero (asciutto, o sotto la superficie) calcola luci e riflessi.
+- **Come funziona:** dove non c'è niente da scurire né da far brillare il punto viene scartato (`discard`) prima delle luci.
+- **Come si usa:** la voce "bagnato solo dove serve" di `harbour_trials` la confronta e la cronometra.
+- **Misurato:** cloud (Compatibility, 960 × 540, piano e muro di prova, 4 viste per 3 istanti): 0 punti diversi.
+- **Limiti:** il guadagno dipende da quanto spesso il PC calcola davvero le luci per i punti asciutti.
+
 ### Schiuma e bagnato senza calcoli che si buttano
 - **Che cosa fa:** La schiuma e il bagnato lasciati dal mare (pietra, sabbia, grigio) saltano i conti che non arrivano nell'immagine.
 - **Stato:** in prova
