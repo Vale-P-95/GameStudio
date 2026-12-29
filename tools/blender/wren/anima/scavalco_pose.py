@@ -14,6 +14,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../corpo"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import appoggia_cintura  # noqa: E402
 import cammina as C  # noqa: E402
 import chiavi as K  # noqa: E402
 import salti as S  # noqa: E402
@@ -44,8 +45,7 @@ def braccio_poggiato(P, q, punto, petto, giro, inclina, gomito, spalla):
     P.metti(f"DEF-forearm.{q}", ruota_su(av, f, giro_polso * 0.55))
     P.metti(f"DEF-hand.{q}", mano)
     piega = math.degrees(math.acos(np.clip(np.dot(verso(mano @ C.MANI.asse[q]), f), -1, 1)))
-    return {"braccio teso": round(tesa, 2), "polso piega": round(piega), "polso gira": round(giro_polso),
-            "manca mm": round(1000 * float(np.linalg.norm(arriva - polso)))}
+    return {"braccio teso": round(tesa, 2), "polso piega": round(piega), "polso gira": round(giro_polso), "manca mm": round(1000 * float(np.linalg.norm(arriva - polso)))}
 
 
 def posa(P, x, forma):
@@ -79,9 +79,15 @@ def main():
         pose.append((dict(P.d), dict(P.p), P.scosta.copy()))
         print("==", x["nome"], m, "bacino z", round(float(P.p["DEF-hips"][2]), 2))
     vivo = {q: [STESA if "poggia_" + q in x else (3, -4, 2, 5, 0) for x in scheda["pose"]] for q in "LR"}
-    c = {"n": len(pose), "ciclo": False, "vivo": vivo, "lembi": np.zeros(len(pose)),
-         "chiude_dita": {q: np.array([0.0 if "poggia_" + q in x else x.get("dita", 0.25) for x in scheda["pose"]]) for q in "LR"}}
+    c = {
+        "n": len(pose),
+        "ciclo": False,
+        "vivo": vivo,
+        "lembi": np.zeros(len(pose)),
+        "chiude_dita": {q: np.array([0.0 if "poggia_" + q in x else x.get("dita", 0.25) for x in scheda["pose"]]) for q in "LR"},
+    }
     C.scrivi(ob, c, P, pose, scheda["nome"])
+    appoggia_cintura.appoggia(ob, len(pose), ferme=True)
     lar, pro, alto = 1.6, scheda["muretto"]["profondo"], scheda["muretto"]["alto"]
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, -pro / 2, alto / 2))
     muro = bpy.context.object

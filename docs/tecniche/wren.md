@@ -333,9 +333,21 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Misurato:** sul muro cambia in modo visibile lo 0,26% dei punti dell'immagine, tutti sul bordo dell'ombra (senza scheda video, una sola posa).
 - **Trappole:** il materiale deve essere visto dai due lati, altrimenti nell'ombra si aprono dei buchi dove i vestiti sono gusci aperti.
 
+### Vita chiusa sotto farsetto e giacca
+- **Che cosa fa:** Toglie i buchi neri che si aprivano in vita quando Wren si piega o alza una gamba.
+- **Stato:** in prova. Fatta il 29/12, provata in Godot in corsa, discesa e scavalco.
+- **Dove sta:** `tools/blender/wren/primi_piani/73_vita_braghe.py`, applicato a `assets/art/3d/characters/wren/definitivo/`; lo stesso script sistema anche i `.blend` delle mosse. PR 890.
+- **Costo:** stesse texture. Sul modello pieno 1.608 triangoli in più su 302 mila; il file cresce di circa 0,2 MB.
+- **Fonte:** inventata
+- **Problema:** le braghe finivano 3 cm sopra l'orlo del farsetto, con la texture nera dove il farsetto copriva la cottura. L'orlo seguiva le cosce con pesi suoi ed entrava a punte nella stoffa. Sotto la giacca la luce cotta era a chiazze nere.
+- **Come funziona:** le braghe salgono di 5,5 cm sotto la cintura e prendono la stoffa pulita di sotto, capovolta come in un risvolto. L'orlo prende i pesi del punto di braghe che ha sotto, mediati per angolo e quota: così i due strati del farsetto e i LOD si muovono insieme. Sulla schiena il farsetto sale di altri 11 cm con i pesi della giacca, e la luce dei vertici sostituisce quella cotta. La fibbia resta rigida.
+- **Trappole:** un controllo solo in Blender non basta: i puntini neri sull'orlo si vedevano solo con i materiali di Godot.
+- **Confronto:** [prima e dopo in Godot](../../production/qa/evidence/wren-definitivo/vita-prima-dopo.jpg).
+- **Limite:** `OmbraWren`, l'ombra leggera delle lanterne, ha ancora la vita di prima.
+
 ### Collo cucito alla testa
 - **Che cosa fa:** Toglie dal collo di Wren le striature simili a cicatrici, le macchie e la riga orizzontale.
-- **Stato:** in prova. Fatto dopo la segnalazione di Valerio (29/12), aspetta il suo sguardo.
+- **Stato:** in prova. Fatto dopo la segnalazione di Valerio (29/12) e approvato da lui lo stesso giorno.
 - **Dove sta:** `tools/blender/wren/primi_piani/72_collo.py`, applicato a `assets/art/3d/characters/wren/definitivo/`. PR 890.
 - **Costo:** nessuno: stesse texture, stessa memoria video, 13 vertici in più su tutti e tre i livelli insieme.
 - **Fonte:** inventata

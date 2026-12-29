@@ -118,6 +118,57 @@ def stendi(giro_y, larga, alta):
     return giro_y[:alta, :larga]
 
 
+def salva(j, dati, uscita):
+    """Riscrive il GLB senza i dati rimasti orfani."""
+    usati = set()
+    for m in j["meshes"]:
+        for p in m["primitives"]:
+            usati |= set(p["attributes"].values()) | {p["indices"]} | {i for t in p.get("targets", []) for i in t.values()}
+    usati |= {s["inverseBindMatrices"] for s in j.get("skins", [])}
+    assert not j.get("animations") and not any("sparse" in j["accessors"][i] and "bufferView" not in j["accessors"][i] and False for i in usati)
+    acc, viste, nuovo, mappa_a, mappa_v = [], [], bytearray(), {}, {}
+
+    def vista(i):
+        if i not in mappa_v:
+            v = dict(j["bufferViews"][i])
+            while len(nuovo) % 4:
+                nuovo.append(0)
+            o = v.get("byteOffset", 0)
+            v["byteOffset"] = len(nuovo)
+            nuovo.extend(dati[o : o + v["byteLength"]])
+            mappa_v[i] = len(viste)
+            viste.append(v)
+        return mappa_v[i]
+
+    for i in sorted(usati):
+        a = json.loads(json.dumps(j["accessors"][i]))
+        if "bufferView" in a:
+            a["bufferView"] = vista(a["bufferView"])
+        for k in ("indices", "values"):
+            if "sparse" in a:
+                a["sparse"][k]["bufferView"] = vista(a["sparse"][k]["bufferView"])
+        mappa_a[i] = len(acc)
+        acc.append(a)
+    assert not j.get("images")
+    for m in j["meshes"]:
+        for p in m["primitives"]:
+            p["attributes"] = {k: mappa_a[i] for k, i in p["attributes"].items()}
+            p["indices"] = mappa_a[p["indices"]]
+            for t in p.get("targets", []):
+                for k in t:
+                    t[k] = mappa_a[t[k]]
+    for s in j.get("skins", []):
+        s["inverseBindMatrices"] = mappa_a[s["inverseBindMatrices"]]
+    while len(nuovo) % 4:
+        nuovo.append(0)
+    j["accessors"], j["bufferViews"], j["buffers"] = acc, viste, [{"byteLength": len(nuovo)}]
+    testo = json.dumps(j, separators=(",", ":")).encode()
+    testo += b" " * (-len(testo) % 4)
+    with open(uscita, "wb") as f:
+        f.write(struct.pack("<4sII", b"glTF", 2, 28 + len(testo) + len(nuovo)) + struct.pack("<I4s", len(testo), b"JSON") + testo)
+        f.write(struct.pack("<I4s", len(nuovo), b"BIN\0") + nuovo)
+
+
 def main():
     glb, texture, uscita, dove = sys.argv[1:5]
     j, dati = apri(glb)
@@ -224,8 +275,8 @@ def main():
     forme = [x.shape for x in (col, nor, ruv, map_)]
     print("mappe", forme)
     y1, y2, x1, x2 = 1640, 2960, 1330, 1700  # fronte: la pelle piu' pulita
-    giri = lambda x: np.rot90(x[y1:y2, x1:x2]).astype(np.float32)  # noqa: E731
-    dett = lambda x, k: x - cv2.GaussianBlur(x, (0, 0), k)  # noqa: E731
+    giri = lambda x: np.rot90(x[y1:y2, x1:x2]).astype(np.float32)
+    dett = lambda x, k: x - cv2.GaussianBlur(x, (0, 0), k)
     fw, fh = int(larga), ALTO
     # quota di ogni texel del collo della testa
     quota = np.full((LATO, LATO), 9.0, np.float32)
@@ -309,54 +360,7 @@ def main():
     for n, x, s in zip(("volto_colore", "volto_normale", "volto_rugosita", "wren_mappe"), (col_f, nor_f, ruv_f, map_n), forme):
         cv2.imwrite(os.path.join(dove, n + ".png"), x.reshape(s))
 
-    # --- riscrive il GLB senza i dati rimasti orfani ---
-    usati = set()
-    for m in j["meshes"]:
-        for p in m["primitives"]:
-            usati |= set(p["attributes"].values()) | {p["indices"]} | {i for t in p.get("targets", []) for i in t.values()}
-    usati |= {s["inverseBindMatrices"] for s in j.get("skins", [])}
-    assert not j.get("animations") and not any("sparse" in j["accessors"][i] and "bufferView" not in j["accessors"][i] and False for i in usati)
-    acc, viste, nuovo, mappa_a, mappa_v = [], [], bytearray(), {}, {}
-
-    def vista(i):
-        if i not in mappa_v:
-            v = dict(j["bufferViews"][i])
-            while len(nuovo) % 4:
-                nuovo.append(0)
-            o = v.get("byteOffset", 0)
-            v["byteOffset"] = len(nuovo)
-            nuovo.extend(dati[o : o + v["byteLength"]])
-            mappa_v[i] = len(viste)
-            viste.append(v)
-        return mappa_v[i]
-
-    for i in sorted(usati):
-        a = json.loads(json.dumps(j["accessors"][i]))
-        if "bufferView" in a:
-            a["bufferView"] = vista(a["bufferView"])
-        for k in ("indices", "values"):
-            if "sparse" in a:
-                a["sparse"][k]["bufferView"] = vista(a["sparse"][k]["bufferView"])
-        mappa_a[i] = len(acc)
-        acc.append(a)
-    assert not j.get("images")
-    for m in j["meshes"]:
-        for p in m["primitives"]:
-            p["attributes"] = {k: mappa_a[i] for k, i in p["attributes"].items()}
-            p["indices"] = mappa_a[p["indices"]]
-            for t in p.get("targets", []):
-                for k in t:
-                    t[k] = mappa_a[t[k]]
-    for s in j.get("skins", []):
-        s["inverseBindMatrices"] = mappa_a[s["inverseBindMatrices"]]
-    while len(nuovo) % 4:
-        nuovo.append(0)
-    j["accessors"], j["bufferViews"], j["buffers"] = acc, viste, [{"byteLength": len(nuovo)}]
-    testo = json.dumps(j, separators=(",", ":")).encode()
-    testo += b" " * (-len(testo) % 4)
-    with open(uscita, "wb") as f:
-        f.write(struct.pack("<4sII", b"glTF", 2, 28 + len(testo) + len(nuovo)) + struct.pack("<I4s", len(testo), b"JSON") + testo)
-        f.write(struct.pack("<I4s", len(nuovo), b"BIN\0") + nuovo)
+    salva(j, dati, uscita)
 
 
 if __name__ == "__main__":

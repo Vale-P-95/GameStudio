@@ -166,7 +166,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Mani naturali nel passo
 - **Che cosa fa:** Orienta palmi e dita in modo naturale mentre Wren cammina.
-- **Stato:** in prova. Rifatte il 29/12 dopo il parere di Valerio ("inchiodate a paletta"), aspettano il suo sguardo.
+- **Stato:** in prova. Rifatte il 29/12 dopo il parere di Valerio ("inchiodate a paletta") e approvate lo stesso giorno, "per il momento".
 - **Dove sta:** `tools/blender/wren/anima/mani.py`; `dita_vive.py` rifà le sole dita di una mossa già pronta. PR 890.
 - **Costo:** non misurato.
 - **Fonte:** inventata
@@ -190,7 +190,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Salti da pose chiave agganciati a un'altra mossa
 - **Che cosa fa:** Costruisce salto lungo in corsa e discesa dall'alto, che partono e finiscono dentro corsa o posa ferma senza scatti.
-- **Stato:** in prova. Discesa dall'alto approvata da Valerio (29/12). Il salto lungo era "troppo alla Matrix, da atletica": rifatto più basso e pesante, aspetta il suo parere.
+- **Stato:** in prova. Discesa dall'alto approvata da Valerio (29/12). Il salto lungo era "troppo alla Matrix, da atletica": rifatto più basso e pesante, approvato ("decisamente meglio", 29/12).
 - **Dove sta:** `tools/blender/wren/anima/salti.py`, schede `salto_lungo.json` e `discesa.json`, scena `prototypes/wren-animazioni/salti.tscn`. PR 890.
 - **Costo:** nessuno in gioco oltre alla clip.
 - **Fonte:** inventata, si appoggia alle pose chiave
@@ -203,14 +203,25 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Pose dello scavalco
 - **Che cosa fa:** Porta Wren sopra un muretto in corsa, con una mano appoggiata e le gambe di lato.
-- **Stato:** in prova. Sei pose ferme in attesa del parere di Valerio (29/12); poi si anima.
+- **Stato:** in prova. Le prime sei pose sono state respinte da Valerio (29/12): gambe innaturali e una superficie tra le gambe. Rifatte lo stesso giorno, aspettano il suo parere; poi si anima.
 - **Dove sta:** `tools/blender/wren/anima/scavalco_pose.py`, scheda `anima/schede/scavalco_pose.json`. PR 890.
 - **Costo:** nessuno in gioco oltre alla clip.
 - **Fonte:** [guide di tecnica e catture misurate](../ricerche/scavalco/README.md), pose nostre
 - **Problema:** il nuovo Wren non ha lo scavalco, e le catture disponibili saltano senza mani.
-- **Come funziona:** le pose si danno nel mondo del muretto (0,9 m di altezza, come il masso della cengia, e 0,5 di profondità). La mano poggiata resta nello stesso punto della pietra: palmo in basso, dita stese, polso piegato al massimo di 80°; il braccio si chiude con due ossa. Stacca di sinistro e atterra di destro, come il salto lungo, così il passo della corsa continua.
-- **Misurato:** nessuna parte del corpo nel muretto o nei vestiti; la mano entra nella pietra di 3 mm in una posa sola. Dallo stacco all'arrivo 0,42 s, vicino agli 0,4 s che il gioco usa oggi (`vault_time`).
+- **Come funziona:** le pose si danno nel mondo del muretto (0,9 m di altezza, come il masso della cengia, e 0,5 di profondità). La mano poggiata resta nello stesso punto della pietra: palmo in basso, dita stese, polso piegato al massimo di 80°; il braccio si chiude con due ossa. Stacca di sinistro e atterra di destro, come il salto lungo, così il passo della corsa continua. Le gambe passano dal lato opposto alla mano, una dopo l'altra: la destra davanti e quasi tesa, la sinistra dietro con il ginocchio in avanti e il piede in linea, mai sotto il bacino. Il ginocchio non si piega oltre 115° sopra la pietra.
+- **Misurato:** nessuna parte del corpo nel muretto, mani fuori dai vestiti. Dallo stacco all'arrivo 0,42 s, vicino agli 0,4 s che il gioco usa oggi (`vault_time`).
 - **Da fare quando si anima:** altezze da 0,35 a 1,2 m (il gioco scavalca in quella fascia): la mano segue la cima vera.
+
+### Borsa e linguette appoggiate alla coscia
+- **Che cosa fa:** Tiene la borsa e le linguette della cintura sopra i pantaloni quando la coscia si alza.
+- **Stato:** in prova. Applicata il 29/12 a corsa, salto lungo, discesa, colpo pesante e pose dello scavalco; la camminata non ne aveva bisogno. Capriola, salto e colpo leggero non sono ancora passati di qui.
+- **Dove sta:** `tools/blender/wren/anima/appoggia_cintura.py`. PR 890.
+- **Costo:** nessuno in gioco: cambia solo le chiavi di tre ossa della clip.
+- **Fonte:** inventata
+- **Problema:** con la coscia alta la borsa ci finiva dentro e ne spuntava solo il bordo chiaro, che sembrava pelle tra le gambe.
+- **Come funziona:** a ogni fotogramma prova giri in avanti e in fuori e tiene quello che costa meno: un millimetro che affonda vale due gradi di giro. Dentro o fuori lo decide l'angolo solido delle braghe, che regge anche se il tubo è aperto. Poi il giro si distende nel tempo, senza scendere sotto il minimo.
+- **Misurato:** la borsa non entra più nei pantaloni in corsa e colpo pesante, 4 mm al massimo nel salto lungo e 14 nell'accosciata della discesa, dove una linguetta entra ancora di 40 mm.
+- **Trappole:** la distanza dalla faccia più vicina, da sola, inganna: vicino al bordo aperto dà per interni punti che sono fuori e la borsa si ribalta.
 
 ### Posa viva da fermo e gesti
 - **Che cosa fa:** Tiene vivo Wren quando sta fermo, con respiro, peso che passa da una gamba all'altra e tre gesti.
