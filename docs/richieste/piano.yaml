@@ -4,7 +4,7 @@ documento: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9
 adesso:
   fase: 0
   voce: R-030
-  testo: "Aggiornato il 29/12 alle 16:20. Nel porto di prova sono finiti [[torre|torre con la scala a giro]], [[barche|barche]], [[cengia|cengia con il varco]] e [[protezioni|protezioni dei tetti]]. Consegnate le [[orti|tavole di orti, corderia e vedetta]]: orti approvati, vedetta da rifare con gradini di pietra. Di Wren hai approvato [[mosse-nuove|colpo pesante, salto lungo, discesa e Wren fermo]]; approvate anche le pose dello scavalco: si corregge il ginocchio della quarta, poi si anima. Sul tuo PC, in QHD, il porto è passato da 26-55 a 33-67 fotogrammi: di giorno tre viste su quattro stanno intorno ai 60, al tramonto non ancora. Prima di altre ottimizzazioni si finiscono letture, ricerche e video, poi ti proponiamo un piano. Spesi finora circa 418 crediti, saldo 270,92."
+  testo: "Aggiornato il 29/12 alle 23:00, pronto per ripartire venerdì. Il gioco sul tuo PC è aggiornato (si avvia da Avvia gioco.bat) con il Wren realistico, la spada nuova, suoni di base e un menu provvisorio: aspettiamo il tuo parere dopo aver giocato. Nel porto di prova sono finiti anche orti, piante curative, corderia, vedetta, discesa agli scogli, base della scala della torre e tre alberi nuovi. Nelle prove sul PC, media in QHD da 40 a 66 fotogrammi e in Full HD da 59 a 93; sotto i 60 in QHD restano la rupe (48-55) e la porta al tramonto (54). Da venerdì: porta al tramonto, appiglio più faticoso, mosse laterali, studio dell'audio. Spesi finora circa 418 crediti, saldo 270,92."
 
 fasi:
   - nome: Stile e concept
@@ -55,7 +55,7 @@ fasi:
         - {testo: "Porto in QHD nella stessa giornata: notte 26-55 fps, mattina 28-60, pomeriggio 33-67", stato: fatto, tavole: misure}
         - {testo: "Classifica dei costi: ombre del sole, pini, occlusione ambientale, piante basse", stato: fatto, tavole: misure}
         - {testo: "Alleggeriti pini, piante basse, sabbia, schiuma e bagnato, a parità di immagine", stato: fatto, tavole: verde}
-        - {testo: "Letture, ricerche e video, poi un nuovo piano di alleggerimento da approvare", stato: in corso}
+        - {testo: "Nuovo piano di alleggerimento approvato e provato sul PC", stato: fatto, tavole: misure}
         - {testo: "Ombre meno morbide solo di giorno, approvate", stato: fatto, tavole: misure}
         - "Tramonto: la rupe costa ancora 30,3 ms, il traguardo è 16,7"
         - {testo: "Ogni prova sul PC registrata, con ciò che pesa di più e il confronto in Full HD e QHD", stato: in corso}
@@ -70,9 +70,10 @@ fasi:
         - {testo: "Piante e rocce posate nel porto; rupe, pini e prato rifatti, ancora in ritocco", stato: in corso, tavole: verde}
         - {testo: "Torre in calce su pietra scura, con scala di pietra a giro: approvata", stato: fatto, tavole: torre}
         - {testo: "Cengia con masso, varco e scala di corda, approvata", stato: fatto, tavole: cengia}
-        - {testo: "Protezioni dei tetti finite, aspettano il tuo parere", stato: in corso, tavole: protezioni}
+        - {testo: "Protezioni dei tetti finite e approvate", stato: fatto, tavole: protezioni}
         - {testo: "Gru a manovella: gesto, fune e suoni approvati", stato: fatto, tavole: torre}
-        - Veleria, scale alte, muri, ponte e arco, ancora in grigio
+        - {testo: "Discesa agli scogli, base della scala della torre e tre alberi nuovi nel porto di prova", stato: fatto}
+        - Veleria, ponte, muri alti, arco, pontile e reti, ancora in grigio
         - {testo: "Gradini, tramonto e malta corretti; la punta dello scarpone si risolve sul nuovo Wren", stato: in corso, tavole: notte}
         - Erba e suoni al livello finale
         - {testo: "Contorno marrone tolto: stile realistico, senza linee", stato: fatto}
@@ -91,7 +92,7 @@ fasi:
         - Scale, terrazze, case e stanze più grandi
         - Partenza in barca e via terra
         - {testo: "Revisione in grigio approvata, senza camminata sui tetti", stato: fatto, tavole: revisione}
-        - {testo: "Orti da modellare; corderia da liberare; vedetta in grigio con gradini di pietra", stato: in corso, tavole: orti}
+        - {testo: "Orti, corderia e vedetta: grigio approvato e modelli finiti", stato: fatto, tavole: orti}
         - {testo: Si cammina tutto prima di decorare, stato: in corso}
         - Nessun oggetto senza scopo o sul passaggio
     wren:
@@ -110,7 +111,7 @@ fasi:
         - {testo: "Corpo e mani: viste approvate, modelli Tripo fatti", stato: fatto, tavole: corpo}
         - Pezzi separati, maglia pulita, texture 4K
         - {testo: "Scheletro di 98 ossa ricavato dal modello, con la sua tavola", stato: fatto, tavole: scheletro}
-        - {testo: "Wren definitivo da montare nel gioco, poi confronto con le tavole", tavole: wren-finale}
+        - {testo: "Wren definitivo montato nel gioco; restano il tuo parere e il confronto con le tavole", stato: in corso, tavole: wren-finale}
     cancello: Gli spazi si girano bene e Wren è fedele alle tavole?
     ricevi: La terra percorribile in grigio e Wren accanto alle sue tavole
 
@@ -135,8 +136,9 @@ fasi:
         - {testo: "Colpo pesante rifatto dalla scherma storica, approvato come base", stato: fatto, tavole: mosse-nuove}
         - {testo: "Salto lungo e discesa dall'alto, approvati", stato: fatto, tavole: mosse-nuove}
         - {testo: "Wren fermo: respira, sposta il peso, ogni tanto un gesto", stato: fatto, tavole: mosse-nuove}
-        - {testo: "Scavalco: pose approvate, si corregge il ginocchio della quarta e poi si anima", stato: in corso}
-        - "Poi appiglio e arrampicata insieme, infine scala a pioli"
+        - {testo: "Scavalco e arrampicata animati e approvati", stato: fatto}
+        - {testo: "Appiglio va bene per ora; da venerdì più faticoso e con mosse laterali", stato: in corso}
+        - Infine scala a pioli
         - {testo: "Capriola e busto nella corsa corretti prima dei filmati", stato: fatto, tavole: mosse}
         - Partenze, arresti, giri e passi di lato
         - {testo: "Colpo leggero B tenuto per ora", stato: fatto, tavole: ab}
