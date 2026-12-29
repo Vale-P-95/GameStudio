@@ -336,7 +336,7 @@ func filter_hit(info: DamageInfo) -> bool:
 			_on_perfect_dodge()
 		return false
 	var assist := GameSession.accessibility
-	info.amount *= assist.damage_taken_scale
+	info.amount *= assist.damage_taken_scale * tools.tonic.factor("damage_taken")
 	var window := stats.parry_window * assist.parry_window_scale
 	match Guard.resolve(guard_time(), window, facing(), info.direction, info.parryable):
 		Guard.Result.PARRY:

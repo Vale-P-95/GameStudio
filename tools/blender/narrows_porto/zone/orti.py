@@ -621,8 +621,8 @@ def semina(suolo, cartella):
         n = int((x1 - x0 - 0.1) / 0.90)
         for j in range(n):
             coltura = COLTURE[i][0 if j < n / 2 else 1]
-            if (i, j) in ((1, 6), (3, 9), (5, 3)):
-                continue  # gia' raccolto: resta la terra nuda
+            if (i, j) in ((0, 7), (0, 8), (1, 6), (3, 9), (5, 3)):
+                continue  # gia' raccolto: resta la terra nuda; in fondo alla prima aiuola cresce la tidewort
             x = x0 + 0.05 + (j + 0.5) * (x1 - x0 - 0.1) / n
             orto.metti(f"{coltura}_{'abc'[int(caso.integers(3))]}", x, (y0 + y1) / 2, Q + 0.165, math.pi * int(caso.integers(2)), caso.uniform(0.94, 1.06))
     x0, x1, y0, y1, *_ = MUCCHIO
