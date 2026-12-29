@@ -31,8 +31,8 @@ FUORI = Path(arg.fuori)
 FUORI.mkdir(parents=True, exist_ok=True)
 sys.path[:0] = [str(QUI), str(PEZZI)]
 
-import pezzi_veri as P  # noqa: E402
-from rompi import consuma_gradino, scheggia  # noqa: E402
+import pezzi_veri as P
+from rompi import consuma_gradino, scheggia
 
 BLOCCO = P.blocco
 MODO = "oggi"
@@ -45,7 +45,7 @@ FACCIA = [(0, (0, 0)), (0, (0, 1)), (2, (0, 0)), (2, (1, 0))]
 
 def motivo(zona, w):
     """Quanto e dove si rompe una pietra: il danno c'è solo dove qualcosa lo provoca."""
-    x, y, z = w
+    _, y, z = w
     if zona == "spigolo":  # carri, botti e carichi urtano fra il ginocchio e il petto
         return 1.0 if 0.25 < z < 1.35 else 0.35 if z < 2.0 else 0.1
     if zona == "banchina":  # barche, cime e casse sul ciglio
@@ -59,7 +59,8 @@ def motivo(zona, w):
 
 def blocco(can, materiale, misure, posa, tondo=0.02, passo=0.16, *altri, **kw):
     if MODO != "oggi" and materiale in ("pietra", "lastra") and ZONA != "liscio":
-        porta = posa if callable(posa) else (lambda p, o=np.asarray(posa, float): p + o)
+        origine = posa
+        porta = posa if callable(posa) else (lambda p: p + np.asarray(origine, float))
         m = np.asarray(misure, float)
         w = porta(m[None] / 2)[0]
         forza = motivo(ZONA, w)
