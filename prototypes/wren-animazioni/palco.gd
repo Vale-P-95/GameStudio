@@ -11,6 +11,7 @@ const INQ := {
 	"fronte": [32.0, 3.5, 1.35, 1.0, 36.0],
 	"busto": [35.0, 1.6, 1.6, 1.48, 32.0],
 	"mezzo": [24.0, 2.3, 1.45, 1.22, 34.0],
+	"mani": [22.0, 1.5, 1.05, 0.9, 30.0],
 	"dietro": [152.0, 2.7, 1.75, 1.1, 46.0]
 }
 ## Fino a dove arrivano le ombre del sole, in metri.
