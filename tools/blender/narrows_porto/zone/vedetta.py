@@ -58,8 +58,8 @@ def muratura(c, largo, alto, posa, buchi=(), cima=None, scelta=scelta_muro, tint
     k = dict(pezzo=(0.17, 0.58), corso=(0.09, 0.21), giunta=0.015, sporge=0.022, spesso=0.15, passo=0.17, tondo=0.022, storto=0.016, sporco=0.28)
     pv.muro(a, largo, alto, lambda p: p, **(k | come))
     for p, f, uv, col, liscio in a.parti["pietra"]:
-        if not liscio:
-            continue  # il fondo della malta: qui lo rifacciamo coi buchi
+        if np.ptp(p[:, 1]) < 1e-6:
+            continue  # il fondo della malta: qui lo rifacciamo coi buchi (`liscio` non basta: da lontano anche i sassi sono casse a spigoli vivi)
         q, buona = p.copy(), True
         for b0, b1, g0, g1 in buchi:
             x0, x1, z0, z1 = q[:, 0].min(), q[:, 0].max(), q[:, 2].min(), q[:, 2].max()

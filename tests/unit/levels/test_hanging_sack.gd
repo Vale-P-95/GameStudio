@@ -13,7 +13,7 @@ func before_test() -> void:
 	_sack.set_physics_process(false)
 
 
-## The farthest the bag gets from where it hangs, along `way`, in `seconds`; in degrees from the beam.
+## The farthest the bag gets from where it hangs, along `way`, in `seconds`: degrees from the beam.
 func _reach(way: Vector2, seconds: float) -> float:
 	var most := 0.0
 	for i in roundi(seconds / TICK):

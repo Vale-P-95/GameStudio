@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/discesa.glb" id="27_descent"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/discesa_terra.glb" id="28_turf"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/discesa_piante.tres" id="29_tufts"]
 [ext_resource type="PackedScene" path="res://src/levels/narrows_porto/narrows_porto.tscn" id="1_harbour"]
 [ext_resource type="Script" path="res://src/levels/narrows_porto/zone/narrows_zone.gd" id="2_zone"]
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/view_ride.tres" id="3_ride"]
@@ -300,6 +303,39 @@ grounds = PackedStringArray("prato_vedetta")
 script = ExtResource("6_plants")
 library = ExtResource("7_library")
 planting = ExtResource("23_grass")
+until = PackedFloat32Array(8, 26, 140)
+light_above = 1500
+far_unshaded_under = 0.7
+
+[node name="Discesa" type="Node3D" parent="."]
+script = ExtResource("4_corner")
+model = ExtResource("27_descent")
+replaces = PackedStringArray("Testa della discesa", "contrafforte", "Discesa alta", "Discesa media", "Discesa bassa", "Ripiano di ponente", "Ripiano di levante", "muro della discesa")
+far_from = Dictionary[String, float]({
+"FuneAlta": 20.0,
+"FuneBassa": 20.0,
+"FuneMedia": 20.0,
+"Levante": 17.0,
+"MuroAlta": 21.0,
+"MuroBassa": 21.0,
+"MuroMedia": 21.0,
+"Ponente": 17.0,
+"RampaAlta": 21.0,
+"RampaBassa": 21.0,
+"RampaMedia": 21.0,
+"Rupe": 30.0
+})
+far_shadows = true
+
+[node name="DiscesaTerra" type="Node3D" parent="."]
+script = ExtResource("13_shore")
+model = ExtResource("28_turf")
+grounds = PackedStringArray("prato_contrafforte")
+
+[node name="DiscesaPiante" type="Node3D" parent="."]
+script = ExtResource("6_plants")
+library = ExtResource("7_library")
+planting = ExtResource("29_tufts")
 until = PackedFloat32Array(8, 26, 140)
 light_above = 1500
 far_unshaded_under = 0.7

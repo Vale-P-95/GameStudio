@@ -103,7 +103,9 @@ func _dress(gate: ZoneGate, spec: Dictionary) -> void:
 	for prefix: String in ["", FinishedCorner.FAR, FinishedCorner.SHADOW + "_"]:
 		looks[0].append(corner.find_child(prefix + spec["chiuso"], true, false))
 		looks[1].append(corner.find_child(prefix + spec["aperto"], true, false))
-	gate.wear(Array(looks[0], TYPE_OBJECT, &"Node3D", null), Array(looks[1], TYPE_OBJECT, &"Node3D", null))
+	gate.wear(
+		Array(looks[0], TYPE_OBJECT, &"Node3D", null), Array(looks[1], TYPE_OBJECT, &"Node3D", null)
+	)
 
 
 ## The cellar has no daylight past its mouth: lanterns lead from there to the hoist.
