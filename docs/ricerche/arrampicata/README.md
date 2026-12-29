@@ -21,5 +21,5 @@ I video stanno nella cartella condivisa del progetto, non nel repository.
 La sbarra è libera sotto: le gambe dondolano. Su un muro spingono sulla pietra, quindi le gambe **non** si prendono da qui.
 
 ## Pose di Wren
-- `tools/blender/wren/anima/parete_pose.py` con le schede `arrampicata.json` (quattro pose, metà ciclo; l'altra metà è speculare) e `appiglio.json` (provvisoria: mancano piedi sul muro e uscita in piedi).
+- `tools/blender/wren/anima/parete_pose.py` con le schede `arrampicata.json` (quattro pose approvate; `arrampicata.py` ne fa il ciclo, in cui il piede destro segue il sinistro) e `appiglio.json` (provvisoria: mancano piedi sul muro e uscita in piedi).
 - La mano appesa inclina il dorso di circa 22° rispetto alla pietra: con la mano verticale il polso piegava fino a 80°.

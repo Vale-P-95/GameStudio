@@ -139,7 +139,7 @@ def aiuti(ob, attivi=True):
                 p = pb[f"DEF-{osso}.tw{n}.{lato}"]
                 p.rotation_mode = "QUATERNION"
                 p.rotation_quaternion = Quaternion((0, 1, 0), giro * quota)
-        for nome, osso, spinta in (("elbow", "forearm", .006), ("knee", "shin", .003), ("deltoid", "upper_arm", .006), ("glute", "thigh", .012)):
+        for nome, osso, spinta in (("elbow", "forearm", .006), ("knee", "shin", .006), ("deltoid", "upper_arm", .006), ("glute", "thigh", .012)):
             q = pb[f"DEF-{osso}.{lato}"].matrix_basis.to_quaternion()
             q = q @ Quaternion((0, 1, 0), torsione(q)).inverted()  # solo la piega
             p = pb[f"DEF-{nome}.{lato}"]
@@ -150,9 +150,6 @@ def aiuti(ob, attivi=True):
             if attivi and q.angle > .01:
                 asse = Vector(q.axis)
                 piega = spinta * (1 - math.cos(q.angle))
-                if nome == "knee":  # molto chiuso: la rotula sporge, altrimenti il ginocchio si appiattisce
-                    u = max(0.0, min(1.0, (math.degrees(q.angle) - 60) / 80))
-                    piega += .018 * u * u * (3 - 2 * u)
                 fuori = (mezza @ asse.cross(Vector((0, 1, 0)))) * -piega * scala
             p.location = fuori
     cintura(ob, attivi)

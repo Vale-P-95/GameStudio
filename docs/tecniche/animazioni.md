@@ -218,6 +218,19 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Trappola:** nella versione più leggera del farsetto manca la schiena, perché la giacca la copre: per sapere dove si posa l'orlo serve quella intermedia.
 - **Limite:** muretti profondi fino a circa 0,6 m; il gioco ne permette fino a 1 m.
 
+### Arrampicata su parete
+- **Che cosa fa:** Fa salire Wren su una parete con gli appigli: mano destra, mano sinistra, piede sinistro, piede destro.
+- **Stato:** in prova. Pose approvate da Valerio (29/12); il movimento aspetta il suo parere. Non nel gioco.
+- **Dove sta:** `tools/blender/wren/anima/arrampicata.py` (movimento), `parete_pose.py` (pose ferme), scheda `anima/schede/arrampicata.json`. PR 953.
+- **Costo:** nessuno in gioco oltre alla clip.
+- **Fonte:** [quattro fotogrammi di una scalatrice vera e misure sulla sbarra](../ricerche/arrampicata/README.md)
+- **Problema:** il nuovo Wren non ha l'arrampicata.
+- **Come funziona:** le curve passano per le quattro pose e si chiudono in un ciclo di 1,4 s che sale di 0,69 m. Mani e punte in appoggio hanno un punto fisso sulla pietra; nel passo si staccano, partono e arrivano piano. Le dita si aprono in volo e si chiudono sul bordo. Lo script misura quanto stivali e vestiti entrano nel muro e scosta piedi e bacino finché non entra niente.
+- **Misurato:** 84 fotogrammi; mani e piedi a 0 mm dalla presa; niente nel muro oltre 3 mm; ginocchia al massimo a 129°; giro massimo di un osso 13° per fotogramma.
+- **Differenza dalle pose:** la mano sinistra sta 4 cm più in fuori e il piede sinistro 3 cm più in dentro, perché il piede non urti l'appiglio lasciato dalla mano.
+- **Da decidere nel gioco:** la clip sale a 0,49 m/s, `climb_speed` è 1,5. Alla velocità di oggi andrebbe tre volte più in fretta: o si rallenta la salita o si allunga il passo.
+- **Limite:** solo salita; discesa e spostamento di lato mancano. Servono pietre che sporgono circa 5 cm.
+
 ### Borsa e linguette appoggiate alla coscia
 - **Che cosa fa:** Tiene la borsa e le linguette della cintura sopra i pantaloni quando la coscia si alza.
 - **Stato:** in prova. Applicata il 29/12 a corsa, salto lungo, discesa, colpo pesante e pose dello scavalco; la camminata non ne aveva bisogno. Capriola, salto e colpo leggero non sono ancora passati di qui.

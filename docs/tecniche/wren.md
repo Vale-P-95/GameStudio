@@ -347,14 +347,25 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Ginocchio e risvolto dello stivale
 - **Che cosa fa:** Tiene pulito il ginocchio di Wren quando la gamba si chiude molto.
-- **Stato:** in prova. Fatta il 29/12 dopo la segnalazione di Valerio, provata in Blender e in Godot su corsa e scavalco.
-- **Dove sta:** `tools/blender/wren/primi_piani/74_risvolto_stivale.py`, applicato a `assets/art/3d/characters/wren/definitivo/` e ai `.blend` delle mosse; spinta della rotula in `aiuti` di `tools/blender/wren/scheletro.py`. PR 890.
+- **Stato:** in prova. Fatta il 29/12 dopo la segnalazione di Valerio, poi rifatta lo stesso giorno perché oltre i 90° era ancora deforme. La seconda versione è provata in Blender su corsa, scavalco e arrampicata; in Godot è da guardare.
+- **Dove sta:** `tools/blender/wren/primi_piani/74_risvolto_stivale.py` e `75_ginocchio_tondo.py`, applicati a `assets/art/3d/characters/wren/definitivo/` e ai `.blend` delle mosse; spinta della rotula in `aiuti` di `tools/blender/wren/scheletro.py` e in `bulge` di `src/gameplay/player/limb_helpers.gd` (6 mm in tutti e due). PR 890 e 953.
 - **Costo:** stesse texture e stesse ossa; il file del modello cresce di circa 0,1 MB.
 - **Fonte:** inventata
 - **Problema:** il risvolto prendeva fino al 45% del movimento da coscia e ginocchio: a gamba piegata il cuoio si schiacciava e il ginocchio si appiattiva.
-- **Come funziona:** al risvolto resta un quarto di quel peso e il resto va alla tibia. Oltre i 60° di piega la rotula sporge fino a 18 mm in più. La stoffa che ora si scopre sotto il risvolto, nera nella texture, prende quella buona di sopra.
+- **Come funziona:** i pesi cambiano intorno alla gamba. Davanti la stoffa passa dalla coscia allo stinco su quasi 20 cm e segue un arco; dietro ci passa in 8 cm, come una grinza vera, e la coscia arriva fino allo stivale. Dietro il polpaccio il risvolto cede del 18% e la stoffa sotto fa lo stesso, così nessuno dei due buca l'altro. La stoffa che ora si scopre sotto il risvolto, nera nella texture, prende quella buona di sopra.
 - **Confronto:** [il ginocchio dello scavalco, dopo](../../production/qa/evidence/wren-definitivo/scavalco-ginocchio-corretto.jpg).
-- **Trappole:** le mosse salvate prima del 29/12 hanno le chiavi del ginocchio senza la spinta nuova: si rigenerano prima di montarle nel gioco.
+- **Confronto della seconda versione:** [quattro pose, prima e dopo](../../production/qa/evidence/wren-definitivo/ginocchio-tondo.jpg).
+- **Trappole:** le mosse salvate prima hanno pesi e chiavi del ginocchio vecchi: si passano da `75_ginocchio_tondo.py mossa.blend uscita.blend`, che riscrive tutti e due.
+- **Scartato:** rotula spinta fuori di 18 mm oltre i 60°: nascondeva l'appiattimento ma faceva uno spigolo.
+
+### Avambraccio dentro la manica
+- **Che cosa fa:** Toglie la macchia scura che si apriva nella piega del gomito a braccio piegato.
+- **Stato:** in prova. Fatta il 29/12, provata in Blender; in Godot è da guardare.
+- **Dove sta:** `tools/blender/wren/primi_piani/76_avambraccio.py`, applicato a `assets/art/3d/characters/wren/definitivo/`. PR 953.
+- **Costo:** stesse texture; circa 480 triangoli in più sul modello pieno e 0,06 MB nel file.
+- **Fonte:** inventata
+- **Problema:** la pelle finiva 4 cm dopo il gomito e la manica, ritirandosi, scopriva il bordo aperto.
+- **Come funziona:** il bordo si prolunga di 5 cm verso il gomito, un poco più stretto, con gli stessi pesi.
 
 ### Collo cucito alla testa
 - **Che cosa fa:** Toglie dal collo di Wren le striature simili a cicatrici, le macchie e la riga orizzontale.
