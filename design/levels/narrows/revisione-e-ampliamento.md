@@ -8,14 +8,29 @@ Misure prese dal modello grigio del 28/12 (`zone_grigio.json`, `porto_grigio.jso
 
 Il passo 0 è costruito in grigio: `tools/blender/narrows_porto/zone/revisione.py`, chiamato da `zone.py`, scrive in `zone_grigio.json`. Il porto finito e `porto_grigio.json` non cambiano. Scena: `src/levels/narrows_porto/zone/narrows_zone.tscn`. In giallo le pareti che si scalano.
 
-Wren completa da sola gli 11 percorsi con salti e arrampicate (`test_every_climb_and_jump_of_the_review`), con le mosse che il gioco ha già. Dai tetti non si aggira il cancello dello scivolo (`test_the_roofs_do_not_lead_round_the_gate`). [Immagini](../../../production/qa/evidence/narrows-porto/revisione-grigio-2026-12-29.jpg). Per filmarli: `zone_tour.tscn -- film=CARTELLA part=review grey=1`.
+Wren completa da sola i 10 percorsi con salti e arrampicate (`test_every_climb_and_jump_of_the_review`), con le mosse che il gioco ha già. [Immagini](../../../production/qa/evidence/narrows-porto/revisione-grigio-2026-12-29.jpg). Le immagini mostrano ancora la via dei tetti e la torre di prima. Per filmarli: `zone_tour.tscn -- film=CARTELLA part=review grey=1`.
 
 Cambi rispetto alla pianta approvata, nati costruendo:
-- **Torre:** la base è larga solo mezzo metro intorno al muro, quindi i pioli partono da un ripiano nuovo accanto alla porta.
-- **Torre, da decidere nel modello:** in cima lo spazio intorno al fuoco è stretto, circa 1,3 m, e la telecamera finisce addosso a Wren. Serve una vista dedicata o una galleria più larga.
+- **Tetti, tolti (Valerio, 29/12, dopo il video):** in questo scenario non ci si cammina. Con il salto ci si arrivava comunque da veleria, terrazza delle reti, scale e altopiano, anche sopra i parapetti chiusi: otto barriere invisibili (`argini`) fermano Wren e non la telecamera, e `test_nobody_gets_on_a_roof` prova 16 punti. Nel modello finito al loro posto serve qualcosa di visibile: rete stesa, graticcio, muro più alto. Lo stesso passaggio resta aperto nella scena del solo porto (`narrows_porto.tscn`), che qui non si tocca.
+- **Mosse dei tetti a terra:** scavalco e salto sono sulla cengia, la capriola nella caduta di 4 m dalla strada agli orti. Manca una discesa rapida dalla veleria: proposta, la scala accanto al montacarichi.
+- **Vedetta:** il suo tetto piano con parapetto resta, perché è un posto di guardia con la sua scala.
+- **Torre, misure riviste (Valerio, 29/12):** tabella qui sotto. I pioli partono da un ripiano in muratura accanto alla porta.
 - **Cengia:** masso e varco sono sul percorso obbligato per la cantina. Chi cade in acqua torna sull'ultimo punto asciutto.
-- **Tetto della rimessa:** ci si sale, ma sopra il cancello c'è un limite invisibile. Nel modello finito servirà una parete vera.
 - **Barca sotto la gru:** ha la stiva aperta, con il fondo a 0,5 m, per ricevere la cesta.
+
+### Misure della torre
+
+| Misura | Prima | Ora | Tavola approvata | Perché |
+| --- | --- | --- | --- | --- |
+| Altezza dal mare alla cima | 17,5 m | 22,7 m | circa 22,7 m | La tavola; resta sotto il piano della locanda (+23) |
+| Quota della galleria | +14 | +17,5 | circa +17,9 | Stesso livello della veleria (+17) |
+| Larghezza alla base | 5,8 m | 6,8 m | circa 6,2 m | Regge la galleria larga |
+| Larghezza in galleria | 4,4 m | 6,8 m | circa 5,2 m | Passaggio per Wren; sporge di 0,6 m su mensole |
+| Passaggio intorno al fuoco | circa 1,3 m | 2,6 m | | Regola dei 2 m |
+| Altezza sotto il tetto | 2,0 m | 3,3 m | circa 2,4 m | La telecamera sta a 3-3,2 m da Wren |
+| Pioli | 8,4 m | 11,9 m | non ci sono | circa 7 s di salita |
+
+Le misure della tavola sono lette dall'immagine sulla sagoma dell'uomo (1,75 m). [Prima e dopo](../../../production/qa/evidence/narrows-porto/torre-grigia-prima-dopo-2026-12-29.jpg). La torre finita (`torre_luce.glb`) ha ancora le misure vecchie: nella scena delle zone è nascosta, il modello nuovo si fa dopo il sì di Valerio.
 
 Restano fuori: interno della veleria, portone (con le saline), scala accanto al montacarichi, reazione dei sacchi ai colpi.
 
@@ -43,14 +58,12 @@ Minore: la scala accanto al montacarichi, promessa nella scheda, manca nel grigi
 
 | N. | Dove | Misure | Mosse |
 | --- | --- | --- | --- |
-| 11 | Via dei tetti: veleria, casa 2, casa 3, terrazza, loggia, arco, banchina | Cadute 4,3 e 4,4 m; da +17 a +3,5 | Scavalco, salto, capriola |
+| 11 | Via dei tetti | Tolta il 29/12 | |
 | 12 | Cengia | Masso 0,9 m, varco 1,8 m, scala di corda 10 m | Scavalco, salto, scala |
 | 13 | Altopiano | Appiglio 2 m dalla veleria, parete 4 m dalla strada | Appiglio, arrampicata |
 | 14 | Blocchi della cava | 1,2, 1,3 e 2,5 m: serve una lastra da 0,4 m | Appiglio |
-| 15 | Torre | Pioli da +5,6 a +14 | Scala |
+| 15 | Torre | Pioli da +5,6 a +17,5 | Scala |
 | 16 | Muro della banchina, x 3 | 3,5 m sugli anelli d'ormeggio | Arrampicata |
-
-Il lato est della rimessa deve restare più alto della loggia, altrimenti i tetti aggirano il cancello dello scivolo.
 
 **Movimenti del nuovo Wren da creare:** scavalco, appiglio, scala, arrampicata. Il codice c'è già (`player_stats.gd`), le animazioni sono del vecchio Wren. Salto e capriola hanno la base nuova; l'atterraggio va corretto. Nessuna mossa nuova da zero.
 

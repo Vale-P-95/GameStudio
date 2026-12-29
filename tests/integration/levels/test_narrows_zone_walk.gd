@@ -45,6 +45,27 @@ class Walk:
 		wren.input.move = Vector2(0.0, -1.0)
 
 
+## Where a roof is nearest to where she walks, and the spot of the roof she aims at.
+const ROOFS: Array[Array] = [
+	[Vector3(53.4, 19.0, -49.1), Vector3(54.1, 16.8, -45.9)],
+	[Vector3(56.6, 19.0, -47.9), Vector3(57.4, 16.8, -44.6)],
+	[Vector3(53.9, 19.0, -42.1), Vector3(57.1, 16.8, -41.4)],
+	[Vector3(7.4, 17.0, -33.8), Vector3(7.6, 18.5, -32.9)],
+	[Vector3(12.6, 17.0, -33.8), Vector3(12.6, 19.2, -32.9)],
+	[Vector3(16.5, 17.0, -34.6), Vector3(16.5, 17.9, -31.4)],
+	[Vector3(20.6, 17.0, -34.6), Vector3(21.4, 17.9, -31.4)],
+	[Vector3(28.0, 16.3, -35.6), Vector3(26.4, 15.2, -32.4)],
+	[Vector3(28.0, 15.4, -34.1), Vector3(26.4, 16.0, -30.9)],
+	[Vector3(19.2, 10.5, -19.0), Vector3(19.2, 9.4, -16.4)],
+	[Vector3(25.5, 8.6, -20.1), Vector3(23.6, 9.3, -17.0)],
+	[Vector3(25.5, 9.0, -20.6), Vector3(28.6, 7.7, -18.4)],
+	[Vector3(25.5, 8.2, -19.1), Vector3(29.4, 8.8, -16.9)],
+	[Vector3(28.5, 10.5, -23.6), Vector3(30.0, 7.9, -18.0)],
+	[Vector3(63.5, 16.9, -44.5), Vector3(58.2, 16.8, -44.5)],
+	[Vector3(26.0, 10.5, -28.0), Vector3(26.5, 14.8, -28.0)],
+]
+
+
 ## A way of the review, stop by stop.
 class Climb:
 	extends RefCounted
@@ -168,28 +189,33 @@ func test_gate_stops_who_comes_from_the_harbour() -> void:
 	assert_object(space.intersect_ray(ray).get("collider")).is_same(gate)
 
 
-## The gate of the slide opens from the quarry only: nobody goes round it over the roofs.
-## It must still be shut here: this test comes before the routes.
-func test_the_roofs_do_not_lead_round_the_gate() -> void:
-	assert_bool(_level.gates[0].is_open).is_false()
-	var goal := Vector3(42.0, 3.5, -7.0)
-	for from: Vector3 in [Vector3(38.5, 7.9, -10.2), Vector3(38.5, 11.1, -14.0)]:
-		for aim: Vector3 in [goal, Vector3(42.0, 13.0, -14.0)]:
-			var wren := _wren_at(from)
-			await PhysicsTicks.run(self, 10)
-			for tick in 240:
-				var way := (aim - wren.global_position) * Vector3(1.0, 0.0, 1.0)
-				wren.camera_rig.yaw = MovementMath.yaw_of(way)
-				wren.input.move = Vector2(0.0, -1.0)
-				wren.input.sprint = true
-				wren.input.jump_pressed = tick % 9 == 0
-				await get_tree().physics_frame
-			(
-				assert_float(wren.global_position.x)
-				. override_failure_message("da %s arriva in %s" % [from, wren.global_position])
-				. is_less(40.3)
-			)
-			wren.free()
+## Nobody walks on the roofs here: from every spot near one she runs at it and jumps all the way.
+func test_nobody_gets_on_a_roof() -> void:
+	var tries: Array[Dictionary] = []
+	for way: Array in ROOFS:
+		var from: Vector3 = way[0]
+		var wren := _wren_at(from)
+		for other in tries:
+			wren.add_collision_exception_with(other["wren"])
+			(other["wren"] as Player).add_collision_exception_with(wren)
+		tries.append({"wren": wren, "roof": way[1], "from": from})
+	await PhysicsTicks.run(self, 10)
+	var faults: Dictionary[String, bool] = {}
+	for tick in 240:
+		for one in tries:
+			var wren: Player = one["wren"]
+			var way: Vector3 = one["roof"] - wren.global_position
+			var flat := way * Vector3(1.0, 0.0, 1.0)
+			if wren.is_on_floor() and flat.length() < 1.5 and absf(way.y) < 0.7:
+				faults["da %s sul tetto in %s" % [one["from"], one["roof"]]] = true
+			wren.camera_rig.yaw = MovementMath.yaw_of(flat)
+			wren.input.move = Vector2(0.0, -1.0)
+			wren.input.sprint = true
+			wren.input.jump_pressed = tick % 9 == 0
+		await get_tree().physics_frame
+	for one in tries:
+		(one["wren"] as Player).free()
+	assert_str("\n".join(faults.keys())).is_empty()
 
 
 func test_every_new_route_there() -> void:
@@ -414,5 +440,5 @@ func test_every_climb_and_jump_of_the_review() -> void:
 		if climb.fault != "":
 			faults.append("%s: %s" % [climb.title, climb.fault])
 		climb.wren.free()
-	assert_int(tries.size()).is_greater(10)
+	assert_int(tries.size()).is_greater(9)
 	assert_str("\n".join(faults)).is_empty()

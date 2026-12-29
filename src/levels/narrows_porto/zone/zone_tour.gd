@@ -413,7 +413,7 @@ func _draw_views() -> void:
 			_wren.camera_rig.yaw = _yaw_to(Vector2(view["towards"][0], view["towards"][1]))
 			_wren.camera_rig.snap()
 			_wren.camera_rig.pitch = deg_to_rad(view.get("pitch", -7.0))
-		_wren.visible = not view.has("eye")
+		_wren.visible = view.has("wren") or not view.has("eye")
 		if view.has("eye"):
 			eye.fov = view.get("fov", 55.0)
 			eye.look_at_from_position(

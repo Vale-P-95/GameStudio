@@ -434,7 +434,7 @@ def main():
         ],
         # sbarra e lato da cui si apre (x, z)
         cancelli=[dict(nome="Cancello dello scivolo", scatola=punto(40.0, 10.0, BANCHINA) + punto(40.25, 4.0, BANCHINA + 2.6), apre=[2.2, 0.0])] + nave[0],
-        scale_a_pioli=nave[1] + V.scale, pareti=V.pareti, prove=V.prove, strada_alta=nave[2], porta_della_cabina=nave[3], giro_del_relitto=nave[4], salita_dagli_scogli=nave[5], salita_al_tetto=nave[6],
+        scale_a_pioli=nave[1] + V.scale, pareti=V.pareti, argini=V.argini, prove=V.prove, strada_alta=nave[2], porta_della_cabina=nave[3], giro_del_relitto=nave[4], salita_dagli_scogli=nave[5], salita_al_tetto=nave[6],
     )
     (DATI / "zone_grigio.json").write_text(json.dumps(dati, ensure_ascii=False).replace('{"nome"', '\n{"nome"') + "\n")
     print(len(base["pezzi"]), "pezzi del porto,", len(pezzi), "in tutto")

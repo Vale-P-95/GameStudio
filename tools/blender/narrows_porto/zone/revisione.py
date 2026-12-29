@@ -8,9 +8,12 @@ import math
 from shapely.geometry import Polygon, box
 
 BANCHINA, TERRAZZA, VELERIA, LOCANDA = 3.5, 10.5, 17.0, 23.0
-ALTOPIANO, CENGIA, CAVA, SPERONE, BALCONE = 19.0, 0.5, 14.0, 5.6, 14.0
+ALTOPIANO, CENGIA, CAVA, SPERONE = 19.0, 0.5, 14.0, 5.6
+# torre: centro; mezza larghezza alla base, sotto le mensole e in galleria; quota della galleria e della gronda
+TORRE, FUSTO, COLLO, GALLERIA, BALCONE, GRONDA = (-5.0, 4.0), 3.4, 2.8, 3.4, 17.5, 20.8
+LATO_DEI_PIOLI = 7
 
-pareti, scale, prove = [], [], {}
+pareti, scale, prove, argini = [], [], {}, []
 
 
 def costruisci(z):
@@ -18,7 +21,7 @@ def costruisci(z):
     altopiano(z)
     corderia(z)
     vedetta(z)
-    tetti(z)
+    niente_tetti(z)
     cengia(z)
     cava(z)
     torre(z)
@@ -109,27 +112,19 @@ def vedetta(z):
     z.luogo("Vedetta", -25.2, 51.2, q, 1, -0.2)
 
 
-def tetti(z):
-    """11: dalla veleria alla banchina senza scale. Assi da conciatetti segnano la strada."""
-    z.taglia(("ferma al parapetto",), 15.0, 18.0, 32.9, 33.5, 17.9, 18.4)
-    z.taglia(("ferma al parapetto",), 18.5, 20.0, 17.5, 18.1, 11.4, 11.9)
-
-    def asse(x, y0, z0, y1, z1, largo=0.6):
-        z.solido("asse da conciatetti", [(x + k * largo / 2, y, q + h) for k in (-1, 1) for y, q in ((y0, z0), (y1, z1)) for h in (-0.05, 0.06)], "legno")
-        passi = int(abs(y1 - y0) / 0.6)
-        for i in range(1, passi):
-            t = i / passi
-            y, q = y0 + (y1 - y0) * t, z0 + (z1 - z0) * t
-            z.scatola("listello", x - largo / 2, x + largo / 2, y - 0.03, y + 0.03, q + 0.02, q + 0.075, "legno")
-
-    asse(16.5, 32.8, 16.93, 29.1, 19.4)
-    asse(24.0, 29.1, 17.0, 25.5, 14.97)
-    asse(19.2, 17.2, 9.2, 13.5, 11.0)
-    # chi salta dal tetto della rimessa non deve passare oltre il cancello dello scivolo
-    z.scatola("limite del cancello", 40.0, 40.25, 2.0, 10.0, 6.1, 14, None)
-    z.scatola("limite del cancello", 40.0, 40.25, 10.0, 18.7, 6.3, 18.7, None)
-    _prova(z, "La via dei tetti", (16.5, 34.6, VELERIA), (16.5, 31.2, 18.0), (16.5, 29.1, 19.4), (22.4, 29.1, 17.0), (24, 28.8, 16.9), (22.4, 23.4, TERRAZZA),
-           (19.25, 20.6, TERRAZZA), (19.25, 16.4, 9.6), (19.25, 13.5, 11.0), (23.4, 10.7, 9.6), (25.2, 10.4, 7.9), (25.2, 8.4, BANCHINA))
+def niente_tetti(z):
+    """11: in questo scenario sui tetti non si cammina. Fermano lei e non la telecamera; nel modello finito
+    al loro posto ci vuole qualcosa che si vede (rete stesa, graticcio, muro piu' alto)."""
+    for nome, x0, x1, y0, y1, z0, z1 in (
+            ("davanti alla veleria", 5, 27, 33.05, 33.35, VELERIA, VELERIA + 5.5),
+            ("scala delle case", 26.65, 26.95, 23, 36.7, TERRAZZA, VELERIA + 5.5),
+            ("davanti alla terrazza delle reti", 5, 24, 17.65, 17.95, TERRAZZA, TERRAZZA + 5.5),
+            ("scala della porta, lato loggia", 23.55, 23.95, 17, 23, 6, TERRAZZA + 5.5),
+            ("scala della porta, sopra il deposito del sale", 23.65, 23.95, 9.9, 17, 6.8, TERRAZZA + 5.5),
+            ("scala della porta, lato rimessa", 27.05, 27.35, 9.9, 23, 6, TERRAZZA + 5.5),
+            ("testa della scala, sopra la rimessa", 27, 30, 22.65, 22.95, TERRAZZA, TERRAZZA + 5.5),
+            ("sopra la tettoia dei cavatori", 53.9, 58.9, 41.1, 46.1, 16.8, ALTOPIANO + 5.5)):
+        argini.append(dict(nome="Argine " + nome, scatola=z.punto(x0, y1, z0) + z.punto(x1, y0, z1)))
 
 
 def cengia(z):
@@ -155,24 +150,55 @@ def cava(z):
 
 
 def torre(z):
-    """15: i pioli di chi cura il fuoco, dal ripiano accanto alla porta alla lanterna."""
+    """8 e 15: la torre con le misure della tavola approvata, e in cima il posto per girare intorno al fuoco."""
+    cx, cy = TORRE
+    vecchie = ("sperone", "torre", "lanterna", "colonna", "cupola")
+    z.pezzi[:] = [p for p in z.pezzi if p["nome"] not in vecchie]
+
+    def ottagono(nome, r0, r1, z0, z1, materiale):
+        """Misure in mezzo ai lati, non sugli spigoli."""
+        z.solido(nome, [_spigolo(i, r, q) for i in range(8) for r, q in ((r0, z0), (r1, z1))], materiale)
+
+    z.cilindro("sperone", (cx, cy, -1.5), (cx, cy, SPERONE), 5.4, FUSTO + 0.1, "roccia", 10)
+    ottagono("fusto della torre", FUSTO, COLLO, SPERONE, BALCONE - 1.2, "muro")
+    ottagono("mensole della torre", COLLO, GALLERIA, BALCONE - 1.2, BALCONE - 0.4, "muro")
+    ottagono("galleria della torre", GALLERIA, GALLERIA, BALCONE - 0.4, BALCONE, "piano")
+    z.cilindro("braciere", (cx, cy, BALCONE), (cx, cy, BALCONE + 0.9), 0.45, 0.55, "legno", 10)
+    for i in range(8):
+        x, y, _ = _spigolo(i, GALLERIA - 0.18, 0)
+        z.cilindro("colonna della torre", (x, y, BALCONE), (x, y, GRONDA), 0.16, 0.16, "muro", 8)
+    ottagono("cupola della torre", GALLERIA + 0.35, 0.15, GRONDA, GRONDA + 1.9, "tetto")
+
+    # balaustra; dove arrivano i pioli resta un varco di un metro
+    for i in range(8):
+        for t0, t1 in (((0, 0.31), (0.69, 1)) if i == LATO_DEI_PIOLI else ((0, 1),)):
+            for nome, q0, q1, materiale in (("balaustra della torre", 0, 1.0, "muro"), ("ferma al parapetto", 1.0, 1.3, None)):
+                punti = []
+                for r in (GALLERIA - 0.2, GALLERIA):
+                    a, b = _spigolo(i, r, 0), _spigolo(i + 1, r, 0)
+                    punti += [(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, BALCONE + q) for t in (t0, t1) for q in (q0, q1)]
+                z.solido(nome, punti, materiale)
+
+    # ripiano in muratura accanto alla porta, da cui partono i pioli
     z.taglia(("muro scala della torre",), -1.7, -0.7, 2.9, 3.3, 3, 7)
-    z.prisma("ripiano dei pioli", Polygon([(-3.4, 0.6), (-0.7, 0.6), (-0.7, 3.2), (-1.6, 3.2), (-1.8, 2.9), (-3.4, 1.32)]), SPERONE - 0.35, SPERONE, "piano")
-    z.parapetto(-3.4, -0.7, 0.35, 0.6, SPERONE)
-    z.parapetto(-0.7, -0.45, 0.35, 3.2, SPERONE)
-    z.parapetto(-3.65, -3.4, 0.35, 1.3, SPERONE)
-    c, s = (-4.5, 4.0), math.sqrt(0.5)
-    _scala(z, "Pioli della torre", (c[0] + 2.75 * s, c[1] - 2.75 * s, SPERONE), (c[0] + 2.75 * s, c[1] - 2.75 * s, BALCONE), (s, -s), (c[0] + 1.25 * s, c[1] - 1.25 * s, BALCONE))
-    for i in range(8):  # balaustra fra le colonne, aperta solo dove arrivano i pioli
-        if i == 7:
-            continue
-        a, b = (math.radians(45 * i + k) for k in (-22.5, 22.5))
-        punti = [(c[0] + 2.2 * math.cos(t) * r, c[1] + 2.2 * math.sin(t) * r) for t in (a, b) for r in (0.94, 1.0)]
-        z.solido("balaustra della torre", [(x, y, q) for x, y in punti for q in (BALCONE, BALCONE + 1.0)], "muro")
-        z.solido("ferma al parapetto", [(x, y, q) for x, y in punti for q in (BALCONE + 1.0, BALCONE + 1.3)], None)
-    _prova(z, "In cima alla torre", (0.6, 4, 4.3), (-1.25, 4, 5.4), (-1.2, 2.3, SPERONE), (c[0] + 1.25 * s, c[1] - 1.25 * s, BALCONE),
-           (c[0] + 1.3 * s, c[1] + 1.3 * s, BALCONE))
-    z.luogo("Piede dei pioli", -1.2, 1.8, SPERONE, -1, 0.3)
+    z.prisma("ripiano dei pioli", Polygon([(-3.8, 0), (-0.7, 0), (-0.7, 3.2), (-1.7, 3.2), (-3.8, 1.2)]), -1.5, SPERONE, "piano")
+    z.parapetto(-3.8, -0.7, -0.25, 0, SPERONE)
+    z.parapetto(-0.7, -0.45, -0.25, 3.2, SPERONE)
+    z.parapetto(-4.05, -3.8, -0.25, 1.1, SPERONE)
+
+    def verso_i_pioli(r, q):
+        return cx + r * math.sqrt(0.5), cy - r * math.sqrt(0.5), q
+    s = math.sqrt(0.5)
+    _scala(z, "Pioli della torre", verso_i_pioli(GALLERIA + 0.1, SPERONE), verso_i_pioli(GALLERIA + 0.1, BALCONE), (s, -s), verso_i_pioli(GALLERIA - 0.9, BALCONE))
+    giro = [(cx + 2.1 * math.cos(math.radians(g)), cy + 2.1 * math.sin(math.radians(g)), BALCONE) for g in (0, 45, 90, 135, 180, 225, 270)]
+    _prova(z, "In cima alla torre", (0.6, 4, 4.3), (-1.25, 4, 5.4), (-1.2, 1.4, SPERONE), verso_i_pioli(GALLERIA - 0.9, BALCONE), *giro)
+    z.luogo("Piede dei pioli", -1.2, 1.4, SPERONE, -1, 0.3)
+
+
+def _spigolo(i, r, q):
+    a = math.radians(45 * i - 22.5)
+    r /= math.cos(math.radians(22.5))
+    return TORRE[0] + r * math.cos(a), TORRE[1] + r * math.sin(a), q
 
 
 def spiaggia(z):
