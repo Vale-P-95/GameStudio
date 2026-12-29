@@ -118,3 +118,7 @@ Fonti:
 - [Ombre in Unity HDRP](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.1/manual/Shadows-in-HDRP) (riassunto automatico): ombre tenute in memoria per luce, e che cosa succede quando i posti finiscono.
 - Sorgente di Godot 4.7.2 (letti i passi): [renderer_scene_cull.cpp](https://github.com/godotengine/godot/blob/4.7.2-stable/servers/rendering/renderer_scene_cull.cpp),
   [light_storage.cpp](https://github.com/godotengine/godot/blob/4.7.2-stable/servers/rendering/renderer_rd/storage_rd/light_storage.cpp): quando un'ombra si ridisegna e come si assegnano i posti.
+
+## Misure sul PC del 29/12/2026
+
+Tabelle nella cartella [misure-2026-12-29](misure-2026-12-29/), prese sul PC di Valerio (GTX 1660 Super): `porto_qhd_risparmi.md` (peso di ogni voce), `stanze_fullhd_wren_meteo.md` (stanze, Full HD, Wren, meteo), `prove_acqua_sabbia.md` (filtro delle ombre, occlusion culling, acqua e sabbia prima e dopo).
