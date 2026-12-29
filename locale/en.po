@@ -164,6 +164,9 @@ msgstr "Right click"
 msgid "KEY.MOUSE_3"
 msgstr "Middle click"
 
+msgid "UI.HUD.BLOW_HORN"
+msgstr "Blow the horn [{key}]"
+
 msgid "UI.HUD.GATHER_PROMPT"
 msgstr "Pick up {name} [{key}]"
 
