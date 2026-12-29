@@ -66,9 +66,10 @@ static func attach(level: Node) -> void:
 		# Reading at rest is the save (story bible).
 		level.connect(&"rested", _save_at_rest.bind(level, player))
 	LandPassages.attach(level, player)
-	var pause := PauseMenu.new()
-	pause.name = "PauseMenu"
-	level.add_child(pause)
+	if level.find_children("*", "PauseMenu", false, false).is_empty():
+		var pause := PauseMenu.new()
+		pause.name = "PauseMenu"
+		level.add_child(pause)
 	GameSession.graphics.apply_picture(level.get_viewport(), level)
 
 
