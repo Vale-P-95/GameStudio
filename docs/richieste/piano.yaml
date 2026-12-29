@@ -4,7 +4,7 @@ documento: https://claude.ai/artifact/Nagx3b5YaxvkGYvA4bfzT9
 adesso:
   fase: 0
   voce: R-030
-  testo: "Aggiornato il 29/12 alle 01:20. Hai approvato [[esterni|selciato e tetti in ardesia]] e la [[torre|gru a manovella]]: l'avvolgimento della corda è da rifare. Prove sul tuo PC in corso, in QHD e Full HD. Primi numeri in QHD, indicativi perché la scheda è calda: loggia 17,5 ms, [[verde|rupe]] 35,5 di giorno e 39,3 al tramonto. Il traguardo resta 60 fotogrammi stabili, cioè 16,7 ms, senza sacrificare la grafica. Avviata la ricerca per alleggerire: prima i numeri, poi si sceglie. [[wren-finale|Wren definitivo, tavola, Blender e Godot a confronto]], è da montare nel gioco, le barche sono da iniziare. Spesi finora circa 408 crediti, saldo 280,67."
+  testo: "Aggiornato il 29/12 alle 16:00. Nel porto di prova sono finiti [[torre|torre con la scala a giro]], [[barche|barche]], [[cengia|cengia con il varco]] e [[protezioni|protezioni dei tetti]]. Consegnate le [[orti|tavole di orti, corderia e vedetta]]: orti approvati, vedetta da rifare con gradini di pietra. Di Wren hai approvato [[mosse-nuove|colpo pesante, salto lungo, discesa e Wren fermo]]; le pose dello scavalco si rifanno partendo dallo studio delle gambe. Sul tuo PC, in QHD, il porto è passato da 26-55 a 33-67 fotogrammi: di giorno tre viste su quattro stanno intorno ai 60, al tramonto non ancora. Prima di altre ottimizzazioni si finiscono letture, ricerche e video, poi ti proponiamo un piano. Spesi finora circa 418 crediti, saldo 270,92."
 
 fasi:
   - nome: Stile e concept
@@ -23,8 +23,8 @@ fasi:
         - {testo: "Modello grigio delle tre zone, approvato", stato: fatto, tavole: zone}
         - {testo: "Tavole delle tre zone, d'insieme e di dettaglio, approvate", stato: fatto, tavole: tavole-zone}
         - {testo: "Relitto: nave di circa 29 m, modello grigio e tre tavole, approvati", stato: fatto, tavole: relitto}
-        - {testo: "Giro unico sul PC: prove in QHD e Full HD, poi foto da 12 punti fissi", stato: in corso}
-        - PR pronte unite dopo la misura
+        - {testo: "Prove sul PC finite, in QHD e Full HD", stato: fatto, tavole: misure}
+        - {testo: "Revisione della mappa: 16 punti e tre zone nuove, approvata", stato: fatto, tavole: revisione}
     wren:
       titolo: Concept di Wren
       passi:
@@ -47,21 +47,31 @@ fasi:
         - {testo: "Luci nuove di tramonto e giorno, approvate", stato: fatto, tavole: luci}
         - {testo: "Pioggia, coperto e foschia: archi, gocce e nuvole corretti", stato: fatto, tavole: meteo}
         - {testo: "Fronte del porto finito in Godot: porta, scala, loggia, rimessa e tre case. Tetto della loggia deciso", stato: fatto, tavole: fronte}
-        - {testo: "Acqua e schiuma più nitida unite al porto di prova; restano Wren in acqua e misura sul PC", stato: in corso, tavole: acqua}
+        - {testo: "Acqua e schiuma più nitida unite al porto di prova; costa da 2,2 a 6,5 ms, resta Wren in acqua", stato: in corso, tavole: acqua}
         - {testo: "Tecniche di pioggia, acqua, vento, cielo e fisica raccolte in una pagina", stato: fatto, link: "https://claude.ai/artifact/EvPdyprey74ucHTNUNdhjf"}
         - {testo: "Quattro stanze ingrandite: \"per il momento vanno bene\"", stato: fatto, tavole: casa}
         - {testo: "Prima misura a 2560 × 1440, stanze prima dell'ingrandimento: casa 46-56 fps, rimessa 42-55", stato: fatto}
-        - {testo: "Ombre delle stanze alleggerite a parità di resa; prima misura in QHD, loggia 17,5 ms", stato: in corso}
-        - {testo: "Alleggerire il porto senza perdite: classifica dei costi, prima rupe, pini e piante basse", stato: in corso, tavole: verde}
+        - {testo: "Misura in QHD con stanze ingrandite: da 42 a 65 fps", stato: fatto, tavole: misure}
+        - {testo: "Porto in QHD nella stessa giornata: notte 26-55 fps, mattina 28-60, pomeriggio 33-67", stato: fatto, tavole: misure}
+        - {testo: "Classifica dei costi: ombre del sole, pini, occlusione ambientale, piante basse", stato: fatto, tavole: misure}
+        - {testo: "Alleggeriti pini, piante basse, sabbia, schiuma e bagnato, a parità di immagine", stato: fatto, tavole: verde}
+        - {testo: "Letture, ricerche e video, poi un nuovo piano di alleggerimento da approvare", stato: in corso}
+        - {testo: "Ombre meno morbide solo di giorno, approvate", stato: fatto, tavole: misure}
+        - "Tramonto: la rupe costa ancora 30,3 ms, il traguardo è 16,7"
+        - {testo: "Ogni prova sul PC registrata, con ciò che pesa di più e il confronto in Full HD e QHD", stato: in corso}
         - {testo: "Superfici degli interni da foto e scansioni vere", stato: fatto, tavole: superfici}
         - {testo: "Sabbia della spiaggia, con impronte e bagnato", stato: fatto, tavole: sabbia}
         - {testo: "Selciato e tetti in ardesia, approvati", stato: fatto, tavole: esterni}
-        - {testo: "Corda nuova: aspetto approvato, avvolgimento alla gru da rifare", stato: in corso, tavole: esterni}
-        - Pontile da montare, reti e barche; poi armi e metalli
+        - {testo: "Corda nuova: aspetto approvato, cavo continuo alla gru", stato: fatto, tavole: esterni}
+        - {testo: "Spigoli rotti e crepe: pochi per zona, nei punti che hanno un motivo", stato: fatto, tavole: bordi}
+        - {testo: "Due barche finite, approvate", stato: fatto, tavole: barche}
+        - Pontile da montare e reti; poi armi e metalli
         - {testo: "Scoglio campione con alghe e pozze, approvato", stato: fatto, tavole: angolo}
         - {testo: "Piante e rocce posate nel porto; rupe, pini e prato rifatti, ancora in ritocco", stato: in corso, tavole: verde}
-        - {testo: "Torre, gru, scala sull'acqua e scivolo costruiti; ritocchi alla torre", stato: in corso, tavole: torre}
-        - {testo: "Gru a manovella: gesto approvato, mancano i suoni", stato: in corso, tavole: torre}
+        - {testo: "Torre in calce su pietra scura, con scala di pietra a giro: approvata", stato: fatto, tavole: torre}
+        - {testo: "Cengia con masso, varco e scala di corda, approvata", stato: fatto, tavole: cengia}
+        - {testo: "Protezioni dei tetti finite, aspettano il tuo parere", stato: in corso, tavole: protezioni}
+        - {testo: "Gru a manovella: gesto, fune e suoni approvati", stato: fatto, tavole: torre}
         - Veleria, scale alte, muri, ponte e arco, ancora in grigio
         - {testo: "Gradini, tramonto e malta corretti; la punta dello scarpone si risolve sul nuovo Wren", stato: in corso, tavole: notte}
         - Erba e suoni al livello finale
@@ -80,6 +90,8 @@ fasi:
       passi:
         - Scale, terrazze, case e stanze più grandi
         - Partenza in barca e via terra
+        - {testo: "Revisione in grigio approvata, senza camminata sui tetti", stato: fatto, tavole: revisione}
+        - {testo: "Orti da modellare; corderia da liberare; vedetta in grigio con gradini di pietra", stato: in corso, tavole: orti}
         - {testo: Si cammina tutto prima di decorare, stato: in corso}
         - Nessun oggetto senza scopo o sul passaggio
     wren:
@@ -107,6 +119,7 @@ fasi:
       titolo: Tutta la terra
       passi:
         - {testo: "Porto finito con i tre attacchi, poi Cantina, Cava e pineta, Secca", tavole: mappa}
+        - {testo: "Poi molo vecchio, saline, ciglio e mulino: una zona alla volta, con misura sul PC", tavole: revisione}
         - Case, stanze, flora, roccia e faro
         - Altre dieci tavole aggiornate
         - Porte e finestre tutte diverse
@@ -116,10 +129,16 @@ fasi:
       passi:
         - {testo: "Metodo approvato: movimenti veri catturati, rifiniti a mano in Blender", stato: fatto}
         - {testo: "Camminata, corsa, salto e capriola accettate come base", stato: fatto, tavole: mosse}
-        - {testo: "Filmati delle sei mosse pronti per le prove sul PC", stato: in corso}
+        - {testo: "Video delle sei mosse sul tuo PC, visto e giudicato", stato: fatto, tavole: mosse}
+        - {testo: "Corsa corretta, ombra sul viso e collo risolti; mani per il momento", stato: fatto, tavole: mosse-nuove}
+        - {testo: "Colpo pesante rifatto dalla scherma storica, approvato come base", stato: fatto, tavole: mosse-nuove}
+        - {testo: "Salto lungo e discesa dall'alto, approvati", stato: fatto, tavole: mosse-nuove}
+        - {testo: "Wren fermo: respira, sposta il peso, ogni tanto un gesto", stato: fatto, tavole: mosse-nuove}
+        - {testo: "Scavalco: pose da rifare, prima studio delle gambe e video veri accanto", stato: in corso}
+        - "Poi appiglio e arrampicata insieme, infine scala a pioli"
         - {testo: "Capriola e busto nella corsa corretti prima dei filmati", stato: fatto, tavole: mosse}
         - Partenze, arresti, giri e passi di lato
-        - {testo: "Colpi scelti: leggero B e pesante A; video da 35 crediti sospeso", stato: fatto, tavole: ab}
+        - {testo: "Colpo leggero B tenuto per ora", stato: fatto, tavole: ab}
         - Una alla volta, ognuna chiusa prima della successiva
         - "Colpi personalizzati di Wren, dopo le animazioni di base e la mappa completa"
     cancello: Tutta la terra regge il confronto con l'angolo campione?
@@ -401,6 +420,7 @@ tavole:
   torre:
     titolo: "Torre e gru"
     file:
+      - "torre-finale.jpg|La torre finita, in Godot"
       - "gru.mp4|La gru a manovella in funzione"
       - "torre-3.jpg|Wren alla manovella"
       - "torre-1.jpg|Tavola approvata e gioco"
@@ -452,6 +472,7 @@ tavole:
   mosse:
     titolo: "Le sei mosse di base"
     file:
+      - "sei-mosse.mp4|Le sei mosse in Godot sul tuo PC, un minuto"
       - "mosse-2.mp4|Corsa, salto, camminata e capriola"
       - "mosse.mp4|Prima anteprima, con i due colpi"
       - "mov-corsa.jpg|La tavola di camminata e corsa"
@@ -460,9 +481,9 @@ tavole:
     titolo: "I due colpi a confronto"
     file:
       - "leggero-ab.mp4|Colpo leggero: scelto il B"
-      - "pesante-ab.mp4|Colpo pesante: scelto l'A"
+      - "pesante-ab.mp4|Colpo pesante: era scelto l'A, poi rifatto"
   mappa:
-    titolo: La mappa definitiva sulla carta
+    titolo: La mappa del porto con le prime tre zone
     file:
       - "mappa-pianta.jpg|La pianta con i tre giri"
       - "mappa-dislivelli.jpg|I dislivelli"
@@ -487,17 +508,64 @@ tavole:
       - "presa-1.jpg|La presa a una mano"
       - "presa-2.jpg|La presa a due mani"
 
+  misure:
+    titolo: "Le prove sul tuo PC"
+    link: "https://github.com/vale-p-95/gamestudio/blob/claude/project-thread-d940m1/docs/ricerche/alleggerimento/classifica-costi-porto.md"
+    file:
+      - "prove-ombre.jpg|Ombre meno morbide, prima e dopo"
+  revisione:
+    titolo: "La revisione della mappa"
+    link: "https://claude.ai/artifact/RUrSFEv6ThrDKew5XgJ5YD"
+    file:
+      - "revisione-1.jpg|I 16 punti: spazi, correzioni e percorsi"
+      - "revisione-2.jpg|La via dei tetti, dalla veleria alla banchina"
+      - "revisione-3.jpg|Le tre zone nuove: molo vecchio, saline, ciglio e mulino"
+  bordi:
+    titolo: "Bordi rovinati"
+    file:
+      - "spigoli-terrazza.jpg|Scala della terrazza e Casa 3, prima e dopo, in Blender"
+      - "spigoli.jpg|Porta del porto e rimessa, prima e dopo, in Blender"
+      - "bordi.jpg|Prima prova: oggi, schegge a stesso peso, schegge più nette"
+
+  barche:
+    titolo: "Le due barche"
+    file:
+      - "barche.jpg|Prima e dopo, in Godot"
+  cengia:
+    titolo: "La cengia con il varco"
+    file:
+      - "cengia.jpg|Masso, varco e scala di corda, in Godot"
+  protezioni:
+    titolo: "Protezioni dei tetti"
+    file:
+      - "protezioni.jpg|Prima e dopo, in Godot"
+  orti:
+    titolo: "Orti, corderia e vedetta"
+    file:
+      - "orti-1.jpg|La tavola d'insieme"
+      - "orti-2.jpg|Materiali e oggetti"
+  mosse-nuove:
+    titolo: "Le mosse nuove di Wren"
+    file:
+      - "pesante-nuovo.mp4|Colpo pesante, in Godot"
+      - "pesante-pose.jpg|Le sei pose del colpo pesante"
+      - "salto-lungo.mp4|Salto lungo, seconda versione"
+      - "discesa.mp4|Discesa dall'alto"
+      - "wren-fermo.mp4|Wren fermo"
+      - "passi-prima-dopo.mp4|Camminata e corsa, prima e dopo"
+      - "collo.jpg|Il collo, prima e dopo"
+
 # Raccolte mostrate nella scheda di un obiettivo del registro.
 tavole_voci:
   R-002: [luci, acqua, meteo]
   R-003: [verde, piante2, angolo, piante]
   R-007: [interni, casa]
-  R-008: [esterni, superfici, sabbia, angolo, abiti]
+  R-008: [bordi, esterni, superfici, sabbia, angolo, abiti]
   R-010: [porto]
   R-014: [wren-finale, occhi, altezza, primi-piani, abiti, wren-3d, wren-corpo, wren-vestito, corpo]
-  R-015: [mosse, ab, camminata-wren, colpo, movimento, scheletro]
-  R-033: [verde]
-  R-031: [torre, tavole-zone, relitto, zone, mappa]
+  R-015: [mosse-nuove, mosse, ab, camminata-wren, colpo, movimento, scheletro]
+  R-033: [misure, verde]
+  R-031: [revisione, orti, cengia, protezioni, barche, torre, tavole-zone, relitto, zone, mappa]
   R-019: [porto, fronte]
   R-020: [spada-3d, presa, bozze]
   R-024: [porto, interni, wren-corpo]

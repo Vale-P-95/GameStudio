@@ -48,7 +48,7 @@ voci:
       - 864
     prove: []
     note: >-
-      Il 28/12/2026 Valerio chiede uno studio dell'acqua: foto e video veri accanto a vasche di prova sotto luci diverse. Approva la correzione e poi il colore nel porto di prova. Approvata anche la riva che resta bagnata, sua idea. Partiti cielo e meteo, dai riferimenti veri (PR 904): direzione di pioggia, coperto e foschia approvata, archi, gocce e nuvole corretti. Luci nuove di tramonto e giorno approvate. Acqua e schiuma unite al ramo del porto (PR 897). Restano Wren in acqua e misura sul PC.
+      Il 28/12/2026 Valerio chiede uno studio dell'acqua: foto e video veri accanto a vasche di prova sotto luci diverse. Approva la correzione e poi il colore nel porto di prova. Approvata anche la riva che resta bagnata, sua idea. Partiti cielo e meteo, dai riferimenti veri (PR 904): direzione di pioggia, coperto e foschia approvata, archi, gocce e nuvole corretti. Luci nuove di tramonto e giorno approvate. Acqua e schiuma unite al ramo del porto (PR 897). Misurata sul PC il 29/12/2026: l'acqua nuova costa da 2,2 a 6,5 ms, quasi tutti per il bagnato delle superfici. Resta Wren in acqua.
 
   - id: R-003
     titolo: Flora varia
@@ -73,7 +73,7 @@ voci:
       - 788
     prove: []
     note: >-
-      Il 28/12/2026 Valerio approva elenco (16 specie e 5 rocce), video in grigio e quattro tavole, 13 crediti. Alberi oltre il ponte quasi dritti. Scoglio campione approvato (PR 899): si passa alle altre specie. Approvato anche il secondo gruppo, ora posato nel porto (PR 899); rupe, pini e prato rifatti. Prima misura in QHD, indicativa a scheda calda: rupe 35,5 ms di giorno e 39,3 al tramonto, pini circa 11 e piante basse circa 10; sono i primi da alleggerire.
+      Il 28/12/2026 Valerio approva elenco (16 specie e 5 rocce), video in grigio e quattro tavole, 13 crediti. Alberi oltre il ponte quasi dritti. Scoglio campione approvato (PR 899): si passa alle altre specie. Approvato anche il secondo gruppo, ora posato nel porto (PR 899); rupe, pini e prato rifatti. Misure del 29/12/2026 in QHD: rupe 34,4 ms di giorno e 37,5 al tramonto; pini fino a 12,6 e piante basse fino a 11,2. Valerio sceglie di alleggerirli per primi, senza perdere dettagli.
 
   - id: R-004
     titolo: Ogni oggetto ha un motivo
@@ -156,7 +156,7 @@ voci:
     pr:
       - 876
     prove: []
-    note: 'Deciso da Valerio il 27/12/2026: +70% di superficie, da 47 a 80 m² in media. La PR 876 ha ridotto gli oggetti sparsi. Il 28/12/2026 casa e rimessa più grandi provate sul PC, 62-87 fps a 1920 × 1080; ingrandite anche loggia e locanda, oggetti e passaggi controllati. Le quattro stanze: «Per il momento vanno bene». Ombre alleggerite, in misura sul PC dal 28/12/2026 sera: primo numero in QHD, loggia 17,5 ms.'
+    note: 'Deciso da Valerio il 27/12/2026: +70% di superficie, da 47 a 80 m² in media. La PR 876 ha ridotto gli oggetti sparsi. Il 28/12/2026 casa e rimessa più grandi provate sul PC, 62-87 fps a 1920 × 1080; ingrandite anche loggia e locanda, oggetti e passaggi controllati. Le quattro stanze: «Per il momento vanno bene». Ombre alleggerite; misura del 29/12/2026 sul PC: stanze da 42 a 65 fps in QHD, da 57 a 93 in Full HD.'
 
   - id: R-008
     titolo: Superfici con volume
@@ -176,6 +176,11 @@ voci:
       - 1
       - 3
     pr:
+      - 936
+      - 935
+      - 932
+      - 928
+      - 926
       - 921
       - 917
       - 909
@@ -185,7 +190,7 @@ voci:
       - 863
     prove: []
     note: >-
-      Il 28/12/2026 Valerio chiede superfici realistiche con Material Maker e rilievo vero in Blender. Elencate le 13 che servono agli interni; dieci sono pronte (PR 892). Programma approvato il 28/12/2026: si correggono pietra, venature e ruggine, poi corda, vimini, legna, fuliggine, usura e bagnato. Corrette e completate lo stesso giorno. Valerio chiede poi una corteccia migliore e fotorealismo dove possibile: si riparte da foto e scansioni vere, conservate nella raccolta dei riferimenti reali. Avviati anche i materiali dei vestiti. Vestiti fatti (PR 901). Piano nuovo approvato: sabbia della spiaggia (fatta, PR 909), esterni del porto in corso, poi armi e metalli. Selciato (PR 917) e tetti in ardesia (PR 921, da unire dopo le misure) approvati. Corda nuova: aspetto approvato, avvolgimento alla gru da rifare. Pontile pronto da montare, barche da iniziare.
+      Il 28/12/2026 Valerio chiede superfici realistiche con Material Maker e rilievo vero in Blender. Elencate le 13 che servono agli interni; dieci sono pronte (PR 892). Programma approvato il 28/12/2026: si correggono pietra, venature e ruggine, poi corda, vimini, legna, fuliggine, usura e bagnato. Corrette e completate lo stesso giorno. Valerio chiede poi una corteccia migliore e fotorealismo dove possibile: si riparte da foto e scansioni vere, conservate nella raccolta dei riferimenti reali. Avviati anche i materiali dei vestiti. Vestiti fatti (PR 901). Piano nuovo approvato: sabbia della spiaggia (fatta, PR 909), esterni del porto in corso, poi armi e metalli. Selciato (PR 917) e tetti in ardesia (PR 921) approvati e uniti. Corda nuova: aspetto approvato, cavo continuo alla gru fatto (PR 926, unita). Bordi rovinati (PR 928): metodo nostro, senza componenti a pagamento; il 29/12/2026 Valerio approva anche crepe, pietre mancanti e blocchi caduti, prima su un edificio e un muretto. Poi vuole gli spigoli dei muri rotti davvero e sceglie come riferimento quello della rimessa verso il mare; pochi danni per zona (PR 932 e 936, unite). Due barche finite e approvate (PR 935). Pontile da montare.
 
   - id: R-009
     titolo: Erba che non spunta
@@ -343,7 +348,7 @@ voci:
     pr: []
     prove: []
     note: >-
-      Il 28/12/2026 Valerio approva metodo e programma: movimenti catturati con licenza adatta, rifiniti a mano in Blender, passaggi e piedi curati in Godot. Prima tavola e correzioni dello scheletro (98 ossa), poi la sola camminata; una clip di riferimento per il colpo pesante, 35 crediti. Camminata vista da Valerio: ginocchia un po' più distese, mani e dita da rifare, scalini da sistemare. Le sei animazioni si fanno tutte con lo stesso metodo e si giudicano in Godot; la clip da 35 crediti è sospesa. I filmati sul PC si fanno una volta sola, con la versione definitiva di viso e corpo. Viste le sei mosse, Valerio le tiene come base e sceglie leggero B e pesante A; accetta poi corsa, salto, camminata e capriola come base, con correzioni a capriola e busto nella corsa. Filmati pronti per il giro unico sul PC. I colpi personalizzati vengono dopo tutte le animazioni di base e la mappa completa.
+      Il 28/12/2026 Valerio approva metodo e programma: movimenti catturati con licenza adatta, rifiniti a mano in Blender, passaggi e piedi curati in Godot. Prima tavola e correzioni dello scheletro (98 ossa), poi la sola camminata; una clip di riferimento per il colpo pesante, 35 crediti. Camminata vista da Valerio: ginocchia un po' più distese, mani e dita da rifare, scalini da sistemare. Le sei animazioni si fanno tutte con lo stesso metodo e si giudicano in Godot; la clip da 35 crediti è sospesa. I filmati sul PC si fanno una volta sola, con la versione definitiva di viso e corpo. Viste le sei mosse, Valerio le tiene come base e sceglie leggero B e pesante A; accetta poi corsa, salto, camminata e capriola come base, con correzioni a capriola e busto nella corsa. Il 29/12/2026 vede il video girato sul PC: camminata da tenere, via lo sfarfallio dell'ombra dei capelli; corsa con i gomiti troppo indietro; salto buono come base, ne servono altri due; colpo leggero tenuto per ora; colpo pesante da rifare, da riferimenti di scherma storica e con le pose chiave approvate prima di animare. La clip da 35 crediti resta solo di riserva. Nello stesso giorno approva corsa corretta, pose e animazione del colpo pesante come base, discesa dall'alto, salto lungo alla seconda versione, Wren fermo, collo e, per il momento, le mani. Pose dello scavalco bocciate due volte per le gambe innaturali: prima lo studio delle gambe e video veri accanto, poi tavola e video lento, infine l'animazione. Seguono appiglio e arrampicata insieme, poi scala a pioli. I colpi personalizzati vengono dopo tutte le animazioni di base e la mappa completa.
 
   - id: R-016
     titolo: Tracciare richieste, lavoro fatto e lavoro in corso
@@ -699,10 +704,17 @@ voci:
       - 2
       - 3
     pr:
+      - 944
+      - 942
+      - 938
+      - 935
+      - 934
+      - 930
+      - 927
       - 910
     prove: []
     note: >-
-      Approvata sulla carta il 28/12/2026 (https://claude.ai/artifact/XGMBQDUETf1Dp17XVbhGwb), 146 × 86 m, circa 5.000 m² calpestabili, tre giri chiusi. A Cantina del mare sotto la locanda, B Cava e pineta, C Secca del relitto. Marea ferma, zattera al posto della barca, la vecchia terra resta solo magazzino di pezzi. Modello grigio delle tre zone approvato («mi convince», PR 910). Approvate le tavole d'insieme e di dettaglio delle tre zone e le tre del relitto, nave di circa 29 m. Torre, gru, scala sull'acqua e scivolo costruiti; gesto della gru a manovella approvato, mancano i suoni. Poi porto finito con i tre attacchi, e infine A, B e C.
+      Approvata sulla carta il 28/12/2026 (https://claude.ai/artifact/XGMBQDUETf1Dp17XVbhGwb), 146 × 86 m, circa 5.000 m² calpestabili, tre giri chiusi. A Cantina del mare sotto la locanda, B Cava e pineta, C Secca del relitto. Marea ferma, zattera al posto della barca, la vecchia terra resta solo magazzino di pezzi. Modello grigio delle tre zone approvato («mi convince», PR 910). Approvate le tavole d'insieme e di dettaglio delle tre zone e le tre del relitto, nave di circa 29 m. Torre, gru, scala sull'acqua e scivolo costruiti; gesto della gru a manovella approvato, mancano i suoni. Poi porto finito con i tre attacchi, e infine A, B e C. Il 29/12/2026 Valerio approva la revisione (PR 927, https://claude.ai/artifact/RUrSFEv6ThrDKew5XgJ5YD): 16 punti e tre zone nuove, circa 1.650 m² in più. La mappa cresce a passi, senza diventare enorme: prima la revisione in grigio, poi molo vecchio, saline, ciglio e mulino, una alla volta con una misura sul PC in mezzo. Le zone nuove restano sulla carta fino al loro turno. Grigio approvato senza camminata sui tetti (PR 930). Finiti e uniti: torre in calce su pietra scura con scala di pietra a giro (PR 934 e 938), barche (PR 935), cengia con varco (PR 942), protezioni dei tetti (PR 944, parere atteso). Tavole di orti, corderia e vedetta fatte, 9,75 crediti: orti approvati, sacchi della corderia in uno spiazzo libero, vedetta da rifare in grigio con gradini di pietra. Tetto di 40 crediti per le zone della mappa.
 
   - id: R-032
     titolo: Tutte le tecniche del gioco in un documento
@@ -745,12 +757,40 @@ voci:
       - 3
       - 4
     pr:
+      - 945
+      - 940
+      - 937
+      - 933
+      - 925
+      - 924
       - 920
       - 919
       - 908
     prove: []
     note: >-
-      Risposta di Valerio alla proposta "Puntare a 60 stabili in QHD con la grafica che vuoi". Decisione D-086. Le misure di casa e rimessa del 28/12/2026 erano a 1920 × 1080. Prima misura a 2560 × 1440 lo stesso giorno, con Wren ferma e stanze prima dell'ingrandimento: casa 52-56 fps di giorno e 46-52 di sera, rimessa 53-55 e 42-43; punto peggiore 23 ms. Frena la scheda video. Il 28/12/2026 sera Valerio conferma: 60 resta il traguardo, senza sacrificare la grafica; dove un punto resta sotto, conta che sia stabile. Prove sul PC in corso in QHD e Full HD. Chiede una classifica oggettiva dei costi, con la misura ripetuta dopo ogni modifica; nessuna tecnica entra se si perdono resa o dettagli. Ricerca delle tecniche unita (PR 919), prove acceso e spento pronte (PR 920).
+      Risposta di Valerio alla proposta "Puntare a 60 stabili in QHD con la grafica che vuoi". Decisione D-086. Le misure di casa e rimessa del 28/12/2026 erano a 1920 × 1080. Prima misura a 2560 × 1440 lo stesso giorno, con Wren ferma e stanze prima dell'ingrandimento: casa 52-56 fps di giorno e 46-52 di sera, rimessa 53-55 e 42-43; punto peggiore 23 ms. Frena la scheda video. Il 28/12/2026 sera Valerio conferma: 60 resta il traguardo, senza sacrificare la grafica; dove un punto resta sotto, conta che sia stabile. Chiede una classifica oggettiva dei costi, con la misura ripetuta dopo ogni modifica; nessuna tecnica entra se si perdono resa o dettagli. Ricerca delle tecniche unita (PR 919), prove acceso e spento (PR 920). Prove finite il 29/12/2026: porto da 26 a 55 fps in QHD e da 39 a 85 in Full HD; punto peggiore la rupe, 37,5 ms al tramonto. Classifica dei costi unita (PR 924 e 925). Valerio sceglie i primi due interventi: non disegnare ciò che è nascosto (fino a 1,4 ms, immagine identica) e alleggerire pini e piante basse (5-9 ms, stima). Delle ombre meno morbide di giorno si parla dopo. Dopo gli interventi su pini e ombre di giorno (PR 933, 937 e 940) la misura del pomeriggio dà 33-67 fps in QHD: di giorno tre viste su quattro intorno ai 60, al tramonto la rupe resta a 30,3 ms. In Full HD la rupe è a 17,3 ms di giorno e 21,0 al tramonto. Sabbia, schiuma e bagnato alleggeriti a immagine identica (PR 945), sagome d'ombra semplici scartate. Il traguardo non è ancora raggiunto. Valerio vuole prima finire letture, ricerche e video, poi un nuovo piano di ottimizzazioni.
+
+  - id: R-034
+    titolo: Ogni prova sul PC registrata e confrontata
+    origine: Valerio
+    data: '2026-12-29'
+    fonte: https://claude.ai/code/project/chan_0198PpwULuu1nc9PSBFN4Wxi
+    richiesta: >-
+      Come regola generale, ogni volta che si fanno dei test sul mio pc per valutare fluidità, fps ecc, le metriche risultanti vanno registrate e va calcoalto quali sono gli elementi di gioco piu disturbanti, in modo da capire quali interventi fare. Al termine delle prove poi, si fa un confronto con i test precedenti per capire se stiamo migliorando o meno. I confronti devono mostrare sia i risultati FHD che QHD.
+    fatto_quando:
+      - Ogni prova sul PC ha una voce nel registro delle misure, in Full HD e in QHD
+      - Ogni voce dice quali elementi pesano di più e confronta con la prova precedente
+    stato: in_corso
+    corsia: Regia, registro e misure
+    fasi:
+      - 1
+      - 2
+      - 3
+      - 4
+    pr: []
+    prove: []
+    note: >-
+      Decisione D-088. La regola e il registro delle misure li scrive il lavoro sull'alleggerimento.
 
   - id: O-01
     titolo: Budget di millisecondi e memoria per corsia
