@@ -313,8 +313,8 @@
  {
   "nome": "acqua",
   "titolo": "Acqua, prima e dopo",
-  "ramo": "claude/project-thread-nq3n19",
-  "commit": "ca4130d65",
+  "ramo": "claude/project-thread-d940m1",
+  "commit": "02d6af04b",
   "comando": [
    "{python}",
    "{copia}/tools/godot/harbour_water_bench.py",
@@ -333,7 +333,7 @@
   "nome": "sabbia",
   "titolo": "Sabbia, prima e dopo",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "5a142e3bf",
+  "commit": "c0583bdcc",
   "comando": [
    "{python}",
    "{copia}/tools/godot/sand_bench.py",
