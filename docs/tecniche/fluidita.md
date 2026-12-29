@@ -332,10 +332,42 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Regolarità misurata camminando
 - **Che cosa fa:** Misura la durata di ogni fotogramma lungo i percorsi del porto, per trovare gli scatti che le medie nascondono.
-- **Stato:** in prova. Sul PC non ancora usato.
+- **Stato:** strumento in uso.
 - **Dove sta:** [prova](../../tools/godot/harbour_walk.gd) e [registro delle misure](../misure/REGISTRO.md).
 - **Costo:** nessuno nel gioco.
 - **Fonte:** adattata dal banco del porto.
 - **Come funziona:** Wren viene posato fotogramma per fotogramma lungo ogni percorso alla velocità di camminata (7,5 cm a fotogramma), due volte; si scrivono media, 95° e 99° percentile, massimo, scatti e i punti peggiori.
+- **Misurato:** il 29/12/2026, 68 passaggi in QHD e 68 in Full HD, nessuno scatto; il tratto più pesante è il Ponte di corda al tramonto, 25,0 e 17,5 ms di media.
 - **Limiti:** la fisica e le animazioni di Wren non girano, si misura il disegno.
 
+### FSR 2 al 67% e scheda Prestazioni
+- **Che cosa fa:** Disegna il 3D più piccolo e lo ricostruisce alla grandezza dello schermo; chi gioca sceglie quanto dal menu Prestazioni.
+- **Stato:** in gioco. Accesa di partenza al 67% (D-093).
+- **Dove sta:** `src/core/settings/graphics_settings.gd`, `src/ui/settings/graphics_screen.gd`, `src/ui/menu/options_hub.gd`, prova `tools/godot/harbour_options.tscn`. PR 955.
+- **Costo:** guadagno medio nel porto 5,3 ms in QHD e 3,3 in Full HD, fino a 8,8 e 5,3 sulla rupe al tramonto; circa 42 MB di memoria video in più in QHD (GTX 1660 Super, 29/12/2026, contro la risoluzione piena con il suo antialiasing).
+- **Fonte:** trovata (FSR 2.2 di Godot).
+- **Esito in breve:** il guadagno più grande misurato, circa un quarto del fotogramma
+- **Problema:** a risoluzione piena il porto in QHD non arriva a 60 fps, soprattutto al tramonto.
+- **Come funziona:** in QHD disegna 1715 × 965 punti, in Full HD 1286 × 724, e li unisce a quelli dei fotogrammi prima. Fa anche da antialiasing, quindi l'altro si spegne.
+- **Misurato:** media delle 8 viste, QHD / Full HD: piena 20,6 / 14,0 ms; 77% 17,3 / 11,9; 67% 15,3 / 10,7; 59% 13,8 / 9,9; 50% 12,3 / 9,0. Con il sole in movimento le ombre stanno ferme come a risoluzione piena; con la camera che scivola l'immagine trema meno, tranne sulla banchina in QHD, dove trema di più anche senza ombre.
+- **Limiti:** misurata nel porto; nelle altre terre va guardata. Ingrandendo due volte, il bordo delle ombre ha un pettine finissimo.
+- **Provato e scartato:** ombre meno morbide di un gradino con FSR 2 acceso: fino a 1,6 ms in meno al tramonto in QHD, ma il bordo si stringe e si vede.
+
+### Limite a 30 fotogrammi al secondo
+- **Che cosa fa:** Tiene il gioco a 30 fotogrammi regolari, per chi preferisce un ritmo costante.
+- **Stato:** in gioco. Scelta del menu Prestazioni, spenta di partenza.
+- **Dove sta:** `src/core/settings/graphics_settings.gd`; prova `tools/godot/harbour_walk.tscn`. PR 955.
+- **Costo:** nessuno.
+- **Fonte:** trovata (funzione di Godot).
+- **Esito in breve:** ritmo regolare, nessuno scatto in 34 passaggi
+- **Misurato:** al tramonto con v-sync, 33,3 ms di media; il fotogramma più lungo 36,5 ms in QHD e 36,7 in Full HD (GTX 1660 Super, 29/12/2026).
+
+### Piante piccole fuori dall'ombra del cielo aperto
+- **Che cosa fa:** Le piante sotto i 70 cm non entrano nell'ombra della luce del cielo, dove non lasciavano traccia.
+- **Stato:** nel porto di prova.
+- **Dove sta:** `src/levels/narrows_porto/riva/shore_plants.gd` (`LOW`, `LOW_LAYER`), `src/levels/narrows_porto/open_sky.gd`. PR 955.
+- **Costo:** al tramonto 0,46 ms in meno sulla rupe A in QHD e 0,35 in Full HD; 0,07 e 0,06 di media (GTX 1660 Super, 29/12/2026).
+- **Fonte:** nostra.
+- **Esito in breve:** immagine identica, guadagno piccolo al tramonto
+- **Misurato:** nessun punto diverso nelle viste confrontate.
+- **Provato e scartato:** togliere tutte le piante basse: 0,74 ms in meno sulla rupe, ma cambiano 10.284 punti.

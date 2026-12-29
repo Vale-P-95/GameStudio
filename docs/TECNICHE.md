@@ -324,11 +324,11 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Luce e ombre](#luce-e-ombre) | 39 | 8 | 20 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 6 | 4 |  |
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 32 | 9 | 11 |
-| [Piante](#piante) | 16 | 6 | 3 |
+| [Piante](#piante) | 17 | 6 | 4 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 25 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 17 | 6 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
-| [Fluidità e memoria](#fluidità-e-memoria) | 26 | 12 | 4 |
+| [Fluidità e memoria](#fluidità-e-memoria) | 29 | 14 | 5 |
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
 | [Edifici e oggetti](#edifici-e-oggetti) | 17 | 5 | 12 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
@@ -523,6 +523,7 @@ Schede complete: [tecniche/piante.md](tecniche/piante.md)
 | <a id="masse-di-piante-nel-modello-grigio"></a>[Masse di piante nel modello grigio](tecniche/piante.md#masse-di-piante-nel-modello-grigio) | strumento in uso | Decide posti e quantità delle piante con forme semplici, prima di modellarle. |
 | <a id="corteccia-da-immagine-generata-o-da-scansione-pura"></a>[Corteccia da immagine generata o da scansione pura](tecniche/piante.md#corteccia-da-immagine-generata-o-da-scansione-pura) | scartata | Usava come corteccia una sola immagine, senza altezza vera. |
 | <a id="pini-sfumati-senza-colorare-il-nascosto"></a>[Pini sfumati senza colorare il nascosto](tecniche/piante.md#pini-sfumati-senza-colorare-il-nascosto) | nel porto di prova | Tiene i bordi sfumati delle chiome dei pini senza colorare le foglie coperte da altre foglie. |
+| <a id="foglie-ritagliate-sulla-forma"></a>[Foglie ritagliate sulla forma](tecniche/piante.md#foglie-ritagliate-sulla-forma) | nel porto di prova | Le carte che portano le foglie delle piante basse seguono la forma della foglia, così la scheda disegna meno punti trasparenti. |
 
 ### Wren: pelle, capelli, occhi e abiti
 
@@ -627,7 +628,10 @@ Schede complete: [tecniche/fluidita.md](tecniche/fluidita.md)
 | <a id="ombre-leggere-delle-stanze"></a>[Ombre leggere delle stanze](tecniche/fluidita.md#ombre-leggere-delle-stanze) | nel porto di prova | Le ombre di fuoco, cielo e sole ridisegnano solo ciò che possono mostrare, con la stessa immagine. |
 | <a id="muri-che-nascondono-nel-porto"></a>[Muri che nascondono nel porto](tecniche/fluidita.md#muri-che-nascondono-nel-porto) | nel porto di prova | Quello che sta dietro muri, tetti e rocce non viene disegnato (occlusion culling). |
 | <a id="ombre-leggere-delle-piante-basse"></a>[Ombre leggere delle piante basse](tecniche/fluidita.md#ombre-leggere-delle-piante-basse) | nel porto di prova | I ciuffi d'erba gettano l'ombra con la forma più semplice, e quelli lontani non ne gettano. |
-| <a id="regolarità-misurata-camminando"></a>[Regolarità misurata camminando](tecniche/fluidita.md#regolarità-misurata-camminando) | in prova | Misura la durata di ogni fotogramma lungo i percorsi del porto, per trovare gli scatti che le medie nascondono. |
+| <a id="regolarità-misurata-camminando"></a>[Regolarità misurata camminando](tecniche/fluidita.md#regolarità-misurata-camminando) | strumento in uso | Misura la durata di ogni fotogramma lungo i percorsi del porto, per trovare gli scatti che le medie nascondono. |
+| <a id="fsr-2-al-67-e-scheda-prestazioni"></a>[FSR 2 al 67% e scheda Prestazioni](tecniche/fluidita.md#fsr-2-al-67-e-scheda-prestazioni) | in gioco | Disegna il 3D più piccolo e lo ricostruisce alla grandezza dello schermo; chi gioca sceglie quanto dal menu Prestazioni. |
+| <a id="limite-a-30-fotogrammi-al-secondo"></a>[Limite a 30 fotogrammi al secondo](tecniche/fluidita.md#limite-a-30-fotogrammi-al-secondo) | in gioco | Tiene il gioco a 30 fotogrammi regolari, per chi preferisce un ritmo costante. |
+| <a id="piante-piccole-fuori-dallombra-del-cielo-aperto"></a>[Piante piccole fuori dall'ombra del cielo aperto](tecniche/fluidita.md#piante-piccole-fuori-dallombra-del-cielo-aperto) | nel porto di prova | Le piante sotto i 70 cm non entrano nell'ombra della luce del cielo, dove non lasciavano traccia. |
 
 ### Telecamera
 

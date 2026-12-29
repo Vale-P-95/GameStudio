@@ -1,0 +1,104 @@
+[
+ {
+  "nome": "porto-qhd",
+  "titolo": "Porto di oggi, voce per voce, QHD",
+  "ramo": "claude/project-thread-dpawcq",
+  "commit": "b7c4fa1fd",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_cost.tscn",
+   "--",
+   "{uscita}",
+   "2560x1440",
+   "punti=C:/Dev/giro-uscita/porto/costi.json"
+  ],
+  "minuti": 45,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.3
+ },
+ {
+  "nome": "porto-fhd",
+  "titolo": "Porto di oggi, voce per voce, Full HD",
+  "ramo": "claude/project-thread-dpawcq",
+  "commit": "b7c4fa1fd",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_cost.tscn",
+   "--",
+   "{uscita}",
+   "1920x1080",
+   "punti=C:/Dev/giro-uscita/porto/costi.json"
+  ],
+  "minuti": 45,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.3
+ },
+ {
+  "nome": "cammino-qhd",
+  "titolo": "Regolarità camminando, QHD",
+  "ramo": "claude/project-thread-dpawcq",
+  "commit": "b7c4fa1fd",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_walk.tscn",
+   "--",
+   "{uscita}",
+   "2560x1440"
+  ],
+  "minuti": 30,
+  "attesi": [
+   "cammino.md",
+   "cammino.json"
+  ],
+  "pagina": "cammino.md",
+  "spazio_gb": 0.3
+ },
+ {
+  "nome": "cammino-fhd",
+  "titolo": "Regolarità camminando, Full HD",
+  "ramo": "claude/project-thread-dpawcq",
+  "commit": "b7c4fa1fd",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_walk.tscn",
+   "--",
+   "{uscita}",
+   "1920x1080"
+  ],
+  "minuti": 30,
+  "attesi": [
+   "cammino.md",
+   "cammino.json"
+  ],
+  "pagina": "cammino.md",
+  "spazio_gb": 0.3
+ }
+]

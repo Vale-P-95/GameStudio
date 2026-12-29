@@ -53,6 +53,26 @@ func test_picture_options_are_kept() -> void:
 	assert_bool(read.vsync).is_false()
 
 
+func test_who_never_chose_gets_the_picture_the_game_starts_with_now() -> void:
+	var path := create_temp_dir("graphics").path_join("old.cfg")
+	var config := ConfigFile.new()
+	config.set_value(GraphicsSettings.SECTION, "render_scale", 0)
+	config.set_value(GraphicsSettings.SECTION, "upscaler", GraphicsSettings.Upscaler.SHARP)
+	config.save(path)
+	var read := GraphicsSettings.new(path)
+	read.load_saved()
+	assert_float(GraphicsSettings.SCALES[read.render_scale]).is_equal(0.67)
+	assert_int(read.upscaler).is_equal(GraphicsSettings.Upscaler.TEMPORAL)
+	# Chosen from now on, the whole picture stays.
+	read.render_scale = 0
+	read.upscaler = GraphicsSettings.Upscaler.SHARP
+	read.save()
+	var again := GraphicsSettings.new(path)
+	again.load_saved()
+	assert_int(again.render_scale).is_equal(0)
+	assert_int(again.upscaler).is_equal(GraphicsSettings.Upscaler.SHARP)
+
+
 func test_a_land_may_ask_for_a_smaller_shadow_map() -> void:
 	var settings := GraphicsSettings.new()
 	var land: StillmereWorld = auto_free(StillmereWorld.new())
@@ -80,12 +100,15 @@ func test_a_press_moves_to_the_next_value_and_closing_saves() -> void:
 	var path := create_temp_dir("graphics").path_join("screen.cfg")
 	var screen := GraphicsScreen.new()
 	screen.settings = GraphicsSettings.new(path)
+	screen.settings.render_scale = 0
+	screen.page = &"performance"
 	add_child(screen)
 	screen.cycle(&"render_scale")
 	assert_str(screen.value_text(&"render_scale")).is_equal("85%")
 	assert_float(get_viewport().scaling_3d_scale).is_equal_approx(0.85, 0.001)
 	screen.close()
 	get_viewport().scaling_3d_scale = 1.0
+	get_viewport().scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
 	var read := GraphicsSettings.new(path)
 	read.load_saved()
 	assert_int(read.render_scale).is_equal(1)

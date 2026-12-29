@@ -1,0 +1,110 @@
+[
+ {
+  "nome": "zone-qhd",
+  "titolo": "Orti, corderia e vedetta, QHD",
+  "ramo": "claude/project-thread-3kgwkx",
+  "commit": "9a9793103c63c8d13bc63f33ea32a1d4ec257250",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_zone.tscn",
+   "--",
+   "{uscita}",
+   "2560x1440"
+  ],
+  "minuti": 40,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.3,
+  "prove": true
+ },
+ {
+  "nome": "dopo-qhd",
+  "titolo": "Porto dopo gli alleggerimenti, FSR 2, QHD",
+  "ramo": "claude/project-thread-3kgwkx",
+  "commit": "9a9793103c63c8d13bc63f33ea32a1d4ec257250",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_options.tscn",
+   "--",
+   "{uscita}",
+   "2560x1440",
+   "punti=C:/Dev/giro-uscita/porto/costi.json",
+   "fsr"
+  ],
+  "minuti": 40,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.3,
+  "prove": true
+ },
+ {
+  "nome": "dopo-fhd",
+  "titolo": "Porto dopo gli alleggerimenti, FSR 2, Full HD",
+  "ramo": "claude/project-thread-3kgwkx",
+  "commit": "9a9793103c63c8d13bc63f33ea32a1d4ec257250",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_options.tscn",
+   "--",
+   "{uscita}",
+   "1920x1080",
+   "punti=C:/Dev/giro-uscita/porto/costi.json",
+   "fsr"
+  ],
+  "minuti": 40,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.3,
+  "prove": true
+ },
+ {
+  "nome": "zone-fhd",
+  "titolo": "Orti, corderia e vedetta, Full HD",
+  "ramo": "claude/project-thread-3kgwkx",
+  "commit": "9a9793103c63c8d13bc63f33ea32a1d4ec257250",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_zone.tscn",
+   "--",
+   "{uscita}",
+   "1920x1080"
+  ],
+  "minuti": 40,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.3,
+  "prove": true
+ }
+]

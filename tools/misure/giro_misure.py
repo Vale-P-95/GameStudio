@@ -33,6 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import registro  # noqa: E402
+import sensori  # noqa: E402
 
 QUI = Path(__file__).resolve().parent
 SPAZIO_MINIMO = 6 * 1024**3
@@ -264,7 +265,9 @@ def misura(voce, copia, godot, uscita, pausa):
         attesi = [qui / nome for nome in voce["attesi"]]
         vecchi = {file: file.stat().st_mtime_ns for file in attesi if file.exists()}
         inizio = time.monotonic()
-        codice = lancia([riempi(p, valori) for p in voce["comando"]], copia, qui / "registro.log", voce["minuti"] * 60)
+        with sensori.Sensori(qui / "sensori.csv"):
+            codice = lancia([riempi(p, valori) for p in voce["comando"]], copia, qui / "registro.log", voce["minuti"] * 60)
+        esito["sensori"] = sensori.riassumi(qui / "sensori.csv")
         esito["durata_s"] = round(time.monotonic() - inizio)
         esito["gradi_dopo"] = (scheda() or stato)["gradi"]
         mancano = [f.name for f in attesi if not f.exists() or vecchi.get(f) == f.stat().st_mtime_ns]
@@ -274,13 +277,13 @@ def misura(voce, copia, godot, uscita, pausa):
             esito["perche"] = "non ha scritto " + ", ".join(mancano)
         esito["riuscita"] = not esito["perche"]
         if esito["riuscita"]:
-            per_il_registro(voce, attesi, uscita)
+            per_il_registro(voce, attesi, uscita, esito["sensori"])
     except Fermo as errore:
         esito["perche"] = str(errore)
     return esito
 
 
-def per_il_registro(voce, attesi, uscita):
+def per_il_registro(voce, attesi, uscita, letti=None):
     """Il riassunto della misura per docs/misure/giri, da copiare nel repo (regola D-088)."""
     file = [f for f in attesi if f.name in ("costi.json", "cammino.json")]
     if not file:
@@ -288,7 +291,7 @@ def per_il_registro(voce, attesi, uscita):
     nome = re.sub(r"[^a-z0-9-]+", "-", voce["nome"].lower())
     testa = {"id": f"{time.strftime('%Y-%m-%d')}-{nome}", "titolo": voce["titolo"], "commit": voce["commit"], "note": "–", "prove": bool(voce.get("prove"))}
     dati = [json.loads(f.read_text(encoding="utf-8")) for f in file]
-    registro.salva(testa | registro.riassumi(dati), uscita / "registro")
+    registro.salva(testa | registro.riassumi(dati) | ({"sensori": letti} if letti else {}), uscita / "registro")
 
 
 def riepilogo(voci, esiti, uscita):

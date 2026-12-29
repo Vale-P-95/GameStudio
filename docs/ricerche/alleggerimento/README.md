@@ -13,6 +13,7 @@ Il [piano di ottimizzazione proposto](piano-2026-12-29.md), il [registro delle m
 
 - **Non ho trovato nulla che recuperi 3-8 ms in QHD lasciando l'immagine identica.** Quello che lascia l'immagine uguale vale, a stima, frazioni di ms fino a 1-2 ms.
 - Per 3-8 ms bisogna disegnare meno pixel del 3D, e allora l'immagine cambia: va guardata e approvata.
+- **Aggiornamento del 29/12, misurato da noi:** nel porto FSR 2 al 67% toglie 5,3 ms in QHD e 3,3 in Full HD rispetto alla risoluzione piena con il suo antialiasing. La riga sotto, presa da un'altra scena e un'altra scheda, qui non vale.
 - **FSR 2 non è la scorciatoia.** Ha un costo fisso alto: in una prova su Godot 4.6, al 67% è andato più piano del nativo senza anti-aliasing.
 
 ## Da dove si parte (misure del repo)
