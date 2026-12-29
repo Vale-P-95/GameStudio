@@ -166,6 +166,8 @@ class Albero:
             sale = np.clip(-n[:, 0] - 0.1, 0, 1) * ombra
             c[:, :3] *= (0.35 + 0.65 * np.clip(ombra * 1.25 - 0.25, 0, 1))[:, None]  # sporco e umido restano fra i trefoli
             c[:, :3] = c[:, :3] * (1 - 0.10 * (1 - sale[:, None])) * (1 + 0.10 * sale[:, None])
+        sporco = np.clip(1 - p[:, 2] / 0.17, 0, 1)[:, None]  # dove tocca, la terra sale sul legno
+        c[:, :3] *= 1 - sporco * np.array([0.42, 0.52, 0.62])
         c[:, 3] = 1
         return np.clip(c, 0, 1)
 
@@ -247,6 +249,8 @@ class Albero:
 
     def carte(self, lato, copre, interne, tasselli, lontano, comba=0.0):
         """`lato` della carta in metri, `copre` strati di foglie sulla pelle di ogni nuvola."""
+        if not CONTORNI:  # a chi semina serve solo il legno
+            return
         r, P, N, S, quale, ordine, piedi = self.r, [], [], [], [], [], []
         centro = np.mean([n[0] for n in self.nuvole], 0)
         for c, R in self.nuvole:
@@ -351,14 +355,33 @@ def giro(a, su=0.0):
     return np.array([math.cos(a), math.sin(a), su])
 
 
+def striscia(q, via, l, g, alto=0.045):
+    """Dal colletto in fuori: una radice che serpeggia a fior di terra, si assottiglia e poco a poco ci entra."""
+    lato, c = np.array([-via[1], via[0], 0]), q.normal(0, 1, 3)
+    return ([via * l * u + lato * l * w - SU * h for u, w, h in ((0.30, 0.05 * c[0], -alto), (0.58, 0.10 * c[1], -0.2 * alto), (0.82, 0.10 * c[1] + 0.07 * c[2], 0.07), (1.0, 0.16 * c[2], 0.24))],
+            [g * 0.74, g * 0.50, g * 0.34, g * 0.20])
+
+
+def forca(A, q, ramo, verso, l, g):
+    """Una radice minore che si stacca da `ramo` dove tocca terra."""
+    k = int(np.argmin(np.abs(np.hypot(*ramo.p[:, :2].T) - verso[1]) + 9 * (ramo.p[:, 2] > 0.5)))
+    p, via = ramo.p[k], norma(ramo.p[k] * [1, 1, 0])
+    a = math.atan2(via[1], via[0]) + verso[0]
+    punti, raggi = striscia(q, giro(a), l, g, 0.02)
+    A.rami.append(Ramo([p - SU * 0.01] + [p * [1, 1, 0] + x for x in punti], [g] + raggi))
+
+
 def radici(A, quante, attorno, grosse, lunghe):
-    r = A.r
+    """Radici a costola: nascono alte dal tronco, si allargano al colletto e finiscono sotto terra, mai in punta sull'erba."""
+    r, q = A.r, np.random.default_rng([7, quante])
     for i in range(quante):
         a = i / quante * 6.283 + r.normal(0, 0.18)
         l, g = lunghe * r.uniform(0.7, 1.2), grosse * r.uniform(0.75, 1.15)
         b = a + r.normal(0, 0.35)
-        A.rami.append(Ramo([giro(a) * attorno * 0.35 + SU * 0.55, giro(a) * attorno * 0.95 + SU * 0.17, giro(a) * attorno * 0.9 + giro(b) * l * 0.45 + SU * 0.03,
-                            giro(a) * attorno * 0.8 + giro(b) * l - SU * 0.16], [g * 0.8, g, g * 0.6, g * 0.22]))
+        punti, raggi = striscia(q, giro(b), l * 1.75, g)
+        A.rami.append(Ramo([giro(a) * attorno * 0.35 + SU * 0.62, giro(a) * attorno * 0.95 + SU * 0.19] + [giro(a) * attorno * 0.9 + x for x in punti], [g * 0.8, g] + raggi))
+        if i % 3 != 2:
+            forca(A, q, A.rami[-1], (0.55 * (-1) ** i, attorno + l * q.uniform(0.35, 0.75)), l * q.uniform(0.7, 1.0), g * 0.45)
 
 
 def leccio():
@@ -419,14 +442,16 @@ def gomena():
     """Otto metri: cinque fusti avvolti come i trefoli di una gomena, che in basso fanno le radici e in alto le branche."""
     A = Albero("gomena", 63, "chioma_gomena", "corteccia_gomena", 0.014)
     r, A.primo = A.r, 3.3
+    terra = np.random.default_rng(64)
     fine = [(0.0, 2.60, 4.55), (1.25, 1.90, 6.45), (2.5, 2.55, 5.45), (3.75, 1.15, 7.35), (5.0, 2.45, 4.75)]
     for i in range(5):
         a0 = i * 1.2566
         punti, raggi = [], []
         l = r.uniform(1.0, 1.5)
         b = a0 + r.normal(0, 0.15) - 0.55
-        punti += [giro(b) * (0.52 + l) - SU * 0.18, giro(b + 0.12) * (0.50 + l * 0.5) + SU * 0.05, giro(a0 - 0.28) * 0.52 + SU * 0.24]
-        raggi += [0.05, 0.12, 0.185]
+        p, g = striscia(terra, giro(b + 0.06), l * 1.45, 0.175)
+        punti += [giro(b + 0.10) * 0.45 + x for x in p[::-1]] + [giro(a0 - 0.28) * 0.52 + SU * 0.24]
+        raggi += g[::-1] + [0.185]
         for z in np.linspace(0.62, 3.35, 9):  # un giro intero in tre metri, sempre nello stesso verso
             u = (z - 0.62) / 2.73
             punti.append(giro(a0 + u * 5.7) * (0.300 - 0.040 * math.sin(u * math.pi)) + SU * z + r.normal(0, 0.008, 3))
@@ -443,6 +468,8 @@ def gomena():
         # vecchio: rigonfi, strozzature e un tratto di fibra consumato
         q.r *= 1 + 0.05 * np.sin(q.s * 5.1 + i) + 0.035 * np.sin(q.s * 11.7 + 2 * i)
         A.rami.append(q)
+        for lato, quando in ((0.6, 0.35), (-0.55, 0.62))[: 1 + i % 2]:
+            forca(A, terra, q, (lato, 0.5 + l * quando), terra.uniform(0.7, 1.05), 0.075)
         # i monconi dei rami persi con le burrasche, corti e spezzati
         k = int(np.searchsorted(q.s, q.s[-1] * (0.36 + 0.07 * i)))
         via = norma(q.p[k] * [1, 1, 0]) + SU * 0.35
@@ -521,7 +548,7 @@ if __name__ == "__main__":
     for A in alberi:
         v, f = A.pelle
         conta = []
-        for k, (quanti, lati, passo, minimo) in enumerate(((9000, 5, 0.16, 0.0), (2600, 3, 0.40, 0.012), (560, 3, 1.2, 0.026))):
+        for k, (quanti, lati, passo, minimo) in enumerate(((10500, 5, 0.16, 0.0), (2600, 3, 0.40, 0.012), (560, 3, 1.2, 0.026))):
             legno = A.veste_legno(*riduci(bpy, v, f, quanti)) + [A.corteccia]
             foglie = A.liv[k] + [A.foglie + ("_l" if k == 2 else "")]
             tubi = A.tubi(lati, passo, minimo) + [A.corteccia]

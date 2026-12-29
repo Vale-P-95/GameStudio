@@ -63,3 +63,28 @@ func test_trial_trees_have_mesh_and_material_at_every_level() -> void:
 		"corteccia_gomena",
 	]:
 		assert_object(load(TideCorner.MATERIALS % worn)).is_instanceof(Material)
+
+
+func test_trial_trees_stand_on_ground_all_around() -> void:
+	var riva := "res://src/levels/narrows_porto/riva/"
+	var planting := load(riva + "harbour_trial_trees.tres") as ShorePlanting
+	var feet := load(riva + "harbour_trial_feet.tres") as TreeFeet
+	var points := feet.side * feet.side
+	assert_int(feet.ground.size()).is_equal(planting.places.size())
+	for i in planting.places.size():
+		assert_int(feet.ground[i].size()).is_equal(points)
+		assert_int(feet.earth[i].size()).is_equal(points)
+		assert_int(feet.tint[i].size()).is_equal(points)
+		# The foot stands on the meadow, and at the rim the earth has gone under it.
+		assert_float(feet.height(feet.ground[i], Vector2.ZERO)).is_between(0.0, 0.15)
+		var rim := Vector2(feet.half, 0.0)
+		assert_float(feet.height(feet.earth[i], rim)).is_less(feet.height(feet.ground[i], rim))
+
+
+func test_height_of_a_foot_is_read_between_the_points() -> void:
+	var feet := TreeFeet.new()
+	feet.half = 1.0
+	feet.side = 2
+	var slope := PackedFloat32Array([0.0, 1.0, 0.0, 1.0])
+	assert_float(feet.height(slope, Vector2.ZERO)).is_equal_approx(0.5, 0.001)
+	assert_float(feet.height(slope, Vector2(5.0, 0.0))).is_equal_approx(1.0, 0.001)

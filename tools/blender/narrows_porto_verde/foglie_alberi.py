@@ -20,6 +20,7 @@ PEZZI = {  # x, y, lato in pixel; ogni mazzetto e' centrato, il gambo e' dietro
     "corbezzolo_l": (2 * T, T, T // 2), "leccio_l": (2 * T + T // 2, T, T // 2), "gomena_l": (2 * T, T + T // 2, T // 2),
     "ciuffo_corbezzolo": (2 * T + T // 2, T + T // 2, T // 4), "ciuffo_leccio": (2 * T + 3 * T // 4, T + T // 2, T // 4),
     "ciuffo_gomena": (2 * T + T // 2, T + 3 * T // 4, T // 4),  # rametti con il piede in basso al centro
+    "ciuffo_z_cadute": (2 * T + 3 * T // 4, T + 3 * T // 4, T // 4),  # quattro foglie sole, da spargere a terra
 }
 L = 512  # lato del disegno di una foglia: picciolo in alto al centro, punta in basso
 
@@ -279,6 +280,11 @@ def mazzetti(nome):
     corb = lambda r: ovale(r, r.uniform(0.34, 0.40), 0.56, lin("#546E2C") * r.uniform(0.85, 1.15), lin("#7E8C45"), lin("#A9A868"), 11, 0.06, 0.15, 0.80, 0.16)
     leccio = lambda r: ovale(r, r.uniform(0.44, 0.52), 0.54, lin("#424E28") * r.uniform(0.85, 1.15), lin("#6E8146"), lin("#8C9A5C"), 9, 0.055, 0.16, 0.58)
     gomena = lambda r: ovale(r, r.uniform(0.54, 0.62), 0.62, lin("#8FA08A") * r.uniform(0.92, 1.08), lin("#B9C2A6"), lin("#D3D3B4"), 8, 0.02, 0.10, 0.60)
+    if nome == "ciuffo_z_cadute":
+        M = Mazzetto(T // 4)
+        for i, (fai, q) in enumerate(((corb, 0), (leccio, 1), (gomena, 2), (gomena, 3))):
+            M.posa(fai(r), (64 + 128 * (q % 2), 6 + 128 * (q // 2)), np.pi / 2, 116, 1.0, 1.0, 5)
+        return nome, M
     specie = nome.removeprefix("ciuffo_").split("_")[0]
     if nome == "frutti":
         return nome, fronda(T, r, corb, 12, 9, 0.31, rosso, 0.25, 8)
