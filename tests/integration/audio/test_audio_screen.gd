@@ -17,7 +17,7 @@ func test_moving_a_slider_changes_the_bus_and_is_saved_on_close() -> void:
 	assert_bool(get_tree().paused).is_true()
 	var sliders := screen.find_children("*", "HSlider", true, false)
 	assert_int(sliders.size()).is_equal(AudioVolumes.BUSES.size())
-	(sliders[0] as HSlider).value = 0.0
+	(screen.find_child("Music", true, false) as HSlider).value = 0.0
 	assert_bool(AudioServer.is_bus_mute(AudioServer.get_bus_index(&"Music"))).is_true()
 	screen.close()
 	assert_bool(get_tree().paused).is_false()

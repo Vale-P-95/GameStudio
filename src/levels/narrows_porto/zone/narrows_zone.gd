@@ -55,10 +55,8 @@ func _ready() -> void:
 	add_child(player)
 	welcome(player)
 	_sea.welcome(player)
-	choose_view(first_view, true)
-	go_to(start_place)
-	add_child(PauseMenu.new())
-	GameSession.graphics.apply_picture(get_viewport(), self)
+	_start_playing()
+	audio.hear_ways(carriers, gates)
 
 
 func _physics_process(delta: float) -> void:

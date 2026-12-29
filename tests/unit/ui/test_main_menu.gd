@@ -16,17 +16,15 @@ func test_the_menu_offers_every_land() -> void:
 			assert_array(offered).contains([world])
 
 
-func test_the_menu_starts_on_continue_or_new_game() -> void:
+func test_the_menu_starts_on_the_harbour() -> void:
 	var menu: MainMenu = auto_free(load("res://src/ui/menu/main_menu.tscn").instantiate())
 	add_child(menu)
 	await await_idle_frame()
 	await await_idle_frame()
 	var focused := get_viewport().gui_get_focus_owner() as Button
 	assert_object(focused).is_not_null()
-	var expected := "UI.MENU.NEW_GAME"
-	if GameSession.save_service.has_slot(GameSession.DEFAULT_SLOT):
-		expected = "UI.MENU.CONTINUE"
-	assert_str(focused.text).is_equal(expected)
+	assert_str(focused.text).is_equal("UI.MENU.HARBOUR")
+	assert_bool(ResourceLoader.exists(MainMenu.HARBOUR)).is_true()
 
 
 func test_a_new_game_forgets_what_was_done() -> void:

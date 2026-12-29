@@ -48,7 +48,7 @@ func _ready() -> void:
 			drawn.set_surface_override_material(i, load(TideCorner.MATERIALS % worn) as Material)
 		_dress(drawn)
 		if grounds.has(String(drawn.name)):
-			_add_solid(body, drawn.mesh.create_trimesh_shape(), Transform3D.IDENTITY)
+			_add_solid(body, drawn.mesh.create_trimesh_shape(), Transform3D.IDENTITY, drawn.name)
 	for rocks in solid_rocks:
 		for i in rocks.planting.kinds.size():
 			var place := rocks.planting.places[i]
@@ -103,8 +103,10 @@ static func _faces_at(mesh: Mesh, place: Transform3D) -> ConcavePolygonShape3D:
 	return shape
 
 
-func _add_solid(body: StaticBody3D, shape: Shape3D, place: Transform3D) -> void:
+## Named `title`, so that the steps know what it is (HarbourFloors).
+func _add_solid(body: StaticBody3D, shape: Shape3D, place: Transform3D, title := "roccia") -> void:
 	var hold := CollisionShape3D.new()
+	hold.name = title
 	hold.shape = shape
 	hold.transform = place
-	body.add_child(hold)
+	body.add_child(hold, true)

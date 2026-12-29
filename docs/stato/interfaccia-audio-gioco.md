@@ -3,6 +3,8 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Menu provvisorio (29/12):** in cima ci sono «Il porto» e «Grafica e prestazioni»; Opzioni, Gioco sceglie la camera dietro Wren fra le cinque già provate nel porto (parte da «Proposta», per ora vale solo lì); Opzioni, Audio ha otto volumi (generale, musica, mare, gabbiani, vento e ambiente, passi, effetti, voce), ognuno con il silenzio. Si riprende dal 1/1/2027.
+- **Porto (29/12):** suoni di base e passi secondo il terreno ([schede](../tecniche/suono.md)); punto di sosta al fuoco della locanda, che cura, riempie la borsa, fa ricrescere le piante, cambia luce e salva.
 - **Menu delle terre (27/12):** nelle build di prova ogni terra porta Wren in mezzo al suo villaggio (punto in `TEST_LANDS`, `src/ui/menu/main_menu.gd`; lo controlla `tests/integration/levels/test_menu_village_spawn.gd`: se si spostano case o oggetti, il test dice il punto libero più vicino). Aggiunti al menu il castello di Wyrmcrest e la sua Sentina. «Nuova partita», salvataggi e viaggi non cambiano.
 - Menu e sottomenu con gamepad (D-067), suoni in sincrono, luoghi e armi che suonano (PR 712), raccolte, scrigni.
 - Suoni, lotto 1 del 26/12: più varianti per passi su erba e ghiaccio, schivata e fendente; zoccoli e tuffo propri del kelpie; gabbiani, corvi e piccioni con voce quando scappano; tende, insegne e api si sentono dove si muovono (`src/levels/audio/air_sounds.gd`).
