@@ -161,6 +161,22 @@ static func seekable(clip: StringName) -> AnimationNodeBlendTree:
 	return blend
 
 
+## Adds a state for each move to [param machine] and returns their names.
+static func add_states(machine: AnimationNodeStateMachine) -> Array[StringName]:
+	var ids: Array[StringName] = []
+	for id: StringName in CLIPS:
+		machine.add_node(id, seekable(CLIPS[id]))
+		ids.append(id)
+	return ids
+
+
+## Keeps the clip of the move under way at the second the body has reached.
+static func follow(tree: AnimationTree, traversal: PlayerTraversal) -> void:
+	var state := traversal.clip_state()
+	if CLIPS.has(state):
+		tree.set("parameters/%s/seek/seek_request" % state, traversal.clip_time())
+
+
 ## First second at which a road that only grows reaches [param value]. Pure.
 static func _when(values: Array, value: float) -> float:
 	for i in values.size():

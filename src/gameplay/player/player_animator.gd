@@ -370,9 +370,7 @@ func _physics_process(delta: float) -> void:
 	tree.set(&"parameters/move/gait/blend_position", _gait_speed)
 	tree.set(&"parameters/move/carry/blend_amount", _carry)
 	gestures.follow(flat.length())
-	if player.traversal.clip_state() != &"":
-		var seek := "parameters/%s/seek/seek_request" % player.traversal.clip_state()
-		tree.set(seek, player.traversal.clip_time())
+	WrenMoves.follow(tree, player.traversal)
 	var gait_scale := gait_time_scale(_gait_speed)
 	if has_road_run():
 		gait_scale = road_time_scale(_gait_speed, gait_scale)
@@ -702,17 +700,12 @@ func _on_state_changed(state: Player.State) -> void:
 				SkidDust.spawn(player.get_parent(), player.global_position, player.velocity)
 		Player.State.BLOCK:
 			_go(&"guard")
-		Player.State.VAULT:
+		Player.State.LEDGE when player.traversal.clip_state() == &"ledge":
+			play_one_shot(&"ledge", player.stats.ledge_time)
+		Player.State.VAULT, Player.State.LEDGE, Player.State.CLIMB:
 			_go(player.traversal.clip_state())
-		Player.State.LEDGE:
-			if player.traversal.clip_state() == &"":
-				play_one_shot(&"ledge", player.stats.ledge_time)
-			else:
-				_go(player.traversal.clip_state())
 		Player.State.SLIDE:
 			_go(&"slide")
-		Player.State.CLIMB:
-			_go(&"climb" if player.traversal.on_ladder() else player.traversal.clip_state())
 		Player.State.ROLL:
 			play_one_shot(&"roll", player.stats.roll_time)
 		Player.State.LAND_HARD:
@@ -987,9 +980,7 @@ func _build_tree() -> void:
 			step.animation = STEP_CLIPS[id]
 			_machine.add_node(id, step)
 			ids.append(id)
-	for id: StringName in WrenMoves.CLIPS:
-		_machine.add_node(id, WrenMoves.seekable(WrenMoves.CLIPS[id]))
-		ids.append(id)
+	ids.append_array(WrenMoves.add_states(_machine))
 	for from in ids:
 		for to in ids:
 			if from != to:

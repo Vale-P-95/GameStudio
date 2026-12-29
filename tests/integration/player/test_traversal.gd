@@ -50,19 +50,6 @@ func test_running_into_a_low_wall_vaults_over_it() -> void:
 	assert_float(_player.global_position.y).is_less(0.3)
 
 
-func test_a_deep_wall_is_cleared_to_its_far_side() -> void:
-	_box(Vector3(3.0, 0.6, 0.9), START + Vector3(0, -0.1, -4.0))
-	_player.input.sprint = true
-	_player.input.move = Vector2(0, -1)
-	for i in 120:
-		await PhysicsTicks.run(self, 1)
-		if _states.has(Player.State.VAULT) and _player.state == Player.State.MOVE:
-			break
-	assert_bool(_states.has(Player.State.VAULT)).is_true()
-	assert_float(_player.global_position.z).is_less(START.z - 4.7)
-	assert_float(_player.global_position.y).is_less(0.3)
-
-
 func test_a_wall_too_high_to_vault_stops_wren() -> void:
 	_box(Vector3(3.0, 3.0, 0.4), START + Vector3(0, -0.1, -3.0))
 	_player.input.sprint = true

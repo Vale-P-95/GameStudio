@@ -264,7 +264,7 @@ func process_slide(_delta: float) -> void:
 	var speed := lerpf(_slide_start_speed, p.stats.slide_end_speed, t)
 	p.velocity.x = _slide_dir.x * speed
 	p.velocity.z = _slide_dir.z * speed
-	var room := has_headroom()
+	var room := _has_headroom()
 	if p.input.jump_pressed and room and p.is_on_floor():
 		p._set_state(Player.State.MOVE)
 		p.velocity.y = p.stats.jump_velocity
@@ -272,7 +272,7 @@ func process_slide(_delta: float) -> void:
 		p._set_state(Player.State.MOVE)
 
 
-func has_headroom() -> bool:
+func _has_headroom() -> bool:
 	return TraversalProbe.has_headroom(
 		p.get_world_3d().direct_space_state,
 		p.global_position,
@@ -295,17 +295,14 @@ func moves_by_physics() -> bool:
 	return p.state != Player.State.VAULT and p.state != Player.State.LEDGE and _ladder == null
 
 
-func on_ladder() -> bool:
-	return _ladder != null
-
-
-## The animation state of the move under way, empty when it is not one of WrenMoves.
+## The animation state of the move under way: one of WrenMoves, or "climb" and
+## "ledge" on a ladder. Empty when there is none.
 func clip_state() -> StringName:
 	match p.state:
 		Player.State.CLIMB:
-			return &"wall_climb" if _ladder == null else &""
+			return &"wall_climb" if _ladder == null else &"climb"
 		Player.State.VAULT, Player.State.LEDGE:
-			return _move.state if _move != null else &""
+			return _move.state if _move != null else &"ledge"
 	return &""
 
 
