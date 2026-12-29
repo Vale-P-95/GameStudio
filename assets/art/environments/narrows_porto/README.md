@@ -9,6 +9,7 @@
 - `pontile.glb`: il pontile della spiaggia (assi, travi, pali, chiodi), da `pontile.py`, già nelle misure della pianta delle zone.
   Non è ancora montato nel porto.
 - `lanterne.glb`: le cinque lanterne, da `lanterne.py`, che stampa anche i punti delle fiamme da mettere nella scena.
+- `cengia.glb`: da `zone/cengia.py`, che scrive anche le piante `src/levels/narrows_porto/zone/ledge_plants.tres`. `rupe.tres` è la roccia della riva, con le stesse texture.
 - `gru_ruota.glb`, `torre_luce.glb`: da `gru_ruota.py` e `torre.py`, con dentro anche le versioni lontane (`Lontano_*`). I pezzi
   della gru nascono attorno al loro perno; se cambia un perno, `gru_ruota.py --perni` dà i numeri per il nodo `Gru`.
 - `riva_scivolo.glb`: scala sull'acqua, scivolo, spalle e parapetti, da `riva.py`, che stampa anche le distanze di `far_from`.

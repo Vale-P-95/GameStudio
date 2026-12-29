@@ -162,3 +162,15 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Costo:** 122 mila triangoli da vicino, 12 mila da lontano, circa 11 MB in più di memoria video con la trama della tela, già in libreria, compressa e con mipmap. Millisecondi da misurare sul PC.
 - **Fonte:** nostra; tavola 7.
 - **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/barche-2026-12-29.jpg)
+
+### Cengia di roccia sul filo del grigio
+- **Che cosa fa:** Una strada bassa di roccia viva sotto un muro di terrazza: masso caduto, tratto crollato da saltare, scala di pietra, scala di corda, anelli e cime.
+- **Stato:** nel porto di prova dal 29/12, solo nella scena con le zone nuove (`narrows_zone.tscn`, nodi `Cengia` e `CengiaPiante`).
+- **Dove sta:** [script](../../tools/blender/narrows_porto/zone/cengia.py): `cengia.py USCITA.glb PIANTE.tres`; prova `test_the_finished_ledge_takes_its_place` e i percorsi "Lungo la cengia", "Ritorno per la cengia", "Su per la scala di corda". Da rilanciare dopo `zone.py`.
+- **Come funziona:** il volume grigio si rimaglia a 8,5 cm e si scolpisce con gli stessi strati della rupe (`rupe_strati.py`, calcolati dal posto nel mondo): roccia nuova e vecchia continuano l'una nell'altra. Dove Wren mette i piedi la superficie scende al massimo di qualche centimetro dal filo delle collisioni, che restano quelle del grigio; sott'acqua la roccia è libera di sporgere e rientrare.
+- **La funzione decide la forma:** il masso viene dalla nicchia che si vede sopra di lui, con i bordi sui piani degli strati; ha gli strati storti perché è caduto. I doccioni scolano la terrazza e lasciano la striscia scura sul muro. La roccia si abbassa dietro la scala di corda, così i pioli si leggono sulle pietre chiare. Accanto al varco la rupe scende dritta (`posa_porto.py`, gruppo veleria): prima aveva un gradino basso che sembrava una strada.
+- **Parapetti con un varco:** `leaves` in `FinishedCorner` toglie da un modello già fatto i pezzi che un altro sostituisce. I due parapetti finiti chiudevano la scala e la scala di corda.
+- **Costo:** 365 mila triangoli da vicino in 16 pezzi, 87 mila da lontano, file da 24 MB. Nessuna texture nuova: `rupe.tres` usa quelle della riva. Millisecondi e memoria video da misurare sul PC.
+- **Fonte:** nostra; tavole 7 e 8, tavola di dettaglio della cantina.
+- **Immagine:** [cengia finita](../../production/qa/evidence/narrows-porto/cengia-2026-12-29.jpg)
+- **Errori da non rifare:** una nicchia fatta con un ovale sembrava un uovo; un anello su una pietra quadrata applicata sembrava incollato, ora la roccia ha una faccia piana dove si inchioda la piastra; con `replaces` sparisce tutto il pezzo grigio, quindi anche il pavimento sopra: va rifatto insieme al muro.

@@ -23,6 +23,7 @@ sys.path[:0] = [str(QUI), str(QUI.parent / "narrows_porto")]
 import pezzi_veri as pv  # noqa: E402
 import rupe_strati as st  # noqa: E402
 from pianta import MINIMO, PERCORSI, RIPIANO, TORRE  # noqa: E402
+from rupe_strati import frattale, rumore, sfuma  # noqa: E402
 
 PORTO, MODELLI, USCITA, POSE = json.loads(Path(sys.argv[1]).read_text()), *map(Path, sys.argv[2:5])
 caso = np.random.default_rng(28)
@@ -35,35 +36,6 @@ G = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))  # Blender
 def B(p):
     p = np.asarray(p, float)
     return np.stack([p[..., 0], -p[..., 2], p[..., 1]], -1)
-
-
-def rumore(p, s, seme=0):
-    """Rumore di valore, liscio, da -1 a 1; `p` (n, 2 o 3) in metri, `s` quante volte al metro."""
-    p = np.asarray(p, float)
-    if p.shape[-1] == 2:
-        p = np.c_[p, np.zeros(len(p))]
-    q = p * s + 1000 + seme * 17.3
-    i = np.floor(q).astype(np.int64)
-    f = q - i
-    f = f * f * (3 - 2 * f)
-    tot = 0
-    for k in range(8):
-        d = np.array([k & 1, k >> 1 & 1, k >> 2])
-        a = i + d
-        h = (a[:, 0] * 374761393 + a[:, 1] * 668265263 + a[:, 2] * 1274126177 + seme * 9176) & 0xFFFFFFFF
-        h = ((h ^ (h >> 13)) * 1274126177) & 0xFFFFFFFF
-        h = ((h ^ (h >> 16)) & 0xFFFF) / 32767.5 - 1
-        tot = tot + h * np.prod(np.where(d, f, 1 - f), 1)
-    return tot
-
-
-def frattale(p, s, seme=0, n=4):
-    return sum(rumore(p, s * 2.03 ** k, seme + k) / 2 ** k for k in range(n))
-
-
-def sfuma(t, a, b):
-    t = np.clip((np.asarray(t, float) - a) / (b - a), 0, 1)
-    return t * t * (3 - 2 * t)
 
 
 def mat(nome):
@@ -190,7 +162,11 @@ for gruppo, nomi in ROCCIA.items():
     via = np.minimum.reduce([distanza(p[:, [0, 2]], linea) - mezza for mezza, linea in STRADE.values()])
     libera = sfuma(via, 0.4, 4.0)  # sotto un percorso la roccia resta a reggerlo: solo blocchi, niente cenge
     pende = 0.09 * np.clip(p[:, 1] - 1.0, 0, 18) if gruppo in ("est", "nord") else 0  # una parete non sta mai a piombo
-    spinta, giu = st.spalla(p, n, piatta * (np.clip(fuori - 0.3 + (forma - 0.3 - pende) * libera, -0.7 - (indietro - 0.7) * libera, sporge) * lato)[:, None], rumore, larga)
+    quanto = np.clip(fuori - 0.3 + (forma - 0.3 - pende) * libera, -0.7 - (indietro - 0.7) * libera, sporge)
+    if gruppo == "veleria":  # dietro la cengia niente gradini bassi: accanto al varco sembrerebbero una strada
+        basso = 1 - sfuma(p[:, 1] - 1.4 * rumore(p * (1, 0, 1), 0.22, 77), 2.6, 5.4)
+        quanto = quanto * (1 - basso) + np.clip(0.05 + 0.4 * fuori, -0.25, 0.12) * basso
+    spinta, giu = st.spalla(p, n, piatta * (quanto * lato)[:, None], rumore, larga)
     giu *= sfuma(via, 0.3, 2.5)
     q = p + spinta
     q[:, 1] -= giu
