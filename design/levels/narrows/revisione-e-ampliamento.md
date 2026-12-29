@@ -50,7 +50,7 @@ Proposta del 29/12/2026, dopo la conferma del grigio. Prima ciò che sta sul per
 
 Per i passi 5-7 serve una sola tavola con più viste: brief e crediti si mostrano a Valerio prima di generare. Ogni passo si misura sul PC in ms e memoria video prima del successivo.
 
-**Animazioni:** le quattro mosse sono in coda nel lavoro su Wren, dopo colpo pesante, Wren fermo e i due salti. Ordine consigliato per la mappa: scavalco, scala a pioli (la più usata: torre, vedetta, cengia, cantina, relitto), appiglio, arrampicata. Fino ad allora valgono quelle del vecchio Wren.
+**Animazioni:** le quattro mosse sono in coda nel lavoro su Wren, dopo colpo pesante, Wren fermo e i due salti. Ordine consigliato per la mappa: scavalco, scala a pioli (la più usata: torre, vedetta, cengia, relitto), appiglio, arrampicata. Fino ad allora valgono quelle del vecchio Wren.
 
 ## Zone vuote
 
