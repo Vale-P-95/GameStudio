@@ -22,6 +22,7 @@ QUI = Path(__file__).resolve()
 sys.path.insert(0, str(QUI.parents[1]))
 import mare as M  # noqa: E402
 import relitto as R  # noqa: E402
+import revisione as V  # noqa: E402
 
 DATI = QUI.parents[4] / "src/levels/narrows_porto/data"
 BANCHINA, LOCANDA, FONDO = 3.5, 23.0, -9.5
@@ -420,6 +421,7 @@ def main():
     cava()
     relitto()
     confini()
+    V.costruisci(sys.modules[__name__])
     percorsi_tutti = {n: p for n, p in base["percorsi"].items()} | percorsi
     dati = dict(
         generato_da="tools/blender/narrows_porto/zone/zone.py", mare=base["mare"], pezzi=pezzi, percorsi=percorsi_tutti, luoghi=base["luoghi"] | luoghi,
@@ -432,7 +434,7 @@ def main():
         ],
         # sbarra e lato da cui si apre (x, z)
         cancelli=[dict(nome="Cancello dello scivolo", scatola=punto(40.0, 10.0, BANCHINA) + punto(40.25, 4.0, BANCHINA + 2.6), apre=[2.2, 0.0])] + nave[0],
-        scale_a_pioli=nave[1], strada_alta=nave[2], porta_della_cabina=nave[3], giro_del_relitto=nave[4], salita_dagli_scogli=nave[5], salita_al_tetto=nave[6],
+        scale_a_pioli=nave[1] + V.scale, pareti=V.pareti, prove=V.prove, strada_alta=nave[2], porta_della_cabina=nave[3], giro_del_relitto=nave[4], salita_dagli_scogli=nave[5], salita_al_tetto=nave[6],
     )
     (DATI / "zone_grigio.json").write_text(json.dumps(dati, ensure_ascii=False).replace('{"nome"', '\n{"nome"') + "\n")
     print(len(base["pezzi"]), "pezzi del porto,", len(pezzi), "in tutto")

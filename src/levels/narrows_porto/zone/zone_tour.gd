@@ -3,7 +3,8 @@
 ##
 ##   godot --path . res://src/levels/narrows_porto/zone/zone_tour.tscn -- [film=DIR] [part=all]
 ##     [light=narrows_noon] [views=FILE] [bench=FILE] [grey=1] [after=0]
-## part: all, quarry, cellar, reef; wreck goes round the ship alone.
+## part: all, quarry, cellar, reef; wreck goes round the ship alone. review shows every climb and
+## jump of zone/revisione.py, one after the other; ways=2,5 only those, by number from 0.
 ## film: writes a JPEG per frame (add --fixed-fps 30). bench:
 ## writes the times of the frames and the video memory. views: draws only the still views of the
 ## JSON file into film, {"name": {"eye": [x, y, z], "at": [x, y, z], "fov": 55, "light": "..."}}, or
@@ -87,6 +88,12 @@ const PARTS: Dictionary[String, Array] = {
 }
 ## The round of the wreck comes with its layout: door, hold, deck, bow, cabin, hatch.
 const WRECK := "wreck"
+const REVIEW := "review"
+## Where the ledge over the sea is broken: she jumps on her way to this corner.
+const PAST_THE_GAP := Vector2(2.9, -48)
+## Ticks between two presses of the jump button against a wall, and seconds shown after a way.
+const PRESS_EVERY := 9
+const REST := 0.7
 const REACHED := 0.45
 const REACHED_LEAP := 0.2
 const PAUSE := 0.25
@@ -108,6 +115,8 @@ var _gpu_times: PackedFloat32Array = []
 var _clock := 0.0
 var _goal := Vector2.INF
 var _after := Vector2.INF
+var _stop: Dictionary = {}
+var _ticks := 0
 
 
 func _ready() -> void:
@@ -133,6 +142,10 @@ func _ready() -> void:
 		await _draw_views()
 	else:
 		var part: String = _options.get("part", "all")
+		if part == REVIEW:
+			await _show_review()
+			get_tree().quit()
+			return
 		for title: String in PARTS if part == "all" else [part]:
 			if not await _go_round(title):
 				break
@@ -154,6 +167,9 @@ func _lighten() -> void:
 	var hard := RenderingServer.SHADOW_QUALITY_HARD
 	RenderingServer.directional_soft_shadow_filter_set_quality(hard)
 	_level.environment.ssao_enabled = false
+	_level.environment.volumetric_fog_enabled = false
+	_level.environment.glow_enabled = false
+	RenderingServer.directional_shadow_atlas_set_size(2048, true)
 	for warm_up: PipelineWarmup in _level.find_children("*", "PipelineWarmup", true, false):
 		warm_up.queue_free()
 
@@ -178,7 +194,9 @@ func _process(delta: float) -> void:
 
 ## Steers at the pace of the body: a jump belongs to one tick, however slow the film is.
 func _physics_process(_delta: float) -> void:
-	if _goal.is_finite():
+	if not _stop.is_empty():
+		_climb_to(_stop)
+	elif _goal.is_finite():
 		_steer(_goal, _after)
 
 
@@ -229,6 +247,82 @@ func _go_round(title: String) -> bool:
 	return true
 
 
+## The ways of the review with her real moves, each from its first stop.
+func _show_review() -> void:
+	var ways: Dictionary = _level.data["prove"]
+	var chosen: PackedStringArray = _options.get("ways", "").split(",", false)
+	for i in ways.size():
+		if not chosen.is_empty() and not chosen.has(str(i)):
+			continue
+		var stops: Array = ways.values()[i]
+		_stop = {}
+		_wren.input.move = Vector2.ZERO
+		_wren.global_position = NarrowsPorto.point_of(stops[0]["punto"]) + Vector3.UP * 0.05
+		_wren.velocity = Vector3.ZERO
+		_wren.traversal.forget_fall()
+		var second := NarrowsPorto.point_of(stops[1]["punto"])
+		_wren.camera_rig.yaw = _yaw_to(Vector2(second.x, second.z))
+		_wren.visual.rotation.y = _wren.camera_rig.yaw
+		_wren.camera_rig.pitch = PITCH
+		_wren.camera_rig.snap()
+		await _wait(SETTLE, false)
+		var first := _frame
+		for next in range(1, stops.size()):
+			_stop = stops[next]
+			var from := _clock
+			while not _has_reached(_stop):
+				if _clock - from > PATIENCE:
+					print("%s: ferma in %s" % [ways.keys()[i], _wren.global_position])
+					break
+				await get_tree().process_frame
+				_clock += get_process_delta_time()
+				_keep_frame()
+		_stop = {}
+		_wren.input.move = Vector2.ZERO
+		_wren.input.jump_pressed = false
+		await _wait(REST, true)
+		print("%d %s: fotogrammi %d-%d" % [i, ways.keys()[i], first, _frame - 1])
+
+
+func _wait(seconds: float, filmed: bool) -> void:
+	var from := _clock
+	while _clock - from < seconds:
+		await get_tree().process_frame
+		_clock += get_process_delta_time()
+		if filmed:
+			_keep_frame()
+
+
+func _has_reached(stop: Dictionary) -> bool:
+	var goal := NarrowsPorto.point_of(stop["punto"])
+	return (
+		_wren.is_on_floor()
+		and _wren.state == Player.State.MOVE
+		and _flat().distance_to(Vector2(goal.x, goal.z)) < REACHED
+	)
+
+
+## Walks to a stop: vaults and climbs start by themselves, ledges and gaps with the jump button.
+func _climb_to(stop: Dictionary) -> void:
+	var goal := NarrowsPorto.point_of(stop["punto"])
+	var way := Vector2(goal.x, goal.z) - _flat()
+	var rig := _wren.camera_rig
+	_ticks += 1
+	_wren.input.jump_pressed = false
+	if _wren.state == Player.State.CLIMB:
+		_wren.input.move = Vector2(0.0, -1.0)
+		return
+	var turn := 1.0 - exp(-CAMERA_TURN * get_physics_process_delta_time())
+	rig.yaw = lerp_angle(rig.yaw, _yaw_to(Vector2(goal.x, goal.z)), turn)
+	var tall := goal.y - _wren.global_position.y
+	rig.pitch = lerpf(rig.pitch, PITCH_DOWN if tall < -1.0 else PITCH, turn)
+	var aside := _yaw_to(Vector2(goal.x, goal.z)) - rig.yaw
+	_wren.input.move = Vector2(-sin(aside), -cos(aside))
+	if _wren.state == Player.State.MOVE:
+		var held := _wren.is_on_wall() and tall > 0.4 and _ticks % PRESS_EVERY == 0
+		_wren.input.jump_pressed = held or (stop["salta"] and _at_an_edge(way))
+
+
 ## Runs to `goal`, unless a platform is carrying her or is on its way.
 func _steer(goal: Vector2, after: Vector2) -> void:
 	var here := _flat()
@@ -254,7 +348,7 @@ func _steer(goal: Vector2, after: Vector2) -> void:
 	var climbs: bool = _options.get("part", "") == WRECK
 	var pace := minf(1.0, left) if climbs else 1.0
 	_wren.input.sprint = not rides and not climbs
-	_wren.input.jump_pressed = climbs and _at_an_edge(goal - here)
+	_wren.input.jump_pressed = (climbs or goal == PAST_THE_GAP) and _at_an_edge(goal - here)
 	_wren.input.move = Vector2.ZERO if rides else Vector2(-sin(aside), -cos(aside)) * pace
 
 

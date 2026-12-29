@@ -4,6 +4,20 @@ Proposta del 29/12/2026. **Valerio ha scelto il 29/12 di partire dalla revisione
 
 Misure prese dal modello grigio del 28/12 (`zone_grigio.json`, `porto_grigio.json`). Coordinate di gioco: x verso est, z verso sud, y in alto. Percorsi non provati camminando, millisecondi non misurati.
 
+## Stato del grigio (29/12/2026)
+
+Il passo 0 è costruito in grigio: `tools/blender/narrows_porto/zone/revisione.py`, chiamato da `zone.py`, scrive in `zone_grigio.json`. Il porto finito e `porto_grigio.json` non cambiano. Scena: `src/levels/narrows_porto/zone/narrows_zone.tscn`. In giallo le pareti che si scalano.
+
+Wren completa da sola gli 11 percorsi con salti e arrampicate (`test_every_climb_and_jump_of_the_review`), con le mosse che il gioco ha già. Dai tetti non si aggira il cancello dello scivolo (`test_the_roofs_do_not_lead_round_the_gate`). Per filmarli: `zone_tour.tscn -- film=CARTELLA part=review grey=1`.
+
+Cambi rispetto alla pianta approvata, nati costruendo:
+- **Torre:** la base è larga solo mezzo metro intorno al muro, quindi i pioli partono da un ripiano nuovo accanto alla porta.
+- **Cengia:** masso e varco sono sul percorso obbligato per la cantina. Chi cade in acqua torna sull'ultimo punto asciutto.
+- **Tetto della rimessa:** ci si sale, ma sopra il cancello c'è un limite invisibile. Nel modello finito servirà una parete vera.
+- **Barca sotto la gru:** ha la stiva aperta, con il fondo a 0,5 m, per ricevere la cesta.
+
+Restano fuori: interno della veleria, portone (con le saline), scala accanto al montacarichi, reazione dei sacchi ai colpi.
+
 ## Zone vuote
 
 | N. | Zona | Misura | Proposta | Peso stimato |

@@ -46,6 +46,8 @@ func _ready() -> void:
 		gates.append(gate)
 	for spec: Dictionary in data["scale_a_pioli"]:
 		_stand_ladder(spec)
+	for spec: Dictionary in data["pareti"]:
+		_mark_wall(spec)
 	for lamp: Array in data["lumi"]:
 		_hang_lantern(point_of(lamp))
 	if not with_player:
@@ -102,6 +104,29 @@ func _hang_lantern(at: Vector3) -> void:
 	lantern.omni_range = LANTERN_REACH
 	lantern.omni_attenuation = 1.2
 	add_child(lantern)
+
+
+## A stretch of wall with holds, in a body of its own: only there she climbs.
+func _mark_wall(spec: Dictionary) -> void:
+	var bounds := _bounds_of(spec)
+	var wall := StaticBody3D.new()
+	wall.name = spec["nome"]
+	wall.position = bounds.get_center()
+	wall.collision_layer = WORLD_LAYER
+	wall.collision_mask = 0
+	wall.add_to_group(TraversalProbe.CLIMBABLE_GROUP)
+	var box := BoxShape3D.new()
+	box.size = bounds.size
+	var shape := CollisionShape3D.new()
+	shape.shape = box
+	wall.add_child(shape)
+	var drawn_box := BoxMesh.new()
+	drawn_box.size = bounds.size
+	drawn_box.material = _surface("appiglio")
+	var drawn := MeshInstance3D.new()
+	drawn.mesh = drawn_box
+	wall.add_child(drawn)
+	add_child(wall)
 
 
 ## A ladder to climb; one that hangs from a hatch comes down when that is opened.

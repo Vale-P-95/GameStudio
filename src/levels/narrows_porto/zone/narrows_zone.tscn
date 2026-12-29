@@ -7,6 +7,18 @@
 [node name="NarrowsZone" instance=ExtResource("1_harbour")]
 script = ExtResource("2_zone")
 ride_view = ExtResource("3_ride")
+tints = Dictionary[String, Color]({
+"aiuola": Color(0.3, 0.38, 0.2, 1),
+"appiglio": Color(0.9, 0.62, 0.16, 1),
+"legno": Color(0.42, 0.32, 0.22, 1),
+"muro": Color(0.6, 0.58, 0.54, 1),
+"piano": Color(0.46, 0.45, 0.43, 1),
+"roccia": Color(0.33, 0.33, 0.34, 1),
+"sabbia": Color(0.62, 0.54, 0.4, 1),
+"tetto": Color(0.24, 0.28, 0.34, 1),
+"vela": Color(0.72, 0.58, 0.36, 1),
+"wren": Color(0.7, 0.4, 0.12, 1)
+})
 
 [node name="Sea" parent="." index="13"]
 map_path = "res://src/levels/narrows_porto/data/zone_mare.bin"
