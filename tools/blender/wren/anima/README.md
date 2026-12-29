@@ -18,6 +18,7 @@ Servono Blender 5.3 come modulo Python (`bpy`), `numpy` e, per i filmati, `WREN_
 | `arrampicata.py` | ciclo di salita sulla parete dalle pose approvate: `python3 arrampicata.py schede/arrampicata.json rig.blend uscita.blend` |
 | `appiglio.py` | da appeso al bordo a in piedi e in cammino: `python3 appiglio.py schede/appiglio.json rig.blend uscita.blend`. Accanto a `rig.blend` serve la camminata nominata nella scheda; scrive anche `uscita_moto.json` |
 | `al_gioco.py` | porta scavalco, arrampicata e appiglio sul Wren che è oggi nel gioco: `python3 al_gioco.py <cartella mosse> char_wren_blade_combat.glb char_wren_moves.glb char_wren_moves.json` |
+| `al_gioco_nuovo.py` | raccoglie le 17 mosse approvate in un file solo per il Wren definitivo: `python3 al_gioco_nuovo.py <cartella animazioni> <rig_giacca.blend> wren_mosse.glb wren_mosse.json` |
 | `scavalco.py` | scavalco animato, da corsa a corsa: `python3 scavalco.py schede/scavalco.json rig.blend uscita.blend 0.9` (altezza della cima in metri). Accanto a `rig.blend` serve la corsa; scrive anche `uscita_moto.json` |
 | `appoggia_giacca.py` | orlo della giacca posato sulla schiena a busto piegato: `python3 appoggia_giacca.py mossa.blend uscita.blend` (già dentro `scavalco.py`) |
 | `appoggia_cintura.py` | borsa e linguette sopra la coscia che si alza: `python3 appoggia_cintura.py mossa.blend uscita.blend [ciclo]` |

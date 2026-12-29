@@ -246,6 +246,19 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Nel gioco:** la clip resta sul posto; `<uscita>_moto.json` dà i metri in avanti e in alto e la distanza dal muro.
 - **Confronto:** [le sei pose](../../production/qa/evidence/wren-definitivo/appiglio-pose.jpg)
 
+### Wren definitivo montato nel gioco
+- **Che cosa fa:** mostra il Wren realistico, con la sola spada nuova e solo le mosse fatte per lui, al posto del corpo vecchio.
+- **Stato:** spenta. Pronta e provata in Godot; si accende con `[game] wren/realistic=true` in `project.godot`; `false` riporta il Wren vecchio (richiesta di Valerio, 29/12).
+- **Dove sta:** [real_wren.gd](../../src/gameplay/player/real_wren.gd), clip e spada in `assets/art/3d/characters/wren/definitivo/`, script [al_gioco_nuovo.py](../../tools/blender/wren/anima/al_gioco_nuovo.py). PR 953.
+- **Costo:** millisecondi e memoria video non misurati nel gioco. Spada e fodero aggiungono 6 texture 4K BC7, circa 128 MB calcolati; le texture del Wren vecchio restano caricate.
+- **Fonte:** nostra, sulle mosse approvate da Valerio.
+- **Come funziona:** `Player` decide velocità, stati e tempi; `RealWren` sceglie la clip e il secondo da mostrare. Camminata e corsa avanzano con i metri percorsi, i salti con la velocità verticale, i colpi con il tempo dell'attacco. Il corpo vecchio è nascosto e fermo, non tolto.
+- **Le 17 clip:** fermo, tre gesti da fermo, camminata, corsa, salto, salto lungo, discesa, capriola, colpo leggero e pesante, tre scavalchi, arrampicata, appiglio.
+- **Spada:** in mano dal primo colpo fino a 3 secondi di calma, con la punta abbassata di 38 gradi quando non colpisce; poi nel fodero, appeso ai due pendagli della cintura con la punta indietro.
+- **Comandi spenti:** parata, arco, fionda, cambio arma, attrezzi, abilità, colpo caricato, passaggio, scivolata, frenata.
+- **Limiti:** ferita, morte e scala a pioli usano mosse adattate; la spada compare in mano senza estrazione; il fodero è rigido e può toccare muretti e gambe. Con OpenGL i capelli sono bianchi, perché il loro shader chiede Forward+.
+- **Controllo:** `tests/unit/player/test_real_wren.gd`. Con il Wren nuovo passano danni, sequenze di colpi, pareti e scale; cadono solo le prove dei comandi spenti. [Fotogrammi in Godot](../../production/qa/evidence/wren-definitivo/wren-realistico-nel-gioco.jpg)
+
 ### Mosse nuove nel gioco di oggi
 - **Che cosa fa:** Porta scavalco, arrampicata e risalita sul bordo nel gioco, prima che ci sia il nuovo Wren.
 - **Stato:** in prova. Montate il 29/12; aspettano il parere di Valerio con il gioco in mano.

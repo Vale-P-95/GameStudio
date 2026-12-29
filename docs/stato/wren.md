@@ -1,15 +1,16 @@
 # Wren: modello, animazioni, armi
 
-> **Dal 27/12/2026 Wren si rifà da capo** (D-071, D-072, D-076): uomo di 20 anni, un solo vestito e una sola spada. Il modello descritto qui sotto è quello ancora nel gioco.
+> **Dal 27/12/2026 Wren si rifà da capo** (D-071, D-072, D-076): uomo di 20 anni, un solo vestito e una sola spada. Il modello descritto qui sotto è quello vecchio, che resta nel gioco finché il nuovo è spento.
 > - **Fatto (PR 890, non nel gioco):** modello completo in Blender con scheletro da 98 ossa, approvato da Valerio il 28/12; altezza 1,80 m (D-080); materiali dei vestiti (PR 901) montati.
 > - **Fatto, non ancora nel gioco:** volto e corpo definitivi per Godot, approvati da Valerio il 28/12, in [`assets/art/3d/characters/wren/definitivo/`](../../assets/art/3d/characters/wren/definitivo/LEGGIMI.md): materiali, tre versioni per la distanza, ombra leggera per le lanterne. Gli occhi non si toccano più.
-> - **Misurato sul PC il 29/12:** alla distanza di gioco il Wren definitivo pesa come quello di oggi; in primo piano costa 4,5 ms in QHD. **Da fare:** montarlo nel gioco.
+> - **Misurato sul PC il 29/12:** alla distanza di gioco il Wren definitivo pesa come quello di oggi; in primo piano costa 4,5 ms in QHD.
 > - **Animazioni (D-081, D-091), giudicate in Godot il 29/12:** approvate camminata, corsa corretta, salto, capriola, colpo pesante rifatto (come base), salto lungo, discesa dall'alto e Wren fermo. Colpo leggero tenuto per ora; mani approvate per il momento. Collo e ombra dei capelli sul viso risolti. Lavoro nella PR 890.
 > - **Scavalco dei muretti animato (29/12, PR 890):** pose approvate da Valerio, movimento da corsa a corsa per 0,35, 0,9 e 1,2 m, approvato da Valerio il 29/12. [Scheda](../tecniche/animazioni.md#scavalco-dei-muretti), [fotogrammi](../../production/qa/evidence/wren-definitivo/scavalco-animazione.jpg). Corretti anche [ginocchio e risvolto dello stivale](../tecniche/wren.md#ginocchio-e-risvolto-dello-stivale) nel modello definitivo.
 > - **Arrampicata e appiglio (29/12, PR 953):** arrampicata approvata da Valerio; l'appiglio per ora va bene, dopo venerdì va reso più faticoso. [Schede](../tecniche/animazioni.md#arrampicata-su-parete).
-> - **Nel gioco dal 29/12:** scavalco, arrampicata e risalita sul bordo, [sul Wren di oggi](../tecniche/animazioni.md#mosse-nuove-nel-gioco-di-oggi). Il Wren definitivo non è ancora montato.
-> - **Prossimo passo:** montare il Wren definitivo; appiglio più faticoso; spostamento di lato e appeso a una mano; scala a pioli (torre e vedetta hanno gradini di pietra, D-089). Ogni animazione parte da video veri dello stesso movimento (D-094).
-> - **Da fare nel gioco:** montare il modello con tutte le mosse; gesti da fermo; spinta propria per il salto lungo (3,2 m/s invece di 5).
+> - **Nel gioco dal 29/12:** scavalco, arrampicata e risalita sul bordo, [sul Wren di oggi](../tecniche/animazioni.md#mosse-nuove-nel-gioco-di-oggi).
+> - **Wren definitivo montato (29/12, PR 953), spento per impostazione:** `[game] wren/realistic=true` lo accende, con la sola spada nuova e le 17 mosse approvate. [Come funziona e cosa è spento](../tecniche/animazioni.md#wren-definitivo-montato-nel-gioco). Da misurare sul PC.
+> - **Prossimo passo:** parere di Valerio dopo aver giocato; appiglio più faticoso; estrarre e riporre la spada, ferita, morte; spostamento di lato e appeso a una mano; scala a pioli (torre e vedetta hanno gradini di pietra, D-089). Ogni animazione parte da video veri dello stesso movimento (D-094).
+> - **Da fare nel gioco:** spinta propria per il salto lungo (3,2 m/s invece di 5).
 
 Stato al 29/12/2026. Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 

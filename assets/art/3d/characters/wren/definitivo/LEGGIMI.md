@@ -3,6 +3,9 @@
 Volto e corpo approvati da Valerio il 28/12/2026, con le tre correzioni chieste (polsini, bordo del colletto, ciocche dietro l'orecchio).
 
 - `wren_intero.glb`: corpo intero, 102 ossa con nomi e posa di riposo identici a `corpo/definitivo/wren_intero.glb`; 52 espressioni; ogni pezzo in tre versioni (`nome`, `nome_l1`, `nome_l2`). Triangoli 302 mila, 133 mila, 28 mila.
+- `wren_mosse.glb`, `wren_mosse.json`, `fermo_volto.json`: le 17 mosse per il gioco, i loro tempi e il battito delle palpebre (da `tools/blender/wren/anima/al_gioco_nuovo.py`).
+- `spada/`: spada e fodero.
+- Nel gioco li usa `src/gameplay/player/real_wren.gd`; si accende con `[game] wren/realistic=true` in `project.godot`.
 - `shader/`, `texture/`: materiali e mappe. `LICENSE-HumanShaders` va tenuto insieme a `wren_pelle_viva.gdshader`.
 - `wren_materiali.gd`: veste il modello e lo tiene al passo.
 
