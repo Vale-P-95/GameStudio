@@ -98,6 +98,132 @@ msgstr "Lair"
 msgid "UI.MAP.KIND_BRIDGE"
 msgstr "Bridge"
 
+msgid "UI.CHART.TITLE"
+msgstr "The Narrows Harbour"
+
+msgid "UI.CHART.ABOUT"
+msgstr "Choose a place, or click anywhere on the chart."
+
+msgid "UI.CHART.PLACES"
+msgstr "Places"
+
+msgid "UI.CHART.NOTES"
+msgstr "My notes"
+
+msgid "UI.CHART.GO"
+msgstr "Set as destination"
+
+msgid "UI.CHART.CLEAR"
+msgstr "Clear destination"
+
+msgid "UI.CHART.PIN"
+msgstr "Pin a note here"
+
+msgid "UI.CHART.EDIT"
+msgstr "Edit note"
+
+msgid "UI.CHART.REMOVE"
+msgstr "Remove note"
+
+msgid "UI.CHART.WRITE"
+msgstr "Write a note..."
+
+msgid "UI.CHART.SAVE"
+msgstr "Save"
+
+msgid "UI.CHART.CANCEL"
+msgstr "Cancel"
+
+msgid "UI.CHART.NOTE"
+msgstr "Note"
+
+msgid "UI.CHART.POINT"
+msgstr "Marked spot"
+
+msgid "UI.CHART.SIGN_STAR"
+msgstr "Of interest"
+
+msgid "UI.CHART.SIGN_DANGER"
+msgstr "Danger"
+
+msgid "UI.CHART.SIGN_CHEST"
+msgstr "Something to fetch"
+
+msgid "UI.CHART.SIGN_HERB"
+msgstr "Herbs"
+
+msgid "UI.CHART.HINT"
+msgstr "[{key}] Map"
+
+msgid "UI.CHART.REACHED"
+msgstr "You have arrived: {place}"
+
+msgid "UI.CHART.KEYS"
+msgstr "Drag or WASD: move   Wheel: zoom\nRight click: go there   {key}: close"
+
+msgid "UI.CHART.KEYS_PAD"
+msgstr "Right stick: move   Triggers: zoom\nX / Square: choose   B / Circle: close"
+
+msgid "UI.CHART.BEACH"
+msgstr "Beach"
+
+msgid "UI.CHART.QUAY"
+msgstr "Quay"
+
+msgid "UI.CHART.FISH_HALL"
+msgstr "Fish Hall"
+
+msgid "UI.CHART.BOATHOUSE"
+msgstr "Boathouse"
+
+msgid "UI.CHART.TOWER"
+msgstr "Light Tower"
+
+msgid "UI.CHART.NETS"
+msgstr "Net Terrace"
+
+msgid "UI.CHART.HOUSES"
+msgstr "Fishers' Houses"
+
+msgid "UI.CHART.SAIL_LOFT"
+msgstr "Sail Loft"
+
+msgid "UI.CHART.ROPE_YARD"
+msgstr "Rope Yard"
+
+msgid "UI.CHART.GARDENS"
+msgstr "Gardens"
+
+msgid "UI.CHART.INN"
+msgstr "Inn"
+
+msgid "UI.CHART.ROPE_BRIDGE"
+msgstr "Rope Bridge"
+
+msgid "UI.CHART.LOOKOUT"
+msgstr "Lookout"
+
+msgid "UI.CHART.DESCENT"
+msgstr "Way Down to the Reef"
+
+msgid "UI.CHART.LEDGE"
+msgstr "Sea Ledge"
+
+msgid "UI.CHART.CELLAR"
+msgstr "Sea Cellar, under the Inn"
+
+msgid "UI.CHART.QUARRY"
+msgstr "Slate Quarry"
+
+msgid "UI.CHART.PINEWOOD"
+msgstr "Pinewood"
+
+msgid "UI.CHART.WRECK"
+msgstr "Wreck"
+
+msgid "UI.CHART.RAFT"
+msgstr "Raft"
+
 msgid "UI.BESTIARY.AUDIO"
 msgstr "Sound"
 
@@ -844,6 +970,9 @@ msgstr "Passage"
 
 msgid "UI.CONTROLS.BESTIARY"
 msgstr "Book"
+
+msgid "UI.CONTROLS.MAP"
+msgstr "Map"
 
 msgid "UI.BESTIARY.CONTROLS"
 msgstr "Controls"

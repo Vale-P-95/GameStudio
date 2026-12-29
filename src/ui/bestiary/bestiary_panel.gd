@@ -82,7 +82,10 @@ func _ready() -> void:
 ## The book key is read before the GUI: Tab would otherwise only move the
 ## focus between the book's buttons and never close it.
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("bestiary") and not is_instance_valid(_child):
+	# In a land without a chart of its own the map is the one in the book.
+	var asked := event.is_action_pressed("bestiary")
+	asked = asked or (event is InputEventKey and event.is_action_pressed("map"))
+	if asked and not is_instance_valid(_child):
 		# Dialogue, bench or options hold the game: the book waits.
 		if not is_open() and get_tree().paused:
 			return

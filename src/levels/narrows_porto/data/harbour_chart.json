@@ -1,0 +1,26 @@
+{
+	"picture": "res://assets/ui/map/harbour_chart.webp",
+	"rect": [-62.0, -72.0, 160.0, 90.0],
+	"places": [
+		{"spot": "Spiaggia", "name": "UI.CHART.BEACH", "main": true},
+		{"spot": "Banchina", "name": "UI.CHART.QUAY", "at": [20.0, 3.5, -5.0], "main": true},
+		{"spot": "Loggia del pesce", "name": "UI.CHART.FISH_HALL", "main": true},
+		{"spot": "Rimessa delle barche", "name": "UI.CHART.BOATHOUSE", "main": true},
+		{"spot": "Torre", "name": "UI.CHART.TOWER", "main": true},
+		{"spot": "Terrazza delle reti", "name": "UI.CHART.NETS", "main": false},
+		{"spot": "Casa", "name": "UI.CHART.HOUSES", "main": true},
+		{"spot": "Veleria", "name": "UI.CHART.SAIL_LOFT", "main": true},
+		{"name": "UI.CHART.ROPE_YARD", "at": [18.0, 17.0, -43.5], "main": false},
+		{"name": "UI.CHART.GARDENS", "at": [38.0, 19.0, -33.0], "main": true},
+		{"spot": "Locanda", "name": "UI.CHART.INN", "main": true},
+		{"spot": "Ponte di corda", "name": "UI.CHART.ROPE_BRIDGE", "main": false},
+		{"spot": "Vedetta", "name": "UI.CHART.LOOKOUT", "main": true},
+		{"spot": "Testa della discesa", "name": "UI.CHART.DESCENT", "main": false},
+		{"spot": "Cengia", "name": "UI.CHART.LEDGE", "main": false},
+		{"spot": "Cantina del mare", "name": "UI.CHART.CELLAR", "main": false},
+		{"spot": "Fondo della cava", "name": "UI.CHART.QUARRY", "main": true},
+		{"spot": "Pineta", "name": "UI.CHART.PINEWOOD", "main": true},
+		{"spot": "Relitto", "name": "UI.CHART.WRECK", "main": true},
+		{"spot": "Zattera, spiaggia", "name": "UI.CHART.RAFT", "main": false}
+	]
+}

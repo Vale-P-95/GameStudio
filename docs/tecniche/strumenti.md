@@ -276,3 +276,15 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** inventata.
 - **Come funziona:** Oggetti sospesi cercati nella scena (scatole che non arrivano a terra né a un appoggio).
 - **Esito:** Quasi tutti falsi allarmi: sfondi, ghiaccio sull'acqua, cose appese a muri più grandi di 25 m.
+
+### Mappa dipinta sulla pianta vera
+- **Che cosa fa:** Trasforma la geometria del gioco in una mappa dipinta e controlla che ogni luogo cada nel punto giusto.
+- **Stato:** nel porto di prova.
+- **Dove sta:** `tools/mappa_porto/pianta.py`, `src/ui/map/chart_screen.gd`, `src/levels/narrows_porto/data/harbour_chart.json`.
+- **Costo:** 11 MB di memoria video stimati (4K BC7 con mipmap), caricati alla prima apertura; a mappa chiusa resta solo il segnale della destinazione.
+- **Fonte:** inventata.
+- **Esito in breve:** una sola tavola da 3,25 crediti, già allineata.
+- **Problema:** un disegno generato da un testo non rispetta le misure, e i segni cadrebbero fuori posto.
+- **Come funziona:** la pianta vista dall'alto esce dalla stessa geometria del livello, con ombre e contorni; il modello la ridipinge senza spostare nulla; lo stesso script rimette i contorni veri sopra il risultato.
+- **Come si usa:** `python3 tools/mappa_porto/pianta.py guida.png`, poi `... controllo.png DISEGNO`. Un'altra terra: un suo file come `harbour_chart.json` e `ChartScreen.set_up()`.
+- **Limiti:** un piano solo: i luoghi sotto terra si distinguono dal nome. La mappa non sa se una via è chiusa.

@@ -98,6 +98,132 @@ msgstr "Tana"
 msgid "UI.MAP.KIND_BRIDGE"
 msgstr "Ponte"
 
+msgid "UI.CHART.TITLE"
+msgstr "Il porto di The Narrows"
+
+msgid "UI.CHART.ABOUT"
+msgstr "Scegli un luogo, o fai clic in un punto qualsiasi della mappa."
+
+msgid "UI.CHART.PLACES"
+msgstr "Luoghi"
+
+msgid "UI.CHART.NOTES"
+msgstr "Le mie note"
+
+msgid "UI.CHART.GO"
+msgstr "Imposta come destinazione"
+
+msgid "UI.CHART.CLEAR"
+msgstr "Togli la destinazione"
+
+msgid "UI.CHART.PIN"
+msgstr "Metti una nota qui"
+
+msgid "UI.CHART.EDIT"
+msgstr "Modifica la nota"
+
+msgid "UI.CHART.REMOVE"
+msgstr "Togli la nota"
+
+msgid "UI.CHART.WRITE"
+msgstr "Scrivi una nota..."
+
+msgid "UI.CHART.SAVE"
+msgstr "Salva"
+
+msgid "UI.CHART.CANCEL"
+msgstr "Annulla"
+
+msgid "UI.CHART.NOTE"
+msgstr "Nota"
+
+msgid "UI.CHART.POINT"
+msgstr "Punto segnato"
+
+msgid "UI.CHART.SIGN_STAR"
+msgstr "Interessante"
+
+msgid "UI.CHART.SIGN_DANGER"
+msgstr "Pericolo"
+
+msgid "UI.CHART.SIGN_CHEST"
+msgstr "Qualcosa da prendere"
+
+msgid "UI.CHART.SIGN_HERB"
+msgstr "Erbe"
+
+msgid "UI.CHART.HINT"
+msgstr "[{key}] Mappa"
+
+msgid "UI.CHART.REACHED"
+msgstr "Sei arrivata: {place}"
+
+msgid "UI.CHART.KEYS"
+msgstr "Trascina o WASD: sposta   Rotella: zoom\nClic destro: vai lì   {key}: chiudi"
+
+msgid "UI.CHART.KEYS_PAD"
+msgstr "Levetta destra: sposta   Grilletti: zoom\nX / Quadrato: scegli   B / Cerchio: chiudi"
+
+msgid "UI.CHART.BEACH"
+msgstr "Spiaggia"
+
+msgid "UI.CHART.QUAY"
+msgstr "Banchina"
+
+msgid "UI.CHART.FISH_HALL"
+msgstr "Loggia del pesce"
+
+msgid "UI.CHART.BOATHOUSE"
+msgstr "Rimessa delle barche"
+
+msgid "UI.CHART.TOWER"
+msgstr "Torre della luce"
+
+msgid "UI.CHART.NETS"
+msgstr "Terrazza delle reti"
+
+msgid "UI.CHART.HOUSES"
+msgstr "Case dei pescatori"
+
+msgid "UI.CHART.SAIL_LOFT"
+msgstr "Veleria"
+
+msgid "UI.CHART.ROPE_YARD"
+msgstr "Corderia"
+
+msgid "UI.CHART.GARDENS"
+msgstr "Orti"
+
+msgid "UI.CHART.INN"
+msgstr "Locanda"
+
+msgid "UI.CHART.ROPE_BRIDGE"
+msgstr "Ponte di corda"
+
+msgid "UI.CHART.LOOKOUT"
+msgstr "Vedetta"
+
+msgid "UI.CHART.DESCENT"
+msgstr "Discesa agli scogli"
+
+msgid "UI.CHART.LEDGE"
+msgstr "Cengia"
+
+msgid "UI.CHART.CELLAR"
+msgstr "Cantina del mare, sotto la locanda"
+
+msgid "UI.CHART.QUARRY"
+msgstr "Cava di ardesia"
+
+msgid "UI.CHART.PINEWOOD"
+msgstr "Pineta"
+
+msgid "UI.CHART.WRECK"
+msgstr "Relitto"
+
+msgid "UI.CHART.RAFT"
+msgstr "Zattera"
+
 msgid "UI.BESTIARY.AUDIO"
 msgstr "Audio"
 
@@ -844,6 +970,9 @@ msgstr "Passaggio"
 
 msgid "UI.CONTROLS.BESTIARY"
 msgstr "Libro"
+
+msgid "UI.CONTROLS.MAP"
+msgstr "Mappa"
 
 msgid "UI.BESTIARY.CONTROLS"
 msgstr "Comandi"

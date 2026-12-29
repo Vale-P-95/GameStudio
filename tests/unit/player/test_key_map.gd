@@ -25,8 +25,9 @@ func test_jump_is_space_and_dodge_is_alt() -> void:
 	assert_array(_keys(&"dodge")).is_equal([KEY_ALT])
 
 
-func test_book_opens_with_tab_first_and_m_as_alternative() -> void:
-	assert_array(_keys(&"bestiary")).is_equal([KEY_TAB, KEY_M])
+func test_book_opens_with_tab_and_the_map_with_m() -> void:
+	assert_array(_keys(&"bestiary")).is_equal([KEY_TAB])
+	assert_array(_keys(&"map")).is_equal([KEY_M])
 	assert_str(HintData.key_label(&"bestiary")).is_equal(OS.get_keycode_string(KEY_TAB))
 
 
