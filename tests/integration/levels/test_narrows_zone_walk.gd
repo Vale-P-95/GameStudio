@@ -446,18 +446,27 @@ func test_every_climb_and_jump_of_the_review() -> void:
 
 ## The finished ledge: it stands for pieces the plan still has, wears its materials, and the walls
 ## of the harbour open where its stairs and its rope ladder arrive.
-func test_the_finished_ledge_takes_its_place() -> void:
+func test_the_finished_pieces_take_their_place() -> void:
 	var names := {}
 	for piece: Dictionary in _level.data["pezzi"]:
 		names[piece["nome"]] = true
 	for ladder: Dictionary in _level.data["scale_a_pioli"]:
 		names[ladder.get("nome", "")] = true
-	var ledge: FinishedCorner = _level.get_node("Cengia")
-	for title in ledge.replaces:
-		assert_bool(names.has(title)).override_failure_message(title).is_true()
-	for drawn: MeshInstance3D in ledge.find_children("*", "MeshInstance3D", true, false):
-		if not drawn.name.begins_with(FinishedCorner.SHADOW):
-			assert_object(drawn.get_surface_override_material(0)).is_not_null()
+	for path: NodePath in [^"Cengia", ^"ScaleAlte", ^"Protezioni"]:
+		var corner: FinishedCorner = _level.get_node(path)
+		for title in corner.replaces:
+			assert_bool(names.has(title)).override_failure_message(title).is_true()
+		for title: String in corner.far_from:
+			(
+				assert_object(corner.find_child(title, true, false))
+				. override_failure_message(title)
+				. is_not_null()
+			)
+		for drawn: MeshInstance3D in corner.find_children("*", "MeshInstance3D", true, false):
+			if not drawn.name.begins_with(FinishedCorner.SHADOW):
+				assert_object(drawn.get_surface_override_material(0)).is_not_null()
+	for hedge: String in ["CengiaPiante", "ProtezioniPiante"]:
+		assert_object(_level.get_node_or_null(hedge)).override_failure_message(hedge).is_not_null()
 	var shore: FinishedCorner = _level.get_node("Riva")
 	assert_array(shore.leaves).is_not_empty()
 	for title in shore.leaves:

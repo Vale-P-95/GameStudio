@@ -42,11 +42,13 @@ Proposta del 29/12/2026, dopo la conferma del grigio. Prima ciò che sta sul per
 | --- | --- | --- | --- |
 | 1 | Torre nuova con scala a giro, ripiano e galleria: **fatta il 29/12**, da misurare sul PC | tavola 1, c'è; scala a giro, calce e mensole sono aggiunte | nessuna, si sale a piedi |
 | 2 | Cengia: masso, varco, scala di corda, anelli d'ormeggio, muro e pavimento della terrazza: **fatta il 29/12**, da misurare sul PC | tavole 7 e 8, per roccia e attrezzi | Scavalco, scala, arrampicata |
-| 3 | Reti, graticci e muri al posto delle otto barriere dei tetti; parapetti mancanti; sbarre alle porte chiuse | tavola 2-5 | |
+| 3 | Reti, graticci e muri al posto delle otto barriere dei tetti; parapetti mancanti; sbarre alle porte chiuse; scale alte in pietra: **fatte il 29/12**, da misurare sul PC | tavola 2-5 | |
 | 4 | Barca sotto la gru e barca a remi sulle guide | tavola 7 | **Finite il 29/12** |
 | 5 | Orti, rastrelliere, parete dell'altopiano | manca | Appiglio, arrampicata |
 | 6 | Corderia con i sacchi, scala accanto al montacarichi | manca | Scala a pioli |
 | 7 | Capanna della vedetta | manca | Scala a pioli |
+
+**Aggiunte al grigio il 29/12**, perché ogni cosa abbia un uso: vasca degli orti sotto la gronda della strada, mucchio d'alghe per concime, tettoia sulla ruota della corderia. Nei modelli finiti il prato dell'altopiano va spianato attorno alle aiuole: oggi le copre.
 
 Per i passi 5-7 serve una sola tavola con più viste: brief e crediti si mostrano a Valerio prima di generare. Ogni passo si misura sul PC in ms e memoria video prima del successivo.
 

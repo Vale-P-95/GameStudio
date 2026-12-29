@@ -61,6 +61,10 @@ def altopiano(z):
         z.scatola("muretto dell'orto", x0, x1, y - 0.22, y + 0.22, q, q + 0.8, "muro")
         for k in range(2):
             z.scatola("aiuola", x0 + 0.4, x1 - 0.4, y + 1.5 + 1.5 * k, y + 2.4 + 1.5 * k, q, q + 0.16, "aiuola")
+    # l'acqua degli orti: la pioggia della strada esce da una gronda di pietra nel muro e si raccoglie qui
+    z.scatola("vasca degli orti", 44.6, 46.8, 51.3, 52.46, q, q + 0.62, "muro")
+    z.scatola("gronda della vasca", 45.55, 45.85, 51.95, 52.46, q + 1.75, q + 1.9, "muro")
+    z.scatola("mucchio d'alghe", 46.3, 47.7, 37.1, 38.2, q, q + 0.5, "aiuola")  # il concime, portato su dalla spiaggia
     for x in (33.0, 38.2, 43.4):  # controvento, lungo il ciglio di ponente della strada
         for y in (44.6, 47.2):
             for k in (0.0, 3.6):
@@ -86,6 +90,10 @@ def corderia(z):
         z.scatola("cavalletto della corderia", x, x + 0.14, 46.8, 47.8, q, q + 0.86, "legno")
     z.cilindro("fune in lavoro", (7.2, 47.3, q + 0.95), (21.6, 47.3, q + 0.9), 0.05, 0.05, "legno", 6)
     z.scatola("slitta della corderia", 21.6, 22.9, 46.6, 48.0, q, q + 1.05, "legno")
+    # la ruota e la canapa stanno all'asciutto: una falda contro il muro della locanda
+    for x in (5.7, 8.5):
+        z.scatola("tettoia della corderia", x, x + 0.16, 45.7, 45.86, q, q + 2.55, "legno")
+    z.solido("tettoia della corderia", [(x, y, h + d) for x in (5.5, 8.86) for y, h in ((45.45, q + 2.5), (49.0, q + 3.4)) for d in (0, 0.14)], "tetto")
     for x in (12.0, 16.6):
         z.scatola("palco dei sacchi", x, x + 0.16, 43.3, 43.46, q, q + 2.7, "legno")
     z.scatola("palco dei sacchi", 11.8, 16.96, 43.3, 43.46, q + 2.7, q + 2.86, "legno")
@@ -113,7 +121,8 @@ def vedetta(z):
 
 def niente_tetti(z):
     """11: in questo scenario sui tetti non si cammina. Fermano lei e non la telecamera; nel modello finito
-    al loro posto ci vuole qualcosa che si vede (rete stesa, graticcio, muro piu' alto)."""
+    al loro posto c'e' qualcosa che si vede (`protezioni.py`, `scale_alte.py`): reti, graticci, muro piu' alto."""
+    z.scatola("muro scala a valle", 26.6, 27.0, 27.8, 30.16, 14.7, 16.4, "muro")  # oltre la gronda della casa 3
     for nome, x0, x1, y0, y1, z0, z1 in (
             ("davanti alla veleria", 5, 27, 33.05, 33.35, VELERIA, VELERIA + 5.5),
             ("scala delle case", 26.65, 26.95, 23, 36.7, TERRAZZA, VELERIA + 5.5),
