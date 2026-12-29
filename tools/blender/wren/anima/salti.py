@@ -19,11 +19,11 @@ from scipy.interpolate import PchipInterpolator
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../corpo"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import cammina as C  # noqa: E402
-import chiavi as K  # noqa: E402
-import tocca_corpo  # noqa: E402
-from colpo_chiavi import curva, giri  # noqa: E402
-from mani import cornice, giro_su_osso, ruota_su, verso  # noqa: E402
+import cammina as C
+import chiavi as K
+import tocca_corpo
+from colpo_chiavi import curva, giri
+from mani import cornice, giro_su_osso, ruota_su, verso
 
 TRONCO = ["DEF-hips", "DEF-spine.001", "DEF-spine.002", "DEF-spine.003", "DEF-neck", "DEF-head"]
 BRACCIO = ["DEF-shoulder", "DEF-upper_arm", "DEF-forearm", "DEF-hand"]
@@ -90,7 +90,7 @@ def gamba(P, q, pianta, r_piede, r_punta, guarda, forma, distesa=0.995):
     a, b = (np.linalg.norm(P.coda[f"DEF-{o}.{q}"] - P.testa[f"DEF-{o}.{q}"]) for o in ("thigh", "shin"))
     anca = P.posto(f"DEF-thigh.{q}")
     g, cav, tesa = C.due_ossa(anca, cav, a, b, guarda, distesa)
-    asse = np.cross(verso(g - anca), guarda)
+    asse = np.cross(verso(cav - anca), guarda)  # dal piano anca-caviglia: con la coscia il lato si ribalta oltre `guarda`
     t0, h0 = (P.coda[f"DEF-{o}.{q}"] - P.testa[f"DEF-{o}.{q}"] for o in ("thigh", "shin"))
     lat = np.cross(t0, np.array([0.05 * K.LATO[q], -1, 0]))
     P.metti(f"DEF-thigh.{q}", cornice(g - anca, asse) @ cornice(t0, lat).T)
@@ -173,17 +173,20 @@ def anima(P, scheda, stati, tempi, forma, via=None):
         for nome in TRONCO:
             P.metti(nome, rot[nome][k])
         for q in "LR":
-            m = gamba(P, q, punto["pianta " + q][k], rot[f"DEF-foot.{q}"][k], rot[f"DEF-toe.{q}"][k],
-                      verso(punto["ginocchio " + q][k]), forma)
+            m = gamba(P, q, punto["pianta " + q][k], rot[f"DEF-foot.{q}"][k], rot[f"DEF-toe.{q}"][k], verso(punto["ginocchio " + q][k]), forma)
             mis.setdefault("ginocchio " + q, []).append(m[1])
             mis.setdefault("allungo " + q, []).append(m[0])
             w = C.da_vettore(via[q][k]) if via else np.eye(3)
             for o in BRACCIO:
                 P.metti(f"{o}.{q}", rot[f"{o}.{q}"][k] if o == "DEF-shoulder" else w @ rot[f"{o}.{q}"][k])
         pose.append((dict(P.d), dict(P.p), P.scosta.copy()))
-    c = {"n": n, "ciclo": False, "chiude_dita": curva(tempi, [[x.get("dita", 0.3)] for x in scheda["chiavi"]], t, 2.0)[:, 0],
-         "vivo": {q: [[4 * math.sin(6.28 * (x / 1.6 + 0.13 * j + (q == "R") * 0.43)) for j in range(5)] for x in t] for q in "LR"},
-         "lembi": curva(tempi, [[x.get("lembi", 1.0)] for x in scheda["chiavi"]], t, 2.0)[:, 0]}
+    c = {
+        "n": n,
+        "ciclo": False,
+        "chiude_dita": curva(tempi, [[x.get("dita", 0.3)] for x in scheda["chiavi"]], t, 2.0)[:, 0],
+        "vivo": {q: [[4 * math.sin(6.28 * (x / 1.6 + 0.13 * j + (q == "R") * 0.43)) for j in range(5)] for x in t] for q in "LR"},
+        "lembi": curva(tempi, [[x.get("lembi", 1.0)] for x in scheda["chiavi"]], t, 2.0)[:, 0],
+    }
     return c, pose, mis
 
 

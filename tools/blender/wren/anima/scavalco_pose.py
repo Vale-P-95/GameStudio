@@ -14,11 +14,12 @@ import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../corpo"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import appoggia_cintura  # noqa: E402
-import cammina as C  # noqa: E402
-import chiavi as K  # noqa: E402
-import salti as S  # noqa: E402
-from mani import cornice, giro_su_osso, ruota_su, verso  # noqa: E402
+import angoli_gambe as A
+import appoggia_cintura
+import cammina as C
+import chiavi as K
+import salti as S
+from mani import cornice, giro_su_osso, ruota_su, verso
 
 SPESSORE = 0.037  # dal piano della pietra all'osso del polso
 STESA = (-18.0, -36.0, -50.0, -60.0, -12.0)  # dita distese contro la pietra
@@ -48,6 +49,20 @@ def braccio_poggiato(P, q, punto, petto, giro, inclina, gomito, spalla):
     return {"braccio teso": round(tesa, 2), "polso piega": round(piega), "polso gira": round(giro_polso), "manca mm": round(1000 * float(np.linalg.norm(arriva - polso)))}
 
 
+def gamba_angoli(P, q, angoli):
+    """Gamba decisa dalle giunture: anca avanti, in fuori, giro; ginocchio; caviglia (+ punta giu'); dita. Vedi angoli_gambe.py."""
+    s = K.LATO[q]
+    avanti, fuori, giro, ginocchio, caviglia, dita = angoli
+    ossa = P.ob.data.bones
+    t, h = (A.terna(ossa[f"DEF-{n}.{q}"]) for n in ("thigh", "shin"))
+    coscia = P.d["DEF-hips"] @ C.giro("X", -avanti) @ C.giro("Y", -s * fuori) @ C.giro("Z", s * giro) @ t.T
+    stinco = coscia @ t @ C.giro("X", ginocchio) @ h.T
+    piede = stinco @ h @ C.giro("X", caviglia) @ h.T
+    for nome, rot in (("thigh", coscia), ("shin", stinco), ("foot", piede), ("toe", piede @ C.giro("X", -dita))):
+        P.metti(f"DEF-{nome}.{q}", rot)
+    return {"ginocchio": ginocchio}
+
+
 def posa(P, x, forma):
     m = {}
     petto = K.metti_tronco(P, x, np.zeros(3))
@@ -56,6 +71,9 @@ def posa(P, x, forma):
             m["mano " + q] = braccio_poggiato(P, q, *x["poggia_" + q][:1], petto, *x["poggia_" + q][1:])
         else:
             S.braccio(P, q, x["braccio_" + q], petto, x.get("polso", 0.1))
+        if "gamba_" + q in x:
+            m["gamba " + q] = gamba_angoli(P, q, x["gamba_" + q])
+            continue
         px, py, pz, punta_giu, giro = x["piede_" + q][:5]
         rz = C.giro("Z", giro) @ C.giro("Y", x.get("rotola_" + q, 0.0))
         r = rz @ C.giro("X", punta_giu)
