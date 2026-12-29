@@ -1,9 +1,9 @@
 [
  {
   "nome": "interventi",
-  "titolo": "Pini, ombre di giorno e torre, QHD, anche in movimento",
+  "titolo": "Pini, ombre di giorno, schiuma e torre, QHD, anche in movimento",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "270c66cf6",
+  "commit": "df67fc41c",
   "comando": [
    "{godot}",
    "--path",
@@ -29,7 +29,7 @@
   "nome": "porto-ora",
   "titolo": "Porto di oggi, QHD",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "270c66cf6",
+  "commit": "df67fc41c",
   "comando": [
    "{godot}",
    "--path",
@@ -56,7 +56,7 @@
   "nome": "porto-ora-fhd",
   "titolo": "Porto di oggi, Full HD",
   "ramo": "claude/project-thread-d940m1",
-  "commit": "270c66cf6",
+  "commit": "df67fc41c",
   "comando": [
    "{godot}",
    "--path",
