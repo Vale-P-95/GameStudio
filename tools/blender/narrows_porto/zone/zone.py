@@ -125,9 +125,9 @@ def scala(nome, x, y, z, ux, uy, largo, alzate, alto, base, m="roccia"):
     return x + ux * lungo, y + uy * lungo, z + alto
 
 
-def parapetto(x0, x1, y0, y1, z):
-    scatola("parapetto", x0, x1, y0, y1, z, z + 1.0, "muro")
-    scatola("ferma al parapetto", x0, x1, y0, y1, z + 1.0, z + FERMA, None)
+def parapetto(x0, x1, y0, y1, z, alto=1.0):
+    scatola("parapetto", x0, x1, y0, y1, z, z + alto, "muro")
+    scatola("ferma al parapetto", x0, x1, y0, y1, z + alto, z + FERMA, None)
 
 
 def percorso(nome, quota, punti, arrivo):

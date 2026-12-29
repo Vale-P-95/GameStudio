@@ -10,6 +10,10 @@ const REACHED := 0.35
 const STUCK_TICKS := 90
 const HEIGHT_SLACK := 0.4
 const TRIP_TICKS := 1500
+## The longest blow of the blade (data in src/resources/weapons/moves) and how far she stands.
+const BLADE_REACH := 2.1
+const SACK_GAP := 1.3
+const YARD_FLOOR := 17.0
 
 
 class Walk:
@@ -442,6 +446,63 @@ func test_every_climb_and_jump_of_the_review() -> void:
 		climb.wren.free()
 	assert_int(tries.size()).is_greater(9)
 	assert_str("\n".join(faults)).is_empty()
+
+
+## The yard behind the sail loft is where she learns to strike: in front of each sack, from both
+## sides, her sword and her spin touch nothing else, the camera keeps its distance and a roll back
+## goes all the way.
+func test_the_sacks_leave_room_for_sword_roll_and_camera() -> void:
+	var sacks: Array[Vector3] = []
+	for piece: Dictionary in _level.data["pezzi"]:
+		if piece["nome"] == "sacco da colpire":
+			sacks.append(_middle_of(piece["vertici"]))
+	assert_int(sacks.size()).is_equal(2)
+	for sack in sacks:
+		for side: float in [-1.0, 1.0]:
+			var title := "sacco %s, lato %+.0f" % [sack, side]
+			var wren := _wren_at(Vector3(sack.x + side * SACK_GAP, YARD_FLOOR, sack.z))
+			var way := Vector3(-side, 0.0, 0.0)
+			wren.camera_rig.yaw = MovementMath.yaw_of(way)
+			await PhysicsTicks.run(self, 60)
+			var touched := ", ".join(_touched_by_a_spin(wren))
+			assert_str(touched).override_failure_message(title + " tocca " + touched).is_empty()
+			var room: float = wren.camera_rig._arm.length
+			assert_float(room).override_failure_message(title + ", telecamera").is_greater(4.5)
+			var from := wren.global_position
+			wren.input.move = Vector2(0.0, 1.0)
+			wren.input.dodge_pressed = true
+			await get_tree().physics_frame
+			wren.input.dodge_pressed = false
+			await PhysicsTicks.run(self, 40)
+			var rolled := wren.global_position.distance_to(from)
+			assert_float(rolled).override_failure_message(title + ", capriola").is_greater(3.6)
+			wren.free()
+
+
+func _middle_of(corners: Array) -> Vector3:
+	var sum := Vector3.ZERO
+	for i in range(0, corners.size(), 3):
+		sum += Vector3(corners[i], corners[i + 1], corners[i + 2])
+	return sum / (corners.size() / 3.0)
+
+
+## What stands within reach of the longest blow, all round her, sacks and floor aside.
+func _touched_by_a_spin(wren: Player) -> PackedStringArray:
+	var ball := CylinderShape3D.new()
+	ball.radius = BLADE_REACH
+	ball.height = 1.2
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = ball
+	query.transform.origin = wren.global_position + Vector3.UP
+	query.exclude = [wren.get_rid()]
+	var names: PackedStringArray = []
+	for hit in wren.get_world_3d().direct_space_state.intersect_shape(query, 32):
+		var body: CollisionObject3D = hit["collider"]
+		var shape := body.shape_owner_get_owner(body.shape_find_owner(hit["shape"]))
+		var title := str((shape as Node).name)
+		if not title.begins_with("sacco") and not title.begins_with("corda del sacco"):
+			names.append(title)
+	return names
 
 
 ## The finished ledge: it stands for pieces the plan still has, wears its materials, and the walls
