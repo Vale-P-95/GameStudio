@@ -162,7 +162,7 @@ def torre(z):
     z.parapetto(-0.7, -0.45, 0.35, 3.2, SPERONE)
     z.parapetto(-3.65, -3.4, 0.35, 1.3, SPERONE)
     c, s = (-4.5, 4.0), math.sqrt(0.5)
-    _scala(z, "Pioli della torre", (c[0] + 2.75 * s, c[1] - 2.75 * s, SPERONE), (c[0] + 2.2 * s, c[1] - 2.2 * s, BALCONE), (s, -s), (c[0] + 1.25 * s, c[1] - 1.25 * s, BALCONE))
+    _scala(z, "Pioli della torre", (c[0] + 2.75 * s, c[1] - 2.75 * s, SPERONE), (c[0] + 2.75 * s, c[1] - 2.75 * s, BALCONE), (s, -s), (c[0] + 1.25 * s, c[1] - 1.25 * s, BALCONE))
     for i in range(8):  # balaustra fra le colonne, aperta solo dove arrivano i pioli
         if i == 7:
             continue
@@ -170,7 +170,8 @@ def torre(z):
         punti = [(c[0] + 2.2 * math.cos(t) * r, c[1] + 2.2 * math.sin(t) * r) for t in (a, b) for r in (0.94, 1.0)]
         z.solido("balaustra della torre", [(x, y, q) for x, y in punti for q in (BALCONE, BALCONE + 1.0)], "muro")
         z.solido("ferma al parapetto", [(x, y, q) for x, y in punti for q in (BALCONE + 1.0, BALCONE + 1.3)], None)
-    _prova(z, "In cima alla torre", (0.6, 4, 4.3), (-1.25, 4, 5.4), (-1.2, 2.3, SPERONE), (c[0] + 1.25 * s, c[1] - 1.25 * s, BALCONE))
+    _prova(z, "In cima alla torre", (0.6, 4, 4.3), (-1.25, 4, 5.4), (-1.2, 2.3, SPERONE), (c[0] + 1.25 * s, c[1] - 1.25 * s, BALCONE),
+           (c[0] + 1.3 * s, c[1] + 1.3 * s, BALCONE))
     z.luogo("Piede dei pioli", -1.2, 1.8, SPERONE, -1, 0.3)
 
 
