@@ -18,12 +18,6 @@ const SHEAVE := "GruPuleggia"
 const LOAD := "GruCarico"
 const CRANK := "GruManovella"
 const PAWL := "GruNottolino"
-const CLACK := "res://audio/sfx/sfx_work_crank_%02d.wav"
-const ROPE_MATERIAL := "res://assets/art/environments/narrows_porto/corda.tres"
-const ROPE_RADIUS := 0.019
-## Metres of rope for one repeat of its texture.
-const ROPE_REPEAT := 0.12
-const ROPE_TINT := Color(0.6, 0.44, 0.25)
 ## Half the distance between her hands on the handle (m).
 const HANDS_APART := 0.085
 ## How far the pawl climbs on a tooth, and how far it is held off to lower the load (rad).
@@ -35,6 +29,13 @@ const BODY := 0.37
 const POLE_BAR := 0.42
 ## Radius of the basket, and how far the quay reaches from the pivot toward the sea (m).
 const BASKET := 0.52
+## Its roof: the middle, the half sides, and the height of the eaves and of the ridge (m).
+const ROOF_AT := Vector2(-0.225, 0.0)
+const ROOF_HALF := Vector2(1.4, 2.15)
+const ROOF_EAVES := 4.95
+const ROOF_RIDGE := 6.3
+## The rain is told of a new place of the roof each time it has turned this much (rad).
+const ROOF_STEP := 0.02
 
 @export_group("Pivots")
 ## Middle of the wheel, and of the sheave at the tip, from the pivot of the house (m).
@@ -43,6 +44,8 @@ const BASKET := 0.52
 ## Radii: where the rope lies on the axle and on the sheave (m).
 @export var drum := 0.189
 @export var groove := 0.169
+## Where the rope is fixed to the axle: along it from the middle of the wheel (m), and angle (rad).
+@export var tail := Vector2(0.655, 0.0)
 ## From the end of the rope to the bottom of the basket (m).
 @export var load_height := 1.6
 ## The shaft of the crank where it goes through its post, and the pivot of the pawl (m).
@@ -93,11 +96,14 @@ const BASKET := 0.52
 @export var look_aside := 36.0
 @export var look_time := 0.8
 
-## Angle of the house (rad) and of the wheel (rad, positive winding up).
+## Angle of the house (rad).
 var turn := 0.0
-var wound := 0.0
 ## Rope between sheave and hook (m).
 var payout := 0.0
+## Angle of the wheel (rad, positive winding up): the rope says it.
+var wound: float:
+	get:
+		return (rope_out - payout) / drum
 ## Nobody to move it when null: found by itself in a level with a player.
 var walker: Player
 
@@ -105,12 +111,11 @@ var _house: AnimatableBody3D
 var _wheels: Array[Node3D] = []
 var _sheaves: Array[Node3D] = []
 var _hung: AnimatableBody3D
-var _fall: MeshInstance3D
-var _lead: MeshInstance3D
+var _rope: CraneRope
+var _sounds: CraneSounds
 var _cranks: Array[Node3D] = []
 var _pawls: Array[Node3D] = []
 var _station: Station
-var _clack: AudioStreamPlayer3D
 ## Speed of the crank (rad/s, positive lifting).
 var _crank_speed := 0.0
 var _tooth := 0
@@ -125,6 +130,8 @@ var _came_from := Vector3.ZERO
 var _came_facing := 0.0
 var _was_held := true
 var _was_down := false
+## The angle at which the rain last heard of the roof.
+var _roof_told := INF
 
 
 func _ready() -> void:
@@ -151,8 +158,9 @@ func _ready() -> void:
 		_pawls.append(_take(prefix + PAWL, _house, pawl_at))
 		_take(prefix + LOAD, _hung, Vector3.ZERO)
 	_make_solid()
-	_make_ropes()
+	_make_rope()
 	_make_station()
+	_make_sounds()
 	_place(0.0)
 
 
@@ -176,12 +184,12 @@ func _wind(angle: float) -> float:
 	var before := payout
 	payout = clampf(payout - angle * drum, shortest, longest(turn))
 	var done := (before - payout) / drum
-	wound += done
 	for sheave_drawn in _sheaves:
 		sheave_drawn.rotate_x(-(before - payout) / groove)
 	var down := payout >= longest(turn) - 0.005
 	if down and not _was_down:
 		landed.emit(is_over_quay(turn))
+		_sounds.landed(is_over_quay(turn))
 	_was_down = down
 	return done
 
@@ -245,7 +253,9 @@ func _work(delta: float) -> void:
 	_crank_speed = move_toward(_crank_speed, wanted, crank_speed * TAU / crank_time * delta)
 	if _crank_speed != 0.0:
 		var asked_turn := _crank_speed * delta / gear
-		if absf(_wind(asked_turn)) < absf(asked_turn) * 0.5:
+		var done := _wind(asked_turn)
+		_sounds.worked(done * gear, drum, gear)
+		if absf(done) < absf(asked_turn) * 0.5:
 			_crank_speed = 0.0
 	_click()
 	if _is_worked:
@@ -291,9 +301,7 @@ func _click() -> void:
 		pawl.rotation.x = -lifted
 	var tooth := floori(along)
 	if tooth != _tooth and _crank_speed > 0.0:
-		_clack.stream = load(CLACK % (posmod(tooth, 3) + 1))
-		_clack.pitch_scale = 1.0 + 0.06 * sin(tooth * 2.4)
-		_clack.play()
+		_sounds.clack(tooth)
 	_tooth = tooth
 
 
@@ -315,6 +323,7 @@ func _push(delta: float) -> void:
 	_turn_speed = move_toward(_turn_speed, wanted, push_speed / absf(pole_to.z) / push_time * delta)
 	var goal := clampf(turn + _turn_speed * delta, 0.0, deg_to_rad(turn_most))
 	if goal != turn and may_turn(turn, goal, _bottom()):
+		_sounds.turned(goal - turn)
 		turn = goal
 	else:
 		_turn_speed = 0.0
@@ -369,10 +378,22 @@ func _place(delta: float) -> void:
 	var down := Vector3(_swing.x, -payout, _swing.y).normalized()
 	var upright := Basis(Quaternion(Vector3.DOWN, down))
 	_hung.transform = Transform3D(upright * Basis(Vector3.UP, turn), tip + down * payout)
-	_fall.transform = Transform3D(upright, tip + down * payout * 0.5)
-	(_fall.mesh as CylinderMesh).height = payout
-	_run(_fall, payout, -payout)
-	_run(_lead, (_lead.mesh as CylinderMesh).height, -payout)
+	_rope.show_at(payout)
+	_rope.hang(_house.transform.affine_inverse() * tip, _house.basis.inverse() * down, payout)
+	_shelter()
+
+
+## Tells the rain where the roof is now.
+func _shelter() -> void:
+	if absf(turn - _roof_told) < ROOF_STEP:
+		return
+	var rain := get_node_or_null("../Rain") as HarbourRain
+	if rain == null or rain.heights == null:
+		return
+	_roof_told = turn
+	var middle := Transform3D(Basis(Vector3.UP, turn), position)
+	middle = middle.translated_local(Vector3(ROOF_AT.x, 0.0, ROOF_AT.y))
+	rain.move_roof(self, middle, ROOF_HALF, Vector2(ROOF_EAVES, ROOF_RIDGE))
 
 
 ## The load is a pendulum: the boom takes it along, and it comes to rest by itself.
@@ -393,44 +414,21 @@ func _sway(tip: Vector3, delta: float) -> void:
 	_swing = (_swing + _swing_speed * delta).limit_length(payout * 0.3)
 
 
-## Moves the strands of the rope along it with what goes in and out.
-func _run(rope: MeshInstance3D, length: float, by: float) -> void:
-	var worn := rope.material_override as StandardMaterial3D
-	# The side of a cylinder takes only the upper half of the texture.
-	worn.uv1_scale = Vector3(1.0, 2.0 * length / ROPE_REPEAT, 1.0)
-	worn.uv1_offset.y = fposmod(by / ROPE_REPEAT, 1.0)
+func _make_rope() -> void:
+	_rope = CraneRope.new()
+	_rope.name = "Rope"
+	_house.add_child(_rope)
+	var ropes := Vector3(rope_out, longest(0.0), shortest)
+	var seen: float = far_from.get(WHEEL, 0.0)
+	_rope.set_up(axle, sheave, Vector2(drum, groove), tail, ropes, seen)
 
 
-func _make_ropes() -> void:
-	var from := Vector3(sheave.x, axle.y, axle.z)
-	var to := sheave
-	var along := (to - from).normalized()
-	var over := Vector3(0.0, along.z, -along.y)
-	# It leaves the axle from below: so the crank lifts when it is pushed over the top.
-	from -= over * drum
-	to += over * groove
-	_lead = _rope(from.distance_to(to))
-	_house.add_child(_lead)
-	_lead.transform = Transform3D(Basis(Quaternion(Vector3.DOWN, along)), (from + to) * 0.5)
-	_fall = _rope(payout)
-	add_child(_fall)
-
-
-func _rope(length: float) -> MeshInstance3D:
-	var strand := CylinderMesh.new()
-	strand.top_radius = ROPE_RADIUS
-	strand.bottom_radius = ROPE_RADIUS
-	strand.height = length
-	strand.radial_segments = 8
-	strand.rings = 1
-	strand.cap_top = false
-	strand.cap_bottom = false
-	var rope := MeshInstance3D.new()
-	rope.mesh = strand
-	var worn: StandardMaterial3D = load(ROPE_MATERIAL).duplicate()
-	worn.albedo_color = ROPE_TINT
-	rope.material_override = worn
-	return rope
+func _make_sounds() -> void:
+	_sounds = CraneSounds.new()
+	_sounds.name = "Sounds"
+	_house.add_child(_sounds)
+	_sounds.set_up(pawl_at, axle, sheave)
+	_sounds.follow_load(_hung, load_height)
 
 
 ## Hangs the mesh called `title` on `holder`.
@@ -448,12 +446,6 @@ func _make_station() -> void:
 	_station.position = _working_spot() + Vector3.UP * 0.9
 	_station.used.connect(func(_who: Node3D) -> void: take_crank())
 	_house.add_child(_station)
-	_clack = AudioStreamPlayer3D.new()
-	_clack.position = pawl_at
-	_clack.unit_size = 4.0
-	_clack.max_distance = 40.0
-	_clack.volume_db = -9.0
-	_house.add_child(_clack)
 
 
 ## What stops her: the posts, the sills, the pole and the side of the wheel, where nobody can go.
@@ -463,7 +455,7 @@ func _make_solid() -> void:
 		for z: float in [-1.5, 1.5]:
 			_box(_house, Vector3(0.3, 4.6, 0.3), Vector3(x, 2.7, z))
 	_box(_house, Vector3(0.26, 2.1, 0.26), Vector3(0.75, 1.5, 0.0))
-	_box(_house, Vector3(0.48, 4.8, 0.26), Vector3(0.35, 2.6, 1.92))
+	_box(_house, Vector3(0.58, 4.8, 0.26), Vector3(0.35, 2.6, 1.92))
 	# Between the posts there is the wheel and its gear: nobody goes in.
 	_box(_house, Vector3(1.95, 2.0, 2.8), Vector3(-0.225, 1.4, 0.0))
 	var pole := pole_to - pole_from

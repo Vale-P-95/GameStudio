@@ -42,7 +42,7 @@ func test_every_surface_of_the_corners_has_its_material() -> void:
 			if mesh.name.begins_with(FinishedCorner.SHADOW):
 				continue
 			# Ropes and flames are made in code, and dressed there.
-			if mesh.mesh is PrimitiveMesh:
+			if mesh.mesh is PrimitiveMesh or mesh.material_override != null:
 				assert_object(mesh.get_active_material(0)).is_not_null()
 				continue
 			for i in mesh.mesh.get_surface_count():
