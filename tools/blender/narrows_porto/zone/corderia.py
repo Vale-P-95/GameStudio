@@ -458,7 +458,7 @@ def canapa(c):
         r = np.interp(T, [0, 0.03, 0.10, 0.20, 0.34, 0.62, 0.86, 1.0], [0.016, 0.034, 0.038, 0.030, 0.052, 0.070, 0.056, 0.012]) * grossa  # una coda: stretta alla legatura, sfatta in fondo
         r = r * (1 + (0.10 + 0.12 * T) * np.cos(A * 6 + T * 2.2 + x) + 0.07 * np.cos(A * 14 - T * 3) + 0.05 * T * np.cos(A * 23 + 1))
         p = np.stack([x + np.cos(A) * r * 1.15 + 0.022 * np.sin(T * 5 + x) * T, y - 0.03 + np.sin(A) * r * 0.8, z + 0.075 - T * lungo * (1 + 0.05 * T * np.cos(A * 5))], -1)
-        tinta = np.array([1.30, 1.08, 0.74]) * (0.86 + 0.20 * np.cos(A * 6 + T * 2.2 + x) * (0.4 + T))[..., None]
+        tinta = np.array([1.12, 0.86, 0.55]) * (0.86 + 0.20 * np.cos(A * 6 + T * 2.2 + x) * (0.4 + T))[..., None]
         griglia(c, "quercia_argento", p[:-1, ::-1], np.stack([A * 0.05 + x, T * lungo], -1)[:, ::-1], tinta[:-1, ::-1], True)
         giri(c, (x + 0.012 * math.sin(1.44), y - 0.03, z + 0.075 - 0.20 * lungo), (0, 0, 1), 0.031 * grossa, 0.006, 5, CENERE)
         if not orti.LONTANO:
@@ -472,10 +472,10 @@ def canapa(c):
     trave(c, (x, 45.80, z), (x, yy - 0.10, z + 0.05), 0.030, 0.030, FRESCO * 0.7, spacchi=0)
     for i in range(5):
         a = np.linspace(0, 2 * math.pi, 12 if orti.LONTANO else 34)
-        gx, gz = c.a_caso(0.135, 0.155), c.a_caso(0.25, 0.30)
-        corda(c, np.stack([x + np.sin(a) * gx, yy + 0.005 - i * 0.021 + 0.012 * np.cos(a), z + 0.035 - gz + np.cos(a) * gz], 1), 0.013, ORO * 0.93, 3, 4)
+        gx, gz = 0.143 + (0.013, -0.014, 0.015, -0.012, 0.004)[i], c.a_caso(0.255, 0.285)
+        corda(c, np.stack([x + np.sin(a) * gx, yy - 0.010 - i * 0.014 + 0.012 * np.cos(a), z + 0.035 - gz + np.cos(a) * gz], 1), 0.013, ORO * 0.93, 3, 4)
     for lato in (-1, 1):  # legata ai due fianchi, che non si sciolga
-        giri(c, (x + lato * 0.145, yy - 0.037, z - 0.24), (0, 0, 1), 0.050, 0.008, 3, CENERE)
+        giri(c, (x + lato * 0.145, yy - 0.037, z - 0.24), (0, 0, 1), 0.031, 0.007, 4, CENERE)
 
 
 # ---------------------------------------------------------------- terreno

@@ -150,10 +150,10 @@ def calce(c, lato):
     if lato == "sud":  # vista da dentro, a destra c'e' ponente
         posa, buchi = verso("nord", xb, ya, 0), [(xb - PORTA[1], xb - PORTA[0], Q - 0.1, ALTA)]
     elif lato == "nord":  # al piede, dove l'umido sale, la calce e' caduta e si vedono i sassi
-        posa, buchi = verso("sud", xa, yb, 0), [(0.55, 1.30, Q - 0.1, Q + 0.44)]
+        posa, buchi = verso("sud", xa, yb, 0), [(0.50, 0.72, Q - 0.1, Q + 0.14), (0.62, 1.20, Q - 0.1, Q + 0.27), (0.74, 1.02, Q - 0.1, Q + 0.46)]
         muratura(c, 1.5, 0.95, verso("sud", xa + 0.18, yb + 0.020, Q - 0.05), sporge=0.012, sporco=0.45)
     elif lato == "ovest":
-        posa, lungo, buchi = verso("est", ya, xa, 0), yb - ya, [(FINESTRA[0] - ya, FINESTRA[1] - ya, DAVANZALE, ARCHITRAVE)]
+        posa, lungo, buchi = verso("est", ya, xa, 0), yb - ya, [(FINESTRA[0] - ya, FINESTRA[1] - ya, DAVANZALE - 0.05, ARCHITRAVE)]
     else:
         posa, lungo = verso("ovest", yb, xb, 0), yb - ya
     parete_calce(c, 0, lungo, Q - 0.02, SOFFITTO, posa, buchi, passo=0.24 if orti.LONTANO else 0.07, tono=lambda p: fumo(posa(p)))
@@ -381,10 +381,10 @@ def arredo(c):
 
 
 def carbone(c, dove, s, cenere=False):
-    sasso(c, dove, (s * 1.35, s, s * 0.8), c.a_caso(0, 6.28), c.a_caso(-0.4, 0.4), "pietra" if cenere else "legno", 1.0, 0.25)
-    m = "pietra" if cenere else "legno"
+    sasso(c, dove, (s * 1.35, s, s * 0.8), c.a_caso(0, 6.28), c.a_caso(-0.4, 0.4), "pietra", 1.0, 0.25)
+    m = "pietra"
     p, f, uv, col, l = c.parti[m][-1]
-    c.parti[m][-1] = (p, f, uv, np.zeros_like(p) + ((0.62, 0.60, 0.58) if cenere else (0.060, 0.050, 0.045)), l)
+    c.parti[m][-1] = (p, f, uv, np.zeros_like(p) + ((0.62, 0.60, 0.58) if cenere else (0.075, 0.064, 0.058)), l)
 
 
 # ---------------------------------------------------------------- il corno
