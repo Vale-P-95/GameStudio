@@ -16,6 +16,8 @@ from mathutils.bvhtree import BVHTree
 PEZZI = {"DEF-borsa": ("w_borsa", -1), "DEF-pendente_1": ("w_pendente_1", 1), "DEF-pendente_2": ("w_pendente_2", 1)}
 SOPRA = 0.003  # quanto un pezzo morbido puo' affondare nella stoffa
 PENA = 2000.0  # gradi per metro: un millimetro che affonda vale due gradi di giro, cosi' non si ribalta per un'inezia
+SCOSTA = [(x, y) for x in (0, 0.01, 0.02, 0.03) for y in (0, 0.015)]  # metri, in fuori e indietro lungo la cintura: a coscia molto alta la linguetta parte da dentro la stoffa, girarla non basta
+COSTA = 400.0  # gradi per metro di quello spostamento
 AVANTI, FUORI = np.arange(0, 91, 6.0), np.arange(0, 49, 6.0)
 PENDENTE = 78.0  # da accovacciato la linguetta si sdraia sulla coscia; oltre starebbe dritta in aria
 
@@ -26,10 +28,14 @@ def punti_rigidi(ob, nome_maglia, osso):
     if o is None:
         return None
     g = o.vertex_groups[osso].index
-    p = [o.matrix_world @ v.co for v in o.data.vertices if any(w.group == g and w.weight > 0.9 for w in v.groups)]
+    p = [o.matrix_world @ v.co for v in o.data.vertices if any(w.group == g and w.weight > 0.6 for w in v.groups)]
     inv = (ob.matrix_world @ ob.data.bones[osso].matrix_local).inverted()
-    p = np.array([inv @ x for x in p])
-    return p[:: max(1, len(p) // 70)]
+    p = np.array(p)
+    if len(p) and "pendente" in osso:  # del passante conta solo la faccia fuori: quella dentro sta contro la cintura
+        su, largo = p[:, 2] > (ob.matrix_world @ ob.data.bones[osso].head_local).z, np.hypot(p[:, 0], p[:, 1])
+        p = p[~su | (largo > np.median(largo[su]) if su.any() else ~su)]
+    p = np.array([inv @ Vector(x) for x in p])
+    return p[:: max(1, len(p) // 100)]
 
 
 def braghe():
@@ -60,19 +66,19 @@ def appoggia(ob, n, ciclo=False, ferme=False):
     sc = bpy.context.scene
     dati = {b: (punti_rigidi(ob, m, b), s) for b, (m, s) in PEZZI.items() if b in ob.pose.bones}
     dati = {b: x for b, x in dati.items() if x[0] is not None and len(x[0])}
-    serve = {b: np.zeros((n, 2)) for b in dati}
+    serve = {b: np.zeros((n, 4)) for b in dati}
     veste = braghe()
     facce = np.array([(f.vertices[0], f.vertices[k], f.vertices[k + 1]) for f in veste.data.polygons for k in range(1, len(f.vertices) - 1)])
-    prima = {b: 0.0 for b in dati}
+    prima, resta = {b: 0.0 for b in dati}, {b: 0.0 for b in dati}
     base = {b: [] for b in dati}
 
-    def gira(b, m0, a, f, s):
-        """Giro attorno alla cima del pezzo, negli assi del bacino: a in avanti e in alto, f in fuori."""
+    def gira(b, m0, a, f, d, s):
+        """Giro attorno alla cima del pezzo, negli assi del bacino: a in avanti e in alto, f in fuori, d lo scosta dal fianco."""
         h = (ob.matrix_world @ ob.pose.bones["DEF-hips"].matrix).to_3x3() @ ob.data.bones["DEF-hips"].matrix_local.to_3x3().inverted()
         r = Quaternion((0, 1, 0), np.radians(-s * f)).to_matrix() @ Quaternion((1, 0, 0), np.radians(-a)).to_matrix()
         r = h @ r @ h.inverted()
         t = m0.translation
-        return Matrix.Translation(t) @ r.to_4x4() @ Matrix.Translation(-t) @ m0
+        return Matrix.Translation(t + h @ Vector((s * d[0], d[1], 0))) @ r.to_4x4() @ Matrix.Translation(-t) @ m0
 
     for k in range(n):
         sc.frame_set(k)
@@ -88,40 +94,41 @@ def appoggia(ob, n, ciclo=False, ferme=False):
             m0 = ob.matrix_world @ ob.pose.bones[b].matrix
             base[b].append(ob.pose.bones[b].rotation_quaternion.copy())
 
-            def quanto(a, f, b=b, p=p, s=s, m0=m0, v=v, albero=albero):
-                g = np.array(gira(b, m0, a, f, s))
+            def quanto(a, f, d=(0, 0), b=b, p=p, s=s, m0=m0, v=v, albero=albero):
+                g = np.array(gira(b, m0, a, f, d, s))
                 return affonda(v, facce, albero, p @ g[:3, :3].T + g[:3, 3])
 
             d0 = quanto(0, 0)
             prima[b] = max(prima[b], d0)
             if d0 <= SOPRA:
                 continue
-            prove = sorted((a + 1.5 * f, a, f) for a in AVANTI for f in FUORI if a <= PENDENTE or b == "DEF-borsa")
-            meglio = (PENA * (d0 - SOPRA), 0.0, 0.0)
-            for giro, a, f in prove:
+            prove = sorted((a + 1.5 * f + COSTA * (d[0] + d[1]), a, f, d) for a in AVANTI for f in FUORI for d in SCOSTA if (a <= PENDENTE if b != "DEF-borsa" else d == (0, 0)))
+            meglio = (PENA * (d0 - SOPRA), 0.0, 0.0, (0, 0))
+            for giro, a, f, d in prove:
                 if giro >= meglio[0]:
                     break
-                costo = giro + PENA * max(0.0, quanto(a, f) - SOPRA)
+                costo = giro + PENA * max(0.0, quanto(a, f, d) - SOPRA)
                 if costo < meglio[0]:
-                    meglio = (costo, a, f)
-            serve[b][k] = meglio[1:]
+                    meglio = (costo, a, f, d)
+            serve[b][k] = (*meglio[1:3], *meglio[3])
+            resta[b] = max(resta[b], quanto(*meglio[1:]))
     dopo = {}
     for b, (_, s) in dati.items():
-        x = serve[b] if ferme else np.column_stack([distendi(serve[b][:, i], ciclo) for i in (0, 1)])
+        x = serve[b] if ferme else np.column_stack([distendi(serve[b][:, i], ciclo) for i in range(4)])
         pb, ultimo = ob.pose.bones[b], None
         for k in range(n + 1 if ciclo else n):
             sc.frame_set(k)
-            pb.rotation_quaternion = base[b][k % n]
+            pb.rotation_quaternion, pb.location = base[b][k % n], (0, 0, 0)
             bpy.context.view_layer.update()
-            pb.matrix = ob.matrix_world.inverted() @ gira(b, ob.matrix_world @ pb.matrix, *x[k % n], s)
-            pb.location = (0, 0, 0)
+            pb.matrix = ob.matrix_world.inverted() @ gira(b, ob.matrix_world @ pb.matrix, *x[k % n, :2], x[k % n, 2:], s)
             q = pb.rotation_quaternion.copy()
             if ultimo is not None and ultimo.dot(q) < 0:
                 q = -q
             pb.rotation_quaternion = ultimo = q
             pb.keyframe_insert("rotation_quaternion", frame=k)
-        dopo[b] = x.max(0).round()
-    print("CINTURA affondava mm", {b: round(1000 * d) for b, d in prima.items()}, "giro massimo avanti/fuori", {b: d.tolist() for b, d in dopo.items()})
+            pb.keyframe_insert("location", frame=k)
+        dopo[b] = x.max(0).round(2)
+    print("CINTURA affondava mm", {b: round(1000 * d) for b, d in prima.items()}, "resta", {b: round(1000 * d) for b, d in resta.items()}, "massimo avanti e fuori in gradi, fuori e indietro in metri", {b: d.tolist() for b, d in dopo.items()})
 
 
 def main():

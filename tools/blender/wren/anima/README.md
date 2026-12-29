@@ -16,6 +16,7 @@ Servono Blender 5.3 come modulo Python (`bpy`), `numpy` e, per i filmati, `WREN_
 | `scavalco_pose.py` | pose ferme dello scavalco con la mano sul muretto: `python3 scavalco_pose.py schede/scavalco.json rig.blend uscita.blend` |
 | `parete_pose.py` | pose ferme di appiglio e arrampicata, mani agganciate e punte sulla pietra: `python3 parete_pose.py schede/arrampicata.json rig.blend uscita.blend` |
 | `arrampicata.py` | ciclo di salita sulla parete dalle pose approvate: `python3 arrampicata.py schede/arrampicata.json rig.blend uscita.blend` |
+| `appiglio.py` | da appeso al bordo a in piedi e in cammino: `python3 appiglio.py schede/appiglio.json rig.blend uscita.blend`. Accanto a `rig.blend` serve la camminata nominata nella scheda; scrive anche `uscita_moto.json` |
 | `scavalco.py` | scavalco animato, da corsa a corsa: `python3 scavalco.py schede/scavalco.json rig.blend uscita.blend 0.9` (altezza della cima in metri). Accanto a `rig.blend` serve la corsa; scrive anche `uscita_moto.json` |
 | `appoggia_giacca.py` | orlo della giacca posato sulla schiena a busto piegato: `python3 appoggia_giacca.py mossa.blend uscita.blend` (già dentro `scavalco.py`) |
 | `appoggia_cintura.py` | borsa e linguette sopra la coscia che si alza: `python3 appoggia_cintura.py mossa.blend uscita.blend [ciclo]` |

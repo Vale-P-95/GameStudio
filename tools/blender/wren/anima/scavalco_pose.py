@@ -25,13 +25,18 @@ SPESSORE = 0.037  # dal piano della pietra all'osso del polso
 STESA = (-18.0, -36.0, -50.0, -60.0, -12.0)  # dita distese contro la pietra
 
 
-def braccio_poggiato(P, q, punto, petto, giro, inclina, gomito, spalla):
-    """Il palmo sta in `punto`; il gomito si apre verso `gomito`. Ritorna quanto e' teso il braccio e quanto piega il polso."""
-    s = K.LATO[q]
+def polso_poggiato(q, punto, giro, inclina):
+    """Dove sta il polso e come gira la mano con il palmo in `punto`, dita in avanti."""
     avanti = C.giro("Z", giro) @ C.giro("X", inclina) @ np.array([0, -1.0, 0])
     palmo = verso(np.array([0, 0, -1.0]) - np.dot([0, 0, -1.0], avanti) * avanti)
     mano = cornice(avanti, palmo) @ cornice(C.MANI.asse[q], C.MANI.palmo[q]).T
-    polso = np.array(punto, float) - avanti * 0.055 + np.array([0, 0, SPESSORE])
+    return np.array(punto, float) - avanti * 0.055 + np.array([0, 0, SPESSORE]), mano
+
+
+def braccio_poggiato(P, q, punto, petto, giro, inclina, gomito, spalla):
+    """Il palmo sta in `punto`; il gomito si apre verso `gomito`. Ritorna quanto e' teso il braccio e quanto piega il polso."""
+    s = K.LATO[q]
+    polso, mano = polso_poggiato(q, punto, giro, inclina)
     P.metti(f"DEF-shoulder.{q}", petto @ C.giro("Z", -s * spalla[1]) @ C.giro("Y", -s * spalla[0]))
     a, b = (np.linalg.norm(P.coda[f"DEF-{o}.{q}"] - P.testa[f"DEF-{o}.{q}"]) for o in ("upper_arm", "forearm"))
     alto = P.posto(f"DEF-upper_arm.{q}")

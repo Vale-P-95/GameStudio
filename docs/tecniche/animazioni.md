@@ -233,14 +233,16 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Appiglio e risalita sul bordo
 - **Che cosa fa:** Porta Wren da appeso al bordo a in piedi sopra, già in cammino.
-- **Stato:** in prova. Sei pose ferme da approvare, movimento non ancora fatto (D-094).
-- **Dove sta:** `tools/blender/wren/anima/parete_pose.py` con la scheda `anima/schede/appiglio.json`. PR 953.
+- **Stato:** in prova. Pose approvate da Valerio (29/12); il movimento aspetta il suo parere. Non nel gioco.
+- **Dove sta:** `tools/blender/wren/anima/appiglio.py` (movimento), `parete_pose.py` (pose ferme), scheda `anima/schede/appiglio.json`. PR 953.
 - **Costo:** nessuno in gioco oltre alla clip.
 - **Fonte:** [fotogrammi veri posa per posa](../ricerche/arrampicata/README.md)
 - **Problema:** il nuovo Wren non sa risalire un bordo alto.
-- **Come funziona:** appeso con i piedi sul muro, trazione, petto sopra il bordo, braccia tese, piedi sul bordo, primo passo. Appeso ha le mani pari, così da lì potrà partire anche di lato.
-- **Misurato:** mani a meno di 1 mm dalla presa, caviglie fra -31° e 33°.
-- **Limite:** nelle pose 1, 2 e 4 i polpastrelli entrano nella pietra di 13-16 mm; si corregge nell'animazione. Il video dell'uscita è su un muretto con rincorsa, qui il bordo è a 2,5 m: i tempi vanno allungati.
+- **Come funziona:** bacino e busto passano per le sei pose più una di passaggio. Mani e piedi hanno una tabella di contatti: fermi sulla pietra finché poggiano, poi viaggiano e riatterrano. I palmi si staccano dal polso, le dita per ultime. L'uscita entra nella camminata col piede già a terra. Appeso ha le mani pari, così da lì potrà partire anche di lato.
+- **Misurato:** 3 s in tutto, in piedi dopo 2,3; mani a non più di 1 cm dalla presa, e solo mentre si staccano; vestiti e stivali fuori dalla pietra (3 mm al massimo), polpastrelli dentro di 9 mm nel cambio di presa; ginocchio al massimo a 141°, anca a 146°; giro massimo di un osso circa 10° per fotogramma.
+- **Limite:** il video dell'uscita è su un muretto con rincorsa: la trazione da appeso è più lenta e i suoi tempi sono una scelta nostra. Accovacciato, la linguetta davanti resta in parte coperta dalla coscia.
+- **Trappola:** con mani e piedi insieme sul bordo l'anca si chiudeva oltre 165° e la coscia si schiacciava. Bacino meno inclinato, schiena più curva e ginocchia fra le braccia.
+- **Nel gioco:** la clip resta sul posto; `<uscita>_moto.json` dà i metri in avanti e in alto e la distanza dal muro.
 - **Confronto:** [le sei pose](../../production/qa/evidence/wren-definitivo/appiglio-pose.jpg)
 
 ### Borsa e linguette appoggiate alla coscia

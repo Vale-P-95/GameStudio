@@ -50,8 +50,8 @@ def braccio_a(P, q, polso, mano, petto, gomito, spalla):
             "manca mm": round(1000 * float(np.linalg.norm(arriva - polso)))}
 
 
-def presa(P, q, dove, petto, gomito, spalla, alto, pende=0.0):
-    """Mano appesa: palmo contro la pietra, dita piegate sopra il bordo. pende: gradi del polso staccato dalla pietra."""
+def polso_appeso(q, dove, alto, pende=0.0):
+    """Polso e giro della mano appesa: palmo contro la pietra, dita piegate sopra il bordo. pende: gradi del polso staccato dalla pietra."""
     x, z, *y = dove
     y = y[0] if y else 0.0
     su = C.giro("X", pende) @ np.array([0, 0, 1.0])
@@ -60,7 +60,11 @@ def presa(P, q, dove, petto, gomito, spalla, alto, pende=0.0):
     falange = np.linalg.norm(d["f_middle"][1] - d["f_middle"][0])
     lungo = np.linalg.norm(d["f_middle"][0] - d["polso"]) + falange * 0.95
     polso = np.array([x, STACCO + y, alto + z]) + np.array([0, 0, 0.012]) - su * lungo
-    return braccio_a(P, q, polso, mano, petto, gomito, spalla)
+    return polso, mano
+
+
+def presa(P, q, dove, petto, gomito, spalla, alto, pende=0.0):
+    return braccio_a(P, q, *polso_appeso(q, dove, alto, pende), petto, gomito, spalla)
 
 
 def piede_parete(P, q, dove, forma, alto, guarda):

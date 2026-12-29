@@ -358,14 +358,14 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Trappole:** le mosse salvate prima hanno pesi e chiavi del ginocchio vecchi: si passano da `75_ginocchio_tondo.py mossa.blend uscita.blend`, che riscrive tutti e due.
 - **Scartato:** rotula spinta fuori di 18 mm oltre i 60°: nascondeva l'appiattimento ma faceva uno spigolo. Spinta di 6 mm in fuori con la curva di 20 cm: tondo ma gonfio.
 
-### Orlo del farsetto senza punte
-- **Che cosa fa:** Tiene l'orlo del farsetto una linea pulita quando le cosce si alzano.
+### Orlo e cintura del farsetto
+- **Che cosa fa:** Tiene pulito l'orlo del farsetto quando le cosce si alzano, e chiusa la vita dietro quando la schiena si curva.
 - **Stato:** in prova. Fatta il 29/12, provata in Blender su salita e scavalco; in Godot è da guardare.
 - **Dove sta:** `tools/blender/wren/primi_piani/77_orlo_liscio.py`, applicato a `assets/art/3d/characters/wren/definitivo/` e ai `.blend` delle mosse. PR 953.
 - **Costo:** nessuno: cambiano solo i pesi.
 - **Fonte:** inventata
 - **Problema:** punti a pochi millimetri avevano pesi diversi di un decimo, che a coscia alzata diventano quasi un centimetro.
-- **Come funziona:** i pesi si mediano su 3 cm di stoffa fino a 1,05 m da terra, sfumano a 1,08 e valgono per i due strati del farsetto, per i LOD e per le braghe che stanno sotto. Al centro il gluteo si divide fra bacino e coscia, così bastano quattro ossa.
+- **Come funziona:** i pesi si mediano su 3 cm di stoffa fino a 1,05 m da terra, sfumano a 1,08 e valgono per i due strati del farsetto, per i LOD e per le braghe che stanno sotto. Al centro il gluteo si divide fra bacino e coscia, così bastano quattro ossa. Da 1,04 m in su la cintura segue solo il bacino: con un decimo di coscia scendeva e apriva una fessura nera. Il suo bordo dietro, tagliato a denti, è una riga dritta a 1,066 m; la cima delle braghe rientra di 6 mm; due facce rovesciate sono spianate.
 - **Scartato:** mediare solo il farsetto: al centro le braghe lo bucavano. Togliere di netto il quinto osso: faceva una tacca nel mezzo. Sfumare più in basso, fra 1,00 e 1,045 m: restavano due macchie scure fra le pieghe dietro.
 
 ### Avambraccio dentro la manica

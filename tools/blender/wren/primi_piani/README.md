@@ -10,7 +10,7 @@ Questi script portano il modello approvato di Wren (`tools/blender/wren/corpo`, 
 | Vita delle braghe e orlo del farsetto | `73_vita_braghe` |
 | Risvolto dello stivale e ginocchio | `74_risvolto_stivale`, poi `75_ginocchio_tondo` |
 | Avambraccio che continua dentro la manica | `76_avambraccio` |
-| Orlo del farsetto senza punte | `77_orlo_liscio` |
+| Orlo e cintura del farsetto | `77_orlo_liscio` |
 | Forma di palpebre, ciglia, orecchio, capelli, occhielli | `59_palpebre_ciglia` (usa `orlo`), `60_riposo_e_orecchio`, `55_capelli_fini`, `57_occhielli` |
 | Luce del cielo cotta nel modello | `53_luce_vertici`, `62_luce_occhio`, `69_luce_abiti_margini` |
 | Dettaglio dei vestiti | `56_abiti_dettaglio`, `64_farsetto_uv` |
