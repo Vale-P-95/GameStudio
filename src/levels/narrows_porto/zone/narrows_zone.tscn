@@ -133,17 +133,20 @@ far_shadows = true
 [node name="Scaletta" type="Node3D" parent="."]
 script = ExtResource("4_corner")
 model = ExtResource("25_ladders")
-replaces = PackedStringArray("Scaletta, prima rampa", "Scaletta, seconda rampa", "Scaletta, terza rampa", "ripiano della scaletta", "assito della scaletta", "montante della scaletta", "ringhiera della botola")
+replaces = PackedStringArray("Scaletta, prima rampa", "Scaletta, seconda rampa", "Scaletta, terza rampa", "ripiano della scaletta", "assito della scaletta", "montante della scaletta", "ringhiera della botola", "parete della cantina", "roccia della cantina", "pilastro della cantina", "gradino della bocca", "gradini della vasca")
 far_from = Dictionary[String, float]({
 "Bocca": 15.0,
 "BotolaAperta": 15.0,
 "BotolaChiusa": 15.0,
+"Grotta": 26.0,
 "Nicchia": 20.0,
+"Pilastri": 20.0,
 "Rampa0": 19.0,
 "Rampa1": 19.0,
 "Rampa2": 18.0,
 "Ripiano0": 17.0,
-"Ripiano1": 17.0
+"Ripiano1": 17.0,
+"Soglie": 17.0
 })
 far_shadows = true
 

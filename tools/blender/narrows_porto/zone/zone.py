@@ -158,6 +158,17 @@ def cantina():
     taglia(rupe, 3, 9, 54.4, 58.4, -1.1, SALA)  # la vasca delle barche
     taglia(rupe, 1, 3, 54.4, 58.4, -1.5, SALA)
     taglia(rupe, 4.9, 8.1, 59.4, 62.6, SALA, LOCANDA)  # il pozzo
+    # la locanda sta su un pieno che scende fino al mare: senza questo taglio mezza cantina era chiusa da un muro
+    taglia(("Locanda pavimento",), 1, 23, 52, 65, SALA, 8.4)
+    taglia(("Locanda pavimento",), 5, 21, 53.5, 63.5, 8.4, 10)
+    # quello che resta attorno alla cantina e' roccia, non pavimento: ha un nome suo, e la grotta finita ne prende il posto
+    for p in [q for q in pezzi if q["nome"] == "Locanda pavimento"]:
+        x0, z0, y0, x1, z1, y1 = p["scatola"]
+        if z1 < LOCANDA - 0.5:
+            p["nome"] = "roccia della cantina"
+        elif z0 >= 8:
+            pezzi.append({**p, "nome": "roccia della cantina", "scatola": [x0, z0, y0, x1, LOCANDA - 0.5, y1]})
+            p["scatola"] = [x0, LOCANDA - 0.5, y0, x1, z1, y1]
     for a, b, c, d, z0 in ((1, 3, 52, 54.4, SALA), (1, 3, 58.4, 65, SALA), (1, 3, 54.4, 58.4, 4.6), (3, 4.9, 58.4, 65, SALA)):
         scatola("parete della cantina", a, b, c, d, z0, 8.4, "roccia")
     solido("parete della cantina", [(x, y, z) for x, y in ((23, 52), (18.5, 52), (23, 56)) for z in (SALA, 8.4)], "roccia")

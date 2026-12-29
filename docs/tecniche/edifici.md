@@ -222,10 +222,11 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** la rupe è un pezzo solo a terrazze, rimagliato e mosso col `rilievo()` della riva; quanto può uscire o rientrare dipende dal posto: al filo dove si cammina, rotta verso il mare, ferma sotto il parapetto che ci poggia. Lo spostamento passa per una tangente iperbolica: tagliato di netto lasciava pareti lisce.
 - **Materiali con un motivo:** rampa alta in lastre di scisto, quella di mezzo scavata nella roccia e consumata al centro, quella bassa in arenaria mangiata dal sale con le alghe in fondo; fune negli anelli dalla parte della rupe, in basso il ferro è marcito e la fune non c'è più; beccucci per l'acqua dei ripiani; copertine cadute e rifatte.
 - **Scaletta:** pioli lisci dove si mettono i piedi, tre cambiati, lanterne accese ai ripiani, nicchia a colpi di piccone. La botola si apre solo da sotto: la scorciatoia si guadagna.
-- **Costo:** discesa 422 mila triangoli da vicino in 11 pezzi più 70 mila di rupe; scaletta 193 mila in 9 pezzi; versioni lontane a parte. Nessuna texture nuova. Millisecondi e memoria sul PC non misurati.
+- **Cantina e pozzo:** `grotta()` scolpisce l'aria (unione di volumi, poi `rilievo()` verso fuori, normali girate) e fa pareti, volta e pavimento in un pezzo solo; la roccia si ritira e non sporge mai, così Wren tocca ancora il grigio. Botti, barca, bitte e casotto restano grigi.
+- **Costo:** discesa 422 mila triangoli da vicino in 11 pezzi più 70 mila di rupe; scaletta 188 mila in 9 pezzi più 47 mila di nicchia, grotta e pilastri; versioni lontane a parte. Nessuna texture nuova. Millisecondi e memoria sul PC non misurati.
 - **Fonte:** nostra; forma del grigio invariata, materiali dalle tavole della secca e della corderia.
 - **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/discesa-scaletta-2026-12-29.jpg)
-- **Errori da non rifare:** E-282 e E-283. Il pozzo del montacarichi e la cantina sul mare non sono ancora modellati: dalla scaletta si vede attraverso.
+- **Errori da non rifare:** E-282 e E-283.
 
 ### Corno d'allarme: uno squillo di sintesi con la risposta delle scogliere
 - **Che cosa fa:** Dal tetto della vedetta Wren suona il corno: uno squillo di tre secondi e quattro echi sempre più sordi.

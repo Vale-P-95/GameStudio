@@ -28,10 +28,11 @@ from corderia import ARGENTO, BRUNO, CENERE, PECE, RADICE, corda, costruisci, gi
 from gru_ruota import FERRO, borchia  # noqa: E402
 from lanterne import catena, lanterna  # noqa: E402
 from orti import FRESCO, sasso  # noqa: E402
+from mathutils import Matrix  # noqa: E402
 from rupe_strati import frattale, rumore, sfuma  # noqa: E402
 
 X0, X1, Y0, Y1 = 4.9, 8.1, 63.0, 65.4
-SALA, BASSO, ALTO, CORTILE = 0.8, 8.2, 15.6, 23.0
+SECCO, SALA, BASSO, ALTO, CORTILE = 0.5, 0.8, 8.2, 15.6, 23.0
 SUD, NORD, FILO = 63.7, 64.75, 6.5  # le due corsie, il piano dei pioli
 BUCO = (6.45, 7.75, 63.08, 64.32)
 CAMPATA, SPALLA = 0.3, 0.25
@@ -299,6 +300,89 @@ def nicchia():
         print(o.name, len(m.polygons), [round(v, 1) for v in o.dimensions])
 
 
+# ---------------------------------------------------------------- grotta e pozzo
+
+SALONE = [(3, 52), (18.5, 52), (23, 56), (23, 60), (18, 65), (4.9, 65), (4.9, 58.4), (3, 58.4)]
+POZZO = (4.9, 8.1, 59.4, 62.6)
+PILASTRI = ((13.2, 56.4, 1.0), (15.5, 61.6, 1.2))
+
+
+def finisci(me, nome, quanti, lontani, chiaro=0.92):
+    for prefisso, n_facce in (("", quanti), ("Lontano_", lontani)):
+        m = st.riduci(me, n_facce)
+        p, n = st.leggi(m)
+        cengia.colora(m, p, cengia.crepe(p, n), chiaro)
+        m.polygons.foreach_set("use_smooth", [True] * len(m.polygons))
+        m.set_sharp_from_angle(angle=math.radians(38))
+        if not m.uv_layers:
+            m.uv_layers.new(name="UVMap")
+        m.materials.clear()
+        m.materials.append(bpy.data.materials.get("rupe_interna") or bpy.data.materials.new("rupe_interna"))
+        o = bpy.data.objects.new(prefisso + nome, m)
+        bpy.context.scene.collection.objects.link(o)
+        print(o.name, len(m.polygons), [round(v, 1) for v in o.dimensions])
+
+
+def grotta():
+    """Pareti, volta e pavimento della cantina sul mare, col pozzo del montacarichi: si scolpisce l'aria e si guarda da dentro."""
+    bm = bmesh.new()
+    giu, su = ([bm.verts.new((x, y, z)) for x, y in SALONE] for z in (SALA, 8.4))
+    bm.faces.new(giu)
+    bm.faces.new(su)
+    for i in range(len(SALONE)):
+        k = (i + 1) % len(SALONE)
+        bm.faces.new((giu[i], giu[k], su[k], su[i]))
+    for x0, x1, y0, y1, z0, z1 in ((5, 21, 53.5, 63.5, 8, 10), (1, 4.8, 48.6, 52.4, SECCO, 5.2), (4.5, 6.4, 50.4, 52.4, SECCO, 5.2), (3, 9, 54.4, 58.4, -1.1, 2), (0.6, 3.4, 54.4, 58.4, -1.5, 4.6), (*POZZO, 7, 23.3)):
+        cengia.cubo(bm, x0, x1, y0, y1, z0, z1)
+    me = cengia.pelle(bm, 0.14)
+    p, n = st.leggi(me)
+    forma, fuori, _ = st.rilievo(p, n, rumore, frattale)
+    x, z, y = p[:, 0], p[:, 1], -p[:, 2]
+    lato = sfuma(1 - np.abs(n[:, 1]), 0.2, 0.7)
+    pozzo = (x > 4.7) & (x < 8.3) & (y > 59.2) & (y < 62.7) & (z > 8.6)
+    spinta = np.where(pozzo, 0.02 + np.clip(0.10 + 0.25 * forma, 0, 0.18), np.clip(0.30 + 0.45 * fuori + 0.40 * forma, 0.02, 0.85))
+    q = p + n * (spinta * lato)[:, None]  # la roccia si ritira e non sporge mai: chi cammina tocca il grigio
+    volta = n[:, 1] > 0.6
+    q[:, 1] += np.where(volta, 0.05 + 0.45 * np.abs(rumore(p, 0.45, 35)) + 0.12 * np.abs(rumore(p, 1.6, 36)), 0)
+    q[:, 1] += np.where(n[:, 1] < -0.6, 0.012 * rumore(p, 1.4, 37), 0)
+    me.vertices.foreach_set("co", cengia.blender(q).ravel())
+
+    def via(g):
+        gx, gz, gy = g[:, 0], g[:, 1], -g[:, 2]
+        aperto = (gy < 49.3) | (gx < 1.3) | (gz > CORTILE - 0.05)
+        return aperto | (gx > X0) & (gx < X1) & (gy > Y0 - 0.1) & (gy < Y1 + 0.5) & (gz > BASSO - 0.2) & (gz < PIENO + 0.6)
+
+    st.togli(me, via)
+    me.flip_normals()
+    finisci(me, "Grotta", 42000, 4200)
+    # vista da fuori: le facce che guardano dentro non fermano il sole, questo corpo si'
+    m = st.riduci(me, 3000)
+    m.flip_normals()
+    m.materials.clear()
+    m.materials.append(bpy.data.materials["rupe_interna"])
+    bpy.context.scene.collection.objects.link(bpy.data.objects.new("Ombra_Grotta", m))
+
+
+def pilastri():
+    """Due pilastri lasciati da chi ha scavato: larghi in basso e in alto, dove la volta ci si appoggia."""
+    bm = bmesh.new()
+    for x, y, r in PILASTRI:
+        for z0, z1, r0, r1 in ((SALA - 0.1, 5, r * 1.15, r * 0.8), (5, 10.5, r * 0.8, r * 1.5)):
+            bmesh.ops.create_cone(bm, cap_ends=True, segments=24, radius1=r0, radius2=r1, depth=z1 - z0, matrix=Matrix.Translation((x, y, (z0 + z1) / 2)))
+    me = cengia.pelle(bm, 0.12)
+    p, n = st.leggi(me)
+    forma, fuori, _ = st.rilievo(p, n, rumore, frattale)
+    q = p + n * (1, 0, 1) * np.clip(0.4 * fuori + 0.4 * forma, -0.18, 0.05)[:, None]
+    me.vertices.foreach_set("co", cengia.blender(q).ravel())
+    finisci(me, "Pilastri", 5000, 700)
+
+
+def soglie(c):
+    """Il gradino della bocca e quelli per risalire dalla barca, intagliati nella stessa roccia e bagnati."""
+    for (x0, x1, y0, y1, z0, z1) in [(1.0, 6.4, 51.6, 52.1, SECCO - 0.2, SALA)] + [(7.6, 9.0, 57.2 + 0.4 * i, 58.45, -1.1, -0.45 + 0.4 * i) for i in range(3)]:
+        pv.blocco(c, "rupe_interna", (x1 - x0, y1 - y0, z1 - z0 + 0.012), (x0, y0, z0), 0.035, 0.12, 0.003, 0.010, np.array([0.80, 0.78, 0.72]), dentro=0.2)
+
+
 # ---------------------------------------------------------------- il prato
 
 def terreno():
@@ -313,13 +397,14 @@ def terreno():
     bm = bmesh.new()
     bm.from_mesh(m)
     x0, x1, y0, y1 = BUCO
-    x0, x1, y0, y1 = x0 - 0.03, x1 + 0.03, y0 - 0.02, y1 + 0.03
-    for co, no in (((x0, 0, 0), (1, 0, 0)), ((x1, 0, 0), (1, 0, 0)), ((0, y0, 0), (0, 1, 0)), ((0, y1, 0), (0, 1, 0))):
-        vicine = [f for f in bm.faces if abs(f.calc_center_median().x - 7.1) < 2.2 and abs(f.calc_center_median().y - 63.7) < 2.2]
-        geo = list({e for f in vicine for e in (*f.verts, *f.edges)}) + vicine
-        bmesh.ops.bisect_plane(bm, geom=geo, plane_co=co, plane_no=no)
-    dentro = [f for f in bm.faces if x0 < f.calc_center_median().x < x1 and y0 < f.calc_center_median().y < y1]
-    bmesh.ops.delete(bm, geom=dentro, context="FACES")
+    for x0, x1, y0, y1 in ((x0 - 0.03, x1 + 0.03, y0 - 0.02, y1 + 0.03), POZZO):
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+        for co, no in (((x0, 0, 0), (1, 0, 0)), ((x1, 0, 0), (1, 0, 0)), ((0, y0, 0), (0, 1, 0)), ((0, y1, 0), (0, 1, 0))):
+            vicine = [f for f in bm.faces if abs(f.calc_center_median().x - mx) < 3.2 and abs(f.calc_center_median().y - my) < 3.2]
+            geo = list({e for f in vicine for e in (*f.verts, *f.edges)}) + vicine
+            bmesh.ops.bisect_plane(bm, geom=geo, plane_co=co, plane_no=no)
+        dentro = [f for f in bm.faces if x0 < f.calc_center_median().x < x1 and y0 < f.calc_center_median().y < y1]
+        bmesh.ops.delete(bm, geom=dentro, context="FACES")
     bm.to_mesh(m)
     bm.free()
     prato.name = m.name = "prato_cortile"
@@ -332,10 +417,12 @@ def terreno():
 if __name__ == "__main__":
     modelli = Path(sys.argv[1])
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    pv.LATI.update(corno_acceso=1.0)
-    lavori = {"Rampa0": prima, "Rampa1": seconda, "Rampa2": terza, "Ripiano0": ripiano_basso, "Ripiano1": ripiano_alto, "Bocca": bocca, "BotolaChiusa": chiusa, "BotolaAperta": aperta}
+    pv.LATI.update(corno_acceso=1.0, rupe_interna=2.0)
+    lavori = {"Rampa0": prima, "Rampa1": seconda, "Rampa2": terza, "Ripiano0": ripiano_basso, "Ripiano1": ripiano_alto, "Bocca": bocca, "BotolaChiusa": chiusa, "BotolaAperta": aperta, "Soglie": soglie}
     costruisci(lavori, 2900)
     nicchia()
+    grotta()
+    pilastri()
     bpy.ops.export_scene.gltf(filepath=str(modelli / "scaletta.glb"), **orti.FILE)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     terreno()
