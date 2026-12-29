@@ -22,7 +22,7 @@ QUI = Path(__file__).parent
 sys.path[:0] = [str(QUI), str(QUI.parent / "narrows_porto")]
 import pezzi_veri as pv  # noqa: E402
 import rupe_strati as st  # noqa: E402
-from pianta import MINIMO, PERCORSI, RIPIANO, TORRE  # noqa: E402
+from pianta import GIRO, MINIMO, PERCORSI, RIPIANO, TORRE  # noqa: E402
 from rupe_strati import frattale, rumore, sfuma  # noqa: E402
 
 PORTO, MODELLI, USCITA, POSE = json.loads(Path(sys.argv[1]).read_text()), *map(Path, sys.argv[2:5])
@@ -486,6 +486,8 @@ for _ in range(1400):
     if RIPIANO[0] - 0.1 < x < 0 and -RIPIANO[3] < z < 0.1 - RIPIANO[2]:
         continue
     y, n = sotto(x, z, 12, 9)
+    if y and GIRO.nella_base(x, -z, y):  # sotto la scala a giro c'è il muro che la porta
+        continue
     if y and n.y > 0.75 and y > 3.0 and libero(x, z, 0.1, "Alla torre"):
         piante.metti("festuca_" + "abc"[int(sorte.integers(3))], x, y - 0.03, z, sorte.uniform(0, 6.28), sorte.uniform(0.6, 1.0))
 # sulle cenge delle rupi, fuori dagli spruzzi: ciuffi d'erba, erica e armeria dove la roccia fa un gradino
