@@ -466,7 +466,7 @@ for prato, x0, x1, z0, z1, orlo_z, erba, cespugli in (("est_bassa", 41, 59.5, -1
         for _ in range(3):
             pianta("erica_" + "abb"[int(caso.integers(3))], x + caso.normal(0, 1.3), max(z, z0) + caso.normal(0.4, 0.8), caso.uniform(0.9, 1.4), prato, 0.35)
     tappeto(prato, x0, x1, z0, z1, erba * 2, lambda x, z, o=orlo_z: math.exp(-(o - z) / 5), (0.9, 1.5))
-for che, x, z, k, prato in (("pino_b", 47.5, -12.0, 1.0, "est_bassa"), ("pino_d", 50.2, -10.4, 1.0, "est_bassa"), ("pino_c", 41.5, -30.0, 1.0, "est_media"), ("pino_a", 52.0, -27.0, 1.0, "est_media"),
+for che, x, z, k, prato in (("pino_b", 47.5, -12.0, 1.0, "est_bassa"), ("pino_d", 50.2, -10.4, 1.0, "est_bassa"), ("pino_c", 41.5, -30.0, 1.0, "est_media"), ("pino_a", 49.5, -28.5, 1.0, "est_media"),
                             ("pino_c", 34.5, -63.0, 1.1, "est_alta"), ("pino_b", 38.0, -61.5, 1.0, "est_alta"), ("pino_a", 49.0, -64.0, 1.1, "est_alta"), ("pino_a", 6.0, -71.5, 1.1, "dietro"), ("pino_d", 9.0, -70.0, 1.1, "dietro"), ("pino_c", 21.5, -72.5, 1.05, "dietro")):
     pianta(che, x, z, k, prato, 0.5, pini, 0.08)
 # erba bassa ai margini dei piani di sopra: lungo muri e parapetti, dove nessuno cammina

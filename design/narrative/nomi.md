@@ -50,6 +50,12 @@ I nomi inventati restano. Cambiano solo i titoli e un cognome in italiano.
 | Lo Stretto | The Narrows | Moonwater Strait |  |
 | La Banchisa | The Floe | Whitemargin |  |
 
+## Piante (proposta del 29/12/2026, da confermare)
+
+| Provvisorio | Consigliato | Alternative | Perché |
+| --- | --- | --- | --- |
+| Albero gomena | Hawserwood | Ropewood; Cablewood | *Hawser* è la gomena: i fusti crescono avvolti come i suoi trefoli ([scheda](../levels/narrows/alberi-del-porto.md)) |
+
 ## Termini del glossario
 
 | Italiano | Consigliato | Alternative | Note |
