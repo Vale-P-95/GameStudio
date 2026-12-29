@@ -75,6 +75,8 @@ Sotto 0,6 ms di media: rocce della rupe, torre, nebbia, angolo delle pozze, gru,
 
 I punti diversi sono contati contro la scena com'è, in QHD (3.686.400 punti), con il controllo a 0 in tutte le viste.
 
+**Che cosa si vede** (immagini ferme in QHD, guardate il 29/12): al tramonto sulla rupe la ghiaia in ombra diventa più dura e più scura; di giorno, sulla rupe e sulla banchina, la differenza si distingue a fatica anche ingrandendo. Quindi si può ridurre la morbidezza solo di giorno: a mezzogiorno sulla rupe vale 4,4 ms. In movimento i bordi delle ombre vanno ancora guardati. La tavola è nella discussione del lavoro, non nel repo, per non pesare su Git LFS.
+
 Sulle ombre a 90 m: la misura controlla che il gioco non rimetta la distanza, ma in diversi punti i triangoli aumentano. La mia ipotesi è che le fasce d'ombra, ravvicinate, facciano disegnare più volte gli stessi pezzi. Non l'ho verificata.
 
 ## Acqua e sabbia nuove (QHD, viste della riva)
