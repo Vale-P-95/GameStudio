@@ -40,7 +40,7 @@ func _gira_tutto() -> void:
 			_mostra(0)
 			if s.has("pose"):
 				_ferma(mossa, s["inq"], int(f))
-			for i in (4 if prima or s.has("pose") else 1):
+			for i in 4 if prima or s.has("pose") else 1:
 				await RenderingServer.frame_post_draw
 			prima = false
 			get_viewport().get_texture().get_image().save_png("%s/%04d.png" % [cartella, int(f)])
