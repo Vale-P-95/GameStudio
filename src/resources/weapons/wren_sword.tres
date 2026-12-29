@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Weapon" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon.gd" id="1_weapon"]
+[ext_resource type="Resource" path="res://src/resources/weapons/families/wren_sword.tres" id="2_family"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/head_serpent_blade.tres" id="3_head"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/haft_bone_grip.tres" id="4_haft"]
+[ext_resource type="Resource" path="res://src/resources/weapons/parts/binding_leather_wrap.tres" id="5_binding"]
+
+[resource]
+script = ExtResource("1_weapon")
+display_name = "Wren's sword"
+family = ExtResource("2_family")
+head = ExtResource("3_head")
+haft = ExtResource("4_haft")
+binding = ExtResource("5_binding")

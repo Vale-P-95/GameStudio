@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponFamily" format=3]
+
+[ext_resource type="Script" path="res://src/data/weapons/weapon_family.gd" id="1_family"]
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="2_attack"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/wren_sword_light.tres" id="3_light"]
+[ext_resource type="Resource" path="res://src/resources/weapons/moves/wren_sword_heavy.tres" id="4_heavy"]
+
+[resource]
+script = ExtResource("1_family")
+id = &"blade"
+display_name = "Sword"
+light_moves = Array[ExtResource("2_attack")]([ExtResource("3_light"), ExtResource("3_light"), ExtResource("3_light")])
+heavy_move = ExtResource("4_heavy")
+base_stamina_cost = 8.0
+trail_span = Vector2(0.2, 0.75)

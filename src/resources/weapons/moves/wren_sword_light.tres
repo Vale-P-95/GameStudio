@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/attack_data.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+id = &"wren_sword_light"
+display_name = "Rising cut"
+windup = 0.1667
+active = 0.2167
+recovery = 0.3667
+damage = 1.0
+poise_damage = 0.9
+knockback = 1.0
+tempo = 0.9259
+hitstop = 0.05
+shake = 0.12
+stamina_cost = 1.0
+reach = 1.9
+travel_speed = 0.583
+cancel_into_dodge = true
+hit_width = 1.4
+trail_color = Color(0.12, 0.09, 0.06, 0.7)
+trail_life = 0.1

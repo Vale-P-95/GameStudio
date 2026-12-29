@@ -380,7 +380,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Costo:** fino a 1,8 ms in più sul PC. Risoluzione da verificare.
 - **Fonte:** provata.
 - **Come funziona:** Ombre che si allargano con la distanza (`light_angular_distance` 0,5) con sfumatura 2 e filtro massimo.
-- **Esito:** Nel cloud sembrava pulita, sulla GTX 1660 Super lascia gradini e puntini, costa fino a 1,8 ms in più e al tramonto fa entrare il sole nelle stanze chiuse. Con angolo 0 e sfumatura 1 le ombre sono pulite; mappa da 8192 non serve.
+- **Esito:** Nel cloud sembrava pulita, sulla GTX 1660 Super lascia gradini e puntini, costa fino a 1,8 ms in più e al tramonto fa entrare il sole nelle stanze chiuse. Con angolo 0 e sfumatura 1 le ombre sono pulite; mappa da 8192 non serve. Nei primi piani in movimento fa anche tremare l'ombra dei capelli sul viso (E-267, 29/12).
 
 ### Strati di luce salvati senza schermo
 - **Che cosa fa:** Salvava la luce delle stanze direttamente da Godot senza schermo.
@@ -441,3 +441,13 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** niente da fare, è automatico.
 - **Misurato:** PC (GTX 1660 Super, 2560 × 1440), da fermo: 1,5-4,0 ms di giorno.
 - **Limiti:** in movimento non ancora controllate: il prossimo giro sul PC conta i punti che saltano fra un passo e l'altro.
+### Ombra dei capelli da una forma liscia
+- **Che cosa fa:** Toglie il tremolio dell'ombra dei capelli sul viso di Wren nei primi piani.
+- **Stato:** in prova. Non è nel gioco; serve solo ai primi piani con ombre fini.
+- **Dove sta:** `tools/blender/wren/anima/ombra_capelli.py`. PR 890.
+- **Costo:** 9.000 triangoli nelle ombre, al posto delle ciocche. Millisecondi non misurati.
+- **Fonte:** pratica comune, script nostro
+- **Problema:** le ciocche sono più sottili di un punto della mappa delle ombre: la loro ombra compare e sparisce a ogni passo.
+- **Come funziona:** i capelli diventano un volume a cubetti di 6 mm, lisciato e rientrato di 18 mm; le ciocche si vedono ma non fanno ombra, la fa il volume, che segue l'osso della testa. Con un rientro di 6 mm l'ombra sulla tempia era troppo larga.
+- **Misurato (29/12, GTX 1660 Super, rientro 6 mm):** variazione fra fotogrammi su tempia e guancia, con testa ferma nell'inquadratura: ciocche 1,61, forma liscia 0,45, nessuna ombra dei capelli 0,23.
+- **Con il sole del porto:** 0,22 in tutti e tre i casi. Le ombre coprono 130 m e la prima fascia è larga circa 12 m: l'ombra dei capelli sul viso non si disegna, quindi non trema ma manca. Misurato con quei valori nella scena di prova, non nel porto intero. Rifatto il 29/12 nel porto vero sulla GTX 1660 Super (24 fotogrammi per caso, di profilo a tre quarti): 1,12 con le ciocche, 1,16 con la forma liscia, 1,19 senza ombra, cioè lo stesso valore entro il rumore. In gioco oggi l'ombra dei capelli non trema; la forma liscia serve quando si aggiunge la fascia d'ombra per i primi piani.

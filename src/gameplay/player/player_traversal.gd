@@ -12,8 +12,17 @@ extends RefCounted
 const LADDER_DECK := 0.9
 const LADDER_STEP := 0.25
 
-var p: Player
+## A wall is grabbed at the edge, coming up from the climb, from this height (m).
+const CLIMB_TO_LEDGE := 1.85
+## Depth taken for an obstacle whose far side is not found (m).
+const UNKNOWN_DEPTH := 1.0
 
+var p: Player
+## Second of the climbing clip to show: it follows the metres climbed.
+var climb_clip_time := 0.0
+
+## The vault or pull-up under way; null on the way off a ladder.
+var _move: WrenMoves.Move
 var _path_from := Vector3.ZERO
 var _path_to := Vector3.ZERO
 var _path_arc := 0.0
@@ -48,7 +57,10 @@ func _try_obstacle(dir: Vector3, on_floor: bool) -> bool:
 	if not moving and not wants_ledge:
 		return false
 	var ahead := dir.normalized() if moving else p.facing()
+	var flat_speed := Vector3(p.velocity.x, 0.0, p.velocity.z).length()
 	var obstacle := scan(ahead)
+	if not obstacle.found and on_floor and flat_speed >= p.stats.vault_min_speed:
+		return _try_vault(scan(ahead, p.stats.vault_reach), ahead, flat_speed)
 	if not obstacle.found:
 		return false
 	var into := -obstacle.normal
@@ -67,26 +79,29 @@ func _try_obstacle(dir: Vector3, on_floor: bool) -> bool:
 		if near < 0.5 and (not obstacle.has_top or obstacle.height > p.stats.vault_max_height):
 			start_climb(obstacle)
 			return true
-	var flat_speed := Vector3(p.velocity.x, 0.0, p.velocity.z).length()
+	return on_floor and _try_vault(obstacle, ahead, flat_speed)
+
+
+func _try_vault(obstacle: TraversalProbe.Obstacle, ahead: Vector3, speed: float) -> bool:
 	if (
-		on_floor
-		and facing_wall
+		obstacle.found
 		and obstacle.has_top
 		and obstacle.thin
-		and flat_speed >= p.stats.vault_min_speed
+		and ahead.dot(-obstacle.normal) > 0.6
+		and speed >= p.stats.vault_min_speed
 		and obstacle.height >= p.stats.vault_min_height
 		and obstacle.height <= p.stats.vault_max_height
 	):
-		return start_vault(obstacle, flat_speed)
+		return start_vault(obstacle, speed)
 	return false
 
 
-func scan(ahead: Vector3) -> TraversalProbe.Obstacle:
+func scan(ahead: Vector3, reach := p.stats.traversal_reach) -> TraversalProbe.Obstacle:
 	return TraversalProbe.scan(
 		p.get_world_3d().direct_space_state,
 		p.global_position,
 		ahead,
-		p.stats.traversal_reach,
+		reach,
 		p.stats.vault_max_depth,
 		p.collision_mask,
 		[p.get_rid()]
@@ -98,7 +113,13 @@ func scan(ahead: Vector3) -> TraversalProbe.Obstacle:
 func start_vault(obstacle: TraversalProbe.Obstacle, speed: float) -> bool:
 	var into := -obstacle.normal
 	var face := Vector3(obstacle.face_point.x, p.global_position.y, obstacle.face_point.z)
-	var landing := face + into * (p.stats.vault_max_depth + 0.45)
+	var distance := (face - p.global_position).dot(into)
+	var move := WrenMoves.vault(obstacle.height, _depth_of(obstacle, into), distance, speed)
+	move.into = into
+	# She runs on where she was going, not towards the middle of the hit.
+	move.face = p.global_position + into * distance
+	move.start = p.global_position
+	var landing := move.end()
 	var over := obstacle.top_point.y + TraversalProbe.OVER_CLEARANCE
 	if not _is_clear_over(obstacle.top_point, Vector3(landing.x, over, landing.z)):
 		return false
@@ -106,11 +127,22 @@ func start_vault(obstacle: TraversalProbe.Obstacle, speed: float) -> bool:
 	landing.y = ground_height(landing, over, p.global_position.y)
 	if landing.y > obstacle.top_point.y - 0.3 or not _fits(landing):
 		return false
+	move.rise = maxf(landing.y - p.global_position.y, -0.5)
 	p.visual.rotation.y = MovementMath.yaw_of(into)
-	var arc := obstacle.top_point.y + 0.25 - maxf(p.global_position.y, landing.y)
-	_start_path(landing, arc, p.stats.vault_time, into * speed)
+	_start_move(move, into * speed)
 	p._set_state(Player.State.VAULT)
 	return true
+
+
+## How deep the obstacle is, from a ray cast back at it from the far side.
+func _depth_of(obstacle: TraversalProbe.Obstacle, into: Vector3) -> float:
+	var near := obstacle.face_point
+	near.y = obstacle.top_point.y - 0.1
+	var query := PhysicsRayQueryParameters3D.create(
+		near + into * (p.stats.vault_max_depth + 0.6), near, p.collision_mask, [p.get_rid()]
+	)
+	var hit := p.get_world_3d().direct_space_state.intersect_ray(query)
+	return (hit.position - near).dot(into) if not hit.is_empty() else UNKNOWN_DEPTH
 
 
 ## Mossa 7: grabs the edge and pulls up onto it. False, and nothing happens,
@@ -126,7 +158,13 @@ func start_ledge(obstacle: TraversalProbe.Obstacle) -> bool:
 	if not _fits(top):
 		return false
 	p.visual.rotation.y = MovementMath.yaw_of(into)
-	_start_path(top, 0.0, p.stats.ledge_time, Vector3.ZERO)
+	var face := Vector3(obstacle.face_point.x, p.global_position.y, obstacle.face_point.z)
+	var move := WrenMoves.pull(obstacle.top_point.y - face.y, p.stats.ledge_rate)
+	move.into = into
+	move.face = p.global_position + into * (face - p.global_position).dot(into)
+	move.start = p.global_position
+	move.rise = top.y - face.y
+	_start_move(move, Vector3.ZERO)
 	Feedback.emit(Feedback.Tier.SMALL, obstacle.top_point, Feedback.DUST, 0.0)
 	p._set_state(Player.State.LEDGE)
 	return true
@@ -151,7 +189,15 @@ func _fits(feet: Vector3) -> bool:
 	)
 
 
+func _start_move(move: WrenMoves.Move, exit_velocity: Vector3) -> void:
+	_move = move
+	_path_time = move.seconds()
+	_path_exit_velocity = exit_velocity
+	p.velocity = Vector3.ZERO
+
+
 func _start_path(to: Vector3, arc: float, seconds: float, exit_velocity: Vector3) -> void:
+	_move = null
 	_path_from = p.global_position
 	_path_to = to
 	_path_arc = maxf(arc, 0.0)
@@ -164,9 +210,12 @@ func _start_path(to: Vector3, arc: float, seconds: float, exit_velocity: Vector3
 ## hook here: the sensors already checked the path.
 func process_path(_delta: float) -> void:
 	var t := clampf(p._state_time / _path_time, 0.0, 1.0)
-	p.global_position = path_point(
-		_path_from, _path_to, _path_arc, t, p.state == Player.State.LEDGE
-	)
+	if _move != null:
+		p.global_position = _move.place(minf(p._state_time, _path_time))
+	else:
+		p.global_position = path_point(
+			_path_from, _path_to, _path_arc, t, p.state == Player.State.LEDGE
+		)
 	if t >= 1.0:
 		p.velocity = _path_exit_velocity
 		p._set_state(Player.State.MOVE)
@@ -215,7 +264,7 @@ func process_slide(_delta: float) -> void:
 	var speed := lerpf(_slide_start_speed, p.stats.slide_end_speed, t)
 	p.velocity.x = _slide_dir.x * speed
 	p.velocity.z = _slide_dir.z * speed
-	var room := has_headroom()
+	var room := _has_headroom()
 	if p.input.jump_pressed and room and p.is_on_floor():
 		p._set_state(Player.State.MOVE)
 		p.velocity.y = p.stats.jump_velocity
@@ -223,7 +272,7 @@ func process_slide(_delta: float) -> void:
 		p._set_state(Player.State.MOVE)
 
 
-func has_headroom() -> bool:
+func _has_headroom() -> bool:
 	return TraversalProbe.has_headroom(
 		p.get_world_3d().direct_space_state,
 		p.global_position,
@@ -246,8 +295,22 @@ func moves_by_physics() -> bool:
 	return p.state != Player.State.VAULT and p.state != Player.State.LEDGE and _ladder == null
 
 
-func on_ladder() -> bool:
-	return _ladder != null
+## The animation state of the move under way: one of WrenMoves, or "climb" and
+## "ledge" on a ladder. Empty when there is none.
+func clip_state() -> StringName:
+	match p.state:
+		Player.State.CLIMB:
+			return &"wall_climb" if _ladder == null else &"climb"
+		Player.State.VAULT, Player.State.LEDGE:
+			return _move.state if _move != null else &"ledge"
+	return &""
+
+
+## The second of that clip to show now.
+func clip_time() -> float:
+	if p.state == Player.State.CLIMB:
+		return climb_clip_time
+	return _move.clip_time(p._state_time) if _move != null else 0.0
 
 
 func _try_ladder(dir: Vector3) -> bool:
@@ -317,6 +380,7 @@ func _process_ladder(delta: float) -> void:
 func start_climb(obstacle: TraversalProbe.Obstacle) -> void:
 	_climb_normal = obstacle.normal
 	_climb_time = 0.0
+	climb_clip_time = 0.0
 	p.visual.rotation.y = MovementMath.yaw_of(-_climb_normal)
 	p.velocity = Vector3.ZERO
 	p._set_state(Player.State.CLIMB)
@@ -334,6 +398,7 @@ func process_climb(delta: float) -> void:
 	var right := (-_climb_normal).cross(Vector3.UP).normalized()
 	var climb_up := -p.input.move.y
 	p.velocity = (Vector3.UP * climb_up + right * p.input.move.x) * p.stats.climb_speed
+	_follow_climb(climb_up, p.input.move.x, delta)
 	p.velocity -= _climb_normal * 0.5
 	if p.input.jump_pressed:
 		p.velocity = _climb_normal * p.stats.climb_jump_back + Vector3.UP * p.stats.climb_jump_up
@@ -344,7 +409,7 @@ func process_climb(delta: float) -> void:
 		p._set_state(Player.State.MOVE)
 		return
 	var wall := scan(-_climb_normal)
-	if wall.found and wall.has_top and wall.height <= p.stats.ledge_max_height and climb_up > 0.0:
+	if wall.found and wall.has_top and wall.height <= CLIMB_TO_LEDGE and climb_up > 0.0:
 		start_ledge(wall)
 	elif not wall.found or not wall.climbable:
 		p._set_state(Player.State.MOVE)
@@ -355,6 +420,13 @@ func process_climb(delta: float) -> void:
 ## Seconds of grip with what Wren has chewed.
 func _max_grip() -> float:
 	return p.stats.climb_grip * p.tools.tonic.factor("climb_grip")
+
+
+## The hands move by as much as the body does: up plays the clip, down runs it backwards.
+func _follow_climb(up: float, side: float, delta: float) -> void:
+	var stride := WrenMoves.climb_stride()
+	var metres := (up if absf(up) > 0.1 else absf(side)) * p.stats.climb_speed * delta
+	climb_clip_time = fposmod(climb_clip_time + metres / stride.x * stride.y, stride.y)
 
 
 ## True while Wren overlaps a rest hold (an Area3D in group "climb_rest").

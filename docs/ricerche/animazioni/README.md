@@ -45,3 +45,7 @@ Lette solo in riassunto automatico: [The right foot in the wrong place](https://
 e [Animazione in Gears of War 4](https://history.siggraph.org/wp-content/uploads/2022/09/2017-Talks-Bollo_High-Performance-Animation-in-Gears-of-War-4.pdf).
 
 Solo trovate: [Lyra in Unreal](https://www.unrealengine.com/tech-blog/adapting-lyra-animation-to-your-ue5-game).
+
+## Riprese vere per i movimenti di Wren
+
+La regola dal 29/12: prima di scrivere le pose si misura una ripresa vera. Per scavalco, trazioni e risalite c'è l'archivio parkour del LAAS: fonte, licenza e misure in [scavalco](../scavalco/README.md).

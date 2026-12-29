@@ -321,12 +321,12 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Acqua e riva](#acqua-e-riva) | 18 | 8 | 7 |
 | [Vento e vita nell'aria](#vento-e-vita-nellaria) | 4 | 4 |  |
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 12 | 8 | 3 |
-| [Luce e ombre](#luce-e-ombre) | 39 | 8 | 20 |
+| [Luce e ombre](#luce-e-ombre) | 40 | 8 | 20 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 6 | 4 |  |
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 32 | 9 | 11 |
 | [Piante](#piante) | 18 | 7 | 4 |
-| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 25 | 1 |  |
-| [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 17 | 6 | 1 |
+| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 30 | 1 |  |
+| [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 25 | 6 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 29 | 14 | 5 |
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
@@ -448,6 +448,7 @@ Schede complete: [tecniche/luce.md](tecniche/luce.md)
 | <a id="riflessi-del-mare-sulle-volte"></a>[Riflessi del mare sulle volte](tecniche/luce.md#riflessi-del-mare-sulle-volte) | nel porto di prova | La luce del sole rimbalzata dal mare corre sui soffitti delle stanze aperte sull'acqua. |
 | <a id="pulizia-della-luce-calcolata-nei-punti"></a>[Pulizia della luce calcolata nei punti](tecniche/luce.md#pulizia-della-luce-calcolata-nei-punti) | strumento in uso | Toglie puntini e macchie dalla luce calcolata in Blender, senza ricalcolarla. |
 | <a id="ombre-del-sole-un-gradino-meno-morbide-di-giorno"></a>[Ombre del sole un gradino meno morbide di giorno](tecniche/luce.md#ombre-del-sole-un-gradino-meno-morbide-di-giorno) | nel porto di prova | Di giorno filtra le ombre del sole del porto con meno campioni. Con il sole basso era già così, di notte restano le più morbide. |
+| <a id="ombra-dei-capelli-da-una-forma-liscia"></a>[Ombra dei capelli da una forma liscia](tecniche/luce.md#ombra-dei-capelli-da-una-forma-liscia) | in prova | Toglie il tremolio dell'ombra dei capelli sul viso di Wren nei primi piani. |
 
 ### Nebbia, fumo e raggi
 
@@ -557,6 +558,11 @@ Schede complete: [tecniche/wren.md](tecniche/wren.md)
 | <a id="wren-definitiva-in-godot-come-in-blender"></a>[Wren definitiva in Godot come in Blender](tecniche/wren.md#wren-definitiva-in-godot-come-in-blender) | in prova | Porta in Godot il volto, le mani e i vestiti approvati, quasi indistinguibili dal render di Blender. |
 | <a id="fascia-dombra-per-il-volto"></a>[Fascia d'ombra per il volto](tecniche/wren.md#fascia-dombra-per-il-volto) | in prova | Fa tornare sul viso le ombre di capelli, naso e mento senza perdere quelle dello sfondo. |
 | <a id="ombra-leggera-per-le-lanterne"></a>[Ombra leggera per le lanterne](tecniche/wren.md#ombra-leggera-per-le-lanterne) | in prova | Una copia di Wren di 27 mila triangoli che proietta soltanto l'ombra delle lanterne, al posto dei 302 mila del corpo intero. |
+| <a id="vita-chiusa-sotto-farsetto-e-giacca"></a>[Vita chiusa sotto farsetto e giacca](tecniche/wren.md#vita-chiusa-sotto-farsetto-e-giacca) | in prova | Toglie i buchi neri che si aprivano in vita quando Wren si piega o alza una gamba. |
+| <a id="ginocchio-e-risvolto-dello-stivale"></a>[Ginocchio e risvolto dello stivale](tecniche/wren.md#ginocchio-e-risvolto-dello-stivale) | in prova | Tiene pulito il ginocchio di Wren quando la gamba si chiude molto. |
+| <a id="orlo-e-cintura-del-farsetto"></a>[Orlo e cintura del farsetto](tecniche/wren.md#orlo-e-cintura-del-farsetto) | in prova | Tiene pulito l'orlo del farsetto quando le cosce si alzano, e chiusa la vita dietro quando la schiena si curva. |
+| <a id="avambraccio-dentro-la-manica"></a>[Avambraccio dentro la manica](tecniche/wren.md#avambraccio-dentro-la-manica) | in prova | Toglie la macchia scura che si apriva nella piega del gomito a braccio piegato. |
+| <a id="collo-cucito-alla-testa"></a>[Collo cucito alla testa](tecniche/wren.md#collo-cucito-alla-testa) | in prova | Toglie dal collo di Wren le striature simili a cicatrici, le macchie e la riga orizzontale. |
 
 ### Animazioni e contatto dei piedi
 
@@ -577,6 +583,14 @@ Schede complete: [tecniche/animazioni.md](tecniche/animazioni.md)
 | <a id="pesi-da-un-corpo-pieno"></a>[Pesi da un corpo pieno](tecniche/animazioni.md#pesi-da-un-corpo-pieno) | in prova | Decide quale osso muove ogni punto degli abiti, anche dove sono vuoti o sovrapposti. |
 | <a id="camminata-dal-movimento-catturato"></a>[Camminata dal movimento catturato](tecniche/animazioni.md#camminata-dal-movimento-catturato) | in prova | Una camminata ricavata da un movimento umano catturato, con i piedi fermi a terra. |
 | <a id="mani-naturali-nel-passo"></a>[Mani naturali nel passo](tecniche/animazioni.md#mani-naturali-nel-passo) | in prova | Orienta palmi e dita in modo naturale mentre Wren cammina. |
+| <a id="pose-chiave-costruite-da-zero"></a>[Pose chiave costruite da zero](tecniche/animazioni.md#pose-chiave-costruite-da-zero) | in prova | Costruisce le pose di un colpo a mano, senza movimento catturato, per approvarle ferme prima di animarle. |
+| <a id="salti-da-pose-chiave-agganciati-a-unaltra-mossa"></a>[Salti da pose chiave agganciati a un'altra mossa](tecniche/animazioni.md#salti-da-pose-chiave-agganciati-a-unaltra-mossa) | in prova | Costruisce salto lungo in corsa e discesa dall'alto, che partono e finiscono dentro corsa o posa ferma senza scatti. |
+| <a id="scavalco-dei-muretti"></a>[Scavalco dei muretti](tecniche/animazioni.md#scavalco-dei-muretti) | in prova | Porta Wren sopra un muretto in corsa: mano sinistra e piede destro sulla pietra, la gamba sinistra passa in mezzo. |
+| <a id="arrampicata-su-parete"></a>[Arrampicata su parete](tecniche/animazioni.md#arrampicata-su-parete) | in prova | Fa salire Wren su una parete con gli appigli: mano destra, mano sinistra, piede sinistro, piede destro. |
+| <a id="appiglio-e-risalita-sul-bordo"></a>[Appiglio e risalita sul bordo](tecniche/animazioni.md#appiglio-e-risalita-sul-bordo) | in prova | Porta Wren da appeso al bordo a in piedi sopra, già in cammino. |
+| <a id="mosse-nuove-nel-gioco-di-oggi"></a>[Mosse nuove nel gioco di oggi](tecniche/animazioni.md#mosse-nuove-nel-gioco-di-oggi) | in prova | Porta scavalco, arrampicata e risalita sul bordo nel gioco, prima che ci sia il nuovo Wren. |
+| <a id="borsa-e-linguette-appoggiate-alla-coscia"></a>[Borsa e linguette appoggiate alla coscia](tecniche/animazioni.md#borsa-e-linguette-appoggiate-alla-coscia) | in prova | Tiene la borsa e le linguette della cintura sopra i pantaloni quando la coscia si alza. |
+| <a id="posa-viva-da-fermo-e-gesti"></a>[Posa viva da fermo e gesti](tecniche/animazioni.md#posa-viva-da-fermo-e-gesti) | in prova | Tiene vivo Wren quando sta fermo, con respiro, peso che passa da una gamba all'altra e tre gesti. |
 | <a id="salti-capriole-e-colpi-da-movimento-catturato"></a>[Salti, capriole e colpi da movimento catturato](tecniche/animazioni.md#salti-capriole-e-colpi-da-movimento-catturato) | in prova | Salti, capriole e colpi di spada ricavati da movimenti catturati. |
 | <a id="guardia-degli-scarponi"></a>[Guardia degli scarponi](tecniche/animazioni.md#guardia-degli-scarponi) | in prova | Evita che gli scarponi entrino negli scalini, guardando un attimo avanti. |
 | <a id="controllo-delle-clip-con-keyframe-coach"></a>[Controllo delle clip con `keyframe-coach`](tecniche/animazioni.md#controllo-delle-clip-con-keyframe-coach) | strumento in uso | Controlla se in un'animazione i piedi entrano a terra o la ripetizione scatta. |

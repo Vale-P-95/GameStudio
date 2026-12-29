@@ -162,6 +162,8 @@ var _stand_height := 1.8
 
 
 func _ready() -> void:
+	if RealWren.enabled():
+		stats = RealWren.fit_stats(stats)
 	spawn_point = global_transform
 	add_child(_veil)
 	stamina.configure(stats)
@@ -185,12 +187,16 @@ func _ready() -> void:
 	_air_peak_y = global_position.y
 	_mount_weapon()
 	equip(0)
+	if RealWren.enabled() and body != null:
+		add_child(RealWren.new(self))
 
 
 func _physics_process(delta: float) -> void:
 	if read_device_input:
 		input.skills_armed = skills.armed()
 		input.read_device(delta)
+		if RealWren.enabled():
+			RealWren.mute(input)
 	if camera_rig != null:
 		camera_yaw = camera_rig.yaw
 	_state_time += delta
@@ -441,7 +447,7 @@ func _process_move(delta: float) -> void:
 		elif (input.attack_light_pressed or input.attack_heavy_pressed) and _air_attack != null:
 			_start_attack(_air_attack, -1)
 		return
-	elif input.dodge_pressed and sprinting and not lock_on.is_locked():
+	elif input.dodge_pressed and sprinting and _may_slide():
 		traversal.start_slide()
 	elif input.dodge_pressed and _dodge_cooldown_left <= 0.0:
 		_try_dodge(dir)
@@ -496,6 +502,11 @@ func _update_facing(move_dir: Vector3, sprinting: bool, delta: float, speed_scal
 	)
 
 
+## A slide needs its time in the stats and no locked target.
+func _may_slide() -> bool:
+	return stats.slide_time > 0.0 and not lock_on.is_locked()
+
+
 func _try_dodge(move_dir: Vector3) -> void:
 	# Side step near a locked creature, long roll in the open (mosse 25-26).
 	var step := lock_on.is_locked()
@@ -511,7 +522,9 @@ func _try_dodge(move_dir: Vector3) -> void:
 	_dodge_speed = 1.5 * distance / _dodge_time
 	Feedback.emit(Feedback.Tier.SMALL, global_position, Feedback.INK, 0.0)
 	# No input: step back, as in most action games.
-	_dodge_dir = move_dir.normalized() if move_dir.length_squared() > 0.01 else -facing()
+	_dodge_dir = (
+		move_dir.normalized() if move_dir.length_squared() > 0.01 else facing() * stats.still_dodge
+	)
 	_presses.clear_dodge()
 	_set_state(State.DODGE)
 

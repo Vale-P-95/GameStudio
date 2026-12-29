@@ -332,3 +332,58 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** la versione da lontano di ogni pezzo, unita in uno solo, 2 mm più dentro della superficie vera; le ciocche sono strette al 60% perché senza trasparenza farebbero un'ombra gonfia. Il sole continua a usare il corpo vero.
 - **Misurato:** sul muro cambia in modo visibile lo 0,26% dei punti dell'immagine, tutti sul bordo dell'ombra (senza scheda video, una sola posa).
 - **Trappole:** il materiale deve essere visto dai due lati, altrimenti nell'ombra si aprono dei buchi dove i vestiti sono gusci aperti.
+
+### Vita chiusa sotto farsetto e giacca
+- **Che cosa fa:** Toglie i buchi neri che si aprivano in vita quando Wren si piega o alza una gamba.
+- **Stato:** in prova. Fatta il 29/12, provata in Godot in corsa, discesa e scavalco.
+- **Dove sta:** `tools/blender/wren/primi_piani/73_vita_braghe.py`, applicato a `assets/art/3d/characters/wren/definitivo/`; lo stesso script sistema anche i `.blend` delle mosse. PR 890.
+- **Costo:** stesse texture. Sul modello pieno 1.608 triangoli in più su 302 mila; il file cresce di circa 0,2 MB.
+- **Fonte:** inventata
+- **Problema:** le braghe finivano 3 cm sopra l'orlo del farsetto, con la texture nera dove il farsetto copriva la cottura. L'orlo seguiva le cosce con pesi suoi ed entrava a punte nella stoffa. Sotto la giacca la luce cotta era a chiazze nere.
+- **Come funziona:** le braghe salgono di 5,5 cm sotto la cintura e prendono la stoffa pulita di sotto, capovolta come in un risvolto. L'orlo prende i pesi del punto di braghe che ha sotto, mediati per angolo e quota: così i due strati del farsetto e i LOD si muovono insieme. Sulla schiena il farsetto sale di altri 11 cm con i pesi della giacca, e la luce dei vertici sostituisce quella cotta. La fibbia resta rigida.
+- **Trappole:** un controllo solo in Blender non basta: i puntini neri sull'orlo si vedevano solo con i materiali di Godot.
+- **Confronto:** [prima e dopo in Godot](../../production/qa/evidence/wren-definitivo/vita-prima-dopo.jpg).
+- **Limite:** `OmbraWren`, l'ombra leggera delle lanterne, ha ancora la vita di prima.
+
+### Ginocchio e risvolto dello stivale
+- **Che cosa fa:** Tiene pulito il ginocchio di Wren quando la gamba si chiude molto.
+- **Stato:** in prova. Fatta il 29/12 dopo la segnalazione di Valerio, poi rifatta lo stesso giorno perché oltre i 90° era ancora deforme, e smagrita perché Valerio la vedeva gonfia. Provata in Blender su camminata, corsa, scavalco e arrampicata; in Godot è da guardare.
+- **Dove sta:** `tools/blender/wren/primi_piani/74_risvolto_stivale.py` e `75_ginocchio_tondo.py`, applicati a `assets/art/3d/characters/wren/definitivo/` e ai `.blend` delle mosse; spinta della rotula in `aiuti` di `tools/blender/wren/scheletro.py` e in `bulge` di `src/gameplay/player/limb_helpers.gd` (rientra di 14 mm in tutti e due). PR 890 e 953.
+- **Costo:** stesse texture e stesse ossa; il file del modello cresce di circa 0,1 MB.
+- **Fonte:** inventata
+- **Problema:** il risvolto prendeva fino al 45% del movimento da coscia e ginocchio: a gamba piegata il cuoio si schiacciava e il ginocchio si appiattiva.
+- **Come funziona:** i pesi cambiano intorno alla gamba. Davanti la stoffa passa dalla coscia allo stinco su quasi 18 cm e segue un arco; dietro ci passa in 8 cm, come una grinza vera, e la coscia arriva fino allo stivale. Dietro il polpaccio il risvolto cede del 18% e la stoffa sotto fa lo stesso, così nessuno dei due buca l'altro. La stoffa che ora si scopre sotto il risvolto, nera nella texture, prende quella buona di sopra.
+- **Confronto:** [il ginocchio dello scavalco, dopo](../../production/qa/evidence/wren-definitivo/scavalco-ginocchio-corretto.jpg).
+- **Confronto della seconda versione:** [quattro pose, prima e dopo](../../production/qa/evidence/wren-definitivo/ginocchio-tondo.jpg). Versione smagrita: [salita e orlo](../../production/qa/evidence/wren-definitivo/ginocchio-asciutto-orlo.jpg), [camminata e corsa](../../production/qa/evidence/wren-definitivo/ginocchio-camminata-corsa.jpg).
+- **Trappole:** le mosse salvate prima hanno pesi e chiavi del ginocchio vecchi: si passano da `75_ginocchio_tondo.py mossa.blend uscita.blend`, che riscrive tutti e due.
+- **Scartato:** rotula spinta fuori di 18 mm oltre i 60°: nascondeva l'appiattimento ma faceva uno spigolo. Spinta di 6 mm in fuori con la curva di 20 cm: tondo ma gonfio.
+
+### Orlo e cintura del farsetto
+- **Che cosa fa:** Tiene pulito l'orlo del farsetto quando le cosce si alzano, e chiusa la vita dietro quando la schiena si curva.
+- **Stato:** in prova. Fatta il 29/12, provata in Blender su salita e scavalco; in Godot è da guardare.
+- **Dove sta:** `tools/blender/wren/primi_piani/77_orlo_liscio.py`, applicato a `assets/art/3d/characters/wren/definitivo/` e ai `.blend` delle mosse. PR 953.
+- **Costo:** nessuno: cambiano solo i pesi.
+- **Fonte:** inventata
+- **Problema:** punti a pochi millimetri avevano pesi diversi di un decimo, che a coscia alzata diventano quasi un centimetro.
+- **Come funziona:** i pesi si mediano su 3 cm di stoffa fino a 1,05 m da terra, sfumano a 1,08 e valgono per i due strati del farsetto, per i LOD e per le braghe che stanno sotto. Al centro il gluteo si divide fra bacino e coscia, così bastano quattro ossa. Da 1,04 m in su la cintura segue solo il bacino: con un decimo di coscia scendeva e apriva una fessura nera. Lo strato di sotto del farsetto segue la schiena e non il bacino, così la giacca non si apre quando Wren si curva; la linguetta davanti segue tutta il suo osso. Il bordo dietro della cintura, tagliato a denti, è una riga dritta a 1,066 m; la cima delle braghe rientra di 6 mm; due facce rovesciate sono spianate.
+- **Scartato:** mediare solo il farsetto: al centro le braghe lo bucavano. Togliere di netto il quinto osso: faceva una tacca nel mezzo. Sfumare più in basso, fra 1,00 e 1,045 m: restavano due macchie scure fra le pieghe dietro.
+
+### Avambraccio dentro la manica
+- **Che cosa fa:** Toglie la macchia scura che si apriva nella piega del gomito a braccio piegato.
+- **Stato:** in prova. Fatta il 29/12, provata in Blender; in Godot è da guardare.
+- **Dove sta:** `tools/blender/wren/primi_piani/76_avambraccio.py`, applicato a `assets/art/3d/characters/wren/definitivo/`. PR 953.
+- **Costo:** stesse texture; circa 480 triangoli in più sul modello pieno e 0,06 MB nel file.
+- **Fonte:** inventata
+- **Problema:** la pelle finiva 4 cm dopo il gomito e la manica, ritirandosi, scopriva il bordo aperto.
+- **Come funziona:** il bordo si prolunga di 5 cm verso il gomito, un poco più stretto, con gli stessi pesi.
+
+### Collo cucito alla testa
+- **Che cosa fa:** Toglie dal collo di Wren le striature simili a cicatrici, le macchie e la riga orizzontale.
+- **Stato:** in prova. Fatto dopo la segnalazione di Valerio (29/12) e approvato da lui lo stesso giorno.
+- **Dove sta:** `tools/blender/wren/primi_piani/72_collo.py`, applicato a `assets/art/3d/characters/wren/definitivo/`. PR 890.
+- **Costo:** nessuno: stesse texture, stessa memoria video, 13 vertici in più su tutti e tre i livelli insieme.
+- **Fonte:** inventata
+- **Problema:** la fascia di pelle sotto la testa prendeva i punti della mappa dal volto a triangoli stirati, che attraversavano fronte e capelli. All'unione testa e fascia avevano normali diverse di 35-65°, da cui la riga.
+- **Come funziona:** la fascia ha un pezzo di mappa suo, steso, in un angolo libero di quella del volto, alla stessa densità della testa. Il suo colore parte punto per punto da quello della testa lungo l'unione; la grana viene dalla fronte, la pelle più pulita. Le normali si distendono su 2,5 cm uguali sui due lati, e la mappa di rilievo torna piatta all'unione.
+- **Il volto non si tocca:** le mappe cambiano solo sotto il mento, sfumando fra 1,59 e 1,555 m di altezza.
+- **Confronto:** [prima e dopo](../../production/qa/evidence/wren-definitivo/collo-prima-dopo.jpg), stessa inquadratura e stessa luce.

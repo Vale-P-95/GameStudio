@@ -4,6 +4,17 @@ Stato: regola di Valerio del 22/12/2026. Le animazioni, in combattimento e fuori
 
 Una mossa è finita quando passa tutti i controlli qui sotto. La colonna "Come si controlla" dice se lo fa un test o se serve guardare.
 
+## Prima di animare: video veri di riferimento
+
+Regola di Valerio del 29/12/2026 (D-094), per ogni animazione, di Wren e delle creature: si parte da riprese vere dello stesso movimento, non dall'immaginazione. Lo scavalco è stato respinto due volte con pose inventate e approvato alla prima versione fatta sulle riprese.
+
+1. **Cercare** riprese vere del movimento: meglio più persone, di lato e di tre quarti. Per una creatura si usa l'animale vero più vicino per forma e peso. Fonti già raccolte: [`docs/ricerche/`](../../docs/ricerche/) (scavalco, salto, camminata). Prima di scaricare qualcosa serve il sì di Valerio.
+2. **Controllare la licenza.** Senza una licenza che lo permetta, le riprese servono solo per studiare e misurare: nessun file entra nel gioco o nel repo e nessun movimento si copia.
+3. **Scegliere i fotogrammi chiave** (stacco, contatto, passaggio, arrivo) e misurare tempi, angoli delle giunture e punti d'appoggio.
+4. **Scrivere le pose** partendo da bacino e peso, poi affiancarle ai fotogrammi veri nella stessa inquadratura. Gli angoli si confrontano con quelli naturali (`tools/blender/wren/anima/angoli_gambe.py`).
+5. **Guardare ogni giuntura piegata** da vicino, in grigio e vestita, dall'inquadratura in cui la vedrà Valerio, e i vestiti da dietro e di lato.
+6. **Mostrare le pose** a Valerio prima di animare, e salvare le fonti in `docs/ricerche/<tema>/README.md`.
+
 ## Criteri
 
 | # | Criterio | Soglia | Come si controlla |
@@ -21,6 +32,7 @@ Il video di consegna è in un ambiente del gioco, da vicino e di tre quarti, anc
 
 ## Prima di consegnare
 
+0. Affianca il movimento finito alle riprese di riferimento: stessi tempi, stessi appoggi.
 1. Fai girare i test dei criteri 1, 4 e 7.
 2. Registra un filmato **prima e dopo** alla distanza di gioco e mettilo in `qa/` nella cartella condivisa.
 3. Se una clip non passa, correggila. Una clip nuova a pagamento richiede prima il sì di Valerio e il controllo della riserva di 100 crediti.

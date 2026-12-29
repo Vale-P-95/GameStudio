@@ -929,7 +929,11 @@ Terza serie di tavole del porto e presa sulla spada: 4 (`gpt_image_2_6`) e 2 (`m
 
 Wren in movimento: 3 (`gpt_image_2_6`) e 1 (`muse_image_2_0`), 10 crediti, saldo 99,42. In attesa del parere di Valerio. Prompt e job: [prompts/wren-movimento-2026-12-27.md](prompts/wren-movimento-2026-12-27.md).
 
-Presa sulla spada (2 tavole `gpt_image_2_6`, 4 crediti), viste rasate della testa di Wren (`gpt_image_2_6`, 3,25) e base 3D della testa (`hunyuan3d_v3_1_image_to_3d`: primo tentativo scaduto, 22 crediti restituiti). Prompt, job ed esito: [prompts/wren-presa-testa-2026-12-27.md](prompts/wren-presa-testa-2026-12-27.md).
+Presa sulla spada (2 tavole `gpt_image_2_6`, 4 crediti), viste rasate della testa di Wren (`gpt_image_2_6`, 3,25) e base 3D della testa (`hunyuan3d_v3_1_image_to_3d`, 22, dopo un tentativo scaduto e rimborsato), tre tavole ravvicinate della testa (`gpt_image_2_6`, 9,75) e tre basi 3D di prova con Meshy 7.1, Rodin 2.5 e Tripo H3.1 (102). Prompt, job ed esito: [prompts/wren-presa-testa-2026-12-27.md](prompts/wren-presa-testa-2026-12-27.md).
+
+Corpo di Wren (28/12/2026): quattro viste e un ritocco delle mani (`gpt_image_2_6`, 15 crediti), basi 3D con Meshy 7.1 (46) e Tripo H3.1 (18, dopo un lancio fallito e rimborsato). Prompt, job ed esito: [prompts/wren-corpo-3d-2026-12-28.md](prompts/wren-corpo-3d-2026-12-28.md).
+
+Mano destra di Wren (28/12/2026): cinque immagini (`gpt_image_2_6`, 13,75 crediti, una scartata) e base 3D con Tripo H3.1 (18). Saldo dopo: 330,17. Prompt, job ed esito: [prompts/wren-mano-2026-12-28.md](prompts/wren-mano-2026-12-28.md).
 
 Interni del porto: otto tavole e due correzioni (`gpt_image_2_6`, 2K), 10 immagini, 17,5 crediti sui 20 concordati. Approvate da Valerio il 28/12/2026. Prompt e job: [prompts/interni-porto-narrows-2026-12-28.md](prompts/interni-porto-narrows-2026-12-28.md).
 

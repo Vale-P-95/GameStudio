@@ -30,7 +30,7 @@ Il materiale a due lati serve: con quello normale nell'ombra si aprono dei buchi
 
 ## Impostazioni della scena
 - Diffusione della pelle: in `project.godot` `environment/subsurface_scattering/subsurface_scattering_quality=2`, e `RenderingServer.sub_surface_scattering_set_scale(0.010, 0.01)`.
-- Ombre in primo piano: una fascia dedicata al volto. Con ombre fino a 190 m: 4 fasce, `directional_shadow_split_1 = 2.2 / 190`, `shadow_blur 0.6`, `shadow_bias 0.012`, `shadow_normal_bias 0.5`. Con le ombre di gioco normali spariscono quelle dei capelli sul viso.
+- Ombre in primo piano: una fascia dedicata al volto. Con ombre fino a 190 m: 4 fasce, `directional_shadow_split_1 = 2.2 / 190`, `shadow_blur 1.2` con `light_angular_distance 0` (con un angolo l'ombra dei capelli trema sul viso, E-267), `shadow_bias 0.012`, `shadow_normal_bias 0.5`. Con le ombre di gioco normali spariscono quelle dei capelli sul viso.
 - Ombre direzionali a 4096, filtro qualita' 4. SMAA acceso, MSAA 4X nelle prove.
 - Texture: i file `.import` le comprimono in BC7 con mipmap a risoluzione piena; il primo import e' lento (piu' di un minuto per ogni mappa 4K su 4 processori). `stoffe_*.png` sono fogli di otto stoffe, importati come Texture2DArray. Se non sono importate lo script le legge dal PNG senza comprimerle; `WrenMateriali.new(cartella, true)` le comprime in BC7 al caricamento (primo avvio lento).
 

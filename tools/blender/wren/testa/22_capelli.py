@@ -1,0 +1,114 @@
+"""Capelli di Wren a strisce: ciocche guida dalla rosa sulla nuca, poi strisce che le seguono. Scrive capelli.blend."""
+import bpy,numpy as np,math,sys
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+SEME=int(sys.argv[1]) if len(sys.argv)>1 else 5;rng=np.random.default_rng(SEME);U=359.
+bpy.ops.wm.open_mainfile(filepath='/tmp/wren-testa/testa2.blend');o=bpy.data.objects['wren_testa'];me=o.data;n=len(me.vertices)
+V=np.empty(n*3,'f');me.vertices.foreach_get('co',V);V=V.reshape(-1,3).astype(float);F=[tuple(p.vertices) for p in me.polygons];T=BVHTree.FromPolygons(V.tolist(),F)
+# cuoio capelluto: dove la pelle dipinta ha i capelli rasati (rugosita' alta), senza sopracciglia
+im=bpy.data.images.load('/tmp/wren-testa/f_orm.png');im.colorspace_settings.name='Non-Color';w,h=im.size;px=np.empty(w*h*4,'f');im.pixels.foreach_get(px);px=px.reshape(h,w,4)[...,1]
+uv=np.empty(len(me.loops)*2,'f');me.uv_layers[0].data.foreach_get('uv',uv);uv=uv.reshape(-1,2);lv=np.empty(len(me.loops),'i');me.loops.foreach_get('vertex_index',lv);R=np.zeros(n);R[lv]=px[np.clip((uv[:,1]*h).astype(int),0,h-1),np.clip((uv[:,0]*w).astype(int),0,w-1)]
+az=np.abs(np.arctan2(V[:,0],-V[:,1]));sopr=(az<1.05)&(V[:,2]<.80);cap=(R>.70)&~sopr&(V[:,2]>.42)&~((np.abs(V[:,0])>.205)&(V[:,2]<.74)&(V[:,1]<.1))
+fa=np.array(F);cf=cap[fa].all(1);fi=np.where(cf)[0];q=V[fa[fi]];A=.5*np.linalg.norm(np.cross(q[:,2]-q[:,0],q[:,3]-q[:,1]),axis=1);print('cuoio cm2',round(A.sum()*U*U/100),'facce',len(fi),'quota min',V[cap][:,2].min().round(2))
+def radici(k,peso=None):
+    p=A/A.sum() if peso is None else A*peso/(A*peso).sum();i=rng.choice(len(fi),k,p=p);a,b=rng.random((2,k,1));z=q[i];return z[:,0]*(1-a)*(1-b)+z[:,1]*a*(1-b)+z[:,2]*a*b+z[:,3]*(1-a)*b
+def poisson(k,**kw):   # radici ben distribuite: si tengono le piu' lontane
+    c=radici(k*8,**kw);s=[0];d=np.linalg.norm(c-c[0],axis=1)
+    for _ in range(k-1):j=int(d.argmax());s.append(j);d=np.minimum(d,np.linalg.norm(c-c[j],axis=1))
+    return c[s]
+ONDA=54.   # passo dell'onda, mm
+# cuoio scuro sotto i capelli, nella texture: cosi' la riga non sembra calva
+from PIL import Image,ImageDraw,ImageFilter
+Q=1024;mk=Image.new('L',(Q,Q));dr=ImageDraw.Draw(mk)
+for i in fi:
+    pg_=me.polygons[i];dr.polygon([(uv[l][0]*Q,(1-uv[l][1])*Q) for l in pg_.loop_indices],fill=255)
+mk=mk.filter(ImageFilter.GaussianBlur(5)).resize((4096,4096),Image.BILINEAR);ct=Image.open('/tmp/wren-testa/T_colore_p.png').convert('RGB');sc=Image.fromarray((np.asarray(ct)*np.array([.42,.38,.36])).astype('uint8'));Image.composite(sc,ct,mk).save('/tmp/wren-testa/T_colore_cuoio.png',compress_level=1)
+for i in bpy.data.images:
+    if i.filepath.endswith('T_colore_p.png'):i.filepath='/tmp/wren-testa/T_colore_cuoio.png';i.reload();print('cuoio ok')
+COL={'sotto_larga':(0,.1875),'sotto_mossa':(.1875,.375),'media_s':(.375,.5),'media_z':(.5,.625),'lunga_punte':(.625,.75),'fine':(.75,.8125),'rada':(.8125,.9375),'fili_sciolti':(.9375,1)}
+vs,fs,uvs,nor,tin=[],[],[],[],[]
+TB=np.array([1.,1.,1.])
+def striscia(P,larg,tipo,giro,punta=.55,luce=1.):
+    piatta=larg<9
+    ca=luce*rng.lognormal(0,.22)*np.array([1+rng.normal(.07,.06),1.,1-rng.normal(.02,.05)])
+    u0,u1=COL[tipo];b=len(vs);m=len(P);t=np.gradient(P,axis=0);t/=np.linalg.norm(t,axis=1)[:,None];sp=rng.random()<.5
+    if sp:u0,u1=u1,u0
+    for i in range(m):
+        c,N,_,_=T.find_nearest(Vector(P[i]));fu=unit(P[i]-CEN)*.4+np.array(N)*.6;lat=unit(np.cross(t[i],fu));no=unit(np.cross(lat,t[i]));a=giro*(.4+.6*i/m);la=lat*math.cos(a)+no*math.sin(a);nn=unit(np.cross(la,t[i]));k=i/(m-1);wd=larg/U/2*(1-(1-punta)*k**2)*(.75+.25*min(k*6,1))
+        nn=nn if nn@no>0 else -nn
+        # tre vertici: la striscia e' leggermente bombata
+        for e,uu in(((-1,u0),(1,u1)) if piatta else ((-1,u0),(0,(u0+u1)/2),(1,u1))):vs.append(P[i]+la*wd*e+nn*(1-abs(e))*wd*.28);uvs.append((uu,1-.005-k*.95));nor.append(unit(nn*.45+la*e*.30+fu*.7));tin.append(ca*(.45+.55*min(k*1.8,1))*(1+k**2*np.array([.34,.22,.14])))
+    for i in range(m-1):
+        if piatta:a=b+i*2;fs.append((a,a+1,a+3,a+2))
+        else:
+            for e in(0,1):a=b+i*3+e;fs.append((a,a+1,a+4,a+3))
+
+import pickle
+from scipy.spatial import cKDTree
+unit=lambda v:v/max(np.linalg.norm(v),1e-9)
+G=pickle.load(open('/tmp/wren-testa/guscio.pkl','rb'));CEN=G['CEN'];KD=cKDTree(G['D']);vuoto=np.clip(G['neg']-G['pres'],0,1);CM=G['col'][G['cop']].mean(0)
+def leggi(d):
+    q,j=KD.query(d,k=6);w=1/(q+2e-3)**2;w/=w.sum();return (G['f'][j]*w[:,None]).sum(0),unit((G['N'][j]*w[:,None]).sum(0)),w@G['rs'][j],w@G['rh'][j],w@vuoto[j],w@G['col'][j]
+def ciocca(p,L,strato,fase,riccio,passo=4.,extra=9.,dev=0.,fuori=0.):
+    """segue il verso letto dalla tavola a una quota `strato` (0 pelle, 1 profilo); si ferma dove nella tavola i capelli finiscono"""
+    x=p.copy();P=[x.copy()];n=int(L/passo);h=passo/U;res=extra;D=None;col=[]
+    for i in range(n):
+        t=(i+1)/n;d=x-CEN;r=np.linalg.norm(d);d/=r;f,N,rs,rh,vu,c=leggi(d);col.append(c)
+        f=unit(f-(f@N)*N);lat=np.cross(N,f);f=unit(f+lat*dev)
+        D=f if D is None else unit(D*.45+f*.55 if f@D>0 else D)
+        qv=min((i+1)*passo/22.,1.);quota=strato*(1-(1-qv)**2)*(1+.12*fuori*t)
+        x=x+D*h;d=x-CEN;d/=np.linalg.norm(d);_,N,rs,rh,vu,_=leggi(d);R=rs+(rh-rs)*quota+1.2/U;x=CEN+d*(np.linalg.norm(x-CEN)*.35+R*.65)
+        c0,Np,_,_=T.find_nearest(Vector(x));k=(x-np.array(c0))@np.array(Np)
+        if k<1.3/U:x=x+np.array(Np)*(1.3/U-k)
+        P.append(x.copy())
+        if vu>.45:
+            res-=passo
+            if res<=0:break
+    P=np.array(P)
+    if len(P)<5:return None,None
+    for _ in range(2):P[1:-1]=P[:-2]*.25+P[1:-1]*.5+P[2:]*.25
+    t=np.linspace(0,1,len(P))[:,None];WL=58-14*min(1.,max(0.,(riccio-2)/6));T_=np.gradient(P,axis=0);T_/=np.linalg.norm(T_,axis=1)[:,None];nn=P-CEN;nn-=(nn*T_).sum(1)[:,None]*T_;nn/=np.linalg.norm(nn,axis=1)[:,None];ll=np.cross(nn,T_)
+    an=fase+np.arange(len(P))[:,None]*passo/WL*2*math.pi;P=P+riccio/U*t**1.3*(ll*np.sin(an)+nn*(np.cos(an)*.6+.35+fuori*t*1.6))
+    return P,np.mean(col[len(col)//3:],0)
+def lung(p):
+    z=p[2];a=abs(math.atan2(p[0],-p[1]));L=np.interp(z,[.44,.56,.70,.82,.92,1.],[38,46,62,84,104,112]);return L*(.72 if a<1.75 and z<.80 else 1.)
+def ridai(P,m=17):
+    s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))];q=np.linspace(0,s[-1],min(m,max(5,int(s[-1]*U/5.5))));return np.stack([np.interp(q,s,P[:,i]) for i in range(3)],1)
+def tinta(c,k=.45):l=np.clip(c.mean()/CM.mean(),.55,1.7)**k;return l
+def nuova(P,c,larg,tipo,giro,punta,luce):
+    if P is not None and abs(P[0][0])>.17 and P[0][2]<.70 and abs(math.atan2(P[0][0],-P[0][1]))<1.85:return   # davanti all'orecchio niente fili isolati
+    if P is not None and abs(P[-1][0])<.225 and P[-1][2]<.785 and P[-1][1]<-.06:return   # niente fili sul sopracciglio
+    if P is not None:striscia(ridai(P),larg,tipo,giro,punta,luce*tinta(c))
+# 1. strato sotto
+for p in poisson(300):P,c=ciocca(p,lung(p)*rng.uniform(.6,.8),rng.uniform(.18,.4),rng.uniform(0,6),.8,extra=2.);nuova(P,c,rng.uniform(15,20),rng.choice(['sotto_larga','sotto_mossa']),rng.normal(0,.12),.8,.6)
+n1=len(fs)
+# 2. ciocche: strisce che convergono poco, a quote diverse
+for p in poisson(300):
+    L=lung(p)*rng.uniform(.62,1.15)*(1.35 if p[2]<.66 else 1);st=rng.uniform(.4,1.12);fz=rng.uniform(0,6.28);ri=rng.uniform(2.5,6.5);dv=rng.normal(0,.10);fu=max(0,rng.normal(.9,.9));ex=rng.uniform(2,20)+(9 if p[1]<-.08 and p[2]>.8 else 0)
+    gu,c=ciocca(p,L,st,fz,ri,dev=dv,fuori=fu,extra=ex)
+    if gu is None:continue
+    for j in range(6):
+        c0=T.find_nearest(Vector(p+rng.normal(0,.017,3)))[0];P,c=ciocca(np.array(c0),L*rng.uniform(.85,1.08),st*rng.uniform(.8,1.05),fz+rng.normal(0,.3),ri*rng.uniform(.7,1.25),dev=dv+rng.normal(0,.05),fuori=fu,extra=max(2,ex+rng.normal(0,4)))
+        if P is None:continue
+        m=min(len(P),len(gu));P=P[:m];t=np.linspace(0,1,m)[:,None];P=P+(gu[:m]-P)*.5*t**.8
+        nuova(P,c,rng.uniform(3.5,8.5),rng.choice(['media_s','media_z','lunga_punte','fine','rada'],p=[.15,.15,.25,.15,.30]),rng.normal(0,.5),.45,1.)
+n2=len(fs)
+# 3. fili sciolti
+for p in poisson(560):
+    P,c=ciocca(p,lung(p)*rng.uniform(.9,1.25),rng.uniform(.9,1.18),rng.uniform(0,6.28),rng.uniform(3,9),extra=22.,dev=rng.normal(0,.25),fuori=rng.uniform(.3,2.2));nuova(P,c,rng.uniform(2.5,6),rng.choice(['rada','fili_sciolti','fine'],p=[.4,.5,.10]),rng.normal(0,.6),.6,1.1)
+# 4. ciuffetti che cadono sulla fronte, come nella vista frontale della tavola
+def fronte(x,z,g):
+    h=T.ray_cast(Vector((x,-2,z)),Vector((0,1,0)))[0];return np.array([x,h[1]-g/U,z])
+for (x0,z0),(x1,z1),cv in(((.085,.93),(.030,.712),.030),((.09,.925),(.010,.742),.03),((.075,.935),(-.045,.752),.035),((.10,.92),(.075,.765),.012),((.115,.915),(.128,.735),-.02),((.05,.94),(-.105,.745),.03)):
+    for j in range(5):
+        q=np.linspace(0,1,24);o=rng.normal(0,.007,2);xs=x0+o[0]*.6+(x1+o[0]-x0)*q**1.25+cv*np.sin(q*np.pi)*(1-.6*q)-.012*np.sin(q*7.5+j*.2)*q;zs=z0+(z1+o[1]*1.6-z0)*q
+        P=np.array([fronte(a,b,1+(9+j)*math.sin(min(k*1.25,1)*math.pi)**.8*(1-.35*k)+2.5*k) for a,b,k in zip(xs,zs,q)]);striscia(ridai(P,17),rng.uniform(2.4,5.),rng.choice(['fine','lunga_punte']),rng.normal(0,.3),.35,.8)
+# intorno alla rosa la testa si vede dall'alto: radici in piu'
+Rz=G['rosa']
+for i in range(110):
+    a=rng.uniform(0,6.28);r=rng.uniform(.004,.085);c0=np.array(T.find_nearest(Vector(Rz+np.array([r*math.cos(a),r*math.sin(a),0])))[0]);P,c=ciocca(c0,rng.uniform(55,95),rng.uniform(.3,.9),rng.uniform(0,6.28),rng.uniform(1,4),dev=rng.normal(0,.15));nuova(P,c,rng.uniform(7,12),rng.choice(['sotto_mossa','media_s','media_z']),rng.normal(0,.2),.5,.9)
+print('strisce tri',[2*x for x in(n1,n2-n1,len(fs)-n2)],'totale',2*len(fs))
+d=bpy.data.meshes.new('wren_capelli');d.from_pydata([tuple(x) for x in vs],[],fs);u=d.uv_layers.new(name='UV');L=np.empty(len(d.loops),'i');d.loops.foreach_get('vertex_index',L);u.data.foreach_set('uv',np.array(uvs,'f')[L].ravel());d.shade_smooth();d.normals_split_custom_set_from_vertices([tuple(x) for x in nor])
+ta=d.color_attributes.new('tinta','FLOAT_COLOR','POINT');ta.data.foreach_set('color',np.c_[np.array(tin),np.ones(len(tin))].astype('f').ravel())
+m=bpy.data.materials.new('wren_capelli');m.use_nodes=True;t=m.node_tree;b=t.nodes['Principled BSDF'];hs=t.nodes.new('ShaderNodeHueSaturation');hs.inputs['Saturation'].default_value=.74;hs.inputs['Value'].default_value=.92;x=t.nodes.new('ShaderNodeTexImage');x.image=bpy.data.images.load('/mnt/project-files/wren/capelli/wren_capelli_bc.png');t.links.new(x.outputs[0],hs.inputs['Color']);dt=t.nodes.new('ShaderNodeTexImage');dt.image=bpy.data.images.load('/mnt/project-files/wren/capelli/wren_capelli_dati.png');dt.image.colorspace_settings.name='Non-Color';se=t.nodes.new('ShaderNodeSeparateColor');mr=t.nodes.new('ShaderNodeMapRange');mr.inputs[3].default_value=.8;mr.inputs[4].default_value=2.;t.links.new(dt.outputs[0],se.inputs[0]);t.links.new(se.outputs[1],mr.inputs[0]);t.links.new(mr.outputs[0],hs.inputs['Value']);bu=t.nodes.new('ShaderNodeBump');bu.inputs['Strength'].default_value=.25;bu.inputs['Distance'].default_value=.002;t.links.new(se.outputs[1],bu.inputs['Height']);t.links.new(bu.outputs[0],b.inputs['Normal']);at=t.nodes.new('ShaderNodeVertexColor');at.layer_name='tinta';mx=t.nodes.new('ShaderNodeVectorMath');mx.operation='MULTIPLY';uvn=t.nodes.new('ShaderNodeUVMap');mpn=t.nodes.new('ShaderNodeMapping');mpn.inputs['Scale'].default_value=(150,2.2,1);nz_=t.nodes.new('ShaderNodeTexNoise');nz_.inputs['Scale'].default_value=1;nz_.inputs['Detail'].default_value=3;nz_.inputs['Roughness'].default_value=.75;m3=t.nodes.new('ShaderNodeMapRange');m3.inputs[1].default_value=.33;m3.inputs[2].default_value=.70;m3.inputs[3].default_value=.22;m3.inputs[4].default_value=2.3;m4=t.nodes.new('ShaderNodeVectorMath');m4.operation='SCALE';t.links.new(uvn.outputs[0],mpn.inputs[0]);t.links.new(mpn.outputs[0],nz_.inputs['Vector']);t.links.new(nz_.outputs[0],m3.inputs[0]);t.links.new(hs.outputs[0],m4.inputs[0]);t.links.new(m3.outputs[0],m4.inputs['Scale']);t.links.new(m4.outputs[0],mx.inputs[0]);t.links.new(at.outputs[0],mx.inputs[1]);t.links.new(mx.outputs[0],b.inputs['Base Color']);t.links.new(x.outputs[1],b.inputs['Alpha']);b.inputs['Roughness'].default_value=.42;b.inputs['Anisotropic'].default_value=0;b.inputs['Specular IOR Level'].default_value=.13;tl=t.nodes.new('ShaderNodeBsdfTranslucent');t.links.new(mx.outputs[0],tl.inputs[0]);ms=t.nodes.new('ShaderNodeMixShader');ms.inputs[0].default_value=.35;tr=t.nodes.new('ShaderNodeBsdfTransparent');m2=t.nodes.new('ShaderNodeMixShader');b.inputs['Alpha'].links and t.links.remove(b.inputs['Alpha'].links[0]);t.links.new(b.outputs[0],ms.inputs[1]);t.links.new(tl.outputs[0],ms.inputs[2]);t.links.new(x.outputs[1],m2.inputs[0]);t.links.new(tr.outputs[0],m2.inputs[1]);t.links.new(ms.outputs[0],m2.inputs[2]);t.links.new(m2.outputs[0],[q for q in t.nodes if q.type=='OUTPUT_MATERIAL'][0].inputs[0]);d.materials.append(m)
+c=bpy.data.objects.new("wren_capelli",d);bpy.context.scene.collection.objects.link(c);bpy.ops.wm.save_as_mainfile(filepath="/tmp/wren-testa/cap.blend")

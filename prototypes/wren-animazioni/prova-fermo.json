@@ -1,0 +1,110 @@
+[
+ {
+  "nome": "1_mani",
+  "inq": "mani",
+  "fps": 60,
+  "lento": 1.0,
+  "seq": [
+   [
+    "fermo",
+    2.0,
+    8.0
+   ]
+  ]
+ },
+ {
+  "nome": "2_guarda",
+  "inq": "mezzo",
+  "fps": 60,
+  "lento": 1.0,
+  "seq": [
+   [
+    "guarda",
+    0,
+    5.6
+   ]
+  ]
+ },
+ {
+  "nome": "3_giacca",
+  "inq": "mezzo",
+  "fps": 60,
+  "lento": 1.0,
+  "seq": [
+   [
+    "giacca",
+    0,
+    4.2
+   ]
+  ]
+ },
+ {
+  "nome": "4_spalle",
+  "inq": "mezzo",
+  "fps": 60,
+  "lento": 1.0,
+  "seq": [
+   [
+    "spalle",
+    0,
+    4.6
+   ]
+  ]
+ },
+ {
+  "nome": "5_passo",
+  "inq": "fianco",
+  "fps": 60,
+  "lento": 1.0,
+  "seq": [
+   [
+    "cammina",
+    0,
+    1.0667
+   ],
+   [
+    "cammina",
+    0,
+    1.0667
+   ],
+   [
+    "cammina",
+    0,
+    1.0667
+   ]
+  ]
+ },
+ {
+  "nome": "6_corsa",
+  "inq": "fianco",
+  "fps": 60,
+  "lento": 1.0,
+  "seq": [
+   [
+    "corre",
+    0,
+    0.5667
+   ],
+   [
+    "corre",
+    0,
+    0.5667
+   ],
+   [
+    "corre",
+    0,
+    0.5667
+   ],
+   [
+    "corre",
+    0,
+    0.5667
+   ],
+   [
+    "corre",
+    0,
+    0.5667
+   ]
+  ]
+ }
+]

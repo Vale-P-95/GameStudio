@@ -1,0 +1,10 @@
+config_version=5
+[application]
+config/name="passo"
+run/main_scene="res://passo.tscn"
+[display]
+window/size/viewport_width=960
+window/size/viewport_height=540
+[physics]
+3d/physics_engine="Jolt Physics"
+common/physics_ticks_per_second=60

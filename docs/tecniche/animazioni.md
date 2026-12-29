@@ -162,20 +162,128 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Misurato:** ciclo di 1,067 s, 1,36 m/s, falcata 1,45 m. In appoggio il piede scivola meno di 0,8 mm a fotogramma, tranne il primo contatto; la suola non scende sotto −1 mm.
 - **Scartate:** circa 50 catture (passo irregolare, braccia diverse fra loro, curva). 100STYLE Neutral è lenta, 0,77 m/s, e curva.
 - **Corsa (28/12):** stesso script, regole `VELOCE`, cattura CMU 102_10 (fotogrammi 8-85). Ciclo di 0,567 s, 6,02 m/s come deciso da Valerio, falcata 3,40 m. In appoggio il piede scivola al massimo 1,9 mm a fotogramma.
+- **Gomiti nella corsa (29/12):** l'attore tiene le braccia sempre dietro (fino a 85° dalla verticale). `braccia_avanti` sposta in avanti tutta l'oscillazione di 32°: da 18° davanti a 54° dietro, con il gomito 15 cm sotto la spalla.
 
 ### Mani naturali nel passo
 - **Che cosa fa:** Orienta palmi e dita in modo naturale mentre Wren cammina.
-- **Stato:** in prova. In attesa del parere di Valerio.
-- **Dove sta:** `tools/blender/wren/anima/mani.py`. PR 890.
+- **Stato:** in prova. Rifatte il 29/12 dopo il parere di Valerio ("inchiodate a paletta") e approvate lo stesso giorno, "per il momento".
+- **Dove sta:** `tools/blender/wren/anima/mani.py`; `dita_vive.py` rifà le sole dita di una mossa già pronta. PR 890.
 - **Costo:** non misurato.
 - **Fonte:** inventata
 - **Problema:** le mani catturate erano piatte e con i palmi indietro: la cattura non ha le dita, e il giro del polso era preso rispetto a una posa neutra diversa dalla nostra.
 - **Come funziona:** si dice nel mondo dove guarda il palmo (la coscia, un po' indietro) e lo si porta sulla mano con il pollice avanti. Le dita stanno raccolte a cascata, più chiuse verso il mignolo.
+- **Contro l'effetto paletta:** ogni dito ha una piega diversa in ogni nocca (indice quasi dritto, mignolo il più chiuso), il pollice sta staccato dall'indice, il polso cade un poco. Ogni dito si muove di 4° per conto suo, con tempi diversi fra le due mani.
+
+### Pose chiave costruite da zero
+- **Che cosa fa:** Costruisce le pose di un colpo a mano, senza movimento catturato, per approvarle ferme prima di animarle.
+- **Stato:** in prova. Le sei pose del colpo pesante sono approvate da Valerio (29/12); il colpo animato aspetta il suo parere.
+- **Dove sta:** `tools/blender/wren/anima/chiavi.py` (pose), `colpo_chiavi.py` (movimento), scheda `anima/schede/pesante_pose.json`, scatti con `prototypes/wren-animazioni/prova.tscn`. PR 890.
+- **Costo:** nessuno in gioco.
+- **Fonte:** pratica comune, script nostro
+- **Problema:** il primo colpo pesante veniva da una battuta di baseball, con mani e lama guidate sopra un corpo che faceva altro: senza coordinazione né peso.
+- **Come funziona:** la scheda dice dove stanno bacino, busto, testa, piedi, mani e lama. I piedi piatti restano a terra e il tallone si alza ruotando sull'avampiede; gambe e braccia si chiudono con due ossa; la clavicola accompagna la mano; tutte e due le mani tengono il manico.
+- **Limiti del polso:** lo script misura piega e giro di ogni polso e cerca come girare il pugno sul manico. Sopra i 50° circa la posa si corregge spostando mani, lama e gomiti.
+- **Misurato (sei pose):** mani sul manico entro 0,1 mm, polsi fra 1° e 57°, lama ad almeno 30 mm dal corpo.
+- **Braccio davanti al petto:** se il braccio attraversa il petto oltre il davanti (provato a 85°) la manica rientra nella giacca. Lo script stampa l'angolo (`traversa`); sotto i 30° circa la spalla resta pulita, senza toccare scheletro e pesi.
+- **Dalle pose al movimento:** `colpo_chiavi.py` dà a ogni parte i suoi tempi (`schede/pesante_tempi.json`): parte il bacino, poi petto, mani e lama. Il pugno gira lungo gli archi fra le chiavi, il piede dietro ruota sull'avampiede. Durata 1,55 s, impatto a 0,645 s, punta a 21-22 m/s, filo entro 15° dalla direzione del moto, lama mai a meno di 30 mm dal corpo.
+- **Fonti lette:** [colpi di spada a due mani](../ricerche/colpi-di-spada/README.md).
+
+### Salti da pose chiave agganciati a un'altra mossa
+- **Che cosa fa:** Costruisce salto lungo in corsa e discesa dall'alto, che partono e finiscono dentro corsa o posa ferma senza scatti.
+- **Stato:** in prova. Discesa dall'alto approvata da Valerio (29/12). Il salto lungo era "troppo alla Matrix, da atletica": rifatto più basso e pesante, approvato ("decisamente meglio", 29/12).
+- **Dove sta:** `tools/blender/wren/anima/salti.py`, schede `salto_lungo.json` e `discesa.json`, scena `prototypes/wren-animazioni/salti.tscn`. PR 890.
+- **Costo:** nessuno in gioco oltre alla clip.
+- **Fonte:** inventata, si appoggia alle pose chiave
+- **Problema:** un salto costruito a parte non si attacca alla corsa: gambe e braccia si trovano in un punto diverso del passo.
+- **Come funziona:** le prime e le ultime chiavi sono fotogrammi veri della corsa o della posa ferma, quelle in mezzo sono pose date a mano. Il salto lungo stacca di sinistro e atterra di destro, così il passo continua da dove era. I piedi si muovono dal punto sotto l'avampiede: il tallone sale e scende senza farli scivolare. Giacca, capelli e dita ai due capi tornano quelli della mossa vicina.
+- **Tempi:** gravità del gioco, 9,8 che in discesa vale 1,6 volte. Salto lungo con spinta propria di 3,2 m/s: 0,58 s di volo, 52 cm di altezza. Con i 5 m/s del salto normale restava in aria 0,91 s e arrivava a 1,28 m: nessuno salta così in corsa, e nessuna posa lo rende credibile. Discesa da 3 m: 0,75 s di volo.
+- **Quanto salta:** 4,4 m da punta a punta di piede. Un varco credibile è di circa 3 m fra i bordi, 3,5 al limite. Dopo il bordo servono 4-5 m liberi: per i varchi corti del porto (1,8 m sulla cengia, 2,2 m previsti fra gli scogli del relitto) manca ancora un arrivo che si fermi in circa 2 m, oppure si usa il salto normale.
+- **Arrivo pesante:** la velocità scende da 6 a 4,2 m/s, un passo di recupero, poi la corsa riprende. La scheda dà il profilo (`velocita`) e lo script scrive i metri percorsi a ogni fotogramma (`salto_lungo_moto.json`): il gioco deve seguirli, altrimenti il piede scivola.
+- **Misurato:** punta del piede d'appoggio ferma entro 1 mm nel salto lungo e 2 nella discesa; mani e avambracci fuori dai vestiti nel salto lungo, nella discesa al massimo 5 mm lontano dai capi della clip.
+
+### Scavalco dei muretti
+- **Che cosa fa:** Porta Wren sopra un muretto in corsa: mano sinistra e piede destro sulla pietra, la gamba sinistra passa in mezzo.
+- **Stato:** in prova. Prime e seconde pose respinte da Valerio (29/12): gambe innaturali e deformi. Le terze, ricavate da riprese vere, [approvate](../../production/qa/evidence/wren-definitivo/scavalco-terze-pose.jpg) lo stesso giorno, tranne il ginocchio destro della quarta, poi corretto. Approvato anche il [movimento](../../production/qa/evidence/wren-definitivo/scavalco-animazione.jpg). Nel gioco dal 29/12 sul Wren di oggi ([come](#mosse-nuove-nel-gioco-di-oggi)).
+- **Dove sta:** `tools/blender/wren/anima/scavalco.py` (movimento), `scavalco_pose.py` (pose ferme), `appoggia_giacca.py`, scheda `anima/schede/scavalco.json`. I `.blend` stanno nei file del progetto, `wren/animazioni/definitive-2912/`. PR 890.
+- **Costo:** nessuno in gioco oltre alla clip.
+- **Fonte:** [24 scavalchi veri misurati, guide di tecnica](../ricerche/scavalco/README.md); le pose sono scritte da noi, nessun movimento è copiato
+- **Problema:** il nuovo Wren non ha lo scavalco, e le catture disponibili saltano senza mani.
+- **Come funziona:** le pose si danno nel mondo del muretto (0,9 m di altezza, 0,5 di profondità), partendo dal bacino e dal peso. La mano poggiata e il piede d'appoggio restano fermi sulla pietra; una gamba libera si dà per angoli (`gamba_L`, `gamba_R`: anca avanti, in fuori, giro, ginocchio, caviglia, dita), così non può uscire dai limiti per caso. Stacca di sinistro e atterra di sinistro, come nelle riprese.
+- **Perché le seconde erano deformi:** la coscia sinistra andava all'indietro di 136° e 154° (naturale 17°) e la destra era girata di 158° su se stessa. `gamba` in `salti.py` ricavava il lato del ginocchio dalla coscia e lo ribaltava quando questa superava il punto da guardare; ora lo ricava dalla linea fra anca e caviglia. [Diagnosi](../../production/qa/evidence/wren-definitivo/scavalco-diagnosi-gambe.jpg). Il ginocchio aveva anche un difetto del modello: [scheda](wren.md#ginocchio-e-risvolto-dello-stivale).
+- **Controllo:** `tools/blender/wren/anima/angoli_gambe.py` stampa gli angoli di ogni giuntura accanto a quelli naturali ([fonti](../ricerche/scavalco/README.md)).
+- **Misurato:** in tutto il movimento di bozza nessuna parte del corpo nel muretto (un fotogramma su tre) e mani fuori dai vestiti; piede d'appoggio sulla pietra entro 1 mm. Da rifinire: palmo staccato fino a 23 mm per circa 0,1 s, ginocchio a 142° in pochi fotogrammi (naturale 138°, atleti 144°). Dallo stacco all'arrivo 0,77 s.
+- **Movimento:** entra dalla corsa e ne esce. Lo script sposta le pose sulla cima chiesta (0,35, 0,9 e 1,2 m), poi misura la mesh in ogni fotogramma e corregge finché stivali, braghe e mano non entrano nella pietra né nel terreno. La clip resta sul posto; `<uscita>_moto.json` dà i metri percorsi, la distanza dal muretto e i tempi delle fasi. Il gioco mescola le tre altezze.
+- **Misurato sul movimento:** 96 fotogrammi, dallo stacco all'arrivo 0,67 s; niente nella pietra o nel terreno alle tre altezze; mano a non più di 16 mm dalla pietra; piede poggiato fermo; ginocchio destro al massimo 129°, sinistro 135° (atleti 144°).
+- **Giacca:** le ossa dei lembi seguono il petto, quindi a busto piegato l'orlo restava dritto in aria. `appoggia_giacca.py` fa cadere i lembi che guardano in alto finché toccano farsetto o braghe.
+- **A schiena curva:** i lembi ruotano e scorrono con la schiena; prima la giacca si apriva come un guscio (E-283).
+- **Trappola:** nella versione più leggera del farsetto manca la schiena, perché la giacca la copre: per sapere dove si posa l'orlo serve quella intermedia.
+- **Limite:** muretti profondi fino a circa 0,6 m; il gioco ne permette fino a 1 m.
+
+### Arrampicata su parete
+- **Che cosa fa:** Fa salire Wren su una parete con gli appigli: mano destra, mano sinistra, piede sinistro, piede destro.
+- **Stato:** in prova. Pose e movimento approvati da Valerio (29/12). Nel gioco dal 29/12 sul Wren di oggi ([come](#mosse-nuove-nel-gioco-di-oggi)).
+- **Dove sta:** `tools/blender/wren/anima/arrampicata.py` (movimento), `parete_pose.py` (pose ferme), scheda `anima/schede/arrampicata.json`. PR 953.
+- **Costo:** nessuno in gioco oltre alla clip.
+- **Fonte:** [quattro fotogrammi di una scalatrice vera e misure sulla sbarra](../ricerche/arrampicata/README.md)
+- **Problema:** il nuovo Wren non ha l'arrampicata.
+- **Come funziona:** le curve passano per le quattro pose e si chiudono in un ciclo di 1,4 s che sale di 0,69 m. Mani e punte in appoggio hanno un punto fisso sulla pietra; nel passo si staccano, partono e arrivano piano. Le dita si aprono in volo e si chiudono sul bordo. Lo script misura quanto stivali e vestiti entrano nel muro e scosta piedi e bacino finché non entra niente.
+- **Misurato:** 84 fotogrammi; mani e piedi a 0 mm dalla presa; niente nel muro oltre 3 mm; ginocchia al massimo a 129°; giro massimo di un osso 13° per fotogramma.
+- **Differenza dalle pose:** la mano sinistra sta 4 cm più in fuori e il piede sinistro 3 cm più in dentro, perché il piede non urti l'appiglio lasciato dalla mano.
+- **Nel gioco:** la clip sale a 0,49 m/s; `climb_speed` è sceso da 1,5 a 0,75, quindi va una volta e mezza più in fretta.
+- **Limite:** solo salita; discesa e spostamento di lato mancano. Servono pietre che sporgono circa 5 cm.
+
+### Appiglio e risalita sul bordo
+- **Che cosa fa:** Porta Wren da appeso al bordo a in piedi sopra, già in cammino.
+- **Stato:** in prova. Pose approvate da Valerio (29/12); il movimento per lui va bene per ora, ma lo vuole più faticoso: da rifare dopo venerdì. Nel gioco dal 29/12 sul Wren di oggi ([come](#mosse-nuove-nel-gioco-di-oggi)).
+- **Dove sta:** `tools/blender/wren/anima/appiglio.py` (movimento), `parete_pose.py` (pose ferme), scheda `anima/schede/appiglio.json`. PR 953.
+- **Costo:** nessuno in gioco oltre alla clip.
+- **Fonte:** [fotogrammi veri posa per posa](../ricerche/arrampicata/README.md)
+- **Problema:** il nuovo Wren non sa risalire un bordo alto.
+- **Come funziona:** bacino e busto passano per le sei pose più una di passaggio. Mani e piedi hanno una tabella di contatti: fermi sulla pietra finché poggiano, poi viaggiano e riatterrano. I palmi si staccano dal polso, le dita per ultime. L'uscita entra nella camminata col piede già a terra. Appeso ha le mani pari, così da lì potrà partire anche di lato.
+- **Misurato:** 3 s in tutto, in piedi dopo 2,3; mani a non più di 1 cm dalla presa, e solo mentre si staccano; vestiti e stivali fuori dalla pietra (3 mm al massimo), polpastrelli dentro di 9 mm nel cambio di presa; ginocchio al massimo a 141°, anca a 146°; giro massimo di un osso circa 10° per fotogramma.
+- **Limite:** il video dell'uscita è su un muretto con rincorsa: la trazione da appeso è più lenta e i suoi tempi sono una scelta nostra. Accovacciato, la linguetta davanti resta in parte coperta dalla coscia.
+- **Trappola:** con mani e piedi insieme sul bordo l'anca si chiudeva oltre 165° e la coscia si schiacciava. Bacino meno inclinato, schiena più curva e ginocchia fra le braccia.
+- **Nel gioco:** la clip resta sul posto; `<uscita>_moto.json` dà i metri in avanti e in alto e la distanza dal muro.
+- **Confronto:** [le sei pose](../../production/qa/evidence/wren-definitivo/appiglio-pose.jpg)
+
+### Mosse nuove nel gioco di oggi
+- **Che cosa fa:** Porta scavalco, arrampicata e risalita sul bordo nel gioco, prima che ci sia il nuovo Wren.
+- **Stato:** in prova. Montate il 29/12; aspettano il parere di Valerio con il gioco in mano.
+- **Dove sta:** `tools/blender/wren/anima/al_gioco.py` le porta sullo scheletro di oggi; clip e strade in `assets/art/3d/characters/wren/char_wren_moves.glb` e `.json`; `src/gameplay/player/wren_moves.gd`, `player_traversal.gd`, `player_animator.gd`; valori in `src/data/player_stats.gd`. PR 953.
+- **Costo:** 0,6 MB di clip, nessuna texture. Millisecondi non misurati.
+- **Fonte:** inventata; le mosse sono le tre schede qui sopra e sotto
+- **Problema:** il gioco spingeva il corpo a velocità costante e la clip andava per conto suo: mani e piedi scivolavano. Il nuovo Wren (102 ossa, 1,80 m) non è ancora montato; quello di oggi ne ha 53 ed è alto 1,70 m.
+- **Come funziona:** la mossa si riduce del 12% intorno al punto toccato e braccia e gambe si ricalcolano perché mani e piedi restino sulla pietra. Nel gioco il corpo percorre la strada scritta nel `.json` e la clip sta sempre allo stesso istante della strada. Lo scavalco sceglie la clip più vicina all'altezza del muro (0,35, 0,9 o 1,2 m). In parete la clip avanza con i metri saliti.
+- **Valori cambiati:** salita da 1,5 a 0,75 m/s, con più presa prima di stancarsi; lo scavalco parte fino a 1,1 m dal muro (`vault_reach`) e dura quanto la clip: `vault_time` non c'è più; la risalita dura circa 2,5 s (`ledge_rate`).
+- **Controllo:** `tests/unit/player/test_wren_moves.gd` e `tests/integration/player/test_traversal.gd`. [Fotogrammi in Godot](../../production/qa/evidence/wren-definitivo/mosse-nel-gioco-godot.jpg).
+- **Limite:** la scala a pioli usa ancora le clip vecchie. Di lato in parete si ripete la salita. Accovacciato sul bordo l'asta della lancia sfiora la testa. Le mani si agganciano al muro, non alle singole pietre.
+
+### Borsa e linguette appoggiate alla coscia
+- **Che cosa fa:** Tiene la borsa e le linguette della cintura sopra i pantaloni quando la coscia si alza.
+- **Stato:** in prova. Applicata il 29/12 a corsa, salto lungo, discesa, colpo pesante e pose dello scavalco; la camminata non ne aveva bisogno. Capriola, salto e colpo leggero non sono ancora passati di qui.
+- **Dove sta:** `tools/blender/wren/anima/appoggia_cintura.py`. PR 890.
+- **Costo:** nessuno in gioco: cambia solo le chiavi di tre ossa della clip.
+- **Fonte:** inventata
+- **Problema:** con la coscia alta la borsa ci finiva dentro e ne spuntava solo il bordo chiaro, che sembrava pelle tra le gambe.
+- **Come funziona:** a ogni fotogramma prova giri in avanti e in fuori e tiene quello che costa meno: un millimetro che affonda vale due gradi di giro. Dentro o fuori lo decide l'angolo solido delle braghe, che regge anche se il tubo è aperto. Poi il giro si distende nel tempo, senza scendere sotto il minimo.
+- **Misurato:** la borsa non entra più nei pantaloni in corsa e colpo pesante, 4 mm al massimo nel salto lungo e 14 nell'accosciata della discesa, dove una linguetta entra ancora di 40 mm. Dal 29/12 le linguette possono girare fino a 78° invece di 48°: in salita e appiglio si sdraiano sulla coscia. Le mosse di prima non sono state rifatte con il limite nuovo.
+- **Trappole:** la distanza dalla faccia più vicina, da sola, inganna: vicino al bordo aperto dà per interni punti che sono fuori e la borsa si ribalta.
+
+### Posa viva da fermo e gesti
+- **Che cosa fa:** Tiene vivo Wren quando sta fermo, con respiro, peso che passa da una gamba all'altra e tre gesti.
+- **Stato:** in prova. Approvata da Valerio (29/12) tranne le mani "a paletta", rifatte: aspettano il suo parere. La logica che la accende nel gioco non è ancora scritta.
+- **Dove sta:** `tools/blender/wren/anima/fermo.py`, occhi e palpebre in `prototypes/wren-animazioni/volto.gd`. PR 890.
+- **Costo:** non misurato.
+- **Fonte:** inventata
+- **Problema:** un personaggio fermo e immobile sembra un manichino.
+- **Come funziona:** il ciclo dura 16 s, con quattro respiri e un cambio di gamba non simmetrico. Ogni gesto (si guarda intorno, si sistema la giacca, scioglie la spalla) è lo stesso ciclo dal secondo zero con un movimento sopra: alla fine il ciclo riprende dallo stesso secondo. Prima si muovono gli occhi, poi la testa, poi il busto. Occhi e palpebre stanno in un file a parte, un valore per fotogramma.
+- **Come si accende (deciso con Valerio):** un gesto dopo 6-8 s senza comandi, mai due volte lo stesso di fila; qualsiasi tasto lo interrompe subito; niente gesti in combattimento; la telecamera non si muove da sola.
+- **Misurato:** mani nei vestiti al massimo 3 mm; 17 mm per i fotogrammi in cui le dita prendono e lasciano la giacca.
 
 ### Salti, capriole e colpi da movimento catturato
 - **Che cosa fa:** Salti, capriole e colpi di spada ricavati da movimenti catturati.
-- **Stato:** in prova. In attesa del parere di Valerio.
-- **Dove sta:** `tools/blender/wren/anima/azione.py`, schede in `anima/schede/`, film di prova in `prototypes/wren-animazioni/`. PR 890.
+- **Stato:** in prova. Valerio tiene salto, capriola e colpo leggero come base; il colpo pesante a spazzata è bocciato (29/12) e si rifà da [pose costruite da zero](#pose-chiave-costruite-da-zero).
+- **Dove sta:** `tools/blender/wren/anima/azione.py`, `tocca_corpo.py`, `esporta_colpo.py`, schede in `anima/schede/`, film di prova in `prototypes/wren-animazioni/`. PR 890.
 - **Costo:** non misurato.
 - **Fonte:** pratica comune, script nostro
 - **Problema:** una mossa singola non si ripete, si stacca da terra, tocca il suolo con tutto il corpo e porta una spada che l'attore non aveva.
@@ -185,8 +293,18 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
   - Spada: la mano destra decide la lama, la sinistra arriva al manico con due ossa. Il polso resta indietro nel caricamento (circa 110° fra lama e avambraccio) e frusta fino a 35° all'impatto.
   - Lama e corpo: testa, collo, spalle e schiena sono capsule. Se la lama ci entra, si sposta la mano quanto basta e la correzione si distribuisce sui fotogrammi vicini; nel caricamento una posa di guardia tiene i gomiti naturali.
   - Ginocchio: a gamba tesa lo guida la punta del piede, perché lì la cattura è solo rumore.
-- **Misurato:** salto 1,73 s; capriola 1,18 s, il corpo non scende sotto terra e resta entro 2 cm dal suolo, tranne un tuffo di 6 cm all'inizio; colpo leggero 0,8 s; colpo pesante 1,45 s. Le gambe dei colpi girano al massimo 6° a fotogramma (prima lo scatto era di 27°).
-- **Scartate:** 02_08 per il colpo leggero (a una mano, la lama non segue un piano); 80_71 senza specchiarla (caricava dal lato sbagliato).
+  - Mani e avambracci fuori dal corpo: `tocca_corpo.py` lancia raggi dall'asse del corpo verso fuori, misura di quanto pelle e vestiti sporgono oltre la mano e allarga il braccio dalla spalla, con la spinta distribuita sui fotogrammi vicini. Il punto più vicino sulla superficie non basta: su giacca e cintura, che sono gusci aperti, sbaglia lato.
+  - Capriola: mento al petto e testa verso la spalla sinistra (`raccogli_testa`): il peso passa da gomito a braccio, spalla e schiena, e la pelle della testa resta ad almeno 8 cm da terra (prima 7 mm).
+  - Atterraggio (`talloni`): dopo l'avampiede il tallone scende a terra in 4 fotogrammi e ci resta, mentre ginocchia, anche e busto assorbono.
+  - Colpi (`torci`, `mani`, `lama`): bacino, poi petto, poi lama; dopo l'impatto un passo assorbe lo slancio e la guardia torna senza fermarsi.
+  - Verso del filo: nel colpo guarda dove va la lama, da ferma segue l'avambraccio. Seguendo solo l'avambraccio la mano si ribaltava all'impatto.
+  - Gomito: a braccio quasi teso non ha un verso stabile e scatta. Il suo verso si liscia nel tempo, una volta sola (a ogni giro del calcolo si sposterebbe), e il polso rallenta prima del limite. Scatto massimo del colpo pesante da 20° a 5,5°, del leggero 3,4°.
+  - Fasi (`fasi`): carica, colpo, impatto, recupero e concatena sono segnalibri dell'azione. `esporta_colpo.py` scrive sorgente Blender, GLB e un JSON con base e punta della lama a ogni fotogramma, per scie ed effetti.
+- **Misurato dopo le correzioni:** mani e avambracci nel corpo, al massimo: corsa da 143 a 4 mm, camminata da 31 a 2, salto da 64 a 2, capriola da 250 a 0. Capriola: in tutto il rotolamento il punto più basso sta entro 1 cm da terra; resta un tuffo di 5 cm per tre fotogrammi, com'è nella cattura. Corsa: busto a 9° in avanti (prima 5°), sguardo dritto. Tallone del salto a 1-2 mm da terra dal quarto fotogramma dopo il contatto (prima restava a 40-57). Lama nel corpo nei quattro colpi nuovi: al massimo 5 mm.
+- **Misurato al primo giro:** salto 1,73 s; capriola 1,18 s, il corpo non scende sotto terra e resta entro 2 cm dal suolo, tranne un tuffo di 6 cm all'inizio; colpo leggero 0,8 s; colpo pesante 1,45 s. Le gambe dei colpi girano al massimo 6° a fotogramma (prima lo scatto era di 27°).
+- **Colpi scelti da Valerio (28/12):** leggero da 02_08 (montante a una mano, scherma vera, impatto a 0,27 s) e pesante da 124_07 (spazzata larga a due mani, battuta di baseball, impatto a 0,52 s). Sono la base; quelli personalizzati si faranno dopo tutte le animazioni base e la mappa completa. Non scelte: diagonale a due mani (124_07) e fendente dall'alto (79_01), nei file del progetto, `wren/animazioni/colpi-in-scelta/`. Le catture del primo giro giravano il bacino solo di 4-28°: per questo i colpi sembravano deboli.
+- **Cercate e non usabili:** catture di spada a due mani. Bath "Touché" non è raggiungibile e ha un file di licenza incerta, Longsword di EUROCAST è chiusa, longsword-spatial-physics-100 su Hugging Face è vuota.
+- **Scartate al primo giro:** 02_08 per il colpo leggero con la lama su un piano (ora la direzione della lama è data a mano); 80_71 senza specchiarla (caricava dal lato sbagliato).
 
 ### Guardia degli scarponi
 - **Che cosa fa:** Evita che gli scarponi entrino negli scalini, guardando un attimo avanti.

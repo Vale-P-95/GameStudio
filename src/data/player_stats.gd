@@ -32,6 +32,8 @@ extends Resource
 ## The dodge takes two shapes (piano del moveset, mosse 25-26): a short side
 ## step while locked on, a long roll otherwise. `dodge_*` is the step.
 @export var dodge_distance: float = 2.5
+## Way of a dodge with the stick at rest: -1 backwards, 1 forwards.
+@export var still_dodge: float = -1.0
 @export var dodge_time: float = 0.25
 ## Invulnerability window, measured from the start of the dodge.
 @export var dodge_iframes: float = 0.2
@@ -143,7 +145,8 @@ extends Resource
 @export var vault_max_depth: float = 1.0
 ## Minimum ground speed for an automatic vault, m/s.
 @export var vault_min_speed: float = 3.0
-@export var vault_time: float = 0.4
+## How far ahead a vault is seen on the run: she needs the last steps for the take-off (m).
+@export var vault_reach: float = 1.1
 ## How far ahead the sensors look for obstacles, metres.
 @export var traversal_reach: float = 0.7
 ## Highest step (stair, sill, deck) Wren walks up without jumping, metres.
@@ -156,7 +159,10 @@ extends Resource
 @export var ladder_speed: float = 1.8
 ## Highest ledge Wren grabs with the jump button (mossa 7).
 @export var ledge_max_height: float = 2.2
+## Seconds of the step off the top of a ladder.
 @export var ledge_time: float = 0.6
+## How fast the pull-up onto an edge runs: 1 as it was made (2.3 s hanging, less from a low edge).
+@export var ledge_rate: float = 1.0
 ## Slide from a sprint with the dodge button (mossa 8).
 @export var slide_time: float = 0.7
 ## Body height while sliding: passes under 1 m of clearance.
@@ -173,12 +179,12 @@ extends Resource
 ## A dodge press this long before touching down turns into a landing roll.
 @export var landing_roll_buffer: float = 0.3
 ## Climbing on marked surfaces (mossa 10, I-47 and I-52).
-@export var climb_speed: float = 1.5
+@export var climb_speed: float = 0.75
 ## Seconds of climbing that cost nothing: short climbs are free.
-@export var climb_free_time: float = 2.5
+@export var climb_free_time: float = 5.0
 ## Grip, in seconds, spent on long climbs after the free time; refills on rest holds.
-@export var climb_grip: float = 5.0
-@export var climb_grip_regen: float = 2.0
+@export var climb_grip: float = 10.0
+@export var climb_grip_regen: float = 4.0
 ## Push away from the wall when jumping off it, m/s (back and up).
 @export var climb_jump_back: float = 4.0
 @export var climb_jump_up: float = 4.0

@@ -23,7 +23,7 @@ const CLIPS := {
 	&"formula": &"Interact",
 	&"death": &"Death01",
 	&"skid": &"Jump_Land",
-	# Traversal stand-ins until Wren has her own clips (PR B del moveset).
+	# Vault, wall climb and pull-up have their own (WrenMoves); these are for the ladder.
 	&"vault": &"Jump_Start",
 	&"ledge": &"PickUp_Table",
 	&"slide": &"Crouch_Fwd",
@@ -345,6 +345,7 @@ func _ready() -> void:
 		return
 	add_combat_clips(animation_player)
 	WeaponGestures.add_clips(animation_player)
+	WrenMoves.add_clips(animation_player)
 	_build_tree()
 	_add_string_hand()
 	_add_modifiers()
@@ -368,6 +369,7 @@ func _physics_process(delta: float) -> void:
 	tree.set(&"parameters/move/gait/blend_position", _gait_speed)
 	tree.set(&"parameters/move/carry/blend_amount", _carry)
 	gestures.follow(flat.length())
+	WrenMoves.follow(tree, player.traversal)
 	var gait_scale := gait_time_scale(_gait_speed)
 	if has_road_run():
 		gait_scale = road_time_scale(_gait_speed, gait_scale)
@@ -698,14 +700,12 @@ func _on_state_changed(state: Player.State) -> void:
 				SkidDust.spawn(player.get_parent(), player.global_position, player.velocity)
 		Player.State.BLOCK:
 			_go(&"guard")
-		Player.State.VAULT:
-			play_one_shot(&"vault", player.stats.vault_time)
-		Player.State.LEDGE:
+		Player.State.LEDGE when player.traversal.clip_state() == &"ledge":
 			play_one_shot(&"ledge", player.stats.ledge_time)
+		Player.State.VAULT, Player.State.LEDGE, Player.State.CLIMB:
+			_go(player.traversal.clip_state())
 		Player.State.SLIDE:
 			_go(&"slide")
-		Player.State.CLIMB:
-			_go(&"climb")
 		Player.State.ROLL:
 			play_one_shot(&"roll", player.stats.roll_time)
 		Player.State.LAND_HARD:
@@ -981,6 +981,7 @@ func _build_tree() -> void:
 			step.animation = STEP_CLIPS[id]
 			_machine.add_node(id, step)
 			ids.append(id)
+	ids.append_array(WrenMoves.add_states(_machine))
 	for from in ids:
 		for to in ids:
 			if from != to:

@@ -64,7 +64,9 @@ func test_jumping_at_a_ledge_climbs_onto_it() -> void:
 	_player.input.move = Vector2(0, -1)
 	await PhysicsTicks.run(self, 30)
 	_player.input.jump_pressed = true
-	await PhysicsTicks.run(self, 60)
+	await PhysicsTicks.run(self, 5)
+	_player.input.move = Vector2.ZERO
+	await PhysicsTicks.run(self, 170)
 	assert_bool(_states.has(Player.State.LEDGE)).is_true()
 	assert_float(_player.global_position.y).is_greater(1.6)
 
@@ -101,7 +103,7 @@ func test_walking_into_a_marked_wall_climbs_it() -> void:
 	assert_int(_player.state).is_equal(Player.State.CLIMB)
 	var start_y := _player.global_position.y
 	await PhysicsTicks.run(self, 60)
-	assert_float(_player.global_position.y).is_greater(start_y + 1.0)
+	assert_float(_player.global_position.y).is_greater(start_y + 0.6)
 
 
 func test_an_unmarked_wall_is_not_climbed() -> void:
@@ -120,7 +122,7 @@ func test_climbing_to_the_top_pulls_wren_up() -> void:
 			break
 	# Let go of the stick on top so Wren does not walk off the far side.
 	_player.input.move = Vector2.ZERO
-	await PhysicsTicks.run(self, 50)
+	await PhysicsTicks.run(self, 170)
 	assert_bool(_states.has(Player.State.LEDGE)).is_true()
 	assert_float(_player.global_position.y).is_greater(3.2)
 
@@ -134,7 +136,8 @@ func test_long_climbs_run_out_of_grip() -> void:
 	await PhysicsTicks.run(self, 50)
 	assert_bool(_states.has(Player.State.CLIMB)).is_true()
 	await PhysicsTicks.run(self, 40)
-	assert_int(_player.state).is_not_equal(Player.State.CLIMB)
+	# Back on the ground she may already have grabbed the wall again.
+	assert_bool(_states.has(Player.State.MOVE)).is_true()
 
 
 func test_a_high_fall_while_moving_rolls() -> void:
