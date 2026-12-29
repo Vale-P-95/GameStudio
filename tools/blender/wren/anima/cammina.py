@@ -713,7 +713,8 @@ def scrivi(ob, c, P, pose, nome):
     sc = bpy.context.scene
     sc.render.fps, sc.frame_start, sc.frame_end = FPS, 0, n - 1
     prima = {}
-    dita = np.broadcast_to(np.asarray(c["chiude_dita"], float), n)
+    chiude = c["chiude_dita"] if isinstance(c["chiude_dita"], dict) else {q: c["chiude_dita"] for q in "LR"}
+    dita = {q: np.broadcast_to(np.asarray(chiude[q], float), n) for q in "LR"}
     for f in range(n + 1 if c.get("ciclo", True) else n):  # un ciclo ripete il primo fotogramma in fondo
         k = f % n
         S.azzera(ob)
@@ -723,11 +724,12 @@ def scrivi(ob, c, P, pose, nome):
             if q in c.get("impugna", ""):
                 prova_presa.stringi(ob, q)  # le dita stanno sul manico, il polso lo decide la lama
                 continue
-            MANI.dita(ob, S.ruota, q, float(dita[k]), float(np.clip(-seg["polso", q][k], -9, 9)))
+            MANI.dita(ob, S.ruota, q, float(dita[q][k]), float(np.clip(-seg["polso", q][k], -9, 9)))
             S.ruota(ob, f"DEF-hand.{q}", (1, 0, 0), -float(np.clip(seg["polso", q][k], -9, 9)))
         for lembo in LEMBI:
             su, giu = (x[k] for x in seg["giacca", lembo])
-            atti.giacca(ob, lembo, float(su), float(giu))
+            tira = float(c["tira_giacca"][lembo][k]) if "tira_giacca" in c else 0.0  # le mani che la muovono
+            atti.giacca(ob, lembo, float(su) + tira, float(giu) + 0.5 * tira)
         for lato, ang in CAPELLI.items():
             a = math.radians(ang)
             asse = Vector((0, 0, -1)).cross(Vector((math.sin(a), -math.cos(a), 0)))

@@ -30,7 +30,11 @@ const NOMI := {
 	"salta": "Salto",
 	"capriola": "Capriola",
 	"colpo_leggero": "Colpo leggero",
-	"colpo_pesante": "Colpo pesante"
+	"colpo_pesante": "Colpo pesante",
+	"fermo": "Fermo sul posto",
+	"guarda": "Si guarda intorno",
+	"giacca": "Si sistema la giacca",
+	"spalle": "Scioglie spalla e collo"
 }
 const FERMO := 0.3
 const AVVIO := 12
