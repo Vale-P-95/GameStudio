@@ -2,9 +2,8 @@ extends "res://regia.gd"
 ## Prove brevi: legge prova.json, un elenco di scene, e salva i fotogrammi in PNG.
 ## Ogni scena: nome, mossa, inq, da, a, [vecchio_sole], [file].
 ## Le pose ferme si danno con "pose": [numeri].
-## Una sequenza: "seq": [[mossa, secondo iniziale, secondo finale], ...], "fps", "lento" (0.4 = rallentato);
+## Una sequenza: "seq": [[mossa, da, a], ...] in secondi, "fps", "lento" (0.4 = rallentato);
 ## salva JPEG numerati e muove anche palpebre e occhi, se c'e' <mossa>_volto.json.
-
 var _volto: VoltoVivo
 
 
