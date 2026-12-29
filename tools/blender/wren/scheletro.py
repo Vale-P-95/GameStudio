@@ -149,7 +149,11 @@ def aiuti(ob, attivi=True):
             fuori = Vector((0, 0, 0))
             if attivi and q.angle > .01:
                 asse = Vector(q.axis)
-                fuori = (mezza @ asse.cross(Vector((0, 1, 0)))) * -spinta * scala * (1 - math.cos(q.angle))
+                piega = spinta * (1 - math.cos(q.angle))
+                if nome == "knee":  # molto chiuso: la rotula sporge, altrimenti il ginocchio si appiattisce
+                    u = max(0.0, min(1.0, (math.degrees(q.angle) - 60) / 80))
+                    piega += .018 * u * u * (3 - 2 * u)
+                fuori = (mezza @ asse.cross(Vector((0, 1, 0)))) * -piega * scala
             p.location = fuori
     cintura(ob, attivi)
     bpy.context.view_layer.update()

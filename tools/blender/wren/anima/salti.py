@@ -151,7 +151,8 @@ def pianta_ferma(punto, scheda, t):
         p[:, 1] = p[:, 1] * (1 - w) + y * w
 
 
-def anima(P, scheda, stati, tempi, forma, via=None):
+def anima(P, scheda, stati, tempi, forma, via=None, ritocca=None):
+    """ritocca(punto, rot, t): correzioni alle curve prima di montare i fotogrammi (contatti con un muretto, per esempio)."""
     n = round(tempi[-1] * C.FPS) + 1
     t = np.arange(n) / C.FPS
     ritardi = scheda.get("ritardi", {})
@@ -167,6 +168,8 @@ def anima(P, scheda, stati, tempi, forma, via=None):
         rot[nome] = giri(quando(parte), [s["rot"][nome] for s in stati], t, morbido)
     punto = {k: curva(quando(k.split()[0]), [s[k] for s in stati], t, morbido) for k in stati[0] if k not in ("rot", "resto")}
     pianta_ferma(punto, scheda, t)
+    if ritocca:
+        ritocca(punto, rot, t)
     pose, mis = [], {}
     for k in range(n):
         P.inizia(punto["bacino"][k].copy())
