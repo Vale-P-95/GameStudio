@@ -208,15 +208,16 @@ func apply_quality(high: bool) -> void:
 	_filter_shadows()
 
 
-## At dusk two lights pay for the samples, and one step less is not seen: the sun is behind the
-## houses, and the open sky has wide shadows with no edge.
+## The same by day and at dusk: one step below the softest is hardly seen, and saves 1,5-4 ms by day
+## (chosen by Valerio, 29/12). Nothing changes while the hours run.
 func _filter_shadows() -> void:
-	var quality := RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
-	if _high_quality and _open_sky.visible:
-		quality = RenderingServer.SHADOW_QUALITY_SOFT_HIGH
-	elif _high_quality:
-		quality = RenderingServer.SHADOW_QUALITY_SOFT_ULTRA
-	RenderingServer.directional_soft_shadow_filter_set_quality(quality)
+	RenderingServer.directional_soft_shadow_filter_set_quality(
+		(
+			RenderingServer.SHADOW_QUALITY_SOFT_HIGH
+			if _high_quality
+			else RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
+		)
+	)
 
 
 ## Moves the clock to one of LIGHTS and stops it there.
@@ -412,7 +413,7 @@ func _look_down_the_hatch(delta: float) -> void:
 ## The painted sky, and what the clock needs to light the place.
 func _light() -> void:
 	sun = $Sun
-	_open_sky.visibility_changed.connect(_filter_shadows)
+	_filter_shadows()
 	environment = ($WorldEnvironment as WorldEnvironment).environment
 	environment.sky = StorybookAtmosphere.make_sky()
 	lighting = StillmereLighting.load_file(lighting_path)

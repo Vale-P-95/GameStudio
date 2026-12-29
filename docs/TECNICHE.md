@@ -321,7 +321,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Acqua e riva](#acqua-e-riva) | 16 | 8 | 5 |
 | [Vento e vita nell'aria](#vento-e-vita-nellaria) | 4 | 4 |  |
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 12 | 8 | 3 |
-| [Luce e ombre](#luce-e-ombre) | 37 | 8 | 19 |
+| [Luce e ombre](#luce-e-ombre) | 38 | 8 | 20 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 6 | 4 |  |
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 31 | 9 | 10 |
 | [Piante](#piante) | 16 | 6 | 3 |
@@ -444,6 +444,7 @@ Schede complete: [tecniche/luce.md](tecniche/luce.md)
 | <a id="candele-senza-lampade"></a>[Candele senza lampade](tecniche/luce.md#candele-senza-lampade) | nel porto di prova | Le candele accese illuminano la stanza senza aggiungere una sola luce in tempo reale. |
 | <a id="riflessi-del-mare-sulle-volte"></a>[Riflessi del mare sulle volte](tecniche/luce.md#riflessi-del-mare-sulle-volte) | nel porto di prova | La luce del sole rimbalzata dal mare corre sui soffitti delle stanze aperte sull'acqua. |
 | <a id="pulizia-della-luce-calcolata-nei-punti"></a>[Pulizia della luce calcolata nei punti](tecniche/luce.md#pulizia-della-luce-calcolata-nei-punti) | strumento in uso | Toglie puntini e macchie dalla luce calcolata in Blender, senza ricalcolarla. |
+| <a id="ombre-del-sole-un-gradino-meno-morbide-di-giorno"></a>[Ombre del sole un gradino meno morbide di giorno](tecniche/luce.md#ombre-del-sole-un-gradino-meno-morbide-di-giorno) | nel porto di prova | Filtra le ombre del sole del porto con meno campioni, di giorno come già al tramonto. |
 
 ### Nebbia, fumo e raggi
 
