@@ -32,6 +32,7 @@ FUORI.mkdir(parents=True, exist_ok=True)
 sys.path[:0] = [str(QUI), str(PEZZI)]
 
 import pezzi_veri as P
+
 from rompi import consuma_gradino, scheggia
 
 BLOCCO = P.blocco

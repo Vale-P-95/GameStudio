@@ -49,7 +49,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 10 | 8 | 1 |
 | [Luce e ombre](#luce-e-ombre) | 33 | 8 | 16 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 6 | 4 |  |
-| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 25 | 9 | 4 |
+| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 26 | 9 | 4 |
 | [Piante](#piante) | 14 | 6 | 1 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 25 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 17 | 6 | 1 |
@@ -209,6 +209,7 @@ Schede complete: [tecniche/superfici.md](tecniche/superfici.md)
 | <a id="filtro-kuwahara-sulle-texture"></a>[Filtro Kuwahara sulle texture](tecniche/superfici.md#filtro-kuwahara-sulle-texture) | scartata | Semplificava le immagini dei materiali come un dipinto. |
 | <a id="filo-chiaro-dipinto-sugli-spigoli"></a>[Filo chiaro dipinto sugli spigoli](tecniche/superfici.md#filo-chiaro-dipinto-sugli-spigoli) | scartata | Schiariva gli spigoli per farli leggere meglio. |
 | <a id="schegge-e-gradini-consumati-nel-generatore"></a>[Schegge e gradini consumati nel generatore](tecniche/superfici.md#schegge-e-gradini-consumati-nel-generatore) | in prova | Stacca angoli e tratti di spigolo dalle pietre e incava le pedate dove si mette il piede. |
+| <a id="crepe-pietre-mancanti-e-intonaco-caduto-con-un-motivo"></a>[Crepe, pietre mancanti e intonaco caduto con un motivo](tecniche/superfici.md#crepe-pietre-mancanti-e-intonaco-caduto-con-un-motivo) | in prova | Rovina un edificio e un muretto: crepa, pietre uscite dal muro e rimaste ai piedi o in acqua, intonaco a chiazze, ardesie volate via. |
 
 ### Piante
 
