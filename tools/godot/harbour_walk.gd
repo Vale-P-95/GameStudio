@@ -15,11 +15,6 @@ extends "res://tools/godot/harbour_cost.gd"
 ## Metres a frame: 4.5 m/s at 60 frames a second.
 const STEP_M := 0.075
 const PASSES: Array[String] = ["primo", "secondo"]
-## The budgets of a frame at 60 and at 30 frames a second (ms).
-const BUDGET_60 := 16.7
-const BUDGET_30 := 33.3
-## A frame this many times the median one is a jerk.
-const JERK := 2.0
 const WORST_KEPT := 5
 
 var _walks: Array[Dictionary] = []
@@ -86,34 +81,6 @@ static func places_along(route: Dictionary, step: float) -> Array[Vector4]:
 			next += step
 		walked += way.length()
 	return places
-
-
-## The figures of a list of frame times (ms).
-static func stats(times: Array[float]) -> Dictionary:
-	if times.is_empty():
-		return {}
-	var ordered := times.duplicate()
-	ordered.sort()
-	var median: float = ordered[_rank(ordered.size(), 0.5)]
-	var total := 0.0
-	for one in times:
-		total += one
-	return {
-		"fotogrammi": times.size(),
-		"medio_ms": total / times.size(),
-		"p50_ms": median,
-		"p95_ms": ordered[_rank(ordered.size(), 0.95)],
-		"p99_ms": ordered[_rank(ordered.size(), 0.99)],
-		"massimo_ms": ordered[-1],
-		"oltre_16_7": times.filter(func(t: float) -> bool: return t > BUDGET_60).size(),
-		"oltre_33_3": times.filter(func(t: float) -> bool: return t > BUDGET_30).size(),
-		"scatti": times.filter(func(t: float) -> bool: return t > median * JERK).size(),
-	}
-
-
-## Nearest rank: the smallest value with at least `share` of the list at or below it.
-static func _rank(count: int, share: float) -> int:
-	return clampi(ceili(count * share) - 1, 0, count - 1)
 
 
 func _walk(light: String, title: String, turn: String, places: Array[Vector4]) -> void:

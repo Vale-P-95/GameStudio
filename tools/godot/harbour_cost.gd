@@ -61,6 +61,11 @@ const SETTLE := 6
 const FARTHEST := 8.0
 ## How far the eye of the game is from her face (m): it chooses how fine her meshes are.
 const NEW_WREN_FROM := 4.2
+## The budgets of a frame at 60 and at 30 frames a second (ms).
+const BUDGET_60 := 16.7
+const BUDGET_30 := 33.3
+## A frame this many times the median one is a jerk.
+const JERK := 2.0
 const WARM_UP := 30
 const MEASURED := 90
 const LOOKED := 15
@@ -639,6 +644,34 @@ func _gpu_ms() -> float:
 	return RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid())
 
 
+## The figures of a list of frame times (ms).
+static func stats(times: Array[float]) -> Dictionary:
+	if times.is_empty():
+		return {}
+	var ordered := times.duplicate()
+	ordered.sort()
+	var median: float = ordered[_rank(ordered.size(), 0.5)]
+	var total := 0.0
+	for one in times:
+		total += one
+	return {
+		"fotogrammi": times.size(),
+		"medio_ms": total / times.size(),
+		"p50_ms": median,
+		"p95_ms": ordered[_rank(ordered.size(), 0.95)],
+		"p99_ms": ordered[_rank(ordered.size(), 0.99)],
+		"massimo_ms": ordered[-1],
+		"oltre_16_7": times.filter(func(t: float) -> bool: return t > BUDGET_60).size(),
+		"oltre_33_3": times.filter(func(t: float) -> bool: return t > BUDGET_30).size(),
+		"scatti": times.filter(func(t: float) -> bool: return t > median * JERK).size(),
+	}
+
+
+## Nearest rank: the smallest value with at least `share` of the list at or below it.
+static func _rank(count: int, share: float) -> int:
+	return clampi(ceili(count * share) - 1, 0, count - 1)
+
+
 func _measure(light: String, spot: Vector4, title: String) -> void:
 	await CardRest.rest(get_tree())
 	await _frames(1 if _software else WARM_UP)
@@ -649,6 +682,9 @@ func _measure(light: String, spot: Vector4, title: String) -> void:
 	var playing := 0.0
 	var total := 0.0
 	var worst := 0.0
+	var frame_times: Array[float] = []
+	var card_times: Array[float] = []
+	var processor_times: Array[float] = []
 	var last := Time.get_ticks_usec()
 	for i in frames:
 		await get_tree().process_frame
@@ -657,10 +693,19 @@ func _measure(light: String, spot: Vector4, title: String) -> void:
 		last = now
 		total += spent
 		worst = maxf(worst, spent)
-		gpu += _gpu_ms()
-		drawing += RenderingServer.viewport_get_measured_render_time_cpu(screen)
-		drawing += RenderingServer.get_frame_setup_time_cpu()
-		playing += Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
+		var on_card := _gpu_ms()
+		var draws := RenderingServer.viewport_get_measured_render_time_cpu(screen)
+		draws += RenderingServer.get_frame_setup_time_cpu()
+		var plays := Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
+		gpu += on_card
+		drawing += draws
+		playing += plays
+		frame_times.append(spent)
+		card_times.append(on_card)
+		processor_times.append(draws + plays)
+	var by_frame := stats(frame_times)
+	var by_card := stats(card_times)
+	var by_processor := stats(processor_times)
 	var viewport := get_viewport()
 	if get_tree().paused or not is_true_size(title, viewport.scaling_3d_scale, _whole_scale):
 		_fail("%s, gioco in pausa o scala 3D %.2f" % [title, viewport.scaling_3d_scale])
@@ -676,6 +721,12 @@ func _measure(light: String, spot: Vector4, title: String) -> void:
 				"gpu_ms": gpu / frames,
 				"medio_ms": total / frames,
 				"peggiore_ms": worst,
+				"p99_ms": by_frame["p99_ms"],
+				"scatti": by_frame["scatti"],
+				"gpu_p99_ms": by_card["p99_ms"],
+				"gpu_massimo_ms": by_card["massimo_ms"],
+				"cpu_p99_ms": by_processor["p99_ms"],
+				"cpu_massimo_ms": by_processor["massimo_ms"],
 				"cpu_disegno_ms": drawing / frames,
 				"cpu_gioco_ms": playing / frames,
 				"memoria_mb": Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / MB,
