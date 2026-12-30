@@ -224,11 +224,30 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** la rupe è un pezzo solo a terrazze, rimagliato e mosso col `rilievo()` della riva; quanto può uscire o rientrare dipende dal posto: al filo dove si cammina, rotta verso il mare, ferma sotto il parapetto che ci poggia. Lo spostamento passa per una tangente iperbolica: tagliato di netto lasciava pareti lisce.
 - **Materiali con un motivo:** rampa alta in lastre di scisto, quella di mezzo scavata nella roccia e consumata al centro, quella bassa in arenaria mangiata dal sale con le alghe in fondo; fune negli anelli dalla parte della rupe, in basso il ferro è marcito e la fune non c'è più; beccucci per l'acqua dei ripiani; copertine cadute e rifatte.
 - **Scaletta:** pioli lisci dove si mettono i piedi, tre cambiati, lanterne accese ai ripiani, nicchia a colpi di piccone. La botola si apre solo da sotto: la scorciatoia si guadagna.
-- **Cantina e pozzo:** `grotta()` scolpisce l'aria (unione di volumi, poi `rilievo()` verso fuori, normali girate) e fa pareti, volta e pavimento in un pezzo solo; la roccia si ritira e non sporge mai, così Wren tocca ancora il grigio. Botti, barca, bitte e casotto restano grigi.
+- **Cantina e pozzo:** `grotta()` scolpisce l'aria (unione di volumi, poi `rilievo()` verso fuori, normali girate) e fa pareti, volta e pavimento in un pezzo solo; la roccia si ritira e non sporge mai, così Wren tocca ancora il grigio. Arredi nella scheda della cantina, qui sotto; il casotto resta grigio.
 - **Costo:** discesa 422 mila triangoli da vicino in 11 pezzi più 70 mila di rupe; scaletta 188 mila in 9 pezzi più 47 mila di nicchia, grotta e pilastri; versioni lontane a parte. Nessuna texture nuova. Millisecondi e memoria sul PC non misurati.
 - **Fonte:** nostra; forma del grigio invariata, materiali dalle tavole della secca e della corderia.
 - **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/discesa-scaletta-2026-12-29.jpg)
 - **Errori da non rifare:** E-286 e E-287.
+
+### Cantina sul mare: arredi da approdo e rupe tagliata attorno ai vuoti
+- **Che cosa fa:** La cantina sotto la locanda è il posto dove la merce arriva dal mare e sale col montacarichi: barca all'ormeggio, bitte e cime, botti su travi, sale e casse sollevati dall'umido, banco per pulire il pesce, scaffale, remi a parete, lumi appesi.
+- **Stato:** nel porto di prova dal 30/12, solo nella scena con le zone nuove (nodi `Cantina`, `CantinaRupe`), da far vedere a Valerio.
+- **Dove sta:** [cantina.py](../../tools/blender/narrows_porto/zone/cantina.py), [cantina_rupe.py](../../tools/blender/narrows_porto/zone/cantina_rupe.py), ingombri in `zone.py`; prova `test_ropewalk_lookout_and_cellar_are_seen_where_they_stop_her`.
+- **Come funziona:** ogni arredo ha sotto il suo grigio, che resta come collisione. La rupe disegnata per il porto passava dentro la sala e ne chiudeva a vista bocca e porta sul mare: nella scena a zone tre suoi pezzi sono sostituiti da copie senza i triangoli dentro i vuoti; `riva_porto.glb` non cambia. Una roccia in piedi (`STIPITE` in `massi_spiaggia.py`) chiude lo stipite di levante della bocca.
+- **Costo:** 353 mila triangoli da vicino, versioni lontane a parte; 19 MB di modelli, nessuna texture nuova. Memoria video stimata circa 20-25 MB. Millisecondi e memoria sul PC non misurati.
+- **Fonte:** nostra; materiali già nel porto, nessun credito.
+- **Immagine:** [spiaggia, bocca e cantina](../../production/qa/evidence/narrows-porto/massi-cantina-2026-12-30.jpg)
+- **Errori da non rifare:** E-290.
+
+### Massi in fondo alla spiaggia: rocce della riva adattate all'impronta del grigio
+- **Che cosa fa:** I 16 massi grigi che chiudono la spiaggia sono 43 rocce finite, con gli stessi ingombri e gli stessi passaggi.
+- **Stato:** nel porto di prova dal 30/12, solo nella scena con le zone nuove (nodo `HarbourShore/BeachEnd`), da far vedere a Valerio.
+- **Dove sta:** [massi_spiaggia.py](../../tools/blender/narrows_porto/zone/massi_spiaggia.py) scrive [massi_spiaggia.tres](../../src/levels/narrows_porto/zone/massi_spiaggia.tres); prove `test_finished_rocks_close_the_beach` e `test_every_new_route_there`.
+- **Come funziona:** per ogni masso cerca posa e misura di una, due o tre rocce della libreria che riempiono il volume grigio sporgendo il meno possibile (vuoti 7-15%, sporgenze 3-7%). La collisione è quella delle rocce finite.
+- **Costo:** nessun modello né texture nuovi: le rocce sono quelle già caricate per la riva.
+- **Fonte:** nostra.
+- **Errori da non rifare:** nessuno finora.
 
 ### Corno d'allarme: uno squillo di sintesi con la risposta delle scogliere
 - **Che cosa fa:** Dal tetto della vedetta Wren suona il corno: uno squillo di tre secondi e quattro echi sempre più sordi.

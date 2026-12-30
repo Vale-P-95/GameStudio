@@ -127,7 +127,9 @@ func test_finished_rocks_close_the_beach() -> void:
 		if not hit.is_empty():
 			(
 				assert_float((hit["position"] as Vector3).y)
-				. override_failure_message("%s: cima a %.2f, non %.2f" % [middle, hit["position"].y, top])
+				. override_failure_message(
+					"%s: cima a %.2f, non %.2f" % [middle, hit["position"].y, top]
+				)
 				. is_between(top - 1.2, top + 0.4)
 			)
 

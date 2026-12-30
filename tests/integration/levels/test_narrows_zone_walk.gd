@@ -22,7 +22,11 @@ const LOOKOUT_PATH: Array[Vector2] = [
 	Vector2(-26.4, -49.0), Vector2(-29.45, -49.6), Vector2(-32.1, -52.0), Vector2(-26.4, -57.0)
 ]
 const BEACH_WALK: Array[Vector2] = [
-	Vector2(-5.0, 12.8), Vector2(6.0, 12.4), Vector2(18.0, 14.6), Vector2(33.0, 13.4), Vector2(40.6, 5.0)
+	Vector2(-5.0, 12.8),
+	Vector2(6.0, 12.4),
+	Vector2(18.0, 14.6),
+	Vector2(33.0, 13.4),
+	Vector2(40.6, 5.0)
 ]
 
 
@@ -232,17 +236,8 @@ func test_nobody_gets_on_a_roof() -> void:
 	assert_str("\n".join(faults.keys())).is_empty()
 
 
-func test_every_new_route_there() -> void:
-	await _walk_all(false)
-	assert_bool(_level.gates[0].is_open).is_true()
-
-
-func test_every_new_route_back() -> void:
-	await _walk_all(true)
-
-
 ## Along the foot of the rocks that close the beach, there and back.
-func test_the_rocks_at_the_end_of_the_beach_leave_the_way_free() -> void:
+func _walk_the_beach() -> void:
 	var wren := _wren_at(Vector3(BEACH_WALK[0].x, 0.3, BEACH_WALK[0].y))
 	await PhysicsTicks.run(self, 20)
 	var walk := Walk.new()
@@ -259,6 +254,16 @@ func test_the_rocks_at_the_end_of_the_beach_leave_the_way_free() -> void:
 	assert_str(walk.fault).is_empty()
 	assert_int(walk.next).is_equal(walk.corners.size())
 	wren.free()
+
+
+func test_every_new_route_there() -> void:
+	await _walk_all(false)
+	assert_bool(_level.gates[0].is_open).is_true()
+	await _walk_the_beach()
+
+
+func test_every_new_route_back() -> void:
+	await _walk_all(true)
 
 
 func test_every_place_has_ground_and_room() -> void:
