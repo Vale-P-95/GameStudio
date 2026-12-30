@@ -22,8 +22,16 @@ func test_the_layout_has_every_bus_and_nothing_skips_the_sliders() -> void:
 		&"UI": &"SFX",
 		&"Ambience": &"Master",
 		&"Voice": &"Master",
-		&"Sea": &"Master",
-		&"Gulls": &"Master",
+		&"Sea": &"Ambience",
+		&"Gulls": &"Ambience",
+		&"Wind": &"Ambience",
+		&"Pines": &"Ambience",
+		&"Fire": &"Ambience",
+		&"Creaks": &"Ambience",
+		&"Laundry": &"Ambience",
+		&"Rain": &"Ambience",
+		&"Cellar": &"Ambience",
+		&"Wreck": &"Ambience",
 		&"Steps": &"Master",
 	}
 	for bus: StringName in sends:

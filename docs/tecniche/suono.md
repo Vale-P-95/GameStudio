@@ -78,7 +78,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Esito in breve:** nessun sottofondo fisso, volumi separati per gruppo
 - **Problema:** un letto d'ambiente uguale dappertutto stanca e copre passi e musica.
 - **Come funziona:** punti lungo la riva, sulle alture, fra i pini, in cantina, al relitto e a ogni fuoco. Due onde lente di durata diversa muovono il livello (`breath`), così il giro non si ripete a orecchio. Dentro una casa l'aria aperta scende di 15 dB in 0,8 secondi. Di notte il mare è quieto e i gabbiani tacciono. Livelli misurati con la registrazione del gioco, musica spenta: onde e vento fra −33 e −41 LUFS a seconda del posto, tema a circa −33 LUFS quando suona, con 90–180 secondi di silenzio fra una ripresa e l'altra (prima la musica copriva il mare di 35 dB sulla spiaggia).
-- **Come si usa:** si aggiunge un punto nel file dei dati. Il campo `gruppo` sceglie il volume delle opzioni (`Sea`, `Gulls`, altrimenti `Ambience`).
+- **Come si usa:** si aggiunge un punto nel file dei dati. Il campo `gruppo` sceglie il volume delle opzioni (`Sea`, `Gulls`, `Wind`, `Pines`, `Fire`, `Creaks`, `Laundry`, `Cellar`, `Wreck`; la pioggia va su `Rain`). Tutti passano dal bus `Ambience`, che li regola insieme (30/12).
 - **Limiti:** i muri non fermano il suono, conta solo se chi ascolta è in una stanza elencata in `chiusi`.
 
 ### Passi letti dal nome del pezzo

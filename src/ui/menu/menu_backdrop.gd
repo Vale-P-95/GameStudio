@@ -1,4 +1,4 @@
-## The painting behind the main menu (concept 03 of Stillmere), drifting very
+## The painting behind the main menu (the approved harbour of The Narrows), drifting very
 ## slowly, with a shadow on the side where the page lies.
 class_name MenuBackdrop
 extends Control

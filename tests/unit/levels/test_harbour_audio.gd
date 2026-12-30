@@ -55,5 +55,9 @@ func test_every_sound_named_exists_and_has_a_bus() -> void:
 	for title: String in said["voci"]:
 		for format: String in said["voci"][title]["suoni"]:
 			assert_bool(ResourceLoader.exists(HarbourAudio.CALL % (format % 1))).is_true()
-	for bus in AudioVolumes.BUSES:
-		assert_int(AudioServer.get_bus_index(bus)).is_greater(-1)
+	var voices: Array = said["voci"].values()
+	for kind in HarbourAudio.AIR + HarbourAudio.COVERED + ["fuochi"]:
+		voices.append(said[kind])
+	# Each of them can be turned down or off on its own in the options.
+	for spec: Dictionary in voices:
+		assert_array(AudioVolumes.BUSES).contains([StringName(spec["gruppo"])])

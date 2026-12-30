@@ -45,6 +45,8 @@ var graphics := GraphicsSettings.new()
 var camera := CameraSettings.new()
 ## Lessons of the first quarter hour already given. Saved under "onboarding".
 var onboarding := OnboardingState.new()
+## Health bar and small map on screen, kept in user settings.
+var hud := HudSettings.new()
 ## The first-launch comfort switches, kept in user settings.
 var presets := ComfortPresets.new()
 ## Places noted on the map and map sheets owned (I-15). Saved under "map".
@@ -94,6 +96,7 @@ func _ready() -> void:
 	audio.load_saved()
 	controls.load_saved()
 	camera.load_saved()
+	hud.load_saved()
 	graphics.load_saved()
 	graphics.apply_window(get_window())
 	add_child(AutoGraphicsDriver.new(graphics))
