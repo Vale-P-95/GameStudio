@@ -32,6 +32,7 @@ var _dwelt := 0.0
 ## False from the start of a trip until Wren has stepped off.
 var _armed := true
 var _platform: AnimatableBody3D
+var _drawn: MeshInstance3D
 var _wait_near: Area3D
 var _wait_far: Area3D
 var _bar: CollisionShape3D
@@ -52,6 +53,7 @@ func build(spec: Dictionary, material: Material) -> void:
 	var drawn := MeshInstance3D.new()
 	drawn.mesh = deck
 	drawn.position.y = -THICKNESS * 0.5
+	_drawn = drawn
 	_platform.add_child(drawn)
 	_platform.add_child(_box(deck.size, drawn.position))
 	add_child(_platform)
@@ -59,6 +61,21 @@ func build(spec: Dictionary, material: Material) -> void:
 	_wait_far = _waiting(far, spec["chiama_a"])
 	if absf(far.y - near.y) > 1.0:
 		_guard_the_drop(spec["chiama_a"])
+
+
+## Shows these in place of the plain deck: finished meshes whose origin is the middle of where she
+## stands.
+func wear(looks: Array) -> void:
+	_drawn.visible = false
+	for look: Node3D in looks:
+		look.reparent(_platform, false)
+		look.position = Vector3.ZERO
+		look.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_INHERIT
+
+
+## Height of where she stands, as it is drawn between one tick and the next.
+func height() -> float:
+	return to_local(_platform.get_global_transform_interpolated().origin).y
 
 
 func is_moving() -> bool:

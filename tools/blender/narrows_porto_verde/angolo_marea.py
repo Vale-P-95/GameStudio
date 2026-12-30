@@ -595,6 +595,10 @@ for o in S.objects:
 print({o.name: len(o.data.loop_triangles) for o in S.objects}, conta, n_pat, "patelle", flush=True)
 bpy.ops.wm.save_as_mainfile(filepath=str(Path(USCITA).with_suffix(".blend")))
 bpy.ops.export_scene.gltf(filepath=USCITA, export_format="GLB", export_yup=True, export_materials="EXPORT", export_image_format="NONE", export_vertex_color="ACTIVE", export_tangents=False)
+sys.path.insert(0, str(QUI))
+import banco_sfumato  # noqa: E402
+
+banco_sfumato.main(USCITA)  # la roccia si insabbia prima di arrivare alla spiaggia
 
 # ------------------------------------------------------------------ piante nelle fughe del muro, sopra la fascia nera
 xs, zs = np.arange(X0 + 0.15, X1 - 0.15, 0.02), np.arange(1.20, Z - 0.42, 0.015)

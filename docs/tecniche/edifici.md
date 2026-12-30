@@ -217,6 +217,18 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Immagine:** [tavola, grigio e modelli finiti](../../production/qa/evidence/narrows-porto/corderia-vedetta-2026-12-29.jpg)
 - **Errori da non rifare:** la canapa con la trama della corda sembrava una bambola di paglia: le fibre sciolte usano la vena del legno; la legatura di una matassa va attorno ai suoi fianchi, non nel vuoto in mezzo; un ripiano di roccia lasciato piano dal voxel sembra una mensola: va mosso anche in altezza.
 
+### Casotto del montacarichi, cava e anelli d'ormeggio: macchina che si muove, fronte tagliato a lastroni
+- **Che cosa fa:** Il casotto in cima al pozzo con la pedana che sale davvero alle sue funi, la cava di ardesia con la pineta dietro, e gli anelli per salire dalla spiaggia alla banchina.
+- **Stato:** nel porto di prova dal 30/12, solo nella scena con le zone nuove (nodi `Casotto`, `Cava`, `CavaTerra`, `CavaPiante`, `PinetaAlberi`, `Anelli`).
+- **Dove sta:** [casotto](../../tools/blender/narrows_porto/zone/casotto.py), [cava](../../tools/blender/narrows_porto/zone/cava.py), [fronte e suolo](../../tools/blender/narrows_porto/zone/cava_rupe.py), [anelli](../../tools/blender/narrows_porto/zone/anelli.py), [hoist_works.gd](../../src/levels/narrows_porto/zone/hoist_works.gd); prove `test_platforms_carry_her_there_and_back` e `test_the_gardens_have_the_plateau_to_themselves`.
+- **Montacarichi:** la fune ha lunghezza costante, quindi il contrappeso scende quanto sale la pedana e le due ruote girano di conseguenza; il telaio della pedana alza le due metà della sbarra quando arriva. Le funi le disegna il gioco, perché crescono e calano.
+- **Cava:** `taglio()` divide il fronte in lastroni fra banchi e tagli ritti e li fa solo rientrare, mai sporgere: Wren tocca ancora il grigio e passaggi e appigli restano quelli. La parte lavorata sfuma nella rupe naturale. Blocchi con i segni dei cunei, uno a metà dello spacco.
+- **Spiaggia:** gli anelli e le pietre passanti stanno davanti alla parete invisibile da scalare (`finished_walls`). Il banco di roccia dell'angolo di marea si insabbia a lingue prima di arrivare al bordo della sua maglia ([banco_sfumato.py](../../tools/blender/narrows_porto_verde/banco_sfumato.py)): cambia solo il colore, non le quote.
+- **Costo:** triangoli da vicino: casotto 287 mila, cava 578 mila in pezzi separati, fronte e rupe 381 mila alleggeriti dal motore, anelli 13 mila. 59 MB di modelli, nessuna texture nuova. Millisecondi e memoria sul PC non misurati.
+- **Fonte:** nostra; tavole della cantina sul mare e della cava approvate il 28/12, forma del grigio invariata.
+- **Immagine:** [resa in Godot](../../production/qa/evidence/narrows-porto/casotto-cava-spiaggia-2026-12-30.jpg)
+- **Errori da non rifare:** E-291. I blocchi con la texture dello scisto sembravano granito arrugginito: ora sono la pietra grigia del porto virata al blu.
+
 ### Discesa agli scogli e scaletta del montacarichi: gradini di tre pietre, rupe a terrazze, botola che si apre da sotto
 - **Che cosa fa:** Le tre rampe che dal ciglio della vedetta scendono alla secca, e le tre scale a pioli dietro il montacarichi, dalla cantina al cortile della locanda.
 - **Stato:** nel porto di prova dal 29/12, solo nella scena con le zone nuove (nodi `Discesa`, `DiscesaTerra`, `DiscesaPiante`, `Scaletta`, `ScalettaTerra`).
@@ -224,7 +236,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** la rupe è un pezzo solo a terrazze, rimagliato e mosso col `rilievo()` della riva; quanto può uscire o rientrare dipende dal posto: al filo dove si cammina, rotta verso il mare, ferma sotto il parapetto che ci poggia. Lo spostamento passa per una tangente iperbolica: tagliato di netto lasciava pareti lisce.
 - **Materiali con un motivo:** rampa alta in lastre di scisto, quella di mezzo scavata nella roccia e consumata al centro, quella bassa in arenaria mangiata dal sale con le alghe in fondo; fune negli anelli dalla parte della rupe, in basso il ferro è marcito e la fune non c'è più; beccucci per l'acqua dei ripiani; copertine cadute e rifatte.
 - **Scaletta:** pioli lisci dove si mettono i piedi, tre cambiati, lanterne accese ai ripiani, nicchia a colpi di piccone. La botola si apre solo da sotto: la scorciatoia si guadagna.
-- **Cantina e pozzo:** `grotta()` scolpisce l'aria (unione di volumi, poi `rilievo()` verso fuori, normali girate) e fa pareti, volta e pavimento in un pezzo solo; la roccia si ritira e non sporge mai, così Wren tocca ancora il grigio. Arredi nella scheda della cantina, qui sotto; il casotto resta grigio.
+- **Cantina e pozzo:** `grotta()` scolpisce l'aria (unione di volumi, poi `rilievo()` verso fuori, normali girate) e fa pareti, volta e pavimento in un pezzo solo; la roccia si ritira e non sporge mai, così Wren tocca ancora il grigio. Arredi nella scheda della cantina, qui sotto.
 - **Costo:** discesa 422 mila triangoli da vicino in 11 pezzi più 70 mila di rupe; scaletta 188 mila in 9 pezzi più 47 mila di nicchia, grotta e pilastri; versioni lontane a parte. Nessuna texture nuova. Millisecondi e memoria sul PC non misurati.
 - **Fonte:** nostra; forma del grigio invariata, materiali dalle tavole della secca e della corderia.
 - **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/discesa-scaletta-2026-12-29.jpg)
