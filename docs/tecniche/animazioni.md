@@ -282,9 +282,30 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Misurato:** la borsa non entra più nei pantaloni in corsa e colpo pesante, 4 mm al massimo nel salto lungo e 14 nell'accosciata della discesa, dove una linguetta entra ancora di 40 mm. Dal 29/12 le linguette possono girare fino a 78° invece di 48°: in salita e appiglio si sdraiano sulla coscia. Le mosse di prima non sono state rifatte con il limite nuovo.
 - **Trappole:** la distanza dalla faccia più vicina, da sola, inganna: vicino al bordo aperto dà per interni punti che sono fuori e la borsa si ribalta.
 
+### Presa di oggetti e raccolta
+- **Che cosa fa:** Wren si accovaccia o allunga il braccio e prende davvero l'oggetto: a terra o a mezza altezza, con la spada in mano o nel fodero.
+- **Stato:** in prova. Collegata alle erbe dei campi e all'orto del porto; aspetta il parere di Valerio.
+- **Dove sta:** `src/gameplay/player/pick_up.gd` (sequenza riusabile), `real_hands.gd` (mano portata sull'oggetto), `real_wren.gd`; clip in `definitivo/wren_presa.glb`, fatte da `tools/blender/wren/anima/raccogli.py`. PR 964.
+- **Costo:** non misurato.
+- **Fonte:** due riprese vere ([ricerca](../ricerche/presa-oggetti/README.md)).
+- **Problema:** l'erba spariva da sola, senza che la mano la toccasse.
+- **Come funziona:** `PickUp.play(player, punto, azione, oggetto)` la avvicina, sceglie la clip dall'altezza e dalla spada, e chiama l'azione quando le dita si chiudono. Una copia piccola resta in mano finché va alla cintura. Con la spada in mano prende la sinistra. Un colpo ricevuto prima della presa la annulla e l'oggetto resta al suo posto.
+- **Misurato:** da terra 2,35 s (presa a 1,02), da un tavolo 1,55 s (presa a 0,60); mano a 2-3 cm dall'oggetto a terra, 0 sul tavolo; punta della spada ad almeno 28 cm da terra.
+- **Limiti:** un oggetto grande in mano è solo la sua copia rimpicciolita; aspetto da vedere sul PC.
+
+### Manovella della gru sul Wren realistico
+- **Che cosa fa:** Porta sul nuovo corpo il giro di manovella già approvato sul vecchio, con le mani ferme sulla barra.
+- **Stato:** in prova; il movimento era già approvato, il corpo è nuovo.
+- **Dove sta:** `tools/godot/estrai_manovella_wren.gd` legge il movimento vecchio, `tools/blender/wren/anima/manovella.py` lo adatta, `real_hands.gd` aggancia le mani. PR 964.
+- **Costo:** non misurato.
+- **Fonte:** animazione già del gioco.
+- **Problema:** il Wren realistico davanti alla gru restava fermo: il movimento esisteva solo per lo scheletro vecchio.
+- **Come funziona:** le braccia nuove sono più corte, quindi il busto si piega di più finché le mani arrivano; il resto lo chiude l'aggancio delle mani alla barra.
+- **Misurato:** nocche a 3,8 cm al massimo dalla barra (limite 7,5); braccia al massimo 4,7° per fotogramma; prove della gru 5 su 5.
+
 ### Posa viva da fermo e gesti
 - **Che cosa fa:** Tiene vivo Wren quando sta fermo, con respiro, peso che passa da una gamba all'altra e tre gesti.
-- **Stato:** in prova. Approvata da Valerio (29/12) tranne le mani "a paletta", rifatte: aspettano il suo parere. La logica che la accende nel gioco non è ancora scritta.
+- **Stato:** in prova. Approvata da Valerio (29/12) tranne le mani "a paletta", rifatte: aspettano il suo parere. Accesa nel gioco (`_stand` in `real_wren.gd`): provata in Godot il 30/12, parte dopo 7 s, si toglie al primo passo, mai con l'arma in mano. I tre gesti vanno a turno; quello che guarda intorno si nota poco.
 - **Dove sta:** `tools/blender/wren/anima/fermo.py`, occhi e palpebre in `prototypes/wren-animazioni/volto.gd`. PR 890.
 - **Costo:** non misurato.
 - **Fonte:** inventata
@@ -314,6 +335,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
   - Gomito: a braccio quasi teso non ha un verso stabile e scatta. Il suo verso si liscia nel tempo, una volta sola (a ogni giro del calcolo si sposterebbe), e il polso rallenta prima del limite. Scatto massimo del colpo pesante da 20° a 5,5°, del leggero 3,4°.
   - Fasi (`fasi`): carica, colpo, impatto, recupero e concatena sono segnalibri dell'azione. `esporta_colpo.py` scrive sorgente Blender, GLB e un JSON con base e punta della lama a ogni fotogramma, per scie ed effetti.
 - **Misurato dopo le correzioni:** mani e avambracci nel corpo, al massimo: corsa da 143 a 4 mm, camminata da 31 a 2, salto da 64 a 2, capriola da 250 a 0. Capriola: in tutto il rotolamento il punto più basso sta entro 1 cm da terra; resta un tuffo di 5 cm per tre fotogrammi, com'è nella cattura. Corsa: busto a 9° in avanti (prima 5°), sguardo dritto. Tallone del salto a 1-2 mm da terra dal quarto fotogramma dopo il contatto (prima restava a 40-57). Lama nel corpo nei quattro colpi nuovi: al massimo 5 mm.
+- **Da rifare (30/12):** la capriola fa 2,8 m in 1 s, ma fra 0,5 e 0,8 s le gambe restano larghe e distese con il bacino a terra, e sembra una caduta sulla schiena; poi passa dal ginocchio a in piedi in meno di 5 fotogrammi. Servono talloni raccolti al bacino e una risalita che continua il rotolamento.
 - **Misurato al primo giro:** salto 1,73 s; capriola 1,18 s, il corpo non scende sotto terra e resta entro 2 cm dal suolo, tranne un tuffo di 6 cm all'inizio; colpo leggero 0,8 s; colpo pesante 1,45 s. Le gambe dei colpi girano al massimo 6° a fotogramma (prima lo scatto era di 27°).
 - **Colpi scelti da Valerio (28/12):** leggero da 02_08 (montante a una mano, scherma vera, impatto a 0,27 s) e pesante da 124_07 (spazzata larga a due mani, battuta di baseball, impatto a 0,52 s). Sono la base; quelli personalizzati si faranno dopo tutte le animazioni base e la mappa completa. Non scelte: diagonale a due mani (124_07) e fendente dall'alto (79_01), nei file del progetto, `wren/animazioni/colpi-in-scelta/`. Le catture del primo giro giravano il bacino solo di 4-28°: per questo i colpi sembravano deboli.
 - **Cercate e non usabili:** catture di spada a due mani. Bath "Touché" non è raggiungibile e ha un file di licenza incerta, Longsword di EUROCAST è chiusa, longsword-spatial-physics-100 su Hugging Face è vuota.
