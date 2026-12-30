@@ -4,8 +4,7 @@
 ## 1D blend space over ground speed, plus one-shot states (jump, land, roll,
 ## attack, hit, guard, formula, death). One-shot clips are stretched to the
 ## gameplay timing (attack total, dodge time) so the pose never runs late.
-## The player never waits on an animation: gameplay owns timing, this only
-## shows it.
+## The player never waits on an animation: gameplay owns timing, this only shows it.
 class_name PlayerAnimator
 extends Node
 
