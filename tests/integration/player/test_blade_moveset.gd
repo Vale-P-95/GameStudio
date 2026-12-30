@@ -42,6 +42,8 @@ func test_repeated_lights_run_the_whole_four_hit_chain() -> void:
 
 
 func test_heavy_is_a_sweep_around_wren() -> void:
+	_player.weapon_drawn = true  # a sheathed blade makes the blow wait for the draw
+	await PhysicsTicks.run(self, 70)
 	_player.input.attack_heavy_pressed = true
 	await PhysicsTicks.run(self, 4)
 	assert_object(_player._attack).is_same(_player._heavy_attack)

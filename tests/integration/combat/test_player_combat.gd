@@ -28,8 +28,21 @@ func test_light_attack_lowers_dummy_resolve() -> void:
 	assert_float(_player.flow.current).is_greater(0.0)
 
 
+## With the sword in its sheath the press is kept: she draws, then the blow starts on its own.
+func test_the_first_blow_waits_for_the_blade() -> void:
+	assert_bool(_player.weapon_drawn).is_false()
+	_player.input.attack_light_pressed = true
+	await PhysicsTicks.run(self, 5)
+	assert_bool(_player.weapon_drawn).is_true()
+	assert_int(_player.state).is_equal(Player.State.MOVE)
+	await PhysicsTicks.run(self, 30)
+	assert_int(_player.state).is_equal(Player.State.ATTACK)
+
+
 func test_combo_chains_three_light_attacks() -> void:
 	var states: Array[int] = []
+	_player.weapon_drawn = true  # the draw has its own test
+	await PhysicsTicks.run(self, 70)
 	_player.input.lock_on_pressed = true
 	await PhysicsTicks.run(self, 2)
 	for i in 3:

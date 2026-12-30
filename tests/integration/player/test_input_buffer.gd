@@ -16,7 +16,8 @@ func before_test() -> void:
 	_player.read_device_input = false
 	_runner.find_child("CombatFeedback").enable_hitstop = false
 	_player.camera_rig.yaw = 0.0
-	await PhysicsTicks.run(self, 20)
+	_player.weapon_drawn = true  # these are the times of a blow with the blade already out
+	await PhysicsTicks.run(self, 70)
 
 
 func _ticks(seconds: float) -> int:

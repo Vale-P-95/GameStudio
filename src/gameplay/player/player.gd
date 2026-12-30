@@ -99,6 +99,8 @@ var work := PlayerWork.new(self)
 ## Aims and shoots the sling or the bow (mosse 20-21).
 var shooter := PlayerShooter.new(self)
 
+## The realistic body and its moves; null with the old one.
+var real_wren: RealWren
 ## Where she comes back after a fall, away from a fight.
 var spawn_point := Transform3D.IDENTITY
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
@@ -188,7 +190,8 @@ func _ready() -> void:
 	_mount_weapon()
 	equip(0)
 	if RealWren.enabled() and body != null:
-		add_child(RealWren.new(self))
+		real_wren = RealWren.new(self)
+		add_child(real_wren)
 
 
 func _physics_process(delta: float) -> void:
@@ -210,6 +213,8 @@ func _physics_process(delta: float) -> void:
 		_presses.replay(input)
 	else:
 		_presses.store(input, stats.input_buffer)
+	if real_wren != null:
+		real_wren.hold_blow(input)
 	_dodge_attack_left = maxf(_dodge_attack_left - delta, 0.0)
 	_counter_left = maxf(_counter_left - delta, 0.0)
 	_perfect_left = maxf(_perfect_left - delta, 0.0)
