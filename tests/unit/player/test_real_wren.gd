@@ -59,3 +59,21 @@ func test_a_move_taken_back_halfway_goes_on_from_the_same_depth() -> void:
 	var data := RealWren.clip_data(RealWren.SHEATHE)
 	var second := RealWren.second_at(data, 0.35)
 	assert_float(data["fodero"][roundi(second * 60.0)][7]).is_equal_approx(0.35, 0.04)
+
+
+func test_low_things_are_picked_bending_and_high_ones_standing() -> void:
+	assert_str(String(RealWren.pick_clip(0.05, false))).is_equal("Raccogli")
+	assert_str(String(RealWren.pick_clip(0.9, false))).is_equal("Prendi")
+	assert_str(String(RealWren.pick_clip(0.05, true))).is_equal("Raccogli_Spada")
+
+
+func test_the_left_hand_picks_while_the_right_holds_the_sword() -> void:
+	for low: float in [0.0, 1.0]:
+		assert_str(RealWren.clip_data(RealWren.pick_clip(low, false))["mano"]).is_equal("R")
+		assert_str(RealWren.clip_data(RealWren.pick_clip(low, true))["mano"]).is_equal("L")
+
+
+func test_the_hand_is_on_the_thing_only_around_the_moment_it_closes() -> void:
+	assert_float(RealWren.pick_lead(0.0, 1.0)).is_equal(0.0)
+	assert_float(RealWren.pick_lead(1.0, 1.0)).is_equal(1.0)
+	assert_float(RealWren.pick_lead(1.6, 1.0)).is_equal(0.0)

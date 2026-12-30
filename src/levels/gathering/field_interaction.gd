@@ -5,9 +5,6 @@ class_name FieldInteraction
 extends Node
 
 const TOOLS_DIR := "res://src/resources/tools"
-## Seconds of kneeling for something on the ground, and of reaching to a table.
-const KNEEL_TIME := 2.2
-const REACH_TIME := 1.4
 ## Radius cleared of grass around a collectible (m).
 const CLEARING := 1.6
 
@@ -164,28 +161,14 @@ func _gather_with_gesture() -> bool:
 	var point := gathering.in_reach(_player) if gathering != null else null
 	if point == null:
 		return false
-	_gesture(point.global_position, gather)
+	_gesture(point.grip(), gather, point.look)
 	return true
 
 
-## Wren turns to `at` and reaches for it; `act` happens when the hand arrives.
-func _gesture(at: Vector3, act: Callable) -> void:
+## Wren goes to `at` and takes it; `act` happens when the hand closes. `thing` is seen in her hand.
+func _gesture(at: Vector3, act: Callable, thing: Node3D = null) -> void:
 	_busy = true
-	var to := at - _player.global_position
-	var visual := _player.get("visual") as Node3D
-	if visual != null and Vector2(to.x, to.z).length() > 0.05:
-		visual.rotation.y = MovementMath.yaw_of(to)
-	_player.input.move = Vector2.ZERO
-	_player.velocity = Vector3.ZERO
-	_player.read_device_input = false
-	var high := to.y > 0.5
-	var seconds := REACH_TIME if high else KNEEL_TIME
-	if _animator != null:
-		_animator.gesture(&"reach" if high else &"pickup", seconds)
-	await get_tree().create_timer(seconds * 0.55).timeout
-	act.call()
-	await get_tree().create_timer(seconds * 0.45).timeout
-	_player.read_device_input = true
+	await PickUp.play(_player, at, act, thing)
 	_busy = false
 
 

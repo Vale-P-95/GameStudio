@@ -129,6 +129,8 @@ func test_her_hands_stay_on_the_handle_while_it_turns() -> void:
 	assert_bool(_crane.take_crank()).is_true()
 	await _wait(60)
 	var skeleton := _wren.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	if _wren.real_wren != null:  # the old body is still there, hidden and still
+		skeleton = _wren.real_wren.skeleton
 	var from := _crane.wound
 	# The hands are where the last modifier leaves them, and only while it is told.
 	var worst: Array[float] = [0.0]
