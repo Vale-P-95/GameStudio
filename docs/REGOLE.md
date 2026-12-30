@@ -17,7 +17,7 @@ Il coordinatore aggiorna questo file ogni volta che Valerio dà una regola nuova
 5. **Risposte di Valerio.** Un 👍 (like) di Valerio su una domanda sì/no vale come "sì". Su una domanda con più opzioni non basta: si chiede quale.
 6. **Mandato della notte (D-048).** Quando Valerio è assente e ha dato tutti i permessi, le sessioni non restano senza compiti e riprendono al ripristino dei limiti. La pausa chiesta da Valerio ha la precedenza: si ferma tutto dopo aver salvato il lavoro su GitHub.
 7. **Animazioni (regola di Valerio, 22/12/2026).** Fluide, verosimili, non scattose e di alto impatto visivo, in combattimento e fuori, senza risparmiare sul lavoro. Criteri e controlli: [guida-animazioni.md](../design/art/guida-animazioni.md).
-8. **Asticella.** Non accontentarsi: stesso stile scelto, sempre più verosimile, dettagliato, tridimensionale, pulito e fluido.
+8. **Asticella.** Non accontentarsi: stesso stile scelto, ogni versione più materica, vissuta, coerente e atmosferica; combattimento e movimento fisici, reattivi e leggibili (30/12/2026).
    Metodo (30/12/2026): si salvano riferimento e versione attuale con la stessa inquadratura e luce, si mostrano affiancati riferimento, prima e dopo, e la nuova versione passa solo se migliora l'obiettivo senza peggiorare il resto; il giudizio finale è di Valerio. Soglie iniziali, da tarare sulle prime prove:
    - **Modelli e ambienti:** voto da 1 a 5 su somiglianza al concept, dettaglio nei primi piani, materiali e volume; nessuna voce scende e la media sale. Per i colori, anche il confronto numerico con il concept.
    - **Animazioni:** angoli delle articolazioni entro 10° dal video vero, tempi entro 2 fotogrammi, piede che scivola meno di 2 cm, nessuno scatto.
