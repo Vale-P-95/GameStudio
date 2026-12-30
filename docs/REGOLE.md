@@ -24,8 +24,8 @@ Il coordinatore aggiorna questo file ogni volta che Valerio dà una regola nuova
 12. **Sessioni corte.** Una sessione fa il suo compito e si chiude. A lavoro finito, o oltre 150.000 token, aggiorna i documenti e salva una nota di ripresa (stato, file, metodo, prossimo passo). Il lavoro successivo parte in una sessione nuova che legge solo documenti, nota e istruzioni ricevute. In chiusura: riepilogo di poche righe con il prossimo passo consigliato.
 13. **Ricerche.** Ogni ricerca salva i riferimenti (manuali, articoli, link) in una cartella dedicata, con un README che guida la lettura e dice che fonti sono e da dove vengono.
 14. **Sessioni e modelli (30/12/2026).** Nessun tetto al numero di sessioni in parallelo. Il modello si sceglie in base al compito:
-    - **Opus 5.6**: giudizio visivo (arte, modelli contro il concept, animazioni), codice difficile (grafica, prestazioni, bug sfuggenti), progettazione e scelte con più strade.
-    - **Sonnet 5.6**: lavori ben definiti (codice con criterio di fine chiaro, script, test, documenti, ricerche, oggetti semplici in Blender con specifica, coordinamento).
+    - **Opus 5.6**: giudizio visivo (arte, modellazione 3D anche degli oggetti semplici, modelli contro il concept, animazioni), codice difficile (grafica, prestazioni, bug sfuggenti), progettazione e scelte con più strade.
+    - **Sonnet 5.6**: lavori ben definiti (codice con criterio di fine chiaro, script, test, documenti, ricerche, coordinamento).
     - **Haiku 5.5**: lavori meccanici e controllabili (cercare nei file, filtrare log, contare, riformattare, rinominare, controllare link), soprattutto come aiutante. Niente decisioni né giudizio visivo.
     Se un modello fallisce due volte, si passa a quello superiore in una sessione nuova.
 
