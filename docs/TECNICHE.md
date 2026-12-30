@@ -52,7 +52,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 26 | 9 | 4 |
 | [Piante](#piante) | 14 | 6 | 1 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 25 | 1 |  |
-| [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 17 | 6 | 1 |
+| [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 18 | 6 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 8 | 4 | 1 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 22 | 12 | 1 |
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
@@ -287,6 +287,7 @@ Schede complete: [tecniche/animazioni.md](tecniche/animazioni.md)
 | <a id="guardia-degli-scarponi"></a>[Guardia degli scarponi](tecniche/animazioni.md#guardia-degli-scarponi) | in prova | Evita che gli scarponi entrino negli scalini, guardando un attimo avanti. |
 | <a id="controllo-delle-clip-con-keyframe-coach"></a>[Controllo delle clip con `keyframe-coach`](tecniche/animazioni.md#controllo-delle-clip-con-keyframe-coach) | strumento in uso | Controlla se in un'animazione i piedi entrano a terra o la ripetizione scatta. |
 | <a id="mano-che-si-chiude-da-sola-prova-semplice"></a>[Mano che si chiude da sola, prova semplice](tecniche/animazioni.md#mano-che-si-chiude-da-sola-prova-semplice) | strumento in uso | Calcola quanto si piega ogni dito attorno a un manico. |
+| <a id="rgb-mocap"></a>[RGB MoCap](tecniche/animazioni.md#rgb-mocap) | scartata | Programma per Windows che riunisce più motori per ricavare animazioni da un video. |
 
 ### Fisica: corda, stoffa, galleggiamento, collisioni
 
@@ -445,6 +446,7 @@ Non rifarle senza un motivo nuovo: il perché è nella scheda.
 - DiffLocks (capelli da una foto): in [Capelli guidati dalla tavola](tecniche/wren.md#capelli-guidati-dalla-tavola)
 - Pennellata d'inchiostro sui colpi: in [Memoria della posa (animazione viva)](tecniche/animazioni.md#memoria-della-posa-animazione-viva)
 - Volume alle articolazioni (dual quaternion): in [Memoria della posa (animazione viva)](tecniche/animazioni.md#memoria-della-posa-animazione-viva)
+- [RGB MoCap](tecniche/animazioni.md#rgb-mocap)
 - [Precisione di calcolo adattiva (VRS)](tecniche/fluidita.md#precisione-di-calcolo-adattiva-vrs)
 - [Altre prove di alleggerimento](tecniche/fluidita.md#altre-prove-di-alleggerimento)
 - [Passare a Godot 4.8 per il caricamento delle texture](tecniche/fluidita.md#passare-a-godot-48-per-il-caricamento-delle-texture)
