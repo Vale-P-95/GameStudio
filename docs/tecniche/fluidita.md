@@ -292,6 +292,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Perché si era provato:** la 4.8 ha un caricamento delle texture già pronto.
 - **Misurato:** cloud, stesso corridoio: 57 fotogrammi sfocati su 466, contro 1 del nostro prototipo.
 - **Perché no:** arriva in ritardo, è sperimentale e chiede una versione più nuova del plugin LimboAI. Si resta alla 4.7.2; da rivedere quando sarà stabile.
+- **Novità (28/12/2026):** la 4.8 risulta uscita come stabile a dicembre 2026, con il [caricamento delle texture a pezzi](https://linuxiac.com/godot-4-8-game-engine-released-with-texture-streaming-native-3d-trails/). Non riprovata.
 
 ### Ombre leggere delle stanze
 - **Che cosa fa:** Le ombre di fuoco, cielo e sole ridisegnano solo ciò che possono mostrare, con la stessa immagine.
@@ -342,7 +343,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### FSR 2 al 67% e scheda Prestazioni
 - **Che cosa fa:** Disegna il 3D più piccolo e lo ricostruisce alla grandezza dello schermo; chi gioca sceglie quanto dal menu Prestazioni.
-- **Stato:** in gioco. Accesa di partenza al 67% (D-095).
+- **Stato:** in gioco. Accesa di partenza al 67% (D-096).
 - **Dove sta:** `src/core/settings/graphics_settings.gd`, `src/ui/settings/graphics_screen.gd`, `src/ui/menu/options_hub.gd`, prova `tools/godot/harbour_options.tscn`. PR 955.
 - **Costo:** guadagno medio nel porto 5,3 ms in QHD e 3,3 in Full HD, fino a 8,8 e 5,3 sulla rupe al tramonto; circa 42 MB di memoria video in più in QHD (GTX 1660 Super, 29/12/2026, contro la risoluzione piena con il suo antialiasing).
 - **Fonte:** trovata (FSR 2.2 di Godot).
