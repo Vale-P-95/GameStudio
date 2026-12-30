@@ -126,6 +126,7 @@ Valerio ha risposto "Ok per tutto" alle otto domande del coordinatore. Le prime 
 | D-083 | 27/12/2026 | Basi 3D di volti e forme organiche: Meshy per la forma, Tripo per la pelle, nelle versioni più recenti e alla qualità massima, unite in Blender. Per il corpo di Wren vale solo Tripo, più fedele alla tavola. Per i volti prevale su D-051 e su Hunyuan di D-084 | Valerio, chat del progetto; [stato](stato/wren.md) | Approvata; provata su un solo volto e un solo corpo |
 | D-085 | 28/12/2026 | Modelli Higgsfield: **GPT Image 2.6** per le tavole del porto e di Wren, **Muse Image 2.0** per le prove economiche; per altre creature e altre terre si concorda quando si riprendono. Crediti sopra i 60 di riserva: prima alle tavole, video solo se li chiede Valerio. Ogni spesa si concorda come sempre. Sostituisce la regola del 21/12/2026 (Muse per ambienti e prop, Seedream per le creature) | Valerio, scheda di decisione del 28/12/2026: «Sì, entrambe» | Approvata |
 | D-086 | 28/12/2026 | Traguardo di prestazioni del progetto: **60 fotogrammi al secondo stabili a 2560 × 1440** (16,7 ms anche nei punti peggiori) sulla GTX 1660 Super, con la grafica voluta. Supera la risoluzione di D-009 | [misure-prestazioni.md](tech/misure-prestazioni.md) | Approvata |
+| D-087 | 30/12/2026 | Crediti Higgsfield: nessuna riserva. Prima di generare un video si chiede a Valerio. Sostituisce la riserva di 60 crediti citata in D-085 | Valerio, commento al testo delle istruzioni del 30/12/2026 | Approvata |
 
 ## Proposte aperte (decide Valerio)
 
