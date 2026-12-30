@@ -16,6 +16,20 @@ const DATA := preload("res://assets/art/3d/characters/wren/definitivo/wren_mosse
 ## Drawing and sheathing: for every frame the sheath from its place on the hips (turn, metres)
 ## and how far the sword is out of it. From `tools/blender/wren/anima/estrae.py`.
 const DRAW_DATA := preload("res://assets/art/3d/characters/wren/definitivo/wren_spada.json")
+## Picking something up: for every clip when the fingers close, when the thing is put away at the
+## belt and where the finger tips close, from her feet (`tools/blender/wren/anima/raccogli.py`).
+const PICK_DATA := preload("res://assets/art/3d/characters/wren/definitivo/wren_presa.json")
+## Both hands on the crank of a machine, a fixed number of turns to the clip (manovella.py).
+const CRANK := &"Manovella"
+const PICK_LOW := &"Raccogli"
+const PICK_HIGH := &"Prendi"
+## The same with the sword in hand: the left takes, the right keeps the blade clear.
+const WITH_SWORD := "_Spada"
+## Seconds in which the hand is led onto the thing, and let go again.
+const LEAD_IN := 0.4
+const LEAD_OUT := 0.4
+## A thing in her hand is drawn no longer than this (m).
+const HANDFUL := 0.2
 const DRAW := &"Estrae"
 const SHEATHE := &"Rinfodera"
 ## Bones that draw and sheathe: the legs go on with what they were doing.
@@ -107,6 +121,13 @@ var _sword_time := 0.0
 var _waiting: StringName
 ## Drawn with its own key and not used yet: it stays out until she asks again.
 var _kept_out := false
+## The clip of what she is picking up, or nothing, its second and where the thing is.
+var _pick: StringName
+var _pick_time := 0.0
+var _pick_at := Vector3.ZERO
+var _picked: Node3D
+var _picked_scale := Vector3.ONE
+var _hands: RealHands
 var _faces: Array[MeshInstance3D] = []
 var _phase := 0.0
 var _still_time := 0.0
@@ -158,7 +179,22 @@ static func fit_stats(from: PlayerStats) -> PlayerStats:
 
 static func clip_data(id: StringName) -> Dictionary:
 	var all := DATA.data as Dictionary
-	return all[String(id)] if all.has(String(id)) else (DRAW_DATA.data as Dictionary)[String(id)]
+	for other: JSON in [DRAW_DATA, PICK_DATA]:
+		if not all.has(String(id)):
+			all = other.data
+	return all[String(id)]
+
+
+## The clip that takes a thing `height` metres over her feet. Pure.
+static func pick_clip(height: float, armed: bool) -> StringName:
+	var out := PICK_HIGH if height > PickUp.TABLE else PICK_LOW
+	return StringName(out + WITH_SWORD) if armed else out
+
+
+## How much the hand is led onto the thing at `second` of a clip that closes at `closes`. Pure.
+static func pick_lead(second: float, closes: float) -> float:
+	var out := smoothstep(closes - LEAD_IN, closes - 0.03, second)
+	return out * (1.0 - smoothstep(closes + 0.08, closes + 0.08 + LEAD_OUT, second))
 
 
 ## Second of a sword move in which the blade is as far out as [param out] metres. Pure.
@@ -239,6 +275,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	_state_time += delta
 	_run_sword(delta)
+	_run_pick(delta)
+	_hands.work(player.state == Player.State.WORK and player.work.is_held, delta)
 	model.position = player.body.position
 	model.rotation = player.body.rotation
 	var speed := Vector2(player.velocity.x, player.velocity.z).length()
@@ -250,7 +288,8 @@ func _physics_process(delta: float) -> void:
 		clip = wanted[0]
 		_blend.request(float(BLENDS.get(clip, BLEND)))
 		if clip != &"":
-			_shot.animation = StringName("real/" + clip)
+			var library := "take/" if (PICK_DATA.data as Dictionary).has(String(clip)) else "real/"
+			_shot.animation = StringName(library + clip)
 	_last_second = second
 	tree.set(&"parameters/pick/blend_amount", 0.0 if clip == &"" else 1.0)
 	tree.set(&"parameters/shot_at/seek_request", second)
@@ -319,6 +358,11 @@ func _choose(speed: float, delta: float) -> Array:
 			out = [blow, player._state_time]
 		Player.State.VAULT, Player.State.LEDGE, Player.State.CLIMB:
 			out = _choose_traversal()
+		Player.State.WORK:
+			var data := clip_data(CRANK)
+			var turns := float(data["giri"])
+			var part := fposmod(player.work.angle / TAU, turns) / turns
+			out = [CRANK, part * float(data["dura"])]
 		Player.State.LAND_HARD:
 			out = [&"Discesa", float(clip_data(&"Discesa")["arrivo"]) + _state_time]
 		Player.State.HURT:
@@ -330,6 +374,8 @@ func _choose(speed: float, delta: float) -> Array:
 
 ## In the air, landing, walking or standing.
 func _choose_free(speed: float, delta: float) -> Array:
+	if _pick != &"":
+		return [_pick, _pick_time]
 	if _jump != &"":
 		return [_jump, air_second(clip_data(_jump), player.velocity.y, _jump_speed)]
 	if _air_time >= AIR_GRACE:
@@ -397,6 +443,7 @@ func _process(_delta: float) -> void:
 func _on_state_changed(_state: Player.State) -> void:
 	_state_time = 0.0
 	if player.state != Player.State.MOVE:
+		_end_pick()
 		_waiting = &""
 		_end_sword()
 	_landing = &""
@@ -418,6 +465,10 @@ func _build_tree() -> void:
 	pack = (load(FOLDER + "/wren_spada.glb") as PackedScene).instantiate()
 	source = pack.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
 	clips.add_animation_library(&"sword", source.get_animation_library(&""))
+	pack.free()
+	pack = (load(FOLDER + "/wren_presa.glb") as PackedScene).instantiate()
+	source = pack.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+	clips.add_animation_library(&"take", source.get_animation_library(&""))
 	pack.free()
 	var root := AnimationNodeBlendTree.new()
 	_add_clip(root, &"walk", &"Cammina")
@@ -485,6 +536,31 @@ func _add_modifiers() -> void:
 	_planter.name = "FootPlanter"
 	_planter.body = player
 	skeleton.add_child(_planter)
+	_hands = RealHands.new()
+	_hands.name = "RealHands"
+	_hands.player = player
+	_hands.fit(clip_data(CRANK)["prese"])
+	skeleton.add_child(_hands)
+	var clips := model.get_node("Clips") as AnimationPlayer
+	_hands.right_fist = _fist(clips.get_animation(&"real/Colpo_Leggero"), 0.0, ".R")
+	_hands.left_fist = _fist(clips.get_animation(&"sword/Rinfodera"), 0.8, ".L")
+
+
+## The finger rotations of one hand at `second` of `clip`.
+static func _fist(
+	clip: Animation, second: float, side: String
+) -> Dictionary[StringName, Quaternion]:
+	var out: Dictionary[StringName, Quaternion] = {}
+	for track in clip.get_track_count():
+		var bone := String(clip.track_get_path(track).get_concatenated_subnames())
+		var finger := bone.begins_with("DEF-f_") or bone.begins_with("DEF-thumb")
+		if (
+			finger
+			and bone.ends_with(side)
+			and clip.track_get_type(track) == Animation.TYPE_ROTATION_3D
+		):
+			out[StringName(bone)] = clip.rotation_track_interpolate(track, second)
+	return out
 
 
 func _mount_sword() -> void:
@@ -530,6 +606,109 @@ func _mount_sword() -> void:
 	_seat = Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO)
 	_sheathed_sword.transform = _seat
 	(sheath.find_child("SwordSocket", true, false) as Node3D).add_child(_sheathed_sword)
+
+
+## How far from a thing at `at` she stands to take it (m).
+func pick_distance(at: Vector3) -> float:
+	var spot := _pick_spot(pick_clip(at.y - player.global_position.y, player.weapon_drawn))
+	return Vector2(spot.x, spot.z).length()
+
+
+## Turns to the thing at `at` and bends or reaches for it.
+func start_pick(at: Vector3) -> void:
+	_pick = pick_clip(at.y - player.global_position.y, player.weapon_drawn)
+	_pick_time = 0.0
+	_pick_at = at
+	_gesture = &""
+	_landing = &""
+	_hands.goal = at
+	_hands.with_left = clip_data(_pick)["mano"] == "L"
+
+
+func is_picking() -> bool:
+	return _pick != &""
+
+
+func is_moving_sword() -> bool:
+	return _sword_move != &""
+
+
+## True once the fingers are closed on the thing.
+func has_closed() -> bool:
+	return _pick != &"" and _pick_time >= float(clip_data(_pick)["presa"])
+
+
+## True once the thing is at her belt: from here on she may walk away.
+func has_put_away() -> bool:
+	return _pick != &"" and _pick_time >= float(clip_data(_pick)["riposto"])
+
+
+## Shows a copy of `thing` in the hand that took it, until it is put away.
+func hold_picked(thing: Node3D) -> void:
+	_drop_picked()
+	var side := "L" if _hands.with_left else "R"
+	var hand := BoneAttachment3D.new()
+	hand.bone_name = "DEF-hand." + side
+	skeleton.add_child(hand)
+	var copy := thing.duplicate(0) as Node3D
+	var box := AABB()
+	for mesh: MeshInstance3D in copy.find_children("*", "MeshInstance3D", true, false):
+		if mesh.mesh != null:
+			box = box.merge(mesh.mesh.get_aabb())
+	if copy is MeshInstance3D:
+		box = box.merge((copy as MeshInstance3D).mesh.get_aabb())
+	var size := box.get_longest_axis_size() * thing.global_basis.get_scale().x
+	var share := minf(1.0, HANDFUL / maxf(size, 0.01))
+	hand.add_child(copy)
+	hand.force_update_transform()
+	copy.global_basis = thing.global_basis.scaled(Vector3.ONE * share)
+	copy.position = RealHands.finger_tips(skeleton, _hands.with_left) * 0.85
+	_picked = hand
+	_picked_scale = copy.scale
+
+
+func _run_pick(delta: float) -> void:
+	_hands.lead = 0.0
+	if _pick == &"":
+		return
+	var data := clip_data(_pick)
+	_pick_time += delta
+	var walks_off := has_put_away() and player.input.move.length() > 0.1
+	if _pick_time >= float(data["dura"]) or walks_off or not player.is_on_floor():
+		_end_pick()
+		return
+	_hands.lead = pick_lead(_pick_time, data["presa"])
+	# Her side of the taking hand comes in front of the thing.
+	var spot := _pick_spot(_pick)
+	var to := _pick_at - player.global_position
+	if Vector2(to.x, to.z).length() > 0.1 and _pick_time < float(data["presa"]):
+		var yaw := MovementMath.yaw_of(to) + atan2(spot.x, -spot.z)
+		var share := 1.0 - exp(-14.0 * delta)
+		player.visual.rotation.y = lerp_angle(player.visual.rotation.y, yaw, share)
+	var stowing := float(data["riposto"]) - _pick_time
+	if _picked != null and stowing < 0.12:
+		if stowing <= 0.0:
+			_drop_picked()
+		else:
+			(_picked.get_child(0) as Node3D).scale = _picked_scale * maxf(stowing / 0.12, 0.05)
+
+
+## Where the finger tips close, in the space of the player: x right, -z ahead.
+func _pick_spot(id: StringName) -> Vector3:
+	var spot: Array = clip_data(id)["punto"]
+	return player.body.basis * Vector3(spot[0], spot[1], spot[2])
+
+
+func _end_pick() -> void:
+	_drop_picked()
+	_pick = &""
+	_hands.lead = 0.0
+
+
+func _drop_picked() -> void:
+	if _picked != null:
+		_picked.queue_free()
+		_picked = null
 
 
 ## A blow asked with the sword in its sheath waits until the blade is out. Called by the
@@ -609,7 +788,7 @@ func _carry_sword(delta: float) -> void:
 	var busy := player.state == Player.State.ATTACK
 	if busy:
 		_kept_out = false
-	_calm = 0.0 if busy or _kept_out or player.is_in_combat() else _calm + delta
+	_calm = 0.0 if busy or _pick != &"" or _kept_out or player.is_in_combat() else _calm + delta
 	if _calm > SHEATHE_AFTER and player.state == Player.State.MOVE and player.is_on_floor():
 		player.weapon_drawn = false
 	var in_hand := player.weapon_drawn and not clip in [&"Climb_Up", &"Ledge_Pull"]
@@ -620,6 +799,7 @@ func _carry_sword(delta: float) -> void:
 	_place_sheath(delta)
 	var blow := clip in [&"Colpo_Leggero", &"Colpo_Pesante"]
 	var firm := blow or _sword_move == SHEATHE
+	firm = firm or _pick == StringName(PICK_LOW + WITH_SWORD) and not has_put_away()
 	if _sword_move == DRAW:
 		firm = _sword_time < float(clip_data(DRAW)["dura"]) - 0.25
 	_lowered = move_toward(_lowered, 0.0 if firm else 1.0, delta * (9.0 if blow else 4.0))

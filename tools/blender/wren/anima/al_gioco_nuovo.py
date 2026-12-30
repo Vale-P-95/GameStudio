@@ -104,7 +104,7 @@ def main():
         m = f"{cartella}/{file}_moto.json"
         if os.path.exists(m):
             dati |= {k: v for k, v in json.load(open(m)).items() if k in ("fasi", "cima", "profondo", "faccia_davanti", "faccia", "bordo", "avanti", "su")}
-        m = f"{cartella}/{file}_fodero.json"  # fodero e corsa della spada, da estrae.py
+        m = f"{cartella}/{file}_fodero.json"  # fodero e corsa della spada, da estrae.py; tempi della presa, da raccogli.py
         if os.path.exists(m):
             dati |= json.load(open(m))
         riposo = ob.data.bones["DEF-hips"].matrix_local.to_3x3()
