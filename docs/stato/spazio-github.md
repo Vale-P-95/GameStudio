@@ -1,57 +1,51 @@
 # Spazio GitHub e copie di sicurezza
 
-Stato al 25/12/2026, ore 16 (Italia). Regole di caricamento: `docs/REGOLE.md`, regola 11.
+Aggiornata al 30/12/2026; numeri letti il 25/12/2026, **da rileggere al prossimo controllo, 15/01/2027**. Regole di caricamento: [REGOLE](../REGOLE.md) §4.11.
 
-## Decisioni di Valerio
+## 1. Situazione
 
-- **25/12:** il progetto resta **pubblico**.
-- **25/12:** la pulizia prevista per il 29/12 (ripartire da un progetto GitHub nuovo con la sola versione attuale) è **rimandata**, senza data. I lavori non si fermano e resta tutta la storia.
-- **24/12:** budget Git LFS di 5 $ al mese, da usare il meno possibile.
-- **24/12:** sì a togliere da GitHub i sorgenti dei materiali. Si farà insieme alla pulizia: da solo non libera spazio. Fino ad allora restano anche su `main`.
-- **25/12:** lo spazio non deve limitare qualità del gioco e resa grafica; se serve Valerio alza il budget.
-
-**Soglia di avviso:** 1 GiB al giorno per tutte le sessioni insieme. Non è un blocco: un lavoro finito si carica subito a piena qualità.
-
-## Numeri
-
-GitHub conta tutte le versioni mai caricate e ne fa la media sul mese: 10 GiB gratuiti, poi circa 0,07 $ per GiB al mese (cifra da due fonti terze, non dalla pagina di GitHub).
-
-| Voce | Valore |
+| Voce | Valore al 25/12 |
 | --- | --- |
-| Archiviati in tutto | 30,7 GiB |
+| File pesanti archiviati in tutto (Git LFS) | 30,7 GiB |
 | Di cui file attuali di `main` | 16,4 GiB |
-| Media di dicembre finora | 2,8 GiB su 10 |
+| Media di dicembre su cui GitHub fa il conto | 2,8 GiB su 10 gratuiti |
+| Traffico dei controlli automatici conteggiato | 0 |
 
-Stime, senza pulizia:
+GitHub conta tutte le versioni mai caricate: **lo spazio occupato non scende mai**, nemmeno cancellando un file o un ramo. Al limite di spesa blocca i file pesanti fino al mese dopo. Con 1 GiB al giorno di nuovi caricamenti può succedere già a febbraio.
 
-| Nuovi caricamenti | Fine dicembre | Costo di gennaio |
-| --- | --- | --- |
-| Nessuno | 9,1 GiB su 10 | 1,45 $ |
-| **1 GiB al giorno (soglia di avviso)** | 9,7 GiB su 10 | circa 3 $ |
-| 2 GiB al giorno | 10,4 GiB (pochi centesimi) | circa 4,50 $ |
+## 2. Decisioni valide
 
-Il costo sale ogni mese, perché lo spazio occupato non scende mai. Arrivati al budget di 5 $ GitHub blocca i file pesanti fino al mese dopo: con 1 GiB al giorno può succedere già a febbraio, quindi entro fine gennaio va decisa la pulizia o un budget più alto.
+- Il progetto resta pubblico.
+- Lo spazio non limita la qualità: se serve, Valerio alza il limite.
+- La pulizia (ripartire da un repository con la sola versione attuale) è rimandata senza data.
+- I sorgenti dei materiali usciranno da GitHub insieme alla pulizia: da soli non liberano nulla.
 
-Prossimo controllo: 15/01/2027. Si guarda anche la riga del traffico. Il coordinatore va avvisato se la stima di fine mese si avvicina a 5 $.
+**Da decidere entro fine gennaio:** pulizia oppure limite più alto.
 
-## Traffico dei controlli automatici
+## 3. Controllo periodico
 
-- Ogni giro che esegue i test scarica circa 11 GB di file LFS. La guida di GitHub dice che questi download contano (10 GiB gratuiti al mese, poi circa 0,0875 $ per GiB), ma **finora non vengono contati**: il 25/12 alle 15:42 la pagina segnava 0 GB di traffico e 0,19 $ lordi, cioè solo i 2,7 GB di spazio.
-- Le stime qui sopra non comprendono il traffico. Se un giorno contasse, bastano 5-6 giri per finire i GiB gratuiti e i 5 $, e GitHub bloccherebbe i file pesanti.
-- **Dove si guarda:** [Fatturazione](https://github.com/settings/billing), «Metered usage», scheda «Git LFS», riga «Git LFS bandwidth». Finché è 0 non si cambia nulla.
-- **Se supera 0 (proposta pronta, non applicata):** Valerio alza il limite della cache di Actions a circa 20 GB (circa 0,70 $ al mese) e in `godot-ci.yml` si rimette la cache LFS divisa per cartelle, salvata solo da `main`. Si scaricano solo i file nuovi e i controlli restano identici. Senza alzare il limite non basta: i 10 GB valgono per il totale e la cache di import ne occupa già 5,5.
+1. Aprire [Fatturazione](https://github.com/settings/billing), «Metered usage», scheda «Git LFS». Serve l'account di Valerio.
+2. Leggere due righe: spazio e «Git LFS bandwidth».
+3. Confrontare con la tabella e aggiornarla con la data.
+4. **Avvisare il coordinatore se** i caricamenti superano 1 GiB al giorno, la stima di fine mese si avvicina al limite, o il traffico non è più zero.
 
-## Quando si farà la pulizia
+Ogni giro completo dei test scarica circa 11 GB. Finché il traffico è zero non si cambia nulla. Se comincia a contare, la soluzione pronta è ampliare la memoria temporanea di Actions a circa 20 GB e rimettere in `godot-ci.yml` la copia dei file LFS, salvata solo da `main`: i controlli restano identici.
 
-1. Sessioni ferme, PR unite o chiuse.
-2. Copia delle novità su OneDrive, controllata file per file (quella attuale è del 22/12).
+## 4. Pulizia, quando si farà
+
+1. Sessioni ferme, pull request unite o chiuse.
+2. Copia delle novità su OneDrive, controllata file per file.
 3. Modelli compressi con `tools/pipelines/glb_webp.py` e prova del gioco.
 4. Sorgenti dei materiali fuori da GitHub.
-5. Progetto nuovo pubblico: lo crea Valerio.
-6. Cancellazione del vecchio: **non si annulla**, serve un sì scritto di Valerio dopo i controlli.
+5. Nuovo repository creato da Valerio.
+6. Cancellazione del vecchio: **non si annulla**, serve il suo sì scritto dopo i controlli.
 
-## Copie esistenti
+## 5. Copie esistenti
 
-- **OneDrive**, `Desktop\progetto\GameStudio-backup`: progetto con tutta la storia fino al 22/12 (ripristino completo provato il 23/12), testi di PR e issue, sorgenti delle creature, sorgenti dei materiali. Istruzioni in `LEGGIMI.txt`.
-- **Cartella del progetto**, `materiali-sorgenti/`: seconda copia dei sorgenti dei materiali, 283 file controllati, al commit `43e14dca`.
-- **Cartella del progetto**, `lfs-cache/`: file pesanti già scaricati, da usare al posto di GitHub.
+| Dove | Che cosa | Aggiornata al |
+| --- | --- | --- |
+| OneDrive | Progetto con tutta la storia, testi delle pull request, sorgenti di creature e materiali; ripristino provato il 23/12 | 22/12 |
+| Cartella condivisa, `materiali-sorgenti/` | Sorgenti dei materiali, 283 file controllati | commit `43e14dca` |
+| Cartella condivisa, `lfs-cache/` | File pesanti già scaricati, da usare al posto di GitHub | continua |
+
+**Rischio:** la copia completa è del 22/12 e **non contiene il gioco realistico**, nato il 27/12. Va rifatta prima di qualsiasi pulizia.

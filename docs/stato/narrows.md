@@ -1,54 +1,66 @@
-# Narrows
+# The Narrows: stato del porto
 
-> **Dal 27/12/2026 il porto si rifà da capo** in stile realistico (D-072..D-079), in una scena separata; la terra descritta qui sotto è quella ancora nel gioco.
-> - **Obiettivo finale (D-079, 28/12):** porto più Cantina del mare, Cava e pineta, Secca del relitto, 146 × 86 m. [Pianta e schede](https://claude.ai/artifact/XGMBQDUETf1Dp17XVbhGwb) approvate sulla carta il 28/12, modello grigio in corso: niente di tutto questo è ancora costruito. Misure, scelte e ordine dei lavori in D-079. La terra di prima resta solo magazzino di pezzi e la PR 884 non si unisce.
-> - **Approvati il 28/12:** quattro tavole di piante e rocce e angolo campione sotto lo scolo (PR 899), colore dell'acqua e riva che resta bagnata (PR 897), altre tre stanze oltre alla casa dei pescatori (PR 889).
-> - **In corso:** altre specie di piante, cielo e meteo, casa e rimessa ingrandite (62-87 fps sul PC a 1920 × 1080: da rimisurare a 2560 × 1440, D-086) con controllo che nulla si sia perso, studio della sabbia. Poi esterni del porto (selciato, assi, ardesia, reti, cime, barche) e metalli.
-> - **Mancano:** loggia e locanda ingrandite, pioggia, misura sul PC dell'acqua.
+Aggiornata al 30/12/2026, sul ramo del gioco `claude/project-thread-so3ybj` (571f4992). Aspetto: [direzione artistica](../../design/art/art-direction.md). Mappa e scelte: D-072..D-092 in [DECISIONS](../DECISIONS.md). I percorsi citati sono in quel ramo.
 
-> - **Tecniche del porto** (pioggia, acqua, riva, luce, piante, piedi sui gradini): schede con stato «nel porto di prova» nell'[indice delle tecniche](../TECNICHE.md#indice), con immagini nella [pagina da leggere](https://claude.ai/artifact/EvPdyprey74ucHTNUNdhjf).
+**Scena da giocare:** `src/levels/narrows_porto/zone/narrows_zone.tscn`. Le misure stanno solo in `tools/blender/narrows_porto/pianta.py` e `zone/zone.py`: si cambiano lì e si riesporta.
 
-Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
+## 1. Che cosa c'è
 
-## Stato
-- **Nascondiglio acceso (27/12):** la cassa nella fessura si apre e dà il lanciasagole, balestra fatta con due remi ([armi](../../design/mechanics/armi-oggetti-valuta.md#15-dove-si-trovano-le-armi-delle-terre)).
-- **Scale e ingressi (27/12):** via le reti davanti a due case del quartiere rosa e la scala di banchina davanti alla pescheria; liberata la porta della schiera con bottega; il ponte del relitto ora regge ([controllo](../TECNICHE.md#controllo-degli-accessi), ripetuto nei test).
-- **Oggetti da vicino (26/12):** botti, casse, cesti, panche, sacchi e i 23 lampioni a braccio sono quelli rifatti; controllati al loro posto, poggiano a terra. La fiammella dei lampioni ora sta nella lanterna, non sul palo.
-- **Camini e pezzi sospesi (26/12):** il collare di pietre in cima ai camini tondi era staccato dalla canna; ora il comignolo si allarga e lo regge (`round_chimney` in `parts.py`, modelli corretti con `tools/pipelines/chimney_collar_fix.py`). Riattaccata l'edera di sei case `coast_lee_*` e la trave di `coast_terrace_hoist`. Le case rosa e la casa della banchina prendono la correzione quando vengono ricostruite.
-- **Superfici con volume (26/12):** intonaco salato, pietra di banchina e legno scrostato con spessore; rupe, massi, scogli e pendii con strati e fratture, sabbia di marea nuova. Costo sul PC da misurare ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)).
-- **Vita negli ambienti (26/12):** gabbiani che risalgono la rupe e stanno sui pali, granchi sulla riva, sale e schiuma nel vento, reti, insegne e lanterne che dondolano. Dati in `src/levels/life/`, `src/levels/wildlife/data/` e `src/levels/kit/data/sway/` ([tecnica](../TECNICHE.md#vita-dellaria-stormi-pulviscolo-sciami)). Costo sul PC da misurare.
-- **Dal collaudo a piedi (26/12):** la casetta sotto lo scafo a (42; 2,4) è girata di 180° e la sua porta si raggiunge dal sentiero (il retro, visto dal porto, ha due finestre accese). I luoghi sull'acqua prendono la quota dal pontile e non dal fondale: le scene `c10_unbound` e `c10_page` ora possono partire. Il banco del pesce della terrazza è fuori dal vicolo. La canapa delle reti ha un modello (`gather_hemp`) e sta nel punto libero accanto alla rastrelliera. Controllo delle porte: 30, nessuna irraggiungibile.
-- **Forme della tavola (26/12, sera):** otto costruzioni del porto rimodellate (pescheria, due case-barca, affumicatoio, due case rosa, casa delle reti, faro) nei file `late_narrows_*.py` del kit, con porte, piante e collisioni di prima. Scale di pietra incassate fra massi e zolle al posto dei nastri grigi (`coast_stairs`, nuova `coast_harbour_climb`). Rupe del porto a lastroni larghi rotti da cenge d'erba (`BROAD` in `gen_rock.py`). [Prima e dopo](../../production/qa/evidence/environments/narrows-alla-tavola-3-2026-12-26.jpg). **Restano lontani dalla tavola:** il promontorio dritto dietro la pescheria (nella tavola c'è mare aperto con un borgo lontano), le case più piccole nell'inquadratura, il colore viola della roccia, la striscia di terreno nudo fra pontile e scala.
-- **Ricomposta sulla tavola (26/12):** porto inquadrato come la tavola 09 (`gen_porto.py`): case su quattro ripiani contro la rupe, sperone col pino e ponte di corda percorribile, casa rosa sui pali, barca in secca. Tolte quattro case nascoste; la casa a ballatoio che porta alle stanze del tamburo e del sale è nel vicolo dietro (70,9; 13,4). Restano diversi il promontorio lungo dietro il borgo e il colore della roccia. Prima e dopo: `production/qa/evidence/environments/narrows-tavola-2026-12-26.jpg`.
-- Cielo e sfondo lontano (26/12): cumuli bianchi come nella tavola; oltre le due rive proseguono rupi rosse con abeti, capo dopo capo, e lo stretto resta aperto a nord. Si regola in `tools/art/sky/ranges/narrows.py` e nel blocco `range` dei preset di luce ([tecnica](../TECNICHE.md#nuvole-e-sfondi-lontani-cotti-con-la-luce)).
-- Nuvole (27/12): una dozzina di forme diverse che nascono, viaggiano col vento e si sciolgono; non più una striscia fissa. Si regolano nel blocco `clouds` dei preset di luce ([tecnica](../TECNICHE.md#nuvole-che-vivono)). Costo sul PC da misurare.
-- Cortecce: i cedri hanno una variante propria, grigio argento e consumata dal sale; i pini del ciglio hanno placche sbiancate; tronchi, ceppo e radici portate dal mare rifatti: [elenco](../../design/art/cortecce-per-terra.md).
-- Porto, terrazze, palafitte e saline della riva ovest, superfici 4K.
-- Quartiere rosa su quattro strade con bucato, reti e casse (`extra_lee.py`), osservatorio, grotta-approdo, scogli (PR 753 e 771).
-- Luce portata verso le tavole, rivista il 26/12: cielo azzurro pieno, nuvole bianco caldo, sera dorata e non più malva (`narrows_light_presets.json`, blocco `grade`). Il sole del pomeriggio ora sta di fronte a sinistra, come nella tavola (`sun_turn` -128; era -135 nella PR 836, scelto su foto senza le pareti di roccia, E-210): luce radente e calda sulla rupe, riflesso dorato sul mare, ombre viola che vengono verso chi guarda, tramonto dietro i pini. La mattina illumina il porto da davanti. Provato anche con le ombre della PR 801.
-- Interni (26/12): sette stanze nuove (osservatorio con ballatoio, casa del guardiano, veleria, torre delle maree, casa della banchina, casa degli aquiloni, casa rosa) e 18 case che prima restavano chiuse ora si aprono. Restano chiuse: pescheria, casa delle reti, case basse e botteghe del quartiere rosa, palafitte, vicolo della riva ovest. Tutte le 36 porte hanno la soglia a terra e libera: la casa a ballatoio del porto è 0,9 m più indietro (i gradini finivano nel vuoto), banco del pesce, reti e panca non chiudono più due scalette del quartiere rosa. Scale di `nr_drum_house` e `nr_shell_shop` rifatte ad angolo, con pianerottolo e vano aperto nel soffitto; `nr_shell_up` ha 7,7 m² comodi (erano 5,2). `nr_salt_house` ha ancora la vecchia rampa dritta: si sale, ma è ripida.
-- Scale interne (26/12): tutte a misura di Wren. La casa del sale sale ad angolo, con parapetto di pesci segati nel legno e il cassone del sale nel sottoscala; nella veleria la rampa è più dolce e la panca non sta più davanti. Controllo: `tools/godot/stairs_check.gd`.
-- Chiome e foglie più piene e dettagliate da vicino: edera, gelsomino, cipresso e pino della costa ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
-- Luce, ombra e nervature nelle chiome (cedri, cespugli): fatto, in attesa della misura sul PC ([scheda](../TECNICHE.md#toni-di-luce-ombra-e-singola-foglia-nelle-chiome), 26/12).
-- **Acqua (26/12, PR 840):** rupe, palafitte e barche si specchiano, via le stelline, riva bagnata. Da rifare: le pozze azzurre dipinte sulla spiaggia.
-- **Piante e rocce del porto nuovo (28/12, passo 1 di 5):** elenco ragionato di 16 piante e 5 rocce ([fonti e scelte](../ricerche/vegetazione-costiera/README.md)), porto in grigio con le masse al loro posto (`tools/blender/narrows_porto_verde/verde.py`) entrambi approvati da Valerio il 28/12, e quattro tavole generate (13 crediti). I pini oltre il ponte vanno quasi dritti, per sua scelta. **Prossimo passo:** il suo parere sulle tavole, poi un angolo campione a livello finale.
+"Finito" vuol dire modello e materiali definitivi. "Da vedere" vuol dire che manca il parere di Valerio.
 
-## Decisioni e perché
+| Zona | Parte | Stato |
+| --- | --- | --- |
+| Porto | Loggia, porta, rimessa, tre case, banchina, scala, scivolo | Finiti |
+| | Torre con scala a giro, gru a manovella, due barche, cengia, protezioni dei tetti | Finiti, approvati |
+| | Corderia e vedetta con corno | Finiti, approvati; suono del corno provvisorio |
+| | Orti con quattro piante da raccogliere | Finiti; piante approvate, orti da vedere |
+| | Scaletta, discesa agli scogli, spiazzo dei sacchi, massi della spiaggia | Finiti, da vedere |
+| | Interni di casa, rimessa, loggia, locanda | Finiti, vanno bene per il momento |
+| | Esterno di locanda e veleria, ponte di corda, pontile della spiaggia, panca | **Grigi** |
+| A. Cantina del mare | Cantina, casotto, montacarichi | Finiti, da vedere |
+| B. Cava e pineta | Cava | Finita, da vedere |
+| | Cancello dello scivolo | **Grigio** |
+| C. Secca del relitto | Relitto, secca, zattera | **Grigi**; tavole approvate |
+| Natura | Rupe, spiaggia, piante, pini, tre alberi nuovi | Finiti; da scegliere quali pini sostituire |
+| Mare e meteo | Acqua, riva bagnata, pioggia, coperto, foschia | Nel gioco; la pioggia non parte da sola |
+| Luci | Mezzogiorno e tramonto | Tarati, approvati |
+| | Alba, notte | **Provvisorie**, da rifare sulla tavola |
+| | Pomeriggio, mareggiata | Da confrontare con la tavola |
 
-## PR
-- Unite: 566, 682, 683, 693, 753, 764, 771.
-- Aperte: 716 (sentieri delle terrazze).
+## 2. Problemi aperti
 
-## Problemi aperti
-- Viste sul PC e non corrette: lampione con fiamma fuori, scogli a facce piatte, lastre rossicce squadrate, ciuffi neri alla base del palo.
-- Vista terrazze in QHD 17,88 ms, sopra il limite.
-- Un pino davanti alla porta di una casa barca e uno scrigno dentro il banco del pesce (PR 696).
-- Dalla tavola mancano la fila di case contro la rupe, i pini contorti e l'osservatorio a padiglione.
-- L'argano sta sulla spiaggia: nella tavola è su una terrazza di pietra accanto a una casa.
+1. **Fluidità:** sotto i 60 fps in spiaggia, alla porta e nella cava ([dati](grafica-prestazioni.md)).
+2. **Telecamera** che in due punti degli orti finisce addosso a Wren o a un palo; scatto ai gradini della gru.
+3. **Erba di marea** troppo scura in mano, **agrifoglio** semitrasparente.
+4. **Prova dei sacchi** rossa: verifica lo spazio per spada, capriola e telecamera.
+5. **Roccia staccata** dal muro della torre, lato mare: ricontrollare dopo il muro pieno.
+6. **Mai provati sul PC:** scala della torre, discesa, note della mappa, suoni.
 
-## Prossimo passo
-Correggere i difetti della riva ovest.
+## 3. Prossimi passi, in ordine proposto
 
-## Dove leggere
-- [livelli](../../design/levels/narrows/)
-- cartella condivisa: notes/narrows-riva-ovest-prossimo-passo.md
+1. Pareri di Valerio dopo aver giocato.
+2. Ombre del sole e lanterne della porta.
+3. Parti grigie, una alla volta: pontile della spiaggia, poi secca con relitto, esterni di locanda e veleria, ponte, cancello, zattera, panca.
+4. Alba, notte, pomeriggio e mareggiata, confrontati con le tavole.
+5. **Dopo il porto** (D-087): molo vecchio, saline, ciglio e mulino. Per ognuna sì al grigio, modello, misura.
+
+## 4. Come si chiude una parte
+
+Ordine di lavoro in [REGOLE](../REGOLE.md) §3.4. Una parte del porto passa a "finita" quando:
+
+- ingombri e passaggi coincidono con il grigio approvato e i percorsi si fanno avanti e indietro;
+- collisioni e protezioni si vedono: niente barriere invisibili;
+- c'è il confronto con la tavola a mezzogiorno e al tramonto;
+- le voci "costo" e "memoria" sono misurate, oppure segnate come mancanti;
+- questa tabella è aggiornata.
+
+## 5. Dove leggere
+
+| Che cosa | Dove |
+| --- | --- |
+| Edifici, materiali, piante, acqua, luce | [Schede delle tecniche](../TECNICHE.md) |
+| Zone, relitto, ampliamento, alberi | `design/levels/narrows/`, nel ramo del gioco |
+| Tavole e prompt | `assets/ai-generated/prompts/`, file con `narrows` dal 27/12 in poi |
+| Prove visive | `production/qa/evidence/narrows-porto/` |
+
+La terra di The Narrows precedente resta nel repository solo come magazzino di pezzi (D-079).

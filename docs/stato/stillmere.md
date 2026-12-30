@@ -1,5 +1,7 @@
 # Stillmere e la Sentina di Wyrmcrest
 
+> **Archiviata il 30/12/2026 (D-099).** Descrive la fase iniziale superata: non fa testo e non si aggiorna. Per il gioco attuale parti dall'[indice](README.md).
+
 Stato al 27/12/2026, ore 17 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato

@@ -1,42 +1,53 @@
-# Grafica, prestazioni e bug
+# Grafica e prestazioni: stato
 
-Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
+Aggiornata al 30/12/2026, sul ramo del gioco `claude/project-thread-so3ybj`. Metodo di prova: [REGOLE](../REGOLE.md) §6. Traguardo: **60 fps stabili a 2560 × 1440** sulla scheda di riferimento, GTX 1660 Super, anche nell'1% peggiore (D-086).
 
-## Stato
-- **Superfici con volume nelle sette terre (26/12):** atlanti degli edifici con altezza vera, rupi, massi e dieci terreni rifatti ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)). Millisecondi in QHD da misurare sul PC.
-- Nuvole e sfondi lontani cotti con la luce in tutte le terre (26/12): meno conti nello shader del cielo, circa 11 MB in più per terra, 69 in meno a Eight Vales. Millisecondi in QHD da misurare sul PC.
-- Acqua di tutte le terre rifatta nell'aspetto (26/12): rive ferme e bagnate, fondali visibili, riflessi veri ([scheda](../TECNICHE.md#riva-ferma-e-acqua-limpida)). Costo in QHD da misurare. Dopo viene il movimento: onde nelle altre terre, scie, spruzzi, nuoto di Wren.
-- Grafica automatica per ogni PC, controllo di memoria video, collaudatore automatico, libreria di 99 materiali.
-- Ombre lunghe, ciuffi, chiome come volumi, luce nelle foglie, acqua e meteo vivi: fatti e SPENTI o in prototipo.
-- In corso: aria con volume (732), rilievo vero, texture caricate quando servono.
-- Case, rocce, oggetti e persone cambiano modello in dissolvenza, e nessun gruppo cambia più a pochi passi da Wren ([scheda](../TECNICHE.md#cambio-in-dissolvenza-fra-modello-vicino-e-lontano), PR 794). Misurato sul PC: nessun costo apprezzabile.
-- Tutte le vernici di una terra si preparano durante il caricamento ([scheda](../TECNICHE.md#vernici-di-una-terra-preparate-in-caricamento)); nei momenti della trama la luce scivola in 5 secondi ([scheda](../TECNICHE.md#luce-che-scivola-nei-momenti-della-trama)); le case tengono il modello ricco fino a 29-34 m (7-14% di triangoli in più a Narrows); gli oggetti semplici fanno di nuovo ombra. Millisecondi da misurare sul PC.
-- Geometria da vicino: sassi e foglie veri nelle Pianure, scaglie del Tarantasio. Prototipi pronti, fermi in attesa della misura in QHD ([stato](../../prototypes/geometria-fitta/STATO.md)).
-- Tavolozza per terra, luce d'ombra dal cielo e sfumature senza bande: accese in cinque terre, costo in QHD da misurare (si confronta con `--no-land-grade`).
-- Chiome e foglie più piene e dettagliate da vicino: 53 piante e 6 pezzi dei villaggi nelle sette terre; +5,6 MB di texture ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
-- Ombre del sole morbide e ferme: il sole gira a ogni fotogramma con la griglia delle ombre agganciata (`SteadySun`), la penombra sfuma tra i due toni finiti. Accese in tutte le terre, costo in QHD sul PC nullo (27/12, Stillmere vista peggiore, 6 giri alternati: 18,40 → 18,30 ms, scheda video 17,92 → 17,84, memoria video uguale a 4284 MB) ([tecnica](../TECNICHE.md#ombre-morbide-che-non-tremano)).
+## 1. Dove siamo
 
-## Decisioni e perché
-- **Traguardo di progetto (Valerio, 28/12/2026, D-086):** 60 fotogrammi al secondo stabili a 2560 × 1440, cioè 16,7 ms anche nei punti peggiori, sulla GTX 1660 Super con la grafica voluta; memoria video sotto il tetto con Wren e armi in scena.
-- Jolt attivo; Terrain3D resta alla 1.1.0 (D-054).
-- Niente filtro carta (D-050).
+Ultimo giro del 30/12, fps giorno / tramonto. Valori medi: **il traguardo sull'1% peggiore non è ancora verificato.**
 
-## PR
-- Unite: 297, 536, 650, 666, 696, 726, 728, 733, 741.
-- Aperte: 251, 523, 732, 759.
+| Punto | 2560 × 1440 | 1920 × 1080 | Traguardo in QHD |
+| --- | --- | --- | --- |
+| Banchina | 76 / 65 | 110 / 93 | Media raggiunta |
+| Porta | 62 / 51 | 83 / 67 | Non al tramonto |
+| Spiaggia | 55 / 51 | 74 / 72 | No |
+| Cava, in cima | 87 / 58 | 128 / 78 | Non al tramonto |
+| Cava, sul fondo | 57 / 52 | 77 / 71 | No |
 
-## Problemi aperti
-- Edera, muschio ed erbe che comparivano avvicinandosi a muri e case (E-200): i modelli lontani di tutti i pezzi delle sette terre si ricavano ora da quello vicino ([scheda](../TECNICHE.md#modello-leggero-ricavato-da-quello-ricco)) e un controllo li confronta su ogni PR. Sottobosco, salvia, stipa e grano ora tengono tutti i fili anche da lontano. Restano le chiome degli alberi grandi (lavoro sulle piante) e il bambù fitto, che si notano ancora un poco.
-- Molte tecniche non sono mai state misurate in millisecondi sul PC.
-- PR 523 (mipmap) e 251 (skill) aperte da giorni.
-- Collaudatore automatico (PR 666): l'uso automatico sul PC non è attivo.
-- Difetti di posizionamento ancora aperti (ambienti/oggetti-sospesi nella cartella condivisa).
+**Memoria video:** 5,7 GB occupati su 6 in QHD, contando tutti i programmi aperti. Non c'è un limite fisso (D-097), ma il margine è quasi finito: ogni zona nuova si misura prima e dopo.
 
-## Prossimo passo
-Un giro unico di misure sul PC, poi decidere quali tecniche accendere.
+## 2. Che cosa pesa
 
-## Dove leggere
-- [tecniche](../TECNICHE.md)
-- [errori](../ERRORI.md)
-- [misure](../tech/misure-prestazioni.md)
-- [memoria texture](../tech/memoria-texture.md)
+| Voce | Indizio | Stato |
+| --- | --- | --- |
+| Ombre del sole | Senza, al tramonto in QHD: cava in cima da 58 a 94 fps, spiaggia circa +12 | Primo intervento da fare |
+| Lanterne della porta al tramonto | Più luci con ombra nello stesso punto | Rimedio pensato, non provato |
+| Loggia | Circa 2,8 ms in una misura del 28/12 | Da rimisurare |
+
+## 3. Interventi già nel gioco
+
+| Intervento | Effetto misurato | Decisione |
+| --- | --- | --- |
+| FSR 2 al 67%, regolabile dal menu | In media 5,3 ms in meno in QHD | D-096 |
+| Ombre meno morbide solo di giorno | Da 1,5 a 4 ms in meno | D-092 |
+| Ciò che i muri nascondono non si disegna; ombre leggere delle piante basse; bordi dei pini | Parte del passaggio della media in QHD da 40 a 66 fps, con FSR 2 | |
+
+**Scartati:** ombre a 90 m, sagome d'ombra semplici, ombra ferma del focolare. Motivi nelle [schede](../TECNICHE.md): si controllano lì prima di riprovare un'idea.
+
+## 4. Problemi aperti
+
+1. L'1% peggiore e gli scatti non sono riportati per ogni punto.
+2. Le texture del corpo precedente di Wren si caricano ancora insieme a quelle nuove.
+3. Con FSR 2 la banchina in QHD trema più che a risoluzione piena quando la camera scivola.
+4. Molte tecniche nate nella fase iniziale non sono mai state misurate nel porto: non si accendono senza una prova.
+
+## 5. Prossimi passi, in ordine proposto
+
+1. Trovare quali oggetti pesano nelle ombre in cima alla cava e alleggerirli senza cambiare l'immagine.
+2. Lanterne della porta.
+3. Non caricare le texture inutilizzate e rimisurare la memoria.
+4. Nuovo giro completo con 1% peggiore, scatti e confronto con questa tabella.
+
+## 6. Dove leggere
+
+[Misure e protocollo](../tech/misure-prestazioni.md) · [memoria delle texture](../tech/memoria-texture.md) · [errori](../ERRORI.md) · nel ramo del gioco: `docs/ricerche/alleggerimento/`, `docs/misure/REGISTRO.md`.
