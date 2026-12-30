@@ -5,7 +5,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 **Come si legge.** Cerca per parola o per numero (`grep -n "acqua" docs/DECISIONS.md`), non leggere il file intero.
 **Come si scrive.** Chi applica una decisione di Valerio aggiunge la riga nella stessa PR, sotto il suo gruppo. Una decisione non si cancella: se cambia idea si aggiunge una riga e la vecchia diventa *Sostituita*. Prima di prendere un numero controlla `main` e le PR aperte. Stato: *Approvata*, *Provvisoria*, *Sostituita*.
 
-**Prossimo numero libero: D-100.**
+**Prossimo numero libero: D-104.**
 
 ## Progetto e processo
 
@@ -23,6 +23,10 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 | D-093 | 29/12/2026 | Sessioni corte: una sessione fa un compito e si chiude. A lavoro finito, o oltre 150.000 token, aggiorna i documenti e salva una nota di ripresa; il lavoro dopo parte in una sessione nuova, che legge solo i documenti e le istruzioni del compito | Valerio, chat del progetto, 29/12/2026 | Approvata |
 | D-098 | 30/12/2026 | Lavoro continuo anche quando Valerio non c'è: da sole le sessioni fanno ricerche, prove, confronti, revisioni, bug e piccoli miglioramenti grafici reversibili; il lavoro pesante che richiede il suo giudizio si programma prima. Aggiorna D-048 | Valerio, chat del progetto del 30/12/2026; [REGOLE](REGOLE.md) §1.6 | Approvata |
 | D-099 | 30/12/2026 | La fase iniziale fantasy (scenari non realistici, vecchio Wren, regole di allora, trama, bestiario, meccaniche) è superata: si archivia senza cancellarla. La trama si svilupperà più avanti; personaggi e creature saranno nuovi e realistici; valgono le meccaniche nate con il progetto realistico. Sostituisce D-002 per direzione del gioco | Valerio, chat del progetto del 30/12/2026; [PROGETTO](PROGETTO.md) | Approvata |
+| D-100 | 30/12/2026 | Mondo aperto o zone collegate si decide più avanti. Per ora ci si concentra su The Narrows per indirizzare stile artistico e meccaniche | Valerio, chat del progetto del 30/12/2026 | Approvata |
+| D-101 | 30/12/2026 | Il titolo provvisorio *The Last Word of the Bestiary* va cambiato; il nuovo si sceglie dopo il 1/1/2027. Sostituisce il titolo di D-017 | Valerio, chat del progetto del 30/12/2026 | Approvata |
+| D-102 | 30/12/2026 | Lo stile dei menu "tavola illustrata" va cambiato, dal 1/1/2027. Sostituisce D-067 | Valerio, chat del progetto del 30/12/2026 | Approvata |
+| D-103 | 30/12/2026 | Ciclo giorno e notte: utile in sviluppo per controllare la resa con esposizioni diverse; se resterà nel gioco finale non è deciso | Valerio, chat del progetto del 30/12/2026 | Provvisoria |
 
 ## Stile, mondo e costruzione
 
@@ -68,15 +72,6 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 | D-088 | 29/12/2026 | Ogni prova di fluidità sul PC di Valerio si registra, indica gli elementi che pesano di più e si confronta con le prove precedenti, sempre in Full HD e in QHD. Nessuna nuova ottimizzazione finché non sono finite letture, ricerche e video; poi si propone un nuovo piano | Valerio, chat del progetto, 29/12/2026 | Approvata |
 | D-096 | 29/12/2026 | FSR 2 al 67% di partenza, regolabile da un menu Prestazioni. Si tengono gli alleggerimenti più efficaci; le ombre non devono risultare seghettate né tremolanti | Valerio, chat del progetto, 29/12/2026 | Approvata. Ramo della PR 889 |
 | D-097 | 30/12/2026 | Memoria video: nessun limite fisso per ora. Si misura e si confronta; il budget si fisserà a ottimizzazione fatta. Supera i limiti di 4, 4,5 e 5 GB | Valerio, commento alla revisione di REGOLE del 30/12/2026; [REGOLE](REGOLE.md) §3.12 | Approvata. Il limite di 4,5 GB citato altrove non vale più |
-
-## Da confermare
-
-Scelte della fase iniziale che potrebbero valere ancora. Finché Valerio non risponde non si applicano.
-
-| Domanda | Riga in archivio |
-| --- | --- |
-| Il ciclo giorno e notte di 24 minuti resta, oltre alle sei luci? | D-056 |
-| Lo stile dei menu "tavola illustrata" resta per il menu definitivo? | D-067 |
 
 ## Proposte aperte
 

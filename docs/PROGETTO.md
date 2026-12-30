@@ -40,7 +40,7 @@ Ogni versione deve migliorare la precedente senza peggiorare il resto. Il metodo
 | Porto e le sue tre zone | Altre terre |
 | Wren, un vestito, una spada | Altri vestiti e armi, arco, fionda, parata, abilità, scivolata |
 | Movimento, arrampicata, spada, presa di oggetti, gru | Creature e personaggi non giocanti |
-| Luce, acqua, meteo, suoni, menu provvisorio, mappa | Trama, dialoghi, economia, progressione |
+| Luce, acqua, meteo, suoni, menu provvisorio (da rifare, D-102), mappa | Trama, dialoghi, economia, progressione |
 
 Trama, creature e personaggi arriveranno dopo, **nuovi e realistici**: nulla si eredita dalla fase iniziale.
 
@@ -59,7 +59,7 @@ Trama, creature e personaggi arriveranno dopo, **nuovi e realistici**: nulla si 
 
 **Ampliamento successivo**, a passi e senza diventare enorme: molo vecchio, saline, ciglio e mulino. Uno alla volta, ognuno con il sì al modello grigio e una misura di fluidità.
 
-**Sei luci:** alba, mezzogiorno, pomeriggio, tramonto, notte, mareggiata.
+**Sei luci:** alba, mezzogiorno, pomeriggio, tramonto, notte, mareggiata. Il ciclo giorno e notte serve in sviluppo, per controllare la resa con esposizioni diverse; se resterà nel gioco si deciderà più avanti (D-103).
 
 **Regole di costruzione**
 
@@ -106,8 +106,8 @@ Sono i vuoti che separano un luogo ben fatto da un gioco. Nessuno si decide senz
 | Combattimento | Chi sono gli avversari, come si difende Wren, che cosa succede se perde? |
 | Crescita | Esiste una progressione, e di che tipo? |
 | Raccolta | A che cosa servono le piante e gli oggetti presi? |
-| Mondo | Un mondo aperto unico o zone collegate? |
-| Racconto | Trama, personaggi, titolo del gioco |
+| Mondo | Mondo aperto o zone collegate? Si decide più avanti: ora solo The Narrows, per fissare stile e meccaniche (D-100) |
+| Racconto | Trama e personaggi. Il titolo provvisorio va cambiato (D-101) |
 | Salvataggio | Come e quando si salva? |
 
 ## 6. Tecnica
