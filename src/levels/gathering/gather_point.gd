@@ -4,6 +4,8 @@ class_name GatherPoint
 extends Area3D
 
 const REACH := 2.0
+## Height of the hold over the ground (m).
+const GRIP := 0.08
 ## One model per item (tools/blender/gather_plants.py).
 const MODELS := "res://assets/art/3d/props/gather/gather_%s.glb"
 ## Leaf veins and relief shared by the orchard plants, so they are not packed in every model.
@@ -16,6 +18,8 @@ const OUTLINE_GAIN := 0.0006
 var item_id: StringName
 var count: int = 1
 var taken: bool = false
+## The model, or null where the item has none.
+var look: Node3D
 
 
 ## `model` draws a plant of its own instead of the item's, without the old ink outline.
@@ -41,6 +45,11 @@ func set_taken(value: bool) -> void:
 	visible = not value
 
 
+## Where a hand takes hold of it, in the world: the foot of the stem.
+func grip() -> Vector3:
+	return global_position + Vector3.UP * GRIP
+
+
 func _build_look(own: String) -> void:
 	var path := own if own != "" else MODELS % item_id
 	if not ResourceLoader.exists(path):
@@ -48,6 +57,7 @@ func _build_look(own: String) -> void:
 		return
 	var model := (load(path) as PackedScene).instantiate() as Node3D
 	add_child(model)
+	look = model
 	if own != "":
 		for node in model.find_children("*", "MeshInstance3D", true, false):
 			var drawn := (node as MeshInstance3D).mesh

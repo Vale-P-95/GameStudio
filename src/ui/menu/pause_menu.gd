@@ -32,7 +32,8 @@ func is_open() -> bool:
 func open() -> void:
 	UiSounds.play(self, "ui_open")
 	visible = true
-	_load.visible = GameSession.save_service.has_slot(GameSession.active_slot)
+	var last := GameSession.save_service.peek(GameSession.active_slot)
+	_load.visible = last.get("land", "") == MainMenu.HARBOUR
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_first.grab_focus()
@@ -97,7 +98,7 @@ func _reload() -> void:
 	var land := GameSession.journey.land
 	var spot: Variant = GameSession.journey.spot
 	if land == "" or not ResourceLoader.exists(land):
-		land = MainMenu.START_LAND
+		land = MainMenu.HARBOUR
 		spot = null
 	LandSwap.reload(get_tree(), land, spot)
 

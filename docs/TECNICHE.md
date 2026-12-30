@@ -326,7 +326,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 32 | 9 | 11 |
 | [Piante](#piante) | 18 | 7 | 4 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 30 | 1 |  |
-| [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 26 | 6 | 1 |
+| [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 28 | 6 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 29 | 14 | 5 |
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
@@ -591,6 +591,8 @@ Schede complete: [tecniche/animazioni.md](tecniche/animazioni.md)
 | <a id="mosse-nuove-nel-gioco-di-oggi"></a>[Mosse nuove nel gioco di oggi](tecniche/animazioni.md#mosse-nuove-nel-gioco-di-oggi) | in prova | Porta scavalco, arrampicata e risalita sul bordo nel gioco, prima che ci sia il nuovo Wren. |
 | <a id="estrazione-e-rinfodero-della-spada"></a>[Estrazione e rinfodero della spada](tecniche/animazioni.md#estrazione-e-rinfodero-della-spada) | in prova | Wren tira fuori la spada dal fodero e ce la rimette, anche mentre cammina o corre. |
 | <a id="borsa-e-linguette-appoggiate-alla-coscia"></a>[Borsa e linguette appoggiate alla coscia](tecniche/animazioni.md#borsa-e-linguette-appoggiate-alla-coscia) | in prova | Tiene la borsa e le linguette della cintura sopra i pantaloni quando la coscia si alza. |
+| <a id="presa-di-oggetti-e-raccolta"></a>[Presa di oggetti e raccolta](tecniche/animazioni.md#presa-di-oggetti-e-raccolta) | in prova | Wren si accovaccia o allunga il braccio e prende davvero l'oggetto: a terra o a mezza altezza, con la spada in mano o nel fodero. |
+| <a id="manovella-della-gru-sul-wren-realistico"></a>[Manovella della gru sul Wren realistico](tecniche/animazioni.md#manovella-della-gru-sul-wren-realistico) | in prova | Porta sul nuovo corpo il giro di manovella già approvato sul vecchio, con le mani ferme sulla barra. |
 | <a id="posa-viva-da-fermo-e-gesti"></a>[Posa viva da fermo e gesti](tecniche/animazioni.md#posa-viva-da-fermo-e-gesti) | in prova | Tiene vivo Wren quando sta fermo, con respiro, peso che passa da una gamba all'altra e tre gesti. |
 | <a id="salti-capriole-e-colpi-da-movimento-catturato"></a>[Salti, capriole e colpi da movimento catturato](tecniche/animazioni.md#salti-capriole-e-colpi-da-movimento-catturato) | in prova | Salti, capriole e colpi di spada ricavati da movimenti catturati. |
 | <a id="guardia-degli-scarponi"></a>[Guardia degli scarponi](tecniche/animazioni.md#guardia-degli-scarponi) | in prova | Evita che gli scarponi entrino negli scalini, guardando un attimo avanti. |

@@ -157,18 +157,18 @@ func _add_sounds() -> void:
 	bed.loop = true
 	_bed.name = "Bed"
 	_bed.stream = bed
-	_bed.bus = &"Ambience"
+	_bed.bus = &"Rain"
 	add_child(_bed)
 	var rolls := AudioStreamRandomizer.new()
 	for take in 3:
 		rolls.add_stream(-1, load(THUNDER % (take + 1)))
 	_thunder.name = "Thunder"
 	_thunder.stream = rolls
-	_thunder.bus = &"Ambience"
+	_thunder.bus = &"Rain"
 	add_child(_thunder)
 	_near.name = "ThunderNear"
 	_near.stream = Sfx.takes(THUNDER_NEAR)
-	_near.bus = &"Ambience"
+	_near.bus = &"Rain"
 	add_child(_near)
 
 

@@ -1,5 +1,7 @@
 extends GdUnitTestSuite
 
+const MENU := preload("res://src/ui/menu/main_menu.tscn")
+
 
 func test_every_land_of_the_menu_exists() -> void:
 	assert_bool(ResourceLoader.exists(MainMenu.START_LAND)).is_true()
@@ -8,16 +10,27 @@ func test_every_land_of_the_menu_exists() -> void:
 		assert_str(tr(land[0])).is_not_equal(land[0])
 
 
-func test_the_menu_offers_every_land() -> void:
-	var offered := MainMenu.TEST_LANDS.map(func(land: Array) -> String: return land[1])
-	for folder in DirAccess.get_directories_at("res://src/levels"):
-		var world := "res://src/levels/%s/%s_world.tscn" % [folder, folder]
-		if ResourceLoader.exists(world):
-			assert_array(offered).contains([world])
+func test_the_menu_offers_only_the_harbour() -> void:
+	var menu: MainMenu = auto_free(MENU.instantiate())
+	add_child(menu)
+	var texts := menu.find_children("*", "Button", true, false).map(
+		func(button: Button) -> String: return button.text
+	)
+	for land: Array in MainMenu.TEST_LANDS:
+		assert_array(texts).not_contains([land[0]])
+	assert_array(texts).not_contains(["UI.MENU.NEW_GAME", "UI.MENU.LOAD"])
+
+
+func test_continue_goes_only_to_a_rest_in_the_harbour() -> void:
+	var saves := SaveService.new(create_temp_dir("menu_saves"))
+	saves.save_slot(1, {"journey": {"land": MainMenu.START_LAND}})
+	assert_int(MainMenu.harbour_slot(saves)).is_equal(-1)
+	saves.save_slot(2, {"journey": {"land": MainMenu.HARBOUR}})
+	assert_int(MainMenu.harbour_slot(saves)).is_equal(2)
 
 
 func test_the_menu_starts_on_the_harbour() -> void:
-	var menu: MainMenu = auto_free(load("res://src/ui/menu/main_menu.tscn").instantiate())
+	var menu: MainMenu = auto_free(MENU.instantiate())
 	add_child(menu)
 	await await_idle_frame()
 	await await_idle_frame()

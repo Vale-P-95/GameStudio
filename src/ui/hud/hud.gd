@@ -16,6 +16,8 @@ const GROUP := &"hud"
 @export var player: Player
 
 var _ink_lines: InkLines
+var _vitals_sheet: PaperPanel
+var _minimap: Minimap
 var _passage_label: Label
 var _target_box: VBoxContainer
 var _target_name: Label
@@ -33,6 +35,8 @@ var _action_text: String = ""
 func _ready() -> void:
 	add_to_group(GROUP)
 	_build()
+	GameSession.hud.changed.connect(_apply_settings)
+	_apply_settings()
 	Events.page_line_unlocked.connect(_on_page_line)
 	Events.creature_catalogued.connect(_on_catalogued)
 	Events.passage_granted.connect(_on_passage_granted)
@@ -57,6 +61,12 @@ func _ready() -> void:
 	_ink_lines.set_stamina(player.stamina.ratio())
 	_ink_lines.set_flow(player.flow.ratio())
 	_ink_lines.snap()
+
+
+## Shows or puts away what the player chose in the options.
+func _apply_settings() -> void:
+	_vitals_sheet.visible = GameSession.hud.vitals
+	_minimap.visible = GameSession.hud.minimap
 
 
 func _process(_delta: float) -> void:
@@ -232,21 +242,21 @@ func _build() -> void:
 	markers.player = player
 	root.add_child(markers)
 
-	var minimap := Minimap.new()
-	minimap.player = player
-	root.add_child(minimap)
+	_minimap = Minimap.new()
+	_minimap.player = player
+	root.add_child(_minimap)
 
 	# Bottom left, on a slip of parchment: Flow drop, Ink line, graphite stamina line.
-	var sheet := PaperPanel.new(&"slip", Vector2(32, 26))
-	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	sheet.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-	sheet.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	sheet.offset_left = 18
-	sheet.offset_bottom = -18
-	root.add_child(sheet)
+	_vitals_sheet = PaperPanel.new(&"slip", Vector2(32, 26))
+	_vitals_sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_vitals_sheet.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	_vitals_sheet.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_vitals_sheet.offset_left = 18
+	_vitals_sheet.offset_bottom = -18
+	root.add_child(_vitals_sheet)
 	var vitals := VBoxContainer.new()
 	vitals.add_theme_constant_override("separation", 6)
-	sheet.add_child(vitals)
+	_vitals_sheet.add_child(vitals)
 	_passage_label = _label(16, UiPalette.SEPIA)
 	vitals.add_child(_passage_label)
 	_ink_lines = InkLines.new()

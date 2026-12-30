@@ -7,13 +7,10 @@ extends Node3D
 const POINTS := "res://src/levels/narrows_porto/data/orti_erbe.json"
 ## Seconds the key is held to chew.
 const HOLD := 0.5
-const KNEEL_TIME := 2.2
-const REACH_TIME := 1.4
 
 var gathering: Gathering
 var catalog := ItemCatalog.new()
 var _player: Player
-var _animator: PlayerAnimator
 var _prompt := Label.new()
 var _state := Label.new()
 var _held := -1.0
@@ -30,8 +27,6 @@ func _ready() -> void:
 	add_child(gathering)
 	gathering.build(POINTS, _no_ground, -INF, StillmereWorld.LAYER_PLAYER_BODY)
 	FieldInteraction.bind_belt(_player, GameSession.stores, catalog)
-	for node in _player.find_children("*", "PlayerAnimator", true, false):
-		_animator = node
 	_add_words()
 
 
@@ -86,23 +81,10 @@ func _words_for(point: GatherPoint) -> String:
 	return tr(key).format(values)
 
 
-## Wren turns to the plant and reaches for it; it is hers when the hand arrives.
+## Wren goes to the plant and takes it; it is hers when the hand closes.
 func _gesture(point: GatherPoint, chew: bool) -> void:
 	_busy = true
-	var to := point.global_position - _player.global_position
-	if _player.visual != null and Vector2(to.x, to.z).length() > 0.05:
-		_player.visual.rotation.y = MovementMath.yaw_of(to)
-	_player.input.move = Vector2.ZERO
-	_player.velocity = Vector3.ZERO
-	_player.read_device_input = false
-	var high := to.y > 0.5
-	var seconds := REACH_TIME if high else KNEEL_TIME
-	if _animator != null:
-		_animator.gesture(&"reach" if high else &"pickup", seconds)
-	await get_tree().create_timer(seconds * 0.55).timeout
-	harvest(point, chew)
-	await get_tree().create_timer(seconds * 0.45).timeout
-	_player.read_device_input = true
+	await PickUp.play(_player, point.grip(), harvest.bind(point, chew), point.look)
 	_busy = false
 
 

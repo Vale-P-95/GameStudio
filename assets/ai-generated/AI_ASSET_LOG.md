@@ -961,3 +961,7 @@ Una tavola con `gpt_image_2_6`, 4K, 3,25 crediti (saldo 267,67). Vale per leccio
 ## Mappa del porto di The Narrows (29/12/2026)
 
 Una tavola con `gpt_image_2_6`, 4K, qualità alta, 3,25 crediti (saldo prima 264,42), job `6ecfe59e-0c10-4efe-b8be-0b618001265b`. Entra nel gioco: `assets/ui/map/harbour_chart.webp`, disegno della mappa consultabile. Allineata alla pianta vera. Prompt, controllo e ritocco: [prompts/mappa-porto-2026-12-29.md](prompts/mappa-porto-2026-12-29.md).
+
+## Sfondo del menù con il porto (30/12/2026)
+
+`assets/ui/menu/backdrop.jpg` è ora un ritaglio 16:9 della tavola del porto medievale `porto-medievale-1.png` (Higgsfield `gpt_image_2_6`, secondo giro del 27/12; prompt e job in [prompts/porto-narrows-medievale-2026-12-27.md](prompts/porto-narrows-medievale-2026-12-27.md)). Nessun credito nuovo.
