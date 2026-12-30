@@ -309,6 +309,22 @@ func test_platforms_carry_her_there_and_back() -> void:
 		wren.free()
 
 
+## The stone comes down as much as the platform goes up, and the bar at the top is across the way in
+## until the platform is there.
+func test_the_works_of_the_hoist_follow_the_platform() -> void:
+	var works: HoistWorks = _level.get_node("Casotto")
+	var carrier := _level.carriers[0]
+	var low := minf(carrier.near.y, carrier.far.y)
+	var high := maxf(carrier.near.y, carrier.far.y)
+	(
+		assert_float(works.weight_height(low) + low)
+		. is_equal_approx(works.weight_height(high) + high, 0.001)
+	)
+	assert_float(works.weight_height(high)).is_less(works.weight_height(low))
+	assert_float(works.bar_lift(low)).is_equal(0.0)
+	assert_float(works.bar_lift(high)).is_equal(1.0)
+
+
 func test_the_way_out_of_the_hoist_is_open_when_she_arrives() -> void:
 	var hoist: ZoneCarrier = _level.carriers[0]
 	var wren := _wren_at(hoist.near)

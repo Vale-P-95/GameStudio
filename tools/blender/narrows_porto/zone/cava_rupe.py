@@ -194,8 +194,7 @@ def pezzi_di_roccia(me):
     cavata = lavorata(centri[:, 0], -centri[:, 2], centri[:, 1]) > 0.5
     for nome, materia, quali in (("cava_fronte", "cava", cavata), ("cava_rupe", "rupe_fondo", ~cavata)):
         t = m.copy()
-        chi = {tuple(np.round(c, 4)) for c in centri[~quali]}
-        st.togli(t, lambda g, chi=chi: np.array([tuple(np.round(c, 4)) in chi for c in g]))
+        st.togli(t, lambda _, via=~quali: via)
         for pezzo in st.spezza(t, nome, 15.0):
             pezzo.materials.append(bpy.data.materials.get(materia) or bpy.data.materials.new(materia))
             bpy.context.scene.collection.objects.link(bpy.data.objects.new(pezzo.name, pezzo))
