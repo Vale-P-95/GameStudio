@@ -8,7 +8,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 ## Decisioni e perché
 - Sola magia: l'inchiostro vivo (D-064).
 - Acqua realistica, scartata quella a strati dipinti (D-068).
-- Ultimi 60 crediti solo per concept di ambienti, oggetti e armi.
+- Nessuna riserva di crediti (30/12/2026); prima di generare un video si chiede a Valerio.
 
 ## PR
 - Unite: 198, 547, 549, 715.
