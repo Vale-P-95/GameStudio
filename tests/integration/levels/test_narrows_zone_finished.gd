@@ -13,6 +13,7 @@ const FINISHED: Array[NodePath] = [
 	^"Corderia",
 	^"Vedetta",
 	^"Scaletta",
+	^"Cantina",
 	^"Discesa"
 ]
 const HEDGES: Array[String] = [
@@ -24,6 +25,8 @@ const HEDGES: Array[String] = [
 	"VedettaErba",
 	"DiscesaPiante"
 ]
+## The pieces of the plan the finished rocks at the end of the beach stand for.
+const BEACH_END := "masso della spiaggia"
 
 var _level: NarrowsZone
 
@@ -78,10 +81,10 @@ func test_no_mesh_is_drawn_together_with_its_far_twin() -> void:
 			)
 
 
-## Every piece of the plan that stops her in the ropewalk and in the lookout is seen in its place:
+## Every piece of the plan that stops her in the ropewalk, lookout and cellar is seen in its place:
 ## a finished mesh reaches both ends of it, within the thickness of a stone.
-func test_ropewalk_and_lookout_are_seen_where_they_stop_her() -> void:
-	for path: NodePath in [^"Corderia", ^"Vedetta"]:
+func test_ropewalk_lookout_and_cellar_are_seen_where_they_stop_her() -> void:
+	for path: NodePath in [^"Corderia", ^"Vedetta", ^"Cantina"]:
 		var corner: FinishedCorner = _level.get_node(path)
 		var seen: Array[AABB] = []
 		for drawn: MeshInstance3D in corner.find_children("*", "MeshInstance3D", true, false):
@@ -97,6 +100,37 @@ func test_ropewalk_and_lookout_are_seen_where_they_stop_her() -> void:
 				assert_bool(seen.any(func(shape: AABB) -> bool: return shape.encloses(solid)))
 				. override_failure_message("%s %s" % [piece["nome"], solid])
 				. is_true()
+			)
+
+
+## The end of the beach is made of finished rocks: solid where they are seen, as high as the plan
+## within a step, and nothing of the grey ones is left to stop her in the air. The ray starts inside
+## the unseen wall that ends the world there, so that it meets only the rocks.
+func test_finished_rocks_close_the_beach() -> void:
+	await PhysicsTicks.run(self, 3)
+	assert_object(_level.get_node("Collisions").find_child(BEACH_END + "*", false, false)).is_null()
+	var space := _level.get_world_3d().direct_space_state
+	for piece: Dictionary in _level.data["pezzi"]:
+		if piece["nome"] != BEACH_END:
+			continue
+		var corners: Array = piece["vertici"]
+		var middle := Vector3.ZERO
+		var top := -INF
+		for i in range(0, corners.size(), 3):
+			middle += Vector3(corners[i], 0.0, corners[i + 2]) * 3.0 / corners.size()
+			top = maxf(top, corners[i + 1])
+		var query := PhysicsRayQueryParameters3D.create(
+			middle + Vector3.UP * 5.0, middle + Vector3.DOWN, NarrowsPorto.WORLD_LAYER
+		)
+		var hit := space.intersect_ray(query)
+		assert_bool(hit.is_empty()).override_failure_message("vuoto in %s" % middle).is_false()
+		if not hit.is_empty():
+			(
+				assert_float((hit["position"] as Vector3).y)
+				. override_failure_message(
+					"%s: cima a %.2f, non %.2f" % [middle, hit["position"].y, top]
+				)
+				. is_between(top - 1.2, top + 0.4)
 			)
 
 
