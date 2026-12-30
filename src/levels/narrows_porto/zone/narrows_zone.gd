@@ -42,6 +42,8 @@ func _ready() -> void:
 		add_child(carrier)
 		carrier.build(spec, _surface("legno"))
 		carriers.append(carrier)
+	for works: HoistWorks in find_children("*", "HoistWorks", false, false):
+		works.serve(carriers[0])
 	for spec: Dictionary in data["cancelli"]:
 		var gate := ZoneGate.new()
 		add_child(gate)
