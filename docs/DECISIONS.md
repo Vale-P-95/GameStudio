@@ -134,6 +134,7 @@ Valerio ha risposto "Ok per tutto" alle otto domande del coordinatore. Le prime 
 | D-092 | 29/12/2026 | Ombre del sole meno morbide solo di giorno; al tramonto restano come sono | Valerio, chat del progetto, 29/12/2026 | Approvata |
 | D-093 | 29/12/2026 | Sessioni corte: una sessione fa un compito e si chiude. A lavoro finito, o oltre 150.000 token, aggiorna i documenti e salva una nota di ripresa; il lavoro dopo parte in una sessione nuova, che legge solo i documenti e le istruzioni del compito | Valerio, chat del progetto, 29/12/2026 | Approvata |
 | D-094 | 29/12/2026 | Ogni animazione parte da video veri di riferimento dello stesso movimento, messi accanto alle pose. Completa D-081 e D-091 | Valerio, chat del progetto, 29/12/2026 | Approvata |
+| D-095 | 30/12/2026 | Crediti Higgsfield: nessuna riserva. Prima di generare un video si chiede a Valerio. Sostituisce la riserva di 60 crediti citata in D-085 | Valerio, commento al testo delle istruzioni del 30/12/2026 | Approvata |
 
 ## Proposte aperte (decide Valerio)
 

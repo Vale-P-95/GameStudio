@@ -49,10 +49,10 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 10 | 8 | 1 |
 | [Luce e ombre](#luce-e-ombre) | 33 | 8 | 16 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 6 | 4 |  |
-| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 24 | 9 | 4 |
+| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 26 | 9 | 4 |
 | [Piante](#piante) | 14 | 6 | 1 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 25 | 1 |  |
-| [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 17 | 6 | 1 |
+| [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 18 | 6 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 8 | 4 | 1 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 22 | 12 | 1 |
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
@@ -208,6 +208,8 @@ Schede complete: [tecniche/superfici.md](tecniche/superfici.md)
 | <a id="sfaccettature-nella-normale"></a>[Sfaccettature nella normale](tecniche/superfici.md#sfaccettature-nella-normale) | scartata | Spezzava la luce sulle superfici come colpi di pennello. |
 | <a id="filtro-kuwahara-sulle-texture"></a>[Filtro Kuwahara sulle texture](tecniche/superfici.md#filtro-kuwahara-sulle-texture) | scartata | Semplificava le immagini dei materiali come un dipinto. |
 | <a id="filo-chiaro-dipinto-sugli-spigoli"></a>[Filo chiaro dipinto sugli spigoli](tecniche/superfici.md#filo-chiaro-dipinto-sugli-spigoli) | scartata | Schiariva gli spigoli per farli leggere meglio. |
+| <a id="schegge-e-gradini-consumati-nel-generatore"></a>[Schegge e gradini consumati nel generatore](tecniche/superfici.md#schegge-e-gradini-consumati-nel-generatore) | in prova | Stacca angoli e tratti di spigolo dalle pietre e incava le pedate dove si mette il piede. |
+| <a id="crepe-pietre-mancanti-e-intonaco-caduto-con-un-motivo"></a>[Crepe, pietre mancanti e intonaco caduto con un motivo](tecniche/superfici.md#crepe-pietre-mancanti-e-intonaco-caduto-con-un-motivo) | in prova | Rovina un edificio e un muretto: crepa, pietre uscite dal muro e rimaste ai piedi o in acqua, intonaco a chiazze, ardesie volate via. |
 
 ### Piante
 
@@ -285,6 +287,7 @@ Schede complete: [tecniche/animazioni.md](tecniche/animazioni.md)
 | <a id="guardia-degli-scarponi"></a>[Guardia degli scarponi](tecniche/animazioni.md#guardia-degli-scarponi) | in prova | Evita che gli scarponi entrino negli scalini, guardando un attimo avanti. |
 | <a id="controllo-delle-clip-con-keyframe-coach"></a>[Controllo delle clip con `keyframe-coach`](tecniche/animazioni.md#controllo-delle-clip-con-keyframe-coach) | strumento in uso | Controlla se in un'animazione i piedi entrano a terra o la ripetizione scatta. |
 | <a id="mano-che-si-chiude-da-sola-prova-semplice"></a>[Mano che si chiude da sola, prova semplice](tecniche/animazioni.md#mano-che-si-chiude-da-sola-prova-semplice) | strumento in uso | Calcola quanto si piega ogni dito attorno a un manico. |
+| <a id="rgb-mocap"></a>[RGB MoCap](tecniche/animazioni.md#rgb-mocap) | scartata | Programma per Windows che riunisce più motori per ricavare animazioni da un video. |
 
 ### Fisica: corda, stoffa, galleggiamento, collisioni
 
@@ -443,6 +446,7 @@ Non rifarle senza un motivo nuovo: il perché è nella scheda.
 - DiffLocks (capelli da una foto): in [Capelli guidati dalla tavola](tecniche/wren.md#capelli-guidati-dalla-tavola)
 - Pennellata d'inchiostro sui colpi: in [Memoria della posa (animazione viva)](tecniche/animazioni.md#memoria-della-posa-animazione-viva)
 - Volume alle articolazioni (dual quaternion): in [Memoria della posa (animazione viva)](tecniche/animazioni.md#memoria-della-posa-animazione-viva)
+- [RGB MoCap](tecniche/animazioni.md#rgb-mocap)
 - [Precisione di calcolo adattiva (VRS)](tecniche/fluidita.md#precisione-di-calcolo-adattiva-vrs)
 - [Altre prove di alleggerimento](tecniche/fluidita.md#altre-prove-di-alleggerimento)
 - [Passare a Godot 4.8 per il caricamento delle texture](tecniche/fluidita.md#passare-a-godot-48-per-il-caricamento-delle-texture)
@@ -463,6 +467,7 @@ Non rifarle senza un motivo nuovo: il perché è nella scheda.
 - **Accordo di fase dei piedi** al ritorno al passo e **tetto alla velocità di rotazione delle ossa** (`LimitAngularVelocityModifier3D`): [animazioni](ricerche/animazioni/README.md).
 - **Cottura da alto a basso e normali pesate con forza delle facce:** [modellazione](ricerche/modellazione-blender/README.md).
 - **Confronto alla cieca delle scale di disegno in QHD:** [alleggerimento](ricerche/alleggerimento/README.md).
+- **Tecniche degli studi per il porto** (ombre, stanze, seconda luce, ripetizioni), con l'elenco delle prove sul PC: [candidate](ricerche/alleggerimento/tecniche-degli-studi.md).
 Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 
 - **Sfumatura scura alla base** di muri e rocce: [sesto giro](ricerche/video-youtube/README.md#sesto-giro-26122026-blender-con-claude-higgsfield-material-maker).

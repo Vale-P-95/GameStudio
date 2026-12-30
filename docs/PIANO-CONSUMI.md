@@ -1,5 +1,7 @@
 # Piano dei consumi: token di Claude e crediti Higgsfield
 
+> **Aggiornamento 30/12/2026:** il tetto di 3 sessioni e le "ondate" di questo piano sono superati. Valgono le regole di [REGOLE.md](REGOLE.md) §1.14: nessun tetto, modello scelto per compito.
+
 Scritto il 21/12/2026 alle 09:30 UTC (10:30 in Italia), su richiesta di Valerio (punto 3 del suo messaggio del mattino). **È una proposta:** le sessioni restano in pausa finché Valerio non la approva. Dopo l'approvazione va registrata in [DECISIONS.md](DECISIONS.md) e le regole operative entrano nel §9 di [COORDINATION.md](COORDINATION.md).
 
 ## 1. In breve
@@ -8,7 +10,7 @@ Scritto il 21/12/2026 alle 09:30 UTC (10:30 in Italia), su richiesta di Valerio 
 - **Cosa fa salire il conto**: modello caro su lavori di documentazione, contesti cresciuti fino a 300-360 mila token che vengono riletti a ogni passo, undici sessioni che girano insieme tutta la notte sullo **stesso limite di 5 ore**, giri programmati che fanno scadere la cache, avvisi mandati a dieci sessioni insieme, e lavoro rifatto dopo i cambi di canone (D-045 superata da D-046).
 - **Crediti Higgsfield.** Dalle 18:13 UTC del 20/12 sono stati spesi **414,5 crediti** (saldo ora 213,5, dopo la ricarica da 500). Il **69%** (285 crediti) è andato in **15 basi 3D Hunyuan da 19 crediti l'una**. Sei di queste basi (114 crediti) aspettano ancora Blender, perché il PC era spento nella notte.
 - **Trama sospesa** (Valerio, 21/12/2026): il focus è su world building, creature, ambientazioni e meccaniche.
-- **Proposta**: lavorare a **ondate di massimo 3 sessioni**, in ordine di priorità (§5); Sonnet come modello normale, Opus solo dove serve; contesto sotto i 150 mila token; niente giri a vuoto; **nessuna nuova base 3D finché ce ne sono più di 2 in attesa di Blender**; avviso a Valerio quando i crediti scendono sotto 60, e lui ricarica.
+- **Proposta**: lavorare a **ondate di massimo 3 sessioni**, in ordine di priorità (§5); Sonnet come modello normale, Opus solo dove serve; contesto sotto i 150 mila token; niente giri a vuoto; **nessuna nuova base 3D finché ce ne sono più di 2 in attesa di Blender**; avviso a Valerio quando i crediti stanno per finire, e lui ricarica (soglia di 60 tolta il 30/12/2026).
 
 ## 2. Token di Claude: chi consuma di più
 
@@ -141,7 +143,7 @@ Proposte per il §9 di [COORDINATION.md](COORDINATION.md), da applicare dopo l'a
 3. **Le basi 3D si generano solo quando il PC è acceso** e la sessione Blender può lavorarle nella stessa finestra.
 4. **Al massimo 2 versioni** di un'immagine di riferimento; alla terza si rivede il prompt con la sessione art direction.
 5. **Niente concept su temi non decisi** (oggi: trama e Cancelleria, P-07).
-6. **Avviso di ricarica**: i crediti non sono un vincolo (Valerio, 21/12/2026, 09:18 UTC: "quando si stanno per esaurire dimmelo che li ricarico"). Quando il saldo scende **sotto 60 crediti**, chi se ne accorge lo dice al coordinatore, che avvisa Valerio; nel frattempo si finiscono i lavori già pagati e non si avviano nuove basi 3D. Le regole 2-5 restano: servono a non sprecare crediti, non a risparmiarli.
+6. **Avviso di ricarica**: i crediti non sono un vincolo (Valerio, 21/12/2026, 09:18 UTC: "quando si stanno per esaurire dimmelo che li ricarico"). Quando il saldo **sta per finire** (nessuna soglia fissa dal 30/12/2026), chi se ne accorge lo dice al coordinatore, che avvisa Valerio; nel frattempo si finiscono i lavori già pagati e non si avviano nuove basi 3D. Le regole 2-5 restano: servono a non sprecare crediti, non a risparmiarli.
 7. **Ogni generazione nel registro**, compresa la base 3D di Wren delle 05:05 UTC che oggi manca.
 
 ## 7. PC spento nella notte
