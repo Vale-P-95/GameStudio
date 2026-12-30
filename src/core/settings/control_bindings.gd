@@ -35,6 +35,7 @@ const ACTIONS: Array[StringName] = [
 	&"interact",
 	&"passage",
 	&"bestiary",
+	&"map",
 ]
 ## Keys that menus and the pause keep for themselves.
 const RESERVED: Array[Key] = [KEY_ESCAPE]

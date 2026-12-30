@@ -53,6 +53,7 @@ const HATCH_NEAR := 1.2
 
 ## Seconds the words about camera and light stay on screen after a change.
 const WORDS_TIME := 7.0
+const CHART := "res://src/levels/narrows_porto/data/harbour_chart.json"
 
 @export var with_player := true
 ## The views to choose from, and the one of the start.
@@ -138,6 +139,10 @@ func _start_playing() -> void:
 	inn.name = "HarbourRest"
 	inn.set_up(self)
 	add_child(inn)
+	var chart := ChartScreen.new()
+	chart.name = "Chart"
+	chart.set_up(CHART, player, data["luoghi"], float(data["mare"]))
+	add_child(chart)
 	add_child(PauseMenu.new())
 	GameSession.graphics.apply_picture(get_viewport(), self)
 

@@ -957,3 +957,7 @@ Una tavola con `gpt_image_2_6`, 4K, qualità alta, 3,25 crediti, job `dc9da063-1
 ## Tre alberi nuovi del porto di The Narrows (29/12/2026)
 
 Una tavola con `gpt_image_2_6`, 4K, 3,25 crediti (saldo 267,67). Vale per leccio e Hawserwood; il biancospino è stato scartato da Valerio e sostituito dal corbezzolo, modellato da foto vere senza altra tavola. Serve solo da guida: nessun pixel entra nelle texture. Prompt, job ed esito: [prompts/tre-alberi-porto-2026-12-29.md](prompts/tre-alberi-porto-2026-12-29.md).
+
+## Mappa del porto di The Narrows (29/12/2026)
+
+Una tavola con `gpt_image_2_6`, 4K, qualità alta, 3,25 crediti (saldo prima 264,42), job `6ecfe59e-0c10-4efe-b8be-0b618001265b`. Entra nel gioco: `assets/ui/map/harbour_chart.webp`, disegno della mappa consultabile. Allineata alla pianta vera. Prompt, controllo e ritocco: [prompts/mappa-porto-2026-12-29.md](prompts/mappa-porto-2026-12-29.md).

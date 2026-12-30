@@ -333,7 +333,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Edifici e oggetti](#edifici-e-oggetti) | 20 | 5 | 15 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
 | [Suono e musica](#suono-e-musica) | 9 | 3 | 2 |
-| [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 22 |  |  |
+| [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 23 |  | 1 |
 
 ### Pioggia e bagnato
 
@@ -754,6 +754,7 @@ Schede complete: [tecniche/strumenti.md](tecniche/strumenti.md)
 | <a id="film-di-godot-con-prova-di-un-secondo"></a>[Film di Godot con prova di un secondo](tecniche/strumenti.md#film-di-godot-con-prova-di-un-secondo) | strumento in uso | Gira un filmato con Godot e prima controlla con un secondo di prova che tutto funzioni. |
 | <a id="collaudatore-nel-cloud-con-opengl"></a>[Collaudatore nel cloud con OpenGL](tecniche/strumenti.md#collaudatore-nel-cloud-con-opengl) | strumento in uso | Fa girare il controllo automatico delle terre nel cloud usando meno memoria. |
 | <a id="oggetti-sospesi-cercati-nella-scena"></a>[Oggetti sospesi cercati nella scena](tecniche/strumenti.md#oggetti-sospesi-cercati-nella-scena) | scartata | Cercava nella terra intera gli oggetti che non toccano nulla. |
+| <a id="mappa-dipinta-sulla-pianta-vera"></a>[Mappa dipinta sulla pianta vera](tecniche/strumenti.md#mappa-dipinta-sulla-pianta-vera) | nel porto di prova | Trasforma la geometria del gioco in una mappa dipinta e controlla che ogni luogo cada nel punto giusto. |
 
 ## Scartate
 

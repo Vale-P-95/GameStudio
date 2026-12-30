@@ -108,6 +108,7 @@ func _process(_delta: float) -> void:
 ## Starts from the beginning, at the Road Gate of Stillmere, in `slot`.
 func new_game(slot: int = GameSession.DEFAULT_SLOT) -> void:
 	GameSession.active_slot = slot
+	ChartNotes.forget(slot)
 	GameSession.new_game()
 	enter(START_LAND)
 

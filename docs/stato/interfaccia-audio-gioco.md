@@ -39,6 +39,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Ambiente abbassato il 27/12 dopo la prova di Valerio (bus Ambience -6 dB, letto -9 dB, tetto e suoni singoli radi) e passo sul legno per pontili, scale a pioli, scala a chiocciola e rampe di banchina: da riprovare sul PC.
 - Idee approvate in pausa: I-139, 140, 141, 144, 146, 149, 151, poi I-60 e I-73.
 - Non esiste ancora un sistema per la musica di combattimento: il brano c'è, manca chi lo fa partire.
+- **Mappa del porto (29/12):** tasto M o croce in su; posizione di Wren, 20 luoghi, destinazione con segnale nel gioco, note con quattro segni, salvate subito in un file a parte. Nel ramo da giocare; aspetta il parere di Valerio.
 
 ## Prossimo passo
 Verificare la PR 544 a schermo.
