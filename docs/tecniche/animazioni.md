@@ -217,3 +217,14 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** inventata.
 - **Come funziona:** Mano che si chiude da sola (`presa.py`): ogni falange si piega finché tocca il manico, con misure e limiti veri; polso e avambraccio a parte.
 - **Esito:** Dà angoli delle dita riusabili nello scheletro e mostra che due mani stanno in un manico di 19 cm.
+
+### RGB MoCap
+- **Che cosa fa:** Programma per Windows che riunisce più motori per ricavare animazioni da un video.
+- **Stato:** scartata.
+- **Dove sta:** [toyxyz_RGBMocap](https://github.com/toyxyz/toyxyz_RGBMocap), solo documentazione letta (commit ee8a3f4). Non installato.
+- **Costo:** non misurato.
+- **Fonte:** trovata.
+- **Esito in breve:** Valerio: premesse poco allettanti, non vale la pena investirci
+- **Perché era stata proposta:** Valerio (30/12/2026) l'ha trovato come strumento gratuito per animazioni da video.
+- **Perché no:** il motore utilizzabile in un gioco venduto, GEM-X, lo usa già il nostro [studio di animazione](#studio-di-animazione-da-video) (quindi non è atteso un movimento migliore); non si installa solo GEM-X, serve prima l'installazione base; la memoria video di 6 GB non è documentata. Degli altri motori per il corpo intero, FlowHMR ha licenza dubbia (pesi non commerciali) e gli altri sono solo per usi non commerciali. Scartata da Valerio il 30/12/2026, mai provata.
+- **Che cosa si fa invece:** si continua con lo studio di animazione in `tools/mocap/studio/`.
