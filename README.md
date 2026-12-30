@@ -2,7 +2,9 @@
 
 Studio indie di una persona, con un obiettivo concreto: **pubblicare su Steam almeno un videogioco originale**, usando tutti gli strumenti utili (engine, AI per codice, arte e audio, automazioni).
 
-## Stato (28/12/2026)
+## Stato (30/12/2026)
+
+> La versione del gioco che si prova oggi è sul ramo [`claude/project-thread-so3ybj`](https://github.com/Vale-P-95/GameStudio/tree/claude/project-thread-so3ybj), non ancora unito a `main`. `main` non contiene i lavori più recenti sul porto e su Wren.
 
 | Voce | Stato |
 |---|---|
