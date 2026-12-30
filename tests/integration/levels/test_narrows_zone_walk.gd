@@ -317,9 +317,8 @@ func _check_the_works() -> void:
 	var carrier := _level.carriers[0]
 	var low := minf(carrier.near.y, carrier.far.y)
 	var high := maxf(carrier.near.y, carrier.far.y)
-	(
-		assert_float(works.weight_height(low) + low)
-		. is_equal_approx(works.weight_height(high) + high, 0.001)
+	assert_float(works.weight_height(low) + low).is_equal_approx(
+		works.weight_height(high) + high, 0.001
 	)
 	assert_float(works.weight_height(high)).is_less(works.weight_height(low))
 	assert_float(works.bar_lift(low)).is_equal(0.0)
