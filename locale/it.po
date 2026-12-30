@@ -249,7 +249,7 @@ msgid "UI.AUDIO.EFFECTS"
 msgstr "Effetti"
 
 msgid "UI.AUDIO.AMBIENCE"
-msgstr "Vento e ambiente"
+msgstr "Tutti i suoni dell'ambiente"
 
 msgid "UI.AUDIO.VOICE"
 msgstr "Voce"
@@ -1338,7 +1338,7 @@ msgid "UI.MENU.CONTINUE"
 msgstr "Continua"
 
 msgid "UI.MENU.HARBOUR"
-msgstr "Il porto (in lavorazione)"
+msgstr "Gioca"
 
 msgid "UI.MENU.PICTURE"
 msgstr "Grafica e prestazioni"
@@ -4886,3 +4886,36 @@ msgstr "Erba patella: presa più salda"
 
 msgid "UI.HUD.TONIC_harbour_holly"
 msgstr "Agrifoglio del porto: colpi più leggeri"
+
+msgid "UI.AUDIO.SURROUNDINGS"
+msgstr "Ambiente, uno per uno"
+
+msgid "UI.AUDIO.WIND"
+msgstr "Vento"
+
+msgid "UI.AUDIO.PINES"
+msgstr "Pini nel vento"
+
+msgid "UI.AUDIO.FIRE"
+msgstr "Fuochi"
+
+msgid "UI.AUDIO.CREAKS"
+msgstr "Barche, pontili e funi"
+
+msgid "UI.AUDIO.LAUNDRY"
+msgstr "Panni stesi"
+
+msgid "UI.AUDIO.RAIN"
+msgstr "Pioggia e tuoni"
+
+msgid "UI.AUDIO.CELLAR"
+msgstr "Gocce in cantina"
+
+msgid "UI.AUDIO.WRECK"
+msgstr "Il relitto"
+
+msgid "UI.OPTIONS.HEALTH_BAR"
+msgstr "Barra di salute e fatica"
+
+msgid "UI.OPTIONS.MINIMAP"
+msgstr "Mappa piccola a schermo"

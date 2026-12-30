@@ -1,13 +1,16 @@
-## The first screen: choose a land to walk into, or change the options. For now (29/12/2026) it
-## opens on the harbour, the scene under work.
+## The first screen: play the harbour of The Narrows, go on from the last rest, or change the
+## options. Since 30/12/2026 the harbour is the only land the menu offers.
 class_name MainMenu
 extends Control
 
-## The land a new game starts in (I-153).
+## The land a new game starts in (I-153). Not offered by the menu for now.
 const START_LAND := "res://src/levels/stillmere/stillmere_world.tscn"
 ## The harbour of The Narrows, to be played as it stands. Its own start place is used.
 const HARBOUR := "res://src/levels/narrows_porto/zone/narrows_zone.tscn"
-## Lands offered only to debug builds, as translation key and scene; a land with a village
+## The name of the harbour, the title of the game for now. A place name: never translated.
+const TITLE := "The Narrows"
+## The other lands under test, off the menu (kept for the tools and the tests that walk them),
+## as translation key and scene; a land with a village
 ## adds the open point in its middle (x, z) and the way Wren looks there, in degrees.
 const TEST_LANDS: Array[Array] = [
 	[
@@ -67,24 +70,16 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	add_child(MenuBackdrop.new())
 	_column = MenuSheet.build(self, Color.TRANSPARENT, "", 620)
+	get_window().title = TITLE
 	_title(_column)
 	_first = MenuSheet.button(_column, "UI.MENU.HARBOUR", enter.bind(HARBOUR))
 	MenuSheet.button(_column, "UI.MENU.PICTURE", _open_picture)
-	var saves := GameSession.save_service
-	var any := false
-	for slot in SaveService.SLOTS:
-		any = any or saves.has_slot(slot)
-	if saves.latest_slot() >= 0:
+	if harbour_slot(GameSession.save_service) >= 0:
 		MenuSheet.button(_column, "UI.MENU.CONTINUE", continue_game)
-	MenuSheet.button(_column, "UI.MENU.NEW_GAME", _ask_new_game)
-	if any:
-		MenuSheet.button(_column, "UI.MENU.LOAD", _open_slots.bind(SlotsScreen.Mode.LOAD))
 	MenuSheet.button(_column, "UI.MENU.OPTIONS", _open_options)
 	MenuSheet.button(_column, "UI.MENU.CREDITS", _open.bind(CreditsScreen))
 	MenuSheet.button(_column, "UI.MENU.QUIT", func() -> void: get_tree().quit())
 	_column.add_child(MenuSheet.spacer(30))
-	if OS.is_debug_build():
-		_test_lands(_column)
 	_column.add_child(MenuFooter.create(false))
 	MenuSheet.reveal(_column)
 	_open_from_the_dark.call_deferred()
@@ -113,9 +108,21 @@ func new_game(slot: int = GameSession.DEFAULT_SLOT) -> void:
 	enter(START_LAND)
 
 
-## Goes back to where the most recent save left Wren.
+## Goes back to where the most recent rest in the harbour left Wren.
 func continue_game() -> void:
-	load_slot(GameSession.save_service.latest_slot())
+	load_slot(harbour_slot(GameSession.save_service))
+
+
+## The slot of the most recent save made in the harbour, or -1 if none.
+static func harbour_slot(saves: SaveService) -> int:
+	var latest := -1
+	var latest_time := -1
+	for slot in SaveService.SLOTS:
+		var info := saves.peek(slot)
+		if info.get("ok", false) and info["land"] == HARBOUR and info["saved_at"] > latest_time:
+			latest = slot
+			latest_time = info["saved_at"]
+	return latest
 
 
 func load_slot(slot: int) -> void:
@@ -194,25 +201,9 @@ func _show(child: Node) -> void:
 
 
 static func _title(column: VBoxContainer) -> void:
-	var over := MenuStyle.label("THE LAST WORD", 40, MenuStyle.GOLD, MenuStyle.strong_font())
-	column.add_child(over)
-	var name := MenuStyle.label("of the Bestiary", 100, MenuStyle.CREAM, MenuStyle.title_font())
+	var name := MenuStyle.label(TITLE, 100, MenuStyle.CREAM, MenuStyle.title_font())
+	name.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	name.add_theme_constant_override("shadow_offset_y", 3)
 	name.add_theme_color_override("font_shadow_color", Color(MenuStyle.INK_SHADE, 0.7))
-	for label: Label in [over, name]:
-		label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	column.add_child(name)
 	column.add_child(MenuSheet.spacer(70))
-
-
-## Debug builds only: walk straight into a land under test, on small wrapping lines.
-func _test_lands(column: VBoxContainer) -> void:
-	column.add_child(MenuStyle.label("UI.MENU.TEST_LANDS", 24, MenuStyle.GOLD))
-	var line := HFlowContainer.new()
-	column.add_child(line)
-	for land in TEST_LANDS:
-		var go := enter.bind(land[1])
-		if land.size() > 2:
-			go = enter.bind(land[1], land[2], land[3])
-		var button := MenuSheet.button(line, land[0], go)
-		button.add_theme_font_size_override("font_size", roundi(UiKit.px(24)))

@@ -1,4 +1,4 @@
-## Options, "Game": the language and where the camera stands behind Wren.
+## Options, "Game": the language, where the camera stands behind Wren and what stays on screen.
 class_name GameScreen
 extends CanvasLayer
 
@@ -20,6 +20,8 @@ func _ready() -> void:
 	_show_language()
 	_view = MenuSheet.row(body, "UI.OPTIONS.CAMERA_VIEW", _next_view)
 	_show_view()
+	_add_hud_switch(body, "UI.OPTIONS.HEALTH_BAR", &"vitals")
+	_add_hud_switch(body, "UI.OPTIONS.MINIMAP", &"minimap")
 	OptionsPage.footer(body, close, hub)
 	_was_paused = get_tree().paused
 	get_tree().paused = true
@@ -36,6 +38,17 @@ func close() -> void:
 	get_tree().paused = _was_paused
 	closed.emit()
 	queue_free()
+
+
+func _add_hud_switch(body: VBoxContainer, label: String, key: StringName) -> void:
+	var row := MenuSheet.row(body, label, Callable())
+	row.name = String(key)
+	row.text = MenuSheet.on_off(GameSession.hud.get(key))
+	row.pressed.connect(
+		func() -> void:
+			GameSession.hud.toggle(key)
+			row.text = MenuSheet.on_off(GameSession.hud.get(key))
+	)
 
 
 func _next_language() -> void:

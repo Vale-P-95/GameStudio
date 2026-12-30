@@ -8,8 +8,25 @@ const SECTION := "audio"
 const MONO_KEY := "mono"
 ## Buses with a slider, in menu order. UI follows SFX, MusicDuck follows Music.
 const BUSES: Array[StringName] = [
-	&"Master", &"Music", &"Sea", &"Gulls", &"Ambience", &"Steps", &"SFX", &"Voice"
+	&"Master",
+	&"Music",
+	&"SFX",
+	&"Steps",
+	&"Voice",
+	&"Ambience",
+	&"Sea",
+	&"Gulls",
+	&"Wind",
+	&"Pines",
+	&"Fire",
+	&"Creaks",
+	&"Laundry",
+	&"Rain",
+	&"Cellar",
+	&"Wreck",
 ]
+## The first of the surrounding sounds in BUSES: it rules them all, the ones after it one each.
+const SURROUNDINGS := &"Ambience"
 const MASTER := &"Master"
 ## Added to the name of a bus for the key that keeps its silence.
 const MUTED_KEY := "%s_muted"

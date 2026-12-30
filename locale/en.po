@@ -249,7 +249,7 @@ msgid "UI.AUDIO.EFFECTS"
 msgstr "Effects"
 
 msgid "UI.AUDIO.AMBIENCE"
-msgstr "Wind and surroundings"
+msgstr "All surrounding sounds"
 
 msgid "UI.AUDIO.VOICE"
 msgstr "Voice"
@@ -1338,7 +1338,7 @@ msgid "UI.MENU.CONTINUE"
 msgstr "Continue"
 
 msgid "UI.MENU.HARBOUR"
-msgstr "The harbour (work in progress)"
+msgstr "Play"
 
 msgid "UI.MENU.PICTURE"
 msgstr "Graphics and performance"
@@ -3283,3 +3283,36 @@ msgstr "Limpetwort: surer grip"
 
 msgid "UI.HUD.TONIC_harbour_holly"
 msgstr "Harbour holly: softer blows"
+
+msgid "UI.AUDIO.SURROUNDINGS"
+msgstr "Surroundings, one by one"
+
+msgid "UI.AUDIO.WIND"
+msgstr "Wind"
+
+msgid "UI.AUDIO.PINES"
+msgstr "Pines in the wind"
+
+msgid "UI.AUDIO.FIRE"
+msgstr "Fires"
+
+msgid "UI.AUDIO.CREAKS"
+msgstr "Hulls, piers and ropes"
+
+msgid "UI.AUDIO.LAUNDRY"
+msgstr "Washing on the lines"
+
+msgid "UI.AUDIO.RAIN"
+msgstr "Rain and thunder"
+
+msgid "UI.AUDIO.CELLAR"
+msgstr "Drips in the cellar"
+
+msgid "UI.AUDIO.WRECK"
+msgstr "The wreck"
+
+msgid "UI.OPTIONS.HEALTH_BAR"
+msgstr "Health and stamina bar"
+
+msgid "UI.OPTIONS.MINIMAP"
+msgstr "Small map on screen"

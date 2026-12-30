@@ -16,6 +16,14 @@ const LABELS: Dictionary[StringName, String] = {
 	&"Steps": "UI.AUDIO.STEPS",
 	&"SFX": "UI.AUDIO.EFFECTS",
 	&"Ambience": "UI.AUDIO.AMBIENCE",
+	&"Wind": "UI.AUDIO.WIND",
+	&"Pines": "UI.AUDIO.PINES",
+	&"Fire": "UI.AUDIO.FIRE",
+	&"Creaks": "UI.AUDIO.CREAKS",
+	&"Laundry": "UI.AUDIO.LAUNDRY",
+	&"Rain": "UI.AUDIO.RAIN",
+	&"Cellar": "UI.AUDIO.CELLAR",
+	&"Wreck": "UI.AUDIO.WRECK",
 	&"Voice": "UI.AUDIO.VOICE",
 }
 const STEP := 0.05
@@ -57,6 +65,8 @@ func _build() -> HSlider:
 	var body := OptionsPage.build(self, &"audio", "UI.AUDIO.TITLE", hub)
 	var first: HSlider
 	for bus in AudioVolumes.BUSES:
+		if bus == AudioVolumes.SURROUNDINGS:
+			MenuSheet.section(body, "UI.AUDIO.SURROUNDINGS")
 		var slider := MenuSheet.slider_row(
 			body, LABELS[bus], Vector3(0.0, 1.0, STEP), volumes.value_of(bus), _set_volume.bind(bus)
 		)
