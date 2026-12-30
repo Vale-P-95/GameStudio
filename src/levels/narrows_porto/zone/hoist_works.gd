@@ -1,7 +1,8 @@
-## The house at the head of the goods hoist and all that moves with it: the oak platform hangs from a
-## rope that goes over the two wheels of the house and holds a long stone on the other side. The
-## stone comes down as the platform goes up. The thin rope without an end turns the same axle: it is
-## the one pulled by who rides. At the top the frame of the platform lifts the two halves of the bar.
+## The house at the head of the goods hoist and all that moves with it: the oak platform hangs
+## from a rope that goes over the two wheels of the house and holds a long stone on the other
+## side. The stone comes down as the platform goes up. The thin rope without an end turns the same
+## axle: it is the one pulled by who rides. At the top the frame of the platform lifts the two
+## halves of the bar.
 ##
 ## The parts come from tools/blender/narrows_porto/zone/casotto.py, each with its origin where it
 ## turns or hangs; the ropes are drawn here, because they grow and shorten.

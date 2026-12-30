@@ -33,6 +33,7 @@ VECCHIO = np.array([0.88, 0.80, 0.68])  # quercia al sole da anni, ancora calda
 ARGANO = ALTO + U * 6.6
 X_ASSE = np.array([U[1], -U[0]])  # lungo il tamburo
 
+ARDESIA = np.array([0.70, 0.75, 0.80])  # sopra il blu dei tagli: la pietra grigia del porto vira al colore del fronte
 
 def grigio(nome):
     """Le scatole con quel nome: x0, x1, y0, y1, z0, z1."""
@@ -90,7 +91,7 @@ def bloccone(c, x0, x1, y0, y1, z0, z1, seme, fori=None, gira=0.0):
     co, se = math.cos(gira), math.sin(gira)
     r = p - centro * (1, 1, 0)
     p = np.stack([r[:, 0] * co - r[:, 1] * se, r[:, 0] * se + r[:, 1] * co, r[:, 2]], 1) + centro * (1, 1, 0) + (x0, y0, z0)
-    c.aggiungi("scisto", p, facce, uv + c.caso.random(2), np.clip(col, 0, 1.2), True)
+    c.aggiungi("pietra", p, facce, uv + c.caso.random(2), np.clip(col * ARDESIA, 0, 1.2), True)
 
 
 def rulli(c, x0, x1, y0, y1, lungo_x):
@@ -127,7 +128,7 @@ def blocchi(c, quali):
             for v in x:
                 cuneo(c, (v, (y0 + y1) / 2 + 0.01 * math.sin(v * 9), z1), "x")
             t = np.linspace(x0 + 0.02, x1 - 0.02, 30)
-            pv.filo(c, np.stack([t, (y0 + y1) / 2 + 0.01 * np.sin(t * 9) + 0.004 * np.sin(t * 31), np.full(30, z1 - 0.013)], 1), 0.007, "scisto", (0.10, 0.11, 0.13), 5)
+            pv.filo(c, np.stack([t, (y0 + y1) / 2 + 0.01 * np.sin(t * 9) + 0.004 * np.sin(t * 31), np.full(30, z1 - 0.013)], 1), 0.007, "pietra", (0.10, 0.11, 0.13), 5)
 
 
 def lastra_in_cima(c):

@@ -4,9 +4,9 @@ extends GdUnitTestSuite
 ## the slide that opens from the quarry only.
 
 const LEVEL := preload("res://src/levels/narrows_porto/zone/narrows_zone.tscn")
-## Among the beds, and on the meadow outside the plot.
+## Among the beds, and on the meadow of the harbour outside the plot and the quarry.
 const GARDEN := Vector3(38.0, 19.0, -33.0)
-const MEADOW := Vector3(53.5, 19.0, -30.0)
+const MEADOW := Vector3(35.0, 19.0, -18.0)
 const PLAYER := preload("res://src/gameplay/player/player.tscn")
 const HARBOUR := "res://src/levels/narrows_porto/data/porto_grigio.json"
 const REACHED := 0.35
@@ -289,6 +289,7 @@ func test_every_place_has_ground_and_room() -> void:
 
 
 func test_platforms_carry_her_there_and_back() -> void:
+	_check_the_works()
 	for carrier in _level.carriers:
 		var wren := _wren_at(carrier.near)
 		for goal: Vector3 in [carrier.far, carrier.near]:
@@ -311,7 +312,7 @@ func test_platforms_carry_her_there_and_back() -> void:
 
 ## The stone comes down as much as the platform goes up, and the bar at the top is across the way in
 ## until the platform is there.
-func test_the_works_of_the_hoist_follow_the_platform() -> void:
+func _check_the_works() -> void:
 	var works: HoistWorks = _level.get_node("Casotto")
 	var carrier := _level.carriers[0]
 	var low := minf(carrier.near.y, carrier.far.y)

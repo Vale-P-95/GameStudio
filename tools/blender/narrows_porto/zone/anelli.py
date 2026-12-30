@@ -48,7 +48,7 @@ def pietre(c):
             return np.c_[x + p[:, 0], MURO - fuori + 0.02 + p[:, 1], z + p[:, 2] - conca + u * storta]
 
         tinta = pv.tinta_pietra(c, c.a_caso(0.92, 1.05)) * marea(np.array([[x, 0, z]]))[0]
-        pv.blocco(c, "arenaria" if i % 3 else "scisto", (largo, fuori + 0.14, alto), posa, 0.022, 0.05, 0.004, 0.010, tinta, dentro=0.35, muschio=0.55 if z < 1.3 else 0.12)
+        pv.blocco(c, "pietra", (largo, fuori + 0.14, alto), posa, 0.022, 0.05, 0.004, 0.010, tinta, dentro=0.35, muschio=0.55 if z < 1.3 else 0.12)
 
 
 def anelli(c):
