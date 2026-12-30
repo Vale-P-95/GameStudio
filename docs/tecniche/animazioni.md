@@ -258,6 +258,19 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Controllo:** `tests/unit/player/test_wren_moves.gd` e `tests/integration/player/test_traversal.gd`. [Fotogrammi in Godot](../../production/qa/evidence/wren-definitivo/mosse-nel-gioco-godot.jpg).
 - **Limite:** la scala a pioli usa ancora le clip vecchie. Di lato in parete si ripete la salita. Accovacciato sul bordo l'asta della lancia sfiora la testa. Le mani si agganciano al muro, non alle singole pietre.
 
+### Estrazione e rinfodero della spada
+- **Che cosa fa:** Wren tira fuori la spada dal fodero e ce la rimette, anche mentre cammina o corre.
+- **Stato:** in prova. Montata il 30/12; aspetta il parere di Valerio con il gioco in mano.
+- **Dove sta:** `tools/blender/wren/anima/estrae.py` con la scheda `schede/spada_fodero.json`; clip e dati in `assets/art/3d/characters/wren/definitivo/wren_spada.glb` e `.json`; nel gioco `src/gameplay/player/real_wren.gd`.
+- **Costo:** 0,46 MB di clip, nessuna texture. Millisecondi non misurati.
+- **Fonte:** inventata, da un [video vero](../ricerche/estrazione-spada/README.md)
+- **Problema:** la spada passava dal fodero alla mano in un istante.
+- **Come funziona:** finché la lama è nel fodero comanda la spada, che scorre dritta sull'asse, e la mano la segue; fuori comanda la mano. La sinistra tiene e inclina il fodero. Il `.json` dice a ogni fotogramma dov'è il fodero e quanto è uscita la lama. Nel gioco la mossa muove solo busto, testa e braccia, sopra qualunque cosa facciano le gambe.
+- **Comandi:** T estrae o ripone. Un colpo a spada riposta la estrae una volta e mezza più in fretta e parte da solo dopo 0,45 s. Estratta con T resta fuori; estratta da un colpo torna nel fodero dopo 3 s di calma. Chi cambia idea a metà riprende dalla stessa profondità.
+- **Misurato:** estrazione 1,1 s, rinfodero 1,9 s; mani e avambracci nel corpo al massimo 5 mm, tranne un fotogramma a 7; polso sotto 75°; nessuno scatto nel passaggio fra fodero e mano. [Fotogrammi in Godot](../../production/qa/evidence/wren-definitivo/spada-estrae-rinfodera-godot.jpg).
+- **Trappole:** la spada nel fodero è girata di 180°: nell'altro verso il polso arrivava a 140°. Fodero e spada hanno la stessa scala di Wren (1,0594), altrimenti la spada cambia misura quando esce.
+- **Limite:** provata su un terreno di prova, non nel porto. Il primo colpo a spada riposta arriva più tardi. In volo o durante un'altra azione la spada passa ancora di colpo.
+
 ### Borsa e linguette appoggiate alla coscia
 - **Che cosa fa:** Tiene la borsa e le linguette della cintura sopra i pantaloni quando la coscia si alza.
 - **Stato:** in prova. Applicata il 29/12 a corsa, salto lungo, discesa, colpo pesante e pose dello scavalco; la camminata non ne aveva bisogno. Capriola, salto e colpo leggero non sono ancora passati di qui.

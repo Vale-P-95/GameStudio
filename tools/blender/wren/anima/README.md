@@ -24,6 +24,7 @@ Servono Blender 5.3 come modulo Python (`bpy`), `numpy` e, per i filmati, `WREN_
 | `angoli_gambe.py` | angoli di anca, ginocchio e caviglia accanto a quelli naturali: `python3 angoli_gambe.py mossa.blend` |
 | `ombra_capelli.py` | forma liscia che fa l'ombra dei capelli nei primi piani |
 | `tocca_corpo.py` | misura mani e avambracci dentro il corpo vestito e allarga le braccia: `python3 tocca_corpo.py mossa.blend` |
+| `estrae.py` | estrazione e rinfodero della spada: `python3 estrae.py schede/spada_fodero.json rig.blend <cartella mosse> <cartella uscita>`; scrive anche `<mossa>_fodero.json`, che `al_gioco_nuovo.py` mette nel gioco |
 | `esporta_colpo.py` | sorgente, GLB, fasi e traiettoria della lama di un colpo: `python3 esporta_colpo.py colpo.blend spada.glb cartella` |
 | `schede/` | una scheda per mossa: cattura, tempi, appoggi, passi, piano del colpo |
 | `filma.py` | rende un ciclo su un pavimento a piastrelle che scorre alla velocità del passo: se il piede scivola, si vede |

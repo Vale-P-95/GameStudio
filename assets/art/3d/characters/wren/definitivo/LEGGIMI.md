@@ -38,3 +38,6 @@ Il materiale a due lati serve: con quello normale nell'ombra si aprono dei buchi
 In Godot 4.7.2 senza scheda video: riposo, testa girata, occhi chiusi, colpo pesante, colpo leggero e corsa con le animazioni vere, le tre versioni a figura intera. L'ombra leggera da una lanterna, su un muro. **Non provato:** costo e memoria sul PC, la capriola in Godot (i polsini si', in Blender).
 
 Costo e memoria si misurano con `tools/godot/wren_closeup_cost.tscn`. Gli strumenti che costruiscono il modello sono in `tools/blender/wren/primi_piani/`.
+
+## Spada
+`wren_spada.glb` (clip `Estrae` e `Rinfodera`) e `wren_spada.json` (posa del fodero e uscita della lama a ogni fotogramma): li legge `src/gameplay/player/real_wren.gd`. Li costruiscono `estrae.py` e `al_gioco_nuovo.py` in `tools/blender/wren/anima/`.

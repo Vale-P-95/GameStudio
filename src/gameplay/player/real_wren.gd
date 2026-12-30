@@ -13,6 +13,29 @@ const SETTING := "game/wren/realistic"
 const FOLDER := "res://assets/art/3d/characters/wren/definitivo"
 const SWORD := preload("res://src/resources/weapons/wren_sword.tres")
 const DATA := preload("res://assets/art/3d/characters/wren/definitivo/wren_mosse.json")
+## Drawing and sheathing: for every frame the sheath from its place on the hips (turn, metres)
+## and how far the sword is out of it. From `tools/blender/wren/anima/estrae.py`.
+const DRAW_DATA := preload("res://assets/art/3d/characters/wren/definitivo/wren_spada.json")
+const DRAW := &"Estrae"
+const SHEATHE := &"Rinfodera"
+## Bones that draw and sheathe: the legs go on with what they were doing.
+const UPPER := [
+	"spine",
+	"neck",
+	"head",
+	"shoulder",
+	"upper_arm",
+	"forearm",
+	"hand",
+	"f_",
+	"thumb",
+	"elbow",
+	"deltoid"
+]
+## How much faster she draws when a blow is waiting for the sword.
+const HURRY := 1.5
+## The model is a little taller than the one the sword was made for.
+const SWORD_SCALE := 1.0594
 const EYES := preload("res://assets/art/3d/characters/wren/definitivo/fermo_volto.json")
 ## Moves of WrenMoves -> clip here.
 const TRAVERSAL := {
@@ -71,8 +94,19 @@ var _look: WrenMateriali
 var _blend: InertialBlend
 var _planter: FootPlanter
 var _shot: AnimationNodeAnimation
+var _sword_clip: AnimationNodeAnimation
 var _hand_sword: Node3D
 var _sheathed_sword: Node3D
+var _sheath: Node3D
+var _sheath_rest: Transform3D
+var _hips_rest: Transform3D
+var _seat: Transform3D
+## DRAW, SHEATHE or nothing, its second, and the blow that waits for the sword.
+var _sword_move: StringName
+var _sword_time := 0.0
+var _waiting: StringName
+## Drawn with its own key and not used yet: it stays out until she asks again.
+var _kept_out := false
 var _faces: Array[MeshInstance3D] = []
 var _phase := 0.0
 var _still_time := 0.0
@@ -123,7 +157,28 @@ static func fit_stats(from: PlayerStats) -> PlayerStats:
 
 
 static func clip_data(id: StringName) -> Dictionary:
-	return (DATA.data as Dictionary)[String(id)]
+	var all := DATA.data as Dictionary
+	return all[String(id)] if all.has(String(id)) else (DRAW_DATA.data as Dictionary)[String(id)]
+
+
+## Second of a sword move in which the blade is as far out as [param out] metres. Pure.
+static func second_at(data: Dictionary, out: float) -> float:
+	var frames: Array = data["fodero"]
+	var span: Array = data["dentro"]
+	var best := float(span[0])
+	var nearest := INF
+	for at in range(ceili(float(span[0]) * 60.0), floori(float(span[1]) * 60.0) + 1):
+		var gap := absf(float(frames[at][7]) - out)
+		if gap < nearest:
+			nearest = gap
+			best = at / 60.0
+	return best
+
+
+## True while the blade is still, or again, in the sheath at [param second]. Pure.
+static func is_sheathed_at(move: StringName, data: Dictionary, second: float) -> bool:
+	var span: Array = data["dentro"]
+	return second <= float(span[1]) if move == DRAW else second >= float(span[0])
 
 
 ## Silences the commands whose move this Wren does not have yet.
@@ -175,6 +230,7 @@ func _ready() -> void:
 		if mesh.get_blend_shape_count() > 0:
 			_faces.append(mesh)
 	player.state_changed.connect(_on_state_changed)
+	player.weapon_drawn_changed.connect(_on_weapon_drawn_changed)
 	var sounds := player.get_node_or_null("PlayerSounds") as PlayerSounds
 	if sounds != null:
 		sounds.follow_feet(skeleton)
@@ -182,6 +238,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_state_time += delta
+	_run_sword(delta)
 	model.position = player.body.position
 	model.rotation = player.body.rotation
 	var speed := Vector2(player.velocity.x, player.velocity.z).length()
@@ -199,6 +256,8 @@ func _physics_process(delta: float) -> void:
 	tree.set(&"parameters/shot_at/seek_request", second)
 	var in_hand := player.weapon_drawn and not clip in [&"Colpo_Leggero", &"Colpo_Pesante"]
 	tree.set(&"parameters/hand/blend_amount", 1.0 if in_hand else 0.0)
+	tree.set(&"parameters/arms/blend_amount", 0.0 if _sword_move == &"" else 1.0)
+	tree.set(&"parameters/sword_at/seek_request", _sword_time)
 	_planter.active_weight = 1.0 if _planted() else 0.0
 	_carry_sword(delta)
 
@@ -337,6 +396,9 @@ func _process(_delta: float) -> void:
 
 func _on_state_changed(_state: Player.State) -> void:
 	_state_time = 0.0
+	if player.state != Player.State.MOVE:
+		_waiting = &""
+		_end_sword()
 	_landing = &""
 	_gesture = &""
 	_still_time = 0.0
@@ -353,6 +415,10 @@ func _build_tree() -> void:
 	clips.root_node = clips.get_path_to(skeleton.get_parent().get_parent())
 	clips.add_animation_library(&"real", source.get_animation_library(&""))
 	pack.free()
+	pack = (load(FOLDER + "/wren_spada.glb") as PackedScene).instantiate()
+	source = pack.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+	clips.add_animation_library(&"sword", source.get_animation_library(&""))
+	pack.free()
 	var root := AnimationNodeBlendTree.new()
 	_add_clip(root, &"walk", &"Cammina")
 	_add_clip(root, &"run", &"Corre")
@@ -367,7 +433,15 @@ func _build_tree() -> void:
 		var bone_name := skeleton.get_bone_name(bone)
 		if bone_name.ends_with(".R") and (".0" in bone_name) and not "DEF-toe" in bone_name:
 			hand.set_filter_path(NodePath(base + ":" + bone_name), true)
-	root.connect_node(&"output", 0, &"hand")
+	_sword_clip = _add_clip(root, &"sword", &"Fermo")
+	_sword_clip.animation = StringName("sword/" + DRAW)
+	var arms := _join(root, &"arms", &"hand", &"sword_at")
+	arms.filter_enabled = true
+	for bone in skeleton.get_bone_count():
+		var bone_name := skeleton.get_bone_name(bone)
+		if UPPER.any(func(part: String) -> bool: return bone_name.begins_with("DEF-" + part)):
+			arms.set_filter_path(NodePath(base + ":" + bone_name), true)
+	root.connect_node(&"output", 0, &"arms")
 	tree = AnimationTree.new()
 	tree.name = "RealTree"
 	tree.tree_root = root
@@ -442,29 +516,136 @@ func _mount_sword() -> void:
 	)
 	var along := SHEATH_POINT.normalized()
 	var out := Vector3.RIGHT.slide(along).normalized()
-	var turn := Basis(along.cross(out), along, out)
+	var turn := Basis(along.cross(out), along, out).scaled(Vector3.ONE * SWORD_SCALE)
 	var ring := sheath.find_child("RingSocket_0", true, false) as Node3D
 	var mouth := SHEATH_RING - turn * ring.position
 	var hips_rest := skeleton.get_bone_global_rest(skeleton.find_bone("DEF-hips"))
-	sheath.transform = hips_rest.affine_inverse() * Transform3D(turn, mouth)
+	_sheath = sheath
+	_hips_rest = hips_rest.affine_inverse()
+	_sheath_rest = _hips_rest * Transform3D(turn, mouth)
+	sheath.transform = _sheath_rest
 	hips.add_child(sheath)
 	_sheathed_sword = sword.instantiate()
+	# Two edges: it sits the way round in which the wrist can take it.
+	_seat = Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO)
+	_sheathed_sword.transform = _seat
 	(sheath.find_child("SwordSocket", true, false) as Node3D).add_child(_sheathed_sword)
 
 
-## The sword is in the hand from the first blow until a while after the last.
+## A blow asked with the sword in its sheath waits until the blade is out. Called by the
+## player on every tick, after the buffered presses.
+func hold_blow(input: PlayerInput) -> void:
+	var ready_to_strike := player.weapon_drawn and _sword_move == &""
+	if _sword_move == DRAW:
+		ready_to_strike = _sword_time >= float(clip_data(DRAW)["colpo"])
+	if _waiting != &"" and ready_to_strike and player.is_on_floor():
+		input.attack_light_pressed = _waiting == &"light"
+		input.attack_heavy_pressed = _waiting == &"heavy"
+		_waiting = &""
+		return
+	if ready_to_strike or not (input.attack_light_pressed or input.attack_heavy_pressed):
+		return
+	if player.state == Player.State.MOVE:
+		_waiting = &"light" if input.attack_light_pressed else &"heavy"
+		player.weapon_drawn = true
+		_kept_out = false
+	if player.state in [Player.State.MOVE, Player.State.DODGE]:
+		input.attack_light_pressed = false
+		input.attack_heavy_pressed = false
+
+
+## Starts the move that brings the sword where the player wants it, from where it is now.
+func _on_weapon_drawn_changed(drawn: bool) -> void:
+	_calm = 0.0
+	_kept_out = drawn and _waiting == &""
+	if player.state != Player.State.MOVE:
+		_end_sword()
+		return
+	var wanted := DRAW if drawn else SHEATHE
+	var start := 0.0
+	if _sword_move != &"":
+		var data := clip_data(_sword_move)
+		var span: Array = data["dentro"]
+		if _sword_time < float(span[0]):  # not begun yet: the sword is already where she wants it
+			_end_sword()
+			return
+		if _sword_time <= float(span[1]):
+			var frame: Array = data["fodero"][roundi(_sword_time * 60.0)]
+			start = second_at(clip_data(wanted), float(frame[7]))
+	_sword_move = wanted
+	_sword_time = start
+	_sword_clip.animation = StringName("sword/" + wanted)
+	_blend.request(0.16)
+
+
+## Seconds until the blade rings on the sheath: halfway out, or home.
+func sword_wait(drawn: bool) -> float:
+	if player.state != Player.State.MOVE:
+		return 0.0
+	var data := clip_data(DRAW if drawn else SHEATHE)
+	var span: Array = data["dentro"]
+	if not drawn:
+		return float(span[1])
+	return lerpf(span[0], span[1], 0.6) / (HURRY if _waiting != &"" else 1.0)
+
+
+func _end_sword() -> void:
+	if _sword_move == &"":
+		return
+	_sword_move = &""
+	_blend.request(0.2)
+
+
+func _run_sword(delta: float) -> void:
+	if _sword_move == &"":
+		return
+	_sword_time += delta * (HURRY if _waiting != &"" else 1.0)
+	if _sword_time >= float(clip_data(_sword_move)["dura"]):
+		_end_sword()
+
+
+## The sword is in the hand from the draw until a while after the last blow.
 func _carry_sword(delta: float) -> void:
-	_calm = 0.0 if player.state == Player.State.ATTACK or player.is_in_combat() else _calm + delta
-	if _calm > SHEATHE_AFTER and player.state == Player.State.MOVE:
+	var busy := player.state == Player.State.ATTACK
+	if busy:
+		_kept_out = false
+	_calm = 0.0 if busy or _kept_out or player.is_in_combat() else _calm + delta
+	if _calm > SHEATHE_AFTER and player.state == Player.State.MOVE and player.is_on_floor():
 		player.weapon_drawn = false
 	var in_hand := player.weapon_drawn and not clip in [&"Climb_Up", &"Ledge_Pull"]
+	if _sword_move != &"":
+		in_hand = not is_sheathed_at(_sword_move, clip_data(_sword_move), _sword_time)
 	_hand_sword.visible = in_hand
 	_sheathed_sword.visible = not in_hand
+	_place_sheath(delta)
 	var blow := clip in [&"Colpo_Leggero", &"Colpo_Pesante"]
-	_lowered = move_toward(_lowered, 0.0 if blow else 1.0, delta * (9.0 if blow else 3.0))
+	var firm := blow or _sword_move == SHEATHE
+	if _sword_move == DRAW:
+		firm = _sword_time < float(clip_data(DRAW)["dura"]) - 0.25
+	_lowered = move_toward(_lowered, 0.0 if firm else 1.0, delta * (9.0 if blow else 4.0))
 	_hand_sword.transform = _sword_grip
 	var blade := _hand_sword.global_basis.y.normalized()
 	var axis := blade.cross(Vector3.DOWN)
 	if _lowered > 0.0 and axis.length() > 0.05:
 		var turn := minf(deg_to_rad(LOWERED) * _lowered, blade.angle_to(Vector3.DOWN) * 0.7)
 		_hand_sword.global_basis = Basis(axis.normalized(), turn) * _hand_sword.global_basis
+
+
+## The left hand tilts the sheath, and the blade slides along it.
+func _place_sheath(delta: float) -> void:
+	if _sword_move == &"":
+		_sheathed_sword.transform = _seat
+		var share := 1.0 - exp(-12.0 * delta)
+		_sheath.transform = _sheath.transform.interpolate_with(_sheath_rest, share)
+		return
+	var frames: Array = clip_data(_sword_move)["fodero"]
+	var at := clampf(_sword_time * 60.0, 0.0, frames.size() - 1.0)
+	var a: Array = frames[floori(at)]
+	var b: Array = frames[ceili(at)]
+	var part := at - floorf(at)
+	var turn := Quaternion(a[0], a[1], a[2], a[3]).slerp(Quaternion(b[0], b[1], b[2], b[3]), part)
+	var mouth := Vector3(a[4], a[5], a[6]).lerp(Vector3(b[4], b[5], b[6]), part)
+	var basis := Basis(turn).scaled(Vector3.ONE * SWORD_SCALE)
+	_sheath.transform = _hips_rest * Transform3D(basis, mouth)
+	var out := lerpf(a[7], b[7], part) / SWORD_SCALE
+	_sheathed_sword.transform = Transform3D(_seat.basis, Vector3.DOWN * out)

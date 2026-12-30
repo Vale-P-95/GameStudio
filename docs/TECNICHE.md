@@ -326,7 +326,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 32 | 9 | 11 |
 | [Piante](#piante) | 18 | 7 | 4 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 30 | 1 |  |
-| [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 25 | 6 | 1 |
+| [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 26 | 6 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 29 | 14 | 5 |
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
@@ -589,6 +589,7 @@ Schede complete: [tecniche/animazioni.md](tecniche/animazioni.md)
 | <a id="arrampicata-su-parete"></a>[Arrampicata su parete](tecniche/animazioni.md#arrampicata-su-parete) | in prova | Fa salire Wren su una parete con gli appigli: mano destra, mano sinistra, piede sinistro, piede destro. |
 | <a id="appiglio-e-risalita-sul-bordo"></a>[Appiglio e risalita sul bordo](tecniche/animazioni.md#appiglio-e-risalita-sul-bordo) | in prova | Porta Wren da appeso al bordo a in piedi sopra, già in cammino. |
 | <a id="mosse-nuove-nel-gioco-di-oggi"></a>[Mosse nuove nel gioco di oggi](tecniche/animazioni.md#mosse-nuove-nel-gioco-di-oggi) | in prova | Porta scavalco, arrampicata e risalita sul bordo nel gioco, prima che ci sia il nuovo Wren. |
+| <a id="estrazione-e-rinfodero-della-spada"></a>[Estrazione e rinfodero della spada](tecniche/animazioni.md#estrazione-e-rinfodero-della-spada) | in prova | Wren tira fuori la spada dal fodero e ce la rimette, anche mentre cammina o corre. |
 | <a id="borsa-e-linguette-appoggiate-alla-coscia"></a>[Borsa e linguette appoggiate alla coscia](tecniche/animazioni.md#borsa-e-linguette-appoggiate-alla-coscia) | in prova | Tiene la borsa e le linguette della cintura sopra i pantaloni quando la coscia si alza. |
 | <a id="posa-viva-da-fermo-e-gesti"></a>[Posa viva da fermo e gesti](tecniche/animazioni.md#posa-viva-da-fermo-e-gesti) | in prova | Tiene vivo Wren quando sta fermo, con respiro, peso che passa da una gamba all'altra e tre gesti. |
 | <a id="salti-capriole-e-colpi-da-movimento-catturato"></a>[Salti, capriole e colpi da movimento catturato](tecniche/animazioni.md#salti-capriole-e-colpi-da-movimento-catturato) | in prova | Salti, capriole e colpi di spada ricavati da movimenti catturati. |

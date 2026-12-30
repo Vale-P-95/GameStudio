@@ -8,6 +8,7 @@
 > - **Scavalco dei muretti animato (29/12, PR 890):** pose approvate da Valerio, movimento da corsa a corsa per 0,35, 0,9 e 1,2 m, approvato da Valerio il 29/12. [Scheda](../tecniche/animazioni.md#scavalco-dei-muretti), [fotogrammi](../../production/qa/evidence/wren-definitivo/scavalco-animazione.jpg). Corretti anche [ginocchio e risvolto dello stivale](../tecniche/wren.md#ginocchio-e-risvolto-dello-stivale) nel modello definitivo.
 > - **Arrampicata e appiglio (29/12, PR 953):** arrampicata approvata da Valerio; l'appiglio per ora va bene, dopo venerdì va reso più faticoso. [Schede](../tecniche/animazioni.md#arrampicata-su-parete).
 > - **Nel gioco dal 29/12:** scavalco, arrampicata e risalita sul bordo, [sul Wren di oggi](../tecniche/animazioni.md#mosse-nuove-nel-gioco-di-oggi). Il Wren definitivo non è ancora montato.
+> - **Spada (30/12):** il Wren definitivo la estrae e la rinfodera nel gioco, [scheda](../tecniche/animazioni.md#estrazione-e-rinfodero-della-spada); aspetta il parere di Valerio.
 > - **Prossimo passo:** montare il Wren definitivo; appiglio più faticoso; spostamento di lato e appeso a una mano; scala a pioli (torre e vedetta hanno gradini di pietra, D-089). Ogni animazione parte da video veri dello stesso movimento (D-094).
 > - **Da fare nel gioco:** montare il modello con tutte le mosse; gesti da fermo; spinta propria per il salto lungo (3,2 m/s invece di 5).
 
