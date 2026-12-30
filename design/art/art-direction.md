@@ -114,19 +114,7 @@ Dettaglio "alla scala della pittura": pennellate e gradienti, mai rumore fotogra
 
 ### Budget
 
-| Asset | Triangoli (LOD0) | Texture | Texel density |
-| --- | --- | --- | --- |
-| Wren | 25–30k | 2K, 1 materiale | 768 px/m |
-| Creatura piccola (< 1 m) | 3–6k | 1K | 512 px/m |
-| Creatura media | 8–15k | 2K | 512 px/m |
-| Creatura grande | 20–35k | 2K | 512 px/m |
-| Warden | 50–80k, diviso in parti | 2 × 2K | 512 px/m |
-| Umano / NPC | 8–12k | 1K | 512 px/m |
-| Prop piccolo / medio | 200–1,5k / 1,5–5k | atlante condiviso | 256 px/m |
-| Edificio, pezzo modulare | 2–15k | trim sheet condivisi | 128–256 px/m |
-| Albero | 1–3k, LOD a 300 | atlante | 128 px/m |
-
-Scena completa a 2560 × 1440 / 60 fps (D-086; i numeri qui sotto erano stati scelti per 1080p, da riverificare): **2–3 milioni di triangoli visibili**, **max 1500 draw call**, **VRAM ≤ 4 GB** (margine su 6 GB). Texture compresse VRAM (BC7), mipmap sempre attive. LOD e HLOD obbligatori per il mondo aperto (vedi skill `godot-genre-open-world`). Tre LOD per ogni creatura: 100% / 40% / 12%.
+Non ci sono budget fissi di triangoli, texture o memoria video: valgono i controlli e le misure di [REGOLE](../../docs/REGOLE.md) §3.12 e §3.13, con il traguardo di 60 fps a 2560 × 1440 (D-086). Ogni categoria prende il suo budget dal primo modello approvato e misurato sul PC di riferimento. Restano la compressione delle texture con mipmap e i livelli di dettaglio.
 
 ## 4. Linee guida per elemento
 
