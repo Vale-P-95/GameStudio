@@ -119,6 +119,7 @@ Nel gioco mezzogiorno e tramonto sono tarati e approvati. **Alba e notte usano a
 - **Tre piani** in ogni vista importante: qualcosa di vicino che dà la scala, il luogo dove si agisce, un fondo più chiaro e meno contrastato.
 - **Una meta visibile:** da ogni spazio aperto si vede almeno uno fra torre, arco, gru e casa in alto **(p)**.
 - **Il percorso è la parte più leggibile:** pavimento più chiaro, meno oggetti, luce sull'uscita. Passaggi di 2 m e 1,2 m **(p)**, senza oggetti messi a caso.
+- **Appigli: sporgenza e segno insieme** (scelta di Valerio, 30/12/2026). La pietra sporge di circa 5 cm e porta anche un colore o un segno che la distingue. Sporgenza e segno si usano solo dove ci si può davvero arrampicare, con lo stesso aspetto in tutto il gioco. Oggi nel gioco c'è solo la sporgenza.
 - **Dettaglio dove serve.** Ricco vicino a ciò che si usa, calmo intorno. Se tutto è fitto, l'occhio non sa dove andare.
 - **Ciò che si può usare ha sempre lo stesso aspetto**, e ciò che gli somiglia deve funzionare (REGOLE §1.9).
 
@@ -184,7 +185,7 @@ Spettano a Valerio. Finché non decide, si usa la soluzione provvisoria.
 
 | Scelta | Oggi |
 | --- | --- |
-| Come si riconosce un appiglio | Pietre che sporgono circa 5 cm; nessun colore dedicato |
+| Forma e colore del segno sugli appigli (che ci sia un segno è deciso, §6) | Solo la sporgenza di circa 5 cm, fino alla ricerca su come fanno i giochi simili |
 | Stile di menu, mappa e simboli | Provvisorio |
 | Ciclo del giorno nel gioco finale | Attivo in sviluppo (D-103) |
 | Aspetto di personaggi e creature | Nessuno: si definisce quando si riprendono |

@@ -4,7 +4,7 @@ Aggiornata al 30/12/2026. Vale per ogni mossa di Wren e, quando arriveranno, di 
 
 Le qualità richieste (peso, lettura, continuità, contatto, dettagli) sono in [REGOLE](../../docs/REGOLE.md) §1.7, le soglie generali in §1.8, i cinque passi in §3.15. Qui c'è **come si fa e come si misura**. Come è costruita ogni mossa esistente è nelle [schede delle tecniche](../../docs/tecniche/animazioni.md).
 
-> **Dove si lavora.** Wren realistico, i suoi script (`tools/blender/wren/anima/`) e le schede delle mosse nuove sono nel ramo del gioco, `claude/project-thread-so3ybj`, non ancora in `main`.
+> **Dove si lavora.** Wren realistico, i suoi script (`tools/blender/wren/anima/`) e le schede delle mosse nuove sono nel ramo del gioco, `claude/project-thread-so3ybj`, non ancora in `main`. Il corpo precedente è archiviato: pose, prove e tavole si fanno solo con quello nuovo.
 
 ## 1. Quale metodo per quale mossa
 

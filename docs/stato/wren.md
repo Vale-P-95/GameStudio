@@ -4,6 +4,8 @@ Aggiornata al 30/12/2026, sul ramo del gioco `claude/project-thread-so3ybj` (571
 
 > **Attenzione ai rami.** `main` contiene ancora il gioco e il corpo precedenti. Il Wren da usare è quello del ramo del gioco, acceso con `game/wren/realistic`. Percorsi e schede citati qui si riferiscono a quel ramo.
 
+> **Si usa solo questo Wren** (scelta di Valerio, 30/12/2026): nel gioco, nelle prove automatiche, nelle tavole e nelle animazioni. Il corpo precedente è archiviato: non si prova, non si corregge e non si usa come riferimento.
+
 ## 1. Chi è
 
 | Voce | Valore | Decisione |
@@ -46,7 +48,7 @@ Oggetti, interni, prese e porte si misurano su di lui. Altezza, volto, occhi e v
 | Capriola | Sì | Approvata come base, poi difetto | Sembra una caduta; fa 2,8 m, ne servono più di 3,3 |
 | Scavalco | Sì, tre altezze | Approvato | Muretti profondi oltre 0,6 m; borsa nella coscia di circa 3 cm |
 | Arrampicata | Sì, solo salita | Approvata | Discesa e spostamento di lato |
-| Appiglio e risalita | Sì | Va bene per ora | Renderlo più faticoso; mosse laterali, appeso a una mano |
+| Appiglio e risalita | Sì | Va bene per ora | Renderlo più faticoso; mosse laterali, appeso a una mano; segno sulle pietre, oltre alla sporgenza ([direzione artistica](../../design/art/art-direction.md) §6) |
 | Estrazione e rinfodero | Sì, tasto T | Da vedere | Primo colpo più lento di 0,45 s a spada riposta |
 | Colpo leggero | Sì | Tenuto per ora | |
 | Colpo pesante | Sì | Approvato come base | |
@@ -81,7 +83,8 @@ Oggetti, interni, prese e porte si misurano su di lui. Altezza, volto, occhi e v
 | --- | --- | --- |
 | 890, 953 | Modello, scheletro, mosse, scavalco e arrampicata | Aperte verso `main`, in attesa dell'approvazione del piano |
 | 962, 964 | Spada, presa e gru | Unite nel ramo del gioco |
-| 563, 580, 869 | Mosse ed effetti sul corpo precedente | Superate o da riportare sul corpo nuovo: **proposta, chiudere 563 e 580**; guardare in 869 se le orme servono ancora |
+| 563, 580 | Mosse sul corpo precedente | Chiuse il 30/12/2026 senza unirle, con il sì di Valerio; i rami restano |
+| 869 | Effetti sul corpo precedente | Guardare se le orme servono ancora sul corpo nuovo |
 
 ## 7. Dove leggere
 
