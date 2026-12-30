@@ -181,4 +181,4 @@ Si riusa lo **strumento**, non il contenuto: pipeline e controlli in `tools/` e 
 | Piani e presentazione | [ROADMAP.md](ROADMAP.md) (parti sulle fasi), [roadmap-produzione.md](roadmap-produzione.md), [pitch.md](pitch.md), [ADR 0002](decisions/0002-direzione-gioco.md) |
 | Stato delle altre terre | `docs/stato/` (Stillmere, Cedar Deep, Hollow Plains, Eight Vales, Floe, Scrivenhold) |
 
-Le decisioni numerate di quella fase restano in [DECISIONS.md](DECISIONS.md). Le scelte di processo (motore, lingue, merge, uso delle skill, coerenza dei documenti) valgono ancora.
+Le decisioni numerate di quella fase sono in [DECISIONS-ARCHIVIO.md](DECISIONS-ARCHIVIO.md). Le scelte di processo (motore, lingue, merge, uso delle skill, coerenza dei documenti) valgono ancora.

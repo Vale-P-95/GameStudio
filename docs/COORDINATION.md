@@ -75,7 +75,7 @@ Un documento della fase superata non ha alcun livello: non fa testo. Se il codic
 | --- | --- |
 | Quadro del gioco | `docs/PROGETTO.md` |
 | Stato di un argomento | `docs/stato/` |
-| Decisioni, proposte, conflitti | `docs/DECISIONS.md` |
+| Decisioni, proposte, conflitti | `docs/DECISIONS.md` (fase superata: `docs/DECISIONS-ARCHIVIO.md`) |
 | Scelte tecniche con alternative | `docs/decisions/` (ADR) |
 | Tecniche, errori, idee | `docs/TECNICHE.md`, `docs/ERRORI.md`, `docs/IDEAS.md` |
 | Misure di prestazioni | `docs/tech/misure-prestazioni.md`, `docs/misure/` |
