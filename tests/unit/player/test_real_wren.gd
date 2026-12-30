@@ -49,7 +49,10 @@ func test_sword_leaves_and_enters_the_sheath_once() -> void:
 			var before := RealWren.is_sheathed_at(move, data, (at - 1) / 60.0)
 			changes += int(before != RealWren.is_sheathed_at(move, data, at / 60.0))
 		assert_int(changes).is_equal(1)
-	assert_bool(RealWren.is_sheathed_at(RealWren.DRAW, RealWren.clip_data(RealWren.DRAW), 0.0)).is_true()
+	(
+		assert_bool(RealWren.is_sheathed_at(RealWren.DRAW, RealWren.clip_data(RealWren.DRAW), 0.0))
+		. is_true()
+	)
 
 
 func test_a_move_taken_back_halfway_goes_on_from_the_same_depth() -> void:

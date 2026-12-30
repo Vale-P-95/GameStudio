@@ -20,7 +20,16 @@ const DRAW := &"Estrae"
 const SHEATHE := &"Rinfodera"
 ## Bones that draw and sheathe: the legs go on with what they were doing.
 const UPPER := [
-	"spine", "neck", "head", "shoulder", "upper_arm", "forearm", "hand", "f_", "thumb", "elbow",
+	"spine",
+	"neck",
+	"head",
+	"shoulder",
+	"upper_arm",
+	"forearm",
+	"hand",
+	"f_",
+	"thumb",
+	"elbow",
 	"deltoid"
 ]
 ## How much faster she draws when a blow is waiting for the sword.
