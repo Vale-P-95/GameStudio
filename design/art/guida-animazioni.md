@@ -34,7 +34,7 @@ Si compila prima di aprire Blender. Se una riga resta vuota, la mossa non parte.
 | Riferimento | Link al video, minuto, licenza, che cosa si è misurato | 24 scavalchi veri, [ricerca](../../docs/ricerche/) |
 | Che cosa resta fuori | Limiti accettati | Muretti più profondi di 0,6 m |
 
-**Il video è adatto se** mostra la figura intera e i contatti, ha la camera ferma, un'azione completa e un attrezzo di peso simile. Meglio due viste, di lato e di fronte.
+**Il video è adatto se** mostra la figura intera e i contatti, ha la camera ferma, un'azione completa e un attrezzo di peso simile. Meglio due viste, di lato e di fronte. Prima di scaricarlo serve il sì di Valerio. Fonti, licenze e misure si salvano in `docs/ricerche/<tema>/README.md`.
 
 **Licenza.** Un video si può studiare anche se non si può distribuire: in quel caso i fotogrammi non entrano nel repository pubblico. Un movimento catturato entra nel gioco solo con una licenza che lo permette, scritta in `docs/third-party/`. Se la licenza non è dichiarata, vale come vietata.
 
@@ -43,7 +43,7 @@ Si compila prima di aprire Blender. Se una riga resta vuota, la mossa non parte.
 Ogni passaggio ha un'uscita da controllare. Non si va avanti con un difetto aperto: un ginocchio sbagliato nella posa resta sbagliato in ogni fotogramma.
 
 1. **Scheletro.** Si provano gli estremi richiesti dalla mossa (ginocchio, anca, spalla, polso) prima delle pose. *Passa se* pelle e vestiti non collassano. Se cedono si corregge il modello, non la posa.
-2. **Pose chiave.** Da 4 a 7: partenza, preparazione, contatto, seguito, recupero, più quelle che spiegano un cambio d'appoggio. Si decide prima dove sta il peso (bacino e piede che regge), poi busto, mani e testa. *Passa se* la tavola con il fotogramma vero accanto regge il confronto e gli angoli stanno nei limiti del §4. **Valerio approva le pose ferme** (D-091).
+2. **Pose chiave.** Da 4 a 7: partenza, preparazione, contatto, seguito, recupero, più quelle che spiegano un cambio d'appoggio. Si decide prima dove sta il peso (bacino e piede che regge), poi busto, mani e testa. *Passa se* la tavola con il fotogramma vero accanto regge il confronto e gli angoli stanno nei limiti del §4, con ogni giuntura piegata guardata da vicino, in grigio e vestita. **Valerio approva le pose ferme** (D-091).
 3. **Movimento grezzo.** Le parti non partono insieme: nel colpo pesante si muove il bacino, poi petto, mani e lama. I contatti restano agganciati al loro punto finché reggono peso. *Passa se* i tempi seguono il riferimento e il baricentro non salta.
 4. **Rifinitura.** In ordine: contatti, archi di mani e bacino, vestiti e capelli in ritardo, dita, occhi. Le dita hanno pieghe diverse in ogni nocca: tutte uguali danno l'effetto "paletta". *Passa se* supera i controlli del §4.
 5. **Nel gioco.** Transizioni, percorso, suono, effetto. *Passa se* supera il §5.
@@ -105,6 +105,7 @@ Il parere di Valerio vale per ciò che ha visto: un'approvazione su una posa o i
 
 | Difetto visto | Causa | Che cosa fare |
 | --- | --- | --- |
+| Scavalco respinto due volte | Pose immaginate, senza riprese | Partire dalle riprese: la prima versione fatta così è stata approvata |
 | Gambe deformi nello scavalco | Il lato del ginocchio si ribaltava oltre un certo angolo | Misurare ogni giuntura e confrontarla con i limiti umani prima di mostrare la posa |
 | Colpo senza peso | Mani e lama guidate sopra un corpo che faceva altro | Costruire dal bacino verso la lama |
 | Salto lungo irreale | La spinta del gioco teneva in aria 0,91 s | Correggere prima la fisica, poi la posa: 0,58 s di volo sono credibili |
