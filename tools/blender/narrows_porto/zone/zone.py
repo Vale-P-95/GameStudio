@@ -166,7 +166,7 @@ def cantina():
         x0, z0, y0, x1, z1, y1 = p["scatola"]
         if z1 < LOCANDA - 0.5:
             p["nome"] = "roccia della cantina"
-        elif z0 >= 8:
+        elif z0 >= 8 or x0 >= 23:  # il soffitto, e la spalla dietro la parete di levante
             pezzi.append({**p, "nome": "roccia della cantina", "scatola": [x0, z0, y0, x1, LOCANDA - 0.5, y1]})
             p["scatola"] = [x0, LOCANDA - 0.5, y0, x1, z1, y1]
     for a, b, c, d, z0 in ((1, 3, 52, 54.4, SALA), (1, 3, 58.4, 65, SALA), (1, 3, 54.4, 58.4, 4.6), (3, 4.9, 58.4, 65, SALA)):
@@ -186,8 +186,13 @@ def cantina():
         cilindro("bitta della cantina", (x, y, SALA), (x, y, SALA + 0.6), 0.14, 0.14, "legno", 8)
     for i in range(3):
         scatola("gradini della vasca", 7.6 + 0.0, 9.0, 57.2 + 0.4 * i, 58.4, -1.1, -0.45 + 0.4 * i, "piano")
-    for x in (10.2, 12.4):
-        scatola("travi sotto le botti", x - 0.08, x + 0.08, 63.4, 64.6, SALA, SALA + 0.12, "legno")
+    for y in (63.74, 64.26):
+        scatola("travi sotto le botti", 9.95, 12.55, y - 0.08, y + 0.08, SALA, SALA + 0.12, "legno")
+    # quello che ci si tiene, sollevato dal bagnato: il modello e' in cantina.py. La corsia bocca, vasca, montacarichi resta larga 2 m
+    for nome, x0, x1, y0, y1, h in (("sale della cantina", 15.0, 17.2, 52.3, 53.4, 0.62), ("casse della cantina", 13.15, 15.05, 63.68, 64.44, 1.05),
+                                    ("banco della cantina", 12.9, 14.6, 58.75, 59.5, 0.9), ("scaffale della cantina", 22.2, 22.9, 56.7, 59.4, 2.0),
+                                    ("remi della cantina", 10.9, 13.5, 52.1, 52.66, 1.7)):
+        scatola(nome, x0, x1, y0, y1, SALA, SALA + h, "legno")
     # il casotto in cortile, aperto verso la pergola
     for a, b, c, d in ((4.5, 4.9, 59.4, 63.0), (8.1, 8.5, 59.4, 63.0), (4.5, 8.5, 62.6, 63.0)):
         scatola("casotto del pozzo", a, b, c, d, LOCANDA, 25.6, "muro")

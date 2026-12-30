@@ -30,6 +30,10 @@
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/vedetta.glb" id="21_lookout"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/vedetta_terra.glb" id="22_ground"]
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/vedetta_erba.tres" id="23_grass"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_riva/massi_riva.glb" id="31_boulders"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/massi_spiaggia.tres" id="32_boulders"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/cantina.glb" id="33_cellar"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/cantina_rupe.glb" id="34_cliff"]
 
 [node name="NarrowsZone" instance=ExtResource("1_harbour")]
 script = ExtResource("2_zone")
@@ -154,6 +158,27 @@ far_shadows = true
 script = ExtResource("13_shore")
 model = ExtResource("26_court")
 
+[node name="Cantina" type="Node3D" parent="."]
+script = ExtResource("4_corner")
+model = ExtResource("33_cellar")
+replaces = PackedStringArray("barca della cantina", "bitta della cantina", "botti della cantina", "travi sotto le botti", "sale della cantina", "casse della cantina", "banco della cantina", "scaffale della cantina", "remi della cantina")
+far_from = Dictionary[String, float]({
+"Approdo": 16.0,
+"Banco": 15.0,
+"BarcaCantina": 17.0,
+"Botti": 20.0,
+"Casse": 15.0,
+"Lumi": 22.0,
+"Remi": 16.0,
+"Sale": 16.0,
+"Scaffale": 16.0
+})
+far_shadows = true
+
+[node name="CantinaRupe" type="Node3D" parent="."]
+script = ExtResource("13_shore")
+model = ExtResource("34_cliff")
+
 [node name="ProtezioniPiante" type="Node3D" parent="."]
 script = ExtResource("6_plants")
 library = ExtResource("7_library")
@@ -162,8 +187,11 @@ until = PackedFloat32Array(8, 26, 140)
 light_above = 1500
 far_unshaded_under = 0.7
 
-[node name="HarbourShore" parent="." index="20"]
-leaves = PackedStringArray("prato_est_media", "prato_veleria", "prato_promontorio", "prato_locanda")
+[node name="HarbourShore" parent="." index="20" node_paths=PackedStringArray("solid_rocks")]
+gives_ground_to = PackedStringArray("spiaggia", "tronco", "chioma", "masso della spiaggia")
+solid_rocks = [NodePath("Rocks"), NodePath("Boulders"), NodePath("BeachEnd")]
+reach = Array[Rect2]([Rect2(-15, -9, 79, 50), Rect2(-34, -63, 23, 19)])
+leaves = PackedStringArray("prato_est_media", "prato_veleria", "prato_promontorio", "prato_locanda", "rupe_nord_1", "rupe_nord_2", "rupe_nord_5")
 
 [node name="Rocks" parent="HarbourShore" index="1"]
 clearings = Array[PackedVector2Array]([PackedVector2Array(-27.4, -48.4, -24.1, -48.4, -24.1, -58.9, -27.4, -58.9)])
@@ -176,6 +204,12 @@ clearings = Array[PackedVector2Array]([PackedVector2Array(30.42, -19.17, 41.32, 
 
 [node name="Pines" parent="HarbourShore" index="4"]
 clearings = Array[PackedVector2Array]([PackedVector2Array(30.42, -19.17, 41.32, -19.17, 50.05, -31.35, 51.9, -31.35, 51.9, -52.42, 30.42, -52.42), PackedVector2Array(5.4, -33.4, 27, -33.4, 27, -49, 5.4, -49), PackedVector2Array(-33.5, -50, -25.3, -50, -25.3, -57.6, -33.5, -57.6)])
+
+[node name="BeachEnd" type="Node3D" parent="HarbourShore"]
+script = ExtResource("6_plants")
+library = ExtResource("31_boulders")
+planting = ExtResource("32_boulders")
+until = PackedFloat32Array(14, 40, 700)
 
 [node name="Orti" type="Node3D" parent="."]
 script = ExtResource("4_corner")
