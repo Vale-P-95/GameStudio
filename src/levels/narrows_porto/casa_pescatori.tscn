@@ -120,7 +120,7 @@ looks = Dictionary[String, ExtResource("5_look")]({
 "pesce": SubResource("Look_pesce"),
 "CasaStruttura/legno": SubResource("Look_trave")
 })
-replaces = PackedStringArray("Casa 2", "Casa 2 anta", "Casa 2 pavimento", "Casa 2 soffitto", "casa cassapanca", "casa cesta", "casa culla", "casa focolare", "casa letto", "casa pietra dell'acqua", "casa scala", "casa sgabello", "casa tavolo")
+replaces = PackedStringArray("Casa 2", "Casa 2 anta", "Casa 2 pavimento", "Casa 2 soffitto", "casa cassapanca", "casa cesta", "casa focolare", "casa letto", "casa pietra dell'acqua", "casa scala", "casa sgabello", "casa tavolo")
 shadow = ExtResource("6_shadow")
 fire = NodePath("Fire")
 opening_at = PackedVector3Array(15.3, 12.025, -25.85, 19.2, 12.1, -25.85, 17.3, 11.77, -25.85)
