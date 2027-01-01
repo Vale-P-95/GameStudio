@@ -1,0 +1,13 @@
+{
+ "nome": "furtivo",
+ "cattura": "/tmp/mc/c/136_09.bvh",
+ "finestra": [
+  240,
+  600
+ ],
+ "neutro": 0,
+ "marcia": [
+  300,
+  560
+ ]
+}

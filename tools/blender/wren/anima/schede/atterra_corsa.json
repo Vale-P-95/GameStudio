@@ -1,0 +1,13 @@
+{
+ "nome": "atterra_corsa",
+ "cattura": "/tmp/mc/c/131_07.bvh",
+ "finestra": [
+  130,
+  400
+ ],
+ "neutro": 0,
+ "marcia": [
+  130,
+  330
+ ]
+}

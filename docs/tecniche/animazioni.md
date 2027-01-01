@@ -341,6 +341,17 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Cercate e non usabili:** catture di spada a due mani. Bath "Touché" non è raggiungibile e ha un file di licenza incerta, Longsword di EUROCAST è chiusa, longsword-spatial-physics-100 su Hugging Face è vuota.
 - **Scartate al primo giro:** 02_08 per il colpo leggero con la lama su un piano (ora la direzione della lama è data a mano); 80_71 senza specchiarla (caricava dal lato sbagliato).
 
+### Salti nuovi, atterraggi, passo furtivo e corsa laterale
+- **Che cosa fa:** Dà a Wren le pose di due salti, tre atterraggi, camminata accovacciata, corsa laterale e passo di guardia.
+- **Stato:** in prova. Solo pose ferme, in attesa del parere di Valerio (1/1/2027). Niente nel gioco.
+- **Dove sta:** `tools/blender/wren/anima/azione.py` e `parete_pose.py`, schede `salto_pari`, `presa_volo`, `atterra_basso`, `atterra_corsa`, `furtivo`, `laterale_incrocio`, `laterale`.
+- **Costo:** nessuno in gioco oltre alle clip.
+- **Fonte:** [catture CMU e video guardati](../ricerche/salti-e-passi/README.md)
+- **Problema:** mancano un salto che si fermi sui varchi corti, un salto che si aggrappa, il passo furtivo; con il nemico agganciato Wren va di lato con il ciclo della corsa in avanti.
+- **Come funziona:** la cattura passa sullo scheletro con `azione.py`, come gli altri salti. `passo_largo` apre e incrocia di più i piedi: trasforma una camminata laterale nelle pose di una corsa. Il balzo con presa si scrive con `parete_pose.py` e finisce nella posa appesa già approvata.
+- **Misurato:** mani sul bordo a 0 mm nelle tre pose agganciate; ginocchio al massimo a 139° (naturale 138°, atleti 144°).
+- **Limite:** pose provate sul Wren prima dei ritocchi a orecchio, manica e presa. Scivolamento dei piedi, vestiti da vicino e cicli chiusi si controllano quando si anima.
+
 ### Guardia degli scarponi
 - **Che cosa fa:** Evita che gli scarponi entrino negli scalini, guardando un attimo avanti.
 - **Stato:** in prova. Non nel gioco.

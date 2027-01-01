@@ -1,0 +1,13 @@
+{
+ "nome": "salto_pari",
+ "cattura": "/tmp/mc/c/105_41.bvh",
+ "finestra": [
+  150,
+  430
+ ],
+ "neutro": 0,
+ "marcia": [
+  240,
+  350
+ ]
+}

@@ -10,6 +10,7 @@
 > - **Nel gioco dal 29/12:** scavalco, arrampicata e risalita sul bordo, [sul Wren di oggi](../tecniche/animazioni.md#mosse-nuove-nel-gioco-di-oggi). Il Wren definitivo non è ancora montato.
 > - **Spada (30/12):** il Wren definitivo la estrae e la rinfodera nel gioco, [scheda](../tecniche/animazioni.md#estrazione-e-rinfodero-della-spada); aspetta il parere di Valerio.
 > - **Presa di oggetti e manovella (30/12, PR 964):** il Wren definitivo raccoglie da terra e da un tavolo e gira la gru del porto, [schede](../tecniche/animazioni.md#presa-di-oggetti-e-raccolta); aspetta il parere di Valerio. I gesti da fermo sono già accesi.
+> - **Pose in attesa di approvazione (1/1/2027):** balzo a piedi uniti, balzo con presa al bordo, tre atterraggi, camminata accovacciata, corsa laterale e passo di guardia, [scheda](../tecniche/animazioni.md#salti-nuovi-atterraggi-passo-furtivo-e-corsa-laterale). Si animano dopo i ritocchi al modello.
 > - **Prossimo passo:** montare il Wren definitivo; appiglio più faticoso; spostamento di lato e appeso a una mano; scala a pioli (torre e vedetta hanno gradini di pietra, D-089). Ogni animazione parte da video veri dello stesso movimento (D-094).
 > - **Da fare nel gioco:** montare il modello con tutte le mosse; capriola con le gambe raccolte; spinta propria per il salto lungo (3,2 m/s invece di 5).
 
