@@ -35,6 +35,12 @@ var _yaw := 0.0
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	var harbour := not args.has("prova")
+	# On a machine without a graphics card the whole harbour has to fit in the common memory.
+	if RenderingServer.get_video_adapter_name().contains("llvmpipe"):
+		PipelineWarmup.process_mode = Node.PROCESS_MODE_DISABLED
+		GameSession.graphics.auto = false
+		GameSession.graphics.automatic = null
+		GameSession.graphics.quality = GraphicsSettings.Quality.MEDIUM
 	var level := (load(HARBOUR if harbour else RANGE) as PackedScene).instantiate()
 	add_child(level)
 	_player = level.find_child("Player", true, false) as Player
