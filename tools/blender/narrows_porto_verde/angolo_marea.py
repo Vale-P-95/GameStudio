@@ -574,21 +574,7 @@ for m in ("b", "c"):  # ciottoli: le stesse scansioni, piccole e arrotondate, ra
     me.materials.append(materiale("ciottolo_" + m))
     metti("ciottoli_" + m, me)
 
-# ------------------------------------------------------------------ il filo d'acqua dello scolo
-bm = bmesh.new(); uv = bm.loops.layers.uv.new("UVMap")
-file_ = []
-for j in range(19):
-    t = j / 18
-    y, z = -0.345 - 0.115 * math.sqrt(t), 0.905 + (0.0 - 0.905) * t ** 1.0 - 0.02
-    w = 0.075 * (1 - 0.45 * t ** 0.6)
-    file_.append([bm.verts.new((sx + s * w, y - 0.022 * (1 - s * s), z + 0.012 * (1 - abs(s)) * (1 - t))) for s in np.linspace(-1, 1, 7)])
-for j in range(18):
-    for k in range(6):
-        g = bm.faces.new((file_[j][k], file_[j][k + 1], file_[j + 1][k + 1], file_[j + 1][k]))
-        for l, (a, b) in zip(g.loops, ((j, k), (j, k + 1), (j + 1, k + 1), (j + 1, k))):
-            l[uv].uv = (b / 6, 1 - a / 18)
-me = bpy.data.meshes.new("filo"); bm.to_mesh(me); bm.free(); me.materials.append(materiale("filo_acqua"))
-metti("filo_acqua", me)
+# l'acqua che cade dallo scolo, con la sua conca, sta in acqua_cadente.py
 
 for o in S.objects:
     o.data.calc_loop_triangles()

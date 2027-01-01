@@ -205,3 +205,12 @@ func test_legs_push_the_water_only_when_they_go_through_it() -> void:
 	assert_float(HarbourSea.legs_push(0.5, 0.0)).is_equal(0.0)
 	assert_float(HarbourSea.legs_push(0.02, 4.0)).is_equal(0.0)
 	assert_float(HarbourSea.legs_push(0.5, 3.0)).is_greater(HarbourSea.legs_push(0.5, 1.0))
+
+
+func test_bed_leaves_a_hole_only_where_a_corner_has_its_own_ground() -> void:
+	var sea: HarbourSea = auto_free(HarbourSea.new())
+	# Under the drain of the quay, where the bed used to show as a patch of dry sand.
+	assert_bool(sea.is_own_ground(Rect2(16.5, 0.5, 1.0, 1.0))).is_true()
+	# A cell that sticks out of the corner stays, or there would be a gap at its edge.
+	assert_bool(sea.is_own_ground(Rect2(24.0, 0.5, 1.0, 1.0))).is_false()
+	assert_bool(sea.is_own_ground(Rect2(16.5, 20.0, 1.0, 1.0))).is_false()

@@ -13,6 +13,7 @@ signal hour_changed(hour: int)
 signal lit
 
 ## The far scenery of a land (`tools/art/sky/bake_range.py`): its light, then its colours.
+const CIRRUS_SHEET := "res://assets/art/sky/cirrus.png"
 const RANGE_LIGHT := "res://assets/art/sky/range_%s_light.png"
 const RANGE_PAINT := "res://assets/art/sky/range_%s_paint.png"
 ## Degrees over the horizon where those pictures begin.
@@ -518,8 +519,9 @@ func _material_under(node_name: String) -> ShaderMaterial:
 ## The clouds of a land, whatever the hour, from its `day_cycle`: `cloud_place` [x, y] picks the
 ## thin ones overhead, `clouds` tells of those that cross the sky: `set` names their pictures
 ## ("cumuli" if absent, see tools/art/sky/bake_clouds.py), `soft` blurs them, `gain` is their
-## brightness, `body` how much they cover, and CloudDrift reads the rest. `ground_drop` is how far
-## under the horizon the ground begins (0.08 if absent).
+## brightness, `body` how much they cover, `ice` how much the real cirrus high over them do (if
+## absent, threads of noise take their place), and CloudDrift reads the rest. `ground_drop` is
+## how far under the horizon the ground begins (0.08 if absent).
 static func shape_sky(sky: ShaderMaterial, cycle: Dictionary) -> void:
 	var place: Array = cycle.get("cloud_place", [0.0, 0.0])
 	sky.set_shader_parameter("cloud_place", Vector2(place[0], place[1]))
@@ -531,6 +533,10 @@ static func shape_sky(sky: ShaderMaterial, cycle: Dictionary) -> void:
 	sky.set_shader_parameter("cloud_soft", float(clouds.get("soft", 0.0)))
 	sky.set_shader_parameter("cloud_gain", float(clouds.get("gain", 1.0)))
 	sky.set_shader_parameter("cloud_body", float(clouds.get("body", 1.0)))
+	var ice := float(clouds.get("ice", 0.0))
+	sky.set_shader_parameter("cirrus_ice", ice)
+	if ice > 0.0:
+		sky.set_shader_parameter("cirrus_sheet", load(CIRRUS_SHEET))
 	_hang_range(sky, cycle.get("range", {}))
 	sky.set_shader_parameter("ceiling_from", float(cycle.get("ceiling_from", 0.3)))
 	sky.set_shader_parameter("ground_drop", float(cycle.get("ground_drop", 0.08)))

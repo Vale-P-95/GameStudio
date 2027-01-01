@@ -122,6 +122,18 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** [README](../../tools/godot/harbour_sky/README.md): `prepara.py`, la scena con i tasti, `confronto.py` per la tavola.
 - **Limiti:** la foto non porta pioggia né superfici bagnate; la sua luminosità è scelta a occhio; servono foto con il mare dal lato giusto.
 
+### Cirri presi da cieli veri
+- **Che cosa fa:** le nuvole alte del porto hanno la trama di cirri fotografati, al posto dei fili ondulati disegnati dallo shader.
+- **Stato:** nel porto di prova dal 1/1/2027, approvati da Valerio. Le altre terre tengono i fili di prima.
+- **Dove sta:** [bake_cirrus.py](../../tools/art/sky/bake_cirrus.py) scrive `assets/art/sky/cirrus.png`; `real_cirrus()` in `storybook_sky.gdshader`; si accende con `clouds.ice` in `porto_luci.json` (0,6).
+- **Costo:** un foglio da 2048 px, circa 2,7 MB stimati. Millisecondi sul PC non misurati.
+- **Fonte:** nostra, da due cieli CC0 di Poly Haven (rocky_ridge_puresky, scythian_tombs_puresky).
+- **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/massi-stoviglie-cirri-2027-01-01.jpg)
+- **Esito in breve:** nuvole alte vere, senza onde
+- **Problema:** i fili ondulati non sembravano naturali (screen di Valerio).
+- **Come funziona:** dalla foto si ricava quanto ghiaccio copre l'azzurro, si stende la volta in piano e si chiude il foglio su se stesso. Il vento sposta un numero intero di fogli all'ora, così quando il tempo dello shader riparte il cielo non salta.
+- **Limiti:** verso l'orizzonte le strisce si allungano.
+
 ### Tempo grigio del porto
 - **Che cosa fa:** Chiude il cielo del porto con nubi basse o con la foschia, e spegne sole e ombre nette.
 - **Stato:** nel porto di prova. Nodo `HarbourWeather` (28/12/2026).

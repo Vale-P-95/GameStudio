@@ -12,7 +12,7 @@
 - `rocce_rupe.glb`: un lastrone che esce dalla sabbia, due letti di ciottoli e due di pietrame, tre livelli. Li mette in scena sempre `shore_plants.gd`, con le sue distanze.
 - `riva_porto.glb`: spiaggia, prati in cima alle rupi, promontorio con il sentiero, rupi (una parete unica
   a strati inclinati, scolpita da `rupe_strati.py` sui blocchi grigi e divisa in tratti da 14 m), muro della banchina
-  ai lati dell'angolo con le sue alghe. `massi_riva.glb`: i tre massi in tre livelli. Tutto il porto si mette in scena con
+  ai lati dell'angolo con le sue alghe. `massi_riva.glb`: sei massi chiusi anche di sotto, in tre livelli (`massi_interi.py`). Tutto il porto si mette in scena con
   `src/levels/narrows_porto/riva/harbour_shore.tscn`; dove stanno rocce e piante lo dicono i quattro `harbour_*.tres` accanto.
 - `spiaggia.gdshader`: la sabbia dell'angolo, bagnata dall'ultima onda passata; la porta anche il fondale. `prato.gdshader`: zolla e terra battuta.
 - `*.tres`: i materiali. Le superfici del modello portano il loro nome.
@@ -26,6 +26,7 @@ Le scansioni a 4K si scaricano da Poly Haven in una cartella fuori dal progetto 
 ```
 python -I suolo_scansioni.py SCANSIONI/tex TEXTURE
 python -I massi_scansione.py SCANSIONI TEXTURE
+python massi_interi.py SCANSIONI
 python superfici_marea.py TEXTURE
 python foglie_porto.py TEXTURE
 python -I massi_scansione.py SCANSIONI TEXTURE affiora
@@ -50,6 +51,7 @@ Le scansioni sono tutte di Poly Haven, licenza CC0. Nessun credito e nessuna imm
 | Superficie | Fogli | Partenza | Memoria video (BC7 con mipmap) |
 |---|---|---|---|
 | massi a, b, c (anche i ciottoli) | 2K | [namaqualand_boulder_04](https://polyhaven.com/a/namaqualand_boulder_04), [05](https://polyhaven.com/a/namaqualand_boulder_05), [06](https://polyhaven.com/a/namaqualand_boulder_06), più la grana della pietra del porto | 32 MB |
+| massi d, e, f | 2K | [namaqualand_boulder_03](https://polyhaven.com/a/namaqualand_boulder_03), [02](https://polyhaven.com/a/namaqualand_boulder_02), [boulder_01](https://polyhaven.com/a/boulder_01) | 32 MB |
 | sabbia, ghiaia, scoglio | 2K | [damp_beach_sand](https://polyhaven.com/a/damp_beach_sand), [low_tide_rocks](https://polyhaven.com/a/low_tide_rocks), [seaside_rock](https://polyhaven.com/a/seaside_rock) | 32 MB |
 | alghe (fuco, ulva, alga rossa) | 4096 × 2048 | disegnate da `superfici_marea.py` guardando foto vere | 21 MB |
 | balani, licheni | 2K | disegnati da `superfici_marea.py` guardando foto vere | 21 MB |
