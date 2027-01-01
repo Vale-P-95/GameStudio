@@ -137,8 +137,11 @@ def muro_bucato(c, largo, alto, posa, buchi=(), corso=(0.20, 0.36), **altro):
                         c.facce -= int((~vivi).sum())
 
 
-def falda_leggera(c, u0, u1, gronda, colmo, posa, esposta=0.29, pezzo=(0.26, 0.52), spesso=0.026):
-    """Le ardesie della loggia con un ottavo dei triangoli: si vedono da lontano o dall'alto. Colonne e file come `falda`."""
+def falda_leggera(c, u0, u1, gronda, colmo, posa, esposta=0.29, pezzo=(0.26, 0.52), spesso=0.026, alza=0.034):
+    """Le ardesie della loggia con un ottavo dei triangoli: si vedono da lontano o dall'alto. Colonne e file come `falda`.
+
+    `alza`: quanto il bordo basso sta sollevato; con 0.048 nessuna ardesia finisce a filo di quella sotto.
+    """
     g, k = np.asarray(gronda, float), np.asarray(colmo, float)
     lungo = np.linalg.norm(k - g)
     su = (k - g) / lungo
@@ -161,7 +164,7 @@ def falda_leggera(c, u0, u1, gronda, colmo, posa, esposta=0.29, pezzo=(0.26, 0.5
                          + [(0, h, 0), (w, h, 0)])
             q = p.copy()
             q[:, 1] += s + c.a_caso(-0.014, 0.034) + (p[:, 0] - w / 2) * c.a_caso(-0.035, 0.035)
-            q[:, 2] += 0.034 * (1 - p[:, 1] / h) + c.a_caso(0, 0.010) + (p[:, 0] / w - 0.5) * c.a_caso(-0.007, 0.007)
+            q[:, 2] += alza * (1 - p[:, 1] / h) + c.a_caso(0, 0.010) + (p[:, 0] / w - 0.5) * c.a_caso(-0.007, 0.007)
             yz = g + q[:, 1:2] * su + q[:, 2:] * fuori
             tinta = c.a_caso(0.62, 1.2) * np.array([c.a_caso(0.94, 1.08), 1, c.a_caso(0.92, 1.06)])
             if c.caso.random() < 0.10 + 0.28 * math.exp(-max(s, 0) / 0.5):  # licheni gialli, di più in gronda dove l'acqua si ferma

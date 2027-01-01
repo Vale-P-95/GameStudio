@@ -332,6 +332,23 @@ func _check_the_works() -> void:
 	var axle := works.find_child("RuotaGrande", true, false) as Node3D
 	assert_float(axle.position.y - high - works.knot).is_greater(1.2)
 	assert_float(absf(works.pull_x - carrier.near.x)).is_greater(carrier.side * 0.5)
+	_check_the_chain(works, carrier)
+
+
+## The chain that is drawn: no link missing or too many, its foot on the yoke, its end on the stone.
+func _check_the_chain(works: HoistWorks, carrier: ZoneCarrier) -> void:
+	var drawn := 0
+	for part: String in ["Rising", "Turning", "Falling"]:
+		var shown := works.get_node(part) as MultiMeshInstance3D
+		var many := shown.multimesh
+		assert_int(many.visible_instance_count).is_between(1, many.instance_count)
+		drawn += many.visible_instance_count
+	assert_int(drawn).is_equal(works.links + 1)
+	var foot := works.get_node("Rising") as Node3D
+	assert_float(foot.position.y).is_equal_approx(carrier.height() + works.knot, 0.02)
+	var stone := works.find_child("Contrappeso", true, false) as Node3D
+	var end := works.get_node("Falling") as Node3D
+	assert_float(end.position.y).is_equal_approx(stone.position.y + works.ring_link, 0.001)
 
 
 func test_the_way_out_of_the_hoist_is_open_when_she_arrives() -> void:
@@ -353,6 +370,7 @@ func test_the_way_out_of_the_hoist_is_open_when_she_arrives() -> void:
 	await get_tree().process_frame
 	var bar := _level.get_node("Casotto").find_child("SbarraOvest", true, false) as Node3D
 	assert_float(bar.rotation.z).is_equal_approx(HoistWorks.BAR_UP, 0.02)
+	_check_the_chain(_level.get_node("Casotto"), hoist)
 	wren.global_position = hoist.far + Vector3(0.0, 0.1, 6.0)
 	await PhysicsTicks.run(self, 3)
 	wren.global_position = hoist.far + Vector3(0.0, 0.1, 1.3)
