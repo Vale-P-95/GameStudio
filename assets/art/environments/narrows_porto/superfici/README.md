@@ -15,6 +15,7 @@ si cambiano in un nuovo `.tres`, senza immagini nuove.
 | `intonaco_rosa_rovinato` | locanda: spigoli, zoccolo, lato mare | 2 | muro_rosa, 2048 | 0 (già contate) |
 | `ardesia_licheni` | tetti di locanda e veleria | 1.5 | ardesia_vecchia, 2048 | 10.7 |
 | `trave_vecchia` | travi, pali, macchine pesanti | 1.2 | trave_vecchia, 2048 | 10.7 |
+| `quercia_carico` | montacarichi: travi che portano | 1.2 | trave_vecchia, 2048 | 0 (già contate) |
 | `trave_al_sole` | pergola, albero di carico, timpani | 1.2 | trave_vecchia, 2048 | 0 (già contate) |
 | `corteccia_vite` | tronco e tralci della pergola | 0.5 | corteccia_vite, 1024 | 2.7 |
 | `assi_mare` | veleria: pareti e imposte | 1 | assi_mare, 2048 | 10.7 |
@@ -30,6 +31,7 @@ si cambiano in un nuovo `.tres`, senza immagini nuove.
 | `fasciame_nudo` | relitto: legno senza vernice, con marea | 1 | assi_mare, 2048 | 0 (già contate) |
 | `legno_marcio` | relitto: interno, chiglia, coste rotte | 0.8 | legno_marcio, 2048 | 10.7 |
 | `ferro_forgiato` | staffe, fasce, catene, chiodi | 0.5 | ferro_forgiato, 1024 | 2.7 |
+| `ferro_carico` | montacarichi: catene, ganci, fasce lucidate dall'uso | 0.5 | ferro_forgiato, 1024 | 0 (già contate) |
 | `ferro_arrugginito` | chiodi e ferri del relitto | 0.5 | ferro_rugginoso, 1024 | 2.7 |
 | `larice_marea` | pontile della spiaggia | 1 | assi_mare, 2048 | 0 (già contate) |
 | `quercia_catrame` | cancello dello scivolo | 1.2 | trave_vecchia, 2048 | 0 (già contate) |
@@ -42,4 +44,4 @@ si cambiano in un nuovo `.tres`, senza immagini nuove.
 
 Denti di cane (strato sopra pietra e legno, sotto la marea): 2.7 MB. Comuni a tutti (tre trame, licheni e muschio, scaglie): 14.7 MB.
 
-**Totale con tutto in memoria: 137 MB per 29 materiali** (BC7 con mipmap, calcolato). Un materiale del porto di prima ne pesa circa 48.
+**Totale con tutto in memoria: 137 MB per 31 materiali** (BC7 con mipmap, calcolato). Un materiale del porto di prima ne pesa circa 48.

@@ -13,6 +13,7 @@ import numpy as np
 
 LATI = {"pietra": 1.5, "intonaco": 4.0, "ardesia": 2.0, "legno": 0.7, "ferro": 1.0, "corda": 0.12, "pesce": 1.0, "ombra": 1.0, "ardesia_lontana": 1.0, "corno": 1.0, "vimini": 1.0, "lastra": 2.0, "giunta": 0.8, "assito": 1.6, "calce": 2.4}
 # superfici nuove dell'1/1/2027: assets/art/environments/narrows_porto/superfici/README.md
+LATI.update({"quercia_carico": 1.2, "ferro_carico": 0.5})
 LATI.update({
     "intonaco_rosa": 2, "intonaco_rosa_riparo": 2, "intonaco_rosa_rovinato": 2, "ardesia_licheni": 1.5, "trave_vecchia": 1.2, "trave_al_sole": 1.2,
     "corteccia_vite": 0.5, "assi_mare": 1, "assi_mare_umide": 1, "tela_cerata": 1.2, "tela_cerata_bagnata": 1.2, "granito": 1.5,
