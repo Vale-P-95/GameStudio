@@ -1,6 +1,6 @@
 # Vestiti di Wren sul corpo nuovo: piano
 
-**Stato:** proposta, 1/1/2027. Il corpo è approvato (D-122): si comincia da camicia e calzoni. Crediti previsti: zero.
+**Stato:** 1/1/2027. Il corpo è approvato (D-122). Tappa 1, camicia attillata (D-123) e calzoni, e tappa 2, farsetto, fatte: [in piedi](../../production/qa/evidence/wren-vestiti/1-in-piedi.jpg), [farsetto](../../production/qa/evidence/wren-vestiti/3-farsetto.jpg): approvate da Valerio (D-127), con il [colletto diritto e la cucitura centrale](../../production/qa/evidence/wren-vestiti/7-correzioni-farsetto.jpg) aggiunti dopo. Prossima: la giacca di cuoio. Crediti spesi: zero.
 
 **Riferimenti approvati** (file del progetto, `wren/tavole-definitive/`): `3-vestito.png` per come cadono addosso, `7-vestito-smontato.png` per i pezzi e i materiali, `8-mani-stivali.png` per gli stivali, `4-spada.png` per i passanti. Un solo vestito (D-071), solo il Wren realistico (D-104).
 
@@ -9,7 +9,7 @@
 | Ordine | Pezzo | Come si fa | Distanza dalla pelle |
 | --- | --- | --- | --- |
 | 1 | Camicia di lino: colletto, scollo, polsini arrotolati | dalla maglia del corpo; sotto il farsetto restano solo le parti visibili | 2-4 mm |
-| 2 | Calzoni di lana scura | dalla maglia del corpo, larghi; pieghe al ginocchio | 4-15 mm |
+| 2 | Calzoni di lana scura | dalla maglia del corpo, vicini alla gamba e dritti; pieghe fra ginocchio e stivale | 4-15 mm |
 | 3 | Farsetto verde trapuntato con lacci | dalla maglia del busto, trapunta modellata | 8-12 mm |
 | 4 | Giacca di cuoio aperta, maniche arrotolate sotto il gomito | cartamodello cucito e fatto cadere con la simulazione, poi maglia ordinata | 12-25 mm |
 | 5 | Stivali con risvolto | quelli già fatti, adattati al polpaccio e al piede nuovi | — |

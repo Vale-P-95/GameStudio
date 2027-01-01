@@ -49,8 +49,12 @@ p,b1=taglia(c,np.where(busto(x),-alto(x),-1));p,b2=taglia(p,np.where(busto(p['x'
 t=p['i'];e=np.stack([t,np.roll(t,-1,1)],2).reshape(-1,2);e=e[bordo[e].all(1)];nu,ii=np.unique(e,return_inverse=True);ii=ii.reshape(-1,2);m=len(p['x']);d2={k:np.r_[v,v[nu],v[nu]] for k,v in p.items() if k!='i'};l=len(nu);giu=np.r_[np.full(m,.0028),np.full(l,.0028),np.full(l,-.0015)]
 fuori=np.where((np.abs(alto(p['x'][nu]))<4e-4)[:,None],[[0,0,1.]],[[0,0,-1.]]);d2['n'][m:m+l]=d2['n'][m:m+l]*.5+fuori*.8;d2['n'][m:m+l]/=np.linalg.norm(d2['n'][m:m+l],axis=1)[:,None];d2['n'][m+l:]=d2['n'][m:m+l];nv=np.r_[p['n'],p['n'][nu],p['n'][nu]]
 a,b=m+ii[:,0],m+ii[:,1];d2['i']=np.r_[t,np.c_[b,a,a+l],np.c_[b,a+l,b+l]];d2['x']=d2['x']+nv*giu[:,None]
-agg('wren_mutande',parte(d2,np.arange(len(d2['i'])),mat='stoffa'))
+VESTITI=[q for q in os.environ.get('VESTITI','').split(',') if q]   # capi di ve/<capo>_gioco.pkl da mettere addosso; sotto si toglie la pelle che non si vede mai
+if 'calzoni' not in VESTITI:agg('wren_mutande',parte(d2,np.arange(len(d2['i'])),mat='stoffa'))
 nasc=busto(cen)&(cen[:,2]>.752+.018)&(alto(cen)<-.018);brac=c['w'][:,[i for i,q in enumerate(B) if q.startswith(('DEF-upper_arm','DEF-forearm','DEF-elbow','DEF-hand'))]].sum(1)[c['i']].mean(1);z_=np.where(brac>.97,np.where(cen[:,0]>0,1,2),np.where(cen[:,2]>.9,0,np.where(cen[:,0]>0,3,4)))
+lb=(np.c_[np.abs(cen[:,0]),cen[:,1:]]-G['gomito'])@A1
+if 'calzoni' in VESTITI:nasc|=(brac<.5)&(cen[:,2]>.19)&(cen[:,2]<1.0)
+if 'camicia' in VESTITI:nasc|=((brac<.5)&(cen[:,2]>=1.0)&((cen[:,2]<1.30)|((cen[:,2]<1.425)&((cen[:,1]>.02)|(np.abs(cen[:,0])>.10)))))|((brac>=.5)&(lb<-.010))|((cen[:,2]>1.42)&(cen[:,2]<1.510+.35*(cen[:,1]-.03))&((cen[:,1]>.02)|(np.abs(cen[:,0])>.045)))
 for k,n in enumerate(('busto','braccio_sx','braccio_dx','gamba_sx','gamba_dx')):agg('wren_corpo_'+n,parte(c,np.where((z_==k)&~nasc)[0]))
 for n,L in(('sx','L'),('dx','R')):
     d=o['mano_'+L];pi=o['piani'][L];q=np.abs((d['x']-pi[0])@pi[1]);f=ls(q/.055);d['altro'][:,3]=d['altro'][:,3]*f+.985*(1-f)   # sul polso restava l'ombra della manica
@@ -62,6 +66,14 @@ for n,q in P.items():
     for e in q['parti']:
         e={k:y for k,y in e.items() if k!='TANGENT' or True};e['POSITION']=e['POSITION']+glb.gira(TESTA);J=np.array([nn.index(a) if a in nn else -1 for a in q['ossa']]);j=J[e['JOINTS_0'].astype(int)];assert ((j>=0)|(e['WEIGHTS_0']==0)).all(),n;e['JOINTS_0']=np.maximum(j,0);L.append(e)
     W.pezzo(n,L)
+for n in VESTITI:
+    q=pickle.load(open(f've/{n}_gioco.pkl','rb'));J,w=glb.quattro(q['w'],[nn.index(b) for b in q['B']]);k=len(q['x'])
+    fo={'cor_'+a:dict(POSITION=glb.gira(b),NORMAL=glb.gira(c_)) for a,(b,c_) in q['forme'].items()};tutto=dict(POSITION=glb.gira(q['x']),NORMAL=glb.gira(q['n']),TANGENT=np.c_[glb.gira(q['ta'][:,:3]),q['ta'][:,3:]],TEXCOORD_0=q['uv']*[1,-1]+[0,1],TEXCOORD_1=q['uv2'],COLOR_0=np.c_[q['strato']/8,np.ones(k),np.full(k,.5),np.ones(k)],JOINTS_0=J,WEIGHTS_0=w)
+    sop=(q['strato'][q['i'][:,0]]==6)|((n=='calzoni')&(q['x'][q['i'],2].min(1)>.925))   # laccio e fascia in vita sono un pezzo a parte: sotto la camicia, che arriva a 0,885, si spengono e non la bucano
+    if n=='camicia' and 'farsetto' in VESTITI:   # la camicia che il farsetto copre sempre: pezzo a parte, spento quando lo indossa. Restano maniche e colletto, con 10 mm di margine al collo, 4 alla spalla e 50 sotto l'ascella, dove a braccia aperte si guarda dentro il giro manica
+        import scipy.sparse as sps;from scipy.spatial import cKDTree;zf=np.load('ve/farsetto_riposo.npz');yf,ff_=zf['x'],zf['f'];ef=np.sort(np.stack([ff_,np.roll(ff_,-1,1)],2).reshape(-1,2),1);ue,ce=np.unique(ef,axis=0,return_counts=True);bo=np.unique(ue[ce==1]);bo=bo[yf[bo,2]>.95];db=np.minimum(cKDTree(yf[bo][np.abs(yf[bo,0])<.10]).query(yf)[0],cKDTree(yf[bo][np.abs(yf[bo,0])>=.10]).query(yf)[0]+np.where(yf[:,2]<1.34,-.040,.006));dv,iv=cKDTree(yf).query(q['x']);arm=q['w'][:,[i for i,b in enumerate(q['B']) if b.startswith(('DEF-upper_arm','DEF-forearm','DEF-elbow','DEF-deltoid'))]].sum(1);cop=((dv<.035)&(db[iv]>.010)&((q['x'][:,2]>1.25)|(arm<.3)))|((q['x'][:,2]<1.16)&(arm<.3));sop=cop[q['i']].all(1);nf=np.cross(yf[ff_[:,2]]-yf[ff_[:,0]],yf[ff_[:,3]]-yf[ff_[:,1]]);nv=np.zeros_like(yf);[np.add.at(nv,ff_[:,c_],nf) for c_ in range(4)];nv/=np.linalg.norm(nv,axis=1)[:,None];nv*=np.sign((nv*(yf-[0,.03,0])*[1,1,0]).sum());dl=cKDTree(yf[bo]).query(yf)[0];rie=.008*np.clip(dl[iv]/.012,0,1)*(dv<.04)*(q['x'][:,2]<1.30)*(arm<.5);rie=np.maximum(rie,np.clip(((q['x']-yf[iv])*nv[iv]).sum(1)+.006,0,.035)*np.clip((dl[iv]-.002)/.008,0,1)*(dv<.04)*(q['x'][:,2]<1.26)*(arm<.8));rie=np.minimum(rie,np.maximum(cKDTree(gioco.Gioco().V).query(q['x'])[0]-.0025,0))*np.clip((np.abs(q['x'][:,0])-.10)/.03,0,1)*np.clip((.075-dl[iv])/.02,0,1);tutto['POSITION']=glb.gira(q['x']-nv[iv]*rie[:,None])   # il lembo che passa sotto il farsetto rientra di 8 mm, o di quanto serve a stargli sotto, mai fino alla pelle: non lo buca
+    for nome,ff in((n,~sop),(n+('_sotto' if n=='camicia' else '_laccio'),sop)) if n!='farsetto' else ((n,np.ones(len(sop),bool)),):
+        if ff.any():v,i=np.unique(q['i'][ff],return_inverse=True);agg('wren_'+nome,dict({a:b[v] for a,b in tutto.items()},i=i.reshape(-1,3),forme={a:{z:y[v] for z,y in b.items()} for a,b in fo.items()},materiale='stoffa'))
 W.salva('gioco/wren_corpo.glb');print('punti x forme correttive',tot,'MB',os.path.getsize('gioco/wren_corpo.glb')/1e6)
 g=gioco.Gioco();json.dump(CD.dati(g),open('gioco/correttive.json','w'));json.dump({n:m.tolist() for n,_,m in os_},open('gioco/ossa_riposo.json','w'))
 json.dump({n:{**A12.locali(os_,a,'L'),**A12.locali(os_,b,'R')} for n,(a,b) in pose.P.items()},open('gioco/pose.json','w'))
