@@ -3,7 +3,7 @@
     python3 semina_alberi.py
 
 Scrive in src/levels/narrows_porto/riva/: harbour_trial_trees.tres (i posti), harbour_trial_feet.tres (la forma del terreno
-sotto ogni albero, letta da riva_porto.glb, e la terra che copre le radici) e harbour_trial_tufts.tres (erba fra le radici).
+sotto ogni albero, letta dai terreni che si vedono nel porto a zone, e la terra che copre le radici) e harbour_trial_tufts.tres (erba fra le radici).
 Si rilancia ogni volta che un albero si sposta: radici e terra seguono il prato di quel punto e di nessun altro.
 Ogni Hawserwood e' girato in modo che la sua chioma non tocchi quella di un pino: se si sposta, si ricontrolla.
 """
@@ -21,14 +21,17 @@ from alberi_porto import SPECIE
 VENTO = 20.0
 POSTI = (  # specie, x, z, gradi oltre VENTO, misura
     ("gomena", -16.4, -49.2, -130, 1.0),  # promontorio, nella radura accanto al sentiero: 4 m dall'orlo, 60 cm fra le chiome
-    ("gomena", 54.3, -24.3, -280, 0.92),  # terrazza media, 3 m dietro l'orlo sopra la spiaggia
-    ("leccio", 47.5, -35.5, 25, 1.0),
+    ("gomena", 56.6, -20.6, -280, 0.92),  # in cima al pendio verso la spiaggia, accanto allo scivolo della cava
+    ("leccio", 49.8, -36.0, 25, 1.0),  # orti, fra il viottolo e il muro
     ("leccio", 42.0, -61.0, -60, 0.9),  # terrazza alta
-    ("corbezzolo", 54.8, -8.8, -80, 1.0),  # terrazza bassa, accanto ai due pini
-    ("corbezzolo", 46.5, -23.2, 140, 0.9),
+    ("corbezzolo", 54.8, -8.8, -80, 1.0),  # a mezzo pendio sopra la spiaggia
+    ("corbezzolo", 53.3, -15.0, 140, 0.9),  # lo stesso pendio, piu' in alto
 )
 RADICE = Path(__file__).resolve().parents[3]
 RIVA = RADICE / "src/levels/narrows_porto/riva"
+TERRENI = ("narrows_riva/riva_porto", "narrows_porto/vedetta_terra", "narrows_porto/cava_terra")
+TOLTI = ("prato_promontorio", "prato_est_media", "prato_est_bassa", "prato_veleria", "prato_locanda")  # `leaves` in narrows_zone.tscn: al loro posto ci sono gli altri due terreni
+TERRA_PIENA = 1.95  # fin qui dal tronco il prato deve esserci tutto: oltre, la terra smossa e' gia' sotto
 MEZZO, N = 2.6, 43  # la griglia attorno a ogni tronco: mezzo lato in metri, punti per lato
 
 
@@ -39,10 +42,11 @@ def sfuma(v, a, b):
 
 def prato():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    bpy.ops.import_scene.gltf(filepath=str(RADICE / "assets/art/environments/narrows_riva/riva_porto.glb"))
+    for nome in TERRENI:
+        bpy.ops.import_scene.gltf(filepath=str(RADICE / f"assets/art/environments/{nome}.glb"))
     v, f, c = [], [], []
     for o in bpy.data.objects:
-        if o.type == "MESH" and o.name.startswith("prato_"):
+        if o.type == "MESH" and o.name.startswith("prato_") and o.name not in TOLTI:
             base = len(v)
             v += [o.matrix_world @ a.co for a in o.data.vertices]
             f += [[base + i for i in p.vertices] for p in o.data.polygons]
@@ -84,7 +88,11 @@ def piede(k, albero, terreno):
             t = vicini.find_n(p, 4)
             w = np.array([1 / (d + 0.02) for *_, d in t])
             tinta[i] = (colori[[j for _, j, _ in t]] * w[:, None]).sum(0) / w.sum()
-    assert not np.isnan(quota).any(), f"{POSTI[k][:3]}: troppo vicino all'orlo del prato"
+    manca = np.isnan(quota)
+    assert not (manca & (np.hypot(X, Z) < TERRA_PIENA)).any(), f"{POSTI[k][:3]}: troppo vicino all'orlo del prato"
+    for i in zip(*np.nonzero(manca)):  # negli angoli della griglia, dove non c'e' piu' prato, vale il punto piu' vicino
+        j = min(zip(*np.nonzero(~manca)), key=lambda q: (q[0] - i[0]) ** 2 + (q[1] - i[1]) ** 2)
+        quota[i], tinta[i] = quota[j], tinta[j]
     y0 = quota[N // 2, N // 2]
     quota -= y0
     r = np.hypot(X, Z)

@@ -268,7 +268,7 @@ far_unshaded_under = 0.7
 [node name="HarbourShore" parent="." index="20" node_paths=PackedStringArray("solid_rocks")]
 gives_ground_to = PackedStringArray("spiaggia", "tronco", "chioma", "masso della spiaggia")
 solid_rocks = [NodePath("Rocks"), NodePath("Boulders"), NodePath("BeachEnd")]
-reach = Array[Rect2]([Rect2(-15, -9, 79, 50), Rect2(-34, -63, 23, 19)])
+reach = Array[Rect2]([Rect2(-15, -9, 79, 50), Rect2(-34, -63, 23, 19), Rect2(44.8, -29.6, 2, 2)])
 leaves = PackedStringArray("prato_est_media", "prato_veleria", "prato_promontorio", "prato_locanda", "rupe_nord_1", "rupe_nord_2", "rupe_nord_5", "prato_est_bassa", "rupe_est_6", "rupe_est_8", "rupe_est_9", "rupe_est_10", "rupe_est_11", "rupe_est_13", "rupe_est_14", "rupe_est_15", "rupe_est_16")
 
 [node name="Rocks" parent="HarbourShore" index="1"]
@@ -281,7 +281,7 @@ clearings = Array[PackedVector2Array]([PackedVector2Array(40.4, -2, 52.6, -2, 95
 clearings = Array[PackedVector2Array]([PackedVector2Array(40.4, -2, 52.6, -2, 95, -2, 95, -68, 60.4, -68, 60.4, -52.4, 51.9, -52.4, 51.9, -31.35, 40.4, -17), PackedVector2Array(30.42, -19.17, 41.32, -19.17, 50.05, -31.35, 51.9, -31.35, 51.9, -52.42, 30.42, -52.42), PackedVector2Array(5.4, -33.4, 27, -33.4, 27, -49, 5.4, -49), PackedVector2Array(-36, -47.4, -23.9, -47.4, -23.9, -58.9, -27.1, -58.9, -27.1, -57.3, -36, -57.3)])
 
 [node name="Pines" parent="HarbourShore" index="4"]
-clearings = Array[PackedVector2Array]([PackedVector2Array(40.4, -2, 52.6, -2, 95, -2, 95, -68, 60.4, -68, 60.4, -52.4, 51.9, -52.4, 51.9, -31.35, 40.4, -17), PackedVector2Array(30.42, -19.17, 41.32, -19.17, 50.05, -31.35, 51.9, -31.35, 51.9, -52.42, 30.42, -52.42), PackedVector2Array(5.4, -33.4, 27, -33.4, 27, -49, 5.4, -49), PackedVector2Array(-33.5, -50, -25.3, -50, -25.3, -57.6, -33.5, -57.6)])
+clearings = Array[PackedVector2Array]([PackedVector2Array(40.4, -2, 52.6, -2, 95, -2, 95, -68, 60.4, -68, 60.4, -52.4, 51.9, -52.4, 51.9, -31.35, 40.4, -17), PackedVector2Array(30.42, -19.17, 41.32, -19.17, 44.5, -23.6, 44.5, -52.42, 30.42, -52.42), PackedVector2Array(5.4, -33.4, 27, -33.4, 27, -49, 5.4, -49), PackedVector2Array(-33.5, -50, -25.3, -50, -25.3, -57.6, -33.5, -57.6)])
 
 [node name="BeachEnd" type="Node3D" parent="HarbourShore"]
 script = ExtResource("6_plants")
