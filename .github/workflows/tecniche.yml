@@ -1,4 +1,4 @@
-# Schede delle tecniche: campi obbligatori, collegamenti fra schede, indice allineato.
+# Schede delle tecniche (campi, collegamenti, indice) e registro errori (un file per errore).
 name: Schede delle tecniche
 
 # Sulle PR lo chiama godot-ci.yml, che ne riporta l'esito nel controllo "Via libera".
@@ -17,3 +17,6 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 -m unittest discover -s tests/tecniche
       - run: python3 tools/tecniche/tecniche.py controlla
+      # Registro errori: un file per errore in docs/errori/.
+      - run: python3 -m unittest discover -s tests/errori
+      - run: python3 tools/errori/errori.py controlla
