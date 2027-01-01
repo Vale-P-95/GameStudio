@@ -34,3 +34,8 @@ def posa_punti(x,W,A):return np.einsum('vij,vj->vi',np.einsum('vb,bij->vij',W,A,
 def torna(M,y,soglia=.30):
     """dalla posa al riposo; dove i pesi schiacciano la stoffa (inguine, ascella) l'inversa esplode e si limita"""
     U,S,Vt=np.linalg.svd(M);return np.einsum('vji,vj->vi',Vt,np.einsum('vji,vj->vi',U,y)*S/np.maximum(S,soglia)**2)
+
+def sotto_farsetto():
+    """i punti su cui poggia il farsetto e il loro verso: la camicia fino alla vita, poi direttamente i calzoni (li' la camicia si spegne). Alla spalla arriva all'attaccatura della manica, sotto l'ascella no"""
+    q=np.load('ve/camicia_riposo.npz');y=q['x'];n=norm(y,q['f']);w=(sp.csr_matrix((q['P'],q['Pi'],q['Pp']))@q['W0'])[:,col('DEF-upper_arm','DEF-forearm','DEF-elbow','DEF-deltoid')].sum(1);ok=(w<np.interp(y[:,2],[1.27,1.35],[.20,.97]))&(y[:,2]>1.01);z=np.load('ve/calzoni_riposo.npz');c=z['x'];m=norm(c,z['f']);k=(c[:,2]<1.03)&(c[:,2]>.80)
+    s=lambda p,a:a*np.sign((a*n_[ancora(p,a)]).sum());return np.r_[y[ok],c[k]],np.r_[s(y,n)[ok],s(c,m)[k]]

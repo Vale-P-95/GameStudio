@@ -575,7 +575,7 @@ Schede complete: [tecniche/wren.md](tecniche/wren.md)
 | <a id="maglia-ordinata-stesa-su-un-corpo-generato"></a>[Maglia ordinata stesa su un corpo generato](tecniche/wren.md#maglia-ordinata-stesa-su-un-corpo-generato) | in prova | Dà al corpo generato da Tripo una maglia regolare, che si piega bene, e lo riporta alle misure delle viste approvate. |
 | <a id="pieghe-del-corpo-da-carne-simulata"></a>[Pieghe del corpo da carne simulata](tecniche/wren.md#pieghe-del-corpo-da-carne-simulata) | in prova | Fa piegare gomiti, polsi, spalle, ginocchia e anche senza che si schiaccino o si assottiglino. |
 | <a id="testa-e-mani-cucite-al-corpo"></a>[Testa e mani cucite al corpo](tecniche/wren.md#testa-e-mani-cucite-al-corpo) | in prova | Unisce la testa e le mani già approvate al corpo nuovo in una sola pelle, senza riga al collo e ai polsi. |
-| <a id="camicia-e-calzoni-da-stoffa-simulata"></a>[Camicia e calzoni da stoffa simulata](tecniche/wren.md#camicia-e-calzoni-da-stoffa-simulata) | in prova | Veste il corpo nuovo con due capi separati che cadono con pieghe proprie e seguono ogni posa senza far uscire la pelle. |
+| <a id="camicia-e-calzoni-da-stoffa-simulata"></a>[Camicia e calzoni da stoffa simulata](tecniche/wren.md#camicia-e-calzoni-da-stoffa-simulata) | in prova | Veste il corpo nuovo con camicia, calzoni e farsetto separati che cadono con pieghe proprie e seguono ogni posa senza far uscire la pelle. |
 
 ### Animazioni e contatto dei piedi
 

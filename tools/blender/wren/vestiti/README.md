@@ -1,6 +1,6 @@
-# Vestiti di Wren sul corpo nuovo: camicia e calzoni
+# Vestiti di Wren sul corpo nuovo: camicia, calzoni e farsetto
 
-Dal corpo approvato (D-122) a due capi separati, con forme correttive proprie. Aspettano il parere di Valerio; non sono nel gioco. [Piano](../../../../design/art/wren-vestiti-piano.md), [come funziona](../../../../docs/tecniche/wren.md#camicia-e-calzoni-da-stoffa-simulata).
+Dal corpo approvato (D-122) a tre capi separati, con forme correttive proprie. Aspettano il parere di Valerio; non sono nel gioco. [Piano](../../../../design/art/wren-vestiti-piano.md), [come funziona](../../../../docs/tecniche/wren.md#camicia-e-calzoni-da-stoffa-simulata).
 
 ## Che cosa serve
 
@@ -9,18 +9,18 @@ Dal corpo approvato (D-122) a due capi separati, con forme correttive proprie. A
 
 ## Ordine
 
-I calzoni si calcolano prima della camicia, che ci cade sopra.
+Prima i calzoni, poi la camicia che ci cade sopra, per ultimo il farsetto (`farsetto`), che poggia su tutti e due. Se cambia uno strato, si rifanno quelli sopra.
 
 | Comando | Che cosa fa | Scrive |
 | --- | --- | --- |
 | `01_forma.py <capo>` | superficie larga attorno al corpo, tagliata agli orli, a quadrati regolari | `ve/<capo>_forma.npz` |
 | `02_cade.py <capo> riposo` | la stoffa cade con il corpo fermo | `ve/<capo>_riposo.npz` |
 | `02_cade.py <capo> <forme>` | la stoffa in ogni posa correttiva | `ve/pose/` |
-| `03_accorda.py <capo> [giri]` | accorda le pieghe fra loro finché la pelle non buca, e misura; 14 giri, per la camicia 18 | `ve/<capo>_forme.npz` |
+| `03_accorda.py <capo> [giri]` | accorda le pieghe fra loro finché la pelle non buca, e misura; 14 giri, per la camicia 18, per il farsetto 5 | `ve/<capo>_forme.npz` |
 | `04_cuci.py <capo>` | spessore, risvolti, lacci, UV e texture | `ve/<capo>_gioco.pkl`, `texture/` |
-| `VESTITI=camicia,calzoni ../corpo-nuovo/16_gioco.py` | personaggio per Godot con i capi, senza la pelle sempre nascosta | `gioco/wren_corpo.glb` |
-| `05_tavole.py <cartella>` | tavola approvata, prima e dopo affiancati; legge da `/tmp` le foto `w1`, `w4`, `w5`, `dd` e le stesse con `p_` davanti per la versione di prima | la cartella indicata |
+| `VESTITI=camicia,calzoni,farsetto ../corpo-nuovo/16_gioco.py` | personaggio per Godot con i capi, senza la pelle sempre nascosta | `gioco/wren_corpo.glb` |
+| `05_tavole.py <cartella>` | tavola approvata, prima e dopo affiancati; legge da `/tmp` le foto elencate in testa allo script, fatte da `aiuti/farsetto/finale.sh` | la cartella indicata |
 
 `base.py` carica corpo e pesi, `stoffa.py` contiene la simulazione, `capo.py` calcola il capo come farà il gioco.
 
-Progetto di prova per Godot, script delle foto, modello e texture sono in `/mnt/project-files/wren/vestiti-nuovi/`. Laccio e cintura dei calzoni sono un pezzo a parte (`wren_calzoni_laccio`): sotto la camicia va nascosto, altrimenti la buca. Le foto si fanno con `prova-godot/aiuti/foto.sh`, al massimo due Godot insieme. La ruvidezza del volto corretta al naso è `texture/volto_rugosita.png` negli stessi file.
+Progetto di prova per Godot, script delle foto, modello e texture sono in `/mnt/project-files/wren/vestiti-nuovi/`. Laccio e cintura dei calzoni sono un pezzo a parte (`wren_calzoni_laccio`): sotto la camicia va nascosto, altrimenti la buca. Anche `wren_camicia_sotto`, la camicia coperta dal farsetto, si nasconde quando il farsetto è indossato. Le foto si fanno con `prova-godot/aiuti/foto.sh`, al massimo due Godot insieme. La ruvidezza del volto corretta al naso è `texture/volto_rugosita.png` negli stessi file.

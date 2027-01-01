@@ -69,8 +69,10 @@ for n,q in P.items():
 for n in VESTITI:
     q=pickle.load(open(f've/{n}_gioco.pkl','rb'));J,w=glb.quattro(q['w'],[nn.index(b) for b in q['B']]);k=len(q['x'])
     fo={'cor_'+a:dict(POSITION=glb.gira(b),NORMAL=glb.gira(c_)) for a,(b,c_) in q['forme'].items()};tutto=dict(POSITION=glb.gira(q['x']),NORMAL=glb.gira(q['n']),TANGENT=np.c_[glb.gira(q['ta'][:,:3]),q['ta'][:,3:]],TEXCOORD_0=q['uv']*[1,-1]+[0,1],TEXCOORD_1=q['uv2'],COLOR_0=np.c_[q['strato']/8,np.ones(k),np.full(k,.5),np.ones(k)],JOINTS_0=J,WEIGHTS_0=w)
-    sop=(q['strato'][q['i'][:,0]]==6)|((n=='calzoni')&(q['x'][q['i'],2].min(1)>.975))   # laccio e fascia in vita sono un pezzo a parte: sotto la camicia, che arriva a 0,885, si spengono e non la bucano
-    for nome,ff in((n,~sop),(n+'_laccio',sop)):
+    sop=(q['strato'][q['i'][:,0]]==6)|((n=='calzoni')&(q['x'][q['i'],2].min(1)>.925))   # laccio e fascia in vita sono un pezzo a parte: sotto la camicia, che arriva a 0,885, si spengono e non la bucano
+    if n=='camicia' and 'farsetto' in VESTITI:   # la camicia che il farsetto copre sempre: pezzo a parte, spento quando lo indossa. Restano maniche e colletto, con 10 mm di margine al collo e 4 alla manica
+        import scipy.sparse as sps;from scipy.spatial import cKDTree;zf=np.load('ve/farsetto_riposo.npz');yf,ff_=zf['x'],zf['f'];ef=np.sort(np.stack([ff_,np.roll(ff_,-1,1)],2).reshape(-1,2),1);ue,ce=np.unique(ef,axis=0,return_counts=True);bo=np.unique(ue[ce==1]);bo=bo[yf[bo,2]>.95];db=np.minimum(cKDTree(yf[bo][np.abs(yf[bo,0])<.10]).query(yf)[0],cKDTree(yf[bo][np.abs(yf[bo,0])>=.10]).query(yf)[0]+.006);dv,iv=cKDTree(yf).query(q['x']);arm=q['w'][:,[i for i,b in enumerate(q['B']) if b.startswith(('DEF-upper_arm','DEF-forearm','DEF-elbow','DEF-deltoid'))]].sum(1);cop=((dv<.035)&(db[iv]>.010)&((q['x'][:,2]>1.25)|(arm<.3)))|((q['x'][:,2]<1.22)&(arm<.3));sop=cop[q['i']].all(1)
+    for nome,ff in((n,~sop),(n+('_sotto' if n=='camicia' else '_laccio'),sop)) if n!='farsetto' else ((n,np.ones(len(sop),bool)),):
         if ff.any():v,i=np.unique(q['i'][ff],return_inverse=True);agg('wren_'+nome,dict({a:b[v] for a,b in tutto.items()},i=i.reshape(-1,3),forme={a:{z:y[v] for z,y in b.items()} for a,b in fo.items()},materiale='stoffa'))
 W.salva('gioco/wren_corpo.glb');print('punti x forme correttive',tot,'MB',os.path.getsize('gioco/wren_corpo.glb')/1e6)
 g=gioco.Gioco();json.dump(CD.dati(g),open('gioco/correttive.json','w'));json.dump({n:m.tolist() for n,_,m in os_},open('gioco/ossa_riposo.json','w'))

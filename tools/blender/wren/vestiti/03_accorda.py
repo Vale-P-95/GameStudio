@@ -1,15 +1,21 @@
 """Ogni piega lavora nella sua zona (anca sopra, ginocchio sotto; spalla sopra, gomito sotto), poi le forme si correggono insieme su pose singole e combinate finche' la pelle non buca. 03_accorda.py <capo> -> ve/<capo>_forme.npz"""
 from capo import *;import time
-n=sys.argv[1];giri=int(sys.argv[2]) if len(sys.argv)>2 else 14;c=Capo(n,crudo=True);ca=n=='calzoni';X=c.X
+n=sys.argv[1];giri=int(sys.argv[2]) if len(sys.argv)>2 else 14;c=Capo(n,crudo=True);ca=n=='calzoni';fa_=n=='farsetto';X=c.X
 if ca:
     alto=ls((X[:,2]-.64)/.14);m={'anca':alto,'ginocchio':1-alto}
 else:
-    l=np.c_[np.abs(X[:,0]),X[:,1:]]@A1-G['gomito']@A1;giu=ls((l+.17)/.10)*ls((c.W[:,col('DEF-upper_arm','DEF-forearm','DEF-elbow','DEF-deltoid')].sum(1)-.35)/.4);m={'spalla':1-giu,'gomito':giu,'anca':1-giu}
+    l=np.c_[np.abs(X[:,0]),X[:,1:]]@A1-G['gomito']@A1;giu=ls((l+.17)/.10)*ls((c.W[:,col('DEF-upper_arm','DEF-forearm','DEF-elbow','DEF-deltoid')].sum(1)-.35)/.4);giu=giu*(not fa_);m={'spalla':1-giu,'gomito':giu,'anca':1-giu}
 D={k:(d*m[k.split('_')[0]][:,None]).astype('f8') for k,d in c.D.items()};ks=list(D);c.D=D
 if not ca:   # l'orlo spinto dalla coscia: onde larghe, non strappi
     Ls=sp.identity(len(X))-.7*lap(c.f,len(X))
     for k in ks:
-        for _ in range({'anca':25,'spalla':9,'gomito':3}[k.split('_')[0]]):D[k]=Ls@D[k]
+        for _ in range({'anca':25,'spalla':70 if fa_ else 9,'gomito':3}[k.split('_')[0]]):D[k]=Ls@D[k]
+def spallina(n):   # la spallina imbottita non si accartoccia: lo spostamento arriva dai bordi e si distende
+    zs=(ls((np.abs(X[:,0])-.07)/.04)*ls((X[:,2]-1.31)/.06))[:,None]
+    for k in ks:
+        if k.startswith('spalla'):
+            for _ in range(n):D[k]=D[k]+zs*(Ls@D[k]-D[k])
+if fa_:spallina(300)
 def ascella(giri_):   # all'ascella la stoffa si piega su se stessa: lì le forme restano larghe, senza facce rovesciate
     if ca:return
     a=ls(1.6-np.linalg.norm(ab_-[.168,.055,1.275],axis=1)/.065)[:,None]
@@ -30,11 +36,16 @@ for q in range(16):
         def z():
             a,b=rng.choice(len(nn),2);t=rng.uniform(.2,.8);return un(spalla(u(np.array(SPALLE[nn[a]])*t+np.array(SPALLE[nn[b]])*(1-t)+1e-3)),gomito(rng.uniform(10,130)),anca(rng.uniform(0,100)))
     C.append((f'mista{q}',(z(),z())))
-L=sp.identity(len(X))-lap(c.f,len(X));sub=iu[braccio[iu]<.3] if ca else iu;Sg=1 if (norm(V,F)*n_).sum()>0 else -1;dati={}
-CZ=None if ca else Capo('calzoni')   # la camicia si appoggia anche ai calzoni veri, posa per posa
+class Sotto:   # il farsetto poggia sui calzoni; vicino al giro manica deve lasciare passare anche la camicia, che li' si vede
+    def __init__(s):s.c=[Capo('camicia'),Capo('calzoni')];s.X=np.r_[s.c[0].X,s.c[1].X];s.f=np.r_[s.c[0].f,s.c[1].f+len(s.c[0].X)]
+    def posa(s,a,b):return np.r_[s.c[0].posa(a,b),s.c[1].posa(a,b)]
+L=sp.identity(len(X))-lap(c.f,len(X));sub=iu[braccio[iu]<.3] if ca else iu[braccio[iu]<np.interp(V[iu,2],[1.27,1.35],[.3,.9])] if fa_ else iu;Sg=1 if (norm(V,F)*n_).sum()>0 else -1;dati={}
+CZ=None if ca else Sotto() if fa_ else Capo('calzoni')   # la camicia si appoggia anche ai calzoni veri, posa per posa
 bas=X[:,2]<1.07
 if not ca:SC=1 if (norm(CZ.X,CZ.f)*n_[ancora(CZ.X,norm(CZ.X,CZ.f))]).sum()>0 else -1
-ve=np.isin(np.arange(len(X)),np.where(X[:,2]<1.07)[0])
+if fa_:
+    e_,ie_=lati(c.f);bo_=np.unique(e_[np.bincount(ie_.ravel())==1]);bo_=bo_[(X[bo_,2]>1.0)&(np.abs(X[bo_,0])>.10)];vicino=cKDTree(X[bo_]).query(X)[0]<.045
+ve=np.isin(np.arange(len(X)),np.where((X[:,2]<1.03)|(vicino if fa_ else False))[0])
 W_=sp.csr_matrix(c.W)
 for no,(a,b) in C:
     Vp=g.posa(a,b);A=ossa(a,b);M=(W_@A.reshape(len(B),12)).reshape(-1,3,4);wL={str(k):w for k,w in g.attiva(a).items() if str(k) in D and abs(w)>.02};wR={str(k):w for k,w in g.attiva(b).items() if str(k) in D and abs(w)>.02};Cp=None
@@ -46,10 +57,10 @@ def valuta(no,corr=True):
     d,i=T.query(y,k=10,workers=4);i=sub[i];o=np.linalg.norm(V[i]-ra[:,None],axis=2)<.11;j=o.argmax(1);r=np.arange(len(y));i=i[r,j];s=((y-Vp[i])*Np[i]).sum(1);s=np.where(o[r,j],s,.05)
     buca=np.maximum(mar*1e-3-s,0);buca=np.where(s<(-.03 if ca else -.012),0,np.minimum(buca,.006));Nq=Np[i].copy();s2=np.full(len(y),.05)
     if Cp:
-        b_=np.where(ve)[0];d,h=Cp[2].query(y[b_],k=14,workers=4);o=np.linalg.norm(CZ.X[h]-X[b_][:,None],axis=2)<.09;jj=o.argmax(1);r=np.arange(len(b_));h=h[r,jj];ss=((y[b_]-Cp[0][h])*Cp[1][h]).sum(1);ok=o[r,jj]&(d[r,jj]<.06);s2[b_]=np.where(ok,ss,.05);p2=np.where(ok&(ss>-.05),np.clip(.0065-ss,0,.011),0);m2=p2>buca[b_];buca[b_[m2]]=p2[m2];Nq[b_[m2]]=Cp[1][h[m2]]
+        b_=np.where(ve)[0];d,h=Cp[2].query(y[b_],k=14,workers=4);o=np.linalg.norm(CZ.X[h]-X[b_][:,None],axis=2)<.09;jj=o.argmax(1);r=np.arange(len(b_));h=h[r,jj];ss=((y[b_]-Cp[0][h])*Cp[1][h]).sum(1);ok=o[r,jj]&(d[r,jj]<.06);s2[b_]=np.where(ok,ss,.05);p2=np.where(ok&(ss>-.05),np.clip((.0045 if fa_ else .0065)-ss,0,.011),0);m2=p2>buca[b_];buca[b_[m2]]=p2[m2];Nq[b_[m2]]=Cp[1][h[m2]]
     if corr and buca.max()>2e-4:
         q=Nq*buca[:,None];qs=q
-        for _ in range(6):qs=L@qs;e=(qs*Nq).sum(1);qs=qs+Nq*np.maximum(buca-e,0)[:,None]
+        for _ in range(22 if fa_ else 6):qs=L@qs;e=(qs*Nq).sum(1);qs=qs+Nq*np.maximum(buca-e,0)[:,None]
         qs=torna(M[:,:,:3],qs)
         for ww,l_ in((wL,la),(wR,1-la)):
             t=sum(w*w for w in ww.values())
@@ -60,6 +71,13 @@ t0=time.time()
 for gi in range(giri):
     r=[valuta(no) for no,_ in C];print(gi,'media punti sotto la pelle %',np.mean([a[0] for a in r]).round(3),'peggiore %',max(a[0] for a in r).round(2),'s',round(time.time()-t0),flush=True)
 ascella(12)
+if fa_:   # le spinte ripetute increspano la spalla: si distende, poi pochi giri leggeri
+    for _ in range(3):
+        for k in ks:
+            if k.startswith('spalla'):
+                for _ in range(45):D[k]=Ls@D[k]
+        spallina(80)
+        for no,_ in C:valuta(no)
 for no,_ in C:
     a=valuta(no,False)
     if no in pose.P or a[2]>.3:print(f'{no:16s} sotto pelle {a[0]:.2f}%  oltre 2 mm {a[2]:.2f}%  minimo {a[1]:.1f} mm  calzoni che bucano {a[3]:.2f}%')

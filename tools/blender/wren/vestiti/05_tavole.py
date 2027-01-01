@@ -1,4 +1,4 @@
-"""Tavole per il giudizio dalle foto di Godot: 05_tavole.py <cartella d'uscita>. Foto attese in /tmp, da foto.sh della cartella di prova: w1, w4, w5, dd; le stesse con p_ davanti per la versione di prima"""
+"""Tavole per il giudizio dalle foto di Godot: 05_tavole.py <cartella d'uscita>. Foto attese in /tmp, da foto.sh della cartella di prova: w1, w6 e dd vestito intero, v1 e w5 senza farsetto, w4 soli calzoni; p_w1, p_w4, p_w5, p_dd per la versione di prima"""
 import sys,numpy as np;from PIL import Image,ImageDraw,ImageFont
 U=sys.argv[1];T='/mnt/project-files/wren/tavole-definitive/';ft=lambda s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',s)
 def foto(n,i):return Image.open(f'/tmp/{n}_{i:02d}.png').convert('RGB')
@@ -17,14 +17,15 @@ a=Image.open(T+'3-vestito.png').convert('RGB');b=Image.open(T+'7-vestito-smontat
 def rit(im,c):return im.crop([int(v*im.width) if i%2==0 else int(v*im.height) for i,v in enumerate(c)])
 tg=[(.005,.0,.305,1),(.52,.0,.69,1),(.70,.0,.995,1)]
 # "prima" viene dalle stesse foto fatte col modello precedente, con il prefisso p_
-def c(i,x0,x1,p=''):f=foto(p+'w1',i);return f.crop((int(x0*f.width),0,int(x1*f.width),f.height))
+def c(n,i,x0,x1):f=foto(n,i);return f.crop((int(x0*f.width),0,int(x1*f.width),f.height))
 V3=((0,.2,560,'fronte'),(1,.3,330,'lato'),(2,.2,560,'retro'))
-tavola([[cella(rit(a,q),w,1000,f'tavola approvata, {t}') for q,(_,_,w,t) in zip(tg,V3)]]+[[cella(c(i,x,1-x,p),w,1000,f'{n}, {t}') for i,x,w,t in V3] for p,n in(('p_','prima'),('','adesso'))],'Camicia e calzoni in piedi, Godot (giacca, farsetto, cintura e stivali dopo)','1-in-piedi.jpg')
-tavola([[cella(rit(b,(.005,.02,.225,.37)),700,620,'tavola approvata, camicia')]+[cella(foto(p+'w5',0),700,620,n) for p,n in(('p_','prima'),('','adesso'))],[intera(rit(b,(.865,.015,.985,.455)),700,1000,'tavola approvata, calzoni')]+[cella(foto(p+'w4',0).crop((180,0,1220,1400)),700,1000,n) for p,n in(('p_','prima'),('','adesso'))]],'I due capi da soli, in Godot','2-capi.jpg')
-N3=(('colletto e scollo','w5',1),('manica e risvolto','w5',2),('lacci dei calzoni','w4',1),('ginocchio','w5',3),('spalla da dietro','w5',4),('gomito a 130 gradi','w5',6))
-for k,nome in((0,'3-da-vicino-alto.jpg'),(3,'3-da-vicino-basso.jpg')):
-    tavola([[cella(foto(p+f,i),640,640,f'{n}: {t}') for t,f,i in N3[k:k+3]] for p,n in(('p_','prima'),('','adesso'))],'Da vicino, in Godot',nome)
+tavola([[cella(rit(a,q),w,1000,f'tavola approvata, {s}') for q,(_,_,w,s) in zip(tg,V3)]]+[[cella(c(n,i,x,1-x),w,1000,f'{e}, {s}') for i,x,w,s in V3] for n,e in(('v1','adesso, senza farsetto'),('w1','adesso, con farsetto'))],'In piedi, in Godot (giacca, cintura e stivali dopo)','1-in-piedi.jpg')
+tavola([[cella(c(n,i,x,1-x),w,1000,f'{e}, {s}') for n,e in(('p_w1','prima'),('v1','adesso')) for i,x,w,s in V3]],'Camicia e calzoni: prima e adesso','2-camicia-e-calzoni-prima-e-adesso.jpg')
+tavola([[intera(rit(b,(.235,.02,.335,.37)),560,720,'tavola approvata, fronte'),cella(foto('w6',0).crop((110,0,890,1000)),560,720,'adesso, fronte'),intera(rit(b,(.355,.02,.455,.37)),560,720,'tavola approvata, retro'),cella(foto('w6',1).crop((110,0,890,1000)),560,720,'adesso, retro')],
+    [cella(rit(b,(.327,.73,.49,.985)),563,720,'tavola approvata, trapunta e laccio'),cella(foto('w6',3),563,720,'adesso, laccio'),cella(foto('w6',2),563,720,'adesso, collo'),cella(foto('w6',5),563,720,'adesso, orlo')]],'Farsetto, in Godot','3-farsetto.jpg')
+N3=(('scollo','w5',1),('manica e risvolto','w5',2),('spalla da dietro','w5',4),('gomito a 130 gradi','w5',5),('lacci dei calzoni','w4',1),('ginocchio','w5',3))
+for k,nome in((0,'4-da-vicino-sopra.jpg'),(3,'4-da-vicino-sotto.jpg')):
+    tavola([[cella(foto(p+f,i),640,640,f'{n}: {s}') for s,f,i in N3[k:k+3]] for p,n in(('p_','prima'),('','adesso'))],'Camicia e calzoni da vicino, in Godot',nome)
 N=['gomito a 130 gradi','gomito a 90','braccia aperte','braccia in alto','braccia alte piegate','braccio davanti al petto','braccia avanti','avambracci girati','accosciato','affondo','gamba alzata','ginocchio a 130']
-tavola([[cella(foto(p+'dd',r*4+k),560,560,f'{n}: {N[r*4+k]}') for k in range(4)] for r in range(3) for p,n in(('p_','prima'),('','adesso'))],'Le 12 pose, in Godot: prima e adesso','4-dodici-pose.jpg')
-v=Image.open(T+'2-volto.png').convert('RGB').crop((2000,40,2760,800))
-tavola([[cella(v,640,640,'tavola approvata, profilo'),cella(foto('p_w5',5),640,640,'prima'),cella(foto('w5',5),640,640,'adesso')]],'Naso di profilo: stessa tinta, riflesso meno lucido','5-naso.jpg')
+tavola([[cella(foto('dd',r*4+k),640,640,N[r*4+k]) for k in range(4)] for r in range(3)],'Le 12 pose con il farsetto, in Godot','5-dodici-pose.jpg')
+tavola([[cella(foto('k1',2),800,800,'davanti'),cella(foto('k1',3),800,800,'dietro')]],'Difetto rimasto: bordo della spalla con le braccia in alto','6-difetto-spalla.jpg')   # k1: alto, fronte e retro, larghezza .7

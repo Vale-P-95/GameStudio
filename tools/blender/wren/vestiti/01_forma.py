@@ -1,7 +1,7 @@
-"""Cartamodello in tre dimensioni: superficie larga attorno al corpo, tagliata agli orli e rifatta a quadrati regolari. 01_forma.py calzoni|camicia -> ve/<capo>_forma.npz"""
+"""Cartamodello in tre dimensioni: superficie larga attorno al corpo, tagliata agli orli e rifatta a quadrati regolari. 01_forma.py calzoni|camicia|farsetto -> ve/<capo>_forma.npz"""
 from base import *;import bpy
 from scipy.ndimage import gaussian_filter;from skimage.measure import marching_cubes
-capo=sys.argv[1];h=.006;ca=capo=='calzoni'
+capo=sys.argv[1];h=.006;ca=capo=='calzoni';fa_=capo=='farsetto'
 lo,hi=(np.array([-.30,-.26,.06]),np.array([.30,.26,1.12])) if ca else (np.array([-.50,-.36,.80]),np.array([.50,.36,1.62]))
 ax=[np.arange(lo[i],hi[i],h) for i in range(3)];P=np.stack(np.meshgrid(*ax,indexing='ij'),-1);sh=P.shape[:3];P=P.reshape(-1,3)
 # il corpo per la stoffa: per i calzoni niente braccia
@@ -21,13 +21,36 @@ if ca:
     s=np.where(dentro>.15,s,chiuso(s,.03));sg=1.3
 else:
     b=braccio[i];arm=ls((b-.15)/.7);t=(P-G['gomito'])@A1*np.sign(1);l=np.abs(P[:,0])*A1[0]+P[:,1]*A1[1]+P[:,2]*A1[2]-G['gomito']@A1
-    bu=T(z,(.84,.017),(.95,.019),(1.06,.026),(1.15,.027),(1.30,.017),(1.42,.008),(1.47,.004),(1.60,.003))+.014*ls((np.abs(P[:,0])-.07)/.08)*ls((1.31-z)/.12)*ls((z-.90)/.14);br=T(l,(-.26,.013),(-.10,.021),(0,.022),(.07,.011),(.12,.008))
+    bu=T(z,(.84,.016),(.95,.016),(1.06,.013),(1.15,.0095),(1.30,.0075),(1.42,.006),(1.47,.004),(1.60,.003));br=T(l,(-.26,.0075),(-.10,.0095),(0,.0105),(.07,.0085),(.12,.0075))
     off=bu*(1-arm)+br*arm;sg=1.5
-if not ca:
-    k=iu[braccio[iu]<.25];d=cKDTree(V[k]).query(P,workers=-1)[0];dentro_=(s<0)&(arm<.5);tr=np.where(dentro_,-d,d);tr=chiuso(tr,.15)
+GIRO=lambda p:(np.c_[np.abs(p[:,0]),p[:,1:]]-[.200,.05,1.40])@u(np.array([.965,0,-.26]))
+if fa_:   # gilet imbottito: poggia sulla camicia gia' caduta, senza maniche
+    k=iu[braccio[iu]<np.interp(V[iu,2],[1.27,1.35],[.16,.8])];d=cKDTree(V[k]).query(P,workers=-1)[0];tr=np.where((s<0)&(arm<.5),-d,d);y=sotto_farsetto()[0];dc=cKDTree(y).query(P,workers=-1,distance_upper_bound=.16)[0]
+    s=chiuso(np.minimum(tr-.006,np.minimum(dc,.16)-.0080),.09);off=0;ef=nd.label((s>0).reshape(sh))[0];s=np.where((ef.ravel()==ef[0,0,0])|(s<0),s,-.02)   # niente vuoti dentro, altrimenti restano due superfici
+elif not ca:
+    k=iu[braccio[iu]<.25];d=cKDTree(V[k]).query(P,workers=-1)[0];dentro_=(s<0)&(arm<.5);tr=np.where(dentro_,-d,d);tr=chiuso(tr,.07)
     s=np.where((z>1.44),s-off,np.minimum(tr-bu,np.where(arm>.02,s-off,.12)))
     off=0
-f=gaussian_filter((s-off).reshape(sh),sg);v,t,_,_=marching_cubes(f,0,spacing=(h,)*3);v+=lo
+def gamba_dritta(f,alto=.76,basso=.11,quanto=.9):
+    """la lana pende: dalla coscia all'orlo ogni filo scende teso, senza seguire la conca del ginocchio. Raggio attorno all'asse della gamba, poi inviluppo convesso lungo l'altezza"""
+    zz=ax[2];th=np.linspace(-np.pi,np.pi,72,endpoint=False);rr=np.arange(.0,.16,.002);iz=np.where((zz>=basso)&(zz<=alto))[0];X3,Y3=np.meshgrid(ax[0],ax[1],indexing='ij');f=f.copy()
+    for sg_ in(1,-1):
+        lato_=V[iu];lato_=lato_[lato_[:,0]*sg_>0];ce=lambda q:lato_[np.abs(lato_[:,2]-q)<.012][:,:2];c=[.5*(ce(q).min(0)+ce(q).max(0)) for q in(.70,.18)];R_=np.zeros((len(iz),72))
+        C_=np.array([c[0]+(c[1]-c[0])*np.clip((.70-zz[k])/.52,0,1.2) for k in iz])
+        for j,k in enumerate(iz):
+            px_=C_[j,0]+np.cos(th)[:,None]*rr;py_=C_[j,1]+np.sin(th)[:,None]*rr;v_=nd.map_coordinates(f[:,:,k],[(px_-lo[0])/h,(py_-lo[1])/h],order=1,mode='nearest');v_[:,0]=-1;q=(v_>0).argmax(1);r=np.arange(72);w=v_[r,q-1]/(v_[r,q-1]-v_[r,q]);R_[j]=rr[q-1]+w*.002;
+        E=R_.copy()
+        for t_ in range(72):
+            pila=[]
+            for j in range(len(iz)):
+                while len(pila)>1 and (R_[pila[-1],t_]-R_[pila[-2],t_])*(j-pila[-2])<=(R_[j,t_]-R_[pila[-2],t_])*(pila[-1]-pila[-2]):pila.pop()
+                pila.append(j)
+            E[:,t_]=np.interp(np.arange(len(iz)),pila,R_[pila,t_])
+        E=R_+(E-R_)*quanto;E=gaussian_filter(E,(2,1.5),mode=('nearest','wrap'));su=ls((alto-zz[iz])/.14)
+        for j,k in enumerate(iz):
+            dx,dy=X3-C_[j,0],Y3-C_[j,1];e_=nd.map_coordinates(np.c_[E[j],E[j][:1]].T if 0 else np.r_[E[j],E[j][:1]],[((np.arctan2(dy,dx)+np.pi)/(2*np.pi)*72)],order=1);g_=np.hypot(dx,dy)-e_;g_=np.where(X3*sg_>.004,g_,.2);f[:,:,k]=np.minimum(f[:,:,k],g_+(1-su[j])*.012)
+    return f
+f=(s-off).reshape(sh);f=gamba_dritta(f) if ca else f;f=gaussian_filter(f,2.2 if fa_ else sg);v,t,_,_=marching_cubes(f,0,spacing=(h,)*3);v+=lo
 if ((v[t].mean(1)*np.cross(v[t[:,1]]-v[t[:,0]],v[t[:,2]]-v[t[:,0]])).sum())<0:t=t[:,::-1]
 def taglia(v,t,q):
     """tiene q>=0 con un bordo netto"""
@@ -46,6 +69,9 @@ def taglia(v,t,q):
     v=np.r_[v,np.array(N).reshape(-1,3)];t=np.r_[r[0],np.array(o,int).reshape(-1,3)];u_,j=np.unique(t,return_inverse=True);return v[u_],j.reshape(-1,3)
 if ca:
     v,t=taglia(v,t,1.045-.02*ls((-v[:,1]+.02)/.15)-v[:,2]);v,t=taglia(v,t,v[:,2]-.105)
+elif fa_:
+    v,t=taglia(v,t,v[:,2]-.866);gr_=-.012-GIRO(v)+.012*ls((.03-v[:,1])/.10);bs=1.240-v[:,2];v,t=taglia(v,t,np.where(np.abs(v[:,0])>.10,np.maximum(gr_,bs)+.5*np.maximum(.016-np.abs(gr_-bs),0)**2/.032,1))   # giro manica tondo sotto l'ascella
+    v,t=taglia(v,t,1.526+.35*(v[:,1]-.03)-v[:,2]);w=.0012+.030*ls((v[:,2]-1.452)/.085);v,t=taglia(v,t,np.where((v[:,1]<.03)&(v[:,2]>1.448),np.abs(v[:,0])-w,1))
 else:
     v,t=taglia(v,t,v[:,2]-.885);f_=u(G['polso']-G['gomito']);l=np.c_[np.abs(v[:,0]),v[:,1:]]-G['gomito'];v,t=taglia(v,t,np.where(np.abs(v[:,0])>.24,.082-l@f_,1))
     v,t=taglia(v,t,1.532+.35*(v[:,1]-.03)-v[:,2])                       # bordo del colletto, piu' alto dietro
@@ -59,7 +85,7 @@ import bmesh;b=bmesh.new();b.from_mesh(me);bmesh.ops.remove_doubles(b,verts=b.ve
 for _ in range(6):
     male=[e for e in b.edges if len(e.link_faces)>2];bmesh.ops.delete(b,geom=list({f_ for e in male for f_ in e.link_faces}),context='FACES') if male else None
     vv=[v_ for v_ in b.verts if not v_.is_manifold and sum(e.is_boundary for e in v_.link_edges)>2];bmesh.ops.delete(b,geom=vv,context='VERTS') if vv else None
-bmesh.ops.recalc_face_normals(b,faces=b.faces);print('non regolari',sum(len(e.link_faces)>2 or not e.is_contiguous and not e.is_boundary for e in b.edges),'bordo',sum(e.is_boundary for e in b.edges));b.to_mesh(me);b.free()
+bmesh.ops.recalc_face_normals(b,faces=b.faces);print('dove',[tuple(round(c_,3) for c_ in e.verts[0].co) for e in b.edges if len(e.link_faces)==2 and not e.is_contiguous][:4]);print('non regolari',sum(len(e.link_faces)>2 or not e.is_contiguous and not e.is_boundary for e in b.edges),'bordo',sum(e.is_boundary for e in b.edges));b.to_mesh(me);b.free()
 # lati uguali: prima si leviga la scaletta dei cubetti
 passo=.0115;attesi=3 if ca else 4;copia=me.copy()
 for seme in range(1,16):   # Quadriflow a volte lascia un forellino: si cambia di poco il numero di facce finche' gli anelli di bordo sono solo gli orli
