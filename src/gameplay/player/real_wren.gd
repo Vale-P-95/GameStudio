@@ -544,6 +544,7 @@ func _add_modifiers() -> void:
 	var clips := model.get_node("Clips") as AnimationPlayer
 	_hands.right_fist = _fist(clips.get_animation(&"real/Colpo_Leggero"), 0.0, ".R")
 	_hands.left_fist = _fist(clips.get_animation(&"sword/Rinfodera"), 0.8, ".L")
+	SleeveCuff.attach(skeleton)  # last: it reads where the arms ended up
 
 
 ## The finger rotations of one hand at `second` of `clip`.
