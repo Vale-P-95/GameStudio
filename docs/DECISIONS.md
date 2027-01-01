@@ -135,6 +135,7 @@ Valerio ha risposto "Ok per tutto" alle otto domande del coordinatore. Le prime 
 | D-093 | 29/12/2026 | Sessioni corte: una sessione fa un compito e si chiude. A lavoro finito, o oltre 150.000 token, aggiorna i documenti e salva una nota di ripresa; il lavoro dopo parte in una sessione nuova, che legge solo i documenti e le istruzioni del compito | Valerio, chat del progetto, 29/12/2026 | Approvata |
 | D-094 | 29/12/2026 | Ogni animazione parte da video veri di riferimento dello stesso movimento, messi accanto alle pose. Completa D-081 e D-091. Ribadita il 1/1/2027: le pose si ricavano dai fotogrammi del video; archivi di movimento, scheletri stilizzati e pose scritte a mano non bastano (REGOLE §3) | Valerio, chat del progetto, 29/12/2026 e 1/1/2027 | Approvata |
 | D-095 | 29/12/2026 | FSR 2 al 67% di partenza, regolabile da un menu Prestazioni. Si tengono gli alleggerimenti più efficaci; le ombre non devono risultare seghettate né tremolanti | Valerio, chat del progetto, 29/12/2026 | Approvata |
+| D-096 | 01/01/2027 | Porto: niente culla nella casa dei pescatori; il fuoco della torre fa fumo ed esce dal foro in alto; le lanterne della cantina stanno attaccate alle pareti, non appese al soffitto; gli anelli della spiaggia sono ancorati al muro | Valerio, chat del progetto, 01/01/2027 | Approvata |
 
 ## Proposte aperte (decide Valerio)
 

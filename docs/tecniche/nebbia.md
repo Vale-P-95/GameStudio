@@ -37,7 +37,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Fumo illuminato da sei lati
 - **Che cosa fa:** Il fumo prende luce dal lato giusto, grazie a sei illuminazioni calcolate prima.
-- **Stato:** spenta. Nessuna scena la usa.
+- **Stato:** nel porto di prova dal 1/1/2027: fumo della torre della luce (`light_tower.gd`). Altrove spenta.
 - **Dove sta:** `src/vfx/six_way_smoke.gd`, `assets/art/shaders/six_way_smoke.gdshader`; le texture si rifanno con `tools/vfx/make_six_way_smoke.py`; [tech](../tech/tecniche-nuove-rendering-2026-12.md) §C. Scheda dalla PR 685.
 - **Costo:** Millisecondi **non misurati**.
 - **Fonte:** adattata.
@@ -45,7 +45,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Esito in breve:** bello in controluce, quasi uguale negli altri casi
 - **Problema:** il fumo dei camini ha una luce finta e in controluce resta grigio; la nube di gas ignora le luci.
 - **Come funziona:** due texture dicono quanta luce attraversa lo sbuffo da destra, sinistra, alto, basso, davanti e dietro. Lo shader le mescola secondo la posizione di ogni luce.
-- **Come si usa:** `SixWaySmoke.chimney(misura)`, `.campfire()`, `.heavy_blow(raggio).burst(nodo, punto)`.
+- **Come si usa:** `SixWaySmoke.chimney(misura)`, `.campfire()`, `.heavy_blow(raggio).burst(nodo, punto)`. `ring` fa nascere gli sbuffi su un anello, per il fumo che esce attorno a un cappello. Per una colonna continua servono sbuffi fitti e poco densi, già aperti (`moments` da 0,35): con pochi sbuffi chiusi il fumo sembrava fatto di palline bianche.
 - **Misurato:** cloud: rende in controluce e al tramonto, di lato e dall'alto è quasi pari a oggi. Letture per punto: 2,0 in media contro 2,3 di oggi, su un'area del 44% più piccola. Millisecondi **non misurati**.
 - **Limiti:** in controluce ogni sbuffo ha un bordo chiaro, troppo evidente nella polvere; non riceve ombra da case e alberi; non provato in una terra vera.
 
