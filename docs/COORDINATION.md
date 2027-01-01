@@ -179,7 +179,7 @@ Le skill di pubblicazione, live ops e dei generi diversi dal nostro non si usano
 
 1. Leggi `CLAUDE.md` e questo file (solo le parti che non conosci).
 2. Leggi [DECISIONS.md](DECISIONS.md): decisioni, proposte aperte e conflitti che toccano il tuo compito.
-3. Guarda le **PR aperte** e i branch recenti: qualcuno sta toccando gli stessi file? (`gh api repos/Vale-P-95/GameStudio/pulls`)
+3. Prima di iniziare e prima di unire controlla che nessuno stia toccando gli stessi file: `python3 tools/radar/radar.py conflitti FILE…` (a lavoro avviato `conflitti --mio`). Modelli e `narrows_zone.tscn` si chiedono al coordinatore, che tiene l'elenco.
 4. Aggiorna il tuo branch su `main`.
 5. Leggi i documenti di dominio della tua disciplina (tabella di [SKILLS.md](SKILLS.md)): per sezione, non per intero (`.claude/docs/coordination-rules.md` regola 6).
 6. Carica le skill della tua disciplina (§7).

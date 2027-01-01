@@ -93,9 +93,14 @@ func fence(boxes: Array[AABB]) -> void:
 	add_child(_fence)
 
 
-## Height of where she stands, as it is drawn between one tick and the next.
+## The middle of where she stands, as it is drawn between one tick and the next.
+func place() -> Vector3:
+	return to_local(_platform.get_global_transform_interpolated().origin)
+
+
+## The height of it.
 func height() -> float:
-	return to_local(_platform.get_global_transform_interpolated().origin).y
+	return place().y
 
 
 func is_moving() -> bool:

@@ -1,14 +1,10 @@
 # Schede delle tecniche: campi obbligatori, collegamenti fra schede, indice allineato.
 name: Schede delle tecniche
 
+# Sulle PR lo chiama godot-ci.yml, che ne riporta l'esito nel controllo "Via libera".
 on:
-  pull_request:
-    paths:
-      - "docs/tecniche/**"
-      - "docs/TECNICHE.md"
-      - "tools/tecniche/**"
-      - "tests/tecniche/**"
-      - ".github/workflows/tecniche.yml"
+  workflow_call:
+  workflow_dispatch:
 
 permissions:
   contents: read
