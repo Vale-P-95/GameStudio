@@ -365,7 +365,7 @@ def relitto():
     percorso("Al promontorio", LOCANDA, [(2, 52), (-14, 52), (-26, 49.2), (-34, 48.9)], LOCANDA)
     percorso("Giu' alla secca", LOCANDA, [(-34, 48.5), (ovest - 1.4, 48.5), (ovest - 1.4, 45.6), (est + 1.4, 45.6), (est + 1.4, 42.7), (ovest - 1.4, 42.7), (-49, 38)], SECCA)
     stiva = [p(-9.4, 0.95)[:2], p(-6.0, 0.95)[:2], p(-3.4, 0.6)[:2], p(0.4, 1.1)[:2], p(6.8, 0.0)[:2]]
-    percorso("Attraverso la stiva", SECCA, [(-49, 38), (-47.4, 34.5), *stiva, p(9.0, 0.6)[:2], p(11.7, 2.4)[:2], (-34.2, 10.6), (-30.4, 5.6), (-28.3, 0), (-27.6, -4.4), (-26, -6)], SECCA)
+    percorso("Attraverso la stiva", SECCA, [(-49, 38), (-47.4, 34.5), *stiva, p(9.0, 0.6)[:2], p(11.7, 2.4)[:2], (-34.2, 10.6), (-30.4, 5.6), (-28.3, 0), (-26.8, -2.0), (-27.3, -4.4), (-26, -6)], SECCA)  # gira al largo dell'ancora appesa
     percorso("Dalla spaccatura al ponte", SECCA, [p(11.7, 2.35)[:2], p(4.6, 2.2)[:2], p(1.4, 2.4)[:2], p(-0.8, 1.6)[:2]], p(0, 0, R.ponte(-0.8, 1.6))[2])
     percorso("All'argano di prua", SECCA, [q(-7.4, 2.55)[:2], q(-4.0, 2.55)[:2], q(0.6, 0)[:2]], q(0, 0, R.ponte_di_prua(0.6))[2])
     percorso("Dal pontile alla spiaggia", 0.25, [(-8, -6), (-3, -6), (3, -5), (20, -5)], 0.0)
