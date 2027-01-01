@@ -433,6 +433,19 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Normali delle forme correttive:** si calcolano nella posa finita e si riportano indietro attraverso le ossa. Calcolate a riposo lasciavano segni scuri dove le ossa si mescolano molto.
 - **Limiti:** sulla nuca, sotto i capelli, da molto vicino resta una lieve differenza di tono; di schiena la vista approvata è più arancione del modello. Mancano le versioni per la distanza.
 
+### Stivali, cintura e bracciale
+- **Che cosa fa:** Mette addosso al corpo nuovo stivali con risvolto, cintura con fibbia, borsa e pendenti, e bracciale allacciato, costruiti come oggetti veri.
+- **Stato:** in prova. Aspetta il giudizio di Valerio; non è nel gioco.
+- **Dove sta:** [script](../../tools/blender/wren/accessori/README.md).
+- **Costo:** 27.976 triangoli (stivali 15.004, bracciale 3.764, cintura e borsa 6.776, ferri 2.432), due fogli di texture da 2048. Tolti i piedi e i calzoni dentro lo stivale, il personaggio ne perde circa 23 mila. Millisecondi sul PC non misurati.
+- **Fonte:** nostra.
+- **Immagine:** [figura intera](../../production/qa/evidence/wren-vestiti/13-tavola-intero.jpg), [pezzi da vicino](../../production/qa/evidence/wren-vestiti/13-tavola-pezzi.jpg), [pose](../../production/qa/evidence/wren-vestiti/13-tavola-pose.jpg)
+- **Problema:** gli accessori vecchi erano tagliati dal modello generato, fusi con il vestito e senza chiusure vere.
+- **Come funziona:** ogni pezzo è una griglia regolare con misure in metri, così cuciture, fori e punti si disegnano in millimetri. Lo stivale nasce dalle sezioni di piede e polpaccio; le pieghe vengono da cuoio più lungo dello spazio che ha, lasciato assestare una volta sola sopra la gamba. La cintura si scrive in coordinate proprie (lungo il giro, in altezza, in fuori). Il farsetto sotto la cintura prende i suoi stessi pesi e le sue stesse forme correttive. I pendenti seguono il panno che hanno dietro; la borsa è rigida e si apre in fuori quando la coscia sale. La pelle sotto il bracciale rientra di 4,8 mm.
+- **Colore:** mediana in Godot contro tavola indossata, differenza ΔE00: risvolto 1,9, gambale 0,6, borsa 2,0, bracciale 2,8, cintura 4,8 (più chiara).
+- **Limiti:** il contatto fra pelle, panno e cuoio è stata controllato solo a occhio nelle pose di prova, non misurato. Nella piega dell'anca molto chiusa la borsa entra in parte nella coscia. Il farsetto approvato è più lungo di circa 5 cm che nella tavola, quindi sotto la cintura se ne vede di più. La suola porta il terreno 10 mm sotto il piede nudo. Nessuna versione per la distanza.
+- **Provato e scartato:** pendenti rigidi su un cardine (E-270101-pendenti-cintura-wren-rigidi-coscia).
+
 ### Camicia e calzoni da stoffa simulata
 - **Che cosa fa:** Veste il corpo nuovo con camicia, calzoni e farsetto separati che cadono con pieghe proprie e seguono ogni posa senza far uscire la pelle.
 - **Stato:** in prova. I tre capi sono approvati da Valerio (D-127); non sono ancora nel gioco.
