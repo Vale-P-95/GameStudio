@@ -1,5 +1,7 @@
 # Plugin e skill di terze parti per Claude Code
 
+> Dal 1/1/2027 molte skill elencate qui sono state tolte: l'elenco e come riprenderle in [SKILLS.md](../SKILLS.md). Questa pagina resta come registro di fonti e licenze.
+
 Strumenti gratuiti aggiunti al progetto il 20/12/2026. Nessuno richiede software a pagamento;
 alcuni possono usare API esterne a pagamento **solo se** imposti le relative chiavi.
 
