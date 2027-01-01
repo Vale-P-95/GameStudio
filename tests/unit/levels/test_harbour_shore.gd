@@ -121,6 +121,10 @@ func test_the_light_shadows_of_the_low_plants_can_be_made_whole_again() -> void:
 	assert_int(_casting(plants)).is_greater(light)
 	plants.lightened = true
 	assert_int(_casting(plants)).is_equal(light)
+	plants.middle_lightened = false
+	assert_int(_casting(plants)).is_greater(light)
+	plants.middle_lightened = true
+	assert_int(_casting(plants)).is_equal(light)
 
 
 ## The plants that both show and throw their own shadow.

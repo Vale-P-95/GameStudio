@@ -3,7 +3,8 @@
 ##
 ## Usage: godot --path . --rendering-method forward_plus --fixed-fps 30 \
 ##   res://tools/godot/harbour_tree_compare.tscn -- <folder> <kind,kind> <metres> <mode> <level>
-## The kinds are those of the libraries (pino_a, leccio) or "vuoto" for the empty field; the mode is
+## The kinds are those of the libraries (pino_a, leccio) or "vuoto" for the empty field; with
+## "+netto" the needles of a pine are cut sharp, as the leaves of the other trees are. The mode is
 ## nativo, fsr (FSR 2 at 67%) or rif (twice the size: the still picture to hold the others against).
 extends Node
 
@@ -13,6 +14,9 @@ const LIBRARIES: Array[String] = [
 	"res://assets/art/environments/narrows_riva/piante_rupe.glb",
 ]
 const EMPTY := "vuoto"
+const SHARP := "+netto"
+const SOFT_NEEDLES := "foglie_alte"
+const SHARP_SHADER := "res://assets/art/environments/narrows_riva/foglie_porto.gdshader"
 const SIZE := Vector2i(960, 720)
 const WARM_UP := 8
 const FRAMES := 24
@@ -78,6 +82,12 @@ func _read_libraries() -> void:
 func _walk_by(kind: String, metres: float, mode: String, level: int, folder: String) -> void:
 	var tree := MeshInstance3D.new()
 	var tall := 8.0
+	var needles := load(MATERIALS % SOFT_NEEDLES) as ShaderMaterial
+	var soft := needles.shader
+	var title := kind
+	if kind.ends_with(SHARP):
+		needles.shader = load(SHARP_SHADER)
+		kind = kind.trim_suffix(SHARP)
 	if kind != EMPTY:
 		tree.mesh = _meshes["%s_l%d" % [kind, level]]
 		tall = tree.mesh.get_aabb().end.y
@@ -101,7 +111,7 @@ func _walk_by(kind: String, metres: float, mode: String, level: int, folder: Str
 		await RenderingServer.frame_post_draw
 		if i >= WARM_UP:
 			times.append(RenderingServer.viewport_get_measured_render_time_gpu(port))
-			var path := "%s/%s_%d_%s_%02d.webp" % [folder, kind, int(metres), mode, i - WARM_UP]
+			var path := "%s/%s_%d_%s_%02d.webp" % [folder, title, int(metres), mode, i - WARM_UP]
 			get_viewport().get_texture().get_image().save_webp(path)
 	times.sort()
 	var triangles := RenderingServer.viewport_get_render_info(
@@ -114,7 +124,8 @@ func _walk_by(kind: String, metres: float, mode: String, level: int, folder: Str
 	print(
 		(
 			"%s %d m %s l%d: %d triangoli, %.1f ms"
-			% [kind, int(metres), mode, level, triangles, middle]
+			% [title, int(metres), mode, level, triangles, middle]
 		)
 	)
+	needles.shader = soft
 	tree.queue_free()
