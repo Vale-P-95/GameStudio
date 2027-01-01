@@ -70,6 +70,7 @@ const REEF_WAYS: Dictionary[String, Array] = {
 	"field": [Vector2(-32.0, 4.0), Vector2(-46.0, -6.5)],
 	"bow": [Vector2(-32.0, 4.0), Vector2(-30.0, 0.0)],
 	"stern": [Vector2(-46.0, -6.5), Vector2(-51.0, -36.0)],
+	"descent": [Vector2(-48.6, -42.7), Vector2(-49.0, -38.0)],
 }
 ## The highest ledge she walks up without climbing (m): step_height of the player.
 const STEP := 0.35

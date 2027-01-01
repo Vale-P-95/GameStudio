@@ -175,7 +175,7 @@ def banco(passo=0.07, quanti=165000):
     n, m = X.shape
     i, j = (k.ravel() for k in np.meshgrid(np.arange(n - 1), np.arange(m - 1), indexing="ij"))
     f = np.stack([i * m + j, (i + 1) * m + j, (i + 1) * m + j + 1, i * m + j + 1], 1)
-    f = f[(h[f].max(1) > -2.6) & ~((y[f].min(1) > 41.4) & (x[f].min(1) > -52.2))]
+    f = f[(h[f].max(1) > -2.6) & ~((y[f].min(1) > 41.4) & (x[f].min(1) > -47.9))]
     usati, g = np.unique(f, return_inverse=True)
     me = bpy.data.meshes.new("banco")
     me.vertices.add(len(usati))

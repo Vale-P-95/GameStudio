@@ -66,6 +66,12 @@ MATERIALI = {
     "fango": ("fango", "secca e piede dei pali", dict(mescola=True, bagnato=0.45, colature=0.0, sole=0.0)),
     "bronzo_verde": ("ferro_forgiato", "pulegge, serratura, campana", dict(metallo=0.9, tinta=(0.98, 0.88, 0.70), vernice=VERDERAME, vernice_resta=0.66, vernice_ruvida=0.9, colature=0.2, sole=0.0)),
     "piombo": ("ferro_forgiato", "toppe dello scafo", dict(tinta=(1.12, 1.16, 1.20), vernice=(0.375, 0.395, 0.415), vernice_resta=1.6, vernice_ruvida=0.55, colature=0.25, sole=0.1)),
+    "stiva_calce": ("assi_mare", "nave nera: fodera della stiva passata a calce", dict(tinta=(1.06, 0.90, 0.74), vernice=(0.80, 0.77, 0.70), vernice_resta=0.74, vernice_legno=1.0, vernice_ruvida=0.95, colature=0.45, macchie=0.55, sole=0.0)),
+    "pannello_avorio": ("assi_mare", "nave nera: pannelli alti della cabina, vernice avorio", dict(tinta=(1.06, 0.84, 0.62), vernice=(0.72, 0.65, 0.50), vernice_resta=0.80, vernice_legno=1.0, vernice_ruvida=0.70, colature=0.40, macchie=0.5, sole=0.0)),
+    "rovere_cabina": ("assi_calpestate", "nave nera: telai, mobili e cuccetta della cabina", dict(tinta=(0.92, 0.80, 0.65), ruvido=0.80, colature=0.1, macchie=0.3, sole=0.0)),
+    "macina": ("granito", "nave nera: macine da mulino", dict(tinta=(1.26, 1.19, 1.06), licheni=0.10, colature=0.15, macchie=0.45, sole=0.0)),
+    "mattone": ("granito", "nave nera: focolare di bordo", dict(tinta=(1.16, 0.96, 0.84), colature=0.1, macchie=0.7, sole=0.0)),
+    "vimini_nassa": ("canapa_grossa", "nave nera: nasse e ceste di vimini", dict(tinta=(1.08, 1.02, 0.84), colature=0.0, macchie=0.4, sole=0.0)),
 }
 
 

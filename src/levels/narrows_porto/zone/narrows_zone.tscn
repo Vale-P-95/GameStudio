@@ -43,6 +43,7 @@
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/pineta_alberi.tres" id="40_pines"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/anelli.glb" id="45_rings"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/relitto.glb" id="50_wreck"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/relitto_dentro.glb" id="51_inside"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/ponte.glb" id="46_bridge"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/veleria.glb" id="47_loft"]
 [ext_resource type="PackedScene" path="res://src/levels/narrows_porto/zone/locanda_fuori.tscn" id="49_inn"]
@@ -631,9 +632,50 @@ script = ExtResource("4_corner")
 model = ExtResource("52_landing")
 replaces = PackedStringArray("pontile della secca", "palo della fune")
 far_from = Dictionary[String, float]({
-"Assito": 17.0,
-"PaloPonente": 15.0,
-"PaloSpiaggia": 15.0,
+"Assito": 16.0,
+"PaloPonente": 17.0,
+"PaloSpiaggia": 16.0,
 "Reggenti": 17.0
 })
 far_shadows = true
+
+[node name="RelittoDentro" type="Node3D" parent="." node_paths=PackedStringArray("sun")]
+script = ExtResource("4_corner")
+model = ExtResource("51_inside")
+replaces = PackedStringArray("macina", "nassa", "cassa del capitano", "cuccetta", "focolare", "zavorra", "botti della nave", "botte dei pescatori", "paratia a listelli", "puntale", "banco delle nasse", "sacchi di sale", "tavolo del capitano", "credenza", "pagliericcio", "scala della stiva")
+far_from = Dictionary[String, float]({
+"Armadio": 15.0,
+"Attrezzi": 21.0,
+"Banco": 15.0,
+"Botti": 20.0,
+"Braccioli": 21.0,
+"CalceLevante": 22.0,
+"CalcePonente": 23.0,
+"CalceSpecchio": 18.0,
+"Cassa": 15.0,
+"Cuccetta": 15.0,
+"Focolare": 16.0,
+"GrataAperta": 16.0,
+"GrataChiusa": 16.0,
+"LanternaCabina": 15.0,
+"LanternaStiva": 15.0,
+"MacinaFuori": 15.0,
+"Macine": 18.0,
+"Nasse": 16.0,
+"Pagliericcio": 16.0,
+"Pannelli": 18.0,
+"Panni": 16.0,
+"Paratia": 17.0,
+"Puntali": 18.0,
+"Tavolo": 15.0,
+"TelaScacchi": 17.0,
+"Zavorra": 21.0
+})
+far_shadows = true
+sun = NodePath("../Sun")
+bounces = PackedVector3Array(-46.20, 7.24, -26.06, -43.62, 6.92, -26.52, -45.02, 7.67, -29.44, -42.44, 2.25, -15.55, -42.88, 2.38, -20.17, -44.56, 2.25, -28.26)
+bounce_color = Color(1, 0.94, 0.84, 1)
+bounce_energy = 0.5
+bounce_range = 5.0
+flames = PackedVector3Array(-43.39, 4.30, -26.30, -45.78, 8.16, -29.06)
+flame_range = 6.0
