@@ -52,6 +52,8 @@
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/pontile.glb" id="46_jetty"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/cancello.glb" id="47_gate"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/panca.glb" id="48_bench"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/secca_terra.glb" id="51_reef"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/secca.glb" id="52_landing"]
 
 [node name="NarrowsZone" instance=ExtResource("1_harbour")]
 script = ExtResource("2_zone")
@@ -614,5 +616,24 @@ far_from = Dictionary[String, float]({
 "VelaLevante": 16.0,
 "VelaPonente": 16.0,
 "Vetrate": 18.0
+})
+far_shadows = true
+
+[node name="SeccaTerra" type="Node3D" parent="."]
+script = ExtResource("13_shore")
+model = ExtResource("51_reef")
+replaces = PackedStringArray("scoglio", "scoglio di salita", "scoglio fra i tronconi")
+gives_ground_to = PackedStringArray("Secca")
+grounds = PackedStringArray("secca_banco_0", "secca_banco_1", "secca_banco_10", "secca_banco_11", "secca_banco_12", "secca_banco_13", "secca_banco_14", "secca_banco_15", "secca_banco_16", "secca_banco_17", "secca_banco_18", "secca_banco_19", "secca_banco_2", "secca_banco_3", "secca_banco_4", "secca_banco_5", "secca_banco_6", "secca_banco_7", "secca_banco_8", "secca_banco_9")
+
+[node name="Secca" type="Node3D" parent="."]
+script = ExtResource("4_corner")
+model = ExtResource("52_landing")
+replaces = PackedStringArray("pontile della secca", "palo della fune")
+far_from = Dictionary[String, float]({
+"Assito": 17.0,
+"PaloPonente": 15.0,
+"PaloSpiaggia": 15.0,
+"Reggenti": 17.0
 })
 far_shadows = true
