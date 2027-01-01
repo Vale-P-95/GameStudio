@@ -433,6 +433,20 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Normali delle forme correttive:** si calcolano nella posa finita e si riportano indietro attraverso le ossa. Calcolate a riposo lasciavano segni scuri dove le ossa si mescolano molto.
 - **Limiti:** sulla nuca, sotto i capelli, da molto vicino resta una lieve differenza di tono; di schiena la vista approvata è più arancione del modello. Mancano le versioni per la distanza.
 
+### Giacca di cuoio sopra il farsetto
+
+- **Che cosa fa:** veste il corpo nuovo con la giacca di cuoio aperta, maniche arrotolate e fodera di lino, che segue il busto anche a braccia aperte.
+- **Stato:** in prova. Approvata da Valerio (D-128); non è ancora nel gioco.
+- **Dove sta:** [script](../../tools/blender/wren/vestiti/README.md), capo `giacca`.
+- **Costo:** 14.992 triangoli e 38 forme correttive; con gli altri tre capi circa 61 mila sugli 84 mila previsti. Maniche e busto della camicia e il dietro del farsetto si spengono sotto la giacca. Millisecondi e memoria sul PC non misurati.
+- **Fonte:** nostra.
+- **Immagine:** [riferimento, prima e dopo](../../production/qa/evidence/wren-vestiti/9-giacca-in-piedi.jpg), [da vicino](../../production/qa/evidence/wren-vestiti/10-giacca-da-vicino.jpg), [dodici pose](../../production/qa/evidence/wren-vestiti/11-giacca-movimenti.jpg), [ascella prima e dopo](../../production/qa/evidence/wren-vestiti/12-giacca-ascella.jpg)
+- **Problema:** il cuoio è liscio e lucido: ogni gradino o normale sbagliata si vede molto più che su lana e lino.
+- **Come funziona:** come [camicia e calzoni](#camicia-e-calzoni-da-stoffa-simulata), ma poggia sul farsetto già caduto, 7 mm sopra, posa per posa. Il busto tiene la forma del taglio, le maniche hanno fino al 17% di cuoio in più e fanno pieghe ad anello. È costruita come una giacca vera: sprone, cucitura centrale tenuta da 21 punti di laccio, maniche in due pezzi, bordo ribattuto, risvolto di lino. Il risvolto è rigido e segue solo l'avambraccio. La giacca usa le normali vere di ogni posa, riportate a riposo (`normali_vere` in `04_cuci.py`). Nel cavo dell'ascella la stoffa resta a 4-6 mm dalla pelle (`cavo` in `base.py`): così la manica si stacca a 1,29 m, vicino all'ascella vera (1,31). Il bordo davanti si liscia nella posa finita, non nella sola forma.
+- **Misurato:** in cloud, nelle pose di prova: pelle che esce 0% ovunque, tranne gomito a 130° (0,07%) e braccia incrociate (0,11%), nelle pieghe. Farsetto che buca: al massimo 0,05%. Colore in Godot contro tavola: schiena 113, 80, 56 contro 111, 81, 56; petto 147, 106, 75 contro 120, 88, 61 (punto in piena luce, più chiaro).
+- **Limiti:** cuoio un po' a macchie e pieghe delle maniche più morbide della tavola, da riguardare nella rifinitura del vestito completo; cucitura sotto l'ascella irregolare da vicinissimo a braccia alzate; nessuna versione per la distanza.
+- **Provato e scartato:** distendere le forme sopra la spalla per togliere le macchie scure: facce rovesciate da 8 a 47, la causa erano le normali (E-387).
+
 ### Camicia e calzoni da stoffa simulata
 - **Che cosa fa:** Veste il corpo nuovo con camicia, calzoni e farsetto separati che cadono con pieghe proprie e seguono ogni posa senza far uscire la pelle.
 - **Stato:** in prova. I tre capi sono approvati da Valerio (D-127); non sono ancora nel gioco.
