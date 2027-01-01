@@ -32,9 +32,7 @@ func _ready() -> void:
 	_find_pictures("res://", pictures)
 	pictures.sort()
 	var file := FileAccess.open(args[1], FileAccess.WRITE)
-	file.store_string(
-		JSON.stringify({"textures": pictures, "meshes": _meshes_by_file(lens)}, "\t")
-	)
+	file.store_string(JSON.stringify({"textures": pictures, "meshes": _meshes_by_file(lens)}, "\t"))
 	file.close()
 	print("scene_memory: %d pictures, %d meshes" % [pictures.size(), lens.meshes.size()])
 	get_tree().quit()
