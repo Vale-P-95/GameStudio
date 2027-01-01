@@ -9,6 +9,10 @@ extends Resource
 ## Slow walk, toggled with the walk key (C).
 @export var stroll_speed: float = 1.8
 @export var sprint_speed: float = 6.0
+## Pace while keeping low (crouch key), m/s.
+@export var crouch_speed: float = 0.84
+## Body height while keeping low; 0 for a body that has no such move.
+@export var crouch_height: float = 0.0
 @export var acceleration: float = 30.0
 @export var air_control: float = 0.35
 @export var turn_speed: float = 12.0
