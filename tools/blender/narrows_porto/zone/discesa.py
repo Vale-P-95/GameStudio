@@ -29,6 +29,7 @@ import rupe_strati as st  # noqa: E402
 import vedetta  # noqa: E402
 from corderia import CENERE, corda, costruisci, giri  # noqa: E402
 from gru_ruota import FERRO  # noqa: E402
+from innesta import fetta, leggi  # noqa: E402
 from orti import sasso  # noqa: E402
 from rupe_strati import frattale, rumore, sfuma  # noqa: E402
 
@@ -38,6 +39,8 @@ SECCA, BASSO, ALTO, CIMA = 0.5, 8.0, 15.5, 23.0
 ALZATA = 7.5 / GRADINI
 PENDIO = ALZATA / PEDATA
 FONDO = -6.0
+MODELLI = [QUI.parents[3] / f"assets/art/environments/narrows_porto/{n}.glb" for n in ("discesa", "discesa_terra", "vedetta_terra")]
+_SODO = None
 RUPE_IN_CIMA = 22.4
 # nome: bordo sud, bordo nord, quota ai piedi, verso della salita (1 = a levante)
 RAMPE = {"alta": (47.3, 49.7, ALTO, 1), "media": (44.4, 46.8, BASSO, -1), "bassa": (41.5, 43.9, SECCA, 1)}
@@ -218,6 +221,46 @@ def ripiano_levante(c):
     beccuccio(c, (LEVANTE[1], 44.3, BASSO - 0.10), 1)
 
 
+def roccia_finita():
+    """Gradini e rupe come stanno nel modello del gioco: e' li' che i ferri devono entrare."""
+    global _SODO
+    if _SODO is None:
+        v, f = [], []
+        for file in MODELLI:
+            g, corpo = leggi(file)
+            for nodo in g["nodes"]:
+                if "mesh" not in nodo or nodo["name"].startswith(("Lontano", "Fune")):
+                    continue
+                for p in g["meshes"][nodo["mesh"]]["primitives"]:
+                    q, k = (np.frombuffer(fetta(g, corpo, i)[0], t) for i, t in ((p["attributes"]["POSITION"], "<f4"), (p["indices"], "<u4" if g["accessors"][p["indices"]]["componentType"] == 5125 else "<u2")))
+                    q = q.reshape(-1, 3)
+                    f.append(k.reshape(-1, 3).astype(int) + sum(map(len, v)))
+                    v.append(np.stack([q[:, 0], -q[:, 2], q[:, 1]], 1))
+        _SODO = BVHTree.FromPolygons(np.concatenate(v).tolist(), np.concatenate(f).tolist())
+    return _SODO
+
+
+def ferro_della_fune(c, anello, colore):
+    """Chi regge l'anello. Con la parete a portata, un arpione che ci entra di 12 cm, con la malta attorno; dove la roccia e' piu'
+    bassa o piu' indietro, un piantone di ferro quadro impiombato nel gradino, con l'occhio in cima."""
+    x, y, z = anello
+    lati = 4 if orti.LONTANO else 7
+    _, _, _, quanto = roccia_finita().ray_cast(Vector((x, y, z + 0.045)), Vector((0, 1, 0)), 0.42)
+    if quanto is not None:
+        fondo = y + quanto
+        pv.filo(c, [(x, fondo + 0.12, z + 0.045), (x, fondo - 0.02, z + 0.045), (x, y - 0.012, z + 0.050)], 0.013, "ferro", colore, lati)
+        if not orti.LONTANO:
+            sasso(c, (x, fondo + 0.012, z + 0.045), (0.085, 0.05, 0.075), c.a_caso(0, 0.6), 0, "arenaria", 1.02, 0.45)
+        return
+    py = y + 0.075
+    terra = roccia_finita().ray_cast(Vector((x, py, z + 0.3)), Vector((0, 0, -1)), 3.0)[0]
+    assert terra is not None, f"sotto l'anello {x:.2f} non c'e' niente"
+    blocco = (x - 0.014, py - 0.014, terra.z - 0.12), (0.028, 0.028, z + 0.055 - terra.z + 0.12)
+    pv.blocco(c, "ferro", blocco[1], lambda p: p + np.array(blocco[0]), 0.004, 0.5, 0.0, 0.001, np.asarray(colore) * 1.1)
+    pv.filo(c, [(x, py, z + 0.045), (x, y + 0.03, z + 0.048), (x, y - 0.012, z + 0.050)], 0.012, "ferro", colore, lati)
+    sasso(c, (x, py, terra.z + 0.004), (0.11, 0.10, 0.034), c.a_caso(0, 0.6), 0, "scisto", 0.55, 0.5)  # il piombo colato nel foro
+
+
 def fune(c, rampa, quanti, fino, salta=()):
     """Anelli di ferro murati nella roccia, uno ogni due metri scarsi; la fune ci passa dentro e fa pancia. `fino`: l'ultimo che la porta."""
     y0, y1, base, verso = RAMPE[rampa]
@@ -230,7 +273,7 @@ def fune(c, rampa, quanti, fino, salta=()):
         if i in salta:
             continue
         ruggine = FERRO * (1, 0.72, 0.52) * 1.5 if rampa == "bassa" else FERRO
-        pv.filo(c, [(x, y1 + 0.70, z + 0.045), (x, y1 - 0.02, z + 0.045), (x, y - 0.012, z + 0.050)], 0.013, "ferro", ruggine, 4 if orti.LONTANO else 7)
+        ferro_della_fune(c, (x, y, z), ruggine)
         a = np.linspace(0, 2 * math.pi, 9 if orti.LONTANO else 22)
         pende = 0.0 if i <= fino else 0.022
         pv.filo(c, np.stack([np.full(len(a), x), y + np.sin(a) * 0.040, z - pende + np.cos(a) * 0.046], 1), 0.0075, "ferro", ruggine, 4 if orti.LONTANO else 6)
