@@ -46,6 +46,16 @@ const FILLS: Dictionary[String, Vector3] = {
 const TURNS := 16
 ## The radius of the hole in the roof of the tower (m): FORO in torre.py.
 const HOLE := 0.72
+## From where Valerio saw the sea or the sky through the ground (eye, where the gap was).
+const GAPS: Dictionary[String, Array] = {
+	"meadow behind the inn": [Vector3(26.2, 26.0, -57.0), Vector3(28.0, 23.0, -62.0)],
+	"end of the lane of the inn": [Vector3(26.7, 24.7, -64.8), Vector3(28.6, 24.0, -69.0)],
+	"west wall of the gardens": [Vector3(32.5, 20.9, -28.0), Vector3(30.5, 18.97, -24.0)],
+	"sea wall of the gardens": [Vector3(34.0, 20.9, -24.0), Vector3(34.0, 18.97, -19.2)],
+	"edge of the gardens over the stairs": [Vector3(28.2, 19.0, -40.5), Vector3(30.7, 18.9, -38.5)],
+	"beside the landing of the slide": [Vector3(40.5, 6.5, -6.0), Vector3(43.5, 3.3, -6.0)],
+	"foot of the cliff in the sea": [Vector3(82.0, -2.4, -4.0), Vector3(82.0, -2.8, -12.0)],
+}
 
 var _level: NarrowsZone
 
@@ -248,3 +258,28 @@ func test_open_leaves_and_tall_gorse_stop_her_body() -> void:
 			. override_failure_message("%s non ferma" % shape.get_path())
 			. is_not_empty()
 		)
+
+
+## The sheets of the ground meet: what closes each gap is there, and faces who looks.
+func test_no_gap_in_the_ground_shows_the_sea() -> void:
+	var drawn := _faces_of(_level.get_node(^"Raccordi"))
+	for title in GAPS:
+		var eye: Vector3 = GAPS[title][0]
+		var way := eye.direction_to(GAPS[title][1])
+		var hit := drawn.intersect_ray(eye, way)
+		assert_bool(hit.is_empty()).override_failure_message("aperto: " + title).is_false()
+		if not hit.is_empty():
+			var facing: Vector3 = hit["normal"]
+			assert_float(facing.dot(way)).override_failure_message("di spalle: " + title).is_less(
+				0.0
+			)
+
+
+## The triangles of the meshes of `shore`, to ask them with rays.
+func _faces_of(shore: Node3D) -> TriangleMesh:
+	var faces: PackedVector3Array = []
+	for view: MeshInstance3D in shore.find_children("*", "MeshInstance3D", true, false):
+		faces.append_array(view.global_transform * view.mesh.get_faces())
+	var all := TriangleMesh.new()
+	all.create_from_faces(faces)
+	return all

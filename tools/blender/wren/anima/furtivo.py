@@ -3,8 +3,8 @@
     python3 furtivo.py presa.npz rig.blend uscita.blend
 
 Il ciclo va da un appoggio destro al successivo. Dalla presa vengono tempi, pose, braccia e busto. Si correggono a mano:
-la deriva in altezza e in profondita' di GEM-X, il ritmo (i due passi durano uguale), l'appoggio (prima la punta, poi
-scende il tallone) e la quota, cosi' la testa resta sotto i ripari. Coordinate di Blender: avanti -Y, sinistra +X.
+la deriva in altezza e in profondita' di GEM-X, il ritmo (i due passi durano uguale), l'appoggio (neutro: arriva tutta la
+pianta, appena prima il tallone, e resta a terra finche' la caviglia lo permette) e la quota, cosi' la testa resta sotto i ripari. Coordinate di Blender: avanti -Y, sinistra +X.
 """
 
 import math
@@ -27,8 +27,8 @@ import tocca_corpo  # noqa: E402
 APPOGGI = (36.0, 62.0, 83.3)  # fotogrammi del video: destro, sinistro, destro
 DURATA = 118  # fotogrammi a 60 al secondo: 1,97 s, come nel video
 PASSO = 1.65  # metri di un ciclo, due passi
-# contatto della punta, tallone giu', tallone che si alza, stacco: frazioni del ciclo dal proprio appoggio
-FASI = (0.0, 0.10, 0.27, 0.635)
+# contatto, pianta tutta giu', tallone che si alza, stacco: frazioni del ciclo dal proprio appoggio
+FASI = (0.0, 0.07, 0.31, 0.585)
 REGOLE = C.REGOLE | {
     "falcata": 1.0,
     "quota": -0.30,  # bacino sotto quello in piedi
@@ -49,7 +49,6 @@ REGOLE = C.REGOLE | {
     "larghezza_passo": 0.088,
     "ginocchio_fuori": 0.2,
     "luce_punta": 0.03,
-    "punta_prima": -13.0,  # gradi del piede al contatto: punta in giu'
     "piega_punta": 44.0,
     "raccordo": 16,
     "stacco": -74.0,
@@ -59,6 +58,8 @@ REGOLE = C.REGOLE | {
     "lembi": 1.0,
 }
 ALZATA = 0.6  # quanto resta dell'altezza del piede in volo
+ARRIVO = 5.0  # gradi del piede al contatto: punta appena su
+SPINTA = 0.7  # quanto resta dell'alzata del tallone dell'attore, in spinta e in volo
 PUNTA_SU = 7.0  # gradi: l'attore passa con la punta alta 40, Wren la tiene quasi parallela al terreno
 OLTRE = 0.01  # metri oltre il punto d'appoggio a cui il piede puo' arrivare in volo
 ONDEGGIA = 0.025  # metri: il peso va sopra il piede d'appoggio (dal video di fronte)
@@ -118,11 +119,12 @@ def ciclo(percorso, gamba):
         zero = float(np.median([b[k % c["n"]] for k in range(giu + 4, su - 2)]))
         alto = np.maximum(b - zero, 0)
         b -= alto - PUNTA_SU * np.tanh(alto / PUNTA_SU)
-        for k in range(tocca - 16, giu + 1):  # la punta scende prima del contatto
+        b += (1 - SPINTA) * np.maximum(zero - b, 0)
+        for k in range(tocca - 16, giu + 1):  # il piede si mette quasi pari prima del contatto
             w = C.liscio((k - tocca + 16) / 13)
-            b[k % c["n"]] = b[k % c["n"]] * (1 - w) + (zero + REGOLE["punta_prima"]) * w
+            b[k % c["n"]] = b[k % c["n"]] * (1 - w) + (zero + ARRIVO) * w
         c["fasi"][q] = (zero, tocca, giu, su, via)
-        # volo: l'attore calcia avanti per cercare il tallone; di punta il piede resta basso e scende dove appoggia
+        # volo: l'attore calcia avanti per cercare il tallone; qui il piede resta basso e scende dove appoggia
         cav, n = c["caviglia" + q], c["n"]
         basso, arrivo = cav[:, 2].min(), cav[tocca % n, 1] - OLTRE
         cav[:, 2] = basso + (cav[:, 2] - basso) * ALZATA

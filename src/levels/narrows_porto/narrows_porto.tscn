@@ -35,6 +35,8 @@
 [ext_resource type="PackedScene" path="res://src/levels/narrows_porto/riva/harbour_shore.tscn" id="20_shore"]
 [ext_resource type="Script" path="res://src/levels/narrows_porto/harbour_rain.gd" id="20_rain"]
 [ext_resource type="Script" path="res://src/levels/narrows_porto/harbour_weather.gd" id="21_weather"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/riva/tide_corner.gd" id="90_falls"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_riva/acqua_cadente.glb" id="91_falls"]
 
 [sub_resource type="Environment" id="Env_noon"]
 background_mode = 2
@@ -275,3 +277,9 @@ offset_top = 66.0
 offset_right = 1100.0
 offset_bottom = 150.0
 label_settings = SubResource("Label_words")
+
+[node name="FallingWater" type="Node3D" parent="."]
+script = ExtResource("90_falls")
+model = ExtResource("91_falls")
+leaves = PackedStringArray("getto_gronda", "spruzzi_gronda", "cerchi_gronda", "velo_tacca")
+
