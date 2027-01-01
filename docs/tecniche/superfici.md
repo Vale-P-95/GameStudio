@@ -211,6 +211,27 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** Scansioni libere CC0 di Poly Haven rielaborate in `materiali_veri.py`: intonaco a scaglie con rumore e celle, ardesia con licheni, pietra neutralizzata.
 - **Esito:** Più vicine alle tavole delle superfici dipinte di `library3d`; 4K compresse BC7, 167 MB per quattro materiali condivisi da tutto il porto.
 
+### Molti materiali da poche immagini, invecchiati dal posto
+- **Che cosa fa:** dà al porto 29 superfici diverse e mai uguali fra loro con 15 coppie di immagini.
+- **Stato:** in prova. Da montare nei modelli: i primi sono locanda, veleria, ponte e relitto.
+- **Dove sta:** `assets/art/environments/narrows_porto/superficie_porto.gdshader`, [indice](../../assets/art/environments/narrows_porto/superfici/README.md), script in `tools/blender/narrows_porto/superfici/`, maschere in `tools/art/material_maker/harbour_masks.py`.
+- **Costo:** 127 MB di memoria video con tutto caricato (calcolato, BC7 con mipmap); 8-11 MB un'immagine nuova da 2K, niente una variante. Millisecondi sul PC **non misurati**.
+- **Fonte:** adattata.
+- **Come funziona:** colore e altezza in un'immagine, normale, ruvidità e occlusione nell'altra (due letture invece di tre). Maschere comuni, lette dal posto nel mondo, mettono licheni, muschio, colature, vernice caduta, riga della marea e balani; una lettura sette volte più larga decide le zone, così il disegno non torna. Entro 11 m una trama fitta aggiunge fibre e grana. I balani e la gomena sono modellati in Blender e cotti; gli altri partono da scansioni CC0 con tavolozza, spacchi e rilievo nostri.
+- **Come si usa:** il nome della superficie in Blender è il nome del materiale; lati in `LATI` di `pezzi_veri.py`. Una variante è una voce in `materiali.py`. L'alfa dei vertici a 0 bagna il pezzo.
+- **Misurato:** [foto vera, Godot da vicino e da lontano](../../production/qa/evidence/narrows-porto/materiali-nuovi-2027-01-01.jpg), in una scena di prova con la luce di mezzogiorno del porto, non nel livello.
+- **Limiti:** costa più letture per pixel di un materiale semplice: sugli oggetti piccoli e lontani conviene spegnere ciò che non serve (licheni, muschio e denti a 0 non si leggono). La marea vale per il livello 0,92 m: chi è più in alto o in basso cambia `marea`. Nelle tinte sopra 1 il colore sale molto più in fretta (sono valori sRGB).
+
+### Mappe del porto a 2K dove il 4K non aggiunge niente
+- **Che cosa fa:** libera memoria video dai materiali di oggi senza togliere dettaglio.
+- **Stato:** solo studiata. Proposta a Valerio, non applicata.
+- **Dove sta:** `process/size_limit=2048` nei `.import` delle immagini elencate sotto; nessun file grafico cambia.
+- **Costo:** circa 190 MB in meno (calcolato); sul PC **non misurato**.
+- **Fonte:** inventata.
+- **Come funziona:** ogni mappa è stata ridotta a metà e riportata a 4K; dove la differenza è minima (oltre 37 dB) il 4K tiene solo rumore.
+- **Misurato:** `orm` di arenaria 43,7 dB, pietra_licheni 41,9, scisto 43,1, quercia_argento 40,6, terra_orto 38,5 (16 MB l'una); negli interni `orm` di intonaco_calce 37,3, legno_calpestato 39,8, legno_chiaro 38,7, muro_conci 47,1, pietra_scalpellata 44,5, rovere_scuro 39,2; `legno_chiaro_normali` 66,4.
+- **Limiti:** il guadagno vale solo per i materiali caricati insieme: dal porto si recuperano gli 80 MB degli esterni, gli altri quando una stanza è aperta. Prima di applicarla serve un confronto nel gioco, stessa inquadratura, da vicino.
+
 ### Lastre del selciato e assi del pontile da scansioni, a confronto con le foto
 - **Che cosa fa:** Dà al selciato del porto e al pontile una superficie propria, diversa da quella dei muri e delle travi.
 - **Stato:** nel porto di prova. Lastre e fughe sui modelli della banchina; il pontile è pronto ma non montato.

@@ -645,6 +645,10 @@ SPECS = {
 }
 
 
+# Masks have no relief: for them a flat normal map is right.
+FLAT_ALLOWED = {"porto_masks"}
+
+
 def graph(name):
     glsl, pre, depth, wear, seed, tile, size, mask = SPECS[name]
     g = Graph(name)
@@ -731,7 +735,7 @@ def main():
             if not os.path.exists(base + "_normal.png") or os.path.getmtime(base + "_normal.png") < t:
                 raise SystemExit(name + " failed:\n" + (log.stdout + log.stderr)[-3000:])
             flat = np.asarray(Image.open(base + "_normal.png").convert("RGB").resize((512, 512), 0), np.float32).std((0, 1))
-            if name == "porto_masks" or flat[:2].max() > 2.0:
+            if name in FLAT_ALLOWED or flat[:2].max() > 2.0:
                 break
         else:
             raise SystemExit(name + ": flat normal map after 3 exports")
