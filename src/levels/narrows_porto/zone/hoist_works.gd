@@ -17,10 +17,12 @@ const REPEAT := 0.12
 const SIDES := 9
 ## Pieces of a quarter of turn around a wheel.
 const PIECES := 8
-## How high over the way in the bar starts to rise, and where it is all up (m under the stop).
-const BAR_FROM := 1.1
-const BAR_TO := 0.12
-const BAR_UP := deg_to_rad(87.0)
+## The iron finger of the yoke that lifts each half of the bar: how far from its pin it stands, how
+## high over the platform, and from its middle to the middle of the bar when they touch (m).
+const BAR_ARM := 0.3
+const BAR_FINGER := 2.085
+const BAR_TOUCH := 0.0735
+const BAR_UP := deg_to_rad(78.9)
 ## The one link the model brings, and how much lighter or darker than it the links are by turns.
 const LINK := "Maglia"
 const LINK_SHADES: Array[float] = [1.0, 0.86, 1.1, 0.94, 1.04]
@@ -38,6 +40,8 @@ const NOTCH := AABB(Vector3(-0.58, 0.0, -1.5), Vector3(1.16, 1.95, 0.2))
 ## Where the great wheel stands along the axle, and how low the endless rope reaches (m).
 @export var pull_x := 4.955
 @export var loop_foot := 2.1
+## How much nearer to the rock it turns down there, behind the guide of the platform (m).
+@export var loop_back := 0.052
 ## From the platform to the middle of the first link, over its yoke, and from the ring of the stone
 ## to the middle of the last (m).
 @export var knot := 2.444
@@ -111,7 +115,12 @@ func weight_height(height: float) -> float:
 
 ## How far up the bar is, from 0 (across the way in) to 1, with the platform at `height`.
 func bar_lift(height: float) -> float:
-	return smoothstep(_carrier.far.y - BAR_FROM, _carrier.far.y - BAR_TO, height)
+	var pin := (_parts["SbarraOvest"][0] as Node3D).position
+	var over := height + BAR_FINGER - pin.y
+	if over <= -BAR_TOUCH:
+		return 0.0
+	var away := Vector2(BAR_ARM, over).length()
+	return minf((atan2(over, BAR_ARM) + asin(minf(BAR_TOUCH / away, 1.0))) / BAR_UP, 1.0)
 
 
 func _show_at(height: float) -> void:
@@ -235,7 +244,7 @@ func _lay_chain(height: float, ring: Vector3) -> void:
 
 func _draw_loop(run: float) -> void:
 	var middle := Vector3(pull_x, _axle.y, _axle.z)
-	var foot := Vector3(pull_x, loop_foot, _axle.z)
+	var foot := Vector3(pull_x - loop_back, loop_foot, _axle.z)
 	var way := PackedVector3Array()
 	_go_over(way, middle, pull_radius, 0.0, PI)
 	_go_over(way, foot, pull_radius, PI, TAU)
