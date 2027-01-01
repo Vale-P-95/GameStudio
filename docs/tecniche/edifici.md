@@ -296,3 +296,16 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** metodo nostro, sulle tecniche di `ortaggi.py` e sulla raccolta D-057; richiesta di Valerio del 29/12/2026.
 - **Immagine:** [le quattro piante nel gioco](../../production/qa/evidence/narrows-porto/piante-curative-2026-12-29.jpg)
 - **Errori da non rifare:** foglioline a maglia fitta nel cuscino (178 mila triangoli); Godot non usa da solo il colore per vertice su questi modelli, va acceso sul materiale; colori saturi e uniformi e foglie lisce sembrano plastica accanto ai cavoli; denti e onda forti sulle foglie larghe sembrano carta accartocciata; zolla chiara e liscia sembra un disco di carta.
+
+### Locanda da fuori: intonaco che cade sulla pietra, vite a foglie vere, tavole intagliate
+- **Che cosa fa:** L'esterno della locanda con frontone, camino, scuri, portale, pergola con la vite, due tavoli con le panche e due botti, al posto dei blocchi grigi.
+- **Stato:** nel porto di prova. Da approvare da Valerio; materiali provvisori, in attesa di quelli nuovi del porto.
+- **Dove sta:** [modello](../../tools/blender/narrows_porto/zone/locanda_fuori.py), [foglie](../../tools/blender/narrows_porto/zone/foglia_vite.py), [scena](../../src/levels/narrows_porto/zone/locanda_fuori.tscn); prova `test_the_benches_and_the_chimney_of_the_inn_stop_her`. Da rilanciare se cambia `pianta.py`.
+- **Come funziona:** Ogni misura viene dalla pianta grigia. `VESTE`, in cima allo script, dice quale materiale porta ogni parte: per cambiarlo basta quella riga, le UV restano in metri.
+- **Intonaco:** la parete è una maglia fitta che affonda dietro il pietrame dove la calce è caduta; il bordo della rottura è geometria, le pietre si costruiscono solo lì. Cade sotto i davanzali e al piede, dove ristagna l'acqua.
+- **Vite:** 4.300 foglie piegate lungo la nervatura, su tre ceppi attorcigliati ai pali; quattro foglie disegnate da script guardando foto vere (iNaturalist, CC0). Le muove il vento delle altre piante.
+- **Costo:** 504 mila triangoli da vicino in 18 pezzi, 55 mila da lontano; circa 20 MB di geometria e 2,7 MB di texture nuove in BC7, calcolati dalle dimensioni. Millisecondi e memoria sul PC non misurati.
+- **Fonte:** nostra; tavola 4 (metà destra) e tavola 2-3 del porto.
+- **Immagine:** [tavola, grigio e modello](../../production/qa/evidence/narrows-porto/locanda-fuori-2027-01-01.jpg)
+- **Diverso dalla tavola:** finestre, pergola lunga e stretta e terrazza a livello del prato sono quelle del grigio, perché lì passa la strada del ponte e dentro c'è la stanza vera. Camino e panche hanno un ingombro nuovo; la strada resta libera.
+- **Errori da non rifare:** un tappeto di lastre davanti alla porta, con i bordi dritti sul sentiero, sembra uno zerbino: basta la soglia consumata.

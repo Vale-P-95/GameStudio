@@ -332,7 +332,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 29 | 14 | 5 |
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
-| [Edifici e oggetti](#edifici-e-oggetti) | 23 | 5 | 18 |
+| [Edifici e oggetti](#edifici-e-oggetti) | 24 | 5 | 19 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
 | [Suono e musica](#suono-e-musica) | 10 | 3 | 3 |
 | [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 23 |  | 1 |
@@ -698,6 +698,7 @@ Schede complete: [tecniche/edifici.md](tecniche/edifici.md)
 | <a id="corno-dallarme-uno-squillo-di-sintesi-con-la-risposta-delle-scogliere"></a>[Corno d'allarme: uno squillo di sintesi con la risposta delle scogliere](tecniche/edifici.md#corno-dallarme-uno-squillo-di-sintesi-con-la-risposta-delle-scogliere) | nel porto di prova | Dal tetto della vedetta Wren suona il corno: uno squillo di tre secondi e quattro echi sempre più sordi. |
 | <a id="sacco-che-dondola-doppio-pendolo-smorzato-senza-corpo-solido"></a>[Sacco che dondola: doppio pendolo smorzato, senza corpo solido](tecniche/edifici.md#sacco-che-dondola-doppio-pendolo-smorzato-senza-corpo-solido) | nel porto di prova | I due sacchi della corderia si piegano al collo e oscillano quando Wren li colpisce o ci passa contro. |
 | <a id="piante-da-raccogliere-negli-orti"></a>[Piante da raccogliere negli orti](tecniche/edifici.md#piante-da-raccogliere-negli-orti) | nel porto di prova | quattro piante curative con sagoma e colore diversi, riconoscibili da lontano, da raccogliere o masticare per un effetto a tempo. |
+| <a id="locanda-da-fuori-intonaco-che-cade-sulla-pietra-vite-a-foglie-vere-tavole-intagliate"></a>[Locanda da fuori: intonaco che cade sulla pietra, vite a foglie vere, tavole intagliate](tecniche/edifici.md#locanda-da-fuori-intonaco-che-cade-sulla-pietra-vite-a-foglie-vere-tavole-intagliate) | nel porto di prova | L'esterno della locanda con frontone, camino, scuri, portale, pergola con la vite, due tavoli con le panche e due botti, al posto dei blocchi grigi. |
 
 ### Modelli, Blender e tavole
 
