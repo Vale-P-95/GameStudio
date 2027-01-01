@@ -17,7 +17,19 @@ Script: `relitto_nave.py` (scafo) e `relitto_poppa.py` (poppa e cio' che sporge)
 Cabina e stiva restano piu' alte del vero per la telecamera. **Ogni pezzo ha un motivo:** le cinte legano lo scafo; la mensola allarga le sartie e i suoi ferri scaricano sulla seconda cinta; l'albero pende verso il porto, quindi le sartie di ponente sono tese e quelle di levante pendono; gli sportelli danno aria e luce alla stiva; il timone e' girato verso il mare e libera la porta; le tavole dello specchio sono oblique come nelle poppe quadre; l'ariete dello stemma e' quello della polena. Niente cannoni, niente fasce dipinte.
 **Colori:** pece su fianchi e cinte, pece consumata con il rovere che affiora sui fianchi della cabina, spigoli delle cinte piu' chiari perche' si leggano in ombra, legno nudo negli intagli, ruggine solo sotto i ferri.
 **Foto di riferimento** (Flickr, CC BY 2.0): HMS Surprise, tiarescott e Port of San Diego; Mayflower II, Jeff Egnaczyk; USS Constitution, Abi Skipp; Vasa, Derek Morrison.
-**Mancano:** prua, ponte, argano, albero (seconda tappa); stiva e cabina (terza).
+**Seconda tappa: prua, ponte, argano, albero** (`relitto_prua.py`, `relitto_alberatura.py`; [prima e dopo](../../../production/qa/evidence/narrows-porto/nave-nera-prua-prima-dopo-2027-01-01.jpg), [misure](../../../production/qa/evidence/narrows-porto/nave-nera-prua-misure-2027-01-01.jpg)).
+
+| Misura | Modello | Navi vere |
+|---|---|---|
+| Albero, dalla chiglia alla rottura | circa 20 m, 62 cm in basso | regola: 2,5 volte la larghezza, 20,6 m; circa 57 cm (stima) |
+| Bompresso | circa 11,5 m, spezzato | regola: come l'albero di prua, 18 m intero |
+| Sperone oltre la ruota | 4,4 m | 4-6 m (stima dalle foto) |
+| Ancora | 2,7 m | 2,5-3,5 m (stima) |
+| Parapetto di prua | circa 0,9 m | circa 1 m (stima) |
+
+La regola e' quella riportata da [Jonas Moore](https://distantreader.org/stacks/earlyprint/txt/A50859.txt), che la da' come indicativa. **Perche' ogni pezzo e' li':** il bompresso e' legato allo sperone con la trinca; l'ancora di levante e' rimasta appesa alla gru, a ponente pende solo la gomena; il corrimano alto di ponente si e' rotto nell'urto; la coffa sta dove finiscono le sartie; la fune dell'argano va dritta al bozzello dell'albero, e quando la cima si alza il modello cambia con lei. L'argano resta orizzontale perche' la fune lo prende di fronte; quello della foto di HMS Victory e' verticale.
+**Foto di riferimento** (Flickr, CC BY 2.0): CaptMikey9, Roser Goula, Ian Dick, Forsaken Fotos, xiquinhosilva, Port of San Diego.
+**Mancano:** stiva e cabina (terza tappa), roccia della secca e pontiletto.
 
 ## La nave
 Nave da carico di 29 m, un albero di 19 m, cabina sotto il cassero. **Proposta, non ancora trama:** portava macine da mulino. Una mareggiata l'ha posata su due denti di roccia; il peso delle macine, al centro, l'ha spezzata a metà. La poppa è rimasta dritta, la prua è bassa. I pescatori hanno segato una porta nel fasciame, preso vele e cordame, e tengono in stiva le nasse. Stavano sollevando la cima dell'albero con l'argano di prua: la fune è ancora tesa.

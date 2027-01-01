@@ -28,6 +28,8 @@ si cambiano in un nuovo `.tres`, senza immagini nuove.
 | `fasciame_nero`, `cinta_nera` | nave nera: fasciame e cinte di pece | 1 e 1.2 | assi_mare e trave_vecchia, 2048 | 0 (già contate) |
 | `fasciame_consumato` | nave nera: fianchi della cabina, pece mangiata dal sole | 1 | assi_mare, 2048 | 0 (già contate) |
 | `legno_scolpito` | nave nera: cornici e stemma | 0.8 | come `legno_nave` | 0 (già contate) |
+| `albero_nave` | nave nera: albero, bompresso, pennone, aste | 1 | come `legno_nave` | 0 (già contate) |
+| `vela_ocra` | nave nera: vela strappata | 1.2 | tela_cerata | 0 (già contate) |
 | `vetro_nave` | nave nera: finestre e lanterna | - | nessuna | 0 |
 | `colatura` | ruggine e sale sotto i ferri, colore dai vertici | - | colatura_ca, 512 | 0.3 |
 | `fasciame_rosso` | relitto: scafo dipinto di rosso | 1 | assi_mare, 2048 | 0 (già contate) |
