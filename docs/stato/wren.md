@@ -37,6 +37,18 @@ Stato al 29/12/2026. Le PR in corso cambiano in fretta: prima di riprendere cont
   - **Le sei animazioni** (camminata, corsa a 6 m/s, salto, capriola, colpo leggero, colpo pesante) vengono da movimento catturato ([come](../tecniche/animazioni.md#salti-capriole-e-colpi-da-movimento-catturato)). Dopo il parere di Valerio (28/12) corsa e atterraggio sono corretti e i due colpi sono scelti: montante a una mano e spazzata larga. Sono la base, quelli personalizzati verranno dopo. Non nel gioco.
   - Modello e texture definitivi nei file del progetto, `wren/corpo/definitivo/`.
 
+## Mosse in pausa sul Wren realistico (1/1/2027)
+
+Il Wren realistico non ha ancora queste mosse. Le loro prove girano sul corpo di prima (`tests/helpers/old_wren.gd`): il verde **non** vuol dire che ci siano nel gioco. Quando una torna, la sua prova va riportata sul Wren realistico.
+
+- Parata, contrattacco, colpo di pagina e passo laterale (`test_defense.gd`).
+- Colpo caricato, attacco in corsa, in aria, dalla schivata e terzo colpo rotante (`test_pole_moveset.gd`).
+- Seconda arma e asta (`test_equipment_on_wren.gd`, `test_movement_feel.gd`), arco (`test_shortbow.gd`), abilità attive (`test_active_skills.gd`).
+- Frenata e scivolata (`test_movement_feel.gd`, `test_traversal.gd`).
+- Fluidità delle pose (`test_animation_smoothness.gd`): sul Wren realistico non c'è ancora una prova.
+
+La capriola vera fa 2,8 m in 1 s; allungarla oltre 3,3 m resta fra i lavori sulle animazioni.
+
 ## Decisioni e perché
 - 28/12: Wren passa da 1,70 a 1,80 m, prima delle animazioni e insieme alle stanze.
 - Difetti rimandati da Valerio (24/12): balestra davanti al viso, asta che attraversa il corpo, scatto delle armi nuove, sei vestiti col corpo vecchio.
