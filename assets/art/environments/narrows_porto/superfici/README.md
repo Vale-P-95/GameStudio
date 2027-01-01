@@ -21,8 +21,10 @@ si cambiano in un nuovo `.tres`, senza immagini nuove.
 | `assi_mare_umide` | veleria: piede delle pareti, lato nord | 1 | assi_mare, 2048 | 0 (già contate) |
 | `tela_cerata` | veleria: vela stesa e teli | 1.2 | tela_cerata, 2048 | 10.7 |
 | `tela_cerata_bagnata` | teli sotto la pioggia o sul relitto | 1.2 | tela_cerata, 2048 | 0 (già contate) |
+| `tela_ocra` | veleria: la vela tinta di fresco, stesa al sole | 1.2 | tela_cerata, 2048 | 0 (già contate) |
 | `granito` | basamenti di veleria e locanda | 1.5 | granito, 2048 | 10.7 |
 | `blocchi_pilone` | ponte di corda: piloni | 1.5 | blocchi_pilone, 2048 | 10.7 |
+| `blocchi_al_sole` | ponte di corda: piloni sulla cima, asciutti e chiari | 1.5 | blocchi_pilone, 2048 | 0 (già contate) |
 | `assi_calpestate` | ponte: assi dove si passa | 1 | assi_calpestate, 2048 | 10.7 |
 | `canapa_grossa` | ponte: gomene portanti e corrimano | 0.16 | canapa_grossa, 1024 | 2.7 |
 | `fasciame_rosso` | relitto: scafo dipinto di rosso | 1 | assi_mare, 2048 | 0 (già contate) |
@@ -42,4 +44,4 @@ si cambiano in un nuovo `.tres`, senza immagini nuove.
 
 Denti di cane (strato sopra pietra e legno, sotto la marea): 2.7 MB. Comuni a tutti (tre trame, licheni e muschio, scaglie): 14.7 MB.
 
-**Totale con tutto in memoria: 137 MB per 29 materiali** (BC7 con mipmap, calcolato). Un materiale del porto di prima ne pesa circa 48.
+**Totale con tutto in memoria: 137 MB per 31 materiali** (BC7 con mipmap, calcolato). Un materiale del porto di prima ne pesa circa 48.

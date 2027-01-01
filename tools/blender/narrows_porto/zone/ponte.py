@@ -26,9 +26,9 @@ from gru_ruota import FERRO, borchia  # noqa: E402
 from pezzi_interni import CORDA, ritorta  # noqa: E402
 
 # i materiali si cambiano qui: il resto dello script non li nomina
-PIETRA, LASTRE, ASSI, TRAVI, GOMENA = "blocchi_pilone", "arenaria", "assi_calpestate", "trave_al_sole", "canapa_grossa"
+PIETRA, LASTRE, ASSI, TRAVI, GOMENA = "blocchi_al_sole", "arenaria", "assi_calpestate", "assi_mare", "canapa_grossa"
 # quanto la tinta dei pezzi pesa su ogni materiale: quelli nuovi hanno gia' il loro colore, le tinte erano scelte per i vecchi
-TINTE = {PIETRA: 1.15, ASSI: 1.5, TRAVI: 1.9, GOMENA: 1.35}
+TINTE = {PIETRA: 1.15, ASSI: 1.5, TRAVI: (1.7, 1.55, 1.4), GOMENA: 1.35}
 X0, X1, Y0, Y1, Q = P.PONTE
 MEZZO = (Y0 + Y1) / 2
 TERRA = -11.94  # il prato del promontorio finisce qui: prima le assi sarebbero sotto terra

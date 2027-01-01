@@ -28,8 +28,8 @@ from gru_ruota import FERRO, borchia  # noqa: E402
 from ponte import corda, vesti  # noqa: E402
 
 # i materiali si cambiano qui: il resto dello script non li nomina
-MURO, ASSI, OMBRA, TRAVI, TETTO, VELO, TELA = "granito", "assi_mare", "assi_mare_umide", "trave_al_sole", "ardesia_licheni", "tela_cerata", "tela"
-TINTE = {MURO: 1.0, ASSI: 1.5, OMBRA: 1.6, TRAVI: 1.9, VELO: 1.0, "ardesia_lontana": 1.3}  # come in ponte.py
+MURO, ASSI, OMBRA, TRAVI, TETTO, VELO, TELA = "granito", "assi_mare", "assi_mare_umide", "trave_al_sole", "ardesia_licheni", "tela_ocra", "tela"
+TINTE = {MURO: 1.0, ASSI: (2.3, 2.05, 1.8), OMBRA: (2.3, 2.1, 1.9), TRAVI: 2.4, VELO: 1.0, "ardesia_lontana": 1.3}  # come in ponte.py
 X0, X1, Y0, Y1, Q, _, _, _ = P.EDIFICI["Veleria"]
 LARGA, FONDA, MEZZO = X1 - X0, Y1 - Y0, (Y0 + Y1) / 2
 GRONDA, COLMO = np.array([Y0 - 0.45, Q + 3.43]), np.array([MEZZO, Q + 5.64])
@@ -485,7 +485,7 @@ def pennone_e_vela(c):
 
 
 def vela(c, y):
-    """Sei ferzi cuciti, tinti con la corteccia di quercia: piu' scura dove la tinta e' colata, stinta dove piega."""
+    """Otto ferzi cuciti (le cuciture stanno nella tela, una ogni 60 cm), tinti con la corteccia di quercia: piu' scura dove la tinta e' colata, stinta dove piega."""
     larga = VELA[1] - VELA[0]
     nu, nv = (16, 8) if orti.LONTANO else (76, 48)
 
@@ -498,8 +498,7 @@ def vela(c, y):
         return np.stack([x + rientra, y - pancia - pieghe, su + (giu - su) * v], -1)
 
     def tinta(u, v, p):
-        ferzo = np.abs((u * 6) % 1 - 0.5)
-        k = 1 - 0.14 * (ferzo > 0.47) + 0.10 * pv.onda(p, 5, 0.9) + 0.06 * pv.onda(p, 6, 0.22)
+        k = 1 + 0.10 * pv.onda(p, 5, 0.9) + 0.06 * pv.onda(p, 6, 0.22)
         k = k - 0.30 * np.exp(-(1 - v) / 0.07) - 0.10 * np.exp(-v / 0.05)
         stinta = np.clip(pv.onda(p * (1, 1, 0.35), 9, 1.1) * 0.5 + 0.25, 0, 1)[:, None] * 0.45
         return (VELA_TINTA * (1 - stinta) + STINTA * stinta) * k[:, None]
