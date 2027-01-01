@@ -19,7 +19,8 @@ CURVA = (20.0, 50.0)  # gradi fra bacino e petto: da qui la giacca comincia a se
 SEGUE = {"FL": 0.5, "SL": 1.0, "B": 1.0, "SR": 1.0, "FR": 0.5}  # davanti cade in parte dritta, fra le cosce
 
 
-def appoggia(ob, n):
+def appoggia(ob, n, ciclo=False):
+    """In un ciclo n comprende l'ultimo fotogramma, uguale al primo."""
     sc, pb, ossa = bpy.context.scene, ob.pose.bones, ob.data.bones
     centri = [(ossa[o].head_local.z + ossa[o].tail_local.z) / 2 for o in SCHIENA]
 
@@ -39,7 +40,10 @@ def appoggia(ob, n):
         u = min(1.0, max(0.0, u))
         segue[k] = u * u * (3 - 2 * u)
     i = np.arange(n)
-    w = np.exp(-0.5 * ((i[:, None] - i[None]) / 2.0) ** 2)
+    lontano = np.abs(i[:, None] - i[None])
+    if ciclo:
+        lontano = np.minimum(lontano, n - 1 - lontano)
+    w = np.exp(-0.5 * (lontano / 2.0) ** 2)
     w /= w.sum(1)[:, None]
     segue = w @ segue
     nascosti = [o for o in bpy.data.objects if o.type == "MESH" and not o.hide_viewport]
