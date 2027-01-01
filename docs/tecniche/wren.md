@@ -391,3 +391,28 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** la fascia ha un pezzo di mappa suo, steso, in un angolo libero di quella del volto, alla stessa densità della testa. Il suo colore parte punto per punto da quello della testa lungo l'unione; la grana viene dalla fronte, la pelle più pulita. Le normali si distendono su 2,5 cm uguali sui due lati, e la mappa di rilievo torna piatta all'unione.
 - **Il volto non si tocca:** le mappe cambiano solo sotto il mento, sfumando fra 1,59 e 1,555 m di altezza.
 - **Confronto:** [prima e dopo](../../production/qa/evidence/wren-definitivo/collo-prima-dopo.jpg), stessa inquadratura e stessa luce.
+
+### Maglia ordinata stesa su un corpo generato
+- **Che cosa fa:** Dà al corpo generato da Tripo una maglia regolare, che si piega bene, e lo riporta alle misure delle viste approvate.
+- **Stato:** in prova. Corpo nuovo di Wren senza vestiti, in attesa del giudizio di Valerio.
+- **Dove sta:** [script](../../tools/blender/wren/corpo-nuovo/README.md), da `00_tripo.py` a `03_volumi.py`.
+- **Costo:** 53.514 punti con la testa. Nel gioco non misurato.
+- **Fonte:** adattata; corpo MakeHuman CC0 dal pacchetto [anny](https://github.com/naver/anny) 0.6.2.
+- **Immagine:** [vista, prima e dopo](../../production/qa/evidence/wren-corpo-nuovo/pieghe-0-confronto.jpg)
+- **Problema:** il modello di Tripo ha due milioni di triangoli senza ordine, vene e muscoli troppo incisi, ed è più largo delle viste di 5-25 mm.
+- **Come funziona:** prima si portano ossa e lunghezze di MakeHuman nella posa di Tripo, poi la maglia si stende con uno spostamento molto liscio e simmetrico, che non può copiare le vene. Infine ogni fetta di corpo si stringe fino al contorno delle viste.
+- **Misurato:** quasi ovunque entro 1-2 mm dalle viste. Punti peggiori: 8 mm vicino all'ascella, 4 mm nello spessore alto del torace, 3 mm alle caviglie.
+- **Limiti:** anche addominali e muscoli piccoli escono più morbidi che nelle viste.
+
+### Pieghe del corpo da carne simulata
+- **Che cosa fa:** Fa piegare gomiti, polsi, spalle, ginocchia e anche senza che si schiaccino o si assottiglino.
+- **Stato:** in prova. In Blender, in attesa del giudizio di Valerio. Non provata in Godot.
+- **Dove sta:** [script](../../tools/blender/wren/corpo-nuovo/README.md), da `04_giunture.py` a `08_blender.py`.
+- **Costo:** nel gioco non misurato. Quattro ossa al massimo per punto e 25 forme correttive per lato: la memoria va misurata e le forme si possono ridurre.
+- **Fonte:** adattata.
+- **Immagine:** [gomiti](../../production/qa/evidence/wren-corpo-nuovo/pieghe-1-gomiti.jpg), [polsi](../../production/qa/evidence/wren-corpo-nuovo/pieghe-2-polsi.jpg), [spalle](../../production/qa/evidence/wren-corpo-nuovo/pieghe-3-spalle.jpg), [ginocchia e anche](../../production/qa/evidence/wren-corpo-nuovo/pieghe-4-ginocchia-anche.jpg)
+- **Problema:** con i soli pesi il gomito si appiattisce e la spalla si svuota: fino a 25 mm di errore.
+- **Come funziona:** una simulazione lenta, fatta una volta sola, trova la forma della carne per ogni posa (volume conservato, pelle che si tocca senza entrare). Da lì si ricavano i pesi e poi le forme correttive, accese dall'angolo dell'osso. Il gioco non simula nulla. La spalla si corregge anche sulle viste approvate a braccia aperte.
+- **Misurato:** in cloud, ad angoli mai usati per calcolare le correzioni, scarto massimo dalla carne simulata: gomito 1,1 mm a 30°, 2,8 a 75°, 5,6 a 130°; ginocchio 1,7, 3,0 e 5,7 (a 132°); polso 2,4 a 35°. Il volume del corpo cambia al massimo del 2,3%. Il file di Blender coincide con il calcolo entro 0,25 mm, salvo il polso piegato a 60° (2,9 mm).
+- **Limiti:** i muscoli non si gonfiano quando lavorano. Le braccia sopra la testa non hanno una vista approvata con cui confrontarle. A 130° il gomito resta un po' appuntito, con una fessura sottile nella piega.
+- **Provato e scartato:** fidarsi della sola simulazione per la spalla: l'ascella scendeva 50 mm più in basso che nella vista (E-314).
