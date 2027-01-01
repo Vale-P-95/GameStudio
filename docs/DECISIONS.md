@@ -5,7 +5,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 **Come si legge.** Cerca per parola o per numero (`grep -n "acqua" docs/DECISIONS.md`), non leggere il file intero.
 **Come si scrive.** Chi applica una decisione di Valerio aggiunge la riga nella stessa PR, sotto il suo gruppo. Una decisione non si cancella: se cambia idea si aggiunge una riga e la vecchia diventa *Sostituita*. Prima di prendere un numero controlla `main` e le PR aperte. Stato: *Approvata*, *Provvisoria*, *Sostituita*.
 
-**Prossimo numero libero: D-128.**
+**Prossimo numero libero: D-130.**
 
 ## Progetto e processo
 
@@ -95,6 +95,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 | D-123 | 01/01/2027 | La **camicia di lino** di Wren è **attillata, vicina al corpo**, perché nei movimenti non faccia sembrare il corpo deforme. Lo stesso criterio si segue per calzoni e farsetto | Valerio, 01/01/2027: «no farei la camicia di lino attillata, per evitare difficoltà poi nei movimenti che possano far risultare il corpo deforme», confermato con la scheda «Attillata, vicina al corpo»; precisato lo stesso giorno: a braccia aperte, sotto l'ascella, «dovrebbe seguire invece le curve del corpo e dei dorsali in modo piu attillato»; [tavole](../production/qa/evidence/wren-vestiti/1-in-piedi.jpg) | Approvata per la camicia; l'estensione a calzoni e farsetto è una nostra lettura. I tre capi sono approvati in D-127 |
 | D-127 | 01/01/2027 | **Camicia, calzoni e farsetto** del corpo nuovo di Wren vanno bene, con tre correzioni: colletto diritto e cucitura centrale del farsetto, bordo sulla spalla, fessura della camicia da accosciato. Poi si passa alla giacca di cuoio | Valerio, 01/01/2027, dopo avere visto le tavole e l'elenco delle correzioni: «Si continua così con le correzioni che hai detto e poi vai avanti»; [correzioni](../production/qa/evidence/wren-vestiti/7-correzioni-farsetto.jpg) | Approvata; correzioni fatte |
 | D-128 | 01/01/2027 | La **giacca di cuoio** corretta (ascella più alta, bordo dritto, risvolto di lino) va bene e si unisce. Cuoio a macchie e pieghe delle maniche, più morbide che nella tavola, si riguardano nella rifinitura del vestito completo | Valerio, 01/01/2027, dopo avere visto le tavole e le due differenze rimaste: «Si molto meglio»; [ascella](../production/qa/evidence/wren-vestiti/12-giacca-ascella.jpg), [in piedi](../production/qa/evidence/wren-vestiti/9-giacca-in-piedi.jpg) | Approvata |
+| D-129 | 01/01/2027 | **Stivali, cintura con borsa e pendenti, bracciale** di Wren vanno bene e si uniscono. Il **farsetto si accorcia di circa 5 cm**, come nella tavola, e si mostra a Valerio prima di unirlo | Valerio, 01/01/2027, sulla scheda dopo avere visto le tavole: «Vanno bene, accorcia il farsetto»; [figura intera](../production/qa/evidence/wren-vestiti/13-tavola-intero.jpg), [pezzi](../production/qa/evidence/wren-vestiti/13-tavola-pezzi.jpg), [pose](../production/qa/evidence/wren-vestiti/13-tavola-pose.jpg) | Approvata |
 
 ## Proposte aperte
 

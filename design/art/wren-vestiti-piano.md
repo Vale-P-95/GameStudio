@@ -12,8 +12,8 @@
 | 2 | Calzoni di lana scura | dalla maglia del corpo, vicini alla gamba e dritti; pieghe fra ginocchio e stivale | 4-15 mm |
 | 3 | Farsetto verde trapuntato con lacci | dalla maglia del busto, trapunta modellata | 8-12 mm |
 | 4 | Giacca di cuoio aperta, maniche arrotolate sotto il gomito | cartamodello cucito e fatto cadere con la simulazione, poi maglia ordinata | 12-25 mm |
-| 5 | Stivali con risvolto | quelli già fatti, adattati al polpaccio e al piede nuovi | — |
-| 6 | Bracciale sinistro, cintura, borsa, due passanti | quelli già fatti, adattati | — |
+| 5 | Stivali con risvolto | rifatti sul piede e sul polpaccio nuovi, con suola e tacco (approvati, D-129) | 6-24 mm |
+| 6 | Bracciale sinistro, cintura, borsa, due passanti | rifatti, con fibbia, occhielli e lacci in geometria (approvati, D-129) | 1-5 mm |
 
 Del vestito precedente si riusano materiali, lacci, occhielli e oggetti rigidi. Le superfici morbide si rifanno, perché erano nate fuse col corpo.
 
