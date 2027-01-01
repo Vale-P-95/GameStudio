@@ -335,9 +335,6 @@ def portale(c):
     for misure, dove, fibra in (((0.088, 0.13, cima), (x0, 0.44, 0.0), 2), ((0.088, 0.13, cima), (x1 - 0.088, 0.44, 0.0), 2), ((x1 - x0, 0.13, 0.092), (x0, 0.44, cima - 0.092), 0)):
         pv.blocco(c, "legno", misure, lambda p, dove=dove: posa(p + dove), 0.006, 0.3, 0.001, 0.002, GRIGIO * 0.85, fibra=fibra)  # il telaio su cui battono le ante di dentro
     sposta(c, n, "legno", VESTE["trave"])
-    # dietro l'anta di dentro, ora tolta, fra le pietre della stanza mancava la malta: si vedeva il vuoto
-    c.aggiungi("giunta", [(X0 + x1 + 0.02, Y0 + 0.478, Z), (X0 + x1 + 0.62, Y0 + 0.478, Z), (X0 + x1 + 0.62, Y0 + 0.478, Z + 1.12), (X0 + x1 + 0.02, Y0 + 0.478, Z + 1.12)],
-               [[3, 2, 1, 0]], np.array([[(0, 1.12), (0.6, 1.12), (0.6, 0), (0, 0)]]), (0.16, 0.10, 0.06), False)
     for verso, x, gradi in ((-1, x0, 173), (1, x1, 170)):  # le due ante della porta, spalancate sul muro
         scuro(c, "sud", x, (x1 - x0) / 2 - 0.01, 0.03, cima - 0.21, verso, gradi, PIETRA + 0.05, GRIGIO * 0.82, "trave", 4, (0.10, 0.48, 0.86))
 

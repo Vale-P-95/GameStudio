@@ -229,3 +229,18 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Misurato:** PC (GTX 1660 Super, 2560 × 1440), 0 punti diversi in 18 viste, da fermo e in movimento; 0,06 ms in media, fino a 0,29 ([misure](../ricerche/alleggerimento/dati/giro-2026-12-29-pomeriggio.md)). Nel cloud i colori coincidono solo con un sorteggio a numeri interi.
 - **Limiti:** il guadagno è vicino al rumore in molte viste.
 - **Verdetto:** **Buona, guadagno trascurabile:** PC, QHD, 0,06 ms in media (fino a 0,29), 0 punti diversi in 18 viste. Full HD non misurato.
+
+### Getti e veli d'acqua che cade
+- **Che cosa fa:** Fa cadere l'acqua da scoli, gronde e sorgenti come una corda trasparente che si assottiglia e si spezza, e la fa scorrere aderente alla pietra dove trabocca.
+- **Stato:** nel porto di prova
+- **Dove sta:** `tools/blender/narrows_porto_verde/acqua_cadente.py`, `acqua_cadente.glb` e gli shader `getto_acqua`, `velo_acqua`, `cerchi_acqua`, `spruzzi_acqua` in `assets/art/environments/narrows_riva/`; nodo `FallingWater`.
+- **Costo:** circa 9.000 triangoli in tutto il porto e nessuna texture nuova. Millisecondi sul PC non misurati.
+- **Fonte:** inventata, con la caduta calcolata dalla gravità.
+- **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/acqua-cadente-2027-01-01.jpg)
+- **Esito in breve:** getti e troppo pieno non sembrano più nastri; costo sul PC da misurare
+- **Problema:** i getti erano strisce piatte bianche, e nella loggia un solido opaco con la luce cotta.
+- **Come funziona:** il getto è un tubo tondo che segue la caduta vera e si stringe quando accelera. Nella UV c'è il tempo di caduta: lo shader segue la stessa acqua mentre scende, quindi le strozzature corrono alla velocità giusta. Dietro si vede lo sfondo piegato come da una lente. I veli sono stesi con raggi sulla pietra finita: la scuriscono e luccicano soltanto. Cerchi, bolle e goccioline stanno dove il getto arriva e si muovono nello shader, senza particelle.
+- **Come si usa:** si aggiunge una chiamata a `getto`, `velo`, `cerchi`, `spruzzi` nello script e si riesporta: `python3 acqua_cadente.py USCITA.glb`.
+- **Misurato:** cloud, 960 × 540, tre filmati da 36 fotogrammi, accanto a un video vero (Mixkit 51968, solo riferimento): stesse strozzature, orlo scuro e centro chiaro. PC: da misurare.
+- **Limiti:** il getto legge lo schermo, quindi dove non c'è altra acqua con lo specchio si paga la copia del fotogramma (E-160). Un getto davanti a una vasca non vede l'acqua della vasca dietro di sé.
+- **Provato e scartato:** getti troppo sottili (sparivano sul muro chiaro), gocce bianche e piene (parevano chicchi di riso), schiuma a punti (coriandoli), velo solo trasparente agli orti (non si vedeva: ora porta un po' d'aria, `velo_vasca`), increspature fitte e lucide sul velo (parevano lustrini), strozzature oltre 15 al secondo (a 30 fotogrammi sembrerebbero ferme).

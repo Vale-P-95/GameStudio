@@ -30,8 +30,9 @@ void fragment() {
 		ALBEDO *= 0.72;
 	}
 	if (ulva) {
-		ROUGHNESS = 0.12 + liv * 0.05;
-		SPECULAR = 0.46;
+		// sotto la bocca dello scolo il cielo non si vede: piu' lucida di cosi' lo specchiava, e pareva azzurra
+		ROUGHNESS = 0.30 + liv * 0.05;
+		SPECULAR = 0.10;
 		// un velo solo lascia vedere la sabbia bagnata sotto; dove e' doppia resta verde
 		ALBEDO = mix(ALBEDO, vec3(0.060, 0.056, 0.036), 0.42 * t.z);
 	}

@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/art/environments/narrows_riva/masso_marea.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/macchie.webp" id="2_macchie"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/balani_colore.webp" id="3_balani_colore"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/balani_normali.webp" id="4_balani_normali"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/licheni_colore.webp" id="5_licheni_colore"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/licheni_normali.webp" id="6_licheni_normali"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/masso_e_colore.webp" id="7_colore"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/masso_e_normali.webp" id="8_normali"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/pietra_colore.webp" id="9_grana"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/pietra_normali.webp" id="10_grana_normali"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/balani_colore = ExtResource("3_balani_colore")
+shader_parameter/balani_normali = ExtResource("4_balani_normali")
+shader_parameter/colore = ExtResource("7_colore")
+shader_parameter/grana = ExtResource("9_grana")
+shader_parameter/grana_normali = ExtResource("10_grana_normali")
+shader_parameter/licheni_colore = ExtResource("5_licheni_colore")
+shader_parameter/licheni_normali = ExtResource("6_licheni_normali")
+shader_parameter/licheni_quanti = 1.0
+shader_parameter/macchie = ExtResource("2_macchie")
+shader_parameter/normali = ExtResource("8_normali")
