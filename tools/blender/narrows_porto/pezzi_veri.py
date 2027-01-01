@@ -11,7 +11,7 @@ import math
 import bpy
 import numpy as np
 
-LATI = {"pietra": 1.5, "intonaco": 4.0, "ardesia": 2.0, "legno": 0.7, "ferro": 1.0, "corda": 0.12, "pesce": 1.0, "ombra": 1.0, "ardesia_lontana": 1.0, "corno": 1.0, "vimini": 1.0, "lastra": 2.0, "giunta": 0.8, "assito": 1.6, "calce": 2.4}
+LATI = {"pietra": 1.5, "intonaco": 4.0, "ardesia": 2.0, "legno": 0.7, "stanza_finta": 0.7, "ferro": 1.0, "corda": 0.12, "pesce": 1.0, "ombra": 1.0, "ardesia_lontana": 1.0, "corno": 1.0, "vimini": 1.0, "lastra": 2.0, "giunta": 0.8, "assito": 1.6, "calce": 2.4}
 # superfici nuove dell'1/1/2027: assets/art/environments/narrows_porto/superfici/README.md
 LATI.update({
     "intonaco_rosa": 2, "intonaco_rosa_riparo": 2, "intonaco_rosa_rovinato": 2, "ardesia_licheni": 1.5, "trave_vecchia": 1.2, "trave_al_sole": 1.2,
@@ -529,7 +529,7 @@ def finestra(can, larga, alta, posa, aperte=(1.0, 1.0)):
     trave(can, P(-m - 0.16, 0.0, -0.04), P(m + 0.16, 0.0, -0.04), 0.20, 0.08, GRIGIO, su=su)
     trave(can, P(-m - 0.12, 0.02, alta + 0.05), P(m + 0.12, 0.02, alta + 0.05), 0.14, 0.10, GRIGIO, su=su)
     q = np.array([(-m - 0.3, 0.22, -0.3), (m + 0.3, 0.22, -0.3), (m + 0.3, 0.22, alta + 0.3), (-m - 0.3, 0.22, alta + 0.3)], float)
-    can.aggiungi("legno", posa(q), [[0, 1, 2, 3]], q[None][:, :, [0, 2]], (0.035, 0.03, 0.028), False)
+    can.aggiungi("stanza_finta", posa(q), [[0, 1, 2, 3]], q[None][:, :, [0, 2]], (0.035, 0.03, 0.028), False)  # la profondita' la fa lo shader
     trave(can, P(0, 0.14, 0), P(0, 0.14, alta), 0.04, 0.04, GRIGIO, su=fuori)
     trave(can, P(-m, 0.14, alta * 0.52), P(m, 0.14, alta * 0.52), 0.04, 0.035, GRIGIO, su=su)
     for s, quanto in zip((-1, 1), aperte):

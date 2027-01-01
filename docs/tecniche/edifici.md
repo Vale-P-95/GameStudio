@@ -270,7 +270,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Veleria:** il grigio è pieno, quindi gli sportelli alzati darebbero su un muro invisibile: stecche di quercia fitte, come nelle finestre senza vetro, dicono che da lì non si entra, e dietro si vedono banco, rotoli di tela e cime. Gli sportelli si alzano oltre l'orizzonte, sopra la testa di Wren.
 - **Vela:** il pennone del grigio passa sopra il parapetto di ponente. L'orlo sfiora terra e, prima del parapetto, sale e lo scavalca; una cima adugliata occupa l'angolo dove la collisione della vela arriva ancora a terra. La tela è appesa a sei occhi; le pieghe partono dagli occhi e dai quattro angoli e restano entro 14 cm, più 16 di vento, per non allontanarsi dalla collisione. Gli spigoli vivi sono tolti dalla stoffa: con la smussatura a 38° le pieghe ripide venivano a denti. Il colore uniforme viene dallo strato `vernice` del materiale, come una cera.
 - **Differenze dalla tavola:** niente scala di pietra a levante (lì c'è la scala alta), zoccolo di 62 cm invece di oltre un metro, piloni larghi 1 m alla base invece di circa 1,5. Vale il percorso giocabile.
-- **Costo:** ponte 315.000 triangoli da vicino e 10.400 da lontano, veleria 440.000 e 17.900; 37,4 MB di modelli. Immagini usate: circa 91 MB calcolati (BC7), in comune con locanda e relitto quando le useranno. Memoria e ms sul PC non misurati.
+- **Costo:** ponte 315.000 triangoli da vicino e 10.400 da lontano, veleria 440.000 e 17.900; 37,1 MB di modelli. Immagini usate: circa 91 MB calcolati (BC7), in comune con locanda e relitto quando le useranno. Memoria e ms sul PC non misurati.
 - **Fonte:** nostra; tavole 4 e 2-3 del porto. Nessun credito. Foto vere (D-106) non ancora raccolte: Wikimedia Commons ha rifiutato tutte le richieste del 1/1/2027 (errore 429).
 - **Immagine:** [tavola, grigio e modello](../../production/qa/evidence/narrows-porto/ponte-veleria-2027-01-01.jpg)
 - **Errori da non rifare:** con `falda_leggera` le ardesie a volte finivano a filo di quelle sotto e potevano sfarfallare (circa 0,1 m²): `alza=0.048` le stacca. Le tinte scelte per i vecchi materiali scuriscono troppo i nuovi, che hanno già il loro colore.
@@ -301,6 +301,16 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Costo:** due pendoli, fermi quando non oscillano; nessuna texture. Millisecondi non misurati.
 - **Fonte:** nostra.
 - **Errori da non rifare:** un corpo solido qui diventa una sporgenza e Wren ci si arrampica sopra.
+
+### Ritoccare un oggetto in un modello finito, e finestre con una stanza finta
+- **Che cosa fa:** cambia un solo oggetto di un modello del porto senza muovere gli altri, anche dentro le stanze con la luce già calcolata; dà profondità alle finestre dei muri pieni.
+- **Stato:** nel porto di prova dal 1/1/2027, da far vedere a Valerio.
+- **Dove sta:** [innesta.py](../../tools/blender/narrows_porto/innesta.py), [rifai_pezzi.py](../../tools/blender/narrows_porto/zone/rifai_pezzi.py), [aggiungi_alla_stanza.py](../../tools/blender/narrows_porto/aggiungi_alla_stanza.py), [sale_grosso.py](../../tools/blender/narrows_porto/sale_grosso.py), [stanza_finta.gdshader](../../assets/art/environments/narrows_porto/stanza_finta.gdshader).
+- **Come funziona:** il pezzo nuovo si esporta da solo e prende il posto della maglia con lo stesso nome. In una stanza ogni punto nuovo usa la luce del punto più vicino che guarda dalla stessa parte, preso ad almeno 16 cm: accanto ci sono facce nascoste, nere. La finestra calcola nello shader una stanza di 3,4 x 2,5 x 3 m con travi e tenda; il sole non la illumina, perché l'ombra della gronda sul vetro la farebbe sembrare un telo. Le legature seguono il giro più corto attorno ai legni (inviluppo convesso delle sezioni).
+- **Costo:** circa 27 mila triangoli in più fra i sei stenditoi, 2 MB di modelli; una texture di sale da 512 px in tre mappe (circa 1 MB di memoria video). Ms sul PC non misurati.
+- **Fonte:** nostra, nessun credito.
+- **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/oggetti-agganciati-2027-01-01.jpg)
+- **Errori da non rifare:** E-311, E-312.
 
 ### Piante da raccogliere negli orti
 - **Che cosa fa:** quattro piante curative con sagoma e colore diversi, riconoscibili da lontano, da raccogliere o masticare per un effetto a tempo.
