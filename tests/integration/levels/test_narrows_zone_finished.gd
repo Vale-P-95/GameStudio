@@ -196,3 +196,24 @@ func test_the_smoke_of_the_tower_fits_the_hole_and_comes_out_above_it() -> void:
 	assert_float(outside.position.y).is_greater(tower.vent_at.y)
 	assert_float(inside.size * inside.growth * 0.5).is_less(tower.hood_radius)
 	assert_float(outside.ring).is_equal_approx(tower.hood_radius, 0.01)
+
+
+## Leaves of doors and shutters, and tall gorse: her body finds them where they are seen.
+func test_open_leaves_and_tall_gorse_stop_her_body() -> void:
+	await PhysicsTicks.run(self, 3)
+	var space := _level.get_world_3d().direct_space_state
+	var solid: Array[Node3D] = []
+	for room: String in ["LocandaInterno", "CasaPescatori"]:
+		solid.append_array(_level.get_node(room + "/Ante").find_children("*", "", false, false))
+	for thorns: Node in _level.find_children("Thorns", "", true, false):
+		solid.append_array(thorns.find_children("*", "", false, false))
+	assert_int(solid.size()).is_greater(100)
+	for shape in solid:
+		var query := PhysicsPointQueryParameters3D.new()
+		query.position = shape.global_position
+		query.collision_mask = NarrowsZone.BODY_LAYER
+		(
+			assert_array(space.intersect_point(query))
+			. override_failure_message("%s non ferma" % shape.get_path())
+			. is_not_empty()
+		)

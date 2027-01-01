@@ -158,11 +158,12 @@ func _wren_at(at: Vector3) -> Player:
 	return wren
 
 
-func _walk_all(back: bool) -> void:
+## Walks the routes of the new places, or the ones of the harbour next door.
+func _walk_all(back: bool, of_harbour := false) -> void:
 	var harbour: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(HARBOUR))
 	var walks: Array[Walk] = []
 	for title: String in _level.data["percorsi"]:
-		if harbour["percorsi"].has(title):
+		if harbour["percorsi"].has(title) != of_harbour:
 			continue
 		var route: Dictionary = _level.data["percorsi"][title]
 		if route.has("mosse"):
@@ -256,14 +257,17 @@ func _walk_the_beach() -> void:
 	wren.free()
 
 
+## What bars the new places must leave the ways of the harbour open too.
 func test_every_new_route_there() -> void:
 	await _walk_all(false)
+	await _walk_all(false, true)
 	assert_bool(_level.gates[0].is_open).is_true()
 	await _walk_the_beach()
 
 
 func test_every_new_route_back() -> void:
 	await _walk_all(true)
+	await _walk_all(true, true)
 
 
 func test_every_place_has_ground_and_room() -> void:
@@ -323,6 +327,11 @@ func _check_the_works() -> void:
 	assert_float(works.weight_height(high)).is_less(works.weight_height(low))
 	assert_float(works.bar_lift(low)).is_equal(0.0)
 	assert_float(works.bar_lift(high)).is_equal(1.0)
+	# With the platform all the way up there is still rope to see between it and its wheel, and the
+	# rope that is pulled runs beside the boards, not through them.
+	var axle := works.find_child("RuotaGrande", true, false) as Node3D
+	assert_float(axle.position.y - high - works.knot).is_greater(1.2)
+	assert_float(absf(works.pull_x - carrier.near.x)).is_greater(carrier.side * 0.5)
 
 
 func test_the_way_out_of_the_hoist_is_open_when_she_arrives() -> void:
@@ -340,6 +349,19 @@ func test_the_way_out_of_the_hoist_is_open_when_she_arrives() -> void:
 		assert_bool(wren.test_move(wren.global_transform.translated(Vector3.UP * 0.05), step))
 		. is_false()
 	)
+	# The bar is drawn up, and the platform waits while she is where it comes down.
+	await get_tree().process_frame
+	var bar := _level.get_node("Casotto").find_child("SbarraOvest", true, false) as Node3D
+	assert_float(bar.rotation.z).is_equal_approx(HoistWorks.BAR_UP, 0.02)
+	wren.global_position = hoist.far + Vector3(0.0, 0.1, 6.0)
+	await PhysicsTicks.run(self, 3)
+	wren.global_position = hoist.far + Vector3(0.0, 0.1, 1.3)
+	wren.velocity = Vector3.ZERO
+	await PhysicsTicks.run(self, 90)
+	assert_bool(hoist.is_moving()).is_false()
+	wren.global_position = hoist.far + Vector3(0.0, 0.1, 0.5)
+	await PhysicsTicks.run(self, 90)
+	assert_bool(hoist.is_moving()).is_true()
 	wren.free()
 
 
