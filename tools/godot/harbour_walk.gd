@@ -18,6 +18,8 @@ const PASSES: Array[String] = ["primo", "secondo"]
 const WORST_KEPT := 5
 
 var _walks: Array[Dictionary] = []
+## How many times each route is walked, and what each time is called.
+var _passes: Array[String] = PASSES.duplicate()
 
 
 func _ready() -> void:
@@ -33,7 +35,7 @@ func _ready() -> void:
 		var sides := args[1].split("x")
 		size = Vector2i(int(sides[0]), int(sides[1]))
 	DirAccess.make_dir_recursive_absolute(_folder)
-	_software = RenderingServer.get_video_adapter_name().contains("llvmpipe")
+	_software = _only_a_try(args)
 	if not await _fill_screen(size):
 		get_tree().quit(1)
 		return
@@ -50,7 +52,7 @@ func _ready() -> void:
 		for title: String in routes:
 			# Without a graphics card a few frames prove that it runs.
 			var places := places_along(routes[title], 4.0 if _software else STEP_M)
-			for turn in PASSES:
+			for turn in _passes:
 				await _walk(light, title, turn, places)
 				_write_walks()
 			if _software:

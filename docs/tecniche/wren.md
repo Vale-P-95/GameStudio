@@ -394,7 +394,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Maglia ordinata stesa su un corpo generato
 - **Che cosa fa:** Dà al corpo generato da Tripo una maglia regolare, che si piega bene, e lo riporta alle misure delle viste approvate.
-- **Stato:** in prova. Corpo nuovo di Wren senza vestiti (D-114).
+- **Stato:** in prova. Corpo nuovo di Wren senza vestiti (D-115).
 - **Dove sta:** [script](../../tools/blender/wren/corpo-nuovo/README.md), da `00_tripo.py` a `03_volumi.py`.
 - **Costo:** 53.514 punti con la testa. Nel gioco non misurato.
 - **Fonte:** adattata; corpo MakeHuman CC0 dal pacchetto [anny](https://github.com/naver/anny) 0.6.2.
@@ -406,7 +406,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Pieghe del corpo da carne simulata
 - **Che cosa fa:** Fa piegare gomiti, polsi, spalle, ginocchia e anche senza che si schiaccino o si assottiglino.
-- **Stato:** in prova. Pieghe approvate da Valerio in Blender (D-114); provata in Godot, il corpo completo aspetta il suo parere.
+- **Stato:** in prova. Pieghe approvate da Valerio in Blender (D-115); provata in Godot, il corpo completo aspetta il suo parere.
 - **Dove sta:** [script](../../tools/blender/wren/corpo-nuovo/README.md), da `03b_rilievo.py` a `08_blender.py`; nel gioco `src/gameplay/player/limb_correctives.gd`, dopo `limb_helpers.gd`.
 - **Costo:** quattro ossa al massimo per punto. Memoria delle 50 forme: 54,9 MiB in un pezzo solo, 28,7 MiB con il corpo diviso in pezzi che portano solo le forme che li muovono. Millisecondi sul PC non misurati.
 - **Fonte:** adattata.
