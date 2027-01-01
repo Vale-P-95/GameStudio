@@ -48,7 +48,7 @@ Oggetti, interni, prese e porte si misurano su di lui. Altezza, volto, occhi e v
 | Capriola | Sì | Approvata come base, poi difetto | Sembra una caduta; fa 2,8 m, ne servono più di 3,3 |
 | Scavalco | Sì, tre altezze | Approvato | Muretti profondi oltre 0,6 m; borsa nella coscia di circa 3 cm |
 | Arrampicata | Sì, solo salita | Approvata | Discesa e spostamento di lato |
-| Appiglio e risalita | Sì | Va bene per ora | Renderlo più faticoso; mosse laterali, appeso a una mano; segno sulle pietre, oltre alla sporgenza ([direzione artistica](../../design/art/art-direction.md) §6) |
+| Appiglio e risalita | Sì | Va bene per ora | Renderlo più faticoso; mosse laterali, appeso a una mano; calce sul bordo delle pietre, oltre alla sporgenza (D-107), da provare ([direzione artistica](../../design/art/art-direction.md) §6) |
 | Estrazione e rinfodero | Sì, tasto T | Da vedere | Primo colpo più lento di 0,45 s a spada riposta |
 | Colpo leggero | Sì | Tenuto per ora | |
 | Colpo pesante | Sì | Approvato come base | |

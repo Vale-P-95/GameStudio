@@ -5,7 +5,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 **Come si legge.** Cerca per parola o per numero (`grep -n "acqua" docs/DECISIONS.md`), non leggere il file intero.
 **Come si scrive.** Chi applica una decisione di Valerio aggiunge la riga nella stessa PR, sotto il suo gruppo. Una decisione non si cancella: se cambia idea si aggiunge una riga e la vecchia diventa *Sostituita*. Prima di prendere un numero controlla `main` e le PR aperte. Stato: *Approvata*, *Provvisoria*, *Sostituita*.
 
-**Prossimo numero libero: D-106.**
+**Prossimo numero libero: D-108.**
 
 ## Progetto e processo
 
@@ -51,7 +51,9 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 | D-089 | 29/12/2026 | Torre del porto: calce consumata su pietra scura di scogliera, scala di pietra esterna a giro con corda come corrimano e un tratto rovinato, altezza 22,7 m dal mare. La vedetta tiene il tetto piano e si sale con gradini di pietra, non con una scala a pioli | Valerio, chat del progetto, 29/12/2026 | Approvata; vedetta da rifare in grigio |
 | D-090 | 29/12/2026 | Danni agli edifici: spigoli rotti, crepe e pietre mancanti, pochi per zona e solo dove c'è un motivo. Riferimento: lo spigolo della rimessa verso il mare. Metodo nostro in Blender, nessun componente a pagamento | Valerio, chat del progetto, 29/12/2026 | Approvata |
 | D-092 | 29/12/2026 | Ombre del sole meno morbide solo di giorno; al tramonto restano come sono | Valerio, chat del progetto, 29/12/2026 | Approvata |
-| D-105 | 30/12/2026 | Un appiglio si riconosce dalla pietra che sporge **e** da un colore o un segno, sempre insieme. Forma e colore del segno si scelgono dopo una ricerca sui giochi simili | Valerio, chat del progetto del 30/12/2026 | Approvata; forma del segno da scegliere |
+| D-105 | 30/12/2026 | Un appiglio si riconosce dalla pietra che sporge **e** da un colore o un segno, sempre insieme. Forma e colore del segno si scelgono dopo una ricerca sui giochi simili | Valerio, chat del progetto del 30/12/2026 | Approvata; la forma del segno è D-107 |
+| D-106 | 30/12/2026 | Per ciò che esiste nella realtà si parte da foto e video veri: raccolta, controllo della licenza, scheda dei tratti distintivi, prompt e confronto. Foto e video con licenza libera si scaricano senza chiedere il permesso; per i video generati serve ancora il sì. Aggiorna la guida alle animazioni §2 | Valerio, chat del progetto del 30/12/2026; [guida-riferimenti-reali](../design/art/guida-riferimenti-reali.md) | Approvata |
+| D-107 | 01/01/2027 | Il segno sugli appigli del porto è la **calce sul bordo** delle pietre buone, oltre alla sporgenza: un filo bianco sporco consumato dalle mani, come lo segnerebbe chi lavora al porto. Si può spegnere nelle opzioni. Completa D-105 | Valerio, scheda di decisione del 01/01/2027; [direzione artistica](../design/art/art-direction.md) §6 | Approvata; da provare nel gioco |
 
 ## Animazioni
 

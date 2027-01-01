@@ -34,7 +34,7 @@ Si compila prima di aprire Blender. Se una riga resta vuota, la mossa non parte.
 | Riferimento | Link al video, minuto, licenza, che cosa si è misurato | 24 scavalchi veri, [ricerca](../../docs/ricerche/) |
 | Che cosa resta fuori | Limiti accettati | Muretti più profondi di 0,6 m |
 
-**Il video è adatto se** mostra la figura intera e i contatti, ha la camera ferma, un'azione completa e un attrezzo di peso simile. Meglio due viste, di lato e di fronte. Prima di scaricarlo serve il sì di Valerio. Fonti, licenze e misure si salvano in `docs/ricerche/<tema>/README.md`.
+**Il video è adatto se** mostra la figura intera e i contatti, ha la camera ferma, un'azione completa e un attrezzo di peso simile. Meglio due viste, di lato e di fronte. Con licenza libera si scarica senza chiedere il permesso (D-106, [classi di licenza](guida-riferimenti-reali.md)); negli altri casi si studia dal link. Fonti, licenze e misure si salvano in `docs/ricerche/<tema>/README.md`.
 
 **Licenza.** Un video si può studiare anche se non si può distribuire: in quel caso i fotogrammi non entrano nel repository pubblico. Un movimento catturato entra nel gioco solo con una licenza che lo permette, scritta in `docs/third-party/`. Se la licenza non è dichiarata, vale come vietata.
 

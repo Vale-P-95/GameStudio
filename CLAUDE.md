@@ -26,6 +26,8 @@ Solo la parte che serve, cercando i titoli (`grep -n '^##'`) invece di aprire il
 | [docs/ERRORI.md](docs/ERRORI.md) | quando qualcosa non va | cercare per parola; ogni errore nuovo si scrive |
 | [docs/IDEAS.md](docs/IDEAS.md) | se prendi spunto da un altro gioco | ispirazione, mai copia |
 | [design/art/guida-prompt-higgsfield.md](design/art/guida-prompt-higgsfield.md) | prima di un prompt Higgsfield | con `docs/REGOLE.md` §2 |
+| [design/art/guida-riferimenti-reali.md](design/art/guida-riferimenti-reali.md) | prima di riprodurre qualcosa di vero | foto e video di riferimento, licenze, scheda dei tratti |
+| [docs/REPOSITORY.md](docs/REPOSITORY.md) | se serve sapere dove va una cosa o quanto spazio c'è | cartelle e limiti del repository |
 
 ## Tecnica
 

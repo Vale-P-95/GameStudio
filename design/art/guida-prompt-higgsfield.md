@@ -20,6 +20,8 @@ Prima di generare si dice a Valerio quante immagini, che cosa rappresentano, con
 Il prompt si scrive seguendo [REGOLE](../../docs/REGOLE.md) §2.1: che cosa decidere prima di scrivere, che cosa contiene sempre, e che cosa aggiungere per immagini, video e suoni. Questa guida non lo ripete: aggiunge i modelli da usare, le viste per tavola e i testi pronti.
 
 
+Per ciò che esiste nella realtà, prima del prompt si fanno la raccolta di foto vere e la scheda dei tratti: [guida-riferimenti-reali.md](guida-riferimenti-reali.md).
+
 ## 3. Viste e riquadri per tavola
 
 | Soggetto | Layout consigliato (16:9) |

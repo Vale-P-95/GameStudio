@@ -17,6 +17,8 @@ Ogni pagina dice **a che punto è** un argomento e qual è il prossimo passo. Si
 
 Come è fatta una cosa (acqua, luce, pioggia, animazioni) sta nelle [schede delle tecniche](../TECNICHE.md).
 
+Per l'organizzazione del repository e i suoi limiti: [REPOSITORY.md](../REPOSITORY.md).
+
 ## Pagine archiviate
 
 Fase iniziale superata (D-099): si conservano, non fanno testo, non si aggiornano. [stillmere](stillmere.md), [cedar-deep](cedar-deep.md), [hollow-plains](hollow-plains.md), [eight-vales](eight-vales.md), [floe](floe.md), [scrivenhold](scrivenhold.md), [creature](creature.md), [narrativa-concept](narrativa-concept.md), [priorita-valerio](priorita-valerio.md).

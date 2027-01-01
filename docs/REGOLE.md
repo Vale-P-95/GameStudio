@@ -69,7 +69,7 @@ Se due regole si contraddicono, valgono la gerarchia di [COORDINATION.md](COORDI
 10. **Ottimizzazione senza perdite visibili.** Si riduce il lavoro inutile della macchina, non quello che il giocatore vede.
     - **Prima si misura** dove si perde tempo o memoria (§6) e si interviene sulla voce che pesa di più.
     - **Si può:** non disegnare ciò che è nascosto o fuori inquadratura; usare versioni più leggere degli oggetti lontani, con un passaggio che non si nota; disegnare in un colpo solo gli oggetti ripetuti; condividere materiali e texture; comprimere le texture per la scheda video mantenendo la risoluzione; caricare solo le zone vicine.
-    - **Non si può**, senza il sì di Valerio: abbassare la risoluzione delle texture o del gioco, togliere oggetti, ombre, luci o effetti visibili, semplificare modelli visti da vicino.
+    - **Non si può**, senza il sì di Valerio: abbassare la risoluzione delle texture o del gioco, togliere oggetti, ombre, luci o effetti visibili, semplificare modelli visti da vicino. **Eccezione già approvata:** FSR 2 al 67% di partenza, regolabile dal menu (D-096).
     - **Si controlla** con immagini prima e dopo dalla stessa inquadratura, da vicino e da lontano, e con le misure prima e dopo. Se la differenza si vede, l'intervento non passa.
 11. **Consumo di token**, mai a scapito della qualità:
     - scrivi solo se serve una risposta, se cambia il lavoro di chi riceve o se c'è un risultato; raccogli più cose in un solo messaggio;
@@ -92,6 +92,7 @@ Se due regole si contraddicono, valgono la gerarchia di [COORDINATION.md](COORDI
 
    **Prima di scrivere**
    - Rispondi alle domande sulla funzione (§1.9) e a quelle di spirito critico (§2.8).
+   - Per ciò che esiste nella realtà, raccogli foto e video veri, controlla la licenza e scrivi la scheda dei tratti ([guida-riferimenti-reali.md](../design/art/guida-riferimenti-reali.md), D-106). Con licenza libera si scarica senza chiedere il permesso.
    - Raccogli i dati dalle fonti, senza andare a memoria: concept approvati, direzione artistica (`design/art/`), meccaniche di oggi ([PROGETTO.md](PROGETTO.md) §5), livelli (`design/levels/`).
    - Stabilisci come si giudica il risultato: che cosa deve esserci per forza.
 
