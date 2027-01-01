@@ -8,8 +8,11 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Dove sta:** `src/levels/audio/air_sounds.gd`. Scheda dalla PR 835.
 - **Costo:** non misurato.
 - **Fonte:** inventata.
+- **Problema:** un lettore audio per ogni tenda che si muove sarebbe costato molti lettori in una terra.
 - **Come funziona:** Un solo lettore audio per tutte le tende (e uno per le api).
 - **Esito:** Il suono va al pezzo mosso più vicino e sfuma prima di spostarsi: una terra intera costa tre lettori.
+- **Misurato:** non misurato: manca il confronto di tempi e memoria con un lettore per tenda.
+- **Verdetto:** **Non ancora giudicabile:** una terra intera usa tre lettori, ma non c'è un confronto di tempi o di memoria.
 
 ### Suono di una linea che segue chi ascolta
 - **Che cosa fa:** Il suono di un crepaccio lungo sta sempre nel suo punto più vicino a Wren.
@@ -94,13 +97,13 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Limiti:** segue i pezzi, non le macchie dipinte sul terreno.
 
 ### Suono agganciato all'onda disegnata
-- **Che cosa fa:** contro scogli e banchine si sente ogni onda che si rompe, nel momento in cui la cresta arriva.
+- **Che cosa fa:** contro scogli e banchine si sente ogni onda che si rompe, e sulla spiaggia la risalita sulla sabbia, quando la cresta arriva.
 - **Stato:** nel porto di prova.
-- **Dove sta:** `src/levels/narrows_porto/harbour_audio.gd` (`wave_due`, `break_spot`), voce `frangenti` in `data/porto_suoni.json`.
+- **Dove sta:** `src/levels/narrows_porto/harbour_audio.gd` (`wave_due`, `break_spot`), voci `frangenti` e `battigia` in `data/porto_suoni.json`.
 - **Costo:** un conto per punto per fotogramma; un lettore per punto.
 - **Fonte:** inventata, sulla formula del mare (`harbour_sea.gdshader`, `lapping_at`).
 - **Esito in breve:** il botto parte in anticipo di quanto serve al file per arrivare al colpo
 - **Problema:** il mare era un giro di 20 secondi senza legame con le onde viste.
 - **Come funziona:** l'orologio del mare e la mappa delle onde dicono quando la cresta tocca un punto; il suono parte 0,5-0,7 s prima, con volume secondo l'altezza dell'onda nel suo gruppo.
 - **Come si usa:** i punti si cercano da soli vicino a quelli di `mare`; `cerca` e `spazio` li regolano.
-- **Limiti:** solo contro ciò che sta in acqua; la sabbia aspetta un suono nuovo. Da ascoltare nel gioco.
+- **Limiti:** i sei punti della battigia sono scritti a mano (una prova controlla che siano sul bagnasciuga). Da ascoltare nel gioco.

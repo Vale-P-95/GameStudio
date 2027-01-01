@@ -33,16 +33,37 @@ Riserve: [sneak walk reference](https://www.youtube.com/watch?v=PdXeIPWJSOU) 0:0
 
 **Archivi guardati:** [LAAS](https://gepettoweb.laas.fr/parkour/) ha solo scavalchi, trazioni e salite alla sbarra di esperti, senza licenza dichiarata. Motion Actor è uno studio giapponese con migliaia di video su YouTube. [Endless Reference](http://www.endlessreference.com/) ha un sito in abbonamento: passi furtivi e arrampicate non risultano dalla pagina iniziale.
 
-## Alternativa: video generati con Higgsfield
-Chiesta da Valerio il 1/1/2027. **Proposta, non approvata; nulla è stato generato.** Un video generato non è una persona vera: usarlo come fonte richiede una sua decisione che cambi D-094.
+## Terzo giro: archivi pubblici (1/1/2027)
+Chiesto da Valerio: LAAS, Mixkit, CMU e altri archivi pubblici. **Lista rifiutata da Valerio il 1/1/2027: «non mi convince nessun video». Non cercarne altri.**
 
-| Modello | 6 s con un'immagine di Wren, senza audio dove si può scegliere |
-|---|---|
-| MAGI-2, 1080p | 15 crediti |
-| Kling 4.5 Preview, 1080p | 15 crediti |
-| Seedance 2.6, 720p | 42 crediti |
+| Mossa | Video proposto | Licenza | Che cosa mostra |
+|---|---|---|---|
+| Salto da fermo | [Army OPAT Demonstration](https://www.dvidshub.net/video/503276/army-occupational-physical-assessment-test-demonstration), 1:11-1:16 | pubblico dominio | di tre quarti, corpo intero: braccia indietro, stacco, arrivo accosciato, si riassesta; in alternativa Jump Reference (secondo giro), più goffo ma non libero |
+| Presa al bordo e salita | [Marine OCS O-Course](https://www.dvidshub.net/video/988411/marine-officer-candidate-school-o-course-instructional-video), 3:44-3:54 | pubblico dominio | muro di circa 1,80 m esattamente di lato, camera ferma; si tira su piano, a fatica. A 3:30-3:38 un secondo uomo, più svelto. Parte con un passo, non da fermo |
+| Atterraggio che riparte | stesso video, 3:54-3:58 | pubblico dominio | si cala dal muro, arriva accosciato con le mani a terra, riparte di corsa; anche 1:40-1:44, dalla sbarra |
+| Atterraggio alto | [Jump off side of building](https://www.youtube.com/watch?v=OB0f0dSFdzc), 0:17-0:19 | non libera | dal primo giro |
+| Passo furtivo | [Sneak walk, Motion Actor](https://www.youtube.com/watch?v=2ClC2rivT3s), 0:28-0:37 | non libera | dal secondo giro: negli archivi pubblici non c'è nulla di meglio |
+| Passaggio sotto un ostacolo | [Stepping Under, MovNat](https://www.youtube.com/watch?v=64cp21Om_mI), 1:26-1:39 | non libera | accosciato sotto una sbarra |
+| Corsa laterale | [Lateral Shuffle](https://www.dvidshub.net/video/558578/lateral-shuffle), 0:16-0:19 | pubblico dominio | di fronte, corpo intero, passi laterali senza incrocio; per quelli incrociati resta VPjHigF8hIs, non libero |
 
-[HumanScore](https://arxiv.org/pdf/2604.20157) (13 modelli precedenti a questi): video veri 96,2 in media, miglior generatore 92,6, peggio sulle mosse difficili. Prova proposta: passo furtivo con MAGI-2 e Kling, 30 crediti, da confrontare con il video vero di Motion Actor.
+**Archivi guardati**
+- [DVIDS](https://www.dvidshub.net/) (Difesa USA): il più utile; ogni pagina dichiara la licenza. Ha una libreria di esercizi dei Marines filmati uno per uno.
+- Mixkit: 17 video visti (salti, ladri, soldati, parkour), nessuno adatto: capriole, inquadrature tagliate, buio.
+- CMU: il sito non si apre dal browser né dalla sessione; visti solo gli elenchi dei movimenti, nessun filmato.
+- Wikimedia Commons: percorsi a ostacoli militari e uno della NASA (`Human Research Obstacle Course B-roll`), pubblico dominio; non visti, il sito ha rifiutato lo scaricamento per troppe richieste.
+- Internet Archive: nessun risultato utile. [Imperial War Museum](https://film.iwmcollections.org.uk/record/31906): film del 1943 proprio sul passo furtivo, non digitalizzato. KIT: alcune voci hanno il video, non esplorate. SFU: non raggiungibile.
+- DVIDS scartati: Box Depth Jump (di fronte), Combat Glide Shuffle (slalom), Individual Movement Techniques (animazione al computer), Ranger Assessment Course (erba alta).
+
+## Piano Higgsfield (1/1/2027)
+Chiesto da Valerio dopo la lista. [Piano completo](https://claude.ai/artifact/BDkUctJnEsLVccVRRiVAob): 11 mosse, spada compresa. **Prova del passo furtivo approvata (D-108).** Fatti i 4 attori in tuta: destra e sinistra giuste in tutti, e GEM-X sull'immagine ferma non confonde i lati (gomiti e ginocchia dell'attore 2 a 1-3 cm dalle fasce). Valerio ha scelto l'attore 2. Per le pose ha voluto una postura più bassa, per stare sotto i ripari: nella terza tavola GEM-X misura la testa a 1,32-1,34 m, ginocchia 58-96°, busto 41-44°. Speso 3,25 su 29,25; prima dei video serve il suo sì.
+
+- Modelli: proposti da Valerio `muse_image_2_0` 2K (0,25 crediti, 4 varianti 1) per l'attore e `nano_banana_3` 2K (0,75) per le pose chiave dello stesso attore (non di Wren: la giacca nasconde le articolazioni), `gpt_image_2_6` (1,75) di riserva se l'attore cambia, `seedance_2_0_mini` 720p 5 s (5) per i video, `muse_video_2_0` (5, senza immagine iniziale o finale) e `kling_4_5_preview` (12,5) di riserva, GEM-X per il 3D.
+- Prima prova: passo furtivo, 16,75 crediti, massimo 29,25. Totale previsto 178, da 73 a 297; saldo 261 con 60 di riserva.
+- Attore con tuta aderente opaca (idea di Valerio), senza palline: lati di due colori, fasce sulle articolazioni, mani nude. GEM-X avverte che abiti insoliti possono dare errori: l'immagine si controlla a 0 crediti prima dei video (destra e sinistra giuste, riconoscimento buono).
+- Ordine: attore, pose dell'attore (prima e ultima ritagliate come inizio e fine del video), video di lato, video di fronte, GEM-X in cloud, poi Wren in Blender e prova in gioco.
+- I prompt della prova, con riassunto in italiano, sono nel piano; passano in `AI_ASSET_LOG.md` quando si genera.
+- Genjutsu e Motion Control non servono: da un video vero il movimento si ricava direttamente.
+- Hunyuan Motion escluso: la licenza pubblica non vale nell'Unione Europea.
 
 ## Già scartati
 - [Salto al muro](https://www.youtube.com/watch?v=7JiawumCcfA): buono ma non libero, sostituito da Cat Leap.
