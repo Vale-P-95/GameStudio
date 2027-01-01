@@ -26,3 +26,5 @@ Per sapere come è fatta una cosa (pioggia, acqua, vento, luce, fisica…) c'è 
 | [spazio-github.md](spazio-github.md) | Spazio e costi di GitHub, pulizia rimandata, copie di sicurezza |
 
 File grandi che esistono **solo** nella cartella condivisa del progetto (resta anche se un thread si chiude): `sorgenti-creature/` (0,9 GB), `lfs-cache/`, `notes/`, `ambienti/`, `lavoro/`, `ambienti/scrigni-modelli/strumenti/`. Non cancellarli. I sorgenti dei materiali (`materiali-sorgenti/`) hanno anche una copia su OneDrive: vedi [spazio-github.md](spazio-github.md).
+
+Riga di prova.
