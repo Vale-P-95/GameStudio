@@ -4,7 +4,6 @@
 ##
 ## Used by tools/godot/harbour_plants.gd, which writes the list, and by the test that keeps
 ## plants from hanging in the air (tests/integration/levels/test_narrows_plants_grounded.gd).
-class_name PlantedGround
 extends RefCounted
 
 ## Solids of this layer are only for these rays.

@@ -5,6 +5,8 @@
 ## (height, height of the second surface under it, number of the surface) and terreno.json.
 extends Node
 
+## By path: tools/ has a .gdignore, so its class names are unknown to the game.
+const PlantedGround := preload("res://tools/godot/planted_ground.gd")
 const LEVEL := "res://src/levels/narrows_porto/zone/narrows_zone.tscn"
 const STEP := 0.1
 ## The stretch of the harbour where plants grow (x, z, width, depth).

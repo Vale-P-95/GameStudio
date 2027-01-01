@@ -3,6 +3,8 @@
 ## If it fails: tools/blender/narrows_porto_verde/riappoggia.py puts them back.
 extends GdUnitTestSuite
 
+## By path: tools/ has a .gdignore, so its class names are unknown to the game.
+const PlantedGround := preload("res://tools/godot/planted_ground.gd")
 const LEVEL := preload("res://src/levels/narrows_porto/zone/narrows_zone.tscn")
 ## Empty space allowed under the foot of a plant (m).
 const LOOSE := 0.1
