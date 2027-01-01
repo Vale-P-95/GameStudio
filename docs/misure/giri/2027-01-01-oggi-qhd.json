@@ -1,0 +1,165 @@
+{
+ "id": "2027-01-01-oggi-qhd",
+ "titolo": "Porto che si gioca e fumo della torre, QHD",
+ "commit": "f5dcc663f",
+ "note": "Viste con FSR 2 al 67%, come si gioca. In QHD la memoria video è quasi esaurita e i tempi sono instabili. CPU: temperatura non registrata.",
+ "prove": true,
+ "viste": [
+  {
+   "vista": "A rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 95.43,
+   "memoria_mb": 4770
+  },
+  {
+   "vista": "B rupe",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 49.89,
+   "memoria_mb": 4771
+  },
+  {
+   "vista": "C porta",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 76.77,
+   "memoria_mb": 4771
+  },
+  {
+   "vista": "D banchina",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 85.36,
+   "memoria_mb": 4771
+  },
+  {
+   "vista": "x-2.7_y17.5_z-4.0_verso90",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 47.89,
+   "memoria_mb": 4771
+  },
+  {
+   "vista": "x-24.0_y23.1_z-49.7_verso283",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 67.15,
+   "memoria_mb": 4774
+  },
+  {
+   "vista": "x79.8_y24.0_z-60.0_verso90",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 88.97,
+   "memoria_mb": 4774
+  },
+  {
+   "vista": "A rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 85.86,
+   "memoria_mb": 4774
+  },
+  {
+   "vista": "B rupe",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 63.03,
+   "memoria_mb": 4774
+  },
+  {
+   "vista": "C porta",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 80.27,
+   "memoria_mb": 4796
+  },
+  {
+   "vista": "D banchina",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 64.12,
+   "memoria_mb": 4796
+  },
+  {
+   "vista": "x-2.7_y17.5_z-4.0_verso90",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 41.44,
+   "memoria_mb": 4796
+  },
+  {
+   "vista": "x-24.0_y23.1_z-49.7_verso283",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 64.36,
+   "memoria_mb": 4796
+  },
+  {
+   "vista": "x79.8_y24.0_z-60.0_verso90",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 60.21,
+   "memoria_mb": 4796
+  }
+ ],
+ "voci": [],
+ "cammino": [],
+ "gradi_max": 78.2,
+ "mhz_min": 1830.0,
+ "sensori": {
+  "gpu_gradi": {
+   "media": 72.3,
+   "max": 81.5
+  },
+  "gpu_uso": {
+   "media": 99.4,
+   "max": 100.0
+  },
+  "gpu_watt": {
+   "media": 86.9,
+   "max": 127.6
+  },
+  "gpu_mhz": {
+   "media": 1872.2,
+   "max": 1935.0
+  },
+  "gpu_memoria_mb": {
+   "media": 5549.7,
+   "max": 5751.0
+  },
+  "cpu_uso": {
+   "media": 7.9,
+   "max": 22.4
+  },
+  "cpu_mhz": {
+   "media": 4282.4,
+   "max": 4327.1
+  },
+  "ram_mb": {
+   "media": 13578.1,
+   "max": 13947.7
+  }
+ },
+ "riassunto": [
+  "fps della scheda video alla stessa inquadratura, a risoluzione piena e con FSR 2 al 67% (come si gioca, i valori delle tabelle sopra).",
+  "",
+  "| Vista | Luce | 100% | FSR 2 67% |",
+  "| --- | --- | --- | --- |",
+  "| A rupe | giorno | 38 | 10 |",
+  "| B rupe | giorno | 14 | 20 |",
+  "| C porta | giorno | 9 | 13 |",
+  "| D banchina | giorno | 9 | 12 |",
+  "| x-2.7_y17.5_z-4.0_verso90 | giorno | 15 | 21 |",
+  "| x-24.0_y23.1_z-49.7_verso283 | giorno | 11 | 15 |",
+  "| x79.8_y24.0_z-60.0_verso90 | giorno | 10 | 11 |",
+  "| A rupe | tramonto | 7 | 12 |",
+  "| B rupe | tramonto | 9 | 16 |",
+  "| C porta | tramonto | 7 | 12 |",
+  "| D banchina | tramonto | 9 | 16 |",
+  "| x-2.7_y17.5_z-4.0_verso90 | tramonto | 14 | 24 |",
+  "| x-24.0_y23.1_z-49.7_verso283 | tramonto | 7 | 16 |",
+  "| x79.8_y24.0_z-60.0_verso90 | tramonto | 7 | 17 |"
+ ]
+}

@@ -3,7 +3,16 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
-- **Memoria del porto, passo 1 del piano degli fps (1/1/2027, D-128):** con il Wren realistico non si caricano più il vecchio corpo, le armi vecchie e gli oggetti rapidi, circa 1 GB secondo la lente ([scheda](../TECNICHE.md#modelli-letti-dal-disco-solo-quando-si-vedono)). Immagine e suoni restano gli stessi. Fps in QHD prima e dopo da misurare sul PC: la zavorra in Full HD, fino a 768 MB, non ha fatto crollare gli fps, quindi la causa del crollo è ancora aperta.
+- **Memoria del porto, passo 1 del piano degli fps (1/1/2027, D-128):** con il Wren realistico non si caricano più il vecchio corpo, le armi vecchie e gli oggetti rapidi, circa 1 GB secondo la lente ([scheda](../TECNICHE.md#modelli-letti-dal-disco-solo-quando-si-vedono)). Immagine e suoni restano gli stessi. Prova sul PC in QHD, 4 viste ferme di giorno: con 768 MB occupati apposta il gioco scende da 52-76 a 34-44 fps, e senza le immagini del vecchio Wren e delle armi resta a 49-71. La memoria video piena fa quindi crollare gli fps. Il prima e dopo di questa versione è ancora da misurare.
+- **Porto di oggi, misure dell'1/1/2027** (commit f5dcc663f, FSR 2 al 67%, camminata su 31 percorsi, giorno e tramonto):
+
+  | Camminando | QHD | Full HD |
+  | --- | --- | --- |
+  | Media | 30-32 fps | 86-95 fps |
+  | 1% peggiore | 26-27 fps | 66-71 fps |
+  | Memoria video del gioco | 4,7-4,8 GB | 4,5-4,6 GB |
+
+  Il traguardo dei 60 fps (D-086) non è raggiunto in QHD. La scheda arriva a 5,8 GB su 6: la memoria video è la causa più probabile, non ancora dimostrata. Nella camminata il registro ripete migliaia di volte `Parameter "uniform_set" is null`, da indagare. Dettagli nel [registro delle misure](../misure/REGISTRO.md).
 - **Porto di The Narrows, misure del 29/12** (GTX 1660 Super, porto intero, quattro viste di giorno e al tramonto; scene in parte diverse, confronto indicativo):
 
   | Giro | QHD | Full HD |

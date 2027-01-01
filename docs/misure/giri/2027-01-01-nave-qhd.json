@@ -1,0 +1,147 @@
+{
+ "id": "2027-01-01-nave-qhd",
+ "titolo": "Nave nera, fuori e dentro, QHD",
+ "commit": "f5dcc663f",
+ "note": "Viste con FSR 2 al 67%, come si gioca. In QHD la memoria video è quasi esaurita e i tempi sono instabili. CPU: temperatura non registrata. Nella vista dentro la cabina Wren non è nell'immagine: la prova risulta non riuscita, le altre viste sono buone.",
+ "prove": true,
+ "viste": [
+  {
+   "vista": "x-30.4_y0.5_z-5.6_verso44",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 36.07,
+   "memoria_mb": 4693
+  },
+  {
+   "vista": "x-49.0_y0.5_z-38.0_verso199",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 36.78,
+   "memoria_mb": 4693
+  },
+  {
+   "vista": "x-34.0_y23.0_z-48.9_verso165",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 35.69,
+   "memoria_mb": 4693
+  },
+  {
+   "vista": "x-41.7_y2.8_z-6.1_verso26",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 36.67,
+   "memoria_mb": 4693
+  },
+  {
+   "vista": "x-44.0_y0.0_z-25.8_verso198",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 35.26,
+   "memoria_mb": 4693
+  },
+  {
+   "vista": "x-45.2_y0.0_z-14.2_verso1",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 36.65,
+   "memoria_mb": 4693
+  },
+  {
+   "vista": "x-44.2_y5.4_z-22.9_verso10",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 36.87,
+   "memoria_mb": 4693
+  },
+  {
+   "vista": "x-44.7_y5.7_z-25.7_verso10",
+   "luce": "giorno",
+   "ris": "QHD",
+   "ms": 35.61,
+   "memoria_mb": 4693
+  },
+  {
+   "vista": "x-30.4_y0.5_z-5.6_verso44",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 37.62,
+   "memoria_mb": 4693
+  },
+  {
+   "vista": "x-49.0_y0.5_z-38.0_verso199",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 37.03,
+   "memoria_mb": 4690
+  },
+  {
+   "vista": "x-34.0_y23.0_z-48.9_verso165",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 36.49,
+   "memoria_mb": 4693
+  },
+  {
+   "vista": "x-41.7_y2.8_z-6.1_verso26",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 36.22,
+   "memoria_mb": 4693
+  },
+  {
+   "vista": "x-44.0_y0.0_z-25.8_verso198",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 38.13,
+   "memoria_mb": 4704
+  },
+  {
+   "vista": "x-45.2_y0.0_z-14.2_verso1",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 37.34,
+   "memoria_mb": 4704
+  },
+  {
+   "vista": "x-44.2_y5.4_z-22.9_verso10",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 38.65,
+   "memoria_mb": 4704
+  },
+  {
+   "vista": "x-44.7_y5.7_z-25.7_verso10",
+   "luce": "tramonto",
+   "ris": "QHD",
+   "ms": 31.88,
+   "memoria_mb": 4704
+  }
+ ],
+ "voci": [],
+ "cammino": [],
+ "gradi_max": 78.4,
+ "mhz_min": 1860.0,
+ "riassunto": [
+  "fps della scheda video alla stessa inquadratura, a risoluzione piena e con FSR 2 al 67% (come si gioca, i valori delle tabelle sopra).",
+  "",
+  "| Vista | Luce | 100% | FSR 2 67% |",
+  "| --- | --- | --- | --- |",
+  "| x-30.4_y0.5_z-5.6_verso44 | giorno | 77 | 28 |",
+  "| x-49.0_y0.5_z-38.0_verso199 | giorno | 77 | 27 |",
+  "| x-34.0_y23.0_z-48.9_verso165 | giorno | 77 | 28 |",
+  "| x-41.7_y2.8_z-6.1_verso26 | giorno | 32 | 27 |",
+  "| x-44.0_y0.0_z-25.8_verso198 | giorno | 36 | 28 |",
+  "| x-45.2_y0.0_z-14.2_verso1 | giorno | 35 | 27 |",
+  "| x-44.2_y5.4_z-22.9_verso10 | giorno | 31 | 27 |",
+  "| x-44.7_y5.7_z-25.7_verso10 | giorno | 33 | 28 |",
+  "| x-30.4_y0.5_z-5.6_verso44 | tramonto | 34 | 27 |",
+  "| x-49.0_y0.5_z-38.0_verso199 | tramonto | 30 | 27 |",
+  "| x-34.0_y23.0_z-48.9_verso165 | tramonto | 33 | 27 |",
+  "| x-41.7_y2.8_z-6.1_verso26 | tramonto | 23 | 28 |",
+  "| x-44.0_y0.0_z-25.8_verso198 | tramonto | 22 | 26 |",
+  "| x-45.2_y0.0_z-14.2_verso1 | tramonto | 22 | 27 |",
+  "| x-44.2_y5.4_z-22.9_verso10 | tramonto | 19 | 26 |",
+  "| x-44.7_y5.7_z-25.7_verso10 | tramonto | 15 | 31 |"
+ ]
+}
