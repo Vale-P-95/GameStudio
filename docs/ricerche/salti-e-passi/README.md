@@ -34,7 +34,7 @@ Riserve: [sneak walk reference](https://www.youtube.com/watch?v=PdXeIPWJSOU) 0:0
 **Archivi guardati:** [LAAS](https://gepettoweb.laas.fr/parkour/) ha solo scavalchi, trazioni e salite alla sbarra di esperti, senza licenza dichiarata. Motion Actor è uno studio giapponese con migliaia di video su YouTube. [Endless Reference](http://www.endlessreference.com/) ha un sito in abbonamento: passi furtivi e arrampicate non risultano dalla pagina iniziale.
 
 ## Terzo giro: archivi pubblici (1/1/2027)
-Chiesto da Valerio: LAAS, Mixkit, CMU e altri archivi pubblici. **Questa è la lista proposta; in attesa del suo sì.**
+Chiesto da Valerio: LAAS, Mixkit, CMU e altri archivi pubblici. **Lista rifiutata da Valerio il 1/1/2027: «non mi convince nessun video». Non cercarne altri.**
 
 | Mossa | Video proposto | Licenza | Che cosa mostra |
 |---|---|---|---|
@@ -54,7 +54,13 @@ Chiesto da Valerio: LAAS, Mixkit, CMU e altri archivi pubblici. **Questa è la l
 - Internet Archive: nessun risultato utile. [Imperial War Museum](https://film.iwmcollections.org.uk/record/31906): film del 1943 proprio sul passo furtivo, non digitalizzato. KIT: alcune voci hanno il video, non esplorate. SFU: non raggiungibile.
 - DVIDS scartati: Box Depth Jump (di fronte), Combat Glide Shuffle (slalom), Individual Movement Techniques (animazione al computer), Ranger Assessment Course (erba alta).
 
-**Higgsfield:** prova valutata e ritirata il 1/1/2027, nulla generato.
+## Piano Higgsfield (1/1/2027)
+Chiesto da Valerio dopo la lista. [Piano completo](https://claude.ai/artifact/BDkUctJnEsLVccVRRiVAob): 11 mosse, spada compresa. **Nulla generato; spesa e deroga a D-094 non ancora approvate.**
+
+- Modelli: `gpt_image_2_6` (1,75 crediti con riferimento) per le pose, `seedance_2_0_mini` 720p 5 s (5) per i video, `kling_4_5_preview` (12,5) di riserva, GEM-X per il 3D.
+- Prima prova: passo furtivo, 18,5 crediti, massimo 31. Totale previsto 209, da 95 a 340; saldo 261 con 60 di riserva.
+- Genjutsu e Motion Control non servono: da un video vero il movimento si ricava direttamente.
+- Hunyuan Motion escluso: la licenza pubblica non vale nell'Unione Europea.
 
 ## Già scartati
 - [Salto al muro](https://www.youtube.com/watch?v=7JiawumCcfA): buono ma non libero, sostituito da Cat Leap.
