@@ -35,6 +35,8 @@ const LANTERN := 0.3
 const ARM := 0.6
 const ROCK: Array[String] = ["Grotta", "Pilastri", "Nicchia", "rupe_nord_4"]
 const TURNS := 16
+## The radius of the hole in the roof of the tower (m): FORO in torre.py.
+const HOLE := 0.72
 
 var _level: NarrowsZone
 
@@ -189,13 +191,18 @@ func test_every_cellar_lantern_is_on_a_wall() -> void:
 
 func test_the_smoke_of_the_tower_fits_the_hole_and_comes_out_above_it() -> void:
 	var tower: LightTower = _level.get_node(^"Torre")
-	var inside: SixWaySmoke = tower.get_node(^"SmokeInside")
-	var outside: SixWaySmoke = tower.get_node(^"SmokeOutside")
+	var inside: SmokeColumn = tower.get_node(^"SmokeInside")
+	var outside: SmokeColumn = tower.get_node(^"SmokeOutside")
 	assert_float(inside.position.y).is_greater(tower.fire_at.y)
-	assert_float(inside.position.y + inside.speed.x * inside.life).is_greater(tower.vent_at.y)
+	assert_float(inside.position.y + inside.extent.y).is_greater(tower.vent_at.y)
 	assert_float(outside.position.y).is_greater(tower.vent_at.y)
-	assert_float(inside.size * inside.growth * 0.5).is_less(tower.hood_radius)
-	assert_float(outside.ring).is_equal_approx(tower.hood_radius, 0.01)
+	# Where it meets the roof the film is no wider than the hole, and it has narrowed by then.
+	assert_float(inside.extent.x * inside.throat * 0.5).is_less(HOLE)
+	assert_float(inside.position.y + inside.extent.y * inside.narrows.y).is_less_equal(
+		tower.vent_at.y + 0.05
+	)
+	# The smoke outside comes from all around the hood, not from inside it.
+	assert_float(outside.in_front).is_equal_approx(tower.hood_radius, 0.01)
 
 
 ## Leaves of doors and shutters, and tall gorse: her body finds them where they are seen.
