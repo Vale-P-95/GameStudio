@@ -1,0 +1,73 @@
+"""Cartamodello in tre dimensioni: superficie larga attorno al corpo, tagliata agli orli e rifatta a quadrati regolari. 01_forma.py calzoni|camicia -> ve/<capo>_forma.npz"""
+from base import *;import bpy
+from scipy.ndimage import gaussian_filter;from skimage.measure import marching_cubes
+capo=sys.argv[1];h=.006;ca=capo=='calzoni'
+lo,hi=(np.array([-.30,-.26,.06]),np.array([.30,.26,1.12])) if ca else (np.array([-.50,-.27,.80]),np.array([.50,.27,1.62]))
+ax=[np.arange(lo[i],hi[i],h) for i in range(3)];P=np.stack(np.meshgrid(*ax,indexing='ij'),-1);sh=P.shape[:3];P=P.reshape(-1,3)
+# il corpo per la stoffa: per i calzoni niente braccia
+k=iu if not ca else iu[braccio[iu]<.3];d,i=cKDTree(V[k]).query(P,workers=-1,distance_upper_bound=.12);ok=np.isfinite(d);i=k[np.where(ok,i,0)];s=np.where(ok,np.sign(((P-V[i])*n_[i]).sum(1))*d,np.nan);z=P[:,2]
+s=np.where(ok,s,.12)
+import scipy.ndimage as nd
+fuori=nd.label((s>.0).reshape(sh))[0];s=np.where((fuori.ravel()==fuori[0,0,0])|(s<0),s,-.02)
+def chiudi(s,R):
+    # la stoffa tesa non entra nelle conche: dilatazione e ritorno
+    return R-nd.distance_transform_edt((s.reshape(sh)<R),sampling=h).ravel()*1.
+def chiuso(s,R):
+    c=chiudi(s,R);return np.where(s<R-.008,np.minimum(s,c),s)
+T=lambda z,*q:np.interp(z,*zip(*sorted(q)))
+if ca:
+    off=T(z,(1.06,.006),(1.0,.008),(.93,.010),(.86,.011),(.70,.012),(.60,.016),(.52,.017),(.44,.012),(.30,.011),(.20,.018),(.12,.018))
+    off+=.014*np.exp(-((z-.845)/.03)**2-(P[:,0]/.05)**2)      # cavallo comodo
+    s=chiuso(s,.03);sg=1.6
+else:
+    b=braccio[i];arm=ls((b-.15)/.7);t=(P-G['gomito'])@A1*np.sign(1);l=np.abs(P[:,0])*A1[0]+P[:,1]*A1[1]+P[:,2]*A1[2]-G['gomito']@A1
+    bu=T(z,(.84,.024),(.95,.020),(1.06,.030),(1.15,.027),(1.30,.014),(1.42,.007),(1.47,.004),(1.60,.003));br=T(l,(-.26,.011),(-.10,.016),(0,.017),(.07,.010),(.12,.008))
+    off=bu*(1-arm)+br*arm;sg=1.5
+if not ca:
+    k=iu[braccio[iu]<.25];d=cKDTree(V[k]).query(P,workers=-1)[0];dentro_=(s<0)&(arm<.5);tr=np.where(dentro_,-d,d);tr=chiuso(tr,.07)
+    s=np.where((z>1.44),s-off,np.minimum(tr-bu,np.where(arm>.02,s-off,.12)))
+    off=0
+f=gaussian_filter((s-off).reshape(sh),sg);v,t,_,_=marching_cubes(f,0,spacing=(h,)*3);v+=lo
+if ((v[t].mean(1)*np.cross(v[t[:,1]]-v[t[:,0]],v[t[:,2]]-v[t[:,0]])).sum())<0:t=t[:,::-1]
+def taglia(v,t,q):
+    """tiene q>=0 con un bordo netto"""
+    q=np.where(np.abs(q)<h*.12,0,q);a=(q[t]>=0).sum(1);r=[t[a==3]];n=len(v);e={};N=[];o=[]
+    def sp_(a,b):
+        k=(min(a,b),max(a,b))
+        if k not in e:w=q[k[0]]/(q[k[0]]-q[k[1]]);e[k]=n+len(e);N.append(v[k[0]]*(1-w)+v[k[1]]*w)
+        return e[k]
+    for x in t[(a>0)&(a<3)]:
+        p=[]
+        for j in range(3):
+            a_,b_=x[j],x[(j+1)%3]
+            if q[a_]>=0:p.append(a_)
+            if (q[a_]>=0)!=(q[b_]>=0) and q[a_]!=0 and q[b_]!=0:p.append(sp_(a_,b_))
+        o+=[(p[0],p[j],p[j+1]) for j in range(1,len(p)-1)]
+    v=np.r_[v,np.array(N).reshape(-1,3)];t=np.r_[r[0],np.array(o,int).reshape(-1,3)];u_,j=np.unique(t,return_inverse=True);return v[u_],j.reshape(-1,3)
+if ca:
+    v,t=taglia(v,t,1.045-.02*ls((-v[:,1]+.02)/.15)-v[:,2]);v,t=taglia(v,t,v[:,2]-.105)
+else:
+    v,t=taglia(v,t,v[:,2]-.885);f_=u(G['polso']-G['gomito']);l=np.c_[np.abs(v[:,0]),v[:,1:]]-G['gomito'];v,t=taglia(v,t,np.where(np.abs(v[:,0])>.24,.082-l@f_,1))
+    v,t=taglia(v,t,1.532+.35*(v[:,1]-.03)-v[:,2])                       # bordo del colletto, piu' alto dietro
+    w=.0015+.020*ls((v[:,2]-1.375)/.15)**.8;v,t=taglia(v,t,np.where((v[:,1]<.03)&(v[:,2]>1.372),np.abs(v[:,0])-w,1))
+# solo il pezzo grande
+import scipy.sparse.csgraph as cg
+c=cg.connected_components(sp.coo_matrix((np.ones(len(t)*2),(np.r_[t[:,0],t[:,1]],np.r_[t[:,1],t[:,2]])),(len(v),)*2))[1];m=np.bincount(c).argmax();t=t[c[t[:,0]]==m];u_,j=np.unique(t,return_inverse=True);v,t=v[u_],j.reshape(-1,3)
+area=.5*np.linalg.norm(np.cross(v[t[:,1]]-v[t[:,0]],v[t[:,2]]-v[t[:,0]]),axis=1).sum()
+bpy.ops.wm.read_factory_settings(use_empty=True);me=bpy.data.meshes.new('m');me.from_pydata(v.tolist(),[],t.tolist());o=bpy.data.objects.new('m',me);bpy.context.scene.collection.objects.link(o);bpy.context.view_layer.objects.active=o;o.select_set(True)
+import bmesh;b=bmesh.new();b.from_mesh(me);bmesh.ops.remove_doubles(b,verts=b.verts,dist=h*.08);bmesh.ops.dissolve_degenerate(b,dist=1e-6,edges=b.edges)
+for _ in range(6):
+    male=[e for e in b.edges if len(e.link_faces)>2];bmesh.ops.delete(b,geom=list({f_ for e in male for f_ in e.link_faces}),context='FACES') if male else None
+    vv=[v_ for v_ in b.verts if not v_.is_manifold and sum(e.is_boundary for e in v_.link_edges)>2];bmesh.ops.delete(b,geom=vv,context='VERTS') if vv else None
+bmesh.ops.recalc_face_normals(b,faces=b.faces);print('non regolari',sum(len(e.link_faces)>2 or not e.is_contiguous and not e.is_boundary for e in b.edges),'bordo',sum(e.is_boundary for e in b.edges));b.to_mesh(me);b.free()
+# lati uguali: prima si leviga la scaletta dei cubetti
+passo=.0115;attesi=3 if ca else 4;copia=me.copy()
+for seme in range(1,16):   # Quadriflow a volte lascia un forellino: si cambia di poco il numero di facce finche' gli anelli di bordo sono solo gli orli
+    o.data=copia.copy();bpy.ops.object.quadriflow_remesh(mode='FACES',target_faces=int(area/(passo*(1+.006*(seme-1)*(-1)**seme))**2),use_preserve_boundary=True,use_preserve_sharp=False,use_mesh_symmetry=False,seed=seme)
+    me=o.data;x=np.array([p.co[:] for p in me.vertices]);q=np.array([p.vertices[:] if len(p.vertices)==4 else (*p.vertices[:],p.vertices[2]) for p in me.polygons]);e,ie=lati(q);bo=np.bincount(ie.ravel())==1;anelli=cg.connected_components(sp.coo_matrix((np.ones(bo.sum()),e[bo].T),(len(x),)*2))[0]-len(x)+len(np.unique(e[bo]));print('seme',seme,'anelli',anelli,'facce',len(q))
+    if anelli==attesi and (q[:,2]!=q[:,3]).all():break
+else:raise SystemExit('bordi sbagliati')
+nn=norm(x,q);an=ancora(x,nn)
+if (nn*n_[an]).sum(1).mean()<0:q=q[:,::-1]
+e,ie=lati(q);bo=np.bincount(ie.ravel())==1;print('lati di bordo',bo.sum(),'anelli',cg.connected_components(sp.coo_matrix((np.ones(bo.sum()),e[bo].T),(len(x),)*2))[0]-len(x)+len(np.unique(e[bo])),'mai piu di due facce',(np.bincount(ie.ravel())<3).all())
+np.savez(f've/{capo}_forma.npz',v=x,f=q)

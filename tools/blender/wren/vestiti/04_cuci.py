@@ -1,0 +1,215 @@
+"""Capo finito per il gioco: bordi con spessore, risvolti, lacci, UV in pezze come un cartamodello, texture. 04_cuci.py <capo> -> ve/<capo>_gioco.pkl, texture/<capo>_*.png"""
+from capo import *;import cv2,bpy,pickle,importlib
+from numba import njit
+n_c=sys.argv[1];ca=n_c=='calzoni';c=Capo(n_c);z=np.load(f've/{n_c}_forma.npz');Y=z['v'];f0=z['f'];n0=len(Y);X=c.X;f=c.f;R=2048;rng=np.random.default_rng(2)
+AV=u(G['polso']-G['gomito']);ab=lambda p:np.c_[np.abs(p[:,0]),p[:,1:]]
+SP=.0026 if ca else .0016
+def nor(x):return norm(x,f)*SgN
+SgN=1. if (norm(X,f)*n_[ancora(X,norm(X,f))]).sum()>0 else -1.
+# --- pezze: fronte e retro, cuciture ai fianchi e sotto le maniche
+cen=Y[f0].mean(1)
+def centro(p,val,lo,hi,m=40):
+    b=np.linspace(lo,hi,m);i=np.clip(np.digitize(val,b),1,m-1);o=np.array([.5*(p[i==k].min()+p[i==k].max()) if (i==k).any() else np.nan for k in range(1,m)]);ok=np.isfinite(o);h=.5*(b[1:]+b[:-1]);o=np.convolve(np.pad(np.interp(h,h[ok],o[ok]),3,'edge'),np.ones(7)/7,'valid');return lambda v:np.interp(v,h,o)
+if ca:
+    yc=centro(Y[:,1],Y[:,2],.1,1.05);fianco=lambda p:p[:,1]-yc(p[:,2]);pez=(cen[:,0]>0)*2+(fianco(cen)>0);taglio_=lambda p:np.zeros(len(p),bool)
+else:
+    DS=u(np.array([.965,0,-.26]));giro=lambda p:(ab(p)-[.200,.05,1.40])@DS
+    man=giro(Y)>0;tor=~man;yc=centro(Y[tor,1],Y[tor,2],.88,1.53);la_=(ab(Y)-G['gomito'])@A1;ym=centro(Y[man,1],la_[man],la_[man].min(),.09,16)
+    fianco=lambda p:p[:,1]-yc(p[:,2]);lsott=lambda p:p[:,1]-ym((ab(p)-G['gomito'])@A1);NS=np.array([-.87,0,-.49])
+    zm=centro(ab(Y[man])@NS,la_[man],la_[man].min(),.09,16);basso=lambda p:ab(p)@NS-zm((ab(p)-G['gomito'])@A1)
+    mf=giro(cen)>0;pez=np.where(mf,2+(cen[:,0]>0),fianco(cen)>0)
+e,ie=lati(f0);ie=ie.reshape(-1,4);fa=[[] for _ in e]
+for k,q in enumerate(ie):
+    for a in q:fa[a].append(k)
+cuc=np.array([len(a)==2 and pez[a[0]]!=pez[a[1]] for a in fa])
+if not ca:
+    s2=lsott(cen)>0;em=Y[e].mean(1);cuc|=np.array([len(a)==2 and mf[a[0]] and mf[a[1]] and s2[a[0]]!=s2[a[1]] for a in fa])&(basso(em)>0)
+bpy.ops.wm.read_factory_settings(use_empty=True);me=bpy.data.meshes.new('m');me.from_pydata(Y.tolist(),e.tolist(),f0.tolist());o=bpy.data.objects.new('m',me);bpy.context.scene.collection.objects.link(o);bpy.context.view_layer.objects.active=o;o.select_set(True)
+idx={tuple(a):i for i,a in enumerate(e.tolist())}
+for q in me.edges:q.use_seam=bool(cuc[idx[tuple(sorted(q.vertices))]])
+bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.uv.unwrap(method='MINIMUM_STRETCH',margin=.01);bpy.ops.object.mode_set(mode='OBJECT')
+uv=np.zeros(len(me.loops)*2);me.uv_layers.active.data.foreach_get('uv',uv);uv=uv.reshape(-1,4,2);lv=np.zeros(len(me.loops),int);me.loops.foreach_get('vertex_index',lv);assert (lv.reshape(-1,4)==f0).all()
+import scipy.sparse.csgraph as cg
+u_,cu=np.unique(np.c_[f0.ravel(),uv.reshape(-1,2).round(6)],axis=0,return_inverse=True);cu=cu.reshape(-1,4);nu=len(u_);vu=u_[:,0].astype(int);co=u_[:,1:].copy()
+isl=cg.connected_components(sp.coo_matrix((np.ones(len(cu)*4),(cu.ravel(),np.roll(cu,-1,1).ravel())),(nu,nu)))[1];box=[]
+for k in range(isl.max()+1):
+    m=isl==k;ff=cu[isl[cu[:,0]]==k];p=co[m];a3=np.linalg.norm(np.cross(Y[vu[ff[:,2]]]-Y[vu[ff[:,0]]],Y[vu[ff[:,3]]]-Y[vu[ff[:,1]]]),axis=1).sum();d1,d2=co[ff[:,2]]-co[ff[:,0]],co[ff[:,3]]-co[ff[:,1]];a2=np.abs(d1[:,0]*d2[:,1]-d1[:,1]*d2[:,0]).sum();p=p*np.sqrt(a3/a2)
+    alt=Y[vu[m],2] if ca or giro(Y[vu[m]]).mean()<0 else -(ab(Y[vu[m]])@A1);g_=np.linalg.lstsq(np.c_[p,np.ones(len(p))],alt,rcond=None)[0][:2];t=u(g_);p=p@np.array([[t[1],t[0]],[-t[0],t[1]]])
+    if np.sign((d1[:,0]*d2[:,1]-d1[:,1]*d2[:,0]).sum())<0:print('isola specchiata',k)
+    p-=p.min(0);co[m]=p;box.append((p.max(0),k))
+UVm=co.copy()   # metri, per la trama
+# disposizione a scaffali
+LA=1.36 if ca else 1.17;M_=.012;xx=yy=M_;rig=0;pos={}
+for (w,h),k in sorted(box,key=lambda b:-b[0][1]):
+    if xx+w>LA:xx=M_;yy+=rig+M_;rig=0
+    pos[k]=(xx,yy);co[isl==k]+=[xx,yy];xx+=w+M_;rig=max(rig,h)
+fondo=yy+rig+M_;LATO=max(LA,fondo+.10);print('pezze',len(box),'lato foglio m',round(LATO,2),'mm per pixel',round(LATO/R*1e3,2),[b[0].round(2).tolist() for b in box])
+# --- parti aggiunte, tutte calcolate dalla stoffa: la stessa regola vale a riposo e in ogni forma
+be=e[np.array([len(a)==1 for a in fa])];vic={}
+for a,b in be:vic.setdefault(a,[]).append(b);vic.setdefault(b,[]).append(a)
+giri=[];vis=set()
+for s in vic:
+    if s in vis:continue
+    l=[s];vis.add(s);a=s
+    while True:
+        q=[t for t in vic[a] if t not in vis]
+        if not q:break
+        a=q[0];vis.add(a);l.append(a)
+    giri.append(np.array(l))
+AG=[];tro=cKDTree(X)
+def lega(p,k=14,s=.007):
+    d,i=tro.query(p,k=k);w=np.exp(-(d/s)**2)+1e-9;return sp.csr_matrix((( w/w.sum(1)[:,None]).ravel(),(np.repeat(np.arange(len(p)),k),i.ravel())),(len(p),len(X)))
+dent=sp.identity(n0)-lap(f0,n0)
+for l in giri:
+    m=len(l);tg=Y[np.roll(l,-1)]-Y[np.roll(l,1)];print('bordo',m,Y[l].mean(0).round(2))
+    verso=1.;xi=X[:n0];w=np.cross(tg,nor(X)[l]);int_=(dent@xi)[l]-xi[l]
+    if (w*int_).sum()>0:verso=-1.
+    a=np.arange(m);b=np.roll(a,-1);q=np.concatenate([np.c_[a+m*j,b+m*j,b+m*(j+1),a+m*(j+1)] for j in range(3)]);s=np.r_[0,np.cumsum(np.linalg.norm(Y[l]-Y[np.roll(l,-1)],axis=1))]
+    AG.append(dict(f=q,l=l,verso=verso,s=s,righe=[0,.002,.004,.015],tipo='bordo',osso=np.tile(l,4),strato=5 if ca else 4))
+def fn_bordo(a,x,nn):
+    l,ve=a['l'],a['verso'];p,q=x[l],nn[l];t=x[np.roll(l,-1)]-x[np.roll(l,1)];w=np.cross(t,q);w/=np.maximum(np.linalg.norm(w,axis=1)[:,None],1e-9);w=(.5*w+.25*(np.roll(w,1,0)+np.roll(w,-1,0)))*ve
+    r=[(p,q+w*.25),(p+w*SP*.45-q*SP*.5,w),(p-q*SP,-q*.7+w*.5),(p-q*SP-w*.011,-q)];return np.concatenate([i for i,_ in r]),np.concatenate([i for _,i in r])
+def fn_lega(a,x,nn):
+    N_=a['P']@nn;N_/=np.linalg.norm(N_,axis=1)[:,None];return a['P']@x+a['h'][:,None]*N_+a['o'],None
+if not ca:
+    for l in giri:
+        if abs(Y[l,0].mean())<.2:continue
+        sg=np.sign(Y[l,0].mean());ax=AV*[sg,1,1];p=Y[l];cc=p.mean(0);e1=u(np.cross(ax,[0,1,0]));e2=np.cross(ax,e1);th=np.arctan2((p-cc)@e2,(p-cc)@e1);r=np.linalg.norm((p-cc)-((p-cc)@ax)[:,None]*ax,axis=1);o_=np.argsort(th);m=52;t=np.linspace(-np.pi,np.pi,m,endpoint=False);rr=np.interp(t,th[o_],r[o_],period=2*np.pi)
+        pr=np.array([(.006,-.0008),(-.0005,-.0004),(-.0026,.0016),(-.0022,.0045),(.003,.0064),(.012,.0070),(.0195,.0066),(.0215,.0050),(.0235,.0062),(.032,.0070),(.041,.0064),(.0445,.0046),(.0440,.0022),(.040,.0008)]);S_,H=pr[:,0],pr[:,1];k=len(pr);ond=np.stack([np.interp(t,np.linspace(-np.pi,np.pi,15),np.r_[q:=rng.normal(size=14),q[:1]]) for _ in range(k)]);ond=cv2.GaussianBlur(np.tile(ond,(1,3)),(0,0),1.2)[:,m:2*m]
+        sc=np.maximum(S_,.004);P0=(cc+np.cos(t)[None,:,None]*rr[None,:,None]*e1+np.sin(t)[None,:,None]*rr[None,:,None]*e2-sc[:,None,None]*ax).reshape(-1,3);h=(H[:,None]+.0016*(H[:,None]>.003)+ond*.0011*(H[:,None]>.003)).ravel();of=(-(S_-sc)[:,None]-.0018*np.roll(ond,3,1)*(H[:,None]>.003)).reshape(-1,1)*ax
+        a=np.arange(m);b=np.roll(a,-1);q=np.concatenate([np.c_[a+m*j,b+m*j,b+m*(j+1),a+m*(j+1)] for j in range(k-1)]);s=np.r_[t+np.pi,2*np.pi]*rr.mean()
+        PL=lega(P0,90,.017);AG.append(dict(f=q,P=PL,h=h,o=of,s=s,righe=np.r_[0,np.cumsum(np.hypot(np.diff(S_),np.diff(H)))],tipo='risvolto',osso=cKDTree(X[:n0]).query(P0)[1],strato=4,m=m))
+else:
+    def cordone(pt,r=.0017,lati_=6):
+        """pt: x, z, altezza sulla stoffa davanti"""
+        pt=np.array(pt,float);s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(pt*[1,1,1],axis=0),axis=1))];k=max(4,int(s[-1]/.004));t=np.linspace(0,s[-1],k);from_=__import__('scipy.interpolate',fromlist=['x']).PchipInterpolator(s,pt);q=from_(t);dav=np.where(nor(X)[:,1]<-.2)[0];i=dav[cKDTree(X[dav][:,[0,2]]).query(q[:,:2])[1]];P0=X[i].copy();P0[:,0],P0[:,2]=q[:,0],q[:,1]
+        AG.append(dict(tipo='cordone',P=lega(P0,24,.008),h=q[:,2],o=np.zeros((k,3)),r=r,n=lati_,s=t,strato=6,osso=np.repeat(cKDTree(X[:n0]).query(P0)[1],lati_),f=np.concatenate([np.c_[np.arange(lati_)+lati_*j,np.roll(np.arange(lati_),-1)+lati_*j,np.roll(np.arange(lati_),-1)+lati_*(j+1),np.arange(lati_)+lati_*(j+1)] for j in range(k-1)]),fine=(P0,)))
+        P1=(AG[-1]['P']@X);AG[-1]['o']=np.c_[P0[:,0]-P1[:,0],np.zeros(k),P0[:,2]-P1[:,2]]
+    zt=Y[(np.abs(Y[:,0])<.02)&(Y[:,1]<0),2].max();zb=zt-.017
+    for j in range(5):   # lacci incrociati
+        a,b=zt-.045-.021*j,zt-.045-.021*(j+1)
+        for sg in(1,-1):cordone([(-.0085*sg,a,-.001),(-.006*sg,a-.002,.0026),(0,(a+b)/2,.0026+.0022*(sg>0)),(.006*sg,b+.002,.0026),(.0085*sg,b,-.001)],.0013)
+    for sg in(1,-1):
+        cordone([(.013*sg,zb,-.001),(.010*sg,zb,.003),(.003*sg,zb-.001,.0052),(0,zb-.002,.0055)])
+        cordone([(0,zb-.002,.0058),(.012*sg,zb+.008,.0075),(.030*sg,zb+.010,.0055),(.041*sg,zb-.001,.0042),(.034*sg,zb-.012,.0042),(.014*sg,zb-.008,.0062),(0,zb-.002,.0070)])
+        cordone([(0,zb-.003,.0055),(.009*sg,zb-.022,.0050),(.015*sg,zb-.045,.0040),(.018*sg-.003,zb-.074,.0032)])
+    cordone([(-.0045,zb+.003,.0055),(-.001,zb+.0035,.0092),(.003,zb-.002,.0098),(.0015,zb-.007,.0085),(-.0035,zb-.006,.0060)],.0022)
+def fn_cord(a,x,nn):
+    p,_=fn_lega(a,x,nn);N_=a['P']@nn;t=np.gradient(p,axis=0);t/=np.maximum(np.linalg.norm(t,axis=1)[:,None],1e-9);b=np.cross(t,N_);b/=np.maximum(np.linalg.norm(b,axis=1)[:,None],1e-9);q=np.cross(b,t);w=np.linspace(0,2*np.pi,a['n'],endpoint=False);d=(np.cos(w)[None,:,None]*b[:,None]+np.sin(w)[None,:,None]*q[:,None]);rr=np.full(len(p),a['r']);return (p[:,None]+d*rr[:,None,None]).reshape(-1,3),d.reshape(-1,3)
+RIENTRA=np.zeros(len(X))
+if not ca:   # sotto il risvolto la manica si ritira, cosi' le sue pieghe non lo attraversano
+    s_=.082-(ab(c.P@Y)-G['gomito'])@AV;RIENTRA=.0022*(1-ls((s_-.032)/.012))*ls((c.W[:,col('DEF-forearm','DEF-elbow')].sum(1)-.3)/.3)
+LIS=np.zeros_like(X)
+if not ca:   # il bordo di colletto e scollo e' una linea pulita: si toglie lo zigzag dei quadrati
+    for l in giri:
+        if Y[l,2].mean()>1.4:
+            q=X[l].copy()
+            for _ in range(6):q=.5*q+.25*(np.roll(q,1,0)+np.roll(q,-1,0))
+            LIS[l]=np.clip(q-X[l],-.006,.006)
+def calcola(x):
+    x=x+LIS
+    nn=nor(x);P_,N_=[(x-nn*RIENTRA[:,None])[:n0][vu]],[nn[:n0][vu]]
+    for a in AG:
+        if a['tipo']=='bordo':p,q=fn_bordo(a,x,nn)
+        elif a['tipo']=='cordone':p,q=fn_cord(a,x,nn)
+        else:
+            p,_=fn_lega(a,x,nn);q=norm(p,a['f'])*a.setdefault('sg',np.sign((norm(p,a['f'])[a['m']*5:a['m']*6]*(a['P']@nn)[a['m']*5:a['m']*6]).sum()))
+        P_.append(p);N_.append(q)
+    p,q=np.concatenate(P_),np.concatenate(N_);return p,q/np.maximum(np.linalg.norm(q,axis=1)[:,None],1e-9)
+p0,q0=calcola(X);base=nu;FQ=[cu];UVA=[co];UVM=[UVm];OS=[vu];ST=[np.full(nu,5 if ca else 4)];xb=M_;yb=fondo+.004;off=nu;CU=[];hb=0
+# strisce: bordi, risvolti, cordini. Le strisce chiuse finiscono sul primo punto: la ripetizione della trama e' coperta da un punto doppio
+pd,add=[np.arange(nu)],[]
+for a in AG:
+    q=a['f'];nv=len(a['osso'])
+    if a['tipo']=='cordone':k,l_=len(a['s']),a['n'];s=np.repeat(a['s'],l_);rg=np.tile(np.arange(l_)*.0018,k);ori=np.arange(nv)
+    else:
+        m=len(a['osso'])//len(a['righe']);k=len(a['righe']);ori=np.concatenate([np.r_[np.arange(m),0]+m*j for j in range(k)]);s=np.tile(a['s'],k);rg=np.repeat(a['righe'],m+1);A_=np.arange(m);q=np.concatenate([np.c_[A_+(m+1)*j,A_+1+(m+1)*j,A_+1+(m+1)*(j+1),A_+(m+1)*(j+1)] for j in range(k-1)])
+        if a['tipo']=='bordo' :pass
+    w,h=s.max(),rg.max()
+    t=np.c_[s,rg];
+    if w>LATO-2*M_:t[:,0]*=(LATO-2*M_)/w;w=LATO-2*M_
+    if xb+w>LATO-M_:xb=M_;yb+=hb+.004;hb=0
+    UVA.append(t+[xb,yb]);UVM.append(np.c_[s,rg]);xb+=w+.006;hb=max(hb,h);pd.append(ori+base);base+=nv;OS.append(a['osso'][ori]);ST.append(np.full(len(ori),a['strato']));FQ.append(q+off);off+=len(ori)
+assert yb+hb<LATO,(yb+hb,LATO)
+pd=np.concatenate(pd);FQ=np.concatenate(FQ);UVA=np.concatenate(UVA)/LATO;UVM=np.concatenate(UVM);OS=np.concatenate(OS);ST=np.concatenate(ST);x,nn=p0[pd],q0[pd]
+# verso delle facce come le normali
+gn=np.cross(x[FQ[:,2]]-x[FQ[:,0]],x[FQ[:,3]]-x[FQ[:,1]]);gir=(gn*nn[FQ].sum(1)).sum(1)<0;FQ[gir]=FQ[gir][:,::-1]
+# diagonale piu' corta
+d1=np.linalg.norm(x[FQ[:,0]]-x[FQ[:,2]],axis=1);d2=np.linalg.norm(x[FQ[:,1]]-x[FQ[:,3]],axis=1);TR=np.concatenate([np.where((d1<=d2)[:,None],FQ[:,[0,1,2]],FQ[:,[0,1,3]]),np.where((d1<=d2)[:,None],FQ[:,[0,2,3]],FQ[:,[1,2,3]])])
+# tangenti
+def tang(x,nn):
+    a,b,c_=[TR[:,i] for i in range(3)];e1,e2=x[b]-x[a],x[c_]-x[a];s1,s2=UVA[b]-UVA[a],UVA[c_]-UVA[a];d=s1[:,0]*s2[:,1]-s2[:,0]*s1[:,1];d=np.where(np.abs(d)<1e-14,1e-14,d)[:,None];tu=(e1*s2[:,1:]-e2*s1[:,1:])/d;tv=(e2*s1[:,:1]-e1*s2[:,:1])/d;A_=np.linalg.norm(np.cross(e1,e2),axis=1)[:,None]
+    T=np.zeros_like(x);Bv=np.zeros_like(x)
+    for i in range(3):np.add.at(T,TR[:,i],tu*A_);np.add.at(Bv,TR[:,i],tv*A_)
+    T-=nn*(T*nn).sum(1)[:,None];T/=np.maximum(np.linalg.norm(T,axis=1)[:,None],1e-12);return T,np.where((np.cross(nn,T)*Bv).sum(1)>=0,1.,-1.)
+T,wt=tang(x,nn);FO={}
+for k,d in c.D.items():
+    for L_,l in(('L',c.lato),('R',1-c.lato)):
+        dd=d*l[:,None]
+        if np.abs(dd).max()<5e-4:continue
+        p,q=calcola(X+dd);FO[f'{k}_{L_}']=((p[pd]-x).astype('f'),(q[pd]-nn).astype('f'))
+W_=c.W0[OS]
+# --- texture
+@njit
+def stendi(uv,val,R,out,pieno):
+    for k in range(len(uv)):
+        a,b,c=uv[k]*R-.5;d=(b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1])
+        if abs(d)<1e-12:continue
+        x0=max(0,int(np.floor(min(a[0],b[0],c[0]))));x1=min(R-1,int(np.ceil(max(a[0],b[0],c[0]))));y0=max(0,int(np.floor(min(a[1],b[1],c[1]))));y1=min(R-1,int(np.ceil(max(a[1],b[1],c[1]))))
+        for y in range(y0,y1+1):
+            for x in range(x0,x1+1):
+                w1=((x-a[0])*(c[1]-a[1])-(c[0]-a[0])*(y-a[1]))/d;w2=((b[0]-a[0])*(y-a[1])-(x-a[0])*(b[1]-a[1]))/d;w0=1-w1-w2
+                if w0>-.03 and w1>-.03 and w2>-.03:
+                    for q in range(val.shape[2]):out[y,x,q]=w0*val[k,0,q]+w1*val[k,1,q]+w2*val[k,2,q]
+                    pieno[y,x]=1
+def riempi(o,p):
+    _,l=cv2.distanceTransformWithLabels(1-p,cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL);y,xq=np.where(p>0);m=np.zeros(l.max()+1,int);m[l[y,xq]]=np.arange(len(y));i=m[l];return o[y[i],xq[i]]
+k=len(x);gr=np.zeros((R,R,16),'f');pi=np.zeros((R,R),'u1');fod=np.zeros(k);fod[nu:]=1;Yv=np.r_[Y[vu],x[nu:]];stendi(UVA[TR],np.c_[Yv,nn,T,wt,ST/8.,fod,x,np.ones(k)][TR],R,gr,pi)
+# normale fine della stoffa: la maglia suddivisa porta le pieghe che quella di gioco non ha
+cc_=co[cu]/LATO;mv=.5*(cc_+np.roll(cc_,-1,1));me_=cc_.mean(1);fu=np.stack([cc_,mv,np.repeat(me_[:,None],4,1),np.roll(mv,1,1)],2).reshape(-1,4,2);NF=nor(X);con=X.copy();Lf=sp.identity(len(X))-.6*lap(f,len(X));av=[]
+for g_ in(3,10,30):
+    q=X.copy()
+    for _ in range(g_):q=Lf@q
+    av.append(((X-q)*NF).sum(1))
+fine=np.zeros((R,R,6),'f');pf=np.zeros((R,R),'u1');val=np.c_[NF,np.stack(av,1)];stendi(np.r_[fu[:,[0,1,2]],fu[:,[0,2,3]]],val[np.r_[f[:,[0,1,2]],f[:,[0,2,3]]]],R,fine,pf)
+pf&=(gr[:,:,11]<.01).astype('u1');P3,N3,T3,w3=gr[:,:,:3],gr[:,:,3:6],gr[:,:,6:9],gr[:,:,9:10];un_=lambda a:a/np.maximum(np.linalg.norm(a,axis=2)[:,:,None],1e-6);N3,T3=un_(N3),un_(T3);B3=np.cross(N3,T3)*np.sign(w3);Nf=np.where((pf>0)[:,:,None],un_(fine[:,:,:3]),N3)
+nx,ny=(Nf*T3).sum(2),(Nf*B3).sum(2)
+# altezza di cuciture, orli e punti, in metri
+mm=.001;q=P3.reshape(-1,3);H=np.zeros(R*R,'f');filo=np.zeros(R*R,'f');usu=np.zeros(R*R,'f');sul=(gr[:,:,11].ravel()<.01)&(pi.ravel()>0)
+def cucitura(d,lungo,dove,prof=.8,ribatti=5*mm,punto=3.4*mm,due=False):
+    """solco, lembo ripiegato da un lato e punti a vista"""
+    global H,filo;d=np.where(dove,d,1.);H-=prof*mm*np.exp(-(d/(.9*mm))**2);H+=.55*mm*prof*ls((d+.5*mm)/(1.2*mm))*(1-ls((d-ribatti-2*mm)/(1.5*mm)))
+    for r in((ribatti,-ribatti) if due else (ribatti,)):
+        t=np.mod(lungo/punto,1);m_=np.exp(-((d-r)/(.55*mm))**2)*ls(t/.12)*(1-ls((t-.62)/.12));H-=.35*mm*np.exp(-((d-r)/(1.3*mm))**2);H+=.5*mm*m_;filo=np.maximum(filo,m_)
+def orlo(d,lungo,dove,alto):   # orlo ripiegato: piu' spesso fino alla riga di punti
+    global H,filo;d=np.where(dove,d,1.);H+=.7*mm*(1-ls((d-alto)/(1.2*mm)));t=np.mod(lungo/(3.8*mm),1);m_=np.exp(-((d-alto+2.5*mm)/(.55*mm))**2)*ls(t/.12)*(1-ls((t-.62)/.12));H-=.3*mm*np.exp(-((d-alto+2.5*mm)/(1.4*mm))**2);H+=.45*mm*m_;filo=np.maximum(filo,m_)
+px,py,pz=q.T
+if ca:
+    zt=Y[:,2].max();ztop=1.045-.02*ls((-py+.02)/.15);fi=fianco(q);cucitura(fi,pz,sul&(np.abs(px)>.03)&(pz<ztop-.036),.9);cucitura(px,np.where(pz>.86,pz,py),sul&(np.abs(px)<.03)&(pz>.80)&(pz<ztop-.036)&(~((py<0)&(pz>.905))),.9)
+    cucitura(ztop-.034-pz,np.arctan2(px,-py)*.15,sul&(pz>.9),.7,4*mm);orlo(pz-.105,np.arctan2(px-np.sign(px)*.145,py-.05)*.055,sul&(pz<.2),22*mm)
+    an_=np.arctan2(px,-py);r_=np.interp(an_,np.linspace(-np.pi,np.pi,200),cv2.GaussianBlur(rng.normal(size=(1,200)).astype('f'),(0,0),1.3)[0]*2.2);cas=sul&(pz>ztop-.075);H+=np.where(cas,1.1*mm*r_*np.exp(-((ztop-.030-pz)/.022)**2),0)   # arricciatura del laccio
+    pat=sul&(py<0)&(np.abs(px)<.05)&(pz>.89)&(pz<ztop-.034);H-=np.where(pat,1.2*mm*np.exp(-(px/(1.1*mm))**2),0);cucitura(np.abs(px)-.017,pz,pat,.5,2*mm)
+    for j in range(6):
+        for sg in(1,-1):
+            zz=Y[(np.abs(Y[:,0])<.02)&(Y[:,1]<0),2].max()-.045-.021*j;d=np.where(pat,np.hypot(px-sg*.0085,pz-zz),1);H+=.5*mm*np.exp(-((d-2.2*mm)/(.8*mm))**2);H-=1.*mm*np.exp(-(d/(1.3*mm))**2);usu-=.9*np.exp(-(d/(1.2*mm))**2)
+    usu+=.45*np.exp(-((pz-.545)/.07)**2)*ls((-fi-.01)/.04)+.25*np.exp(-((pz-.86)/.09)**2)*ls((fi-.02)/.05);spo=.55*(1-ls((pz-.10)/.20))
+    BASE=np.array([63,51,45.]);FILO=np.array([84,69,57.])
+else:
+    gm=giro(q);fi=fianco(q);ma=gm>0;cucitura(gm,np.where(pz>1.33,py,pz),sul&(np.abs(px)>.12)&(np.abs(gm)<.03)&(pz>1.262),.8,4.5*mm);cucitura(fi,pz,sul&~ma&(np.abs(px)>.1)&(pz<1.34),.7,4*mm);cucitura(-fi+.006,np.abs(px),sul&~ma&(np.abs(px)>.05)&(pz>1.38),.8,4.5*mm)
+    bm=basso(q);cucitura(lsott(q),ab(q)@A1,sul&ma&(bm>.0),.6,4*mm);ct=1.532+.35*(py-.03)
+    an_=np.arctan2(px,-(py-.03))*.075;cucitura(pz-(ct-.036),an_,sul&(np.abs(px)<.16)&(pz>1.40),1.1,3*mm);cucitura(ct-pz-.001,an_,sul&(np.abs(px)<.12)&(pz>1.43),.1,4*mm)
+    wf=.0015+.020*ls((pz-1.375)/.15)**.8;sc=sul&(py<.03)&(pz>1.366)&(np.abs(px)<.06);cucitura(np.abs(px)-wf-.001,pz,sc,.1,5*mm);orlo(pz-.885,np.arctan2(px,-py)*.17,sul&(pz<.95),18*mm)
+    spo=.22*(1-ls((pz-.885)/.06))+.18*np.exp(-((ct-pz)/.014)**2)*(np.abs(px)<.12);BASE=np.array([156,139,119.]);FILO=np.array([133,115,93.])
+Hi=riempi(H.reshape(R,R)[:,:,None],pi)[:,:,0];m_=LATO/R;gx=cv2.Sobel(Hi,cv2.CV_32F,1,0,ksize=3)/8/m_;gy=cv2.Sobel(Hi,cv2.CV_32F,0,1,ksize=3)/8/m_;bd=cv2.erode(pi,np.ones((3,3),'u1'));gx*=bd;gy*=bd
+def combina(a,b):return a/np.sqrt(np.maximum(1-np.minimum(nx**2+ny**2,.8),.2))+b
+a_,b_=combina(nx,-gx),combina(ny,-gy);l=np.sqrt(a_**2+b_**2+1);NO=np.dstack([a_/l,b_/l])
+def rum(s):r=cv2.GaussianBlur(rng.normal(size=(R,R)).astype('f'),(0,0),s);return r/r.std()
+lin=lambda v:np.where(v<=.04045,v/12.92,((v+.055)/1.055)**2.4);srgb=lambda v:np.where(v<=.0031308,v*12.92,1.055*np.maximum(v,1e-9)**(1/2.4)-.055)
+a1,a2,a3=[np.where(pf>0,fine[:,:,3+i],0) for i in range(3)];cav=np.clip(a1/.0012,-1,1)*.35+np.clip(a2/.003,-1,1)*.4+np.clip(a3/.006,-1,1)*.25   # creste + , fondo delle pieghe -
+U3=usu.reshape(R,R);S3=(spo*1.).reshape(R,R) if np.ndim(spo) else np.zeros((R,R));chi=1+.022*rum(60)+.022*rum(18)+.022*rum(5)+np.clip(cav,-1,1)*(.11 if ca else .055)+(.20 if ca else .1)*np.maximum(U3,0)+.7*np.minimum(U3,0)
+C=lin(BASE/255)[None,None]*np.clip(chi,.15,1.6)[:,:,None];cor=(np.abs(gr[:,:,10]-.75)<.01);C=np.where(cor[:,:,None],lin(np.array([128,98,66.])/255)*np.clip(chi,.5,1.5)[:,:,None],C);F_=cv2.GaussianBlur(filo.reshape(R,R),(0,0),.5)[:,:,None]*.75;C=C*(1-F_)+lin(FILO/255)*F_
+S3=np.clip(S3*(1+.45*rum(14)+.25*rum(40)),0,.8)*(pf>0);C=C*(1-S3[:,:,None])+lin((np.array([84,70,56.]) if ca else np.array([122,104,82.]))/255)*S3[:,:,None]
+LU=np.clip(1+np.minimum(a2/.004,0)*.42+np.minimum(a3/.008,0)*.35+np.minimum(a1/.0015,0)*.15,.28,1);LU=cv2.GaussianBlur(LU.astype('f'),(0,0),1.5);ru=np.clip((.93 if ca else .88)-.05*np.maximum(cav,0)-.10*np.maximum(U3,0),0,1)
+salva=lambda n,i:cv2.imwrite(f'texture/{n_c}_{n}.png',(np.clip(riempi(i if i.ndim==3 else i[:,:,None],pi)[::-1],0,1)*255+.5).astype('u1')[:,:,::-1])
+salva('colore',srgb(C).astype('f'));salva('normale',np.dstack([NO*.5+.5,np.ones((R,R))]).astype('f'));salva('orm',np.dstack([np.ones((R,R)),ru,np.zeros((R,R))]).astype('f'));salva('luce',np.repeat(LU[:,:,None],3,2))
+pickle.dump(dict(x=x,n=nn,ta=np.c_[T,wt],uv=UVA,uv2=UVM,w=W_,i=TR,strato=ST,forme=FO,osso=OS,B=B),open(f've/{n_c}_gioco.pkl','wb'));print(n_c,'punti',len(x),'triangoli',len(TR),'forme',len(FO))

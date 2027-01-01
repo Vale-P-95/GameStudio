@@ -91,8 +91,10 @@ for k,f,lu in(('testa','volto_rugosita',.86),('mano_L','mano_dx_rugosita',1.),('
 r0=rv.copy()
 for _ in range(120):rv=.995*(L@rv)+.005*.60;rv[fx]=r0[fx]
 salva('corpo_rugosita',np.clip(cv2.resize(campo(rv),(2048,2048))-(cv2.resize(lum(fine),(2048,2048))-1)*.25*cv2.resize(vic[:,:,0],(2048,2048)),0,1).astype('f'))
+# tinta del volto: una parte di CALDA su tutto il volto, uguale ovunque, cosi' lineamenti, barba e macchie non cambiano. VOLTO=0 riporta al volto di prima
+VOLTO=float(os.environ.get('VOLTO','.6'))
 # collo della testa: barba e macchie si spengono negli ultimi 3 cm invece di finire di colpo sulla cucitura. Il volto non cambia
 d=o['testa'];s_=(d['x']-o['piani']['collo'][0])@o['piani']['collo'][1];a=np.zeros((R,R,1),'f');pp=np.zeros((R,R),'u1');stendi((d['uv']*1.)[d['i']].astype('f8'),s_[d['i']][:,:,None].astype('f8'),R,a,pp);a=riempi(a,pp)[:,:,0];im=cv2.imread(T+'volto_colore.png').astype('f');k=(.15+.85*ls(a/.035))[:,:,None];k=np.where((pp>0)[:,:,None]|(a[:,:,None]<.03),k,1);sf=cv2.GaussianBlur(im,(0,0),14);im=sf+(im-sf)*k
 def scalda(im,w):return srgb(lin(np.clip(im/255,0,1))*(1+(CALDA[::-1]-1)*w[:,:,None]))*255
-w=np.where((pp>0)|(a<.03),1-ls((a-.012)/.05),0);w=np.where(a<-.05,1,w);cv2.imwrite('texture/volto_colore.png',(scalda(im,cv2.GaussianBlur(w.astype('f'),(0,0),6))+.5).clip(0,255).astype('u1'))
+w=np.where((pp>0)|(a<.03),1-ls((a-.012)/.05),0);w=np.where(a<-.05,1,w);w=np.maximum(w,VOLTO);cv2.imwrite('texture/volto_colore.png',(scalda(im,cv2.GaussianBlur(w.astype('f'),(0,0),6))+.5).clip(0,255).astype('u1'))
 d=o['mano_R'];s_=np.abs((d['x']-o['piani']['R'][0])@o['piani']['R'][1]);im=cv2.imread(T+'mano_dx_colore.png').astype('f');M_=im.shape[0];a=np.zeros((M_,M_,1),'f');pp=np.zeros((M_,M_),'u1');stendi((d['uv']*1.)[d['i']].astype('f8'),s_[d['i']][:,:,None].astype('f8'),M_,a,pp);a=riempi(a,pp)[:,:,0];cv2.imwrite('texture/mano_dx_colore.png',(scalda(im,1-.55*ls((a-.01)/.10))+.5).clip(0,255).astype('u1'))
