@@ -153,7 +153,7 @@ def specchio(c):
                     continue
 
                 def pos(w, v, d, z0=z0):
-                    z = z0 + pend * w + v * (passo + 0.015)
+                    z = np.minimum(z0 + pend * w + v * (passo + 0.015), PIEDE + 0.28)  # oltre bucherebbe il pavimento della cabina
                     return N.P(R.p, R.SPECCHIO + d - 0.016 * (1 - v), lato * np.minimum(w, largo(z) + 0.01), z)
                 N.striscia(c, M("pece"), N.passi(w0, w1, 0.35), pos, N.ASSE, NERO, dietro=M("marcio"))
                 for w in (w0 + 0.12, w1 - 0.12):

@@ -140,7 +140,7 @@ def fascia(c, dove, asse, raggio, alta=0.11, chiodi=8):
     N.teste(c, np.asarray(dove) + n * (raggio + d), n, 0.022)
 
 
-def staffa(c, punti, larga, traverso, spessa=0.008):
+def staffa(c, punti, larga, traverso, spessa=0.008, colore=None):
     """Una bandella di ferro piegata che segue i punti; `traverso`: da che parte e' larga."""
     p, w = np.asarray(punti, float), np.asarray(traverso, float)
     w = w / np.linalg.norm(w) * larga / 2
@@ -150,7 +150,7 @@ def staffa(c, punti, larga, traverso, spessa=0.008):
     q = np.stack([p - w, p - w + n, p + w + n, p + w], 0)
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
     uv = np.stack(np.meshgrid(s, [0, spessa, larga, larga + spessa, 2 * larga]), -1)
-    griglia(c, FERRO, q, uv + c.caso.random(2), N.RUGGINE * c.a_caso(0.75, 1.0) * np.ones((4, len(p), 1)), True)
+    griglia(c, FERRO, q, uv + c.caso.random(2), (N.RUGGINE if colore is None else colore) * c.a_caso(0.75, 1.0) * np.ones((4, len(p), 1)), True)
 
 
 def bozzello(c, dove, su, verso, lungo=0.34):

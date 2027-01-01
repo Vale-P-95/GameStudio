@@ -471,7 +471,7 @@ def main():
                        # le ante aperte fermano anche loro: la larga lungo il parapetto, la stretta al muro (pontile_cancello_panca.py)
                        modello=dict(nodo="Cancello", chiuso="AnteChiuse", aperto="AnteAperte"),
                        ante_aperte=[punto(40.28, 4.86, BANCHINA) + punto(43.5, 4.66, BANCHINA + 2.5), punto(38.45, 9.95, BANCHINA) + punto(39.98, 9.60, BANCHINA + 2.5)])] + nave[0] + V.botole,
-        scale_a_pioli=nave[1] + V.scale + base["scale_a_pioli"], pareti=V.pareti, argini=V.argini, prove=V.prove, strada_alta=nave[2], porta_della_cabina=nave[3], giro_del_relitto=nave[4], salita_dagli_scogli=nave[5], salita_al_tetto=nave[6],
+        scale_a_pioli=nave[1] + V.scale + base["scale_a_pioli"], pareti=V.pareti, argini=V.argini, prove=V.prove, strada_alta=nave[2], porta_della_cabina=nave[3], giro_del_relitto=nave[4], salita_dagli_scogli=nave[5], salita_al_tetto=nave[6], giro_degli_interni=nave[7],
     )
     (DATI / "zone_grigio.json").write_text(json.dumps(dati, ensure_ascii=False).replace('{"nome"', '\n{"nome"') + "\n")
     print(len(base["pezzi"]), "pezzi del porto,", len(pezzi), "in tutto")
