@@ -8,8 +8,8 @@ extends Node
 const DIR := "res://audio/wren/%s_%02d.wav"
 const TAKES := {
 	&"wren_step_grass": 5,
-	&"wren_step_wood": 5,
-	&"wren_step_stone": 4,
+	&"wren_step_wood": 8,
+	&"wren_step_stone": 6,
 	&"wren_step_mud": 4,
 	&"wren_step_water": 4,
 	&"wren_swim_stroke": 3,
@@ -36,7 +36,7 @@ const TAKES := {
 	&"wren_climb_grab": 2,
 	&"ui_error": 2,
 	&"wren_step_gravel": 5,
-	&"wren_step_leaves": 5,
+	&"wren_step_leaves": 8,
 	&"wren_step_snow": 5,
 	&"wren_step_ice": 5,
 	&"wren_step_sand": 6,

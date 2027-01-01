@@ -92,3 +92,15 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** un raggio trova la forma, la forma porta il nome del pezzo; il nome vince sul materiale dove erba o ghiaia coprono la roccia.
 - **Come si usa:** un pezzo nuovo prende il passo del suo materiale; se è coperto da altro si aggiunge il nome in `pezzi`.
 - **Limiti:** segue i pezzi, non le macchie dipinte sul terreno.
+
+### Suono agganciato all'onda disegnata
+- **Che cosa fa:** contro scogli e banchine si sente ogni onda che si rompe, nel momento in cui la cresta arriva.
+- **Stato:** nel porto di prova.
+- **Dove sta:** `src/levels/narrows_porto/harbour_audio.gd` (`wave_due`, `break_spot`), voce `frangenti` in `data/porto_suoni.json`.
+- **Costo:** un conto per punto per fotogramma; un lettore per punto.
+- **Fonte:** inventata, sulla formula del mare (`harbour_sea.gdshader`, `lapping_at`).
+- **Esito in breve:** il botto parte in anticipo di quanto serve al file per arrivare al colpo
+- **Problema:** il mare era un giro di 20 secondi senza legame con le onde viste.
+- **Come funziona:** l'orologio del mare e la mappa delle onde dicono quando la cresta tocca un punto; il suono parte 0,5-0,7 s prima, con volume secondo l'altezza dell'onda nel suo gruppo.
+- **Come si usa:** i punti si cercano da soli vicino a quelli di `mare`; `cerca` e `spazio` li regolano.
+- **Limiti:** solo contro ciò che sta in acqua; la sabbia aspetta un suono nuovo. Da ascoltare nel gioco.

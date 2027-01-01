@@ -341,6 +341,16 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Cercate e non usabili:** catture di spada a due mani. Bath "Touché" non è raggiungibile e ha un file di licenza incerta, Longsword di EUROCAST è chiusa, longsword-spatial-physics-100 su Hugging Face è vuota.
 - **Scartate al primo giro:** 02_08 per il colpo leggero con la lama su un piano (ora la direzione della lama è data a mano); 80_71 senza specchiarla (caricava dal lato sbagliato).
 
+### Salti nuovi, atterraggi, passo furtivo e corsa laterale
+- **Che cosa fa:** Darà a Wren due salti nuovi, atterraggi diversi per altezza, camminata accovacciata e corsa laterale.
+- **Stato:** in prova. Prime pose respinte da Valerio il 1/1/2027; si rifanno dai video veri. Niente nel gioco.
+- **Dove sta:** [fonti e video](../ricerche/salti-e-passi/README.md). Le schede respinte sono nella storia della PR 986.
+- **Costo:** nessuno in gioco oltre alle clip.
+- **Fonte:** [video guardati](../ricerche/salti-e-passi/README.md)
+- **Problema:** mancano un salto da fermo che copra i varchi corti, un salto che si aggrappa e il passo furtivo; con il nemico agganciato Wren va di lato con il ciclo della corsa in avanti.
+- **Scartato:** pose ricavate dall'archivio CMU, con lo scheletro stilizzato come riferimento, e pose scritte a mano. Le mosse non si capivano e mancava il video vero (E-292).
+- **Come funziona:** per ogni mossa un video vero di lato, pose ricavate dai suoi fotogrammi, tavola con il fotogramma accanto a Wren, poi animazione.
+
 ### Guardia degli scarponi
 - **Che cosa fa:** Evita che gli scarponi entrino negli scalini, guardando un attimo avanti.
 - **Stato:** in prova. Non nel gioco.

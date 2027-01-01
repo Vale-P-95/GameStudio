@@ -28,7 +28,7 @@
 		"notte": "amb_narrows_sea_night_01",
 		"misura": 16.0,
 		"portata": 75.0,
-		"livello": 3.0,
+		"livello": 0.0,
 		"respiro": 23.0,
 		"calma": -7.0,
 		"punti": [
@@ -38,6 +38,14 @@
 			[-44.0, 0.0, -16.0], [-31.0, 0.0, -18.0], [-38.0, 0.0, 4.0], [-24.0, 0.0, 12.0],
 			[14.0, 0.0, 40.0], [42.0, 0.0, 40.0]
 		]
+	},
+	"frangenti": {
+		"gruppo": "Sea",
+		"misura": 9.0,
+		"portata": 40.0,
+		"livello": 0.0,
+		"cerca": 9.0,
+		"spazio": 9.0
 	},
 	"vento": {
 		"gruppo": "Wind",
