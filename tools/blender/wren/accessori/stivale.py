@@ -75,7 +75,7 @@ def rilassa(x,x0,dentro,rc,lv,lu,ld,mob,giri,kb,rb,mr):
                         d=x[i,j]-dentro[i,j];n=rc[i,j];s=(d*n).sum()
                         if s<0:x[i,j]-=s*n
                         d=x[i,j]-x0[i,j];s=(d*n).sum()
-                        if s>.0065:x[i,j]-=(s-.0065)*.3*n
+                        if s>.0055:x[i,j]-=(s-.0055)*.3*n
         v=x-xp
         for i in range(h):
             for j in range(w):
@@ -87,9 +87,10 @@ def costruisci():
     b=S[:,:,2]<.05;S[:,:,2]=np.where(b,np.maximum(S[:,:,2],soletta(S[:,:,1])-.0005),S[:,:,2])
     I,_=forma(.0042,.0165,.0042);I=liscia(I,10,fi|True);N=normali(S);c=S.mean(1,keepdims=True);N*=np.sign((N*(S-c)).sum())
     # pieghe: fra mezzo polpaccio e il rinforzo del tallone
-    i0=int(np.where(tipo<.318)[0][0]);i1=int(np.where(tipo<-46)[0][0]);X=S[i0:i1,:-1].copy();z=X[:,:,2];lv=np.linalg.norm(np.diff(X,axis=0),axis=2);lu=np.linalg.norm(np.roll(X,-1,1)-X,axis=2);t=np.linspace(0,1,len(lv));ecc=1+.170*ls(t/.34)*ls((1-t)/.16);a0=np.arange(NU)/NU*2*np.pi
-    ecc=ecc[:,None]*(1+.030*np.sin(a0*2+1.0+9*t[:,None])*ls(t/.2)[:,None]);ecc=np.maximum(ecc,1);davanti=.5+.5*np.cos(a0);lv=lv*np.where(True,ecc,1);j1=np.roll(np.arange(NU),-1);d0=np.linalg.norm(X[1:][:,j1]-X[:-1],axis=2);d1=np.linalg.norm(X[1:]-X[:-1][:,j1],axis=2);m=.5*(lv/ np.linalg.norm(np.diff(X,axis=0),axis=2));e=m*2;ld=np.stack([np.sqrt(np.maximum(d0**2+(e**2-1)*(lv/e)**2,1e-12)),np.sqrt(np.maximum(d1**2+(e**2-1)*(lv/e)**2,1e-12))],2);lv=np.r_[lv,lv[-1:]]
-    rng=np.random.default_rng(11);ru=cv2.GaussianBlur(np.tile(rng.normal(size=(len(X),NU)),(1,3)),(0,0),5,sigmaY=2)[:,NU:2*NU];ru/=ru.std();Nx=N[i0:i1,:-1];mob=np.ones(len(X));mob[:3]=0;mob[-3:]=0;x=X+Nx*(ru*.0016*mob[:,None])[:,:,None]
+    i0=int(np.where(tipo<.285)[0][0]);i1=int(np.where(tipo<-46)[0][0]);X=S[i0:i1,:-1].copy();z=X[:,:,2];lv=np.linalg.norm(np.diff(X,axis=0),axis=2);lu=np.linalg.norm(np.roll(X,-1,1)-X,axis=2);t=np.linspace(0,1,len(lv));ecc=1+.165*ls(t/.50)*ls((1-t)/.16);a0=np.arange(NU)/NU*2*np.pi
+    irr=cv2.GaussianBlur(np.tile(np.random.default_rng(5).normal(size=(len(t),NU)),(1,3)),(0,0),11,sigmaY=5)[:,NU:2*NU];irr/=irr.std()   # il cuoio non cede uguale dappertutto: le pieghe non sono anelli
+    ecc=ecc[:,None]*(1+(.030*np.sin(a0*2+1.0+9*t[:,None])+.045*irr)*ls(t/.2)[:,None]);ecc=np.maximum(ecc,1);davanti=.5+.5*np.cos(a0);lv=lv*np.where(True,ecc,1);j1=np.roll(np.arange(NU),-1);d0=np.linalg.norm(X[1:][:,j1]-X[:-1],axis=2);d1=np.linalg.norm(X[1:]-X[:-1][:,j1],axis=2);m=.5*(lv/ np.linalg.norm(np.diff(X,axis=0),axis=2));e=m*2;ld=np.stack([np.sqrt(np.maximum(d0**2+(e**2-1)*(lv/e)**2,1e-12)),np.sqrt(np.maximum(d1**2+(e**2-1)*(lv/e)**2,1e-12))],2);lv=np.r_[lv,lv[-1:]]
+    rng=np.random.default_rng(11);ru=cv2.GaussianBlur(np.tile(rng.normal(size=(len(X),NU)),(1,3)),(0,0),5,sigmaY=2)[:,NU:2*NU];ru/=ru.std();Nx=N[i0:i1,:-1];mob=np.ones(len(X));mob[:3]=0;mob[-3:]=0;x=X+Nx*(ru*.0022*mob[:,None])[:,:,None]
     x=rilassa(x,X,np.ascontiguousarray(I[i0:i1,:-1]),np.ascontiguousarray(Nx),lv,lu,ld,mob,220,.10,5,7);S2=S.copy();S2[i0:i1,:-1]=x;S2[:,-1]=S2[:,0];S2=liscia(S2,2,np.ones(len(S2),bool))
     # il cuoio montato scende dritto fino alla suola: niente vuoto sotto il bordo
     c=contorno(S2.reshape(-1,3),.016,.0);ct=cKDTree(ricampiona(c,np.linspace(0,1,1500)));q=S2.reshape(-1,3);h=q[:,2]-soletta(q[:,1]);d,i=ct.query(q[:,:2]);S2=(q+np.c_[(ct.data[i]-q[:,:2])*(ls((.018-h)/.012)*ls((.020-d)/.008)*(q[:,2]<.06))[:,None],np.zeros(len(q))]).reshape(S2.shape)

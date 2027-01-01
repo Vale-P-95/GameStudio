@@ -1,7 +1,7 @@
 """Cintura sopra il farsetto: fibbia ad anello con ardiglione, passante, borsa con olivella e due pendenti per il fodero.
 Tutto e' scritto in coordinate della cintura: s lungo il giro (0 davanti, + verso la sinistra di Wren), h in altezza, o distanza dal panno."""
 from pezze import *;from scipy.spatial import ConvexHull
-CUOIO=[65,47,35];BORSA=[79,57,43];FERRO=[128,121,113];LEGNO=[126,92,58];LACCIO=[128,95,64];Z0,HB,SP=1.030,.022,.0034
+CUOIO=[65,47,35];BORSA=[79,57,43];FERRO=[128,121,113];LEGNO=[126,92,58];LACCIO=[128,95,64];PENDE=[88,63,47];Z0,HB,SP=1.030,.022,.0034
 z_=np.load('ve/farsetto_riposo.npz');FX=z_['x'];_f=z_['f'];_c=FX[_f].mean(1);FP=np.r_[FX,_c,.5*(FX[_f[:,0]]+FX[_f[:,1]]),.5*(FX[_f[:,1]]+FX[_f[:,2]])]
 M=1440;_a=np.linspace(0,2*np.pi,M+1);_d=np.c_[np.sin(_a),-np.cos(_a)]
 def anello(z):
@@ -60,17 +60,17 @@ def pezze():
         """fascetta chiusa attorno alla cinghia"""
         b=HB+.0016;c=[(s0,-b+.010,dietro),(s0,-b,dietro+.0004),(s0,-b-.0016,alto*.5),(s0,-b+.0004,alto-.0006),(s0,-b*.5,alto),(s0,0,alto),(s0,b*.5,alto),(s0,b-.0004,alto-.0006),(s0,b+.0016,alto*.5),(s0,b,dietro+.0004),(s0,b-.010,dietro)];P,N,M_,_=striscia(c,w,sp,7,n=44);N*=np.sign((N*M_)[14:30].sum());return foglio(nome,P,N,sp,pezzo,CUOIO,dis,1,(3,3),.003)
     o.append(giro_(.0500,.0058,.0076+SP+.0026,0,'passante',lambda S:orlo(S,2.2,3.6)))
-    for i,s0 in enumerate((.1235,.1560)):   # pendenti per il fodero: staffa, anello di ferro, linguetta
+    for i,s0 in enumerate((.1235,.1600)):   # pendenti per il fodero: staffa, anello di ferro, linguetta
         al=SP+.0028;b=HB+.0016;c=[(s0,b-.012,-.0004),(s0,b,0),(s0,b+.0016,al*.5),(s0,b-.0004,al-.0005),(s0,b*.5,al),(s0,0,al),(s0,-b*.6,al),(s0,-b-.002,al),(s0,-b-.0090,al+.0006),(s0,-b-.0125,al-.0018),(s0,-b-.0095,al-.0044),(s0,-b-.002,al-.0052)]
         fo=lambda t:np.interp(t,[0,.60,.74,.84,1],[1,1,.74,.60,.66]);P,N,M_,cc=striscia(c,.0115,.0026,7,forma=fo,n=60);N*=np.sign((N*M_)[16:36].sum())
         def dst(S,sp=.0026):
             u,v,d=orlo(S,2.6,3.6);vv=v-.0745;[punti(S,vv-k*mm,u,3.2,.6,.5,.5,(u>.003)&(u<.020)) for k in(-2.2,2.2)]
-        o.append(foglio(f'staffa{i}',P,N,.0026,'cintura',CUOIO,dst,1,(3,3),.003));hr=-b-.0170;a=np.linspace(0,2*np.pi,29)[:-1];o.append(ferro(f'campanella{i}',np.c_[s0+.0100*np.sin(a),hr+.0092*np.cos(a),al-.0014+.0006*np.cos(a)],.00165,8,True))
-        h1=hr-.0092;c=[(s0,h1-.018,.0001),(s0,h1-.004,.0003),(s0,h1+.0026,al-.0038),(s0,h1+.0036,al-.0008),(s0,h1+.0012,al+.0018),(s0,h1-.006,al+.0016),(s0,h1-.018,.0072),(s0,h1-.050,.0066),(s0,h1-.0800,.0064)]
-        fo=lambda t:np.interp(t,[0,.10,.2,.3,.42],[.7,.66,.62,.72,1])*np.where(t>.88,np.sqrt(np.clip(1-((t-.88)/.12)**2,.0,1))*.62+.38,1);P,N,M_,cc=striscia(c,.0130,.0036,9,forma=fo,n=64);N*=np.sign((N*M_)[28:].sum())
+        o.append(foglio(f'staffa{i}',P,N,.0026,'cintura',PENDE,dst,1,(3,3),.003));hr=-b-.0170;a=np.linspace(0,2*np.pi,29)[:-1];o.append(ferro(f'campanella{i}',np.c_[s0+.0100*np.sin(a),hr+.0092*np.cos(a),al-.0014+.0006*np.cos(a)],.00165,8,True))
+        h1=hr-.0092;c=[(s0,h1-.018,.0001),(s0,h1-.004,.0003),(s0,h1+.0026,al-.0038),(s0,h1+.0036,al-.0008),(s0,h1+.0012,al+.0018),(s0,h1-.006,al+.0030),(s0,h1-.018,.0108),(s0,h1-.050,.0112),(s0,h1-.0800,.0104)]
+        fo=lambda t:np.interp(t,[0,.10,.2,.3,.42],[.7,.66,.62,.72,1])*np.where(t>.88,np.sqrt(np.clip(1-((t-.88)/.12)**2,.0,1))*.62+.38,1);P,N,M_,cc=striscia(c,.0145,.0052,9,forma=fo,n=64);N*=np.sign((N*M_)[28:].sum())
         def dli(S):
             u,v,d=orlo(S,2.8,3.8,True,False);[punti(S,v-.0355-k*mm,u,3.2,.6,.5,.5,(u>.004)&(u<.019)) for k in(0,)]
-        o.append(foglio(f'linguetta{i}',P,N,.0034,'cintura',CUOIO,dli,1,(3,3),.004))
+        o.append(foglio(f'linguetta{i}',P,N,.0050,'cintura',PENDE,dli,1,(3,3),.004))
     return o+borsa()
 SB=-.1480;PI=(SB,.55);HT=-HB-.0015   # borsa: centro lungo la cintura, quanto resta piatta, quota della bocca
 AL=.106
