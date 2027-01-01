@@ -1,6 +1,6 @@
 # Vestiti di Wren sul corpo nuovo: piano
 
-**Stato:** 1/1/2027. Il corpo è approvato (D-122). Tappa 1, camicia e calzoni, fatta: [confronto](../../production/qa/evidence/wren-vestiti/2-capi.jpg), aspetta il parere di Valerio. Le altre tappe cominciano dopo. Crediti spesi: zero.
+**Stato:** 1/1/2027. Il corpo è approvato (D-122). Tappa 1, camicia e calzoni, fatta e ritoccata: [confronto](../../production/qa/evidence/wren-vestiti/2-capi.jpg), aspetta il parere di Valerio. Le altre tappe cominciano dopo. Crediti spesi: zero.
 
 **Riferimenti approvati** (file del progetto, `wren/tavole-definitive/`): `3-vestito.png` per come cadono addosso, `7-vestito-smontato.png` per i pezzi e i materiali, `8-mani-stivali.png` per gli stivali, `4-spada.png` per i passanti. Un solo vestito (D-071), solo il Wren realistico (D-104).
 

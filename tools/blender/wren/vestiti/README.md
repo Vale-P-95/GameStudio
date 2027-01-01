@@ -16,11 +16,11 @@ I calzoni si calcolano prima della camicia, che ci cade sopra.
 | `01_forma.py <capo>` | superficie larga attorno al corpo, tagliata agli orli, a quadrati regolari | `ve/<capo>_forma.npz` |
 | `02_cade.py <capo> riposo` | la stoffa cade con il corpo fermo | `ve/<capo>_riposo.npz` |
 | `02_cade.py <capo> <forme>` | la stoffa in ogni posa correttiva | `ve/pose/` |
-| `03_accorda.py <capo>` | accorda le pieghe fra loro finché la pelle non buca, e misura | `ve/<capo>_forme.npz` |
+| `03_accorda.py <capo> [giri]` | accorda le pieghe fra loro finché la pelle non buca, e misura; 14 giri, per la camicia 18 | `ve/<capo>_forme.npz` |
 | `04_cuci.py <capo>` | spessore, risvolti, lacci, UV e texture | `ve/<capo>_gioco.pkl`, `texture/` |
 | `VESTITI=camicia,calzoni ../corpo-nuovo/16_gioco.py` | personaggio per Godot con i capi, senza la pelle sempre nascosta | `gioco/wren_corpo.glb` |
-| `05_tavole.py <cartella>` | tavole approvate e foto di Godot affiancate | la cartella indicata |
+| `05_tavole.py <cartella>` | tavola approvata, prima e dopo affiancati; legge da `/tmp` le foto `w1`, `w4`, `w5`, `dd` e le stesse con `p_` davanti per la versione di prima | la cartella indicata |
 
 `base.py` carica corpo e pesi, `stoffa.py` contiene la simulazione, `capo.py` calcola il capo come farà il gioco.
 
-Progetto di prova per Godot, script delle foto, modello e texture sono in `/mnt/project-files/wren/vestiti-nuovi/`. Il laccio dei calzoni è un pezzo a parte (`wren_calzoni_laccio`): sotto la camicia va nascosto, altrimenti la buca.
+Progetto di prova per Godot, script delle foto, modello e texture sono in `/mnt/project-files/wren/vestiti-nuovi/`. Laccio e cintura dei calzoni sono un pezzo a parte (`wren_calzoni_laccio`): sotto la camicia va nascosto, altrimenti la buca. Le foto si fanno con `prova-godot/aiuti/foto.sh`, al massimo due Godot insieme. La ruvidezza del volto corretta al naso è `texture/volto_rugosita.png` negli stessi file.

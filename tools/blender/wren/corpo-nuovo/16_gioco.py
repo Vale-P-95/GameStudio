@@ -54,7 +54,7 @@ if 'calzoni' not in VESTITI:agg('wren_mutande',parte(d2,np.arange(len(d2['i'])),
 nasc=busto(cen)&(cen[:,2]>.752+.018)&(alto(cen)<-.018);brac=c['w'][:,[i for i,q in enumerate(B) if q.startswith(('DEF-upper_arm','DEF-forearm','DEF-elbow','DEF-hand'))]].sum(1)[c['i']].mean(1);z_=np.where(brac>.97,np.where(cen[:,0]>0,1,2),np.where(cen[:,2]>.9,0,np.where(cen[:,0]>0,3,4)))
 lb=(np.c_[np.abs(cen[:,0]),cen[:,1:]]-G['gomito'])@A1
 if 'calzoni' in VESTITI:nasc|=(brac<.5)&(cen[:,2]>.19)&(cen[:,2]<1.0)
-if 'camicia' in VESTITI:nasc|=((brac<.5)&(cen[:,2]>=1.0)&((cen[:,2]<1.30)|((cen[:,2]<1.425)&((cen[:,1]>.02)|(np.abs(cen[:,0])>.10)))))|((brac>=.5)&(lb<.030))|((cen[:,2]>1.42)&(cen[:,2]<1.510+.35*(cen[:,1]-.03))&((cen[:,1]>.02)|(np.abs(cen[:,0])>.045)))
+if 'camicia' in VESTITI:nasc|=((brac<.5)&(cen[:,2]>=1.0)&((cen[:,2]<1.30)|((cen[:,2]<1.425)&((cen[:,1]>.02)|(np.abs(cen[:,0])>.10)))))|((brac>=.5)&(lb<-.010))|((cen[:,2]>1.42)&(cen[:,2]<1.510+.35*(cen[:,1]-.03))&((cen[:,1]>.02)|(np.abs(cen[:,0])>.045)))
 for k,n in enumerate(('busto','braccio_sx','braccio_dx','gamba_sx','gamba_dx')):agg('wren_corpo_'+n,parte(c,np.where((z_==k)&~nasc)[0]))
 for n,L in(('sx','L'),('dx','R')):
     d=o['mano_'+L];pi=o['piani'][L];q=np.abs((d['x']-pi[0])@pi[1]);f=ls(q/.055);d['altro'][:,3]=d['altro'][:,3]*f+.985*(1-f)   # sul polso restava l'ombra della manica
@@ -69,7 +69,8 @@ for n,q in P.items():
 for n in VESTITI:
     q=pickle.load(open(f've/{n}_gioco.pkl','rb'));J,w=glb.quattro(q['w'],[nn.index(b) for b in q['B']]);k=len(q['x'])
     fo={'cor_'+a:dict(POSITION=glb.gira(b),NORMAL=glb.gira(c_)) for a,(b,c_) in q['forme'].items()};tutto=dict(POSITION=glb.gira(q['x']),NORMAL=glb.gira(q['n']),TANGENT=np.c_[glb.gira(q['ta'][:,:3]),q['ta'][:,3:]],TEXCOORD_0=q['uv']*[1,-1]+[0,1],TEXCOORD_1=q['uv2'],COLOR_0=np.c_[q['strato']/8,np.ones(k),np.full(k,.5),np.ones(k)],JOINTS_0=J,WEIGHTS_0=w)
-    for nome,ff in((n,q['strato'][q['i'][:,0]]!=6),(n+'_laccio',q['strato'][q['i'][:,0]]==6)):   # il laccio e' un pezzo a parte: sotto la camicia si spegne
+    sop=(q['strato'][q['i'][:,0]]==6)|((n=='calzoni')&(q['x'][q['i'],2].min(1)>.975))   # laccio e fascia in vita sono un pezzo a parte: sotto la camicia, che arriva a 0,885, si spengono e non la bucano
+    for nome,ff in((n,~sop),(n+'_laccio',sop)):
         if ff.any():v,i=np.unique(q['i'][ff],return_inverse=True);agg('wren_'+nome,dict({a:b[v] for a,b in tutto.items()},i=i.reshape(-1,3),forme={a:{z:y[v] for z,y in b.items()} for a,b in fo.items()},materiale='stoffa'))
 W.salva('gioco/wren_corpo.glb');print('punti x forme correttive',tot,'MB',os.path.getsize('gioco/wren_corpo.glb')/1e6)
 g=gioco.Gioco();json.dump(CD.dati(g),open('gioco/correttive.json','w'));json.dump({n:m.tolist() for n,_,m in os_},open('gioco/ossa_riposo.json','w'))

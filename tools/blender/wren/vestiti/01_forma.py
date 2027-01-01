@@ -2,7 +2,7 @@
 from base import *;import bpy
 from scipy.ndimage import gaussian_filter;from skimage.measure import marching_cubes
 capo=sys.argv[1];h=.006;ca=capo=='calzoni'
-lo,hi=(np.array([-.30,-.26,.06]),np.array([.30,.26,1.12])) if ca else (np.array([-.50,-.27,.80]),np.array([.50,.27,1.62]))
+lo,hi=(np.array([-.30,-.26,.06]),np.array([.30,.26,1.12])) if ca else (np.array([-.50,-.36,.80]),np.array([.50,.36,1.62]))
 ax=[np.arange(lo[i],hi[i],h) for i in range(3)];P=np.stack(np.meshgrid(*ax,indexing='ij'),-1);sh=P.shape[:3];P=P.reshape(-1,3)
 # il corpo per la stoffa: per i calzoni niente braccia
 k=iu if not ca else iu[braccio[iu]<.3];d,i=cKDTree(V[k]).query(P,workers=-1,distance_upper_bound=.12);ok=np.isfinite(d);i=k[np.where(ok,i,0)];s=np.where(ok,np.sign(((P-V[i])*n_[i]).sum(1))*d,np.nan);z=P[:,2]
@@ -16,15 +16,15 @@ def chiuso(s,R):
     c=chiudi(s,R);return np.where(s<R-.008,np.minimum(s,c),s)
 T=lambda z,*q:np.interp(z,*zip(*sorted(q)))
 if ca:
-    off=T(z,(1.06,.006),(1.0,.008),(.93,.010),(.86,.011),(.70,.012),(.60,.016),(.52,.017),(.44,.012),(.30,.011),(.20,.018),(.12,.018))
-    off+=.014*np.exp(-((z-.845)/.03)**2-(P[:,0]/.05)**2)      # cavallo comodo
-    s=chiuso(s,.03);sg=1.6
+    off=T(z,(1.06,.006),(1.0,.008),(.93,.010),(.86,.011),(.70,.014),(.60,.021),(.52,.024),(.44,.017),(.34,.014),(.25,.022),(.18,.028),(.12,.024))
+    dentro=np.exp(-(np.maximum(np.abs(P[:,0])-.012,0)/.022)**2)*ls((z-.62)/.06)*(1-ls((z-.855)/.03));off=off*(1-dentro)+.0055*dentro   # fra le cosce poca stoffa: il cavallo resta alto
+    s=np.where(dentro>.15,s,chiuso(s,.03));sg=1.3
 else:
     b=braccio[i];arm=ls((b-.15)/.7);t=(P-G['gomito'])@A1*np.sign(1);l=np.abs(P[:,0])*A1[0]+P[:,1]*A1[1]+P[:,2]*A1[2]-G['gomito']@A1
-    bu=T(z,(.84,.024),(.95,.020),(1.06,.030),(1.15,.027),(1.30,.014),(1.42,.007),(1.47,.004),(1.60,.003));br=T(l,(-.26,.011),(-.10,.016),(0,.017),(.07,.010),(.12,.008))
+    bu=T(z,(.84,.017),(.95,.019),(1.06,.026),(1.15,.027),(1.30,.017),(1.42,.008),(1.47,.004),(1.60,.003))+.014*ls((np.abs(P[:,0])-.07)/.08)*ls((1.31-z)/.12)*ls((z-.90)/.14);br=T(l,(-.26,.013),(-.10,.021),(0,.022),(.07,.011),(.12,.008))
     off=bu*(1-arm)+br*arm;sg=1.5
 if not ca:
-    k=iu[braccio[iu]<.25];d=cKDTree(V[k]).query(P,workers=-1)[0];dentro_=(s<0)&(arm<.5);tr=np.where(dentro_,-d,d);tr=chiuso(tr,.07)
+    k=iu[braccio[iu]<.25];d=cKDTree(V[k]).query(P,workers=-1)[0];dentro_=(s<0)&(arm<.5);tr=np.where(dentro_,-d,d);tr=chiuso(tr,.15)
     s=np.where((z>1.44),s-off,np.minimum(tr-bu,np.where(arm>.02,s-off,.12)))
     off=0
 f=gaussian_filter((s-off).reshape(sh),sg);v,t,_,_=marching_cubes(f,0,spacing=(h,)*3);v+=lo
@@ -49,7 +49,7 @@ if ca:
 else:
     v,t=taglia(v,t,v[:,2]-.885);f_=u(G['polso']-G['gomito']);l=np.c_[np.abs(v[:,0]),v[:,1:]]-G['gomito'];v,t=taglia(v,t,np.where(np.abs(v[:,0])>.24,.082-l@f_,1))
     v,t=taglia(v,t,1.532+.35*(v[:,1]-.03)-v[:,2])                       # bordo del colletto, piu' alto dietro
-    w=.0015+.020*ls((v[:,2]-1.375)/.15)**.8;v,t=taglia(v,t,np.where((v[:,1]<.03)&(v[:,2]>1.372),np.abs(v[:,0])-w,1))
+    w=.0036+.019*ls((v[:,2]-1.375)/.15)**.8;v,t=taglia(v,t,np.where((v[:,1]<.03)&(v[:,2]>1.372),np.abs(v[:,0])-w,1))
 # solo il pezzo grande
 import scipy.sparse.csgraph as cg
 c=cg.connected_components(sp.coo_matrix((np.ones(len(t)*2),(np.r_[t[:,0],t[:,1]],np.r_[t[:,1],t[:,2]])),(len(v),)*2))[1];m=np.bincount(c).argmax();t=t[c[t[:,0]]==m];u_,j=np.unique(t,return_inverse=True);v,t=v[u_],j.reshape(-1,3)

@@ -16,6 +16,9 @@ def ascella(giri_):   # all'ascella la stoffa si piega su se stessa: lì le form
     for k in ks:
         if k.startswith('spalla'):
             for _ in range(giri_):D[k]=D[k]+a*(Ls@D[k]-D[k])
+    fo=ls((1.20-X[:,2])/.14)[:,None]   # in basso le braccia sollevano la camicia tutta insieme: niente grinze che sembrano strappi
+    for k in ks:
+        for _ in range({'anca':10,'spalla':110,'gomito':0}[k.split('_')[0]]):D[k]=D[k]+fo*(Ls@D[k]-D[k])
 ab_=np.c_[np.abs(X[:,0]),X[:,1:]];ascella(40)
 an=ancora(X,norm(X,c.f));mar=3.0 if ca else 2.5+1.8*ls((X[:,2]-1.43)/.03)
 def pose_di(k):p=pose.di_forma(k);return p,p
@@ -40,10 +43,10 @@ for no,(a,b) in C:
 la=c.lato[:,None];ra=V[an]
 def valuta(no,corr=True):
     Cp,Vp,Np,T,M,wL,wR=dati[no];x=X+sum((w*D[k]*la for k,w in wL.items()),np.zeros_like(X))+sum((w*D[k]*(1-la) for k,w in wR.items()),np.zeros_like(X));y=np.einsum('vij,vj->vi',M[:,:,:3],x)+M[:,:,3]
-    d,i=T.query(y,k=10,workers=2);i=sub[i];o=np.linalg.norm(V[i]-ra[:,None],axis=2)<.11;j=o.argmax(1);r=np.arange(len(y));i=i[r,j];s=((y-Vp[i])*Np[i]).sum(1);s=np.where(o[r,j],s,.05)
+    d,i=T.query(y,k=10,workers=4);i=sub[i];o=np.linalg.norm(V[i]-ra[:,None],axis=2)<.11;j=o.argmax(1);r=np.arange(len(y));i=i[r,j];s=((y-Vp[i])*Np[i]).sum(1);s=np.where(o[r,j],s,.05)
     buca=np.maximum(mar*1e-3-s,0);buca=np.where(s<(-.03 if ca else -.012),0,np.minimum(buca,.006));Nq=Np[i].copy();s2=np.full(len(y),.05)
     if Cp:
-        b_=np.where(ve)[0];d,h=Cp[2].query(y[b_],k=8,workers=2);o=np.linalg.norm(CZ.X[h]-X[b_][:,None],axis=2)<.09;jj=o.argmax(1);r=np.arange(len(b_));h=h[r,jj];ss=((y[b_]-Cp[0][h])*Cp[1][h]).sum(1);ok=o[r,jj]&(d[r,jj]<.06);s2[b_]=np.where(ok,ss,.05);p2=np.where(ok&(ss>-.03),np.clip(.0035-ss,0,.006),0);m2=p2>buca[b_];buca[b_[m2]]=p2[m2];Nq[b_[m2]]=Cp[1][h[m2]]
+        b_=np.where(ve)[0];d,h=Cp[2].query(y[b_],k=14,workers=4);o=np.linalg.norm(CZ.X[h]-X[b_][:,None],axis=2)<.09;jj=o.argmax(1);r=np.arange(len(b_));h=h[r,jj];ss=((y[b_]-Cp[0][h])*Cp[1][h]).sum(1);ok=o[r,jj]&(d[r,jj]<.06);s2[b_]=np.where(ok,ss,.05);p2=np.where(ok&(ss>-.05),np.clip(.0065-ss,0,.011),0);m2=p2>buca[b_];buca[b_[m2]]=p2[m2];Nq[b_[m2]]=Cp[1][h[m2]]
     if corr and buca.max()>2e-4:
         q=Nq*buca[:,None];qs=q
         for _ in range(6):qs=L@qs;e=(qs*Nq).sum(1);qs=qs+Nq*np.maximum(buca-e,0)[:,None]
