@@ -19,6 +19,20 @@ const DRAW_DATA := preload("res://assets/art/3d/characters/wren/definitivo/wren_
 ## Picking something up: for every clip when the fingers close, when the thing is put away at the
 ## belt and where the finger tips close, from her feet (`tools/blender/wren/anima/raccogli.py`).
 const PICK_DATA := preload("res://assets/art/3d/characters/wren/definitivo/wren_presa.json")
+## Keeping low: the step, the wait, going down and getting up (`furtivo.py`, `furtivo_fermo.py`).
+const LOW_DATA := preload("res://assets/art/3d/characters/wren/definitivo/wren_furtivo.json")
+const LOW_STEP := &"Furtivo"
+const LOW_STILL := &"Furtivo_Fermo"
+const LOW_DOWN := &"Furtivo_Scende"
+const LOW_UP := &"Furtivo_Sale"
+## Metres of one cycle of the low step: her pace comes from it, so the feet do not slide.
+const LOW_STRIDE := 1.65
+## Top of her hair while low, with a hand of air (m).
+const LOW_HEIGHT := 1.4
+## Where the low step begins from standing still: left foot planted ahead, right one leaving.
+const LOW_START := 0.62
+## The walk begins on the left foot, the low step on the right.
+const LOW_SHIFT := 0.5
 ## Both hands on the crank of a machine, a fixed number of turns to the clip (manovella.py).
 const CRANK := &"Manovella"
 const PICK_LOW := &"Raccogli"
@@ -89,6 +103,9 @@ const BLENDS := {
 	&"Vault_High": 0.16,
 	&"Climb_Up": 0.25,
 	&"Ledge_Pull": 0.25,
+	&"Furtivo_Scende": 0.15,
+	&"Furtivo_Sale": 0.15,
+	&"Furtivo_Fermo": 0.35,
 }
 ## Degrees the point sinks in the loose fist when no blow is under way.
 const LOWERED := 38.0
@@ -144,6 +161,9 @@ var _fall_from := 0.0
 var _landing: StringName
 var _landing_time := 0.0
 var _last_second := 0.0
+## Low or not on the last tick, and the second of going down or getting up; negative when done.
+var _was_low := false
+var _low_time := -1.0
 
 
 func _init(owner_player: Player) -> void:
@@ -162,6 +182,8 @@ static func fit_stats(from: PlayerStats) -> PlayerStats:
 	var weapons: Array[Weapon] = [SWORD]
 	out.melee_weapons = weapons
 	out.stroll_speed = WALK_STRIDE
+	out.crouch_speed = LOW_STRIDE / float(clip_data(LOW_STEP)["dura"])
+	out.crouch_height = LOW_HEIGHT
 	out.roll_time = roll["tempo"]
 	out.roll_distance = roll["strada"]
 	out.roll_iframes = 0.45
@@ -179,7 +201,7 @@ static func fit_stats(from: PlayerStats) -> PlayerStats:
 
 static func clip_data(id: StringName) -> Dictionary:
 	var all := DATA.data as Dictionary
-	for other: JSON in [DRAW_DATA, PICK_DATA]:
+	for other: JSON in [DRAW_DATA, PICK_DATA, LOW_DATA]:
 		if not all.has(String(id)):
 			all = other.data
 	return all[String(id)]
@@ -281,6 +303,7 @@ func _physics_process(delta: float) -> void:
 	model.rotation = player.body.rotation
 	var speed := Vector2(player.velocity.x, player.velocity.z).length()
 	_watch_air(speed, delta)
+	_watch_low(speed, delta)
 	_step(speed, delta)
 	var wanted := _choose(speed, delta)
 	var second: float = wanted[1]
@@ -288,8 +311,7 @@ func _physics_process(delta: float) -> void:
 		clip = wanted[0]
 		_blend.request(float(BLENDS.get(clip, BLEND)))
 		if clip != &"":
-			var library := "take/" if (PICK_DATA.data as Dictionary).has(String(clip)) else "real/"
-			_shot.animation = StringName(library + clip)
+			_shot.animation = StringName(_library_of(clip) + clip)
 	_last_second = second
 	tree.set(&"parameters/pick/blend_amount", 0.0 if clip == &"" else 1.0)
 	tree.set(&"parameters/shot_at/seek_request", second)
@@ -301,6 +323,12 @@ func _physics_process(delta: float) -> void:
 	_carry_sword(delta)
 
 
+static func _library_of(id: StringName) -> String:
+	if (PICK_DATA.data as Dictionary).has(String(id)):
+		return "take/"
+	return "low/" if (LOW_DATA.data as Dictionary).has(String(id)) else "real/"
+
+
 func _planted() -> bool:
 	if player.state in [Player.State.DODGE, Player.State.ROLL]:
 		_planter.drop()
@@ -308,14 +336,42 @@ func _planted() -> bool:
 	return _air_time < AIR_GRACE and player.state in [Player.State.MOVE, Player.State.LAND_HARD]
 
 
+## Going down and getting up: still, with their own move; walking, from step to step.
+func _watch_low(speed: float, delta: float) -> void:
+	var low := player.crouch.is_low
+	if low != _was_low:
+		_was_low = low
+		_still_time = 0.0
+		_gesture = &""
+		_phase = fposmod(_phase + LOW_SHIFT, 1.0)
+		_low_time = low_turn(_low_time, clip_data(LOW_DOWN if low else LOW_UP)["dura"])
+		if speed > STILL:
+			_blend.request(BLENDS[LOW_STILL])
+	elif _low_time >= 0.0:
+		_low_time += delta
+	var ends := float(clip_data(LOW_DOWN if low else LOW_UP)["dura"])
+	if speed > STILL or _low_time >= ends or player.state != Player.State.MOVE:
+		_low_time = -1.0
+
+
+## Second at which going down or getting up begins: halfway through the other one it starts
+## from the same height. Pure.
+static func low_turn(second: float, lasts: float) -> float:
+	return 0.0 if second < 0.0 else clampf(lasts - second, 0.0, lasts)
+
+
 ## Turns the cycle of walk and run by the metres really walked, so the feet do not slide.
 func _step(speed: float, delta: float) -> void:
 	var share := run_share(speed)
 	var stride := lerpf(WALK_STRIDE, RUN_STRIDE, share)
+	if player.crouch.is_low:
+		stride = LOW_STRIDE
 	if speed < STILL:
-		_phase = 0.0
+		_phase = LOW_START if player.crouch.is_low else 0.0
 	_phase = fposmod(_phase + speed * delta / stride, 1.0)
 	tree.set(&"parameters/gait/blend_amount", share)
+	tree.set(&"parameters/low/blend_amount", 1.0 if player.crouch.is_low else 0.0)
+	tree.set(&"parameters/sneak_at/seek_request", _phase * float(clip_data(LOW_STEP)["dura"]))
 	tree.set(&"parameters/walk_at/seek_request", _phase * 64.0 / 60.0)
 	tree.set(&"parameters/run_at/seek_request", _phase * 34.0 / 60.0)
 
@@ -415,6 +471,10 @@ func _choose_traversal() -> Array:
 ## Breath and weight; now and then a gesture, never twice the same in a row.
 func _stand(delta: float) -> Array:
 	_still_time += delta
+	if _low_time >= 0.0:
+		return [LOW_DOWN if player.crouch.is_low else LOW_UP, _low_time]
+	if player.crouch.is_low:
+		return [LOW_STILL, fposmod(_still_time, float(clip_data(LOW_STILL)["dura"]))]
 	if _gesture == &"" and _still_time > GESTURE_AFTER and not player.weapon_drawn:
 		_gesture = GESTURES[_next_gesture]
 		_next_gesture = (_next_gesture + 1) % GESTURES.size()
@@ -470,13 +530,19 @@ func _build_tree() -> void:
 	source = pack.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
 	clips.add_animation_library(&"take", source.get_animation_library(&""))
 	pack.free()
+	pack = (load(FOLDER + "/wren_furtivo.glb") as PackedScene).instantiate()
+	source = pack.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+	clips.add_animation_library(&"low", source.get_animation_library(&""))
+	pack.free()
 	var root := AnimationNodeBlendTree.new()
 	_add_clip(root, &"walk", &"Cammina")
 	_add_clip(root, &"run", &"Corre")
 	_shot = _add_clip(root, &"shot", &"Fermo")
 	_add_clip(root, &"grip", &"Colpo_Leggero")
 	_join(root, &"gait", &"walk_at", &"run_at")
-	_join(root, &"pick", &"gait", &"shot_at")
+	_add_clip(root, &"sneak", &"Fermo").animation = StringName("low/" + LOW_STEP)
+	_join(root, &"low", &"gait", &"sneak_at")
+	_join(root, &"pick", &"low", &"shot_at")
 	var hand := _join(root, &"hand", &"pick", &"grip_at")
 	hand.filter_enabled = true
 	var base := String(clips.get_node(clips.root_node).get_path_to(skeleton))
@@ -798,7 +864,8 @@ func _carry_sword(delta: float) -> void:
 	_sheathed_sword.visible = not in_hand
 	_place_sheath(delta)
 	var blow := clip in [&"Colpo_Leggero", &"Colpo_Pesante"]
-	var firm := blow or _sword_move == SHEATHE
+	# Low, the hand is at the knee: a lowered point would go into the ground.
+	var firm := blow or _sword_move == SHEATHE or player.crouch.is_low
 	firm = firm or _pick == StringName(PICK_LOW + WITH_SWORD) and not has_put_away()
 	if _sword_move == DRAW:
 		firm = _sword_time < float(clip_data(DRAW)["dura"]) - 0.25
