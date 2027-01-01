@@ -1,0 +1,45 @@
+# Superfici nuove del porto: indice
+
+Generato da `tools/blender/narrows_porto/superfici/materiali.py`: non modificarlo a mano.
+
+**Come si usano:** il nome della superficie in Blender è il nome del materiale, le UV sono metri divisi per il lato (`LATI` in `pezzi_veri.py`), la vena del
+legno corre lungo V, la gomena lungo U. Il colore dei vertici tinge il pezzo; l'alfa dei vertici a 0 lo bagna. I parametri (vernice, licheni, muschio, marea...)
+si cambiano in un nuovo `.tres`, senza immagini nuove.
+
+![Tutti i materiali](indice.jpg)
+
+| Materiale | Per che cosa | Lato (m) | Immagini | MB |
+| --- | --- | --- | --- | --- |
+| `intonaco_rosa` | locanda: muri all'aperto | 2 | muro_rosa, 2048 | 10.7 |
+| `intonaco_rosa_riparo` | locanda: sotto la gronda e la pergola | 2 | muro_rosa, 2048 | 0 (già contate) |
+| `intonaco_rosa_rovinato` | locanda: spigoli, zoccolo, lato mare | 2 | muro_rosa, 2048 | 0 (già contate) |
+| `ardesia_licheni` | tetti di locanda e veleria | 1.5 | ardesia_vecchia, 2048 | 10.7 |
+| `trave_vecchia` | travi, pali, macchine pesanti | 1.2 | trave_vecchia, 2048 | 10.7 |
+| `trave_al_sole` | pergola, albero di carico, timpani | 1.2 | trave_vecchia, 2048 | 0 (già contate) |
+| `corteccia_vite` | tronco e tralci della pergola | 0.5 | corteccia_vite, 1024 | 2.7 |
+| `assi_mare` | veleria: pareti e imposte | 1 | assi_mare, 2048 | 10.7 |
+| `assi_mare_umide` | veleria: piede delle pareti, lato nord | 1 | assi_mare, 2048 | 0 (già contate) |
+| `tela_cerata` | veleria: vela stesa e teli | 1.2 | tela_cerata, 1024 | 2.7 |
+| `tela_cerata_bagnata` | teli sotto la pioggia o sul relitto | 1.2 | tela_cerata, 1024 | 0 (già contate) |
+| `granito` | basamenti di veleria e locanda | 1.5 | granito, 2048 | 10.7 |
+| `blocchi_pilone` | ponte di corda: piloni | 1.5 | blocchi_pilone, 2048 | 10.7 |
+| `assi_calpestate` | ponte: assi dove si passa | 1 | assi_calpestate, 2048 | 10.7 |
+| `canapa_grossa` | ponte: gomene portanti e corrimano | 0.16 | canapa_grossa, 1024 | 2.7 |
+| `fasciame_rosso` | relitto: scafo dipinto di rosso | 1 | assi_mare, 2048 | 0 (già contate) |
+| `fasciame_ocra` | relitto: fascia ocra | 1 | assi_mare, 2048 | 0 (già contate) |
+| `fasciame_nudo` | relitto: legno senza vernice, con marea | 1 | assi_mare, 2048 | 0 (già contate) |
+| `legno_marcio` | relitto: interno, chiglia, coste rotte | 0.8 | legno_marcio, 2048 | 10.7 |
+| `ferro_forgiato` | staffe, fasce, catene, chiodi | 0.5 | ferro_forgiato, 1024 | 2.7 |
+| `ferro_arrugginito` | chiodi e ferri del relitto | 0.5 | ferro_forgiato, 1024 | 0 (già contate) |
+| `larice_marea` | pontile della spiaggia | 1 | assi_mare, 2048 | 0 (già contate) |
+| `quercia_catrame` | cancello dello scivolo | 1.2 | trave_vecchia, 2048 | 0 (già contate) |
+| `scafo_miele` | panca con vista | 1 | assi_calpestate, 2048 | 0 (già contate) |
+| `roccia_viva` | scogli e rupe della secca | 1.8 | roccia_viva, 2048 | 10.7 |
+| `muschio_fitto` | pietra coperta, gocciolatoi, lato nord | 1.5 | granito, 2048 | 0 (già contate) |
+| `fango` | secca e piede dei pali | 1.5 | fango, 1024 | 2.7 |
+| `bronzo_verde` | pulegge, serratura, campana | 0.5 | ferro_forgiato, 1024 | 0 (già contate) |
+| `piombo` | toppe dello scafo | 0.5 | ferro_forgiato, 1024 | 0 (già contate) |
+
+Denti di cane (strato sopra pietra e legno, sotto la marea): 2.7 MB. Comuni a tutti (tre trame, licheni e muschio, scaglie): 14.7 MB.
+
+**Totale con tutto in memoria: 127 MB per 29 materiali** (BC7 con mipmap, calcolato). Un materiale del porto di prima ne pesa circa 48.

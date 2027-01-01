@@ -325,7 +325,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 12 | 8 | 3 |
 | [Luce e ombre](#luce-e-ombre) | 40 | 8 | 20 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 7 | 4 | 1 |
-| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 32 | 9 | 11 |
+| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 34 | 9 | 11 |
 | [Piante](#piante) | 19 | 8 | 4 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 30 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 6 | 1 |
@@ -489,6 +489,8 @@ Schede complete: [tecniche/superfici.md](tecniche/superfici.md)
 | <a id="intonaco-scrostato-con-spessore"></a>[Intonaco scrostato con spessore](tecniche/superfici.md#intonaco-scrostato-con-spessore) | nel porto di prova | Dà profondità vera ai bordi dell'intonaco caduto. |
 | <a id="pochi-danni-nel-porto-scelti-a-mano"></a>[Pochi danni nel porto, scelti a mano](tecniche/superfici.md#pochi-danni-nel-porto-scelti-a-mano) | in prova | Rompe il muro solo dove c'è un motivo: la facciata della Casa 1 sulla terrazza (crepa che sale dal crollo per le fughe, due pietre cadute ai piedi) quattro spigoli sulla banchina (stipite della porta del porto, due del pilastro di mezzo della rimessa, quello verso il mare) e due più in alto (la testa del muro all'arrivo della scala, l'angolo della Casa 3), con la sagoma che cambia e i blocchi ai piedi. |
 | <a id="scansioni-libere-rielaborate-per-il-porto"></a>[Scansioni libere rielaborate per il porto](tecniche/superfici.md#scansioni-libere-rielaborate-per-il-porto) | nel porto di prova | Parte da fotografie misurate di intonaco, ardesia e pietra e le avvicina alle tavole. |
+| <a id="molti-materiali-da-poche-immagini-invecchiati-dal-posto"></a>[Molti materiali da poche immagini, invecchiati dal posto](tecniche/superfici.md#molti-materiali-da-poche-immagini-invecchiati-dal-posto) | in prova | dà al porto 29 superfici diverse e mai uguali fra loro con 15 coppie di immagini. |
+| <a id="mappe-del-porto-a-2k-dove-il-4k-non-aggiunge-niente"></a>[Mappe del porto a 2K dove il 4K non aggiunge niente](tecniche/superfici.md#mappe-del-porto-a-2k-dove-il-4k-non-aggiunge-niente) | solo studiata | libera memoria video dai materiali di oggi senza togliere dettaglio. |
 | <a id="lastre-del-selciato-e-assi-del-pontile-da-scansioni-a-confronto-con-le-foto"></a>[Lastre del selciato e assi del pontile da scansioni, a confronto con le foto](tecniche/superfici.md#lastre-del-selciato-e-assi-del-pontile-da-scansioni-a-confronto-con-le-foto) | nel porto di prova | Dà al selciato del porto e al pontile una superficie propria, diversa da quella dei muri e delle travi. |
 | <a id="ardesia-dei-tetti-dallo-spacco-di-una-scansione"></a>[Ardesia dei tetti dallo spacco di una scansione](tecniche/superfici.md#ardesia-dei-tetti-dallo-spacco-di-una-scansione) | nel porto di prova | Dà ai tetti del porto lastre grigio azzurre lisce come nella tavola 6, al posto di una superficie granulosa e gialla. |
 | <a id="corda-di-canapa-da-scansione"></a>[Corda di canapa da scansione](tecniche/superfici.md#corda-di-canapa-da-scansione) | nel porto di prova | Dà alle cime del porto trefoli, solchi e fibre presi da una corda vera. |
