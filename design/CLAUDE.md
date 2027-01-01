@@ -38,7 +38,6 @@ section — accept either heading, never rewrite one into the other.
 **Design order:** Foundation → Core → Feature → Presentation → Polish
 
 **Validation:** Run `/design-review [path]` after authoring any GDD.
-Run `/review-all-gdds` after completing a set of related GDDs.
 
 ## Quick Specs (`design/quick-specs/`)
 
@@ -52,12 +51,12 @@ Use `/quick-design` to author.
 - Interaction pattern library: `design/ux/interaction-patterns.md`
 - Accessibility requirements: `design/accessibility-requirements.md`
 
-Use `/ux-design` to author. Validate with `/ux-review` before passing to `/team-ui`.
+Use `/ux-design` to author. Validate with `/ux-review` before implementing.
 
 > **Accessibility requirements sit OUTSIDE `design/ux/` on purpose.** They are a
 > project-wide standard the per-screen specs consult, not a spec for one screen.
 > `.claude/docs/workflow-catalog.yaml`, the Pre-Production, Production and Polish
-> gates, and `/architecture-review` all check `design/accessibility-requirements.md`
+> gates check `design/accessibility-requirements.md`
 > at that exact path. Do not "tidy" it under `design/ux/` — every one of those
 > checks would stop matching, and the Technical Setup → Pre-Production gate would
 > become unpassable. `/ux-design` states the same rule at its `accessibility` mode.
