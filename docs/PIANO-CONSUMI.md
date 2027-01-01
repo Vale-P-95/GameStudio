@@ -1,6 +1,6 @@
 # Piano dei consumi: token di Claude e crediti Higgsfield
 
-> **Aggiornamento 30/12/2026:** il tetto di 3 sessioni e le "ondate" di questo piano sono superati. Valgono le regole di [REGOLE.md](REGOLE.md) §1.14: nessun tetto, modello scelto per compito.
+> **Documento storico (30/12/2026).** È la proposta del 21/12, nella fase iniziale: non fa testo. Per consumi, sessioni, modelli e generazioni valgono [REGOLE.md](REGOLE.md) §1 e §2.
 
 Scritto il 21/12/2026 alle 09:30 UTC (10:30 in Italia), su richiesta di Valerio (punto 3 del suo messaggio del mattino). **È una proposta:** le sessioni restano in pausa finché Valerio non la approva. Dopo l'approvazione va registrata in [DECISIONS.md](DECISIONS.md) e le regole operative entrano nel §9 di [COORDINATION.md](COORDINATION.md).
 

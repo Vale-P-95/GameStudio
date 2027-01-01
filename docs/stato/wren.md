@@ -4,7 +4,7 @@ Aggiornata al 30/12/2026, sul ramo del gioco `claude/project-thread-so3ybj` (571
 
 > **Attenzione ai rami.** `main` contiene ancora il gioco e il corpo precedenti. Il Wren da usare è quello del ramo del gioco, acceso con `game/wren/realistic`. Percorsi e schede citati qui si riferiscono a quel ramo.
 
-> **Si usa solo questo Wren** (scelta di Valerio, 30/12/2026): nel gioco, nelle prove automatiche, nelle tavole e nelle animazioni. Il corpo precedente è archiviato: non si prova, non si corregge e non si usa come riferimento.
+> **Si usa solo questo Wren** (D-104): nel gioco, nelle prove automatiche, nelle tavole e nelle animazioni. Il corpo precedente è archiviato: non si prova, non si corregge e non si usa come riferimento.
 
 ## 1. Chi è
 
