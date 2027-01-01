@@ -297,6 +297,16 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** nostra.
 - **Errori da non rifare:** un corpo solido qui diventa una sporgenza e Wren ci si arrampica sopra.
 
+### Ritoccare un oggetto in un modello finito, e finestre con una stanza finta
+- **Che cosa fa:** cambia un solo oggetto di un modello del porto senza muovere gli altri, anche dentro le stanze con la luce già calcolata; dà profondità alle finestre dei muri pieni.
+- **Stato:** nel porto di prova dal 1/1/2027, da far vedere a Valerio.
+- **Dove sta:** [innesta.py](../../tools/blender/narrows_porto/innesta.py), [rifai_pezzi.py](../../tools/blender/narrows_porto/zone/rifai_pezzi.py), [aggiungi_alla_stanza.py](../../tools/blender/narrows_porto/aggiungi_alla_stanza.py), [sale_grosso.py](../../tools/blender/narrows_porto/sale_grosso.py), [stanza_finta.gdshader](../../assets/art/environments/narrows_porto/stanza_finta.gdshader).
+- **Come funziona:** il pezzo nuovo si esporta da solo e prende il posto della maglia con lo stesso nome. In una stanza ogni punto nuovo usa la luce del punto più vicino che guarda dalla stessa parte, preso ad almeno 16 cm: accanto ci sono facce nascoste, nere. La finestra calcola nello shader una stanza di 3,4 x 2,5 x 3 m con travi e tenda; il sole non la illumina, perché l'ombra della gronda sul vetro la farebbe sembrare un telo. Le legature seguono il giro più corto attorno ai legni (inviluppo convesso delle sezioni).
+- **Costo:** circa 27 mila triangoli in più fra i sei stenditoi, 2 MB di modelli; una texture di sale da 512 px in tre mappe (circa 1 MB di memoria video). Ms sul PC non misurati.
+- **Fonte:** nostra, nessun credito.
+- **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/oggetti-agganciati-2027-01-01.jpg)
+- **Errori da non rifare:** E-311, E-312.
+
 ### Piante da raccogliere negli orti
 - **Che cosa fa:** quattro piante curative con sagoma e colore diversi, riconoscibili da lontano, da raccogliere o masticare per un effetto a tempo.
 - **Stato:** nel porto di prova dal 29/12, scena con le zone nuove; da approvare sulle immagini.
