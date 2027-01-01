@@ -2,6 +2,23 @@
 
 > **Dal 1/1/2027** sono state tolte 84 skill non usate, che si caricavano in ogni sessione (PR #1006). Se la pagina qui sotto ne nomina una, quel passo si salta. Per riprenderne una: `git checkout 2703eacc -- .claude/skills/<nome>`. Tolte: `adopt`, `ai-authored-content-coherence`, `ai-behavior-trees-utility-ai`, `ai-navigation`, `architecture-review`, `asset-audit`, `blender-stylized-npr`, `bug-triage`, `card-game`, `character-design-narrative`, `content-audit`, `create-architecture`, `create-control-manifest`, `create-epics`, `create-stories`, `cut`, `design-fictional-creature`, `design-plot-twist`, `dialogue-manager`, `dialogue-systems`, `engine-guide`, `fps-shooter`, `game-ai`, `game-bosses`, `game-docs`, `game-jam`, `game-loop`, `game-narrative`, `game-quest-narrative-architect`, `gate-check`, `gd-narrative-design`, `godot-2d-movement`, `godot-csharp`, `godot-multiplayer`, `godot-quest-system`, `godot-tilemap`, `localize`, `milestone-review`, `narrative-and-quest-design`, `onboard`, `pacing-and-the-player-journey`, `patch-notes`, `platformer`, `project-settings`, `prototype`, `puzzle`, `quest-mission-design`, `quest-narrative-coherence`, `release-checklist`, `retrospective`, `reverse-document`, `review-all-gdds`, `roguelike`, `router`, `security-audit`, `setup-engine`, `skill-improve`, `skill-test`, `soak-test`, `sprint-plan`, `sprint-status`, `start`, `story-readiness`, `story-structure-game`, `survival-crafting`, `team-audio`, `team-combat`, `team-level`, `team-live-ops`, `team-narrative`, `team-polish`, `team-qa`, `team-release`, `team-ui`, `tech-debt`, `test-evidence-review`, `test-flakiness`, `test-setup`, `tower-defense`, `vertical-slice`, `visual-novel`, `worldbuilding`, `worldbuilding-and-lore`, `write-changelog`.
 
+## Seconda pulizia: skill di gestione e agenti
+
+Approvata da Valerio il 1/1/2027. Tolte altre 17 skill di gestione: `dev-story`, `story-done`, `project-stage-detect`, `next-step`, `propagate-design-change`, `consistency-check`, `estimate`, `scope-check`, `map-systems`, `qa-plan`, `regression-suite`, `changelog`, `day-one-patch`, `hotfix`, `launch-checklist`, `help`, `settings`. Per riprenderne una:
+
+```bash
+git checkout 153c7eb5 -- .claude/skills/<nome>
+```
+
+Restano 16 agenti (Godot, codice, grafica, audio, prove). Gli altri, compresi Unity e Unreal, sono in `.claude/agents-archive/` e non si caricano. Per riprenderne uno:
+
+```bash
+git mv .claude/agents-archive/<nome>.md .claude/agents/
+```
+
+Il testo di un agente ripreso contiene ancora la vecchia regola del kit «chiedi il permesso prima di ogni file»: va sostituita come negli altri.
+
+
 Regola di Valerio, vale per **ogni sessione**: prima di lavorare, controlla questa mappa e usa davvero le skill della tua disciplina. Le altre regole condivise (proprietà dei file, gerarchia del canone, checklist) sono in [COORDINATION.md](COORDINATION.md); le decisioni già prese in [DECISIONS.md](DECISIONS.md). Le skill installate sono circa 180 (in `.claude/skills/`), più gli agenti di Claude Code Game Studios (`.claude/agents/`) e alcuni plugin e server MCP. Fonti e licenze: [third-party/claude-plugins.md](third-party/claude-plugins.md).
 
 ## Come si usa
