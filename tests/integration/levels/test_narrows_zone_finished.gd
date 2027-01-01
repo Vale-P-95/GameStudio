@@ -14,7 +14,8 @@ const FINISHED: Array[NodePath] = [
 	^"Vedetta",
 	^"Scaletta",
 	^"Cantina",
-	^"Discesa"
+	^"Discesa",
+	^"Riempimenti"
 ]
 const HEDGES: Array[String] = [
 	"CengiaPiante",
@@ -34,9 +35,27 @@ const LANTERN := 0.3
 ## The longest arm a lantern stands on, with the unevenness of the rock (m).
 const ARM := 0.6
 const ROCK: Array[String] = ["Grotta", "Pilastri", "Nicchia", "rupe_nord_4"]
+## What fills the walls, by where one could see through them: under the steps of the tower, over an
+## arch of the fish market, under the sail loft, and the corner of the boat house (x, y, z).
+const FILLS: Dictionary[String, Vector3] = {
+	"RiempieTorre": Vector3(0.75, 6.1, 0.1),
+	"RiempieArchi": Vector3(14.84, 6.62, -10.5),
+	"RiempieVeleria": Vector3(6.9, 15.0, -33.0),
+	"RiempieRimessa": Vector3(39.0, 4.9, -10.2)
+}
 const TURNS := 16
 ## The radius of the hole in the roof of the tower (m): FORO in torre.py.
 const HOLE := 0.72
+## From where Valerio saw the sea or the sky through the ground (eye, where the gap was).
+const GAPS: Dictionary[String, Array] = {
+	"meadow behind the inn": [Vector3(26.2, 26.0, -57.0), Vector3(28.0, 23.0, -62.0)],
+	"end of the lane of the inn": [Vector3(26.7, 24.7, -64.8), Vector3(28.6, 24.0, -69.0)],
+	"west wall of the gardens": [Vector3(32.5, 20.9, -28.0), Vector3(30.5, 18.97, -24.0)],
+	"sea wall of the gardens": [Vector3(34.0, 20.9, -24.0), Vector3(34.0, 18.97, -19.2)],
+	"edge of the gardens over the stairs": [Vector3(28.2, 19.0, -40.5), Vector3(30.7, 18.9, -38.5)],
+	"beside the landing of the slide": [Vector3(40.5, 6.5, -6.0), Vector3(43.5, 3.3, -6.0)],
+	"foot of the cliff in the sea": [Vector3(82.0, -2.4, -4.0), Vector3(82.0, -2.8, -12.0)],
+}
 
 var _level: NarrowsZone
 
@@ -75,6 +94,21 @@ func test_the_finished_pieces_take_their_place() -> void:
 	for title in shore.leaves:
 		assert_object(shore.find_child(title, true, false)).is_null()
 		assert_object(shore.find_child(FinishedCorner.FAR + title, true, false)).is_null()
+
+
+## The holes Valerio found in the walls stay filled, with stone that does not stand in Wren's way.
+func test_the_walls_have_no_holes_to_look_through() -> void:
+	var corner: FinishedCorner = _level.get_node("Riempimenti")
+	for title in FILLS:
+		var fill := corner.find_child(title, true, false) as MeshInstance3D
+		assert_object(fill).override_failure_message(title).is_not_null()
+		var around := (fill.global_transform * fill.get_aabb()).grow(0.15)
+		(
+			assert_bool(around.has_point(FILLS[title]))
+			. override_failure_message("%s: %s" % [title, around])
+			. is_true()
+		)
+	assert_array(corner.find_children("*", "CollisionShape3D", true, false)).is_empty()
 
 
 ## A mesh with a twin for far away needs the distance where they change places: without it both are
@@ -210,8 +244,7 @@ func test_open_leaves_and_tall_gorse_stop_her_body() -> void:
 	await PhysicsTicks.run(self, 3)
 	var space := _level.get_world_3d().direct_space_state
 	var solid: Array[Node3D] = []
-	for room: String in ["LocandaInterno", "CasaPescatori"]:
-		solid.append_array(_level.get_node(room + "/Ante").find_children("*", "", false, false))
+	solid.append_array(_level.get_node("CasaPescatori/Ante").find_children("*", "", false, false))
 	for thorns: Node in _level.find_children("Thorns", "", true, false):
 		solid.append_array(thorns.find_children("*", "", false, false))
 	assert_int(solid.size()).is_greater(100)
@@ -224,3 +257,49 @@ func test_open_leaves_and_tall_gorse_stop_her_body() -> void:
 			. override_failure_message("%s non ferma" % shape.get_path())
 			. is_not_empty()
 		)
+
+
+## The benches under the pergola and the chimney breast are not in the plan: they stop her too, and
+## the road from the door to the bridge stays free beside them.
+func test_the_benches_the_chimney_and_the_panes_of_the_inn_stop_her() -> void:
+	await PhysicsTicks.run(self, 3)
+	var space := _level.get_world_3d().direct_space_state
+	var solids: Dictionary[Vector3, Vector3] = {
+		Vector3(4.2, 23.3, -51.9): Vector3(4.2, 23.3, -51.2),
+		Vector3(7.4, 23.3, -51.9): Vector3(7.4, 23.3, -51.2),
+		Vector3(26.4, 24.5, -60.5): Vector3(25.2, 24.5, -60.5),
+		Vector3(15.7, 24.5, -53.0): Vector3(15.7, 24.5, -56.0),  # the panes of a window
+		Vector3(16.8, 24.2, -54.2): Vector3(16.8, 24.2, -54.9),  # an open leaf of the door
+	}
+	for from in solids:
+		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(from, solids[from]))
+		assert_bool(hit.is_empty()).override_failure_message("%s" % from).is_false()
+	var road := PhysicsRayQueryParameters3D.create(
+		Vector3(16.0, 23.3, -51.9), Vector3(2.0, 23.3, -51.9)
+	)
+	assert_bool(space.intersect_ray(road).is_empty()).is_true()
+
+
+## The sheets of the ground meet: what closes each gap is there, and faces who looks.
+func test_no_gap_in_the_ground_shows_the_sea() -> void:
+	var drawn := _faces_of(_level.get_node(^"Raccordi"))
+	for title in GAPS:
+		var eye: Vector3 = GAPS[title][0]
+		var way := eye.direction_to(GAPS[title][1])
+		var hit := drawn.intersect_ray(eye, way)
+		assert_bool(hit.is_empty()).override_failure_message("aperto: " + title).is_false()
+		if not hit.is_empty():
+			var facing: Vector3 = hit["normal"]
+			assert_float(facing.dot(way)).override_failure_message("di spalle: " + title).is_less(
+				0.0
+			)
+
+
+## The triangles of the meshes of `shore`, to ask them with rays.
+func _faces_of(shore: Node3D) -> TriangleMesh:
+	var faces: PackedVector3Array = []
+	for view: MeshInstance3D in shore.find_children("*", "MeshInstance3D", true, false):
+		faces.append_array(view.global_transform * view.mesh.get_faces())
+	var all := TriangleMesh.new()
+	all.create_from_faces(faces)
+	return all

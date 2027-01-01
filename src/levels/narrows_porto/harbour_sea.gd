@@ -42,6 +42,9 @@ const LEGS := 0.16
 @export var cells := 224
 ## Part of the bed that is already there, as sand of the harbour (x, z, width, depth).
 @export var dry_sand := Rect2(-2.0, 0.0, 62.0, 40.0)
+## Where a finished corner has its own ground right up to the wall, lower than this bed in places:
+## without a hole the bed would show through its pools as dry sand (x, z, width, depth).
+@export var own_ground: Array[Rect2] = [Rect2(11.5, -1.0, 13.0, 9.0)]
 
 var time := 0.0
 var map: Image
@@ -274,6 +277,11 @@ func _by_the_water(room: AABB) -> bool:
 	return false
 
 
+## Whether a cell of the bed lies all in a place that has its own ground.
+func is_own_ground(cell: Rect2) -> bool:
+	return own_ground.any(func(place: Rect2) -> bool: return place.encloses(cell))
+
+
 ## Height of the bed at a point (m): the nearest cell of the map.
 func bed_at(at: Vector2) -> float:
 	var cell := Vector2i((at - CORNER).floor()).clamp(Vector2i.ZERO, Vector2i.ONE * (SIDE - 1))
@@ -331,7 +339,8 @@ func _lay_bed(sand: ShaderMaterial, layer: int) -> void:
 	for j in SIDE - 1:
 		for i in SIDE - 1:
 			var a := j * SIDE + i
-			if inside.has_point(Vector2(points[a].x, points[a].z)):
+			var corner := Vector2(points[a].x, points[a].z)
+			if inside.has_point(corner) or is_own_ground(Rect2(corner, Vector2.ONE)):
 				continue
 			corners.append_array([a, a + 1, a + SIDE, a + 1, a + SIDE + 1, a + SIDE])
 	var arrays := []

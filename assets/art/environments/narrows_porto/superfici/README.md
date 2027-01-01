@@ -15,14 +15,17 @@ si cambiano in un nuovo `.tres`, senza immagini nuove.
 | `intonaco_rosa_rovinato` | locanda: spigoli, zoccolo, lato mare | 2 | muro_rosa, 2048 | 0 (già contate) |
 | `ardesia_licheni` | tetti di locanda e veleria | 1.5 | ardesia_vecchia, 2048 | 10.7 |
 | `trave_vecchia` | travi, pali, macchine pesanti | 1.2 | trave_vecchia, 2048 | 10.7 |
+| `quercia_carico` | montacarichi: travi che portano | 1.2 | trave_vecchia, 2048 | 0 (già contate) |
 | `trave_al_sole` | pergola, albero di carico, timpani | 1.2 | trave_vecchia, 2048 | 0 (già contate) |
 | `corteccia_vite` | tronco e tralci della pergola | 0.5 | corteccia_vite, 1024 | 2.7 |
 | `assi_mare` | veleria: pareti e imposte | 1 | assi_mare, 2048 | 10.7 |
 | `assi_mare_umide` | veleria: piede delle pareti, lato nord | 1 | assi_mare, 2048 | 0 (già contate) |
 | `tela_cerata` | veleria: vela stesa e teli | 1.2 | tela_cerata, 2048 | 10.7 |
 | `tela_cerata_bagnata` | teli sotto la pioggia o sul relitto | 1.2 | tela_cerata, 2048 | 0 (già contate) |
+| `tela_ocra` | veleria: la vela tinta di fresco, stesa al sole | 1.2 | tela_cerata, 2048 | 0 (già contate) |
 | `granito` | basamenti di veleria e locanda | 1.5 | granito, 2048 | 10.7 |
 | `blocchi_pilone` | ponte di corda: piloni | 1.5 | blocchi_pilone, 2048 | 10.7 |
+| `blocchi_al_sole` | ponte di corda: piloni sulla cima, asciutti e chiari | 1.5 | blocchi_pilone, 2048 | 0 (già contate) |
 | `assi_calpestate` | ponte: assi dove si passa | 1 | assi_calpestate, 2048 | 10.7 |
 | `canapa_grossa` | ponte: gomene portanti e corrimano | 0.16 | canapa_grossa, 1024 | 2.7 |
 | `fasciame_nero`, `cinta_nera` | nave nera: fasciame e cinte di pece | 1 e 1.2 | assi_mare e trave_vecchia, 2048 | 0 (già contate) |
@@ -44,10 +47,14 @@ si cambiano in un nuovo `.tres`, senza immagini nuove.
 | `cabina_rossa` | relitto: pareti della cabina | 1 | assi_mare, 2048 | 0 (già contate) |
 | `cabina_ocra` | relitto: fasce della cabina | 1 | assi_mare, 2048 | 0 (già contate) |
 | `ferro_forgiato` | staffe, fasce, catene, chiodi | 0.5 | ferro_forgiato, 1024 | 0 (già contate) |
+| `ferro_carico` | montacarichi: catene, ganci, fasce lucidate dall'uso | 0.5 | ferro_forgiato, 1024 | 0 (già contate) |
 | `ferro_arrugginito` | chiodi e ferri del relitto | 0.5 | ferro_rugginoso, 1024 | 2.7 |
-| `larice_marea` | pontile della spiaggia | 1 | assi_mare, 2048 | 0 (già contate) |
-| `quercia_catrame` | cancello dello scivolo | 1.2 | trave_vecchia, 2048 | 0 (già contate) |
+| `larice_marea` | pontile della spiaggia: assi e travi | 1 | assi_mare, 2048 | 0 (già contate) |
+| `larice_palo` | pontile della spiaggia: pali, con il piede bagnato | 1 | assi_mare, 2048 | 0 (già contate) |
+| `quercia_catrame` | cancello dello scivolo | 1 | assi_calpestate, 2048 | 0 (già contate) |
+| `ferro_cancello` | bandelle, chiodi e ganci del cancello: ferro consumato, si stacca dal legno scuro | 0.5 | ferro_forgiato, 1024 | 0 (già contate) |
 | `scafo_miele` | panca con vista | 1 | assi_calpestate, 2048 | 0 (già contate) |
+| `scafo_seduta` | panca con vista: dove ci si siede; assi cambiate del pontile | 1 | assi_calpestate, 2048 | 0 (già contate) |
 | `roccia_viva` | scogli e rupe della secca | 1.8 | roccia_viva, 2048 | 10.7 |
 | `muschio_fitto` | pietra coperta, gocciolatoi, lato nord | 1.5 | granito, 2048 | 0 (già contate) |
 | `fango` | secca e piede dei pali | 1.5 | fango, 1024 | 2.7 |

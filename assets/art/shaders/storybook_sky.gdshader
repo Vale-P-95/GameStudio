@@ -74,6 +74,11 @@ uniform float range_gain : hint_range(0.0, 3.0) = 1.0;
 // In a land closed by thick mist the far things fade into that mist, not into the sky.
 uniform float range_haze : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 haze_color : source_color = vec3(0.4, 0.5, 0.55);
+// Ice clouds read from real skies (tools/art/sky/bake_cirrus.py), for the lands that ask for them:
+// how much ice covers, on a sheet that closes on itself, its fibres along the wind.
+uniform sampler2D cirrus_sheet : filter_linear_mipmap, repeat_enable, hint_default_black;
+// How much they cover at the thickest. At 0 the threads of noise stay.
+uniform float cirrus_ice : hint_range(0.0, 1.0) = 0.0;
 // 0 = day, 1 = deep night: stars and a moon disc instead of the sun.
 uniform float night_amount : hint_range(0.0, 1.0) = 0.0;
 // How much wider the disc of a land with a great moon covers (area, 1 = the common moon).
@@ -124,6 +129,18 @@ float cirrus(vec2 uv, vec2 wind, float t) {
 	float fine = texture(cloud_noise, along * vec2(3.0, 19.0) + vec2(broad * 0.12, 0.0)).r;
 	float body = smoothstep(0.62 - cloud_coverage * 0.5, 1.02 - cloud_coverage * 0.35, patch_of * 0.6 + broad * 0.4);
 	return body * (0.35 + 0.65 * smoothstep(0.25, 0.75, fine * 0.65 + broad * 0.35));
+}
+
+const float CIRRUS_SPAN = 3.4; // of the flat dome, the same number as in bake_cirrus.py
+
+// Real ice clouds on the flat dome (`flat_dome`). They drift by whole sheets in an hour, when TIME starts
+// again, so nothing jumps; another slow noise thickens and clears them: the sheet never comes back alike.
+float real_cirrus(vec2 flat_dome, vec2 wind, float t) {
+	vec2 along = vec2(dot(flat_dome, wind), dot(flat_dome, vec2(-wind.y, wind.x))) / CIRRUS_SPAN + cloud_place;
+	float hour = t / 3600.0;
+	float ice = texture(cirrus_sheet, along - vec2(4.0 * hour, 0.0)).r;
+	float thick = texture(cloud_noise, along * vec2(0.5, 1.0) + vec2(-5.0 * hour, 2.0 * hour)).r;
+	return ice * smoothstep(0.66 - cloud_coverage, 1.0 - cloud_coverage, thick);
 }
 
 // How thick the low clouds are over one point of their base: heaps joined in banks, their edges torn.
@@ -346,7 +363,13 @@ void sky() {
 		float closed = smoothstep(0.62, 0.85, cloud_coverage);
 		if (closed < 1.0) {
 			// High over the clouds only threads of ice, combed by the wind.
-			float thread = cirrus(uv, wind, t) * smoothstep(ceiling_from, ceiling_from + 0.35, dir.y);
+			float thread = 0.0;
+			if (cirrus_ice > 0.0) {
+				thread = real_cirrus(dir.xz / (dir.y + 0.25), wind, t) * cirrus_ice / 0.62;
+			} else {
+				thread = cirrus(uv, wind, t);
+			}
+			thread *= smoothstep(ceiling_from, ceiling_from + 0.35, dir.y);
 			vec3 ice = mix(cloud_light_color, sky_top_color, 0.18) + sun_glow_color * halo * 0.35;
 			col = mix(col, ice, thread * cloud_opacity * 0.62 * (1.0 - closed));
 		}

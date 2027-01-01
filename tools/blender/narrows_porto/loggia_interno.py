@@ -21,7 +21,7 @@ import angolo_loggia as L  # noqa: E402
 import rimessa_barche as R  # noqa: E402
 from pezzi_interni import CASTAGNO, CORDA, LINO, MIELE, cavicchio, filo_grosso, liscia, nodo, pesa_normali, raddrizza, ritorta, tavola, trave_vera  # noqa: E402
 from pezzi_veri import Cantiere, anello, arco, blocco, botte, cesta, curva_arco, filo, onda, pesce, tornito  # noqa: E402
-from rimessa_interno import nastro, tubo  # noqa: E402
+from rimessa_interno import tubo  # noqa: E402
 
 Z = L.Z
 A, B, C, D = L.X0 + 0.5, L.X1 - 0.5, L.Y0 + L.MURO, L.pianta.FONDO_LOGGIA
@@ -38,7 +38,6 @@ LUME = tuple(LANTERNA)  # quella del fronte del porto (lanterne.py), appesa lì 
 DENTRO = ((A, C, Z), (B, D, Z + COLMO))
 FERRO = (0.19, 0.18, 0.17)
 GRIGIA = np.array([0.93, 0.95, 0.96])
-ACQUA = (0.30, 0.40, 0.40)
 MODI = dict(sporge=0.026, storto=0.013, tondo=0.032, passo=0.15, giunta=0.012, sporco=0.30, muschio=lambda z: 0.42 * math.exp(-z / 0.30))
 FONDI = (SUOLO - 0.013,)
 
@@ -164,11 +163,6 @@ def pavimento(c):
             l = min(c.a_caso(0.7, 1.2), VASCA - y)
             blocco(c, "pietra", (w, l - 0.008, 0.075), messo(x, y, SUOLO - 0.070), 0.008, 0.14, 0.002, 0.004, GRIGIA * c.a_caso(0.80, 0.98), senza=((2, 0),), muschio=0.3)
             y += l
-    n = 60
-    y = np.linspace(10.72, VASCA + 0.02, n)
-    p = np.array([(M + s * 0.13, v, SUOLO - 0.022 + 0.0016 * math.sin(v * 19 + s) + 0.0012 * math.sin(v * 43 - 2 * s)) for v in y for s in (-1, 0, 1)])
-    f = np.array([[j * 3 + i, j * 3 + i + 1, j * 3 + i + 4, j * 3 + i + 3] for j in range(n - 1) for i in range(2)])
-    c.aggiungi("acqua", p, f, p[f][:, :, :2], ACQUA)
     for i in range(6):
         y = 12.55 + i * 0.345
         for x0, x1 in ((-0.20, -0.055), (0.055, 0.20)):  # due guance e due testate lasciano la fessura vera
@@ -198,23 +192,13 @@ def cassone(c, x0, x1, y0, y1, alto, spesso=0.11, quanti=1, colore=0.86):
 def sorgente(c):
     x0, x1, alto = M - 1.0, M + 1.0, 0.74
     cassone(c, x0, x1, VASCA, D, alto, 0.12)
-    n = 26
-    xs, ys = np.linspace(x0 + 0.11, x1 - 0.11, n), np.linspace(VASCA + 0.11, D - 0.04, n)
-    p = np.array([(x, y, Z + 0.685 + 0.0045 * math.sin(math.hypot(x - M, y - 17.0) * 46) * math.exp(-math.hypot(x - M, y - 17.0) * 2.3)) for y in ys for x in xs])
-    f = np.array([[j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i] for j in range(n - 1) for i in range(n - 1)])
-    c.aggiungi("acqua", p, f, p[f][:, :, :2], ACQUA)
     quadro(c, "pietra", x0 + 0.1, x1 - 0.1, VASCA + 0.1, D, Z + 0.30, (0.30, 0.33, 0.29))
     # la bocca: un blocco più vecchio del muro, con il doccione scavato
     blocco(c, "pietra", (0.46, 0.22, 0.42), messo(M - 0.23, D - 0.46, Z + 1.03), 0.035, 0.09, 0.006, 0.014, GRIGIA * 0.88, dentro=0.2, muschio=0.5, senza=((1, 1),))
     a = np.linspace(math.pi, 2 * math.pi, 9)
     sez = [(math.cos(k) * 0.070, math.sin(k) * 0.070) for k in a] + [(math.cos(k) * 0.045, math.sin(k) * 0.045) for k in a[::-1]]
     tubo(c, [[(M + u, D - 0.40 - 0.26 * t, Z + 1.27 - 0.05 * t + v) for u, v in sez] for t in np.linspace(0, 1, 5)], GRIGIA * 0.80, "pietra")
-    # getto: parabola che si assottiglia, poi il troppo pieno che scavalca il bordo
-    t = np.linspace(0, 1, 16)
-    getto = np.stack([M + 0 * t, D - 0.655 - 0.13 * t, Z + 1.195 - 0.51 * t ** 2 - 0.0 * t], 1)
-    filo_grosso(c, getto, 0.030 - 0.013 * t + 0.003 * np.sin(t * 21), "acqua", ACQUA, 9, tappi=False)
-    velo = np.array([(0.14, 0.690), (0.05, 0.689), (0.0, 0.735), (-0.03, 0.728), (-0.05, 0.66), (-0.058, 0.50), (-0.062, 0.30), (-0.064, 0.12), (-0.066, -0.02)])
-    nastro(c, [(M, VASCA + u, Z + v + 0.013) for u, v in velo], (1, 0, 0), np.linspace(0.16, 0.10, len(velo)), 0.012, ACQUA, "acqua", 0.003, tappi=False)
+    # l'acqua (getto, specchio, velo e canale) sta in narrows_porto_verde/acqua_cadente.py: qui la luce cotta la farebbe opaca
 
 
 def mucchio(c, x0, x1, y0, y1, z, alto, seme):
