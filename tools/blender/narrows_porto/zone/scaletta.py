@@ -26,7 +26,7 @@ import pezzi_veri as pv  # noqa: E402
 import rupe_strati as st  # noqa: E402
 from corderia import ARGENTO, BRUNO, CENERE, PECE, RADICE, corda, costruisci, giri, spina, trave  # noqa: E402
 from gru_ruota import FERRO, borchia  # noqa: E402
-from lanterne import catena, lanterna  # noqa: E402
+from lanterne import al_muro_accesa  # noqa: E402
 from orti import FRESCO, sasso  # noqa: E402
 from mathutils import Matrix  # noqa: E402
 from rupe_strati import frattale, rumore, sfuma  # noqa: E402
@@ -166,25 +166,12 @@ def ripiano_basso(c):
         dipinta = c.caso.random() < 0.55  # fasciame di una barca vecchia
         pv.blocco(c, "legno_barca" if dipinta else "quercia_argento", (w - 0.008, 0.026, cima - BASSO + 0.10), (x, Y0 - 0.075, BASSO - 0.10), 0.004, 0.45, 0.001, 0.004, (0.92, 0.95, 0.95) if dipinta else ARGENTO * c.a_caso(0.7, 0.95), fibra=2)
         x += w
-    lume(c, 5.5, 64.2, 10.9, 12.2)
+    al_muro_accesa(c, 4.855, 64.2, 10.9, math.pi / 2)  # la luce sta in zone.py (`lumi`)
 
 
 def ripiano_alto(c):
     ripiano(c, ALTO, X1, FILO + 0.05, 1)
-    lume(c, 7.5, 64.2, 18.2, 19.5)
-
-
-def lume(c, x, y, z, trave_z):
-    """La lanterna che gia' illumina il ripiano, appesa a un travetto fra le due pareti."""
-    trave(c, (x, Y0 - 0.10, trave_z), (x, Y1 + 0.10, trave_z), 0.10, 0.12, PECE * 1.3, materiale="legno", spacchi=1)
-    prima_di = len(c.parti["corno"])
-    lanterna(c, x, y, z + 0.36, 0.4)
-    c.parti["corno_acceso"] += c.parti["corno"][prima_di:]
-    c.parti["corno"] = c.parti["corno"][:prima_di]
-    if orti.LONTANO:
-        pv.filo(c, [(x, y, z + 0.40), (x, y, trave_z)], 0.008, "ferro", FERRO, 4)
-    else:
-        catena(c, x, y, z + 0.40, trave_z - 0.05)
+    al_muro_accesa(c, 8.135, 64.2, 18.2, -math.pi / 2)
 
 
 # ---------------------------------------------------------------- la botola

@@ -251,6 +251,14 @@ def cuoci(oggetti, vani, dentro, fuoco, uscita, campioni=256, coperte=None, cand
         salva([v.astype(float)[chi] for v in prima["strati"]], dove, normali, archi, dentro, vani, uscita, coperte)
         return
 
+    strati = raccogli(dove, normali, righe, vani, fuoco, campioni, candele)
+    np.savez(uscita.with_suffix(".npz"), strati=np.array(strati, "f4"), dove=dove, normali=normali, archi=archi)
+    salva(strati, dove, normali, archi, dentro, vani, uscita, coperte)
+
+
+def raccogli(dove, normali, righe, vani, fuoco, campioni, candele=()):
+    """La luce che arriva a ogni sonda, strato per strato, nella scena aperta."""
+    s, n = bpy.context.scene, len(dove)
     # quadretti minuscoli, uno per texel, che nessuno vede
     t = np.cross(normali, np.where(np.abs(normali[:, 2:]) > 0.9, (1.0, 0, 0), (0, 0, 1.0)))
     t /= np.linalg.norm(t, axis=1, keepdims=True)
@@ -335,8 +343,7 @@ def cuoci(oggetti, vani, dentro, fuoco, uscita, campioni=256, coperte=None, cand
     for ora in ORE_SOLE:
         sole.rotation_euler = (-verso_sole(ora)).to_track_quat("-Z", "Y").to_euler()
         strati.append(strato(f"sole {ora}", 0, 0, math.pi, False))
-    np.savez(uscita.with_suffix(".npz"), strati=np.array(strati, "f4"), dove=dove, normali=normali, archi=archi)
-    salva(strati, dove, normali, archi, dentro, vani, uscita, coperte)
+    return strati
 
 
 def salva(grezze, dove, normali, archi, dentro, vani, uscita, coperte=None):
@@ -355,6 +362,19 @@ def scrivi(fila, uscita):
     s.file_format, s.color_mode, s.color_depth, s.exr_codec = "OPEN_EXR", "RGB", "16", "ZIP"
     bpy.context.scene.view_settings.view_transform = "Raw"
     foglio.save_render(str(uscita))
+
+
+def ricuoci(sonde_note, stanza, prima, righe, uscita, campioni=256):
+    """Rifà la luce di una stanza da cui si è tolto qualcosa: stesse sonde e stessi texel, `prima` resta dove nessuno guarda."""
+    for m in bpy.data.materials:
+        vesti(m)
+    usate, dove, normali, archi = sonde_note
+    print("sonde", len(dove), "righe", righe, flush=True)
+    grezze = raccogli(dove, normali, math.ceil(len(dove) / LARGA), stanza.VANI, stanza.LUME, campioni, getattr(stanza, "CANDELE", ()))
+    coperte = con_i_fondi(getattr(stanza, "coperte", None), getattr(stanza, "FONDI", ()))
+    for strato, nuovo in zip(prima, finisci(grezze, dove, normali, archi, stanza.DENTRO, stanza.VANI, coperte)):
+        strato[usate] = nuovo
+    scrivi(prima.reshape(-1, LARGA, 3).astype("f4"), uscita)
 
 
 def con_i_fondi(coperte, fondi):

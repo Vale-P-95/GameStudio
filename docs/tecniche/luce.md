@@ -187,6 +187,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-casa-pescatori/02-tre-ore-sul-pc.jpg)
 - **Come funziona:** Luce rimbalzata di una stanza cotta per sorgente (`cuoci_luce.py`): un valore per punto della maglia, otto strati (cielo, fuoco, sole a sei ore) in una sola immagine, pesati ogni fotogramma con colore e forza di adesso.
 - **Esito:** La stanza segue l'ora e il respiro del fuoco senza luci finte; 437 mila punti, 10 MB, zero luci aggiunte. Niente UV da impacchettare né cuciture. Va rifatta quando cambia la maglia: `controlla_luce.py` lo dice.
+- **Togliere un oggetto da una stanza finita:** [togli_dalla_stanza.py](../../tools/blender/narrows_porto/togli_dalla_stanza.py) leva dal modello e dalla sua ombra i corpi dentro una scatola e ricuoce la luce negli stessi punti. Rifare la stanza dallo script spostava invece pietre e assi, perché i pezzi comuni sono cambiati dopo. Ricottura della casa dei pescatori: rapporto mediano con la luce approvata 1,0 in tutti gli strati, circa 20 minuti in cloud.
 
 ### Occhio che si apre su due livelli
 - **Che cosa fa:** Fa vedere insieme la stanza buia e la finestra chiara.

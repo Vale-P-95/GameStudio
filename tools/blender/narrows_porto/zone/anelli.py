@@ -24,7 +24,10 @@ MURO = -0.02  # il filo della banchina; le pietre ci entrano per mezzo metro, qu
 SPORGE = 0.155  # fin dove arriva la parete da scalare
 RUGGINE = np.array([0.40, 0.25, 0.16])
 SASSI = [(2.30, 0.42), (3.02, 0.80), (2.34, 1.24), (3.06, 1.66), (2.30, 2.10), (3.04, 2.52), (2.27, 2.92)]  # x del bordo e quota
-ANELLI = [(2.86, 1.42), (2.86, 2.30), (2.86, 3.14)]
+# x, quota, faccia della piastra e pietra su cui l'anello si appoggia in basso: misurate sul muro vero (`muro_ovest` in riva_porto.glb), che
+# sporge dal filo da 2 a 8 cm. Con una piastra sul filo restavano sospesi davanti alle pietre
+ANELLI = [(2.86, 1.42, -0.073, -0.061), (2.86, 2.30, -0.080, -0.044), (2.86, 3.14, -0.068, -0.043)]
+RAGGIO, TONDO = 0.118, 0.017
 
 
 def marea(p):
@@ -53,31 +56,32 @@ def pietre(c):
 
 def anelli(c):
     n = 10 if orti.LONTANO else 26
-    for k, (x, z) in enumerate(ANELLI):
+    for k, (x, z, faccia, pietra) in enumerate(ANELLI):
         tono = FERRO * (0.7 if k == 0 else 1.0) + RUGGINE * (0.42 if k == 0 else 0.24)
-        # la piastra e l'occhio murato nel giunto
-        pv.blocco(c, "ferro", (0.15, 0.03, 0.15), lambda p, x=x, z=z: np.c_[x - 0.075 + p[:, 0], MURO - 0.045 + p[:, 1], z - 0.075 + p[:, 2]], 0.006, 0.05, 0.001, 0.003, tono)
-        for dx, dz in ((-0.052, -0.052), (0.052, -0.052), (-0.052, 0.052), (0.052, 0.052)):
-            borchia(c, (x + dx, MURO - 0.045, z + dz), (0, -1, 0), 0.013)
-        a = np.linspace(-0.15, math.pi + 0.15, 5 if orti.LONTANO else 12)
-        pv.filo(c, [(x, MURO - 0.030 - 0.052 * math.sin(t), z + 0.030 * math.cos(t)) for t in a], 0.013, "ferro", tono * 0.9, 8)
-        # l'anello pende dall'occhio e si appoggia al muro, girato un poco
-        raggio, filo, gira = 0.118, 0.0145, (0.10, -0.16, 0.07)[k]
-        piega = 0.16
+        # la piastra entra nelle pietre e la tengono quattro chiodi grossi
+        pv.blocco(c, "ferro", (0.19, 0.045 - faccia, 0.25), lambda p, x=x, z=z, f=faccia: np.c_[x - 0.095 + p[:, 0], f + p[:, 1], z - 0.125 + p[:, 2]], 0.008, 0.05, 0.001, 0.003, tono)
+        for dx in (-0.066, 0.066):
+            for dz in (-0.094, 0.094):
+                borchia(c, (x + dx, faccia, z + dz), (0, -1, 0), 0.021)
+        # l'occhio, un tondo piegato e ribattuto dietro la piastra
+        a = np.linspace(-0.25, math.pi + 0.25, 6 if orti.LONTANO else 14)
+        pv.filo(c, [(x, faccia - 0.072 * math.sin(t), z + 0.045 * math.cos(t)) for t in a], 0.017, "ferro", tono * 0.9, 9)
+        # l'anello posa sul braccio basso dell'occhio e in fondo tocca il muro, girato un poco
+        gira, alto = (0.06, -0.08, 0.04)[k], faccia - 0.034
+        piega = math.asin((pietra - TONDO + 0.003 - alto) / (2 * RAGGIO))
 
-        def posa(p, x=x, z=z, gira=gira):
-            y = p[:, 1] - (p[:, 2]) * math.sin(piega) * -1
-            q = np.c_[p[:, 0] * math.cos(gira) - y * math.sin(gira), p[:, 0] * math.sin(gira) + y * math.cos(gira), p[:, 2] * math.cos(piega)]
-            return q + (x, MURO - 0.066, z - 0.012)
+        def posa(p, x=x, z=z, gira=gira, alto=alto, piega=piega):
+            y = p[:, 1] - p[:, 2] * math.sin(piega)
+            return np.c_[p[:, 0] * math.cos(gira) - y * math.sin(gira), p[:, 0] * math.sin(gira) + y * math.cos(gira), p[:, 2] * math.cos(piega)] + (x, alto, z - 0.010)
 
-        pv.anello(c, np.array([0, 0, -raggio + filo]), raggio, filo, posa, "ferro", tono, n, 6 if orti.LONTANO else 10)
-    # un avanzo di cima legato all'anello piu' alto, che scende e si sfilaccia
-    x, z = ANELLI[2]
-    capo = [(x - 0.03, MURO - 0.10, z - 0.21), (x - 0.045, MURO - 0.115, z - 0.36), (x - 0.02, MURO - 0.10, z - 0.55), (x - 0.05, MURO - 0.095, z - 0.66)]
-    corda(c, np.array(capo), 0.013, ORO * 0.72)
-    giri(c, (x - 0.01, MURO - 0.083, z - 0.215), (1, 0, 0), 0.021, 0.0125, 3, ORO * 0.74)
-    giri(c, (x - 0.032, MURO - 0.105, z - 0.27), (0, 0.1, 1), 0.017, 0.010, 4, ORO * 0.70)
-    giri(c, (x - 0.049, MURO - 0.095, z - 0.64), (0, 0, 1), 0.014, 0.006, 5, CENERE)
+        pv.anello(c, np.array([0, 0, -RAGGIO]), RAGGIO, TONDO, posa, "ferro", tono, n, 6 if orti.LONTANO else 10)
+    # un avanzo di cima legato all'anello piu' alto, che scende lungo il muro e si sfilaccia
+    x, z, _, pietra = ANELLI[2]
+    y, z = pietra - TONDO, z - 0.246
+    corda(c, np.array([(x - 0.03, y - 0.017, z + 0.024), (x - 0.045, y - 0.032, z - 0.126), (x - 0.02, y - 0.020, z - 0.316), (x - 0.05, y - 0.018, z - 0.426)]), 0.013, ORO * 0.72)
+    giri(c, (x - 0.01, y, z + 0.004), (1, 0, 0), 0.025, 0.0125, 3, ORO * 0.74)
+    giri(c, (x - 0.032, y - 0.022, z - 0.036), (0, 0.1, 1), 0.017, 0.010, 4, ORO * 0.70)
+    giri(c, (x - 0.049, y - 0.018, z - 0.406), (0, 0, 1), 0.014, 0.006, 5, CENERE)
 
 
 if __name__ == "__main__":
