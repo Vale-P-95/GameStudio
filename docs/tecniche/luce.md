@@ -15,6 +15,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** è già attiva. Si torna indietro rimettendo i due valori.
 - **Misurato:** PC, QHD: da 0,6 a 1,4 ms in meno (PR 638 e 642). Cloud, 1080p: differenza media dell'immagine 0,14 su 255.
 - **Limiti:** con 4 letture da vicino si vede la grana. In movimento lo sfarfallio è stato controllato solo nel cloud.
+- **Verdetto:** **Buona, adottata:** PC, QHD, 0,6-1,4 ms in meno, differenza media 0,14 su 255 (cloud). Manca il controllo dello sfarfallio sul PC; Full HD non misurato.
 
 ### Ombre morbide che non tremano
 - **Che cosa fa:** Tiene ferme le ombre mentre il sole gira: niente bordi che tremano o scattano.
@@ -60,6 +61,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** automatico in `GorgeWalls` e `LandDressing._add_roots`.
 - **Misurato:** lente dei costi nel cloud, a 2560: triangoli delle ombre 2,75 → 1,49 milioni alla pozza, 2,80 → 1,21 alla polla, 3,38 → 1,83 alla cascata. Primi piani con sole basso senza differenze visibili. PC (QHD, 2 giri per parte): torrente 18,5-20,2 ms prima e 18,5-19,7 dopo, villaggio 23,9 e 23,4-23,9, memoria uguale: **nessun guadagno misurabile**.
 - **Limiti:** su questa scheda i triangoli delle ombre non sono il collo di bottiglia: contare i triangoli non basta, serve la mappa dei costi prima di scegliere un taglio.
+- **Verdetto:** **Non buona per la fluidità:** triangoli delle ombre quasi dimezzati ma sul PC (QHD) nessun guadagno misurabile (torrente 18,5-20,2 ms contro 18,5-19,7). Resta in gioco perché l'immagine non cambia.
 
 ### Umore di luce delle stanze
 - **Che cosa fa:** Dà a ogni stanza una luce propria di giorno e di notte, con il sole che entra dalle finestre.
@@ -127,8 +129,11 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Dove sta:** [scena](../../src/levels/narrows_porto/finished_corner.gd). PR 889.
 - **Costo:** 56 triangoli al posto di circa 350 mila, e il sole basso non filtra fra le pietre. Sul PC, davanti alla loggia al tramonto, da 13,8 a 8,2 ms (insieme alla correzione del sole). Risoluzione da verificare.
 - **Fonte:** adattata.
+- **Problema:** il sole ridisegnava pietre, ardesie e lastre di un edificio intero, e quello basso filtrava fra le pietre.
 - **Come funziona:** Ombra di un edificio dettagliato affidata a scatole e falde piene che nessuno vede (`Ombra`, solo ombre); pietre, ardesie e lastre non entrano nel passaggio delle ombre.
 - **Esito:** 56 triangoli al posto di circa 350 mila, e il sole basso non filtra fra le pietre. Sul PC, davanti alla loggia al tramonto, da 13,8 a 8,2 ms (insieme alla correzione del sole).
+- **Misurato:** PC, davanti alla loggia al tramonto: 13,8 → 8,2 ms, insieme alla correzione del sole. Risoluzione non annotata.
+- **Verdetto:** **Buona:** 56 triangoli al posto di circa 350 mila; davanti alla loggia al tramonto da 72 a 122 fps (13,8 → 8,2 ms). Il numero comprende anche la correzione del sole e la risoluzione non è annotata.
 
 ### Sagome d'ombra con meno triangoli
 - **Che cosa fa:** Le forme che non si vedono e fanno solo ombra passano prima a un livello di dettaglio più leggero.
@@ -142,6 +147,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** non si usa.
 - **Misurato:** PC (GTX 1660 Super, 2560 × 1440), 5.808 sagome con `lod_bias` 0,5 e 0,2, 18 viste: −0,00 e +0,02 ms in media, fra −0,15 e +0,13, cioè rumore ([misure](../ricerche/alleggerimento/dati/giro-2026-12-29-pomeriggio.md)).
 - **Limiti:** i millisecondi non cambiano: il costo delle ombre in quelle viste non sta nei triangoli di queste sagome.
+- **Verdetto:** **Non buona:** PC, QHD, differenza fra −0,00 e +0,02 ms in media, cioè rumore. Scartata.
 
 ### Luce rimbalzata sotto i portici
 - **Che cosa fa:** Due luci deboli imitano il sole che rimbalza dal lastricato sotto la loggia.
@@ -226,8 +232,11 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Dove sta:** [script](../../tools/blender/narrows_porto/ombra_stanza.py). PR 889.
 - **Costo:** da 5 a 7 fotogrammi al secondo in più sul PC, a 1920 × 1080.
 - **Fonte:** adattata.
+- **Problema:** la maglia intera della stanza veniva disegnata anche per fare ombra.
 - **Come funziona:** Forma semplice che fa le ombre al posto della stanza: la maglia già cotta ridotta a un quarto dei triangoli (`ombra_stanza.py`), il modello vero non ne fa.
 - **Esito:** Da 5 a 7 fps in più sul PC con ombre uguali a vista.
+- **Misurato:** PC, 1920 × 1080: da 5 a 7 fps in più, ombre uguali a vista.
+- **Verdetto:** **Buona:** da 5 a 7 fps in più sul PC in Full HD con ombre uguali a vista. Fps assoluti e QHD non annotati.
 
 ### Sonda per la luce di chi entra
 - **Che cosa fa:** Dà a Wren la luce della stanza invece di quella di fuori.
@@ -442,6 +451,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** niente da fare, è automatico.
 - **Misurato:** PC (GTX 1660 Super, 2560 × 1440), da fermo: 1,5-4,0 ms di giorno.
 - **Limiti:** in movimento non ancora controllate: il prossimo giro sul PC conta i punti che saltano fra un passo e l'altro.
+- **Verdetto:** **Buona con riserva:** PC, QHD, 1,5-4,0 ms in meno di giorno, bordi un po' più netti, scelta da Valerio. Manca il controllo in movimento e Full HD.
 ### Ombra dei capelli da una forma liscia
 - **Che cosa fa:** Toglie il tremolio dell'ombra dei capelli sul viso di Wren nei primi piani.
 - **Stato:** in prova. Non è nel gioco; serve solo ai primi piani con ombre fini.

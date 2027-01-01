@@ -91,6 +91,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** niente da fare, è automatico.
 - **Misurato:** PC (GTX 1660 Super, 2560 × 1440), 0 punti diversi in 18 viste, da fermo e in movimento. Senza orme il guadagno è nullo; 48 orme costavano 0,26 ms in media e fino a 1,06, con questa versione 0,02 ([misure](../ricerche/alleggerimento/dati/giro-2026-12-29-pomeriggio.md)).
 - **Limiti:** misurato con orme lontane: dentro il riquadro delle orme vere il costo resta.
+- **Verdetto:** **Buona:** PC, QHD, con 48 orme il loro costo scende da 0,26 a 0,02 ms in media (massimo 1,06 prima), immagine identica; senza orme non cambia nulla. Manca la prova con le orme vicine.
 
 ### Libreria di materiali 3D
 - **Che cosa fa:** Una raccolta di pietre, legni e suoli con rilievo, uguale per tutte le terre.

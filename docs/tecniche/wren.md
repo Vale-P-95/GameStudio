@@ -243,6 +243,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Dove sta:** `tools/blender/wren/corpo/24_lod.py`. PR 890.
 - **Costo:** 267.829 triangoli da vicino, 117.852 dalla distanza di gioco, 25.096 da lontano. Millisecondi non misurati.
 - **Fonte:** inventata
+- **Problema:** Wren intera pesa 267.829 triangoli anche quando è lontana.
 - **Come funziona:** Blender riduce ogni pezzo e interpola pesi e UV; le espressioni si riportano dal pezzo intero con le coordinate dentro il triangolo più vicino. I capelli perdono anelli, poi ciocche, e quelle rimaste si allargano.
 - **Misurato:** 267.829 triangoli da vicino, 117.852 dalla distanza di gioco, 25.096 da lontano. A 3,4 m le due immagini differiscono in media di 0,56 su 255 (rendering in Cycles, rumore compreso).
 - **Sul PC:** (GTX 1660 SUPER, 1920x1080, mediana di due corse, scena vuota di 0,36 ms compresa):
@@ -255,6 +256,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 | Lontano | 0,61 | 0,54 | 0,48 |
 - **Memoria:** 652 MiB con le tre versioni caricate (95 di mesh, 426 di texture; la scena vuota ne usa 204). Senza armi né ambiente.
 - **Lezione:** Blender crea le espressioni nuove già accese: senza azzerarle il volto è deformato.
+- **Verdetto:** **Buona con riserva:** PC, 1920 × 1080, dialogo 3,55 → 2,65 ms, gioco 1,10 → 0,91, lontano 0,61 → 0,48. Misurata in scena vuota, QHD no, e non è nel gioco.
 
 ### Capelli mossi da quattro ossa
 - **Che cosa fa:** Muove i capelli con quattro ossa, lasciando ferme le radici.
@@ -328,10 +330,12 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Dove sta:** pezzo `OmbraWren` in `wren_intero.glb`, `ombra_leggera()` in `wren_materiali.gd`, script `tools/blender/wren/primi_piani/71_ombra.py`.
 - **Costo:** un undicesimo dei triangoli per ogni lanterna; millisecondi non misurati.
 - **Fonte:** pratica comune, script nostro.
+- **Problema:** il corpo intero di Wren, 302 mila triangoli, veniva ridisegnato nell'ombra di ogni lanterna.
 - **Immagine:** [corpo intero a sinistra, ombra leggera a destra](../../production/qa/evidence/wren-primi-piani/ombra-leggera-lanterna.jpg)
 - **Come funziona:** la versione da lontano di ogni pezzo, unita in uno solo, 2 mm più dentro della superficie vera; le ciocche sono strette al 60% perché senza trasparenza farebbero un'ombra gonfia. Il sole continua a usare il corpo vero.
 - **Misurato:** sul muro cambia in modo visibile lo 0,26% dei punti dell'immagine, tutti sul bordo dell'ombra (senza scheda video, una sola posa).
 - **Trappole:** il materiale deve essere visto dai due lati, altrimenti nell'ombra si aprono dei buchi dove i vestiti sono gusci aperti.
+- **Verdetto:** **Non ancora giudicabile:** un undicesimo dei triangoli e 0,26% di punti diversi, ma millisecondi mai misurati.
 
 ### Vita chiusa sotto farsetto e giacca
 - **Che cosa fa:** Toglie i buchi neri che si aprivano in vita quando Wren si piega o alza una gamba.
