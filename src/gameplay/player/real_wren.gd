@@ -26,7 +26,7 @@ const LOW_STILL := &"Furtivo_Fermo"
 const LOW_DOWN := &"Furtivo_Scende"
 const LOW_UP := &"Furtivo_Sale"
 ## Metres of one cycle of the low step: her pace comes from it, so the feet do not slide.
-const LOW_STRIDE := 1.65
+const LOW_STRIDE := 1.2
 ## Top of her hair while low, with a hand of air (m).
 const LOW_HEIGHT := 1.4
 ## Where the low step begins from standing still: left foot planted ahead, right one leaving.

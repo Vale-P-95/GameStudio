@@ -3,7 +3,7 @@
     python3 furtivo_fermo.py presa.npz rig.blend fermo.blend cartella
 
 Scrive furtivo_fermo.blend (ciclo), furtivo_scende.blend e furtivo_sale.blend. La posa ferma e' quella dell'attore prima
-di partire, primi 7 fotogrammi della stessa presa del passo: busto, braccia, piedi e quota. Respiro e peso sono quelli di
+di partire, primi 4 fotogrammi della stessa presa del passo: busto, braccio destro, piedi e quota; la sinistra tiene il fodero. Respiro e peso sono quelli di
 `fermo.py`. Nella presa l'attore e' gia' basso: scendere e rialzarsi uniscono la posa in piedi del gioco (fermo.blend,
 primo fotogramma) a questa. Il piede destro resta dov'e', il sinistro fa un passo.
 """
@@ -22,15 +22,13 @@ import appoggia_giacca  # noqa: E402
 import cammina as C  # noqa: E402
 import fermo as V  # noqa: E402
 import furtivo as F  # noqa: E402
-import tocca_corpo  # noqa: E402
+import mano_al_fodero  # noqa: E402
 
-FERMI = slice(0, 7)  # fotogrammi del video in cui l'attore sta fermo
-PASSO = slice(36, 84)  # il ciclo del passo: la posa ferma si misura rispetto alla sua media
+FERMI = slice(0, 4)  # fotogrammi del video in cui l'attore sta fermo
+PASSO = slice(18, 67)  # il ciclo del passo: la posa ferma si misura rispetto alla sua media
 CICLO = 8.0  # secondi: due respiri
-# l'attore tiene il piede dietro sulla punta. Wren lo posa tutto: il piede viene avanti e il bacino sale, se no la caviglia
-# si piegherebbe oltre il naturale
-AVANTI_DIETRO = 0.22  # metri
-SU_BACINO = 0.02  # metri
+LARGO = 0.27  # metri fra i piedi: GEM-X da un video di lato ne legge 45, la tavola di fronte ne mostra meno di 30
+ABBASSA = 0.015  # metri: la testa resta alla quota del passo
 SCENDE, SALE = 0.6, 0.6  # secondi
 ALZA = 0.055  # metri: quanto si alza il piede che fa il passo
 LATI = (("L", "Left"), ("R", "Right"))
@@ -57,8 +55,9 @@ def posa_ferma(percorso, gamba):
         ca, gi = C.verso(p("Foot") - p("UpLeg")), p("Leg") - p("UpLeg")
         s["ginocchio" + q] = C.verso((gi - (gi * ca).sum(1)[:, None] * ca).mean(0))
         s["pianta" + q] = (p("ToeBase") - d[:, 0]).mean(0)
-    s["piantaR"][1] -= AVANTI_DIETRO
-    s["quota"] += SU_BACINO
+    mezzo = -F.REGOLE["bacino_fianco"] + 0.01  # il bacino sta sopra i piedi come nel passo
+    s["piantaL"][0], s["piantaR"][0] = mezzo + LARGO / 2, mezzo - LARGO / 2
+    s["quota"] -= ABBASSA
     return s
 
 
@@ -94,6 +93,7 @@ def vivo(ob, s, forma):
         for k in ("braccio", "avambraccio", "palmo", "ginocchio"):
             c[k + q] = np.tile(s[k + q], (n, 1))
         c["clavicola" + q] = C.verso(s["clavicola" + q] + np.outer(0.045 * (r - r.mean()), [0, 0, 1]))
+    c["impugna"] = "L"
     regole = F.REGOLE | {"quota": F.REGOLE["quota"] + s["quota"], "bacino_verticale": 1.0}
 
     def piede(q, _c, _forma, _regole):
@@ -112,23 +112,17 @@ def ferma(presa, rig, uscita):
     forma = C.forma_scarpone(ob)
     s = posa_ferma(presa, ob.data.bones["DEF-thigh.L"].length + ob.data.bones["DEF-shin.L"].length)
     c, regole = vivo(ob, s, forma)
-    P, pose, _, misure = C.anima(ob, c, regole, forma)
-    azione = C.scrivi(ob, c, P, pose, "furtivo_fermo")
-    corpo, scosta = tocca_corpo.Corpo(), {q: np.zeros(3) for q in "LR"}
-    for _ in range(4):  # una sola correzione per tutto il ciclo: il braccio fermo non deve tremare
-        peggio = corpo.peggiore(0)
-        print("mani e avambracci nel corpo, mm:", {q: round(1000 * x[0]) for q, x in peggio.items()})
-        if all(x[0] < 0.004 for x in peggio.values()):
-            break
-        for q, (dentro, p, fuori, *_) in peggio.items():
-            if dentro > 0.003:
-                leva = p - corpo.ossa[f"DEF-upper_arm.{q}"].head
-                scosta[q] = scosta[q] + np.array(leva.cross(fuori)) / leva.length_squared * (dentro + 0.004)
-        P, pose, _, misure = C.anima(ob, c, regole, forma, {q: np.tile(w, (c["n"], 1)) for q, w in scosta.items()})
-        bpy.data.actions.remove(azione)
-        azione = C.scrivi(ob, c, P, pose, "furtivo_fermo")
+    fodero, misure = mano_al_fodero.Fodero(ob), {}
+
+    def rifai(scosta=None):
+        P, pose, _, m = C.anima(ob, c, regole, forma, scosta)
+        misure.update(m)
+        return P, fodero.tieni(P, pose)
+
+    C.scrivi(ob, c, *rifai(), "furtivo_fermo")
+    F.mani_fuori_dal_corpo(ob, c, rifai, "furtivo_fermo", True)
     appoggia_giacca.appoggia(ob, c["n"] + 1, True)
-    appoggia_cintura.appoggia(ob, c["n"], True)
+    appoggia_cintura.appoggia(ob, c["n"], True, ogni=60)
     bpy.context.scene.frame_end = c["n"]
     print("posa ferma:", {k: np.round(x, 2).tolist() for k, x in s.items() if k.startswith(("quota", "pianta"))}, "bacino", round(misure["quota"], 3))
     bpy.ops.wm.save_as_mainfile(filepath=uscita, compress=True)
@@ -204,6 +198,8 @@ def passaggio(rig, da, a, uscita, nome, durata, scende):
     chiude = np.array([0.065 + 0.055 * V.sale(k / (n - 1), 0, 1) for k in range(n)])
     c = {"n": n, "ciclo": False, "chiude_dita": {q: chiude if scende else chiude[::-1] for q in "LR"}, "lembi": F.REGOLE["lembi"]}
     C.scrivi(ob, c, P, pose, nome)
+    tiene = np.array([V.sale(k / (n - 1), 0.45, 0.95) for k in range(n)])
+    mano_al_fodero.dita(ob, tiene if scende else tiene[::-1])
     appoggia_giacca.appoggia(ob, n)
     appoggia_cintura.appoggia(ob, n)
     bpy.context.scene.frame_end = n - 1
