@@ -29,7 +29,22 @@ Cabina e stiva restano piu' alte del vero per la telecamera. **Ogni pezzo ha un 
 
 La regola e' quella riportata da [Jonas Moore](https://distantreader.org/stacks/earlyprint/txt/A50859.txt), che la da' come indicativa. **Perche' ogni pezzo e' li':** il bompresso e' legato allo sperone con la trinca; l'ancora di levante e' rimasta appesa alla gru, a ponente pende solo la gomena; il corrimano alto di ponente si e' rotto nell'urto; la coffa sta dove finiscono le sartie; la fune dell'argano va dritta al bozzello dell'albero, e quando la cima si alza il modello cambia con lei. L'argano resta orizzontale perche' la fune lo prende di fronte; quello della foto di HMS Victory e' verticale.
 **Foto di riferimento** (Flickr, CC BY 2.0): CaptMikey9, Roser Goula, Ian Dick, Forsaken Fotos, xiquinhosilva, Port of San Diego.
-**Mancano:** stiva e cabina (terza tappa), roccia della secca e pontiletto.
+**Terza tappa: stiva e cabina** (`relitto_dentro.py`, modello a parte `relitto_dentro.glb`, nodo `RelittoDentro`; [prima e dopo con le misure](../../../production/qa/evidence/narrows-porto/nave-nera-interni-prima-dopo-2027-01-01.jpg)).
+
+| Misura | Modello | Navi vere |
+|---|---|---|
+| Stiva, larga a 1,5 m da terra | 5,5 m a poppa, 6,8 m al centro | Mayflower, ponte di batteria: circa 7,3 m ([mayflowerhistory.com](https://mayflowerhistory.com/cross-section)) |
+| Stiva, alta | 3,8-5,1 m | Mayflower, ponte di batteria: circa 1,7 m; qui e' piu' alta per la telecamera |
+| Cabina | alta 2,9, larga 5,7-6,9, lunga 6,3 m | alta circa 2 m (stima) |
+| Botte grande / macina / cuccetta | 94 x 72 cm / 124 x 29 cm / 170 x 90 cm | dalle foto e d'uso comune (stima) |
+
+**Perche' ogni cosa e' li'.** La nave e' naufragata da anni e i pescatori la usano.
+- *Della nave:* la ghiaia e' la zavorra e tiene ferme le botti; la calce teneva la stiva chiara e asciutta, ed e' caduta dove batte l'acqua; braccioli e puntali reggono il ponte sopra le macine; la paratia a listelli divideva le botti dal carico e lascia passare l'aria; il paranco serviva a muovere le macine. In cabina restano i pannelli (mancano dove piove dal tetto), il tavolo con la carta, la credenza quasi vuota, la tela dipinta a scacchi, che l'acqua ha sollevato sull'orlo.
+- *Dei pescatori:* nasse, banco per ripararle, remi, sacchi di sale, badile e cesta accanto alla ghiaia spalata; in cabina il focolare rimesso in uso, le ciotole, la coperta sulla cuccetta e un pagliericcio per chi resta bloccato dal mare. Le lanterne di corno si accendono la sera.
+
+La grata aperta mette le due ante una sull'altra verso il porto, perche' dall'altra parte c'e' la credenza. Niente cannoni ne' polvere. Parete della cabina e assi che pendono dal tetto non sono state toccate.
+**Foto di riferimento** (Flickr, CC BY 2.0): HMS Victory, Ian Dick e Jon Connell; HMS Trincomalee, virtusincertus; Shtandart, Carl Christian Grøndahl.
+**Mancano:** roccia della secca e pontiletto.
 
 ## La nave
 Nave da carico di 29 m, un albero di 19 m, cabina sotto il cassero. **Proposta, non ancora trama:** portava macine da mulino. Una mareggiata l'ha posata su due denti di roccia; il peso delle macine, al centro, l'ha spezzata a metà. La poppa è rimasta dritta, la prua è bassa. I pescatori hanno segato una porta nel fasciame, preso vele e cordame, e tengono in stiva le nasse. Stavano sollevando la cima dell'albero con l'argano di prua: la fune è ancora tesa.

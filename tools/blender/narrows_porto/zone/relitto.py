@@ -33,6 +33,9 @@ CROLLO = (-5.5, -2.9, 0.1)
 CARICO = (3.5, 5.3, -0.55, 1.0)  # il boccaporto del carico, con la mastra alta: u0, u1, w0, w1
 CAVIGLIERA = (0.72, 0.0, 1.25)  # dietro l'albero: u, w0, w1
 BOMPRESSO = ((3.75, 0.30, 2.98), (11.3, 0.30, 6.34))  # dal calcio fra le bitte alla rottura
+MACINE = ((0.75, -1.7, 3), (1.9, -1.55, 5), (3.05, -1.5, 4), (4.2, -1.55, 2), (5.3, -1.75, 1))  # u, w, quante una sull'altra
+TAVOLO, ARMADIO = (-6.55, -0.10), (-5.15, -2.22)  # u, w: davanti alla panca; contro il fianco di ponente, oltre la botola
+PAGLIERICCIO = (-6.51, -1.49)  # per terra, di fianco al tavolo
 TRONCONI, SALTO = 0.0, 0.0  # distanza fra i due pezzi e lunghezza dei salti, scritte da _massi_alti
 
 
@@ -185,20 +188,37 @@ def _poppa(k):
     k.cilindro("pennone", p(1.6, -4.2, 11.6), p(4.0, 6.0, 13.4), 0.14, 0.1, "legno")
     # carico: macine da mulino, il peso che ha spezzato la nave; nasse di chi pesca qui
     fondo = alto(STIVA)
-    for u, w, n in ((0.75, -1.7, 3), (1.9, -1.55, 5), (3.05, -1.5, 4), (4.2, -1.55, 2), (5.3, -1.75, 1)):
+    for u, w, n in MACINE:
         x, y, _ = p(u, w)
         for i in range(n):
             k.cilindro("macina", (x + 0.05 * i, y, fondo + 0.3 * i), (x + 0.05 * i, y, fondo + 0.3 * i + 0.28), 0.62, 0.62, "muro", 12)
     for u, z in ((-2.0, 0), (-1.3, 0), (-0.6, 0), (-1.65, 1), (-0.95, 1)):
         k.solido("nassa", [p(u + vero(a), 1.95 + vero(b), STIVA + vero(0.5 * z + h)) for a in (-0.35, 0.35) for b in (-0.3, 0.3) for h in (0.0, 0.48)], "legno")
+    # la zavorra contro i fianchi, bassa abbastanza da salirci; le botti stese, la paratia a listelli, due puntali, il banco di chi aggiusta le nasse
+    for lato, u0, u1, largo_, alto_ in ((-1, -3.6, 5.7, 0.9, 0.28), (1, 0.8, 5.4, 0.58, 0.24)):
+        for a, b in zip((u0, (u0 + u1) / 2), ((u0 + u1) / 2, u1)):
+            k.solido("zavorra", [p(u, lato * (largo(u, STIVA) - 0.2 - d), STIVA + h) for u in (a, b) for d, h in ((0.0, -0.1), (largo_, -0.1), (0.0, alto_), (largo_ * 0.45, alto_ * 0.62))], "sabbia")
+    k.solido("botti della nave", [p(u, w, STIVA + vero(h)) for u in (-3.64, -1.2) for w, h in ((-0.98, 0.0), (-0.98, 0.62), (-1.9, 0.0), (-1.9, 1.30), (-1.28, 1.30))], "legno")
+    k.solido("botti della nave", [p(u, w, STIVA + vero(h)) for u in (1.38, 3.0) for w in (1.54, 2.1) for h in (0.0, 0.78)], "legno")
+    for u, w in ((-5.25, 1.12), (-2.62, 1.72)):
+        k.cilindro("botte dei pescatori", p(u, w, STIVA), p(u, w, STIVA + vero(0.8)), 0.31, 0.31, "legno", 8)
+    k.solido("paratia a listelli", [p(u, w, z) for u in (-0.79, -0.60) for w, z in ((-0.92, STIVA), (-0.92, 4.0), (-2.2, STIVA), (-3.0, 2.4), (-3.0, 4.0))], "legno")
+    for u in (-2.4, 2.8):
+        k.solido("puntale", [p(u + a, b, z) for a in (-0.08, 0.08) for b in (-0.08, 0.08) for z in (STIVA, ponte(u, 0) - 0.3)], "legno")
+    k.solido("banco delle nasse", [p(-4.02 + vero(a), 1.60 + vero(b), STIVA + vero(h)) for a in (-0.85, 0.85) for b in (-0.33, 0.33) for h in (0.0, 0.87)], "legno")
+    k.solido("sacchi di sale", [p(-5.72 + vero(a), -0.93 + vero(b), STIVA + vero(h)) for a in (-0.42, 0.42) for b in (-0.24, 0.24) for h in (0.0, 0.55)], "sabbia")
     # puntelli verso il mare aperto
     for u in (-5.0, -2.6, -0.4):
         k.cilindro("puntello", p(u, -largo(u, 3.4) + 0.05, 3.4), p(u - 0.4, -6.4, 0.3), 0.17, 0.2, "legno", 6)
     # nella cabina: la cassa, scivolata in avanti fin sotto il cielo aperto, e la cuccetta che sporge dal tetto caduto
     k.solido("cassa del capitano", [p(-5.0 + vero(a), 0.7 + vero(b), ponte(-5.0, 0.7) + vero(h)) for a in (-0.55, 0.55) for b in (-0.3, 0.3) for h in (-0.05, 0.6)], "sabbia")
-    k.solido("cuccetta", [p(-6.25 + vero(a), 1.65 + vero(b), ponte(-6.25, 1.65) + vero(h)) for a in (-0.7, 0.7) for b in (-0.45, 0.45) for h in (-0.05, 0.5)], "legno")
+    k.solido("cuccetta", [p(-6.37 + vero(a), 1.65 + vero(b), ponte(-6.37, 1.65) + vero(h)) for a in (-0.85, 0.85) for b in (-0.45, 0.45) for h in (-0.05, 0.5)], "legno")
     # il focolare della nave: mattoni su un letto di terra, contro la parete, lontano dalle assi del passaggio
     k.solido("focolare", [p(-3.1 + vero(a), -2.3 + vero(b), ponte(-3.1, -2.3) + vero(h)) for a in (-0.6, 0.6) for b in (-0.65, 0.65) for h in (-0.1, 0.45)], "muro")
+    for nome, (u, w), a1, b1, h1 in (("tavolo del capitano", TAVOLO, 0.34, 0.78, 0.76), ("credenza", ARMADIO, 0.58, 0.24, 1.46)):
+        k.solido(nome, [p(u + vero(a), w + vero(b), ponte(u, w) + vero(h)) for a in (-a1, a1) for b in (-b1, b1) for h in (-0.05, h1)], "legno")
+    u, w = PAGLIERICCIO
+    k.solido("pagliericcio", [p(u + vero(a), w + vero(b), ponte(u, w) + vero(h)) for a in (-0.31, 0.31) for b in (-1.02, 1.02) for h in (-0.05, 0.17)], "legno")
     # una macina rotolata fuori dalla spaccatura: segna il campo e fa da riparo
     x, y, z = p(9.4, -4.2, SCOGLI)
     k.cilindro("macina", (x - 0.12, y, z + 0.52), (x + 0.12, y + 0.12, z + 0.62), 0.62, 0.62, "muro", 12)
@@ -285,7 +305,8 @@ def costruisci(k):
     cancelli = [
         cancello("Cima dell'albero caduta", -1.75, -0.4, ponte(-1.75, -0.4) + 1.45, 0.7, 3.4, 3.0, q(0.6, 0, ponte_di_prua(0.6) + vero(1.0)),
                  modello=dict(nodo="Relitto", chiuso="CimaCaduta", aperto="CimaAlzata")),
-        cancello("Grata del boccaporto", um, wm, zb - 0.1, b1 - b0, b3 - b2, 0.1, p(b1 + 0.35, wm + 0.5, zb + vero(1.3)), grata=True),
+        cancello("Grata del boccaporto", um, wm, zb - 0.1, b1 - b0, b3 - b2, 0.1, p(b1 + 0.35, wm + 0.5, zb + vero(1.3)), grata=True,
+                 modello=dict(nodo="RelittoDentro", chiuso="GrataChiusa", aperto="GrataAperta")),
     ]
     scale = [pioli(b1 - 0.05, wm, STIVA, ponte(b1, wm), dopo="Grata del boccaporto")]
     alta = [p(3.0, -1.4, ponte(3, -1.4)), p(6.35, -2.0, ponte(6.35, -2.0)), *centri, q(-4.0, -1.6, ponte_di_prua(-4)), q(0.4, 0, ponte_di_prua(0.4))]
@@ -294,4 +315,7 @@ def costruisci(k):
     scogli = [p(5.2, -7.1, 0.5), p(3.6, -5.3, 1.75), p(2.0, -4.45, 3.2), p(2.0, -2.4, ponte(2.0, -2.4))]
     tetto = [p(-3.0, 1.1, ponte(-3.0, 1.1)), p(-3.1, 1.8, ponte(-3.1, 1.8)), p(-5.1, 1.8, ponte(-5.1, 1.8) + 0.84), p(-6.0, 1.7, ponte(-6.0, 1.7) + CASSERO), p(-4.2, -1.4, ponte(-4.2, -1.4) + CASSERO)]
     porta = [k.punto(*p(u, 0.0, ponte(u, 0))) for u in (-1.1, -3.4)]
-    return cancelli, scale, [k.punto(*c) for c in alta], porta, [k.punto(*c) for c in giro], [k.punto(*c) for c in scogli], [k.punto(*c) for c in tetto]
+    # fra gli arredi, da un capo all'altro: lo cammina la prova automatica guardando anche la telecamera
+    dentro = dict(stiva=[p(u, w, STIVA) for u, w in ((-6.3, 0.6), (-5.0, 0.3), (-4.0, 0.8), (-2.4, 0.9), (-0.9, 0.8), (0.6, 0.6), (1.9, 0.5), (3.4, 0.5), (5.6, 0.0), (3.4, -0.45), (0.9, -0.45), (-0.3, -0.4), (-1.6, -0.4), (-3.6, -0.4), (-5.0, -0.4))],
+                  cabina=[p(u, w, ponte(u, w)) for u, w in ((-3.3, 0.0), (-4.4, -0.1), (-5.7, -0.05), (-5.85, 0.8), (-6.5, 0.9), (-5.85, 0.8), (-5.7, -0.05), (-4.2, -0.1), (-3.5, -0.9), (-3.3, -1.45), (-3.3, 0.3), (-3.2, 1.1))])
+    return cancelli, scale, [k.punto(*c) for c in alta], porta, [k.punto(*c) for c in giro], [k.punto(*c) for c in scogli], [k.punto(*c) for c in tetto], {n: [k.punto(*c) for c in v] for n, v in dentro.items()}

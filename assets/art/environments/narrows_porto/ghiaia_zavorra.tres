@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/ghiaia_colore.webp" id="1_colore"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/ghiaia_normali.webp" id="2_normali"]
+
+[resource]
+resource_name = "ghiaia_zavorra"
+vertex_color_use_as_albedo = true
+albedo_color = Color(1.9, 1.78, 1.6, 1)
+albedo_texture = ExtResource("1_colore")
+roughness = 0.92
+normal_enabled = true
+normal_texture = ExtResource("2_normali")
+texture_filter = 5

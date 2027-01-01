@@ -35,6 +35,12 @@ si cambiano in un nuovo `.tres`, senza immagini nuove.
 | `vela_ocra` | nave nera: vela strappata | 1.2 | tela_cerata | 0 (già contate) |
 | `vetro_nave` | nave nera: finestre e lanterna | - | nessuna | 0 |
 | `colatura` | ruggine e sale sotto i ferri, colore dai vertici | - | colatura_ca, 512 | 0.3 |
+| `stiva_calce` | nave nera: fodera della stiva passata a calce | 1 | assi_mare, 2048 | 0 (già contate) |
+| `pannello_avorio` | nave nera: pannelli alti della cabina | 1 | assi_mare, 2048 | 0 (già contate) |
+| `rovere_cabina` | nave nera: telai e mobili della cabina | 1 | assi_calpestate, 2048 | 0 (già contate) |
+| `macina`, `mattone` | nave nera: macine; focolare | 1.5 | granito, 2048 | 0 (già contate) |
+| `vimini_nassa` | nave nera: nasse e ceste | 0.16 | canapa_grossa | 0 (già contate) |
+| `ghiaia_zavorra`, `cenere` | nave nera: zavorra; focolare | 1.6 e 1.5 | `narrows_riva`: ghiaia e sabbia | 0 (già contate) |
 | `fasciame_rosso` | relitto: scafo dipinto di rosso | 1 | assi_mare, 2048 | 0 (già contate) |
 | `fasciame_ocra` | relitto: fascia ocra | 1 | assi_mare, 2048 | 0 (già contate) |
 | `fasciame_nudo` | relitto: legno senza vernice, con marea | 1 | assi_mare, 2048 | 0 (già contate) |
