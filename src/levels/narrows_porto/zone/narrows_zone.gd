@@ -44,6 +44,8 @@ func _ready() -> void:
 		carriers.append(carrier)
 	for works: HoistWorks in find_children("*", "HoistWorks", false, false):
 		works.serve(carriers[0])
+	for works: RaftWorks in find_children("*", "RaftWorks", false, false):
+		works.serve(carriers[1])
 	for spec: Dictionary in data["cancelli"]:
 		var gate := ZoneGate.new()
 		add_child(gate)

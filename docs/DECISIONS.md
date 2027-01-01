@@ -5,7 +5,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 **Come si legge.** Cerca per parola o per numero (`grep -n "acqua" docs/DECISIONS.md`), non leggere il file intero.
 **Come si scrive.** Chi applica una decisione di Valerio aggiunge la riga nella stessa PR, sotto il suo gruppo. Una decisione non si cancella: se cambia idea si aggiunge una riga e la vecchia diventa *Sostituita*. Prima di prendere un numero controlla `main` e le PR aperte. Stato: *Approvata*, *Provvisoria*, *Sostituita*.
 
-**Prossimo numero libero: D-123.**
+**Prossimo numero libero: D-127.**
 
 ## Progetto e processo
 
@@ -28,6 +28,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 | D-102 | 30/12/2026 | Lo stile dei menu "tavola illustrata" va cambiato, dal 1/1/2027. Sostituisce D-067 | Valerio, chat del progetto del 30/12/2026 | Approvata |
 | D-103 | 30/12/2026 | Ciclo giorno e notte: utile in sviluppo per controllare la resa con esposizioni diverse; se resterà nel gioco finale non è deciso | Valerio, chat del progetto del 30/12/2026 | Provvisoria |
 | D-104 | 30/12/2026 | Il Wren precedente è archiviato. In tutto (gioco, prove, tavole, animazioni e documenti) si usa solo il Wren nuovo. Le PR 563 e 580, sul corpo precedente, sono chiuse senza unirle | Valerio, chat del progetto del 30/12/2026; [stato](stato/wren.md) | Approvata |
+| D-126 | 01/01/2027 | **Ciò che si modella deve essere funzionale e funzionare anche nella realtà**, nei limiti del possibile | Valerio, chat del progetto, 01/01/2027; [REGOLE §3.17](REGOLE.md#3-3d-e-aspetto) | Approvata |
 
 ## Stile, mondo e costruzione
 
@@ -60,6 +61,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 | D-111 | 01/01/2027 | Il fumo del fuoco della torre della luce è quello filmato da una simulazione (`SmokeColumn`): un velo grigio che si sfilaccia e si piega col vento, al posto degli sbuffi. Gli fps si misurano sul PC più avanti, con le altre correzioni del porto | Valerio, chat del progetto, 01/01/2027: «si mi convince»; [vero, prima e dopo](../production/qa/evidence/narrows-porto/fumo-torre-2027-01-01.jpg) | Approvata |
 | D-116 | 01/01/2027 | Montacarichi del porto rinforzato: travi più grosse, fasce e perni di ferro, catene al posto delle funi che portano il peso; di canapa resta solo la fune a mano. Ogni pezzo deve avere una funzione e un appoggio, senza incastri lungo la corsa | Valerio: «si molto meglio, controlla solo se gli elementi che hai messo abbiano senso da un punto di vista funzionale e non ci siano errori macroscopici»; PR #1025, [come è fatto](tecniche/edifici.md) | Approvata |
 | D-118 | 01/01/2027 | La nave della secca diventa una **nave dei pirati nera**: scafo di pece e rovere ingrigito, poppa con finestre scolpite, prua con sperone; niente fasce dipinte, niente cannoni finché non si decide sulla polvere da sparo. Dimensioni e proporzioni, fuori e dentro, si verificano su navi vere. Supera la tavola Higgsfield del relitto | Valerio, 15:06, 15:24 e 15:26 UTC; [relitto-secca](../design/levels/narrows/relitto-secca.md) | Approvata; stile della poppa approvato il 01/01/2027, 15:48 UTC |
+| D-125 | 01/01/2027 | La zattera fra spiaggia e secca è fatta con **sei botti della nave arenata**, fune fissa fra due pali che scorre libera in due anelli di ferro, piano di 3 × 3 m. Dalla tavola approvata si correggono tre errori: sei botti e non nove, fune non legata agli anelli, cerchi di ferro visibili. Spesi 3,25 crediti, nessun altro | Valerio, schede di scelta nella conversazione «Togliere gli ultimi pezzi grigi», 01/01/2027: «Botti della nave, genera la tavola» e «Sì, con le tre correzioni»; [scheda](tecniche/edifici.md#zattera-a-fune-e-pareti-della-banchina-che-galleggia-e-che-chiude) | Approvata |
 
 ## Animazioni
 

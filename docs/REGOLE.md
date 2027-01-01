@@ -316,6 +316,8 @@ Se due regole si contraddicono, valgono la gerarchia di [COORDINATION.md](COORDI
     - **Controllo:** primi piani prima e dopo, senza bande, blocchi o perdita di dettaglio.
     - **Misura:** la pull request che aggiunge modelli o texture indica la memoria video prima e dopo, con Wren e le armi in scena.
 
+17. **Ogni cosa modellata funziona davvero (regola di Valerio, 1/1/2027: «pensa sempre che ciò che modelli deve essere funzionale e funzionante anche nella realtà, nei limiti del possibile ovviamente»).** Prima di modellare si scrive in una riga a che cosa serve e che cosa la regge: ogni peso arriva a terra o all'acqua, ogni parte mobile ha il suo perno e lo spazio per muoversi, ciò che galleggia sposta abbastanza acqua e ha fondale sotto. Dove si può, un test lo controlla. Se il percorso di gioco obbliga a un'eccezione, la si scrive nella scheda.
+
 ## 4. Controlli ed errori
 
 1. **Imparare dagli errori.** Ogni errore si registra (punto 2). Diventa una regola solo se può ripetersi o ha fatto un danno serio: in quel caso proponila al coordinatore. Meglio ancora un controllo automatico che lo impedisca.
