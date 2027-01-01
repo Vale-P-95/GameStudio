@@ -1,0 +1,103 @@
+[
+ {
+  "nome": "oggi-qhd",
+  "titolo": "Porto che si gioca e fumo della torre, QHD",
+  "ramo": "claude/project-thread-so3ybj",
+  "commit": "HEAD",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_today.tscn",
+   "--",
+   "{uscita}",
+   "2560x1440"
+  ],
+  "minuti": 45,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.1
+ },
+ {
+  "nome": "oggi-fhd",
+  "titolo": "Porto che si gioca e fumo della torre, Full HD",
+  "ramo": "claude/project-thread-so3ybj",
+  "commit": "HEAD",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_today.tscn",
+   "--",
+   "{uscita}",
+   "1920x1080",
+   "punti={uscita}/../oggi-qhd/costi.json"
+  ],
+  "minuti": 30,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.1
+ },
+ {
+  "nome": "oggi-cammino-qhd",
+  "titolo": "Regolarità camminando come si gioca, QHD",
+  "ramo": "claude/project-thread-so3ybj",
+  "commit": "HEAD",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_today_walk.tscn",
+   "--",
+   "{uscita}",
+   "2560x1440"
+  ],
+  "minuti": 45,
+  "attesi": [
+   "cammino.md",
+   "cammino.json"
+  ],
+  "pagina": "cammino.md",
+  "spazio_gb": 0.1
+ },
+ {
+  "nome": "oggi-cammino-fhd",
+  "titolo": "Regolarità camminando come si gioca, Full HD",
+  "ramo": "claude/project-thread-so3ybj",
+  "commit": "HEAD",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_today_walk.tscn",
+   "--",
+   "{uscita}",
+   "1920x1080"
+  ],
+  "minuti": 40,
+  "attesi": [
+   "cammino.md",
+   "cammino.json"
+  ],
+  "pagina": "cammino.md",
+  "spazio_gb": 0.1
+ }
+]

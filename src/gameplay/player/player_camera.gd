@@ -75,6 +75,8 @@ const MIN_PIVOT := 0.7
 ## World (1) and creature hurtboxes (5).
 @export_flags_3d_physics var aim_mask: int = 1 | 16
 @export_group("Follow")
+## How much lower the view goes when she keeps low (m).
+@export var crouch_drop := 0.35
 ## Seconds the view takes to follow her steps, on the flat and in height: stairs are not blows.
 @export var follow_time := 0.1
 @export var follow_time_up := 0.16
@@ -215,7 +217,9 @@ func _ease_view(delta: float) -> void:
 	var near := distance if delta <= 0.0 else minf(distance, _arm.length)
 	var screen := pcam.get_viewport().get_visible_rect().size
 	var side := _view.side_at(speed, near, screen.x / maxf(screen.y, 1.0))
-	var goal := Vector4(distance, side, _view.height, _view.fov_at(speed))
+	var wren := body as Player
+	var drop := crouch_drop if wren != null and wren.crouch.is_low else 0.0
+	var goal := Vector4(distance, side, _view.height - drop, _view.fov_at(speed))
 	var now := Vector4(_base_spring, _base_side, _base_offset.y, _base_fov)
 	if delta <= 0.0:
 		now = goal

@@ -1,8 +1,8 @@
 [gd_resource type="ShaderMaterial" format=3]
 
 [ext_resource type="Shader" path="res://assets/art/environments/narrows_porto/superficie_porto.gdshader" id="1_shader"]
-[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/ferro_forgiato_ca.webp" id="2_ca"]
-[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/ferro_forgiato_nr.webp" id="3_nr"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/ferro_rugginoso_ca.webp" id="2_ca"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/ferro_rugginoso_nr.webp" id="3_nr"]
 [ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/grana_pietra.webp" id="4_grana"]
 [ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/segni.webp" id="5_segni"]
 
@@ -15,10 +15,8 @@ shader_parameter/nr = ExtResource("3_nr")
 shader_parameter/grana = ExtResource("4_grana")
 shader_parameter/segni = ExtResource("5_segni")
 shader_parameter/grana_volte = 3.0
-shader_parameter/grana_forza = 0.5
+shader_parameter/grana_forza = 0.2
 shader_parameter/lato = 0.5
-shader_parameter/metallo = 0.25
-shader_parameter/tinta = Color(1.05, 0.98, 0.94, 1)
-shader_parameter/ruvido = 1.15
+shader_parameter/mescola = true
 shader_parameter/colature = 0.3
-shader_parameter/sole = 0.1
+shader_parameter/sole = 0.0
