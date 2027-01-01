@@ -322,7 +322,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Vento e vita nell'aria](#vento-e-vita-nellaria) | 4 | 4 |  |
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 12 | 8 | 3 |
 | [Luce e ombre](#luce-e-ombre) | 40 | 8 | 20 |
-| [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 6 | 4 | 1 |
+| [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 7 | 4 | 1 |
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 32 | 9 | 11 |
 | [Piante](#piante) | 18 | 7 | 4 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 30 | 1 |  |
@@ -460,7 +460,8 @@ Schede complete: [tecniche/nebbia.md](tecniche/nebbia.md)
 | <a id="banchi-di-nebbia-bassa"></a>[Banchi di nebbia bassa](tecniche/nebbia.md#banchi-di-nebbia-bassa) | in gioco | Mette veli di nebbia sull'acqua e sul fondo del bosco. |
 | <a id="fumo-dei-camini"></a>[Fumo dei camini](tecniche/nebbia.md#fumo-dei-camini) | in gioco | Fa salire dai camini un fumo che si allarga, si arriccia e piega con il vento. |
 | <a id="raggi-dipinti-che-seguono-il-sole"></a>[Raggi dipinti che seguono il sole](tecniche/nebbia.md#raggi-dipinti-che-seguono-il-sole) | in gioco | Coni di luce leggeri fra gli alberi, sempre puntati verso il sole. |
-| <a id="fumo-illuminato-da-sei-lati"></a>[Fumo illuminato da sei lati](tecniche/nebbia.md#fumo-illuminato-da-sei-lati) | nel porto di prova | Il fumo prende luce dal lato giusto, grazie a sei illuminazioni calcolate prima. |
+| <a id="fumo-filmato-da-una-simulazione"></a>[Fumo filmato da una simulazione](tecniche/nebbia.md#fumo-filmato-da-una-simulazione) | nel porto di prova | Il fumo di un fuoco che non si spegne: un velo sfilacciato che sale, si arrotola e si perde, invece di una fila di sbuffi. |
+| <a id="fumo-illuminato-da-sei-lati"></a>[Fumo illuminato da sei lati](tecniche/nebbia.md#fumo-illuminato-da-sei-lati) | spenta | Il fumo prende luce dal lato giusto, grazie a sei illuminazioni calcolate prima. |
 | <a id="aria-con-volume"></a>[Aria con volume](tecniche/nebbia.md#aria-con-volume) | spenta | Riempie l'aria di foschia vera, con raggi di sole che si fermano contro le cose. |
 
 ### Superfici, suolo e sabbia

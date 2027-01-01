@@ -47,56 +47,40 @@ func _process(delta: float) -> void:
 	fire.eye = lerpf(eye_by_day, eye_by_night, night)
 
 
-## A thin column from the tips of the flames to the hole: no wider than the hole when it gets there.
-func _smoke_inside() -> SixWaySmoke:
-	var smoke := SixWaySmoke.new()
+## A veil that thickens over the tips of the flames, narrows into the hole and goes through it.
+func _smoke_inside() -> SmokeColumn:
+	var foot := fire_at + Vector3.UP * fire_size.y * 0.55
+	var smoke := SmokeColumn.over_fire(vent_at.y + 0.55 - foot.y)
 	smoke.name = "SmokeInside"
-	smoke.position = fire_at + Vector3.UP * fire_size.y * 0.55
-	var climb := vent_at.y + 0.25 - smoke.position.y
-	smoke.speed = Vector2(1.1, 1.3)
-	smoke.life = climb / smoke.speed.x
-	smoke.puffs = 24
-	smoke.size = 0.5
-	smoke.growth = 2.4
-	smoke.density = 0.2
-	smoke.depth = 0.0
-	smoke.mouth = 0.18
-	smoke.spread = 3.0
-	smoke.curl = 0.08
-	# The roof and the parapet keep most of the wind out.
-	smoke.wind_carry = 0.04
-	smoke.fades = Vector2(0.12, 0.75)
-	smoke.near_fade = 0.8
-	_resin(smoke)
+	smoke.position = foot
+	smoke.density = 2.1
+	smoke.climb = 2.7
+	# No wider than the hole when it gets there.
+	smoke.throat = 0.7
+	smoke.narrows = Vector2(0.35, (vent_at.y - foot.y) / smoke.extent.y)
+	smoke.appears = Vector2(0.02, 0.34)
+	smoke.vanishes = Vector2(0.9, 1.0)
+	# The roof and the parapet keep most of the wind and of the sky out.
+	smoke.wind_carry = 0.05
+	smoke.curl = 0.06
+	smoke.open_sky = 0.8
+	# A little blue, for the warm light of the fire to turn it grey.
+	smoke.smoke_color = Color("#8FB0DC")
 	smoke.seen_from = 60.0
 	return smoke
 
 
-## What comes out all around under the hood, joins again over it and leans with the wind.
-func _smoke_outside() -> SixWaySmoke:
-	var smoke := SixWaySmoke.new()
+## What comes out all around under the hood, joins again over it, leans with the wind and is lost.
+func _smoke_outside() -> SmokeColumn:
+	var smoke := SmokeColumn.from_hood(hood_radius)
 	smoke.name = "SmokeOutside"
 	smoke.position = vent_at + Vector3.UP * 0.22
-	smoke.ring = hood_radius
-	smoke.mouth = 0.2
-	smoke.depth = 0.0
-	smoke.speed = Vector2(0.8, 1.1)
-	smoke.spread = 6.0
-	smoke.life = 9.0
-	smoke.puffs = 60
-	smoke.size = 0.85
-	smoke.growth = 3.8
-	smoke.density = 0.34
+	smoke.density = 5.5
+	smoke.smoke_color = Color("#757B82")
+	smoke.climb = 1.7
+	smoke.appears = Vector2(0.0, 0.05)
+	smoke.vanishes = Vector2(0.3, 1.0)
+	smoke.wind_carry = 0.8
 	smoke.curl = 0.5
-	smoke.fades = Vector2(0.08, 0.25)
-	smoke.mouth_glow = Color.BLACK
-	_resin(smoke)
 	smoke.seen_from = 400.0
 	return smoke
-
-
-## Pine and pitch burn dirty: grey-brown smoke, already open and torn when it leaves the flames.
-func _resin(smoke: SixWaySmoke) -> void:
-	smoke.lit = Color("#8A7F72")
-	smoke.cool = Color("#7F8289")
-	smoke.moments = Vector2(0.35, 1.0)
