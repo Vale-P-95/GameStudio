@@ -33,10 +33,12 @@ elif gia:   # cuoio: poggia sul farsetto gia' caduto, 7 mm sopra; attorno al bra
     zb=1.494+.12*(P[:,1]-.03);wc=ls((z-zb+.030)/.030)*(1-ls((np.hypot(P[:,0],P[:,1]-.035)-.150)/.04))
     to=chiuso(np.minimum(tr-.012,np.minimum(dc,.16)-.0070),.09)*(1-wc)+chiuso(np.minimum(tr-.021,np.minimum(dc,.16)-.0065),.025)*wc
     br=T(l,(-.26,.0130),(-.12,.0135),(-.03,.0150),(.03,.0140),(.06,.0125),(.10,.0115));mn=np.where(arm>.02,s-br*arm-.012*(1-arm),.12)
-    s=np.minimum(to,chiuso(mn,.02));off=0;ef=nd.label((s>0).reshape(sh))[0];s=np.where((ef.ravel()==ef[0,0,0])|(s<0),s,-.02)
+    za=cavo(P);to=to*(1-za)+np.minimum(tr-.0060,np.minimum(dc,.16)-.0070)*za;mn=chiuso(mn,.02)*(1-za)+np.where(arm>.02,s-.0055,.12)*za   # giro manica alto: il cuoio sale fin sotto l'ascella vera
+    s=np.minimum(to,mn);off=0;ef=nd.label((s>0).reshape(sh))[0];s=np.where((ef.ravel()==ef[0,0,0])|(s<0),s,-.02)
 elif not ca:
-    k=iu[braccio[iu]<.25];d=cKDTree(V[k]).query(P,workers=-1)[0];dentro_=(s<0)&(arm<.5);tr=np.where(dentro_,-d,d);tr=chiuso(tr,.07)
+    k=iu[braccio[iu]<.25];d=cKDTree(V[k]).query(P,workers=-1)[0];s0=s.copy();dentro_=(s<0)&(arm<.5);tr=np.where(dentro_,-d,d);tr=chiuso(tr,.07)
     s=np.where((z>1.44),s-off,np.minimum(tr-bu,np.where(arm>.02,s-off,.12)))
+    za=cavo(P);s=s*(1-za)+np.minimum(np.where(dentro_,-d,d)-.0035,np.where(arm>.02,s0-.0035,.12))*za   # giro manica alto
     off=0
 def gamba_dritta(f,alto=.76,basso=.11,quanto=.9):
     """la lana pende: dalla coscia all'orlo ogni filo scende teso, senza seguire la conca del ginocchio. Raggio attorno all'asse della gamba, poi inviluppo convesso lungo l'altezza"""
@@ -57,7 +59,7 @@ def gamba_dritta(f,alto=.76,basso=.11,quanto=.9):
         for j,k in enumerate(iz):
             dx,dy=X3-C_[j,0],Y3-C_[j,1];e_=nd.map_coordinates(np.c_[E[j],E[j][:1]].T if 0 else np.r_[E[j],E[j][:1]],[((np.arctan2(dy,dx)+np.pi)/(2*np.pi)*72)],order=1);g_=np.hypot(dx,dy)-e_;g_=np.where(X3*sg_>.004,g_,.2);f[:,:,k]=np.minimum(f[:,:,k],g_+(1-su[j])*.012)
     return f
-f=(s-off).reshape(sh);f=gamba_dritta(f) if ca else f;f=gaussian_filter(f,2.2 if fa_ or gia else sg);v,t,_,_=marching_cubes(f,0,spacing=(h,)*3);v+=lo
+f=(s-off).reshape(sh);f=gamba_dritta(f) if ca else f;za=0 if ca or fa_ else cavo(P).reshape(sh);f=gaussian_filter(f,2.2 if fa_ or gia else sg)*(1-za)+gaussian_filter(f,.9)*za;v,t,_,_=marching_cubes(f,0,spacing=(h,)*3);v+=lo
 if ((v[t].mean(1)*np.cross(v[t[:,1]]-v[t[:,0]],v[t[:,2]]-v[t[:,0]])).sum())<0:t=t[:,::-1]
 def taglia(v,t,q):
     """tiene q>=0 con un bordo netto"""
@@ -98,12 +100,16 @@ for _ in range(6):
 bmesh.ops.recalc_face_normals(b,faces=b.faces);print('dove',[tuple(round(c_,3) for c_ in e.verts[0].co) for e in b.edges if len(e.link_faces)==2 and not e.is_contiguous][:4]);print('non regolari',sum(len(e.link_faces)>2 or not e.is_contiguous and not e.is_boundary for e in b.edges),'bordo',sum(e.is_boundary for e in b.edges));b.to_mesh(me);b.free()
 # lati uguali: prima si leviga la scaletta dei cubetti
 passo=.0115;attesi=3 if ca or gia else 4;copia=me.copy()
-for seme in range(1,16):   # Quadriflow a volte lascia un forellino: si cambia di poco il numero di facce finche' gli anelli di bordo sono solo gli orli
-    o.data=copia.copy();bpy.ops.object.quadriflow_remesh(mode='FACES',target_faces=int(area/(passo*(1+.006*(seme-1)*(-1)**seme))**2),use_preserve_boundary=True,use_preserve_sharp=False,use_mesh_symmetry=False,seed=seme)
+meglio=None
+for seme in range(1,46 if gia else 16):   # Quadriflow a volte lascia un forellino: si cambia di poco il numero di facce finche' gli anelli di bordo sono solo gli orli
+    o.data=copia.copy();bpy.ops.object.quadriflow_remesh(mode='FACES',target_faces=int(area/(passo*(1+(.0025 if gia else .006)*(seme-1)*(-1)**seme))**2),use_preserve_boundary=True,use_preserve_sharp=False,use_mesh_symmetry=False,seed=seme)
     me=o.data;x=np.array([p.co[:] for p in me.vertices]);q=np.array([p.vertices[:] if len(p.vertices)==4 else (*p.vertices[:],p.vertices[2]) for p in me.polygons]);e,ie=lati(q);bo=np.bincount(ie.ravel())==1;anelli=cg.connected_components(sp.coo_matrix((np.ones(bo.sum()),e[bo].T),(len(x),)*2))[0]-len(x)+len(np.unique(e[bo]));print('seme',seme,'anelli',anelli,'facce',len(q))
     l_=np.linalg.norm(x[e[:,0]]-x[e[:,1]],axis=1).min()/passo;print('lato piu corto',l_.round(2))   # un quadrato schiacciato si vede come un brufolo sul cuoio liscio
-    if anelli==attesi and (q[:,2]!=q[:,3]).all() and (not gia or l_>.33):break
-else:raise SystemExit('bordi sbagliati')
+    if anelli==attesi and (q[:,2]!=q[:,3]).all():
+        if meglio is None or l_>meglio[0]:meglio=(l_,x,q)
+        if not gia or l_>.33:break
+if meglio is None:raise SystemExit('bordi sbagliati')
+l_,x,q=meglio;print('scelto lato piu corto',l_.round(2))
 nn=norm(x,q);an=ancora(x,nn)
 if (nn*n_[an]).sum(1).mean()<0:q=q[:,::-1]
 e,ie=lati(q);bo=np.bincount(ie.ravel())==1;print('lati di bordo',bo.sum(),'anelli',cg.connected_components(sp.coo_matrix((np.ones(bo.sum()),e[bo].T),(len(x),)*2))[0]-len(x)+len(np.unique(e[bo])),'mai piu di due facce',(np.bincount(ie.ravel())<3).all())

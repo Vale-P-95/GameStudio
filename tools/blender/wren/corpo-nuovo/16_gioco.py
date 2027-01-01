@@ -75,11 +75,11 @@ for n in VESTITI:
     pz=[(n,~sop),(n+('_sotto' if n=='camicia' else '_laccio'),sop)] if n!='farsetto' else [(n,np.ones(len(sop),bool))]
     if 'giacca' in VESTITI and n in('camicia','farsetto'):   # cio' che la giacca copre sempre, pezzi a parte da spegnere quando la indossa: le maniche della camicia, e il farsetto oltre 45 mm dal bordo della giacca
         from scipy.spatial import cKDTree;from maglia import lati;c3=q['x'][q['i']].mean(1);zg=np.load('ve/giacca_riposo.npz');e_,ie_=lati(zg['f']);bg=np.unique(e_[np.bincount(ie_.ravel())==1]);bg=zg['x'][bg];bg=bg[np.abs(bg[:,0])<.19]
-        if n=='camicia':m=np.abs(c3[:,0])>.15;pz=[('camicia',~sop&~m),('camicia_maniche',~sop&m),('camicia_sotto',sop)]
+        if n=='camicia':m=(np.abs(c3[:,0])>.15)|((c3[:,2]>1.11)&(np.abs(c3[:,0])>.105)&(cKDTree(bg).query(c3)[0]>.045));pz=[('camicia',~sop&~m),('camicia_maniche',~sop&m),('camicia_sotto',sop)]
         else:
             lg=np.interp(c3[:,2],[1.10,1.20,1.30,1.40,1.47,1.52,1.58],[.112,.104,.090,.073,.063,.060,.064]);den=(c3[:,2]>1.11)&((c3[:,1]>.03)|(np.abs(c3[:,0])>lg));cop=den&(cKDTree(bg).query(c3)[0]>.045);pz=[('farsetto',~cop),('farsetto_sotto',cop)]
     for nome,ff in pz:
         if ff.any():v,i=np.unique(q['i'][ff],return_inverse=True);agg('wren_'+nome,dict({a:b[v] for a,b in tutto.items()},i=i.reshape(-1,3),forme={a:{z:y[v] for z,y in b.items()} for a,b in fo.items()},materiale='stoffa'))
 W.salva('gioco/wren_corpo.glb');print('punti x forme correttive',tot,'MB',os.path.getsize('gioco/wren_corpo.glb')/1e6)
 g=gioco.Gioco();json.dump(CD.dati(g),open('gioco/correttive.json','w'));json.dump({n:m.tolist() for n,_,m in os_},open('gioco/ossa_riposo.json','w'))
-json.dump({n:{**A12.locali(os_,a,'L'),**A12.locali(os_,b,'R')} for n,(a,b) in pose.P.items()},open('gioco/pose.json','w'))
+json.dump({n:{**A12.locali(os_,a,'L'),**A12.locali(os_,b,'R')} for n,(a,b) in {**pose.P,'indietro':(pose.di_forma('spalla_dietro'),)*2}.items()},open('gioco/pose.json','w'))

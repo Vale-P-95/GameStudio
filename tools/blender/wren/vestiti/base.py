@@ -35,6 +35,9 @@ def torna(M,y,soglia=.30):
     """dalla posa al riposo; dove i pesi schiacciano la stoffa (inguine, ascella) l'inversa esplode e si limita"""
     U,S,Vt=np.linalg.svd(M);return np.einsum('vji,vj->vi',Vt,np.einsum('vji,vj->vi',U,y)*S/np.maximum(S,soglia)**2)
 
+def cavo(p):
+    """1 nel cavo dell'ascella (quella del corpo e' a 1,311 m), 0 fuori: li' la stoffa si schiaccia fra braccio e fianco, e ogni millimetro di aria in piu' la abbassa di tre"""
+    return ls((.080-np.hypot(np.abs(p[:,0])-.180,p[:,2]-1.300))/.045)
 def orlo_di(f):
     """i punti di bordo: oltre il bordo di un capo la sua normale non dice piu' se si e' dentro o fuori"""
     e,ie=lati(f);return np.unique(e[np.bincount(ie.ravel())==1])

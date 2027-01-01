@@ -29,6 +29,7 @@ if not ca:   # sotto la vita la camicia sta sopra i calzoni
     c=sotto_farsetto()[0] if fa_ else sotto_giacca()[0] if gia else np.load('ve/calzoni_riposo.npz')['x'];d=cKDTree(c).query(V)[0];extra=np.where((V[:,2]<(1.50 if fa_ else 1.58 if gia else 1.06))&(braccio<(.6 if gia else .3)),np.minimum(d+(.0045 if fa_ else 0 if gia else .003),.034 if gia else .030),0);e_=extra.copy();L=sp.identity(len(V))-lap(F,len(V))
     if gia:extra=np.maximum(extra,.0050*ls((braccio-.3)/.5))   # la manica resta staccata dal braccio come nel taglio
     for _ in range(20):extra=np.maximum(L@extra,e_*((V[:,2]<(1.47 if fa_ else 1.55 if gia else 1.03))|(gia&(braccio>.3))))
+if not(ca or fa_):extra=extra*(1-cavo(V))-(.0030 if gia else .0005)*cavo(V)
 Lm=sp.identity(len(x))-.5*lap(f,len(x));S.prepara(x,anf,extra);z_=x[:,2]
 if ca:
     sopra=z_>1.0;sotto=z_<.125;stretta=(z_>.36)&(z_<.425);anc=np.where(sopra|sotto|stretta)[0];ka=np.where(sopra[anc],.35,np.where(stretta[anc],.012,.12))   # a meta polpaccio la stringe lo stivale
@@ -96,6 +97,16 @@ if cosa==['riposo']:
             for _ in range(12):e_=np.maximum(Lm@e_,o_)
             for _ in range(4):e_=Lm@e_
             nf=norm(y,f);nf*=np.sign((nf*n_[anf]).sum());y=y+nf*e_[:,None]
+            if _<4:   # dove si attacca la manica, davanti e sotto l'ascella, il cuoio fa una conca sola: le pieghe corte a zigzag spezzano la cucitura
+                gm=(np.c_[np.abs(x[:,0]),x[:,1:]]-[.200,.05,1.40])@u(np.array([.965,0,-.26]));mk=(np.exp(-(gm/.030)**2)*ls((1.375-z_)/.05)*ls((z_-1.20)/.05)*ls((.075-x[:,1])/.04)*~S.bo)[:,None]
+                for _ in range(30):y=y+mk*(Lm@y-y)
+        ar=lambda q:np.linalg.norm(np.cross(q[f[:,2]]-q[f[:,0]],q[f[:,3]]-q[f[:,1]]),axis=1)
+        for _ in range(6):   # una piega chiusa su se stessa si riapre a braccio teso e sembra un buco: si distende gia' a riposo
+            k_=np.unique(f[(ar(y)/ar(x)<.38)&(np.abs(x[f].mean(1)[:,0])>.20)])
+            if not len(k_):break
+            mk=(1-ls((cKDTree(x[k_]).query(x)[0]-.006)/.022))*~S.bo
+            for _ in range(12):y=y+.9*mk[:,None]*(Lm@y-y)
+        print('giacca: quadrati chiusi rimasti',int((ar(y)/ar(x)<.3).sum()))
         print('giacca: luce minima sul farsetto, mm',(np.percentile(s_[(d_<.03)&~bo_[i_]],[0,1,50])*1e3).round(1))
     if not(ca or gia):   # sotto il giro manica camicia e farsetto accostano ai dorsali: se il farsetto fa ponte verso il braccio, a braccia aperte sporge come uno spigolo
         zb=ls((np.abs(x[:,0])-.10)/.05)*ls((z_-1.02)/.12)*(1-ls((z_-1.22)/.13))*(1-ls((Wf[:,col('DEF-upper_arm','DEF-forearm','DEF-elbow','DEF-deltoid')].sum(1)-.15)/.25)*(not fa_));Ts=cKDTree(V[S.sub]);nb=norm(V,F);nb=nb*np.sign((nb*n_).sum())
