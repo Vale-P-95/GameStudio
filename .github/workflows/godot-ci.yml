@@ -3,6 +3,8 @@
 # Ogni job si salta in modo pulito (successo) finche' mancano i prerequisiti:
 #   - tests:  project.godot, addons/gdUnit4 e la cartella tests/
 #   - export: project.godot ed export_presets.cfg (solo push su main e avvio manuale)
+# Sulle PR esegue anche lint, schede delle tecniche e registro, e chiude con "Via libera":
+# l'unico controllo che i rami protetti richiedono (docs/COORDINATION.md).
 # Nessun upload su itch.io o Steam. Vedi docs/third-party/dev-tools.md.
 name: Godot CI
 
@@ -407,3 +409,57 @@ jobs:
           path: build/${{ matrix.platform }}/
           if-no-files-found: error
           retention-days: 14
+
+  # Solo sulle PR: al push su main il lint ha il suo avvio, e due giri si annullerebbero.
+  lint:
+    name: Lint
+    if: github.event_name == 'pull_request'
+    uses: ./.github/workflows/gdscript-lint.yml
+
+  tecniche:
+    name: Schede delle tecniche
+    if: github.event_name == 'pull_request'
+    uses: ./.github/workflows/tecniche.yml
+
+  registro:
+    name: Registro delle richieste
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      # Il registro non c'è ancora in tutti i rami.
+      - name: Controlla il registro
+        shell: bash
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          if [ ! -f tools/registro/registro.py ]; then
+            echo "::notice::Registro assente in questo ramo."
+            exit 0
+          fi
+          git fetch --depth=1 origin "$BASE"
+          pip install --quiet pyyaml
+          python3 -m unittest discover -s tests/registro
+          python3 tools/registro/registro.py controlla --base FETCH_HEAD
+
+  # L'unico controllo obbligatorio. Deve partire su ogni PR (niente "paths" in questo workflow)
+  # e anche dopo un errore o un annullamento: un job saltato per GitHub vale come riuscito.
+  gate:
+    name: Via libera
+    if: always()
+    needs: [check, levels, tests, lint, tecniche, registro]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Esito delle prove
+        shell: bash
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          set -euo pipefail
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$NEEDS"
+          jq -e '.check.result == "success"
+                 and all(.[]; .result == "success" or .result == "skipped")' <<< "$NEEDS" > /dev/null \
+            || { echo "::error::Prove fallite o interrotte: la PR non si unisce."; exit 1; }
