@@ -46,6 +46,9 @@ const GAPS: Dictionary[String, Array] = {
 	"edge of the gardens over the stairs": [Vector3(28.2, 19.0, -40.5), Vector3(30.7, 18.9, -38.5)],
 	"beside the landing of the slide": [Vector3(40.5, 6.5, -6.0), Vector3(43.5, 3.3, -6.0)],
 	"foot of the cliff in the sea": [Vector3(82.0, -2.4, -4.0), Vector3(82.0, -2.8, -12.0)],
+	"cliff at the head of the quarry": [Vector3(61.0, 25.4, -67.2), Vector3(40.0, 25.5, -62.0)],
+	"corner at the head of the quarry": [Vector3(62.5, 26.0, -64.0), Vector3(59.3, 25.0, -68.9)],
+	"under the cliff behind the inn": [Vector3(-11.0, 24.1, -52.0), Vector3(2.2, 20.9, -68.4)],
 }
 
 var _level: NarrowsZone

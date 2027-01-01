@@ -4,11 +4,13 @@
     python3 raccordi.py CARTELLA                                                       (trimesh embreex manifold3d scipy; niente Blender)
 
 Ogni pezzo finito (prato, pavimento, rupe) e' un foglio a se', che finisce dove finisce la sua forma grigia; dietro non c'e' niente.
-Qui si aggiunge solo cio' che manca, nei punti trovati con tools/godot/harbour_surfaces.tscn e vuoti.py, in tre modi:
+Qui si aggiunge solo cio' che manca, nei punti trovati con tools/godot/harbour_surfaces.tscn e vuoti.py, in cinque modi:
 
 - LEMBI: l'orlo vero di un foglio continua in giu' (il piede della rupe sott'acqua, i fronti della cava sotto il pavimento);
 - FASCE: un prato arriva fin sotto il muro o la rupe accanto;
-- FONDI: dietro una fessura sta la pelle della forma grigia, ritirata di qualche decimetro: si vede una crepa nella roccia, non il mare.
+- FONDI: dietro una fessura sta la pelle della forma grigia, ritirata di qualche decimetro: si vede una crepa nella roccia, non il mare;
+- SPECCHI: dove una parete scolpita si ferma prima della fine, i suoi ultimi metri si ripetono rovesciati: stessa roccia, stesso orlo;
+- MENSOLE: sotto una rupe che sporge nel vuoto con il fondo piatto, la roccia torna verso la parete di sotto.
 
 Tutto sta dentro le forme grigie che fermano Wren, quindi nessun passaggio cambia. Scrive raccordi.glb. Si rilancia dopo ogni modifica a
 prati, rupi, muri o piani; poi si ripete la misura di vuoti.py.
@@ -34,7 +36,6 @@ FONDI = (
     ("orti_ponente", (29.4, 9.0, -43.0), (33.5, 18.9, -18.0)),
     ("orti_mare", (30.0, 9.0, -21.5), (41.5, 18.9, -18.0)),
     ("vicolo_locanda", (24.0, 22.2, -69.5), (31.0, 33.6, -54.5)),
-    ("dietro_locanda", (0.9, 22.2, -69.5), (24.0, 33.6, -64.5)),
     ("veleria_angolo", (3.0, 0.0, -51.0), (8.0, 22.5, -46.5)),
     ("promontorio_levante", (-10.5, -0.5, -62.5), (-7.6, 9.0, -44.5)),
     ("piazzale", (38.0, -1.0, -19.0), (47.0, 7.5, 0.0)),
@@ -53,9 +54,14 @@ FASCE = (
     ("prato_dietro_locanda", "prato", ((1.4, 23.01, -65.9), (27.1, 23.01, -65.9)), (0.0, -1.5), (22.97, 22.97), ALTO),
     ("accanto_al_piazzale", "rupe_fondo", ((43.2, 3.43, -8.4), (43.2, 3.43, -3.4)), (1.25, 0.0), (3.6, 2.1), ALTO),
     ("accanto_alla_rimessa", "rupe_fondo", ((39.1, 7.2, -13.6), (39.1, 6.5, -10.3)), (1.3, 0.0), (7.45, 6.5), ALTO),
+    ("angolo_testa_cava", "rupe_fondo", ((56.3, 16.0, -68.9), (61.3, 16.0, -68.9)), (0.0, 0.0), (33.95, 33.95), SUD),
     ("accanto_allo_scivolo", "rupe_fondo", ((43.34, 3.42, -8.0), (56.7, 13.9, -26.75)), (0.98, 0.7), (3.4, 13.6), ALTO),
 )
 PASSO_FASCIA = 0.3
+# nome, file, foglio, scatola dei triangoli da ripetere (da, a), z attorno a cui si rovesciano
+SPECCHI = (("testa_della_cava", "narrows_riva/riva_porto.glb", "rupe_est_12", (54.0, 14.0, -66.2), (61.0, 34.1, -62.4), -66.05),)
+# nome, file, foglio, angoli delle due zone di punti (sopra: la rupe che sporge; sotto: la parete), che insieme fanno la mensola
+MENSOLE = (("dietro_locanda", "narrows_porto/cantina_rupe.glb", "rupe_nord_1", ((1.0, 21.4, -69.0), (3.0, 22.3, -66.3)), ((2.0, 18.6, -69.6), (3.4, 19.8, -66.3))),)
 MAGLIA = 0.45  # lato dei triangoli dei fondi (m)
 DAVANTI = 1.0  # una rupe scolpita sporge dal grigio fino a qui (m)
 FONDO_MASSIMO = 3.2  # e rientra fino a qui: piu' dentro non e' disegno, e' un vuoto (m)
@@ -158,6 +164,34 @@ def fondo(pieno, disegno, da, a):
     return v - n * dentro[:, None], t.faces[serve[t.faces].all(1)]
 
 
+def specchio(file, foglio, da, a, piano):
+    """Gli ultimi metri di una parete, rovesciati oltre il suo orlo: i punti dell'orlo restano dove sono, quindi la giunta non ha fessure."""
+    g = dict(leggi(file))[foglio]
+    m = trimesh.Trimesh(g.vertices, g.faces, process=False)
+    m.merge_vertices(merge_tex=True, merge_norm=True, digits_vertex=3)
+    lati, quanti = np.unique(m.edges_sorted, axis=0, return_counts=True)
+    orlo = np.zeros(len(m.vertices), bool)
+    orlo[lati[quanti == 1]] = True
+    orlo &= m.vertices[:, 2] < piano + 0.45
+    v = m.vertices.copy()
+    v[:, 2] = np.where(orlo, v[:, 2], 2 * piano - v[:, 2])
+    q = m.triangles
+    f = m.faces[((q > da) & (q < a)).all((1, 2))][:, ::-1]
+    f = f[np.linalg.norm(np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]), axis=1) > 1e-6]
+    return v, f
+
+
+def mensola(file, foglio, sopra, sotto):
+    """La roccia fra una rupe che sporge e la parete di sotto: l'involucro dei loro punti, spezzato a facce come il resto."""
+    v = dict(leggi(file))[foglio].vertices
+    punti = np.concatenate([v[((v > da) & (v < a)).all(1)] for da, a in (sopra, sotto)])
+    m = trimesh.convex.convex_hull(punti)
+    v, f = trimesh.remesh.subdivide_to_size(m.vertices, m.faces, MAGLIA)
+    m = trimesh.Trimesh(v, f)
+    dentro = vuoti.onda(m.vertices * (1, 1.8, 1), 0.7, 703) * 0.34 - 0.06
+    return m.vertices - m.vertex_normals * dentro[:, None], m.faces
+
+
 def sotto_acqua(p):
     return (p[:, 1] < -0.85) & (p[:, 1] > -1.7)
 
@@ -254,6 +288,10 @@ def main(cartella):
     aggiungi("lembo_fronti", "cava", *lembo(capi, normali, ((0.0, 0.45),)))
     for nome, materiale, *come in FASCE:
         aggiungi(nome, materiale, *fascia(*come))
+    for nome, *come in SPECCHI:
+        aggiungi("specchio_" + nome, "rupe_fondo", *specchio(*come))
+    for nome, *come in MENSOLE:
+        aggiungi("mensola_" + nome, "rupe_fondo", *mensola(*come))
     pieno = vuoti.ritirata(RITIRO)
     for nome, da, a in FONDI:
         aggiungi("fondo_" + nome, "rupe_fondo", *fondo(pieno, disegno, da, a))

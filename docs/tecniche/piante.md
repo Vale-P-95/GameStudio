@@ -41,6 +41,17 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** dopo ogni cambio di terreno o rocce: `harbour_plants.tscn`, poi `riappoggia.py` (comandi in testa ai file). `vedetta.py` rifà il prato piano: dopo si rilancia `orlo_a_terra.py`.
 - **Limiti:** vale per il porto a zone, quello che si gioca; nella scena `narrows_porto.tscn` senza zone gli alberi spostati non combaciano col vecchio terreno. Le piante nate nelle fessure di muri e pareti non si toccano. Gli altri prati alti hanno ancora un orlo staccato dalla roccia (lavoro sui vuoti).
 
+### Mucchio d'alghe degli orti
+- **Che cosa fa:** Un cumulo di alghe di spiaggia che si riconosce come concime: nastri di laminaria, ciuffi di fuco, lattuga di mare, una forca piantata dentro.
+- **Stato:** nel porto di prova dal 1/1/2027, da far vedere a Valerio.
+- **Dove sta:** `tools/blender/narrows_porto_verde/mucchio_alghe.py` (chiamato da `ortaggi.py`), `tools/blender/narrows_porto/zone/forca.py`, `laminaria.tres`.
+- **Costo:** 9.600 triangoli da vicino, 1.872 e 346 da lontano; forca 1.050 e 132; 2,7 MB di memoria video in più. Millisecondi sul PC non misurati.
+- **Fonte:** inventata, su venti foto vere ([fonti](../../assets/art/environments/narrows_riva/README.md)).
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/alghe-crepe-2027-01-01.jpg)
+- **Problema:** il mucchio di prima, opaco e marrone, sembrava un rigonfiamento di terra (screen 153134).
+- **Come funziona:** 34 piante, ognuna con quattro-sei nastri a ventaglio, scendono lungo il cumulo e si stendono per terra; una su tre scavalca la cima. Sotto c'è un cuore scuro chiuso, così non si vede attraverso. Il nastro è largo 5-9 cm, liscio e lucido, con l'orlo ondulato; fuco, ulva e alga rossa usano il foglio della riva.
+- **Limiti:** nastri stretti con venature o rilievo fitto sembrano paglia o legno; più del 6% di nastri sbiancati sembra un mucchio di trucioli.
+
 ### Alberi pieni del porto: chiome a palchi senza trasparenza
 - **Che cosa fa:** Dà al porto alberi dalla chioma piena (corbezzolo, leccio, Hawserwood) che sfarfallano meno dei pini.
 - **Stato:** in gioco dal 29/12, accanto a tutti i pini; quali pini togliere lo decide Valerio.

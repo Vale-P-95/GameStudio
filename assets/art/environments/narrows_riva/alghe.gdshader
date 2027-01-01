@@ -5,6 +5,7 @@ render_mode cull_disabled;
 uniform sampler2D colore : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D normali : filter_linear_mipmap_anisotropic, repeat_disable;
 uniform float bagnate : hint_range(0.0, 1.0) = 0.8;
+uniform float riflesso = 1.0; // la laminaria, liscia e spessa, riflette il doppio del fuco
 
 void fragment() {
 	vec4 c = texture(colore, UV, -0.9);
@@ -23,7 +24,7 @@ void fragment() {
 	float acqua = bagnate * COLOR.a;
 	ALBEDO = c.rgb * COLOR.r * fondo * mix(2.3, 1.0, COLOR.a); // da asciutta schiarisce
 	ROUGHNESS = min(mix(0.78, 0.16, acqua) + liv * 0.035, 0.8); // da lontano mille lampi diventano un velo
-	SPECULAR = mix(0.20, 0.27, COLOR.a) * fondo;
+	SPECULAR = mix(0.20, 0.27, COLOR.a) * fondo * riflesso;
 	if (rossa) {
 		ROUGHNESS = 0.20 + liv * 0.05;
 		SPECULAR = 0.22 * fondo;
