@@ -394,7 +394,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Maglia ordinata stesa su un corpo generato
 - **Che cosa fa:** Dà al corpo generato da Tripo una maglia regolare, che si piega bene, e lo riporta alle misure delle viste approvate.
-- **Stato:** in prova. Corpo nuovo di Wren senza vestiti (D-114).
+- **Stato:** in prova. Corpo nuovo di Wren senza vestiti (D-115).
 - **Dove sta:** [script](../../tools/blender/wren/corpo-nuovo/README.md), da `00_tripo.py` a `03_volumi.py`.
 - **Costo:** 53.514 punti con la testa. Nel gioco non misurato.
 - **Fonte:** adattata; corpo MakeHuman CC0 dal pacchetto [anny](https://github.com/naver/anny) 0.6.2.
@@ -406,7 +406,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Pieghe del corpo da carne simulata
 - **Che cosa fa:** Fa piegare gomiti, polsi, spalle, ginocchia e anche senza che si schiaccino o si assottiglino.
-- **Stato:** in prova. In Blender, pieghe approvate da Valerio (D-114). Non provata in Godot.
+- **Stato:** in prova. In Blender, pieghe approvate da Valerio (D-115). Non provata in Godot.
 - **Dove sta:** [script](../../tools/blender/wren/corpo-nuovo/README.md), da `04_giunture.py` a `08_blender.py`.
 - **Costo:** nel gioco non misurato. Quattro ossa al massimo per punto e 25 forme correttive per lato: la memoria va misurata e le forme si possono ridurre.
 - **Fonte:** adattata.

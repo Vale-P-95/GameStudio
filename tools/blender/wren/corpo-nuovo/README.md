@@ -1,6 +1,6 @@
 # Corpo nuovo di Wren: maglia, ossa e pieghe a corpo nudo
 
-Dal modello Tripo senza vestiti (D-113) a un corpo con maglia ordinata, scheletro con i nomi del gioco e pieghe corrette. [Pieghe](../../../../docs/stato/wren.md) approvate da Valerio (D-114). Testa, mano definitiva e vestiti non ci sono.
+Dal modello Tripo senza vestiti (D-113) a un corpo con maglia ordinata, scheletro con i nomi del gioco e pieghe corrette. [Pieghe](../../../../docs/stato/wren.md) approvate da Valerio (D-115). Testa, mano definitiva e vestiti non ci sono.
 
 ## Che cosa serve
 
