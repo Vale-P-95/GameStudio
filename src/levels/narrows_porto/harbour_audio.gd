@@ -2,7 +2,8 @@
 ## shores, gusts on the heights, the pines, the drops of the cellar, the creaks of the wreck, the
 ## fires, and now and then gulls, hulls, piers, ropes and nets. No bed under everything: waves and
 ## wind breathe, going down until they are nearly gone. Inside a house the open air falls back.
-## Against rocks and quays each wave is also heard breaking, timed on the sea that is drawn.
+## Against rocks and quays each wave is also heard breaking, and on the beach running up the sand,
+## both timed on the sea that is drawn.
 ## Places and levels are in data/porto_suoni.json. The theme is played by LandAudio.
 class_name HarbourAudio
 extends Node3D
@@ -28,6 +29,10 @@ const PULL_EVERY := 1.7
 ## The crashes of a wave, one file each, and the seconds from its start to the blow.
 const BREAK := "res://audio/sfx/sfx_narrows_wave_break_%02d.wav"
 const BREAK_LEAD: Array[float] = [0.54, 0.73, 0.5, 0.57]
+## The same for the wave that runs up the sand, and the depths (m) that make a waterline.
+const SWASH := "res://audio/sfx/sfx_narrows_wave_sand_%02d.wav"
+const SWASH_LEAD: Array[float] = [0.32, 0.77, 0.43, 0.38]
+const WATERLINE := Vector2(0.02, 0.3)
 ## A loop this low (dB) is as good as silent.
 const SILENT := -60.0
 
@@ -62,6 +67,7 @@ func set_up(level: Node, clock: DayNightCycle) -> void:
 	_sea = level.get_node_or_null("Sea") as HarbourSea
 	if _sea != null and _sea.map != null:
 		_add_breaks(said["frangenti"])
+		_add_swashes(said["battigia"])
 	add_child(_theme())
 	_clock.hour_changed.connect(func(hour: int) -> void: set_night(is_night(hour)))
 	set_night(is_night(int(_clock.time_of_day)))
@@ -188,32 +194,59 @@ func _add_breaks(spec: Dictionary) -> void:
 		if taken.any(func(other: Vector2) -> bool: return other.distance_to(at) < spec["spazio"]):
 			continue
 		taken.append(at)
-		var spot := _player(spec, StringName(spec["gruppo"]))
-		spot.position = Vector3(at.x, _sea.level, at.y)
-		var take := randi() % BREAK_LEAD.size()
-		var here := _sea.sea_at(at)
-		var wave := wave_due(at, here, _sea.time, BREAK_LEAD[take])
-		_breaks.append({"spot": spot, "at": at, "here": here, "take": take, "wave": wave})
+		_add_crest(spec, at, BREAK, BREAK_LEAD)
 
 
-## Starts each crash so early that its blow falls as the crest reaches the rock.
+## The places where the beach meets the water are written down; one that the sea map leaves dry
+## or deep (another land) stays silent.
+func _add_swashes(spec: Dictionary) -> void:
+	for place: Array in spec["punti"]:
+		var near := NarrowsPorto.point_of(place)
+		var at := Vector2(near.x, near.z)
+		var depth := _sea.level - _sea.sea_at(at).a
+		if depth >= WATERLINE.x and depth <= WATERLINE.y:
+			_add_crest(spec, at, SWASH, SWASH_LEAD)
+
+
+func _add_crest(spec: Dictionary, at: Vector2, file: String, leads: Array[float]) -> void:
+	var spot := _player(spec, StringName(spec["gruppo"]))
+	spot.position = Vector3(at.x, _sea.level, at.y)
+	var take := randi() % leads.size()
+	var here := _sea.sea_at(at)
+	var wave := wave_due(at, here, _sea.time, leads[take])
+	_breaks.append(
+		{
+			"spot": spot,
+			"at": at,
+			"here": here,
+			"take": take,
+			"wave": wave,
+			"spec": spec,
+			"file": file,
+			"leads": leads
+		}
+	)
+
+
+## Starts each wave so early that its blow falls as the crest reaches the rock or the sand.
 func _follow_waves(ear: Vector3, walls: float) -> void:
 	for crash in _breaks:
 		var at: Vector2 = crash["at"]
 		var take: int = crash["take"]
-		var wave := wave_due(at, crash["here"], _sea.time, BREAK_LEAD[take])
+		var leads: Array[float] = crash["leads"]
+		var wave := wave_due(at, crash["here"], _sea.time, leads[take])
 		if wave <= int(crash["wave"]):
 			continue
 		crash["wave"] = wave
 		var spot: AudioStreamPlayer3D = crash["spot"]
 		if spot.position.distance_to(ear) > spot.max_distance:
 			continue
-		var spec: Dictionary = said["frangenti"]
-		spot.stream = load(BREAK % (take + 1))
+		var spec: Dictionary = crash["spec"]
+		spot.stream = load(String(crash["file"]) % (take + 1))
 		spot.volume_db = float(spec["livello"]) + wave_strength(at, wave) + walls
 		spot.pitch_scale = 1.0
 		spot.play()
-		var next := randi() % BREAK_LEAD.size()
+		var next := randi() % leads.size()
 		crash["take"] = next
 
 

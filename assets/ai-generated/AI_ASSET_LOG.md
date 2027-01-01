@@ -969,3 +969,7 @@ Una tavola con `gpt_image_2_6`, 4K, qualità alta, 3,25 crediti (saldo prima 264
 ## Porto dei Narrows, lotto 1 del 30/12 (ElevenLabs, scelto da Valerio)
 
 `audio/wren/wren_step_{stone,wood,leaves}_NN.wav`, `audio/sfx/sfx_narrows_pawl_01..04.wav`, `audio/sfx/sfx_narrows_wave_break_01..04.wav`. Prompt: [scheda](prompts/audio-porto-lotto-1-2026-12-30.md).
+
+## Porto dei Narrows, lotto 2 del 1/1/2027 (ElevenLabs, scelto da Valerio)
+
+`audio/sfx/sfx_narrows_wave_sand_01..04.wav`. Prompt: [scheda](prompts/audio-porto-lotto-1-2026-12-30.md).
