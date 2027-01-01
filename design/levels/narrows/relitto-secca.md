@@ -43,7 +43,7 @@ Nave da carico di 29 m, un albero di 19 m, cabina sotto il cassero. **Proposta, 
 6. Strada alta: tre salti di 2,2 m su due scogli fino alla prua. Chi cade è nel campo e risale.
 7. L'argano solleva la cima. In cabina la cassa sta al sole, sotto il tetto crollato; il focolare è contro la parete.
 8. Dalla cabina si apre la grata: cala una scala, e stiva e ponte restano collegati. La scala sta sul bordo di prua della botola, lunga 2,25 m verso poppa: quando Wren comincia a scendere la vista le gira dietro in mezzo secondo e passa dalla botola con lei.
-9. Le tavole del tetto cadute dentro fanno da rampa fino alla vedetta, facoltativa. Dal ponte la vedetta non si raggiunge: una prova automatica lo controlla, perché altrimenti si salterebbe l'argano.
+9. Le tavole del tetto cadute dentro fanno da rampa fino alla vedetta, facoltativa; le assi spezzate che pendono dal bordo la fermano in cima alla rampa, dove si arrampica. Dal ponte la vedetta non si raggiunge: una prova automatica lo controlla, perché altrimenti si salterebbe l'argano.
 
 ## Misure
 Ponte a 6 gradi in lungo, prua a 9,6, salti sotto 2,5 m, un solo scontro. Stiva alta 4,3 m, larga 5,3-6,1 m a terra; cabina alta 3,1 m, larga 7,4; campo 11 x 14 m. La secca si è allargata di 1-3 m per lato: intorno alla nave si passa ovunque.

@@ -471,7 +471,7 @@ edges_path = "res://src/levels/narrows_porto/data/zone_sponde.bin"
 [node name="Relitto" type="Node3D" parent="."]
 script = ExtResource("4_corner")
 model = ExtResource("50_wreck")
-replaces = PackedStringArray("fasciame", "ponte di poppa", "pagliolo della stiva", "tetto del cassero", "parapetto del cassero", "ordinata", "baglio", "specchio di poppa", "dritto di poppa", "soglia della porta segata", "parete del cassero", "tetto crollato", "tavole crollate", "puntello", "ponte di prua", "dritto di prua", "asse di salita", "timone", "mensola delle sartie", "panca di poppa", "tagliamare", "pavimento dello sperone", "ringhiera dello sperone", "polena", "bompresso", "bitte del bompresso", "ancora", "boccaporto di carico", "cavigliera", "albero spezzato", "pennone", "vela strappata", "fune dell'argano", "ritto dell'argano", "argano")
+replaces = PackedStringArray("fasciame", "ponte di poppa", "pagliolo della stiva", "tetto del cassero", "parapetto del cassero", "ordinata", "baglio", "specchio di poppa", "dritto di poppa", "soglia della porta segata", "parete del cassero", "tetto crollato", "tavole crollate", "puntello", "ponte di prua", "dritto di prua", "asse di salita", "timone", "mensola delle sartie", "panca di poppa", "tagliamare", "pavimento dello sperone", "ringhiera dello sperone", "polena", "bompresso", "bitte del bompresso", "ancora", "boccaporto di carico", "cavigliera", "albero spezzato", "pennone", "vela strappata", "fune dell'argano", "ritto dell'argano", "argano", "bordo rotto del tetto")
 far_from = Dictionary[String, float]({
 "Albero": 25.0,
 "Ancora": 16.0,
