@@ -54,6 +54,8 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 ## Prossimo passo
 - **Porto, 1/1/2027:** in QHD gli fps sono crollati (27-36 camminando), quasi certamente per la memoria video piena. Passi da 1 a 5 approvati (D-128), si parte dal vecchio Wren: [piano del 1/1/2027](../ricerche/alleggerimento/piano-2027-01-01.md).
 
+- **Da provare, 2/1/2027:** sette tecniche nuove in ordine, nessuna ancora misurata: [altre tecniche degli studi](../ricerche/alleggerimento/tecniche-nuove-2027-01-02.md).
+
 Un giro unico di misure sul PC, poi decidere quali tecniche accendere.
 
 ## Dove leggere

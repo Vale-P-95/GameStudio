@@ -9,6 +9,8 @@ Non ripete [ottimizzazione](../../tech/ottimizzazione-godot-gtx1660.md), [tecnic
 
 Il [piano del 1/1/2027, approvato](piano-2027-01-01.md), quello [del 29/12/2026](piano-2026-12-29.md), il [registro delle misure](../../misure/REGISTRO.md) e le altre pagine: [vegetazione fitta e fotogrammi stabili](vegetazione-e-stabilita.md) (29/12: studi, fattibilità in Godot 4.7, proposte per la rupe) e [classifica dei costi](classifica-costi-porto.md).
 
+**Da provare, 2/1/2027:** [altre tecniche degli studi](tecniche-nuove-2027-01-02.md), sette proposte in ordine e quelle scartate.
+
 ## In breve
 
 - **Non ho trovato nulla che recuperi 3-8 ms in QHD lasciando l'immagine identica.** Quello che lascia l'immagine uguale vale, a stima, frazioni di ms fino a 1-2 ms.
