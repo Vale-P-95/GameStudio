@@ -16,12 +16,14 @@ from scipy.ndimage import gaussian_filter, gaussian_filter1d, maximum_filter, mi
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ARIA_PELLE = 0.0005  # metri fra stoffa e pelle; i massimi presi attorno ne aggiungono altri 3-4
 ARIA_BRACCIALE = 0.0020  # metri fra bracciale (coi lacci) e risvolto
-ALTO, BOCCA = -0.075, 0.035  # metri dal gomito: fra questi due la stretta cresce da 0 a tutta
+ALTO, BOCCA = -0.190, 0.030  # metri dal gomito: la stretta comincia a meta' del braccio, cosi' al gomito piegato non resta un pallone
 SPESSO = 0.011  # metri fra dentro e fuori del risvolto arrotolato
+PIEGHE = 0.018  # lo stesso sopra il risvolto, dove le pieghe della stoffa restano
+AGIO = {"R": 0.014, "L": 0.005}  # metri in piu' al gomito: piegandosi la manica perde volume e sopra il risvolto si strozzava; a sinistra c'e' gia' il bracciale
 FONDO = 0.5  # larghezza della pelle in fondo alla manica, rispetto a prima
 RAGGIO = 0.115  # oltre e' il corpo della giacca
 PASSO_T, GRADI = 0.004, 5
-T = np.arange(-0.10, 0.30, PASSO_T)
+T = np.arange(-0.24, 0.30, PASSO_T)
 A = np.arange(0, 360, GRADI)
 
 
@@ -31,7 +33,7 @@ def sfuma(a, b, x):
 
 
 class Braccio:
-    def __init__(self, gomito, polso, pelle):
+    def __init__(self, spalla, gomito, polso, pelle):
         self.o = gomito
         self.x = (polso - gomito) / np.linalg.norm(polso - gomito)
         u = np.cross(self.x, (0, 0, 1.0))
@@ -44,6 +46,10 @@ class Braccio:
         medi = np.array([(p[abs(t - T[i]) < 0.01].max(0) + p[abs(t - T[i]) < 0.01].min(0)) / 2 for i in buone])
         for k in range(2):  # asse dell'avambraccio vero, non la retta fra le ossa
             self.c[:, k] = gaussian_filter1d(np.interp(T, T[buone], medi[:, k]), 4)
+        # sopra il gomito l'asse gira verso la spalla
+        s = spalla - gomito
+        for k, asse in enumerate((self.u, self.v)):
+            self.c[:, k] = gaussian_filter1d(self.c[:, k] + np.minimum(T, 0) * (s @ asse) / (s @ self.x), 3)
 
     def cilindro(self, pos):
         q = pos - self.o
@@ -137,9 +143,9 @@ def main(entra, esce):
     nuove = {id(a): a["POSITION"].astype(float) for _, _, a, _ in pezzi}
     stretta = sfuma(ALTO, BOCCA, T)[:, None]
     for lato, mano in (("R", "wren_mano_dx"), ("L", "wren_mano_sx")):
-        gomito, polso = (teste[ossa.index(f"DEF-{o}.{lato}")] for o in ("forearm", "hand"))
+        spalla, gomito, polso = (teste[ossa.index(f"DEF-{o}.{lato}")] for o in ("upper_arm", "forearm", "hand"))
         carne = next(a for n, _, a, _ in pezzi if n.startswith(mano) and "_l" not in n)["POSITION"].astype(float)
-        b = Braccio(gomito, polso, carne)
+        b = Braccio(spalla, gomito, polso, carne)
         sotto = liscia(riempi(pieno(mano, b, np.maximum), np.maximum), 0.006, 8) + ARIA_PELLE
         suoi = {id(a): a["WEIGHTS_0"] * np.isin(a["JOINTS_0"], [i for i, n in enumerate(ossa) if n.endswith("." + lato) and ("arm" in n or "elbow" in n)]) for _, _, a, _ in pezzi}
         suoi = {k: w.sum(1) / (65535 if w.max() > 255 else 255 if w.max() > 1.5 else 1) for k, w in suoi.items()}
@@ -177,10 +183,13 @@ def main(entra, esce):
         fuori = liscia(riempi(pieno("w_giacca", b, np.maximum), np.maximum), 0.008, 10)
         orlo = T[(np.isfinite(pieno("w_giacca", b, np.minimum))).sum(1) > len(A) / 2].max()
         largo = np.maximum(fuori - dentro, 0.004)
-        campo = (sotto, dentro, largo, np.minimum(largo, SPESSO))
+        campo = (sotto, dentro, largo, np.minimum(largo, SPESSO + (PIEGHE - SPESSO) * (1 - sfuma(-0.02, 0.02, T))[:, None]))
         fermo = np.argmin(abs(T - BOCCA))
-        sotto[:fermo] = sotto[fermo]
+        sotto[:fermo] = sotto[fermo] + AGIO[lato] * (1 - sfuma(0.0, BOCCA, T[:fermo]))[:, None]
         cambia = (sotto + campo[3] - fuori) * stretta
+        if os.environ.get("PROFILO"):
+            for k in range(0, len(T), 4):
+                print(f"{T[k] * 1000:5.0f} " + " ".join(f"{x * 1000:4.0f}" for x in fuori[k, ::9]), " poi ", " ".join(f"{x * 1000:4.0f}" for x in (fuori + cambia)[k, ::9]))
         print(f"risvolto {lato}: orlo a {orlo * 1000:.0f} mm, fuori rientra fino a {-cambia.min() * 1000:.0f} mm, esce fino a {cambia.max() * 1000:.0f} mm")
         for nome, _, a, _ in pezzi:
             if nome.startswith("w_giacca") or nome == "OmbraWren":

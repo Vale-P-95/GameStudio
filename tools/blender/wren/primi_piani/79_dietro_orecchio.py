@@ -159,6 +159,7 @@ def main(entra, tex, esce, tex_esce):
     pos, uv, facce = t["POSITION"].astype(float), t["TEXCOORD_0"].astype(float), t["i"]
     immagini = {n: cv2.imread(f"{tex}/{n}.png", cv2.IMREAD_UNCHANGED) for n in ("volto_colore", "volto_normale", "wren_mappe")}
     ridipingi(*immagini.values(), pos, uv, facce)
+    os.makedirs(tex_esce, exist_ok=True)
     for n, i in immagini.items():
         cv2.imwrite(f"{tex_esce}/{n}.png", i, [cv2.IMWRITE_PNG_COMPRESSION, 6])
     norma = g.normali_somma({"POSITION": pos, "i": facce})

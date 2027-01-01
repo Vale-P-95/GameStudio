@@ -385,9 +385,9 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** inventata
 - **Immagine:** [guarda l'immagine](../../production/qa/evidence/wren-definitivo/orecchio-manica-bracciale-prima-dopo.jpg)
 - **Problema:** il risvolto stava fino a 37 mm lontano dalla pelle da un lato e ci entrava dall'altro; il bracciale aveva lo stesso vuoto e bucava il risvolto. A braccio piegato la pelle allungata da `76_avambraccio` usciva dalla piega del gomito.
-- **Come funziona:** ogni punto si sposta solo verso l'asse vero dell'avambraccio, letto dalla pelle e non dalle ossa. Il bracciale si posa sulla pelle, il risvolto sulla pelle o sul bracciale; la stretta sfuma fra 3,5 cm sotto e 7,5 cm sopra il gomito. Il rotolo del risvolto si riduce a 11 mm. In fondo la pelle si stringe a metà e rientra. Normali ruotate insieme alla superficie; stesso spostamento per i LOD e per `OmbraWren`.
-- **Scartato:** spostare tutto il risvolto della distanza minima: la fodera ha lembi interni vicini all'asse e il polsino si apriva a campana.
-- **Limiti:** guardato da fermo, in corsa, in arrampicata, nel colpo leggero e nella presa da un tavolo, non in tutte le mosse. Non guardato nel porto.
+- **Come funziona:** ogni punto si sposta solo verso l'asse vero dell'avambraccio, letto dalla pelle e non dalle ossa. Il bracciale si posa sulla pelle, il risvolto sulla pelle o sul bracciale; la stretta comincia 19 cm sopra il gomito, attorno all'asse del braccio, e arriva al massimo 3 cm sotto, così la manica scende affusolata. Al gomito restano 14 mm in più a destra e 5 a sinistra, perché piegandosi la stoffa perde volume. Il rotolo del risvolto si riduce a 11 mm. In fondo la pelle si stringe a metà e rientra. Normali ruotate insieme alla superficie; stesso spostamento per i LOD e per `OmbraWren`.
+- **Scartato:** spostare tutto il risvolto della distanza minima: la fodera ha lembi interni vicini all'asse e il polsino si apriva a campana. Stringere solo negli ultimi 11 cm: a gomito piegato la manica faceva un pallone e poi una strozzatura (segnalato da Valerio l'1/1, [confronto](../../production/qa/evidence/wren-definitivo/manica-gomito-piegato.jpg)).
+- **Limiti:** guardato da fermo, in camminata, in corsa, in arrampicata, nei due colpi, estraendo la spada e nella presa da un tavolo, non in tutte le mosse. Non guardato nel porto.
 
 ### Dietro l'orecchio
 - **Che cosa fa:** Toglie la chiazza rossa dietro le orecchie e riempie di capelli corti lo spazio scoperto.
