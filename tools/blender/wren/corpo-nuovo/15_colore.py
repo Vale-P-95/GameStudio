@@ -38,6 +38,8 @@ def medio(c,w,k):
     for _ in range(k):a,b=L@a,L@b
     return a/np.maximum(b,1e-6)[:,None]
 cv=np.where(ok[:,None]>0,cv,medio(cv,ok,250));mi=medio(cv,ok+1e-4,4);lo=medio(cv,ok+1e-4,260)
+# nelle viste approvate busto, arti e collo sono piu' dorati del volto: la tinta cambia insieme su corpo, collo, polsi e dorso della mano; il volto resta quello approvato
+CALDA=np.array([float(q) for q in os.environ.get('CALDA','.96,.95,.84').split(',')])
 # tinte approvate agli anelli di collo e polsi
 o=pickle.load(open('cucito.pkl','rb'));T='def/texture/';anelli=[]
 for k,f in(('testa','volto_colore'),('mano_L','mano_dx_colore'),('mano_R','mano_dx_colore')):
@@ -71,7 +73,7 @@ pelle=su(campo(vc))*(1+(fine-1)*np.clip(.35+.65*vic,0,1))
 lp=np.log(np.maximum(lum(pelle),.01)).astype('f');z_=cv2.GaussianBlur(lp,(0,0),5)-cv2.GaussianBlur(lp,(0,0),60);pelle=pelle*np.exp(-(np.sign(z_)*np.maximum(np.abs(z_)-.05,0)*.9*vic[:,:,0])[:,:,None])
 col=pelle*are*chi;os.makedirs('texture',exist_ok=True)
 salva=lambda f,x:cv2.imwrite(f'texture/{f}.png',(np.clip(x[::-1],0,1)*255+.5).astype('u1')[:,:,::-1] if x.ndim==3 else (np.clip(x[::-1],0,1)*255+.5).astype('u1'))
-salva('corpo_colore',srgb(col))
+salva('corpo_colore',srgb(col*CALDA))
 # stoffa: il bruno della vista, steso oltre l'orlo
 sb=((stoffa>0)&(bruno>0)).astype('u1');sb=cv2.erode(sb,np.ones((9,9),'u1'));st=riempi(C,sb);ml=cv2.GaussianBlur(st,(0,0),40);st=np.clip(st/ml,.6,1.5)**.8*np.array([.040,.029,.023]);salva('mutande_colore',srgb(st)[:,:])
 # rilievo: quello che la maglia non ha gia', vene ammorbidite
@@ -90,4 +92,7 @@ r0=rv.copy()
 for _ in range(120):rv=.995*(L@rv)+.005*.60;rv[fx]=r0[fx]
 salva('corpo_rugosita',np.clip(cv2.resize(campo(rv),(2048,2048))-(cv2.resize(lum(fine),(2048,2048))-1)*.25*cv2.resize(vic[:,:,0],(2048,2048)),0,1).astype('f'))
 # collo della testa: barba e macchie si spengono negli ultimi 3 cm invece di finire di colpo sulla cucitura. Il volto non cambia
-d=o['testa'];s_=(d['x']-o['piani']['collo'][0])@o['piani']['collo'][1];a=np.zeros((R,R,1),'f');pp=np.zeros((R,R),'u1');stendi((d['uv']*1.)[d['i']].astype('f8'),s_[d['i']][:,:,None].astype('f8'),R,a,pp);a=riempi(a,pp)[:,:,0];im=cv2.imread(T+'volto_colore.png').astype('f');k=(.15+.85*ls(a/.035))[:,:,None];k=np.where((pp>0)[:,:,None]|(a[:,:,None]<.03),k,1);sf=cv2.GaussianBlur(im,(0,0),14);cv2.imwrite('texture/volto_colore.png',(sf+(im-sf)*k+.5).clip(0,255).astype('u1'))
+d=o['testa'];s_=(d['x']-o['piani']['collo'][0])@o['piani']['collo'][1];a=np.zeros((R,R,1),'f');pp=np.zeros((R,R),'u1');stendi((d['uv']*1.)[d['i']].astype('f8'),s_[d['i']][:,:,None].astype('f8'),R,a,pp);a=riempi(a,pp)[:,:,0];im=cv2.imread(T+'volto_colore.png').astype('f');k=(.15+.85*ls(a/.035))[:,:,None];k=np.where((pp>0)[:,:,None]|(a[:,:,None]<.03),k,1);sf=cv2.GaussianBlur(im,(0,0),14);im=sf+(im-sf)*k
+def scalda(im,w):return srgb(lin(np.clip(im/255,0,1))*(1+(CALDA[::-1]-1)*w[:,:,None]))*255
+w=np.where((pp>0)|(a<.03),1-ls((a-.012)/.05),0);w=np.where(a<-.05,1,w);cv2.imwrite('texture/volto_colore.png',(scalda(im,cv2.GaussianBlur(w.astype('f'),(0,0),6))+.5).clip(0,255).astype('u1'))
+d=o['mano_R'];s_=np.abs((d['x']-o['piani']['R'][0])@o['piani']['R'][1]);im=cv2.imread(T+'mano_dx_colore.png').astype('f');M_=im.shape[0];a=np.zeros((M_,M_,1),'f');pp=np.zeros((M_,M_),'u1');stendi((d['uv']*1.)[d['i']].astype('f8'),s_[d['i']][:,:,None].astype('f8'),M_,a,pp);a=riempi(a,pp)[:,:,0];cv2.imwrite('texture/mano_dx_colore.png',(scalda(im,1-.55*ls((a-.01)/.10))+.5).clip(0,255).astype('u1'))

@@ -33,10 +33,12 @@ Gli script leggono e scrivono nella **cartella da cui si lanciano**. I risultati
 | `14_cuci.py` | taglia e cuce testa e mani | `cucito.pkl` |
 | `15_colore.py`, `15b_luce.py` | colore, rilievo, ruvidezza e ombra del corpo | `texture/` |
 | `16_gioco.py` | personaggio per Godot e regola delle correttive | `gioco/wren_corpo.glb`, `gioco/correttive.json` |
+| `forma_gomito.py` | contorno del gomito, a riposo e piegato; lo usa `07_correzioni.py` | |
+| `17_tavole_prima_dopo.py` | tavole prima e adesso dalle foto di Godot | cartella indicata |
 | `misura.py`, `sagoma_t.py` | volume, compenetrazioni, contorno a braccia aperte | a video |
 
 `gioco.py` calcola il corpo come farà il gioco (pesi lineari più correttive); `pose.py` contiene le pose di prova; `ossa.py`, `carne.py`, `maglia.py`, `mh.py`, `vedi.py` sono parti comuni. Le simulazioni usate sono quelle presenti in `dati/sim/`: il nome del file è `zona_posa`.
 
 `00_tripo.py` e `01b_dita.py` sono stati scritti alla fine e rifanno gli stessi dati al numero esatto. Il percorso intero, da zero in una volta sola, non è stato rilanciato.
 
-Da `13b` in poi servono anche `def.blend` e la cartella `def/` (il contenuto di `wren/definitivo-godot` nei file del progetto). I risultati, i dati intermedi, il progetto di prova per Godot e gli script delle foto sono in `/mnt/project-files/wren/corpo-nuovo/completo/`.
+Da `13b` in poi servono anche `def.blend`, `fuori/wren_corpo_nudo_pieghe.blend` e la cartella `def/` (il contenuto di `wren/definitivo-godot` nei file del progetto). I risultati, i dati intermedi, il progetto di prova per Godot e gli script delle foto (`viste.sh`, `sag.py` per il contorno, `tinta.py` per i colori) sono in `/mnt/project-files/wren/corpo-nuovo/completo/`.
