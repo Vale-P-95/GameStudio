@@ -325,7 +325,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 12 | 8 | 3 |
 | [Luce e ombre](#luce-e-ombre) | 40 | 8 | 20 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 7 | 4 | 1 |
-| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 34 | 9 | 11 |
+| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 35 | 9 | 12 |
 | [Piante](#piante) | 19 | 8 | 4 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 30 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 6 | 1 |
@@ -476,6 +476,7 @@ Schede complete: [tecniche/superfici.md](tecniche/superfici.md)
 | <a id="scogli-e-pietrame-da-scansioni-portati-al-colore-del-porto"></a>[Scogli e pietrame da scansioni portati al colore del porto](tecniche/superfici.md#scogli-e-pietrame-da-scansioni-portati-al-colore-del-porto) | nel porto di prova | Porta scansioni di scogli veri al colore del porto e li riveste con la stessa marea degli scogli. |
 | <a id="rupe-a-strati-in-un-pezzo-solo"></a>[Rupe a strati in un pezzo solo](tecniche/superfici.md#rupe-a-strati-in-un-pezzo-solo) | nel porto di prova | Trasforma i blocchi grigi di una rupe in una parete unica, con strati inclinati, fratture e cenge che continuano da un capo all'altro. |
 | <a id="rive-e-rupi-posate-sul-modello-grigio"></a>[Rive e rupi posate sul modello grigio](tecniche/superfici.md#rive-e-rupi-posate-sul-modello-grigio) | nel porto di prova | Riveste rupi, spiaggia e promontorio del porto grigio senza spostare le misure collaudate a piedi. |
+| <a id="raccordi-fra-i-fogli-del-terreno"></a>[Raccordi fra i fogli del terreno](tecniche/superfici.md#raccordi-fra-i-fogli-del-terreno) | nel porto di prova | Chiude le fessure fra prati, muri e rupi da cui si vedeva il mare. |
 | <a id="suoli-cuciti-dalle-tavole-approvate"></a>[Suoli cuciti dalle tavole approvate](tecniche/superfici.md#suoli-cuciti-dalle-tavole-approvate) | in gioco | Ricava i terreni che si ripetono dalle tavole approvate, senza giunte visibili. |
 | <a id="sabbia-della-spiaggia-a-cinque-stati-con-orme"></a>[Sabbia della spiaggia a cinque stati, con orme](tecniche/superfici.md#sabbia-della-spiaggia-a-cinque-stati-con-orme) | nel porto di prova | Sabbia asciutta, compatta, increspata, con conchiglie e smossa, con le orme di uno stivale che l'onda cancella. |
 | <a id="sabbia-senza-i-conti-che-non-si-vedono"></a>[Sabbia senza i conti che non si vedono](tecniche/superfici.md#sabbia-senza-i-conti-che-non-si-vedono) | nel porto di prova | La sabbia salta i sorteggi che non arrivano nell'immagine e cerca le orme solo nel riquadro dove ce ne sono. |

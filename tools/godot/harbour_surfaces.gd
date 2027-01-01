@@ -2,7 +2,8 @@
 ## each triangle (surfaces.bin, float32) and the name, material and number of corners of each mesh
 ## (surfaces.json). Plants, water and far copies are left out, as in
 ## PlantedGround; the bed of the sea is there.
-## Read by tools/blender/narrows_porto/zone/sottofondo.py, which looks for gaps in the ground.
+## Read by vuoti.py and raccordi.py in tools/blender/narrows_porto/zone, which look for gaps in the
+## ground and close them.
 ##
 ##   godot --headless --path . res://tools/godot/harbour_surfaces.tscn -- <folder>
 extends Node

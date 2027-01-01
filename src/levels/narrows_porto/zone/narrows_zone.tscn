@@ -41,6 +41,7 @@
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/cava_piante.tres" id="39_grass"]
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/pineta_alberi.tres" id="40_pines"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/anelli.glb" id="45_rings"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/raccordi.glb" id="46_joins"]
 
 [node name="NarrowsZone" instance=ExtResource("1_harbour")]
 script = ExtResource("2_zone")
@@ -240,6 +241,10 @@ far_shadows = true
 script = ExtResource("13_shore")
 model = ExtResource("38_rock")
 replaces = PackedStringArray("rupe della cava", "fondo della cava", "piazzale dello scivolo", "scivolo dei blocchi", "pendio degli scarti", "muretto del piazzale", "ciglio degli scarti", "fronte tagliato", "cengia del fronte", "piazzola", "Strada della cava", "Testa della rampa", "Rampa alta", "Rampa bassa", "Salita alla pineta", "Pineta", "rupe del portone")
+
+[node name="Raccordi" type="Node3D" parent="."]
+script = ExtResource("13_shore")
+model = ExtResource("46_joins")
 
 [node name="CavaPiante" type="Node3D" parent="."]
 script = ExtResource("6_plants")
