@@ -965,3 +965,7 @@ Una tavola con `gpt_image_2_6`, 4K, qualità alta, 3,25 crediti (saldo prima 264
 ## Sfondo del menù con il porto (30/12/2026)
 
 `assets/ui/menu/backdrop.jpg` è ora un ritaglio 16:9 della tavola del porto medievale `porto-medievale-1.png` (Higgsfield `gpt_image_2_6`, secondo giro del 27/12; prompt e job in [prompts/porto-narrows-medievale-2026-12-27.md](prompts/porto-narrows-medievale-2026-12-27.md)). Nessun credito nuovo.
+
+## Porto dei Narrows, lotto 1 del 30/12 (ElevenLabs, scelto da Valerio)
+
+`audio/wren/wren_step_{stone,wood,leaves}_NN.wav`, `audio/sfx/sfx_narrows_pawl_01..04.wav`, `audio/sfx/sfx_narrows_wave_break_01..04.wav`. Prompt: [scheda](prompts/audio-porto-lotto-1-2026-12-30.md).

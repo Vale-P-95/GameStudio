@@ -332,7 +332,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
 | [Edifici e oggetti](#edifici-e-oggetti) | 23 | 5 | 18 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
-| [Suono e musica](#suono-e-musica) | 9 | 3 | 2 |
+| [Suono e musica](#suono-e-musica) | 10 | 3 | 3 |
 | [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 23 |  | 1 |
 
 ### Pioggia e bagnato
@@ -733,6 +733,7 @@ Schede complete: [tecniche/suono.md](tecniche/suono.md)
 | <a id="suono-dambiente-misurato-contro-musica-e-sottofondo"></a>[Suono d'ambiente misurato contro musica e sottofondo](tecniche/suono.md#suono-dambiente-misurato-contro-musica-e-sottofondo) | strumento in uso | Dice di quanto un suono della scena sta sopra o sotto il sottofondo. |
 | <a id="suoni-del-porto-che-respirano-e-dipendono-dal-posto"></a>[Suoni del porto che respirano e dipendono dal posto](tecniche/suono.md#suoni-del-porto-che-respirano-e-dipendono-dal-posto) | nel porto di prova | nel porto si sente solo ciò che c'è vicino a Wren, e mare e vento salgono e quasi si spengono invece di restare sempre uguali. |
 | <a id="passi-letti-dal-nome-del-pezzo"></a>[Passi letti dal nome del pezzo](tecniche/suono.md#passi-letti-dal-nome-del-pezzo) | nel porto di prova | i passi di Wren suonano sabbia, pietra, legno, erba, ghiaia o aghi secondo il pezzo del porto che ha sotto. |
+| <a id="suono-agganciato-allonda-disegnata"></a>[Suono agganciato all'onda disegnata](tecniche/suono.md#suono-agganciato-allonda-disegnata) | nel porto di prova | contro scogli e banchine si sente ogni onda che si rompe, nel momento in cui la cresta arriva. |
 
 ### Strumenti di misura e controllo
 
