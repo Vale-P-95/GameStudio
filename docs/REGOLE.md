@@ -92,6 +92,7 @@ Se due regole si contraddicono, valgono la gerarchia di [COORDINATION.md](COORDI
 
    **Prima di scrivere**
    - Rispondi alle domande sulla funzione (§1.9) e a quelle di spirito critico (§2.8).
+   - Per ciò che esiste nella realtà, raccogli foto e video veri, controlla la licenza e scrivi la scheda dei tratti ([guida-riferimenti-reali.md](../design/art/guida-riferimenti-reali.md), D-106). Con licenza libera si scarica senza chiedere il permesso.
    - Raccogli i dati dalle fonti, senza andare a memoria: concept approvati, direzione artistica (`design/art/`), meccaniche di oggi ([PROGETTO.md](PROGETTO.md) §5), livelli (`design/levels/`).
    - Stabilisci come si giudica il risultato: che cosa deve esserci per forza.
 

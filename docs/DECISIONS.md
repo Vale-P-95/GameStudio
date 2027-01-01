@@ -129,6 +129,7 @@ Valerio ha risposto "Ok per tutto" alle otto domande del coordinatore. Le prime 
 | D-087 | 30/12/2026 | Crediti Higgsfield: nessuna riserva. Prima di generare un video si chiede a Valerio. Sostituisce la riserva di 60 crediti citata in D-085 | Valerio, commento al testo delle istruzioni del 30/12/2026 | Approvata |
 | D-096 | 30/12/2026 | Memoria video: nessun limite fisso per ora. Si misura e si confronta; il budget si fisserà a ottimizzazione fatta. Supera i limiti di 4, 4,5 e 5 GB | Valerio, commento alla revisione di REGOLE del 30/12/2026; [REGOLE](REGOLE.md) §3.12 | Approvata |
 | D-097 | 30/12/2026 | Lavoro continuo anche quando Valerio non c'è: da sole le sessioni fanno ricerche, prove, confronti, revisioni, bug e piccoli miglioramenti grafici reversibili; il lavoro pesante che richiede il suo giudizio si programma prima. Aggiorna D-048 | Valerio, chat del progetto del 30/12/2026; [REGOLE](REGOLE.md) §1.6 | Approvata |
+| D-106 | 30/12/2026 | Per ciò che esiste nella realtà si parte da foto e video veri: raccolta, controllo della licenza, scheda dei tratti distintivi, prompt e confronto. Foto e video con licenza libera si scaricano senza chiedere il permesso; per i video generati serve ancora il sì. Aggiorna la guida alle animazioni §2 | Valerio, chat del progetto del 30/12/2026; [guida-riferimenti-reali](../design/art/guida-riferimenti-reali.md) | Approvata |
 
 ## Proposte aperte (decide Valerio)
 
