@@ -32,6 +32,7 @@
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/vedetta_erba.tres" id="23_grass"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_riva/massi_riva.glb" id="31_boulders"]
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/massi_spiaggia.tres" id="32_boulders"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/schegge_spiaggia.tres" id="46_chips"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/cantina.glb" id="33_cellar"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/cantina_rupe.glb" id="34_cliff"]
 [ext_resource type="Script" path="res://src/levels/narrows_porto/zone/hoist_works.gd" id="35_works"]
@@ -254,6 +255,12 @@ script = ExtResource("6_plants")
 library = ExtResource("7_library")
 planting = ExtResource("40_pines")
 until = PackedFloat32Array(14, 40, 700)
+
+[node name="BeachChips" type="Node3D" parent="HarbourShore"]
+script = ExtResource("6_plants")
+library = ExtResource("31_boulders")
+planting = ExtResource("46_chips")
+until = PackedFloat32Array(5, 14, 110)
 light_above = 1500
 far_unshaded_under = 0.7
 
@@ -267,7 +274,7 @@ far_unshaded_under = 0.7
 
 [node name="HarbourShore" parent="." index="20" node_paths=PackedStringArray("solid_rocks")]
 gives_ground_to = PackedStringArray("spiaggia", "tronco", "chioma", "masso della spiaggia")
-solid_rocks = [NodePath("Rocks"), NodePath("Boulders"), NodePath("BeachEnd")]
+solid_rocks = [NodePath("Rocks"), NodePath("Boulders"), NodePath("BeachEnd"), NodePath("BeachChips")]
 reach = Array[Rect2]([Rect2(-15, -9, 79, 50), Rect2(-34, -63, 23, 19), Rect2(44.8, -29.6, 2, 2)])
 leaves = PackedStringArray("prato_est_media", "prato_veleria", "prato_promontorio", "prato_locanda", "rupe_nord_1", "rupe_nord_2", "rupe_nord_5", "prato_est_bassa", "rupe_est_6", "rupe_est_8", "rupe_est_9", "rupe_est_10", "rupe_est_11", "rupe_est_13", "rupe_est_14", "rupe_est_15", "rupe_est_16")
 
@@ -324,7 +331,7 @@ far_shadows = true
 [node name="OrtiTerra" type="Node3D" parent="."]
 script = ExtResource("13_shore")
 model = ExtResource("14_soil")
-leaves = PackedStringArray("prato_orti")
+leaves = PackedStringArray("prato_orti", "filo_gronda_0", "filo_gronda_1", "filo_tacca")
 
 [node name="Ortaggi" type="Node3D" parent="."]
 script = ExtResource("6_plants")
@@ -464,5 +471,8 @@ script = ExtResource("30_horn")
 [node name="Sea" parent="." index="13"]
 map_path = "res://src/levels/narrows_porto/data/zone_mare.bin"
 edges_path = "res://src/levels/narrows_porto/data/zone_sponde.bin"
+
+[node name="FallingWater" parent="."]
+leaves = PackedStringArray()
 
 [editable path="HarbourShore"]

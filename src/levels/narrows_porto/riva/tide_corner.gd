@@ -8,9 +8,16 @@ const MATERIALS := "res://assets/art/environments/narrows_riva/%s.tres"
 ## How the name of a mesh of seaweed begins: the level of detail and the stretch of shore follow.
 const SEAWEED := "alghe_l"
 ## Small things that are not drawn from far away, by how their name begins (m).
-const SMALL_UNTIL := {"ciottoli": 45.0, "patelle": 22.0}
+const SMALL_UNTIL := {
+	"ciottoli": 45.0,
+	"patelle": 22.0,
+	"getto_": 70.0,
+	"velo_": 40.0,
+	"cerchi_": 30.0,
+	"spruzzi_": 16.0,
+}
 ## Water throws no shadow.
-const WATER: Array[String] = ["pozza", "filo_acqua"]
+const WATER: Array[String] = ["pozza", "getto_", "velo_", "cerchi_", "spruzzi_"]
 ## The surface she walks on: the beach of the harbour has a hole there.
 const GROUND := "terreno"
 ## Levels overlap by this much (m): there is never a moment with no seaweed.
@@ -18,6 +25,8 @@ const OVERLAP := 0.3
 
 ## The model: its surfaces are named after the materials they wear.
 @export var model: PackedScene
+## Meshes of the model left out, because something else takes their place.
+@export var leaves: PackedStringArray = []
 ## Where each level of the seaweed gives way to the next (m); the last one stays.
 @export var seaweed_until: PackedFloat32Array = [10.0, 25.0]
 
@@ -25,6 +34,10 @@ const OVERLAP := 0.3
 func _ready() -> void:
 	var built := model.instantiate()
 	add_child(built)
+	for title in leaves:
+		var left_out := built.find_child(title, true, false)
+		if left_out != null:
+			left_out.free()
 	var body := StaticBody3D.new()
 	body.name = "Solids"
 	body.collision_mask = 0

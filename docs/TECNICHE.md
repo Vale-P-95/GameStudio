@@ -320,19 +320,19 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Argomento | Schede | In gioco | Nel porto di prova |
 |---|---|---|---|
 | [Pioggia e bagnato](#pioggia-e-bagnato) | 6 | 3 | 1 |
-| [Acqua e riva](#acqua-e-riva) | 18 | 8 | 7 |
+| [Acqua e riva](#acqua-e-riva) | 19 | 8 | 8 |
 | [Vento e vita nell'aria](#vento-e-vita-nellaria) | 4 | 4 |  |
-| [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 12 | 8 | 3 |
+| [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 13 | 8 | 4 |
 | [Luce e ombre](#luce-e-ombre) | 40 | 8 | 20 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 7 | 4 | 1 |
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 34 | 9 | 11 |
 | [Piante](#piante) | 19 | 8 | 4 |
-| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 30 | 1 |  |
+| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 33 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 6 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 29 | 14 | 5 |
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
-| [Edifici e oggetti](#edifici-e-oggetti) | 24 | 5 | 19 |
+| [Edifici e oggetti](#edifici-e-oggetti) | 25 | 5 | 20 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
 | [Suono e musica](#suono-e-musica) | 10 | 3 | 3 |
 | [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 23 |  | 1 |
@@ -374,6 +374,7 @@ Schede complete: [tecniche/acqua.md](tecniche/acqua.md)
 | <a id="acqua-a-strati-dipinti"></a>[Acqua a strati dipinti](tecniche/acqua.md#acqua-a-strati-dipinti) | scartata | Acqua dipinta a pochi strati di schiuma, come nei disegni animati. |
 | <a id="velo-bagnato-solo-dove-serve"></a>[Velo bagnato solo dove serve](tecniche/acqua.md#velo-bagnato-solo-dove-serve) | nel porto di prova | Il velo d'acqua sopra pietra e legno rinuncia subito ai punti asciutti, senza calcolarne le luci. |
 | <a id="schiuma-e-bagnato-senza-calcoli-che-si-buttano"></a>[Schiuma e bagnato senza calcoli che si buttano](tecniche/acqua.md#schiuma-e-bagnato-senza-calcoli-che-si-buttano) | nel porto di prova | La schiuma e il bagnato lasciati dal mare (pietra, sabbia, grigio) saltano i conti che non arrivano nell'immagine. |
+| <a id="getti-e-veli-dacqua-che-cade"></a>[Getti e veli d'acqua che cade](tecniche/acqua.md#getti-e-veli-dacqua-che-cade) | nel porto di prova | Fa cadere l'acqua da scoli, gronde e sorgenti come una corda trasparente che si assottiglia e si spezza, e la fa scorrere aderente alla pietra dove trabocca. |
 
 ### Vento e vita nell'aria
 
@@ -402,6 +403,7 @@ Schede complete: [tecniche/cielo.md](tecniche/cielo.md)
 | <a id="sfumature-senza-bande"></a>[Sfumature senza bande](tecniche/cielo.md#sfumature-senza-bande) | in gioco | Toglie le strisce nelle sfumature del cielo e della nebbia. |
 | <a id="sole-con-il-suo-vero-percorso"></a>[Sole con il suo vero percorso](tecniche/cielo.md#sole-con-il-suo-vero-percorso) | nel porto di prova | Il sole segue il percorso vero per latitudine e stagione, e al tramonto passa dentro l'arco. |
 | <a id="porto-sotto-un-cielo-vero"></a>[Porto sotto un cielo vero](tecniche/cielo.md#porto-sotto-un-cielo-vero) | strumento in uso | Illumina il porto con la foto di un cielo vero, per confrontarlo con il nostro. |
+| <a id="cirri-presi-da-cieli-veri"></a>[Cirri presi da cieli veri](tecniche/cielo.md#cirri-presi-da-cieli-veri) | nel porto di prova | le nuvole alte del porto hanno la trama di cirri fotografati, al posto dei fili ondulati disegnati dallo shader. |
 | <a id="tempo-grigio-del-porto"></a>[Tempo grigio del porto](tecniche/cielo.md#tempo-grigio-del-porto) | nel porto di prova | Chiude il cielo del porto con nubi basse o con la foschia, e spegne sole e ombre nette. |
 | <a id="orizzonte-a-due-colori"></a>[Orizzonte a due colori](tecniche/cielo.md#orizzonte-a-due-colori) | nel porto di prova | Al tramonto accende solo il cielo attorno al sole e lascia azzurro quello dalla parte opposta. |
 
@@ -569,6 +571,9 @@ Schede complete: [tecniche/wren.md](tecniche/wren.md)
 | <a id="orlo-e-cintura-del-farsetto"></a>[Orlo e cintura del farsetto](tecniche/wren.md#orlo-e-cintura-del-farsetto) | in prova | Tiene pulito l'orlo del farsetto quando le cosce si alzano, e chiusa la vita dietro quando la schiena si curva. |
 | <a id="avambraccio-dentro-la-manica"></a>[Avambraccio dentro la manica](tecniche/wren.md#avambraccio-dentro-la-manica) | in prova | Toglie la macchia scura che si apriva nella piega del gomito a braccio piegato. |
 | <a id="collo-cucito-alla-testa"></a>[Collo cucito alla testa](tecniche/wren.md#collo-cucito-alla-testa) | in prova | Toglie dal collo di Wren le striature simili a cicatrici, le macchie e la riga orizzontale. |
+| <a id="maglia-ordinata-stesa-su-un-corpo-generato"></a>[Maglia ordinata stesa su un corpo generato](tecniche/wren.md#maglia-ordinata-stesa-su-un-corpo-generato) | in prova | Dà al corpo generato da Tripo una maglia regolare, che si piega bene, e lo riporta alle misure delle viste approvate. |
+| <a id="pieghe-del-corpo-da-carne-simulata"></a>[Pieghe del corpo da carne simulata](tecniche/wren.md#pieghe-del-corpo-da-carne-simulata) | in prova | Fa piegare gomiti, polsi, spalle, ginocchia e anche senza che si schiaccino o si assottiglino. |
+| <a id="testa-e-mani-cucite-al-corpo"></a>[Testa e mani cucite al corpo](tecniche/wren.md#testa-e-mani-cucite-al-corpo) | in prova | Unisce la testa e le mani già approvate al corpo nuovo in una sola pelle, senza riga al collo e ai polsi. |
 
 ### Animazioni e contatto dei piedi
 
@@ -696,7 +701,8 @@ Schede complete: [tecniche/edifici.md](tecniche/edifici.md)
 | <a id="casotto-del-montacarichi-cava-e-anelli-dormeggio-macchina-che-si-muove-fronte-tagliato-a-lastroni"></a>[Casotto del montacarichi, cava e anelli d'ormeggio: macchina che si muove, fronte tagliato a lastroni](tecniche/edifici.md#casotto-del-montacarichi-cava-e-anelli-dormeggio-macchina-che-si-muove-fronte-tagliato-a-lastroni) | nel porto di prova | Il casotto in cima al pozzo con la pedana che sale davvero alle sue funi, la cava di ardesia con la pineta dietro, e gli anelli per salire dalla spiaggia alla banchina. |
 | <a id="discesa-agli-scogli-e-scaletta-del-montacarichi-gradini-di-tre-pietre-rupe-a-terrazze-botola-che-si-apre-da-sotto"></a>[Discesa agli scogli e scaletta del montacarichi: gradini di tre pietre, rupe a terrazze, botola che si apre da sotto](tecniche/edifici.md#discesa-agli-scogli-e-scaletta-del-montacarichi-gradini-di-tre-pietre-rupe-a-terrazze-botola-che-si-apre-da-sotto) | nel porto di prova | Le tre rampe che dal ciglio della vedetta scendono alla secca, e le tre scale a pioli dietro il montacarichi, dalla cantina al cortile della locanda. |
 | <a id="cantina-sul-mare-arredi-da-approdo-e-rupe-tagliata-attorno-ai-vuoti"></a>[Cantina sul mare: arredi da approdo e rupe tagliata attorno ai vuoti](tecniche/edifici.md#cantina-sul-mare-arredi-da-approdo-e-rupe-tagliata-attorno-ai-vuoti) | nel porto di prova | La cantina sotto la locanda è il posto dove la merce arriva dal mare e sale col montacarichi: barca all'ormeggio, bitte e cime, botti su travi, sale e casse sollevati dall'umido, banco per pulire il pesce, scaffale, remi a parete, lanterne murate nella roccia. |
-| <a id="massi-in-fondo-alla-spiaggia-rocce-della-riva-adattate-allimpronta-del-grigio"></a>[Massi in fondo alla spiaggia: rocce della riva adattate all'impronta del grigio](tecniche/edifici.md#massi-in-fondo-alla-spiaggia-rocce-della-riva-adattate-allimpronta-del-grigio) | nel porto di prova | I 16 massi grigi che chiudono la spiaggia sono 43 rocce finite, con gli stessi ingombri e gli stessi passaggi. |
+| <a id="massi-in-fondo-alla-spiaggia-rocce-della-riva-adattate-allimpronta-del-grigio"></a>[Massi in fondo alla spiaggia: rocce della riva adattate all'impronta del grigio](tecniche/edifici.md#massi-in-fondo-alla-spiaggia-rocce-della-riva-adattate-allimpronta-del-grigio) | nel porto di prova | i 16 massi grigi che chiudono la spiaggia sono 57 rocce finite di sei forme, con 80 sassi caduti ai piedi; due grandi uguali non stanno mai vicine con la stessa faccia in su. |
+| <a id="stoviglie-diverse-sulle-mensole"></a>[Stoviglie diverse sulle mensole](tecniche/edifici.md#stoviglie-diverse-sulle-mensole) | nel porto di prova | sulle mensole della casa dei pescatori e della locanda ci sono scodelle impilate, piatti ritti, boccali, caraffe, fiaschi e vasi chiusi, al posto di 38 brocche quasi uguali. |
 | <a id="corno-dallarme-uno-squillo-di-sintesi-con-la-risposta-delle-scogliere"></a>[Corno d'allarme: uno squillo di sintesi con la risposta delle scogliere](tecniche/edifici.md#corno-dallarme-uno-squillo-di-sintesi-con-la-risposta-delle-scogliere) | nel porto di prova | Dal tetto della vedetta Wren suona il corno: uno squillo di tre secondi e quattro echi sempre più sordi. |
 | <a id="sacco-che-dondola-doppio-pendolo-smorzato-senza-corpo-solido"></a>[Sacco che dondola: doppio pendolo smorzato, senza corpo solido](tecniche/edifici.md#sacco-che-dondola-doppio-pendolo-smorzato-senza-corpo-solido) | nel porto di prova | I due sacchi della corderia si piegano al collo e oscillano quando Wren li colpisce o ci passa contro. |
 | <a id="ritoccare-un-oggetto-in-un-modello-finito-e-finestre-con-una-stanza-finta"></a>[Ritoccare un oggetto in un modello finito, e finestre con una stanza finta](tecniche/edifici.md#ritoccare-un-oggetto-in-un-modello-finito-e-finestre-con-una-stanza-finta) | nel porto di prova | cambia un solo oggetto di un modello del porto senza muovere gli altri, anche dentro le stanze con la luce già calcolata; dà profondità alle finestre dei muri pieni. |
