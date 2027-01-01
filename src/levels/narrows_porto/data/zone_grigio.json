@@ -1759,7 +1759,7 @@
 {"nome": "Parete dell'altopiano", "scatola": [49.2, 19.0, -52.46, 50.8, 23.0, -52.3]}, 
 {"nome": "Anelli d'ormeggio", "scatola": [2.0, -0.1, -0.0, 3.7, 3.5, 0.16]}], "argini": [
 {"nome": "Argine davanti alla veleria", "scatola": [5.0, 17.0, -33.35, 27.0, 22.5, -33.05]}, 
-{"nome": "Argine scala delle case", "scatola": [26.65, 10.5, -36.7, 26.95, 22.5, -23.0]}, 
+{"nome": "Argine scala delle case", "scatola": [26.65, 10.5, -36.7, 26.95, 22.5, -25.4]}, 
 {"nome": "Argine davanti alla terrazza delle reti", "scatola": [5.0, 10.5, -17.95, 24.0, 16.0, -17.65]}, 
 {"nome": "Argine scala della porta, lato loggia", "scatola": [23.55, 6.0, -23.0, 23.95, 16.0, -17.0]}, 
 {"nome": "Argine scala della porta, sopra il deposito del sale", "scatola": [23.65, 6.8, -17.0, 23.95, 16.0, -9.9]}, 

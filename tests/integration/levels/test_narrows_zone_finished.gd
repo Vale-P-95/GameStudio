@@ -143,3 +143,24 @@ func test_the_horn_is_blown_from_the_roof() -> void:
 	assert_bool(horn.blow()).is_true()
 	assert_bool(horn.blow()).is_false()
 	assert_str(tr(AlarmHorn.PROMPT)).is_not_equal(AlarmHorn.PROMPT)
+
+
+## Leaves of doors and shutters, and tall gorse: her body finds them where they are seen.
+func test_open_leaves_and_tall_gorse_stop_her_body() -> void:
+	await PhysicsTicks.run(self, 3)
+	var space := _level.get_world_3d().direct_space_state
+	var solid: Array[Node3D] = []
+	for room: String in ["LocandaInterno", "CasaPescatori"]:
+		solid.append_array(_level.get_node(room + "/Ante").find_children("*", "", false, false))
+	for thorns: Node in _level.find_children("Thorns", "", true, false):
+		solid.append_array(thorns.find_children("*", "", false, false))
+	assert_int(solid.size()).is_greater(100)
+	for shape in solid:
+		var query := PhysicsPointQueryParameters3D.new()
+		query.position = shape.global_position
+		query.collision_mask = NarrowsZone.BODY_LAYER
+		(
+			assert_array(space.intersect_point(query))
+			. override_failure_message("%s non ferma" % shape.get_path())
+			. is_not_empty()
+		)

@@ -5,7 +5,8 @@
 Scrive casotto.glb. Gli ingombri sono quelli grigi di `cantina()` in zone.py, che restano a fermare Wren; l'aspetto viene dalla tavola
 della cantina sul mare, approvata il 28/12/2026.
 
-Come lavora: la merce sale dalla barca al cortile della locanda. La pedana pende da quattro funi che si uniscono in una sola; quella
+Come lavora: la merce sale dalla barca al cortile della locanda. La pedana pende da quattro funi dritte agli angoli, legate a un
+bilanciere di quercia sopra la testa di chi sale (1/1/2027: prima si univano al centro e attraversavano Wren); la fune che lo regge
 passa sulla ruota grande e sul rinvio, e dall'altra parte tiene il contrappeso, che scende quando la pedana sale. Chi sta sopra tira la
 fune sottile senza fine: fa girare la ruota piccola, che sta sullo stesso asse. Le guide tengono ferma la pedana. In cima la sbarra e' in
 due meta': le alza il telaio della pedana quando arriva, e ricadono da sole quando riparte. Le funi lunghe le disegna il gioco
@@ -37,7 +38,8 @@ GRANDE, RINVIO = 0.42, 0.25
 ASSE_G, ASSE_R = (61.0 + GRANDE, Q + 2.68), (62.47 - RINVIO, Q + 2.68 + GRANDE - RINVIO)
 PICCOLA_X = 4.955
 PERNO = Q + 0.95  # la sbarra
-PENDE = 1.95  # dalla pedana al nodo delle quattro funi
+LATI_Z, TRAVERSA_Z = 2.04, 2.14  # il bilanciere, dalla pedana: i due lati lungo y e la traversa che ci posa sopra
+PENDE = 2.20  # dalla pedana al nodo della fune; `knot` in hoist_works.gd sta 7 cm piu' su
 MIELE = np.array([0.80, 0.63, 0.46])
 CALDA = np.array([1.05, 0.98, 0.89])
 
@@ -242,14 +244,19 @@ def pedana(c):
             verso = np.array([-sx, -sy, 0.0]) / math.sqrt(2)
             t = np.linspace(-0.35, math.pi + 0.35, 6 if orti.LONTANO else 14)
             pv.filo(c, q + np.stack([verso[0] * 0.062 * np.cos(t), verso[1] * 0.062 * np.cos(t), 0.062 * np.sin(t) + 0.004], 1), 0.013, "ferro", FERRO * 1.25, 7)
-            cima = np.array([sx * 0.030, sy * 0.030, alto - 0.05])
-            piede = q + (0, 0, 0.066)
+            piede, cima = q + (0, 0, 0.066), q + (0, 0, LATI_Z + 0.075)
             u = np.linspace(0, 1, 5 if orti.LONTANO else 40)[:, None]
-            corda(c, piede + (cima - piede) * u - (0, 0, 1) * (0.03 * np.sin(u * math.pi)), 0.019, ORO * c.a_caso(0.78, 0.95))
-            d = (cima - piede) / np.linalg.norm(cima - piede)
-            giri(c, piede + d * 0.13, d, 0.024, 0.008, 6, CENERE)
-    giri(c, (0, 0, alto - 0.03), (0, 0, 1), 0.052, 0.016, 5, ORO * 0.85)
-    giri(c, (0, 0, alto + 0.10), (0, 0, 1), 0.034, 0.010, 5, CENERE)
+            corda(c, piede + (cima - piede) * u, 0.019, ORO * c.a_caso(0.78, 0.95))
+            giri(c, piede + (0, 0, 0.13), (0, 0, 1), 0.024, 0.008, 6, CENERE)
+            giri(c, (q[0], q[1], LATI_Z), (0, 1, 0), 0.066, 0.014, 3, ORO * 0.85)  # la legatura attorno al legno
+    for sx in (-1, 1):
+        trave(c, (sx * 1.405, -1.47, LATI_Z), (sx * 1.405, 1.47, LATI_Z), 0.085, 0.10, BRUNO * 1.1, materiale="legno", spacchi=2)
+        giri(c, (sx * 1.405, 0, TRAVERSA_Z - 0.02), (1, 0, 0), 0.084, 0.014, 3, CENERE)
+        for y in (-1.455, 1.455):
+            pv.blocco(c, "ferro", (0.093, 0.022, 0.108), (sx * 1.405 - 0.0465, y - 0.011, LATI_Z - 0.054), 0.003, 0.2, 0.0005, 0.001, FERRO)
+    trave(c, (-1.47, 0, TRAVERSA_Z), (1.47, 0, TRAVERSA_Z), 0.105, 0.12, BRUNO * 1.1, materiale="legno", spacchi=2)
+    giri(c, (0, 0, TRAVERSA_Z), (1, 0, 0), 0.082, 0.018, 5, ORO * 0.85)
+    giri(c, (0, 0, alto + 0.06), (0, 0, 1), 0.030, 0.010, 4, CENERE)
     # i pattini sulle guide
     for s in (-1, 1):
         for d in (-0.135, 0.135):
