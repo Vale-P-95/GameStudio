@@ -524,9 +524,13 @@ func test_the_sacks_leave_room_for_sword_roll_and_camera() -> void:
 			wren.input.dodge_pressed = true
 			await get_tree().physics_frame
 			wren.input.dodge_pressed = false
-			await PhysicsTicks.run(self, 40)
+			await PhysicsTicks.run(self, ceili(wren.stats.roll_time * 60.0) + 6)
 			var rolled := wren.global_position.distance_to(from)
-			assert_float(rolled).override_failure_message(title + ", capriola").is_greater(3.6)
+			# Nine tenths of what her roll walks in the open: nothing behind her stops it.
+			var all_the_way: float = wren.stats.roll_distance * 0.9
+			assert_float(rolled).override_failure_message(title + ", capriola").is_greater(
+				all_the_way
+			)
 			wren.free()
 
 
