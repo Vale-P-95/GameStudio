@@ -244,7 +244,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Costo:** da vicino pontile 70 mila triangoli in 3 pezzi, cancello 41 mila in 2, panca 5 mila; da lontano 2.700 in tutto. Nessuna texture nuova: usa quelle delle superfici del porto. Millisecondi e memoria sul PC non misurati.
 - **Fonte:** nostra, sulle tavole approvate da Valerio l'1/1/2027; perni, colate di ruggine e piede scuro dei pali confrontati con foto vere di pontili.
 - **Immagine:** [tavola, grigio e modello](../../production/qa/evidence/narrows-porto/pontile-cancello-panca-2027-01-01.jpg)
-- **Errori da non rifare:** nell'anteprima di Blender nascondere i pezzi `Lontano_*`, altrimenti si sovrappongono e sembrano macchie sul legno.
+- **Errori da non rifare:** nell'anteprima di Blender nascondere i pezzi `Lontano_*`, altrimenti si sovrappongono e sembrano macchie sul legno. Il verso di un'anta aperta si controlla sul pezzo disegnato, non solo sulla scatola che ferma Wren: la stretta era disegnata dalla parte opposta e la prova passava lo stesso; ora la prova legge anche il disegno. Su un cancello grande `trave_vecchia` (tagliata d'ascia) sembra pietra ondulata: per le assi serve il legno segato di `assi_calpestate`.
 
 ### Discesa agli scogli e scaletta del montacarichi: gradini di tre pietre, rupe a terrazze, botola che si apre da sotto
 - **Che cosa fa:** Le tre rampe che dal ciglio della vedetta scendono alla secca, e le tre scale a pioli dietro il montacarichi, dalla cantina al cortile della locanda.
