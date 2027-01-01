@@ -15,5 +15,6 @@ Si montano sopra camicia, calzoni, farsetto e giacca. [Come funziona](../../../.
 | `monta.py prepara [x]` | tutti i pezzi con pesi, forme correttive e texture; con `x` senza texture | `ve/accessori.pkl`, `texture/` |
 | `monta.py unisci <personaggio.glb> <uscita.glb> [leggero]` | aggiunge i pezzi, infila i calzoni nello stivale, toglie i piedi; `leggero` salta capelli e camicia | il GLB |
 | `tavole.py <tavola-3.png> <cartella>` | riferimento, prima e dopo, dalle foto `/tmp/prima_NN.png` e `/tmp/dopo_NN.png` | `13-tavola-*.jpg` |
+| `tavole_farsetto.py <tavola-3.png> <cartella>` | farsetto corto: riferimento, prima e dopo, due lunghezze, pose | `14-farsetto-*.jpg` |
 
 `pezze.py` contiene le parti comuni: griglie, cordoni, bordi del cuoio, punti, fori e fogli di texture. `vedi3.py` è un'anteprima veloce senza Godot. Nelle foto si spengono `wren_camicia_sotto`, `wren_camicia_maniche`, `wren_farsetto_sotto` e `wren_calzoni_laccio`, coperti dai capi sopra.
