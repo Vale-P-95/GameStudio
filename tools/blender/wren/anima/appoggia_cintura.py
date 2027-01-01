@@ -15,8 +15,8 @@ from mathutils.bvhtree import BVHTree
 
 PEZZI = {"DEF-borsa": ("w_borsa", -1), "DEF-pendente_1": ("w_pendente_1", 1), "DEF-pendente_2": ("w_pendente_2", 1)}
 SOPRA = 0.003  # quanto un pezzo morbido puo' affondare nella stoffa
-PENA = 2000.0  # gradi per metro: un millimetro che affonda vale due gradi di giro, cosi' non si ribalta per un'inezia
-SCOSTA = [(x, y) for x in (0, 0.01, 0.02, 0.03, 0.045) for y in (0, 0.015)]  # metri, in fuori e indietro lungo la cintura: a coscia molto alta la linguetta parte da dentro la stoffa, girarla non basta
+PENA = 4000.0  # gradi per metro: un millimetro che affonda vale quattro gradi di giro, cosi' non si ribalta per un'inezia
+SCOSTA = [(x, y) for x in (0, 0.01, 0.02, 0.03, 0.045, 0.06) for y in (0, 0.015, 0.03)]  # metri, in fuori e indietro lungo la cintura: a coscia molto alta la linguetta parte da dentro la stoffa, girarla non basta
 COSTA = 400.0  # gradi per metro di quello spostamento
 AVANTI, FUORI = np.arange(0, 91, 6.0), np.arange(0, 49, 6.0)
 PENDENTE = 78.0  # da accovacciato la linguetta si sdraia sulla coscia; oltre starebbe dritta in aria

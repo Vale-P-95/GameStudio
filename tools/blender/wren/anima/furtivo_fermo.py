@@ -3,7 +3,8 @@
     python3 furtivo_fermo.py presa.npz rig.blend fermo.blend cartella
 
 Scrive furtivo_fermo.blend (ciclo), furtivo_scende.blend e furtivo_sale.blend. La posa ferma e' quella dell'attore prima
-di partire, primi 4 fotogrammi della stessa presa del passo: busto, braccio destro, piedi e quota; la sinistra tiene il fodero. Respiro e peso sono quelli di
+di partire, primi 4 fotogrammi della stessa presa del passo: busto, piedi e quota; il braccio destro e' quello del
+momento piu' raccolto del passo, la sinistra tiene il fodero. Respiro e peso sono quelli di
 `fermo.py`. Nella presa l'attore e' gia' basso: scendere e rialzarsi uniscono la posa in piedi del gioco (fermo.blend,
 primo fotogramma) a questa. Il piede destro resta dov'e', il sinistro fa un passo.
 """
@@ -25,6 +26,7 @@ import furtivo as F  # noqa: E402
 import mano_al_fodero  # noqa: E402
 
 FERMI = slice(0, 4)  # fotogrammi del video in cui l'attore sta fermo
+RACCOLTO = slice(35, 39)  # da qui il braccio destro: nei primi fotogrammi e' teso indietro, qui pende avanti col gomito piegato
 PASSO = slice(18, 67)  # il ciclo del passo: la posa ferma si misura rispetto alla sua media
 CICLO = 8.0  # secondi: due respiri
 LARGO = 0.27  # metri fra i piedi: GEM-X da un video di lato ne legge 45, la tavola di fronte ne mostra meno di 30
@@ -46,11 +48,12 @@ def posa_ferma(percorso, gamba):
         w = C.in_vettore(rot[:, j[osso]])
         s[nome] = w[FERMI].mean(0) - w[PASSO].mean(0)
     for q, lato in LATI:
-        p = lambda k, lato=lato: d[:, j[lato + k]]  # noqa: E731
+        p = lambda k, lato=lato, v=pos[RACCOLTO if q == "R" else FERMI]: v[:, j[lato + k]]  # noqa: E731
         s["braccio" + q] = C.verso((p("ForeArm") - p("Arm")).mean(0))
         s["avambraccio" + q] = C.verso((p("Hand") - p("ForeArm")).mean(0))
         n = (-1 if q == "L" else 1) * np.cross(p("Index") - p("Hand"), p("Pinky") - p("Hand"))
         s["palmo" + q] = C.verso(n.mean(0))
+        p = lambda k, lato=lato: d[:, j[lato + k]]  # noqa: E731
         s["clavicola" + q] = np.array([1.0 if q == "L" else -1.0, 0, 0])
         ca, gi = C.verso(p("Foot") - p("UpLeg")), p("Leg") - p("UpLeg")
         s["ginocchio" + q] = C.verso((gi - (gi * ca).sum(1)[:, None] * ca).mean(0))
