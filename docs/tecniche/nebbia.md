@@ -39,7 +39,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** Il fumo di un fuoco che non si spegne: un velo sfilacciato che sale, si arrotola e si perde, invece di una fila di sbuffi.
 - **Stato:** nel porto di prova dal 1/1/2027: torre della luce (`light_tower.gd`), dentro e sopra il tetto. Approvato da Valerio il 1/1/2027 (D-111).
 - **Dove sta:** `src/vfx/smoke_column.gd`, `assets/art/shaders/smoke_column.gdshader`; i filmati si rifanno con `tools/vfx/make_smoke_column.py fire` e `vent`.
-- **Costo:** due nastri al posto di 84 sbuffi; circa 40 MB di memoria video in più (misurati in cloud). Millisecondi sul PC **non misurati**: in cloud, senza scheda grafica, un fotogramma è stato più lento del 9-22% rispetto agli sbuffi, misura che non vale per il PC.
+- **Costo:** due nastri al posto di 84 sbuffi; circa 40 MB di memoria video in più (misurati in cloud). Millisecondi sul PC **non misurati** (prova pronta il 1/1/2027: `harbour_today`, voce «fumo della torre»): in cloud, senza scheda grafica, un fotogramma è stato più lento del 9-22% rispetto agli sbuffi, misura che non vale per il PC.
 - **Fonte:** nostra; il modo di far scorrere un fotogramma sull'altro viene dai "motion vector flipbook" in uso negli effetti.
 - **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/fumo-torre-2027-01-01.jpg)
 - **Esito in breve:** densità e forma vicine al video vero
