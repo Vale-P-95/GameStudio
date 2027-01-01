@@ -398,8 +398,8 @@ def guide(c):
             su = min(z + c.a_caso(3.6, 4.4), Q + 2.95)
             trave(c, (x, dietro, z), (x, dietro, su - 0.004), 0.050, 0.060, tinta(z) * c.a_caso(0.9, 1.08), (0, 1, 0), "legno", spacchi=1)
             z = su
-        for z in np.arange(CAVERNA + 0.9, Q + 2.9, 1.9):  # murati nella parete dietro
-            pv.blocco(c, "legno", (0.050, 0.36, 0.10), (x - 0.025, dietro + 0.020, z), 0.006, 0.2, 0.001, 0.003, PECE * c.a_caso(1.2, 1.6), fibra=1, dentro=0.1)
+        for z in np.arange(CAVERNA + 2.8, Q + 2.9, 1.9):  # murati nella parete dietro, sopra il vano della scaletta
+            pv.blocco(c, "legno", (0.036, 0.36, 0.10), (x - 0.018, dietro + 0.020, z), 0.006, 0.2, 0.001, 0.003, PECE * c.a_caso(1.2, 1.6), fibra=1, dentro=0.1)
     for z in (3.15, 5.55, 7.95):  # le traverse, dove dietro c'e' il vuoto
         trave(c, (4.50, dietro + 0.165, z), (GUIDA_X[1] + 0.20, dietro + 0.165, z), 0.090, 0.15, tinta(z) * 0.95, materiale="legno", spacchi=2)
         pv.blocco(c, "legno", (0.14, 0.34, 0.13), (GUIDA_X[1] + 0.045, GUIDA_Y + 0.11, z - 0.065), 0.008, 0.2, 0.002, 0.004, tinta(z) * 0.9, fibra=1, dentro=0.1)
