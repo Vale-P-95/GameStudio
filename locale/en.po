@@ -923,6 +923,9 @@ msgstr "Dodge / sprint (pad)"
 msgid "UI.CONTROLS.WALK_TOGGLE"
 msgstr "Walk on/off"
 
+msgid "UI.CONTROLS.CROUCH"
+msgstr "Crouch on/off"
+
 msgid "UI.CONTROLS.ATTACK_LIGHT"
 msgstr "Light attack"
 

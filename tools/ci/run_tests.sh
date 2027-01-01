@@ -8,7 +8,7 @@
 # Uso: run_tests.sh [gruppi] [limite in secondi per gruppo]
 set -uo pipefail
 
-groups=${1:-3}
+groups=${1:-2}
 limit=${2:-2400}
 times=tools/ci/test_seconds.txt
 work=$(mktemp -d)

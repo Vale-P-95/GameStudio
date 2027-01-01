@@ -325,14 +325,14 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 12 | 8 | 3 |
 | [Luce e ombre](#luce-e-ombre) | 40 | 8 | 20 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 7 | 4 | 1 |
-| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 32 | 9 | 11 |
+| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 34 | 9 | 11 |
 | [Piante](#piante) | 19 | 8 | 4 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 30 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 6 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 29 | 14 | 5 |
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
-| [Edifici e oggetti](#edifici-e-oggetti) | 23 | 5 | 18 |
+| [Edifici e oggetti](#edifici-e-oggetti) | 24 | 5 | 19 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
 | [Suono e musica](#suono-e-musica) | 10 | 3 | 3 |
 | [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 23 |  | 1 |
@@ -489,6 +489,8 @@ Schede complete: [tecniche/superfici.md](tecniche/superfici.md)
 | <a id="intonaco-scrostato-con-spessore"></a>[Intonaco scrostato con spessore](tecniche/superfici.md#intonaco-scrostato-con-spessore) | nel porto di prova | Dà profondità vera ai bordi dell'intonaco caduto. |
 | <a id="pochi-danni-nel-porto-scelti-a-mano"></a>[Pochi danni nel porto, scelti a mano](tecniche/superfici.md#pochi-danni-nel-porto-scelti-a-mano) | in prova | Rompe il muro solo dove c'è un motivo: la facciata della Casa 1 sulla terrazza (crepa che sale dal crollo per le fughe, due pietre cadute ai piedi) quattro spigoli sulla banchina (stipite della porta del porto, due del pilastro di mezzo della rimessa, quello verso il mare) e due più in alto (la testa del muro all'arrivo della scala, l'angolo della Casa 3), con la sagoma che cambia e i blocchi ai piedi. |
 | <a id="scansioni-libere-rielaborate-per-il-porto"></a>[Scansioni libere rielaborate per il porto](tecniche/superfici.md#scansioni-libere-rielaborate-per-il-porto) | nel porto di prova | Parte da fotografie misurate di intonaco, ardesia e pietra e le avvicina alle tavole. |
+| <a id="molti-materiali-da-poche-immagini-invecchiati-dal-posto"></a>[Molti materiali da poche immagini, invecchiati dal posto](tecniche/superfici.md#molti-materiali-da-poche-immagini-invecchiati-dal-posto) | in prova | dà al porto 29 superfici diverse e mai uguali fra loro con 16 coppie di immagini. |
+| <a id="mappe-del-porto-a-2k-dove-il-4k-non-aggiunge-niente"></a>[Mappe del porto a 2K dove il 4K non aggiunge niente](tecniche/superfici.md#mappe-del-porto-a-2k-dove-il-4k-non-aggiunge-niente) | solo studiata | libera memoria video dai materiali di oggi senza togliere dettaglio. |
 | <a id="lastre-del-selciato-e-assi-del-pontile-da-scansioni-a-confronto-con-le-foto"></a>[Lastre del selciato e assi del pontile da scansioni, a confronto con le foto](tecniche/superfici.md#lastre-del-selciato-e-assi-del-pontile-da-scansioni-a-confronto-con-le-foto) | nel porto di prova | Dà al selciato del porto e al pontile una superficie propria, diversa da quella dei muri e delle travi. |
 | <a id="ardesia-dei-tetti-dallo-spacco-di-una-scansione"></a>[Ardesia dei tetti dallo spacco di una scansione](tecniche/superfici.md#ardesia-dei-tetti-dallo-spacco-di-una-scansione) | nel porto di prova | Dà ai tetti del porto lastre grigio azzurre lisce come nella tavola 6, al posto di una superficie granulosa e gialla. |
 | <a id="corda-di-canapa-da-scansione"></a>[Corda di canapa da scansione](tecniche/superfici.md#corda-di-canapa-da-scansione) | nel porto di prova | Dà alle cime del porto trefoli, solchi e fibre presi da una corda vera. |
@@ -697,6 +699,7 @@ Schede complete: [tecniche/edifici.md](tecniche/edifici.md)
 | <a id="massi-in-fondo-alla-spiaggia-rocce-della-riva-adattate-allimpronta-del-grigio"></a>[Massi in fondo alla spiaggia: rocce della riva adattate all'impronta del grigio](tecniche/edifici.md#massi-in-fondo-alla-spiaggia-rocce-della-riva-adattate-allimpronta-del-grigio) | nel porto di prova | I 16 massi grigi che chiudono la spiaggia sono 43 rocce finite, con gli stessi ingombri e gli stessi passaggi. |
 | <a id="corno-dallarme-uno-squillo-di-sintesi-con-la-risposta-delle-scogliere"></a>[Corno d'allarme: uno squillo di sintesi con la risposta delle scogliere](tecniche/edifici.md#corno-dallarme-uno-squillo-di-sintesi-con-la-risposta-delle-scogliere) | nel porto di prova | Dal tetto della vedetta Wren suona il corno: uno squillo di tre secondi e quattro echi sempre più sordi. |
 | <a id="sacco-che-dondola-doppio-pendolo-smorzato-senza-corpo-solido"></a>[Sacco che dondola: doppio pendolo smorzato, senza corpo solido](tecniche/edifici.md#sacco-che-dondola-doppio-pendolo-smorzato-senza-corpo-solido) | nel porto di prova | I due sacchi della corderia si piegano al collo e oscillano quando Wren li colpisce o ci passa contro. |
+| <a id="ritoccare-un-oggetto-in-un-modello-finito-e-finestre-con-una-stanza-finta"></a>[Ritoccare un oggetto in un modello finito, e finestre con una stanza finta](tecniche/edifici.md#ritoccare-un-oggetto-in-un-modello-finito-e-finestre-con-una-stanza-finta) | nel porto di prova | cambia un solo oggetto di un modello del porto senza muovere gli altri, anche dentro le stanze con la luce già calcolata; dà profondità alle finestre dei muri pieni. |
 | <a id="piante-da-raccogliere-negli-orti"></a>[Piante da raccogliere negli orti](tecniche/edifici.md#piante-da-raccogliere-negli-orti) | nel porto di prova | quattro piante curative con sagoma e colore diversi, riconoscibili da lontano, da raccogliere o masticare per un effetto a tempo. |
 
 ### Modelli, Blender e tavole

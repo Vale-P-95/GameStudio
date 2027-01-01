@@ -193,7 +193,7 @@ def telaio(c, posa, larga, alta, y=0.0, grosso=0.08, colore=GRIGIO, buio=0.10):
     P = lambda *q: posa(np.array([q], float))[0]
     fuori = P(0, -1, 0) - P(0, 0, 0)
     q = np.array([(-m, y + buio, 0), (m, y + buio, 0), (m, y + buio, alta), (-m, y + buio, alta)], float)
-    c.aggiungi("legno", posa(q), [[0, 1, 2, 3]], q[None][:, :, [0, 2]], (0.035, 0.03, 0.028), False)
+    c.aggiungi("stanza_finta", posa(q), [[0, 1, 2, 3]], q[None][:, :, [0, 2]], (0.035, 0.03, 0.028), False)
     for s in (-1, 1):
         trave(c, P(s * (m - grosso / 2), y + 0.03, 0), P(s * (m - grosso / 2), y + 0.03, alta), grosso, grosso * 1.2, colore, su=fuori, passo=0.6)
     for h in (grosso / 2, alta - grosso / 2):

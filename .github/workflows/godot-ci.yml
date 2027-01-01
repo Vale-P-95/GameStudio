@@ -259,11 +259,11 @@ jobs:
             assets/**/*_T_*.webp.import
           key: ${{ steps.import-cache.outputs.cache-primary-key }}
 
-      # Tre processi insieme sui 4 processori della macchina: 25 minuti di test ne durano una decina.
+      # Due processi insieme: con tre restavano 670 MB liberi sui 16 GB della macchina (E-313).
       # Lo script controlla che ogni file di test sia stato eseguito.
       - name: Esegui GdUnit4
         shell: bash
-        run: tools/ci/run_tests.sh 3 2400
+        run: tools/ci/run_tests.sh 2 2400
 
       # Il percorso della telecamera si misura per intero solo a passo fisso: i fotogrammi di una
       # macchina carica sono lunghi e diseguali, e lo stesso movimento fa passi più grandi.
