@@ -120,6 +120,19 @@ def soffitto(c):
         trave_vera(c, a, b, 0.10, 0.23, CASTAGNO * 0.95, spacchi=1, ascia=0.003, tondo=0.010)
 
 
+def ribalta(c):
+    """La botola chiusa: sopra c'è il sottotetto delle reti, che qui non si visita. Cinque assi, due traverse inchiodate e la corda per tirarla giù."""
+    x0, x1, y0 = BOTOLA
+    x0, x1, y0, y1, z = x0 + 0.055, x1 - 0.055, y0 + 0.055, D + 0.03, Z + H - 0.018
+    passo = (x1 - x0) / 5
+    for i in range(5):
+        tavola(c, (passo - 0.007, y1 - y0, 0.03), (x0 + i * passo + 0.0035, y0, z - c.a_caso(0, 0.004)), CASTAGNO * c.a_caso(1.0, 1.25), "legno", passo=0.3, fibra=1, conca=-0.002)
+    for y in (y0 + 0.16, y0 + 0.92):
+        tavola(c, (x1 - x0 - 0.10, 0.11, 0.028), (x0 + 0.05, y, z - 0.030), CASTAGNO * 0.92, "legno", passo=0.2, fibra=0)
+        for i in range(5):
+            chiodo(c, (x0 + (i + 0.5) * passo, y + 0.055 + c.a_caso(-0.015, 0.015), z - 0.031), (0, 0, -1))
+
+
 def muri(c):
     def fumo(p):
         """La calce ingiallisce verso l'alto e s'annerisce sopra il fuoco; in basso la spazzolano gli stivali."""
@@ -650,7 +663,7 @@ def sporca(o):
     tinta.data.foreach_set("color", np.clip(c, 0, 1).ravel())
 
 
-PARTI = {"Struttura": (pavimento, soffitto, muri, infissi, scala), "Focolare": (lambda c: al_suo_posto(c, focolare, SPIGOLO, alza=True),),
+PARTI = {"Struttura": (pavimento, soffitto, muri, infissi, scala, ribalta), "Focolare": (lambda c: al_suo_posto(c, focolare, SPIGOLO, alza=True),),
          "Arredo": (posto_rete, lambda c: al_suo_posto(c, letto, (-0.15, 1.5, 0)), tavolo, lambda c: al_suo_posto(c, parete_est, (0.15, 0.55, 0)),
                     lambda c: al_suo_posto(c, mantelle, (-0.15, 0.35, 0)))}
 

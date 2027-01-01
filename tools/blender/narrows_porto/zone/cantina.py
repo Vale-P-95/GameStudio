@@ -204,8 +204,8 @@ def lavoro(c):
         giro = posato(x0 + 0.42 + r * math.cos(a), y0 + 0.37 + r * math.sin(a), SALA + alto + 0.19 + 0.012 * i, a + 1.3)
         pv.pesce(c, lambda p, giro=giro: giro(p - (0.19, 0, 0)), 0.38, not orti.LONTANO)
     pv.ciotola(c, posato(x0 + 1.02, y0 + 0.24, SALA + alto), 0.12, 0.07)
-    for i, r in enumerate((0.28, 0.27)):  # le vuote, una nell'altra, sotto il banco
-        fai(c, posato(x0 + 0.86, y0 + 0.38, SALA + 0.30 + 0.09 * i, i * 0.7), r, 0.36)
+    for i, r in enumerate((0.29, 0.275)):  # le vuote, una nell'altra, posate a terra fra le gambe: piu' basse e larghe di quella piena
+        fai(c, posato(x0 + 0.50, y0 + 0.16, SALA + 0.004 + 0.07 * i, i * 0.7), r, 0.24)
     if not orti.LONTANO:
         pi.secchio(c, (x0 + 1.38, y0 + 0.42, SALA + alto), 0.13, 0.24)
 
