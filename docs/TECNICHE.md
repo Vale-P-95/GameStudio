@@ -327,7 +327,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 7 | 4 | 1 |
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 35 | 9 | 12 |
 | [Piante](#piante) | 20 | 8 | 5 |
-| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 34 | 1 |  |
+| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 36 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 30 | 15 | 5 |
@@ -576,6 +576,8 @@ Schede complete: [tecniche/wren.md](tecniche/wren.md)
 | <a id="maglia-ordinata-stesa-su-un-corpo-generato"></a>[Maglia ordinata stesa su un corpo generato](tecniche/wren.md#maglia-ordinata-stesa-su-un-corpo-generato) | in prova | Dà al corpo generato da Tripo una maglia regolare, che si piega bene, e lo riporta alle misure delle viste approvate. |
 | <a id="pieghe-del-corpo-da-carne-simulata"></a>[Pieghe del corpo da carne simulata](tecniche/wren.md#pieghe-del-corpo-da-carne-simulata) | in prova | Fa piegare gomiti, polsi, spalle, ginocchia e anche senza che si schiaccino o si assottiglino. |
 | <a id="testa-e-mani-cucite-al-corpo"></a>[Testa e mani cucite al corpo](tecniche/wren.md#testa-e-mani-cucite-al-corpo) | in prova | Unisce la testa e le mani già approvate al corpo nuovo in una sola pelle, senza riga al collo e ai polsi. |
+| <a id="stivali-cintura-e-bracciale"></a>[Stivali, cintura e bracciale](tecniche/wren.md#stivali-cintura-e-bracciale) | in prova | Mette addosso al corpo nuovo stivali con risvolto, cintura con fibbia, borsa e pendenti, e bracciale allacciato, costruiti come oggetti veri. |
+| <a id="giacca-di-cuoio-sopra-il-farsetto"></a>[Giacca di cuoio sopra il farsetto](tecniche/wren.md#giacca-di-cuoio-sopra-il-farsetto) | in prova | veste il corpo nuovo con la giacca di cuoio aperta, maniche arrotolate e fodera di lino, che segue il busto anche a braccia aperte. |
 | <a id="camicia-e-calzoni-da-stoffa-simulata"></a>[Camicia e calzoni da stoffa simulata](tecniche/wren.md#camicia-e-calzoni-da-stoffa-simulata) | in prova | Veste il corpo nuovo con camicia, calzoni e farsetto separati che cadono con pieghe proprie e seguono ogni posa senza far uscire la pelle. |
 
 ### Animazioni e contatto dei piedi
@@ -884,6 +886,7 @@ Non rifarle senza un motivo nuovo: il perché è nella scheda.
 - **Skill nostra per i prompt Higgsfield** e **script per alleggerire le basi generate** (UV nuove, cottura, confronto a schermate): [skill per Blender e Higgsfield](ricerche/skill-blender-higgsfield/README.md).
 - **Accordo di fase dei piedi** al ritorno al passo e **tetto alla velocità di rotazione delle ossa** (`LimitAngularVelocityModifier3D`): [animazioni](ricerche/animazioni/README.md).
 - **Cottura da alto a basso e normali pesate con forza delle facce:** [modellazione](ricerche/modellazione-blender/README.md).
+- **Vento spento da lontano, pini netti con FSR 2, lanterne ferme, memoria con priorità, texture a campione:** [altre tecniche degli studi, 2/1/2027](ricerche/alleggerimento/tecniche-nuove-2027-01-02.md).
 - **Confronto alla cieca delle scale di disegno in QHD:** [alleggerimento](ricerche/alleggerimento/README.md).
 Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 
