@@ -1040,3 +1040,24 @@ FIGURE 4, soft contact of the blue foot: the BLUE leg is now in front, clearly v
 
 Balanced, physically possible poses with real weight on the supporting foot, hips at the same height in all figures. Two arms, two legs and five fingers on each bare hand. No text, numbers, arrows, logos, props, weapons, costume, scenery or extra people.
 ```
+
+**Postura più bassa, scelta da Valerio** (job `ab9460de-d841-4e12-aa9c-b8a125aa339d`, stessi modello e costo, riferimenti: seconda tavola e attore 2; `pose-3.png`). GEM-X misura 1,32-1,34 m, ginocchia 58-96°, busto 41-44°, destra e sinistra giuste. La punta del piede davanti nelle pose 2 e 4 resta un po' sollevata.
+
+```text
+Lower the crouch in the key-pose sheet shown in the first image. It is an animation reference for the stealth walk of the hero in a third-person action-adventure game set in a grounded medieval fantasy world: the player holds this walk to stay hidden behind a low wall about 1.4 metres high. Nothing of that world is visible. The second image shows the same performer standing upright and his suit.
+
+MAIN CHANGE, ALL FIVE FIGURES: he is clearly lower than in the first image. The top of his head comes down to about 78 percent of his full standing height, so his whole body would stay hidden behind the low wall. He gets lower by bending his legs more, not by shrinking: every knee that carries weight bends to about a right angle, the thigh of the front leg slopes close to horizontal, the hips drop to just above knee height plus one hand, and the torso leans forward about 45 degrees from the hips with a long natural back. The neck lifts so the eyes look ahead. It is a deep, compact, athletic crouch that a trained person can walk in. Never kneeling, never squatting on the heels, never crawling, hands never touching the floor.
+
+KEEP THE SAME: the man, face, hair, real body proportions, limb lengths, head size, suit, left and right colours, five figures in one row in exact right-side profile facing the right edge, same camera, same floor line, soft light and plain grey background. Because he is lower there is more empty background above the heads. Keep clear empty space between figures; nothing overlaps or is cropped. The orange leg is always the one nearest to the camera, the blue leg is always the far one. Elbows bent, relaxed open hands in front of the ribs.
+
+POSES, left to right:
+1. READY: blue foot in front, flat on the floor; orange foot behind, resting on the ball of the foot with its heel raised. Head looks forward. Completely still.
+2. ORANGE CONTACT: the orange leg is in front, one short step ahead. The toes and the front of the orange sole press on the floor and its heel is raised 3 cm. The blue leg is behind, its foot flat, carrying the weight.
+3. PASSING: the orange foot is flat directly under the hips and carries all the weight. The blue foot passes beside the orange ankle, its sole parallel to the floor and 5 cm above it.
+4. BLUE CONTACT: the blue leg is in front, one short step ahead. The toes and the front of the blue sole press on the floor and its heel is raised 3 cm. The orange leg is behind, its foot flat, carrying the weight.
+5. LISTENING STOP: same legs as figure 1, blue foot in front and flat, orange foot behind on its ball; his head turns slightly towards the camera.
+
+In figures 2 and 4 the front foot points down at the toes, like a person testing the floor; its toes never lift and its heel never touches. The hips stay at the same height in all five figures. Real weight and balance, effort visible in the thighs.
+
+CONSTRAINTS: photorealistic, sharp from head to feet. Two arms, two legs and five fingers on each bare hand. No wall, text, numbers, arrows, logos, props, weapons, costume, scenery or other people.
+```
