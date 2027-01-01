@@ -5,7 +5,7 @@
 class_name CraneSounds
 extends Node3D
 
-const CLACKS := "res://audio/sfx/sfx_work_crank_%02d.wav"
+const CLACKS := "res://audio/sfx/sfx_narrows_pawl_%02d.wav"
 const GROANS := "res://audio/sfx/sfx_narrows_pier_creak_%02d.wav"
 const STRAINS := "res://audio/sfx/sfx_work_rope_%02d.wav"
 const TURNS := "res://audio/sfx/sfx_amb_cedar_creak_%02d.wav"
@@ -55,7 +55,7 @@ func follow_load(load_node: Node3D, down: float) -> void:
 
 ## A tooth has gone past the pawl.
 func clack(tooth: int) -> void:
-	_play(_clack, CLACKS, posmod(tooth, 3) + 1, 1.0 + 0.06 * sin(tooth * 2.4))
+	_play(_clack, CLACKS, posmod(tooth, 4) + 1, 1.0 + 0.06 * sin(tooth * 2.4))
 
 
 ## The crank has turned by `angle` (rad, positive lifting). Going up everything carries the load and

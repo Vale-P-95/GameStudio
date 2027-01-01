@@ -1,0 +1,2 @@
+Fonte: ElevenLabs Sound Effects, modello eleven_text_to_sound_v3, 30/12/2026, scelto da Valerio.
+Licenza: termini di ElevenLabs, piano Starter (uso commerciale). Prompt: assets/ai-generated/prompts/audio-porto-lotto-1-2026-12-30.md
