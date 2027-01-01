@@ -138,10 +138,10 @@ func test_the_needles_of_the_pines_are_cut_sharp_only_with_fsr_2() -> void:
 	add_child(auto_free(pines))
 	await get_tree().process_frame
 	assert_array(_shaders(pines)).contains([ShorePlants.FADED_NEEDLES])
-	assert_array(_shaders(pines)).not_contains([ShorePlants.LEAVES])
+	assert_array(_shaders(pines)).not_contains([ShorePlants.SHARP_NEEDLES])
 	screen.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2
 	await get_tree().process_frame
-	assert_array(_shaders(pines)).contains([ShorePlants.LEAVES, ShorePlants.STILL_LEAVES])
+	assert_array(_shaders(pines)).contains([ShorePlants.SHARP_NEEDLES, ShorePlants.STILL_NEEDLES])
 	assert_array(_shaders(pines)).not_contains([ShorePlants.FADED_NEEDLES])
 	screen.scaling_3d_mode = before
 	await get_tree().process_frame

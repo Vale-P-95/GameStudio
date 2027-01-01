@@ -9,7 +9,8 @@
 ## lighter (TECHNIQUES); `tecniche` weighs the whole view only, without and with each of them.
 ## `foto` weighs nothing: it saves each view before, before again (what moves by itself), with each
 ## technique alone and with all; `passi=8` adds as many steps of half a metre forward, before and
-## after, to see the levels change.
+## after, to see the levels change. `leggera` does without the effects on the whole picture, for a
+## machine with little memory.
 ## Levels of detail depend on the size of the picture: it is drawn small, and the threshold of the
 ## levels is brought down as much, so that the meshes are those of 2560x1440 with FSR 2 at 67%.
 extends Node
@@ -47,6 +48,8 @@ const PLAIN_WITHOUT: Array[StringName] = [
 const TECHNIQUES: Array[String] = ["erba", "aghi", "vento", "stanze", "rocce"]
 const ROCK_MESHES: Array[String] = ["rupe_fondo", "cava", "roccia_lame", "roccia_secca"]
 const FRAMES := 6
+## What is nearer than this (m) may throw its shadow into the picture from behind.
+const NEARBY := 30.0
 ## A rock with this lod_bias never steps down to a lighter level.
 const WHOLE_ROCK := 1000.0
 ## Seconds of the world before it stops for the pictures: the eye gets used to the light.
@@ -88,10 +91,14 @@ func _ready() -> void:
 	_level.with_player = false
 	add_child(_level)
 	_rocks = rocks_of(_level)
-	if not args.has("foto"):
-		_make_plain()
 	if args.has("prima"):
 		_lighten([])
+	if not args.has("foto"):
+		_make_plain()
+	elif args.has("leggera"):
+		for effect: StringName in PLAIN_WITHOUT:
+			_level.environment.set(effect, false)
+		_leave_out_of_sight(views)
 	_camera = Camera3D.new()
 	_camera.fov = FOV
 	_camera.far = 4000.0
@@ -188,6 +195,24 @@ func _shoot(title: String, on: Array) -> void:
 		await RenderingServer.frame_post_draw
 	print("FOTO|%s|%s" % [title, await _count()])
 	get_viewport().get_texture().get_image().save_png(_folder.path_join(title + ".png"))
+
+
+## Takes away what is far from the eye and behind it: its paints would be made ready all the same.
+func _leave_out_of_sight(views: PackedStringArray) -> void:
+	for drawn: GeometryInstance3D in _level.find_children("*", "GeometryInstance3D", true, false):
+		var box := drawn.global_transform * drawn.get_aabb()
+		var needed := false
+		for view in views:
+			var spot := VIEWS[view]
+			var eye := Vector3(spot.x, spot.y, spot.z)
+			var ahead := Basis(Vector3.UP, spot.w) * Vector3.FORWARD
+			var near := eye.clamp(box.position, box.end).distance_to(eye) < NEARBY
+			needed = needed or near or (box.get_support(ahead) - eye).dot(ahead) > 0.0
+		if not needed:
+			if drawn is MeshInstance3D:
+				drawn.mesh = null
+			else:
+				drawn.visible = false
 
 
 ## Everything in one plain paint: the count stays, and no shader has to be made ready.

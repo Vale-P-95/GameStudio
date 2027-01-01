@@ -8,6 +8,12 @@ uniform float oscilla = 0.014;
 uniform float lucida = 0.32;
 // quanto il ritaglio si allarga da lontano: poco per aghi e spine, che altrimenti diventano una paletta piena
 uniform float infittisce = 0.10;
+#ifdef AGHI
+// Fra gli opachi la chioma dei pini riceve anche l'occlusione calcolata sullo schermo, che la scurisce di quasi meta':
+// queste due la riportano al tono di quando era fra i trasparenti.
+uniform float chiarezza = 1.0;
+uniform float buio_al_sole = 0.45;
+#endif
 
 void vertex() {
 	vec3 mondo = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -50,5 +56,11 @@ void fragment() {
 	SPECULAR = lucida * fondo * (1.0 - 0.9 * petalo);
 	BACKLIGHT = tinta * t.z * 0.70 * (1.0 - 0.6 * COLOR.b);
 	AO = fondo;
+#ifdef AGHI
+	ALBEDO *= chiarezza;
+	BACKLIGHT *= chiarezza;
+	AO_LIGHT_AFFECT = buio_al_sole;
+#else
 	AO_LIGHT_AFFECT = 0.45;
+#endif
 }

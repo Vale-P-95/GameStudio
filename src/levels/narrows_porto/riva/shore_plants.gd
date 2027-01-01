@@ -26,6 +26,10 @@ const LEAVES := preload("res://assets/art/environments/narrows_riva/foglie_porto
 const STILL_LEAVES := preload(
 	"res://assets/art/environments/narrows_riva/foglie_porto_ferme.gdshader"
 )
+const SHARP_NEEDLES := preload("res://assets/art/environments/narrows_riva/aghi_netti.gdshader")
+const STILL_NEEDLES := preload(
+	"res://assets/art/environments/narrows_riva/aghi_netti_fermi.gdshader"
+)
 const FADED_NEEDLES := preload("res://assets/art/environments/narrows_riva/chiome_porto.gdshader")
 
 ## The material of the farthest leaves for each of the near ones, the same for all
@@ -250,7 +254,7 @@ func _dress(mesh: Mesh, far: bool) -> void:
 		var leaves := worn as ShaderMaterial
 		if leaves != null and leaves.get_meta(NEEDLES, leaves.shader == FADED_NEEDLES):
 			leaves.set_meta(NEEDLES, true)
-			_needles[leaves] = STILL_LEAVES if far else LEAVES
+			_needles[leaves] = STILL_NEEDLES if far else SHARP_NEEDLES
 
 
 ## What `worn` becomes where the wind is too small to be seen, or itself if it is not of leaves.
