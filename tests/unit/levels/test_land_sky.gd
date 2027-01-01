@@ -4,6 +4,8 @@ const LANDS: Array[String] = [
 	"narrows", "eight_vales", "hollow_plains", "stillmere", "cedar_deep", "floe", "scrivenhold"
 ]
 
+const HARBOUR := "res://src/levels/narrows_porto/data/porto_luci.json"
+
 
 func _cycle(land: String) -> Dictionary:
 	var path := "res://src/levels/%s/data/%s_light_presets.json" % [land, land]
@@ -42,6 +44,19 @@ func test_a_land_without_a_far_range_lets_go_of_the_one_before() -> void:
 
 	assert_bool(sky.get_shader_parameter("range_on")).is_false()
 	assert_object(sky.get_shader_parameter("range_light")).is_null()
+
+
+func test_the_harbour_has_real_cirrus_and_who_does_not_ask_keeps_its_threads() -> void:
+	var sky := ShaderMaterial.new()
+	var harbour: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(HARBOUR))
+
+	DayNightCycle.shape_sky(sky, harbour["day_cycle"])
+
+	assert_float(sky.get_shader_parameter("cirrus_ice")).is_greater(0.0)
+	var sheet := sky.get_shader_parameter("cirrus_sheet") as Texture2D
+	assert_str(sheet.resource_path).is_equal(DayNightCycle.CIRRUS_SHEET)
+	DayNightCycle.shape_sky(sky, {})
+	assert_float(sky.get_shader_parameter("cirrus_ice")).is_equal(0.0)
 
 
 func test_every_land_has_its_clouds_and_its_far_country() -> void:

@@ -5,7 +5,7 @@ render_mode cull_disabled;
 uniform sampler2D colore : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D normali : filter_linear_mipmap_anisotropic, repeat_disable;
 uniform float bagnate : hint_range(0.0, 1.0) = 0.8;
-uniform float riflesso = 1.0; // la laminaria, liscia e spessa, riflette il doppio del fuco
+uniform float riflesso = 1.0; // quanto riflettono rispetto al fuco
 
 void fragment() {
 	vec4 c = texture(colore, UV, -0.9);
@@ -31,8 +31,9 @@ void fragment() {
 		ALBEDO *= 0.72;
 	}
 	if (ulva) {
-		ROUGHNESS = 0.12 + liv * 0.05;
-		SPECULAR = 0.46;
+		// sotto la bocca dello scolo il cielo non si vede: piu' lucida di cosi' lo specchiava, e pareva azzurra
+		ROUGHNESS = 0.30 + liv * 0.05;
+		SPECULAR = 0.10;
 		// un velo solo lascia vedere la sabbia bagnata sotto; dove e' doppia resta verde
 		ALBEDO = mix(ALBEDO, vec3(0.060, 0.056, 0.036), 0.42 * t.z);
 	}

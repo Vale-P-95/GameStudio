@@ -1,0 +1,128 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/narrows_porto/finished_corner.gd" id="1_corner"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/locanda_fuori.glb" id="2_model"]
+
+[sub_resource type="BoxShape3D" id="Box_CanaleCamino"]
+size = Vector3(0.42, 3.3, 2.5)
+
+[sub_resource type="BoxShape3D" id="Box_Panca00"]
+size = Vector3(1.84, 0.45, 0.25)
+
+[sub_resource type="BoxShape3D" id="Box_Panca01"]
+size = Vector3(1.84, 0.45, 0.26)
+
+[sub_resource type="BoxShape3D" id="Box_Panca10"]
+size = Vector3(1.84, 0.45, 0.25)
+
+[sub_resource type="BoxShape3D" id="Box_Panca11"]
+size = Vector3(1.84, 0.45, 0.26)
+
+[sub_resource type="BoxShape3D" id="Box_Vetrata0"]
+size = Vector3(1.2, 1.25, 0.06)
+
+[sub_resource type="BoxShape3D" id="Box_Vetrata1"]
+size = Vector3(1.1, 1.25, 0.06)
+
+[sub_resource type="BoxShape3D" id="Box_Vetrata2"]
+size = Vector3(1.5, 1.25, 0.06)
+
+[sub_resource type="BoxShape3D" id="Box_Vetrata3"]
+size = Vector3(1.1, 1.2, 0.06)
+
+[sub_resource type="BoxShape3D" id="Box_Vetrata4"]
+size = Vector3(1.1, 1.2, 0.06)
+
+[sub_resource type="BoxShape3D" id="Box_Vetrata5"]
+size = Vector3(0.06, 1.25, 1)
+
+[sub_resource type="BoxShape3D" id="Box_Vetrata6"]
+size = Vector3(0.06, 0.95, 1.2)
+
+[sub_resource type="BoxShape3D" id="Box_AntaPorta"]
+size = Vector3(0.78, 2.4, 0.16)
+
+[node name="LocandaFuori" type="Node3D"]
+script = ExtResource("1_corner")
+model = ExtResource("2_model")
+replaces = PackedStringArray("Locanda", "Locanda tetto", "pergola", "Tavolo", "Botti della locanda")
+far_from = Dictionary[String, float]({
+"BottiFuori": 15.0,
+"Camino": 20.0,
+"FinestreOvest": 17.0,
+"FinestreSud": 20.0,
+"Frontone": 17.0,
+"Lastre": 24.0,
+"MuroEst": 19.0,
+"MuroNord": 22.0,
+"MuroOvest": 19.0,
+"MuroSud": 22.0,
+"Pergola": 19.0,
+"Portale": 16.0,
+"TavoleFianchi": 22.0,
+"Tavolo0": 15.0,
+"Tavolo1": 15.0,
+"TettoNord": 22.0,
+"TettoSud": 24.0,
+"Vite": 19.0
+})
+far_shadows = true
+
+[node name="Ingombri" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="CanaleCamino" type="CollisionShape3D" parent="Ingombri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.21, 24.65, -60.5)
+shape = SubResource("Box_CanaleCamino")
+
+[node name="Panca00" type="CollisionShape3D" parent="Ingombri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 23.225, -50.025)
+shape = SubResource("Box_Panca00")
+
+[node name="Panca01" type="CollisionShape3D" parent="Ingombri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 23.225, -51.2)
+shape = SubResource("Box_Panca01")
+
+[node name="Panca10" type="CollisionShape3D" parent="Ingombri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 23.225, -50.025)
+shape = SubResource("Box_Panca10")
+
+[node name="Panca11" type="CollisionShape3D" parent="Ingombri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 23.225, -51.2)
+shape = SubResource("Box_Panca11")
+
+[node name="Vetrata0" type="CollisionShape3D" parent="Ingombri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 24.575, -55.15)
+shape = SubResource("Box_Vetrata0")
+
+[node name="Vetrata1" type="CollisionShape3D" parent="Ingombri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.7, 24.575, -55.15)
+shape = SubResource("Box_Vetrata1")
+
+[node name="Vetrata2" type="CollisionShape3D" parent="Ingombri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.15, 24.575, -55.15)
+shape = SubResource("Box_Vetrata2")
+
+[node name="Vetrata3" type="CollisionShape3D" parent="Ingombri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.95, 27.35, -55.15)
+shape = SubResource("Box_Vetrata3")
+
+[node name="Vetrata4" type="CollisionShape3D" parent="Ingombri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.15, 27.35, -55.15)
+shape = SubResource("Box_Vetrata4")
+
+[node name="Vetrata5" type="CollisionShape3D" parent="Ingombri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.15, 24.575, -56.25)
+shape = SubResource("Box_Vetrata5")
+
+[node name="Vetrata6" type="CollisionShape3D" parent="Ingombri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.15, 27.725, -59.6)
+shape = SubResource("Box_Vetrata6")
+
+[node name="AntaPorta0" type="CollisionShape3D" parent="Ingombri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.83, 24.23, -54.87)
+shape = SubResource("Box_AntaPorta")
+
+[node name="AntaPorta1" type="CollisionShape3D" parent="Ingombri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.17, 24.23, -54.87)
+shape = SubResource("Box_AntaPorta")

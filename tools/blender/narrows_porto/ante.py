@@ -3,7 +3,7 @@
     python3 ante.py
 
 Le misure non sono scritte qui: si fa costruire ogni anta allo strumento della stanza e si prende la sua posa. Riscrive il nodo
-`Ante` in locanda_interno.tscn e casa_pescatori.tscn. Da rilanciare se cambiano porte o finestre di quelle stanze.
+`Ante` in casa_pescatori.tscn (la locanda ha ante e scuri solo fuori: zone/locanda_fuori.tscn). Da rilanciare se cambiano porte o finestre di quelle stanze.
 Fermano solo i corpi (strato 3): la telecamera e le mani sugli appigli non le sentono.
 """
 import re
@@ -13,7 +13,6 @@ import bpy  # noqa: F401  prima di bmesh: e' lui che lo porta con se'
 import numpy as np
 
 import casa_pescatori
-import locanda_interno
 import pezzi_veri as pv
 
 SCENE = Path(__file__).parents[3] / "src/levels/narrows_porto"
@@ -63,5 +62,4 @@ def scrivi(scena, ante):
 
 
 if __name__ == "__main__":
-    scrivi("locanda_interno.tscn", list(pose(locanda_interno, (locanda_interno.Z, locanda_interno.Q))))
     scrivi("casa_pescatori.tscn", list(pose(casa_pescatori, (casa_pescatori.Z,))))

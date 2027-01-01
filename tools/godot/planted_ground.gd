@@ -16,7 +16,7 @@ const LOW := 0.15
 ## Spots of the foot of one plant that are looked at, at the most.
 const SPOTS := 24
 ## Words in the name of a mesh that is not ground.
-const NOT_GROUND: Array[String] = ["alghe", "pozza", "filo_acqua", "patelle"]
+const NOT_GROUND: Array[String] = ["alghe", "pozza", "getto_", "velo_", "cerchi_", "spruzzi_", "patelle"]
 
 var _space: PhysicsDirectSpaceState3D
 var _body: StaticBody3D
