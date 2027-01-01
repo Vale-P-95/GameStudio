@@ -96,7 +96,7 @@ Un documento della fase superata non ha alcun livello: non fa testo. Se il codic
 
 1. Leggi la pagina di stato e la nota di ripresa del tuo argomento.
 2. Cerca in DECISIONS.md le righe che toccano il compito.
-3. Guarda le PR aperte: `gh api repos/Vale-P-95/GameStudio/pulls`.
+3. Prima di iniziare e prima di unire (nel ramo del gioco) controlla che nessuno stia toccando gli stessi file: `python3 tools/radar/radar.py conflitti FILE…` (a lavoro avviato `conflitti --mio`). Modelli e `narrows_zone.tscn` si chiedono al coordinatore, che tiene l'elenco.
 4. Parti dal ramo giusto (`main` o il ramo del gioco) e aggiornalo.
 5. Carica le skill della disciplina.
 
