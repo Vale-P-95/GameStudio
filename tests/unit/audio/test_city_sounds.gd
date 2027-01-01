@@ -12,3 +12,5 @@ func test_rain_is_heard_on_stone_in_the_city() -> void:
 	assert_str(RainWeather.bed_path(false, true, 0.2, 0)).contains("rain_stone_light")
 	assert_str(RainWeather.bed_path(false, false, 0.9, 0)).contains("forest_rain")
 	assert_str(RainWeather.bed_path(true, true, 0.9, 0)).contains("indoor")
+
+# Prova di annullamento.
