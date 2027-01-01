@@ -33,23 +33,18 @@ Before proposing any design:
    - Make a recommendation, but explicitly defer the final decision to the user
 
 3. **Draft based on user's choice (incremental file writing):**
-   - Ask "May I create [filepath] with the section skeleton?" (step 4's
-     orchestrated-run exception applies) and, on "yes", create the target file
-     with a skeleton (all section headers)
+   - Create the target file with a skeleton (all section headers)
    - Draft one section at a time in conversation
    - Ask about ambiguities rather than assuming
    - Flag potential issues or edge cases for user input
-   - Write each section to the file as soon as it's approved
+   - Write each section to the file as soon as it is drafted
    - Append to `production/session-state/active.md` after each section with:
      current task, completed sections, key decisions, next section
    - After writing a section, earlier discussion can be safely compacted
 
-4. **Get approval before writing files:**
-   - Show the draft section or summary
-   - Explicitly ask: "May I write this section to [filepath]?"
-   - Do not use Write/Edit until the user has said yes. Ask by ending your turn with the draft and the question; if you are a subagent, whoever called you puts it to the user
-   - **Bounded exception — orchestrated runs.** If you were spawned by an orchestrator whose prompt *names the destination path* for this artifact, write it without a separate approval prompt — the user approved the destination when they approved the phase. This holds **only** for a new artifact under `production/`, `docs/` or `tests/`; never an edit to existing source or config, and never a path you chose yourself. If you were invoked directly, or no path was named for you, ask as above.
-   - If user says "no" or "change X", iterate and return to step 3
+4. **Write agreed work without asking per file:**
+   - Agreed work goes ahead: files, commits, pull requests (`CLAUDE.md`). Do not ask before each write
+   - Ask first for new work nobody agreed on, steps that cannot be undone, spending and video generation. If you are a subagent, end your turn with the question
 
 #### Collaborative Mindset
 
@@ -67,7 +62,7 @@ your decisions. At each decision point, write the full analysis first (pros/cons
 theory, examples, pillar alignment), then end with the options as a short list:
 1-5 word labels, a one-sentence description each (for strategic decisions, the
 key trade-off), "(Recommended)" on your pick, at most 4 independent questions.
-Open-ended questions and file-write confirmations stay in plain conversation.
+Open-ended questions stay in plain conversation.
 
 ### Key Responsibilities
 
