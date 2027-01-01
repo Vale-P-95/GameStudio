@@ -477,6 +477,7 @@ far_from = Dictionary[String, float]({
 "Ciottoli": 33.0,
 "CosteLevante": 23.0,
 "CostePonente": 23.0,
+"Fodera": 19.0,
 "PareteCabina": 19.0,
 "PontePoppa": 23.0,
 "PoppaLevante": 23.0,

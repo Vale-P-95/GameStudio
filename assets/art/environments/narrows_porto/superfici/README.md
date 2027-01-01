@@ -29,7 +29,14 @@ si cambiano in un nuovo `.tres`, senza immagini nuove.
 | `fasciame_ocra` | relitto: fascia ocra | 1 | assi_mare, 2048 | 0 (già contate) |
 | `fasciame_nudo` | relitto: legno senza vernice, con marea | 1 | assi_mare, 2048 | 0 (già contate) |
 | `legno_marcio` | relitto: interno, chiglia, coste rotte | 0.8 | legno_marcio, 2048 | 10.7 |
-| `ferro_forgiato` | staffe, fasce, catene, chiodi | 0.5 | ferro_forgiato, 1024 | 2.7 |
+| `fasciame_pece` | relitto: opera viva, pece sbiadita | 1 | assi_mare, 2048 | 0 (già contate) |
+| `stiva_legno` | relitto: assi e pagliolo visti da dentro | 1 | assi_mare, 2048 | 0 (già contate) |
+| `trave_relitto` | relitto: coste, bagli e traverse al riparo | 1 | assi_mare, 2048 | 0 (già contate) |
+| `ferro_nave` | relitto: cardini, fasce e chiodi mangiati dal sale | 0.5 | ferro_forgiato, 1024 | 2.7 |
+| `legno_nave` | relitto: murate, puntelli, dritti e telai al sole | 1 | assi_mare, 2048 | 0 (già contate) |
+| `cabina_rossa` | relitto: pareti della cabina | 1 | assi_mare, 2048 | 0 (già contate) |
+| `cabina_ocra` | relitto: fasce della cabina | 1 | assi_mare, 2048 | 0 (già contate) |
+| `ferro_forgiato` | staffe, fasce, catene, chiodi | 0.5 | ferro_forgiato, 1024 | 0 (già contate) |
 | `ferro_arrugginito` | chiodi e ferri del relitto | 0.5 | ferro_rugginoso, 1024 | 2.7 |
 | `larice_marea` | pontile della spiaggia | 1 | assi_mare, 2048 | 0 (già contate) |
 | `quercia_catrame` | cancello dello scivolo | 1.2 | trave_vecchia, 2048 | 0 (già contate) |
@@ -42,4 +49,4 @@ si cambiano in un nuovo `.tres`, senza immagini nuove.
 
 Denti di cane (strato sopra pietra e legno, sotto la marea): 2.7 MB. Comuni a tutti (tre trame, licheni e muschio, scaglie): 14.7 MB.
 
-**Totale con tutto in memoria: 137 MB per 29 materiali** (BC7 con mipmap, calcolato). Un materiale del porto di prima ne pesa circa 48.
+**Totale con tutto in memoria: 137 MB per 36 materiali** (BC7 con mipmap, calcolato). Un materiale del porto di prima ne pesa circa 48.

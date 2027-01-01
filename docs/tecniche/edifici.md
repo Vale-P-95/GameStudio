@@ -239,13 +239,15 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 ### Relitto della secca: nave spezzata con ordinate vere e pittura che si scrosta
 - **Che cosa fa:** La nave spezzata della secca: fasciame a corsi sovrapposti, ordinate, bagli, ponte, stiva, cabina, rampa e puntelli, costruiti asse per asse sulle misure del grigio.
 - **Stato:** in prova dal 1/1/2027 (nodo `Relitto` nella scena con le zone nuove). Passo 1 di 3: restano grigi albero, corde, argano, carico, arredi, testa d'ariete, grata e tutta la roccia della secca.
-- **Dove sta:** [relitto_nave.py](../../tools/blender/narrows_porto/zone/relitto_nave.py), misure in [relitto.py](../../tools/blender/narrows_porto/zone/relitto.py), pittura in [nave_fasciame.gdshader](../../assets/art/environments/narrows_porto/nave_fasciame.gdshader).
+- **Dove sta:** [relitto_nave.py](../../tools/blender/narrows_porto/zone/relitto_nave.py), misure in [relitto.py](../../tools/blender/narrows_porto/zone/relitto.py), materiali in [materiali.py](../../tools/blender/narrows_porto/superfici/materiali.py).
 - **Scafo:** il fasciame sta nei 7 cm esterni del muro grigio, le ordinate occupano il resto dello spessore: Wren tocca ancora il grigio. Le ordinate forti stanno dove il grigio aveva le sue, le altre non sporgono più di 4 cm dal muro grigio. `striscia()` piega un'asse su una superficie qualunque, `schegge()` ne consuma la punta.
-- **Pittura:** `vernicia()` decide dove va ogni colore dalla posizione sulla nave; l'alfa dei vertici dice quanto colore resta e lo shader lo toglie a scaglie seguendo la vena. Ogni asse ha un colore solo, letto dal centro del suo pezzo: letto punto per punto i bordi sfumavano come aerografati.
-- **Materiali:** nomi in `MATERIE`, UV in metri veri: un materiale nuovo si mette cambiando il nome, o solo il `.tres`.
-- **Costo:** 716 mila triangoli da vicino in 15 pezzi, circa 33 mila da lontano; modello di 34 MB, nessuna texture nuova. L'obiettivo di 400 mila per il relitto è superato: pesano le teste dei chiodi e i tavolati dei ponti. Memoria video e fps sul PC non misurati.
+- **Pittura:** ogni asse porta un materiale solo (rosso, ocra, pece, nudo), scelto dal suo corso in `mano_poppa()` e in `specchio()`; una su otto è stata cambiata e resta nuda. La vernice si scrosta nello shader comune `superficie_porto`. La prima versione la scriveva nel colore dei vertici: sembrava una macchia piatta.
+- **Assi che si leggono:** contano lo smusso scuro sui bordi, il tono diverso per asse (da 0,70 a 1,06) e il corso da 31 cm invece di 42; la grana fitta da sola faceva rumore.
+- **Cabina:** `fodera()` chiude con assi ritte lo spazio fra una costa e l'altra, così le coste escono dalla parete per metà.
+- **Materiali:** nomi in `MATERIE`, UV in metri veri; nove varianti nuove senza immagini proprie. `legno_marcio` è troppo scuro per la stiva: la sua sostituta è `stiva_legno`. `relitto_nave.py` decide da sé da che parte guarda ogni faccia: ricalcolare le normali in Blender le rovesciava sulle assi con due materiali.
+- **Costo:** 154 mila triangoli da vicino in 16 pezzi, circa 33 mila da lontano (prima 716 mila), modello di 13 MB, nessuna texture nuova. Il risparmio viene dai punti messi solo dove la forma cambia, dai chiodi a cinque facce e dalle travi a otto lati; i pochi legni grossi restano quelli ad ascia (`fine=True`). Memoria video e fps sul PC non misurati.
 - **Fonte:** nostra; tavole approvate il 28/12/2026 e fonti in [relitti e cocche](../ricerche/relitti-e-cocche/README.md).
-- **Immagine:** [tavola, grigio e modello](../../production/qa/evidence/narrows-porto/relitto-passo1-2027-01-01.jpg)
+- **Immagine:** [tavola, prima e dopo](../../production/qa/evidence/narrows-porto/relitto-passo1-2027-01-01.jpg)
 
 ### Discesa agli scogli e scaletta del montacarichi: gradini di tre pietre, rupe a terrazze, botola che si apre da sotto
 - **Che cosa fa:** Le tre rampe che dal ciglio della vedetta scendono alla secca, e le tre scale a pioli dietro il montacarichi, dalla cantina al cortile della locanda.
