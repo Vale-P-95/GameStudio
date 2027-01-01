@@ -4,7 +4,28 @@ Ricerca del 1/1/2027 per la posa che Wren prende quando estrae la spada (D-094).
 
 "Guardato" vuol dire visto fotogramma per fotogramma nel browser. I fotogrammi non stanno nel repo.
 
-## Scelti
+**I video del primo giro sono stati rifiutati da Valerio il 1/1/2027** ("No, cerca altri video", senza motivo scritto): non si ripropongono.
+
+## Secondo giro: proposti
+
+| Che cosa | Video e secondi | Che cosa si vede | Licenza |
+|---|---|---|---|
+| Estrazione | [Ned Stark vs Jaime Lannister](https://www.youtube.com/watch?v=15-op9n7FO8&t=46s), 46,5-47,0 s | Spada a una mano dal fianco sinistro, la sinistra tiene il fodero. Inquadratura dalle cosce in su: **le gambe non si vedono** | serie TV: solo studio |
+| Attesa con la spada in mano | stessa scena, 52-66 s e 88-89 s | Peso su una gamba, spalle sciolte, punta verso terra; corpo intero a 88-89 s | come sopra |
+| Da fermo alla guardia | [For Elise, Dequitem](https://www.youtube.com/watch?v=QIcwlF_4FYM&t=133s), 132,9-136,7 s | Camera ferma, corpo intero di fronte: un passo largo, ginocchia piegate, braccio libero dietro. Sciabola, colpi non coreografati | non dichiarata: solo studio |
+| Camminata con la spada in mano | stesso video, 197-200,5 s e 223-227,4 s | Camera ferma, tre quarti e poi di spalle. L'erba copre in parte i piedi | come sopra |
+
+La guardia del duello è più larga e bassa di quella che serve a Wren da fermo: si prende come arrivo per guardia e parata, non come posa di attesa.
+
+## Secondo giro: guardati e scartati
+- [Arming sword vs war hammer](https://www.youtube.com/watch?v=prVJWaO_Y2Y): in armatura, controluce.
+- [Highlander vs Hussar](https://www.youtube.com/watch?v=3tfFNWBYw1o): gambe fuori campo, scudo.
+- [Laurus Nobilis](https://www.youtube.com/watch?v=HwHNzL9-zpg): buio, molti tagli.
+- [La storia fantastica, duello](https://www.youtube.com/watch?v=z9BqYFTtiyM): camminata a 282-284 s, ma in controluce e lontana.
+- [Arthur Dayne](https://www.youtube.com/watch?v=7UOryLeU86A) e [Bronn vs Ser Vardis](https://www.youtube.com/watch?v=GrgDGcEthsA): armature o colori bruciati, pochi corpi interi.
+- [How to wear YOUR sword](https://www.youtube.com/watch?v=_YT52eMWUsA): parla di cinture (visto a campione).
+
+## Primo giro: rifiutati da Valerio
 
 | Che cosa | Video e secondi | Che cosa si vede | Licenza |
 |---|---|---|---|
@@ -15,10 +36,7 @@ Ricerca del 1/1/2027 per la posa che Wren prende quando estrae la spada (D-094).
 
 L'estrazione finisce con la spada tesa in avanti: di quel video si usa la parte fino alla lama fuori, poi il braccio scende nella posa da fermo.
 
-## Non trovato
-Una camminata continua, di lato, con la spada in mano.
-
-## Guardati e scartati
+## Primo giro: guardati e scartati
 - [One-Handed Sword Fundamentals](https://www.youtube.com/watch?v=b5V_uB9JNBg): i passi mostrano solo le gambe (321-390 s), la figura intera è piccola e combatte (390-422 s).
 - [Walking in the Guards](https://www.youtube.com/watch?v=XEtJXrgys7s): ripreso di fronte, a pezzi, con colpi fra un passo e l'altro.
 - [Learn Sidesword #4](https://www.youtube.com/watch?v=PmqDnESDxD0) e [Sparring](https://www.youtube.com/watch?v=xEq84YqbTGY): esercizi in coppia, nessuna camminata.
