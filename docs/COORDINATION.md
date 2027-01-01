@@ -79,6 +79,7 @@ Un documento della fase superata non ha alcun livello: non fa testo. Se il codic
 | Scelte tecniche con alternative | `docs/decisions/` (ADR) |
 | Tecniche, errori, idee | `docs/TECNICHE.md`, `docs/ERRORI.md`, `docs/IDEAS.md` |
 | Misure di prestazioni | `docs/tech/misure-prestazioni.md`, `docs/misure/` |
+| Richieste di Valerio (ramo del gioco) | `docs/richieste/registro.yaml` |
 | Asset generati e prompt | `assets/ai-generated/AI_ASSET_LOG.md` |
 | Prove visive | `production/qa/evidence/` |
 | Note di ripresa | cartella condivisa del progetto, `riprese/` |
@@ -95,14 +96,14 @@ Un documento della fase superata non ha alcun livello: non fa testo. Se il codic
 
 1. Leggi la pagina di stato e la nota di ripresa del tuo argomento.
 2. Cerca in DECISIONS.md le righe che toccano il compito.
-3. Guarda le PR aperte: `gh api repos/Vale-P-95/GameStudio/pulls`.
+3. Prima di iniziare e prima di unire (nel ramo del gioco) controlla che nessuno stia toccando gli stessi file: `python3 tools/radar/radar.py conflitti FILE…` (a lavoro avviato `conflitti --mio`). Modelli e `narrows_zone.tscn` si chiedono al coordinatore, che tiene l'elenco.
 4. Parti dal ramo giusto (`main` o il ramo del gioco) e aggiornalo.
 5. Carica le skill della disciplina.
 
 **Fine**
 
 1. Il risultato è verificato e la prova è disponibile.
-2. Documenti aggiornati: stato, decisioni, tecniche, errori, idee, registro degli asset, secondo il caso.
+2. Documenti aggiornati: stato, decisioni, tecniche, errori, idee, registro degli asset, secondo il caso. Se il lavoro risponde a una richiesta di Valerio, nel ramo del gioco si aggiorna la sua riga in `docs/richieste/registro.yaml` con PR e prova, poi `python3 tools/registro/registro.py genera`.
 3. PR secondo §5; modifiche salvate e controlli verdi.
 4. Nota di ripresa se il lavoro continua; niente processi o domande in sospeso non scritti.
 5. Riepilogo a Valerio nell'ordine delle istruzioni del progetto.
