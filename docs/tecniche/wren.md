@@ -448,7 +448,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Farsetto accorciato senza risimularlo
 - **Che cosa fa:** alza l'orlo di un capo già approvato senza cambiarne forma, pieghe e trapunta.
-- **Stato:** in prova. Chiesto da Valerio (D-129); la lunghezza aspetta il suo sì.
+- **Stato:** in prova. Approvato da Valerio (D-131); non è nel gioco.
 - **Dove sta:** `03c_accorcia.py` in [vestiti](../../tools/blender/wren/vestiti/README.md).
 - **Costo:** farsetto da 13.660 a 13.144 triangoli, stesse 30 forme. Millisecondi sul PC non misurati.
 - **Fonte:** nostra.

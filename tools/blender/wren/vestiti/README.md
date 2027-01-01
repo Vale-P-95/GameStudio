@@ -1,6 +1,6 @@
 # Vestiti di Wren sul corpo nuovo: camicia, calzoni, farsetto e giacca
 
-Dal corpo approvato (D-122) a quattro capi separati, con forme correttive proprie. I primi tre sono approvati da Valerio (D-127), la giacca anche (D-130); non sono nel gioco. Il farsetto accorciato aspetta il suo parere. [Piano](../../../../design/art/wren-vestiti-piano.md), [come funziona](../../../../docs/tecniche/wren.md#camicia-e-calzoni-da-stoffa-simulata).
+Dal corpo approvato (D-122) a quattro capi separati, con forme correttive proprie. I primi tre sono approvati da Valerio (D-127), la giacca anche (D-130); non sono nel gioco. Il farsetto accorciato è approvato (D-131). [Piano](../../../../design/art/wren-vestiti-piano.md), [come funziona](../../../../docs/tecniche/wren.md#camicia-e-calzoni-da-stoffa-simulata).
 
 ## Che cosa serve
 
