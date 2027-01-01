@@ -96,6 +96,8 @@ var pouch: SlingPouch
 var tools := PlayerTools.new(self)
 ## Both hands on a machine: a crank, a windlass.
 var work := PlayerWork.new(self)
+## Keeps her low, and up again where there is room.
+var crouch := PlayerCrouch.new(self)
 ## Aims and shoots the sling or the bow (mosse 20-21).
 var shooter := PlayerShooter.new(self)
 
@@ -391,6 +393,7 @@ func respawn() -> void:
 	global_transform = _restart.point_or(spawn_point)
 	reset_physics_interpolation()
 	velocity = Vector3.ZERO
+	crouch.stand()
 	health.reset()
 	stamina.configure(stats)
 	_set_state(State.MOVE)
@@ -416,9 +419,11 @@ func _process_move(delta: float) -> void:
 	if input.jump_pressed:
 		_jump_buffer_left = stats.jump_buffer
 
+	crouch.update(_coyote_left > 0.0)
 	var dir := MovementMath.camera_relative(input.move, camera_yaw)
 	var moving := dir.length_squared() > 0.01
-	var sprinting := input.sprint and moving and on_floor and sprint_allowed and _pay_sprint(delta)
+	var may_sprint := on_floor and sprint_allowed and not crouch.is_low
+	var sprinting := input.sprint and moving and may_sprint and _pay_sprint(delta)
 	if sprinting and not _sprinting:
 		Feedback.emit(Feedback.Tier.SMALL, global_position, Feedback.DUST, 0.0)
 	_sprinting = sprinting
@@ -426,13 +431,15 @@ func _process_move(delta: float) -> void:
 		road_blend = 0.0
 	if camera_rig != null:
 		camera_rig.sprinting = sprinting
-	if traversal.try_start(dir, on_floor):
+	if not crouch.is_low and traversal.try_start(dir, on_floor):
 		return
 	if on_floor and moving and _should_skid(dir):
 		_skid_dir = dir.normalized()
 		_set_state(State.SKID)
 		return
 	var pace := stats.stroll_speed if input.walking else stats.walk_speed
+	if crouch.is_low:
+		pace = stats.crouch_speed
 	var speed := (_sprint_speed(sprinting, delta) if sprinting else pace) * environment_speed_scale
 	var accel := stats.acceleration * (1.0 if on_floor else stats.air_control)
 	velocity = MovementMath.approach(velocity, dir * speed, accel, delta)
@@ -442,7 +449,8 @@ func _process_move(delta: float) -> void:
 		equip(weapon_index + 1)
 	if input.weapon_toggle_pressed:
 		weapon_drawn = not weapon_drawn
-	if _jump_buffer_left > 0.0 and _coyote_left > 0.0 and stamina.spend(stats.jump_cost):
+	var jumps := _jump_buffer_left > 0.0 and _coyote_left > 0.0 and crouch.stand()
+	if jumps and stamina.spend(stats.jump_cost):
 		velocity.y = stats.jump_velocity
 		_jump_buffer_left = 0.0
 		_coyote_left = 0.0
@@ -513,6 +521,8 @@ func _may_slide() -> bool:
 
 
 func _try_dodge(move_dir: Vector3) -> void:
+	if not crouch.stand():
+		return
 	# Side step near a locked creature, long roll in the open (mosse 25-26).
 	var step := lock_on.is_locked()
 	var cost := stats.dodge_cost if step else stats.roll_cost
@@ -551,7 +561,7 @@ func _process_dodge(_delta: float) -> void:
 
 
 func _start_attack(attack: AttackData, combo_index: int) -> void:
-	if not stamina.spend(attack.stamina_cost):
+	if not crouch.stand() or not stamina.spend(attack.stamina_cost):
 		return
 	weapon_drawn = true
 	_attack = attack
@@ -859,6 +869,8 @@ func _set_state(new_state: State) -> void:
 	if state == State.FORMULA and new_state != State.FORMULA:
 		_formula_target = null
 		formula_progress.emit(-1.0)
+	if not new_state in [State.MOVE, State.HURT, State.DEAD]:
+		crouch.stand()
 	if state == State.SLIDE and new_state != State.SLIDE:
 		traversal.set_body_height(_stand_height)
 	if state in [State.CLIMB, State.VAULT, State.LEDGE]:

@@ -923,6 +923,9 @@ msgstr "Schiva / corri (pad)"
 msgid "UI.CONTROLS.WALK_TOGGLE"
 msgstr "Cammina"
 
+msgid "UI.CONTROLS.CROUCH"
+msgstr "Accovacciati (on/off)"
+
 msgid "UI.CONTROLS.ATTACK_LIGHT"
 msgstr "Colpo leggero"
 

@@ -22,6 +22,8 @@
 - `riva_scivolo.glb`: scala sull'acqua, scivolo, spalle e parapetti, da `riva.py`, che stampa anche le distanze di `far_from`.
 - `ardesia_lontana_*`: le ardesie viste da lontano, cotte da `tetto_lontano.py`; si rifanno se cambia `ardesia`.
 - `*.tres`: i materiali. Le superfici del modello portano il loro nome; il colore dei vertici tinge ogni pietra e ogni asse.
+- **Superfici nuove (1/1/2027):** 29 materiali con licheni, muschio, vernice che cade, marea e denti di cane decisi dal posto: [indice con immagini e MB](superfici/README.md).
+  Si rifanno con gli script in `tools/blender/narrows_porto/superfici/`; un materiale nuovo che riusa le stesse immagini è una voce in `materiali.py`.
 - `*_colore`, `*_normali`, `*_orm`: fatte con `tools/blender/narrows_porto/materiali_veri.py`, compresse BC7 con mipmap.
 
 | Materiale | Ripetizione | Scansioni di partenza (Poly Haven, CC0) | Memoria video |
