@@ -136,7 +136,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** uno script segna le immagini e Godot le rilegge in BC7, un formato che la scheda legge direttamente.
 - **Come si usa:** `tools/godot/memory_lens/import_compresso.bat` (o `.sh`); controllo con `verify_vram.tscn -- <terra>`.
 - **Misurato:** cloud, Cedar Deep: da 2754 a 1227 MB di texture; differenza media nei primi piani 0,8-1,2 su 255.
-- **Limiti:** la prima volta dura ore. Va fatta anche prima di esportare il gioco. Il limite è 4,5 GB di picco per terra (REGOLE §3.12).
+- **Limiti:** la prima volta dura ore. Va fatta anche prima di esportare il gioco. Non c'è un limite fisso di memoria video: si registra il picco (REGOLE §3.12).
 
 ### Modello leggero ricavato da quello ricco
 - **Che cosa fa:** Il modello leggero si ricava da quello ricco, così pietre e foglie restano allo stesso posto.
@@ -343,7 +343,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### FSR 2 al 67% e scheda Prestazioni
 - **Che cosa fa:** Disegna il 3D più piccolo e lo ricostruisce alla grandezza dello schermo; chi gioca sceglie quanto dal menu Prestazioni.
-- **Stato:** in gioco. Accesa di partenza al 67% (D-096).
+- **Stato:** in gioco. Accesa di partenza al 67% (D-098).
 - **Dove sta:** `src/core/settings/graphics_settings.gd`, `src/ui/settings/graphics_screen.gd`, `src/ui/menu/options_hub.gd`, prova `tools/godot/harbour_options.tscn`. PR 955.
 - **Costo:** guadagno medio nel porto 5,3 ms in QHD e 3,3 in Full HD, fino a 8,8 e 5,3 sulla rupe al tramonto; circa 42 MB di memoria video in più in QHD (GTX 1660 Super, 29/12/2026, contro la risoluzione piena con il suo antialiasing).
 - **Fonte:** trovata (FSR 2.2 di Godot).
