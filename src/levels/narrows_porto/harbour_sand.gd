@@ -30,8 +30,10 @@ const APART := 0.1
 const TOES_OUT := 0.1
 ## Added to what is left of a print of the left foot: the shader mirrors the boot.
 const LEFT_FOOT := 2.0
-## Higher than this she stands on stone or wood, not on sand (m).
+## Higher than this she may stand on stone or wood: only the ground can tell (m).
 const SAND_TOP := 0.35
+## What the steps are called on sand (data/porto_suoni.json).
+const SOUND := "sand"
 ## What the water takes of a print in a second.
 const WASHED := 3.0
 ## Metres round a print beyond which the shader does not see it.
@@ -40,6 +42,8 @@ const PRINT_REACH := 0.28
 var material := ShaderMaterial.new()
 var sea: HarbourSea
 var walker: Player
+## Says what the ground at a point (Vector3) is made of, as the steps hear it.
+var floor_at: Callable
 
 var _prints: PackedVector4Array = []
 var _heights: PackedFloat32Array = []
@@ -69,7 +73,7 @@ func _physics_process(delta: float) -> void:
 	if walker == null or sea == null:
 		return
 	var at := walker.global_position
-	if walker.is_on_floor() and at.y < SAND_TOP:
+	if walker.is_on_floor():
 		var gone := Vector2(at.x - _last.x, at.z - _last.z)
 		if _last == Vector3.INF or gone.length() > STRIDE * 3.0:
 			_last = at
@@ -77,9 +81,18 @@ func _physics_process(delta: float) -> void:
 			var way := gone.normalized()
 			_foot = -_foot
 			var aside := Vector2(-way.y, way.x) * APART * _foot
-			tread(Vector3(at.x + aside.x, at.y, at.z + aside.y), way, _foot > 0.0)
+			var foot := Vector3(at.x + aside.x, at.y, at.z + aside.y)
+			if is_sand(foot):
+				tread(foot, way, _foot > 0.0)
 			_last = at
 	_wash(delta)
+
+
+## True where a boot at `at` leaves its print: low by the sea, or on sand among higher rocks.
+func is_sand(at: Vector3) -> bool:
+	if at.y < SAND_TOP:
+		return true
+	return floor_at.is_valid() and floor_at.call(at) == SOUND
 
 
 ## Leaves the print of a boot at `at`, walking towards `way` (x, z).
