@@ -41,6 +41,8 @@
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/cava_piante.tres" id="39_grass"]
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/pineta_alberi.tres" id="40_pines"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/anelli.glb" id="45_rings"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/ponte.glb" id="46_bridge"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/veleria.glb" id="47_loft"]
 
 [node name="NarrowsZone" instance=ExtResource("1_harbour")]
 script = ExtResource("2_zone")
@@ -288,6 +290,35 @@ script = ExtResource("6_plants")
 library = ExtResource("31_boulders")
 planting = ExtResource("32_boulders")
 until = PackedFloat32Array(14, 40, 700)
+
+[node name="Ponte" type="Node3D" parent="."]
+script = ExtResource("4_corner")
+model = ExtResource("46_bridge")
+replaces = PackedStringArray("asse del ponte", "corda del ponte", "pilone")
+solids = PackedVector4Array(2.72, 23, -50.44, 0.13, 2.72, 23, -53.72, 0.13, -15.25, 23, -50.45, 0.13, -15.25, 23.2, -53.6, 0.13)
+far_from = Dictionary[String, float]({
+"PiloniLevante": 18.0,
+"PiloniPonente": 16.0,
+"PonteFuni": 22.0,
+"PonteTavolato": 21.0,
+"PonteTeste": 24.0
+})
+far_shadows = true
+
+[node name="Veleria" type="Node3D" parent="."]
+script = ExtResource("4_corner")
+model = ExtResource("47_loft")
+replaces = PackedStringArray("Veleria", "Veleria tetto", "porta della veleria", "sportello", "braccio della vela", "vela")
+solids = PackedVector4Array(9.69, 17, -37, 0.15, 5.78, 17, -37, 0.3)
+far_from = Dictionary[String, float]({
+"VeleriaDentro": 21.0,
+"VeleriaFronte": 22.0,
+"VeleriaRetro": 22.0,
+"VeleriaTestate": 22.0,
+"VeleriaTetto": 22.0,
+"VeleriaVela": 19.0
+})
+far_shadows = true
 
 [node name="Orti" type="Node3D" parent="."]
 script = ExtResource("4_corner")

@@ -15,6 +15,8 @@
   `orti_plants.tres` e `orti_erba.tres` e stampa le distanze di `far_from`. Si rilancia se cambia `zone_grigio.json`, `riva_porto.glb` o `ortaggi.glb`.
 - `corderia.glb`, `corderia_terra.glb`, `vedetta.glb`, `vedetta_terra.glb`: da `zone/corderia.py` e `zone/vedetta.py`, stessi argomenti degli orti; scrivono anche
   `corderia_erba.tres` e `vedetta_erba.tres` e stampano `far_from`. Si rilanciano se cambia `zone_grigio.json` o `riva_porto.glb`.
+- `ponte.glb`, `veleria.glb`: da `python3 zone/ponte.py USCITA.glb` e `python3 zone/veleria.py USCITA.glb`, che stampano `far_from`. I materiali si
+  cambiano nella prima riga di costanti di ogni script.
 - `gru_ruota.glb`, `torre_luce.glb`: da `gru_ruota.py` e `torre.py`, con dentro anche le versioni lontane (`Lontano_*`). I pezzi
   della gru nascono attorno al loro perno; se cambia un perno, `gru_ruota.py --perni` dà i numeri per il nodo `Gru`.
 - `riva_scivolo.glb`: scala sull'acqua, scivolo, spalle e parapetti, da `riva.py`, che stampa anche le distanze di `far_from`.

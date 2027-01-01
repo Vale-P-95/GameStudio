@@ -260,6 +260,21 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Immagine:** [spiaggia, bocca e cantina](../../production/qa/evidence/narrows-porto/massi-cantina-2026-12-30.jpg)
 - **Errori da non rifare:** E-290.
 
+### Ponte di corda e veleria: ciò che si vede porta davvero il peso
+- **Che cosa fa:** Il ponte fra la locanda e il promontorio, con piloni e ancoraggi, e la veleria vista da fuori, con sportelli alzati, pennone e vela stesa.
+- **Stato:** nel porto di prova dal 1/1/2027, solo nella scena con le zone nuove (nodi `Ponte`, `Veleria`), in attesa del parere di Valerio. I materiali sono quelli già nel porto: i definitivi arrivano dalla sessione dei materiali nuovi.
+- **Dove sta:** [ponte.py](../../tools/blender/narrows_porto/zone/ponte.py), [veleria.py](../../tools/blender/narrows_porto/zone/veleria.py); prova [test_bridge_and_sail_loft.gd](../../tests/integration/levels/test_bridge_and_sail_loft.gd).
+- **Cambiare materiale:** i nomi stanno in una riga sola in cima a ogni script (`PIETRA, LASTRE, ASSI, TRAVI`; `MURO, ASSI, TRAVI, TETTO, TELA`). Le UV sono in metri veri: un materiale nuovo ha bisogno solo del suo lato in `pv.LATI`.
+- **Ponte, come regge:** quattro funi passano sotto le assi e si avvolgono su una soglia di quercia per parte; i corrimano attraversano i piloni in un occhio di ferro e finiscono su una bitta piantata nella terra. Le assi sono cucite alle funi con una cima sola, le pendine legano corrimano e tavolato. Sotto i piloni di levante la rupe rientra fino a 60 cm: un muro di sostegno entra nella roccia e li porta.
+- **Ponte, misure:** il grigio scende a gradini di mezzo metro, le assi seguono la curva che passa per il mezzo di ogni gradino (scarto massimo circa 4 cm). A ponente le assi cominciano dove finisce il prato (x = -11,94): prima sarebbero sotto terra. I piloni si allargano in basso solo verso fuori: il passaggio resta di 1,80 m.
+- **Veleria:** il grigio è pieno, quindi gli sportelli alzati darebbero su un muro invisibile: stecche di quercia fitte, come nelle finestre senza vetro, dicono che da lì non si entra, e dietro si vedono banco, rotoli di tela e cime. Gli sportelli si alzano oltre l'orizzonte, sopra la testa di Wren.
+- **Vela:** il pennone del grigio passa sopra il parapetto di ponente. L'orlo sfiora terra e, prima del parapetto, sale e lo scavalca; una cima adugliata occupa l'angolo dove la collisione della vela arriva ancora a terra.
+- **Differenze dalla tavola:** niente scala di pietra a levante (lì c'è la scala alta), zoccolo di 62 cm invece di oltre un metro, piloni larghi 1 m alla base invece di circa 1,5. Vale il percorso giocabile.
+- **Costo:** COSTO
+- **Fonte:** nostra; tavole 4 e 2-3 del porto. Nessun credito. Foto vere (D-106) non ancora raccolte: Wikimedia Commons ha rifiutato tutte le richieste del 1/1/2027 (errore 429).
+- **Immagine:** [tavola, grigio e modello](../../production/qa/evidence/narrows-porto/ponte-veleria-2027-01-01.jpg)
+- **Errori da non rifare:** nessuno finora.
+
 ### Massi in fondo alla spiaggia: rocce della riva adattate all'impronta del grigio
 - **Che cosa fa:** I 16 massi grigi che chiudono la spiaggia sono 43 rocce finite, con gli stessi ingombri e gli stessi passaggi.
 - **Stato:** nel porto di prova dal 30/12, solo nella scena con le zone nuove (nodo `HarbourShore/BeachEnd`), da far vedere a Valerio.
