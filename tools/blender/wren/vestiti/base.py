@@ -35,6 +35,13 @@ def torna(M,y,soglia=.30):
     """dalla posa al riposo; dove i pesi schiacciano la stoffa (inguine, ascella) l'inversa esplode e si limita"""
     U,S,Vt=np.linalg.svd(M);return np.einsum('vji,vj->vi',Vt,np.einsum('vji,vj->vi',U,y)*S/np.maximum(S,soglia)**2)
 
+def orlo_di(f):
+    """i punti di bordo: oltre il bordo di un capo la sua normale non dice piu' se si e' dentro o fuori"""
+    e,ie=lati(f);return np.unique(e[np.bincount(ie.ravel())==1])
+def sotto_giacca():
+    """i punti su cui poggia la giacca e il loro verso: il farsetto intero, colletto compreso. Le maniche della camicia sotto non si vedono: la' conta il braccio"""
+    z=np.load('ve/farsetto_riposo.npz');y=z['x'];n=norm(y,z['f']);return y,n*np.sign((n*n_[ancora(y,n)]).sum())
+LG=lambda z:np.interp(z,[1.10,1.20,1.30,1.40,1.47,1.52,1.58],[.112,.104,.090,.073,.063,.060,.064])   # mezza apertura davanti
 def sotto_farsetto():
     """i punti su cui poggia il farsetto e il loro verso: la camicia fino alla vita, poi direttamente i calzoni (li' la camicia si spegne). Alla spalla arriva all'attaccatura della manica, sotto l'ascella no"""
     q=np.load('ve/camicia_riposo.npz');y=q['x'];n=norm(y,q['f']);w=(sp.csr_matrix((q['P'],q['Pi'],q['Pp']))@q['W0'])[:,col('DEF-upper_arm','DEF-forearm','DEF-elbow','DEF-deltoid')].sum(1);ok=(w<np.interp(y[:,2],[1.27,1.35],[.20,.97]))&(y[:,2]>1.01);z=np.load('ve/calzoni_riposo.npz');c=z['x'];m=norm(c,z['f']);k=(c[:,2]<1.03)&(c[:,2]>.80)

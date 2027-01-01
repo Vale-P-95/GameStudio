@@ -1,9 +1,9 @@
 """Capo finito per il gioco: bordi con spessore, risvolti, lacci, UV in pezze come un cartamodello, texture. 04_cuci.py <capo> -> ve/<capo>_gioco.pkl, texture/<capo>_*.png"""
 from capo import *;import cv2,bpy,pickle,importlib
 from numba import njit
-n_c=sys.argv[1];ca=n_c=='calzoni';fa_=n_c=='farsetto';c=Capo(n_c);z=np.load(f've/{n_c}_forma.npz');Y=z['v'];f0=z['f'];n0=len(Y);X=c.X;f=c.f;R=2048;rng=np.random.default_rng(2)
+n_c=sys.argv[1];ca=n_c=='calzoni';fa_=n_c=='farsetto';gia=n_c=='giacca';FM=.100 if gia else .082;c=Capo(n_c);z=np.load(f've/{n_c}_forma.npz');Y=z['v'];f0=z['f'];n0=len(Y);X=c.X;f=c.f;R=2048;rng=np.random.default_rng(2)
 AV=u(G['polso']-G['gomito']);ab=lambda p:np.c_[np.abs(p[:,0]),p[:,1:]]
-SP=.0026 if ca else .0060 if fa_ else .0016
+SP=.0026 if ca else .0060 if fa_ else .0030 if gia else .0016;MAT=5 if ca else 3 if fa_ else 0 if gia else 4   # strato del materiale: lana, panno, cuoio, lino
 def nor(x):return norm(x,f)*SgN
 SgN=1. if (norm(X,f)*n_[ancora(X,norm(X,f))]).sum()>0 else -1.
 # --- pezze: fronte e retro, cuciture ai fianchi e sotto le maniche
@@ -45,7 +45,7 @@ LA=1.36 if ca else 1.17;M_=.012;xx=yy=M_;rig=0;pos={}
 for (w,h),k in sorted(box,key=lambda b:-b[0][1]):
     if xx+w>LA:xx=M_;yy+=rig+M_;rig=0
     pos[k]=(xx,yy);co[isl==k]+=[xx,yy];xx+=w+M_;rig=max(rig,h)
-fondo=yy+rig+M_;LATO=max(LA,fondo+.10);print('pezze',len(box),'lato foglio m',round(LATO,2),'mm per pixel',round(LATO/R*1e3,2),[b[0].round(2).tolist() for b in box])
+fondo=yy+rig+M_;LATO=max(LA,fondo+(.20 if gia else .10));print('pezze',len(box),'lato foglio m',round(LATO,2),'mm per pixel',round(LATO/R*1e3,2),[b[0].round(2).tolist() for b in box])
 # --- parti aggiunte, tutte calcolate dalla stoffa: la stessa regola vale a riposo e in ogni forma
 be=e[np.array([len(a)==1 for a in fa])];vic={}
 for a,b in be:vic.setdefault(a,[]).append(b);vic.setdefault(b,[]).append(a)
@@ -67,26 +67,30 @@ for l in giri:
     verso=1.;xi=X[:n0];w=np.cross(tg,nor(X)[l]);int_=(dent@xi)[l]-xi[l]
     if (w*int_).sum()>0:verso=-1.
     a=np.arange(m);b=np.roll(a,-1);q=np.concatenate([np.c_[a+m*j,b+m*j,b+m*(j+1),a+m*(j+1)] for j in range(3)]);s=np.r_[0,np.cumsum(np.linalg.norm(Y[l]-Y[np.roll(l,-1)],axis=1))]
-    AG.append(dict(f=q,l=l,verso=verso,lembo=np.where((np.abs(Y[l,0])<.012)&(Y[l,2]>1.3)&(Y[l,2]<1.42)&(Y[l,1]<.03),.003,np.where((Y[l,2]>1.42)&(Y[l,1]<.02),.0025,.012 if fa_ else .011)),s=s,righe=[0,.002,.004,.015],tipo='bordo',osso=np.tile(l,4),strato=5 if ca else 3 if fa_ else 4))
+    AG.append(dict(f=q,l=l,verso=verso,lembo=np.where((np.abs(Y[l,0])<.012)&(Y[l,2]>1.3)&(Y[l,2]<1.42)&(Y[l,1]<.03),.003,np.where((Y[l,2]>1.42)&(Y[l,1]<.02),.0025,.012 if fa_ else .011)),s=s,righe=[0,.002,.004,.015],tipo='bordo',osso=np.tile(l,4),strato=4 if gia and abs(Y[l,0].mean())>.2 else MAT))
 def fn_bordo(a,x,nn):
     l,ve=a['l'],a['verso'];p,q=x[l],nn[l];t=x[np.roll(l,-1)]-x[np.roll(l,1)];w=np.cross(t,q);w/=np.maximum(np.linalg.norm(w,axis=1)[:,None],1e-9);w=w*ve
     for _ in range(3):w=.5*w+.25*(np.roll(w,1,0)+np.roll(w,-1,0))
     w/=np.maximum(np.linalg.norm(w,axis=1)[:,None],1e-9)
     r=[(p,q+w*.25),(p+w*SP*.45-q*SP*.5,w),(p-q*SP,-q*.7+w*.5),(p-q*SP-w*a['lembo'][:,None],-q)];return np.concatenate([i for i,_ in r]),np.concatenate([i for _,i in r])
+if gia:   # fodera di lino: una seconda pelle interna solo dove la giacca aperta la lascia vedere
+    bl=np.concatenate([l for l in giri if abs(Y[l,0].mean())<.2]);df=cKDTree(Y[bl]).query(Y)[0];qf=(df[f0].min(1)<.045)&~mf;ug,ig=np.unique(cu[qf],return_inverse=True);ig=ig.reshape(-1,4);uf=UVm[ug]*.30;xf=0.
+    for k in np.unique(isl[ug]):m=isl[ug]==k;uf[m]-=uf[m].min(0);uf[m]+=[xf,0];xf=uf[m,0].max()+.006
+    AG.append(dict(tipo='fodera',f=ig,l=vu[ug],uv=uf,um=UVm[ug],osso=vu[ug],strato=4))
 def fn_lega(a,x,nn):
     N_=a['P']@nn;N_/=np.linalg.norm(N_,axis=1)[:,None];return a['P']@x+a['h'][:,None]*N_+a['o'],None
 if not(ca or fa_):
     for l in giri:
         if abs(Y[l,0].mean())<.2:continue
         sg=np.sign(Y[l,0].mean());ax=AV*[sg,1,1];p=Y[l];cc=p.mean(0);e1=u(np.cross(ax,[0,1,0]));e2=np.cross(ax,e1);th=np.arctan2((p-cc)@e2,(p-cc)@e1);r=np.linalg.norm((p-cc)-((p-cc)@ax)[:,None]*ax,axis=1);o_=np.argsort(th);m=52;t=np.linspace(-np.pi,np.pi,m,endpoint=False);rr=np.interp(t,th[o_],r[o_],period=2*np.pi)
-        pr=np.array([(.006,-.0008),(-.0005,-.0004),(-.0026,.0016),(-.0022,.0045),(.003,.0064),(.012,.0070),(.0195,.0066),(.0215,.0050),(.0235,.0062),(.032,.0070),(.041,.0064),(.0445,.0046),(.0440,.0022),(.040,.0008)]);S_,H=pr[:,0],pr[:,1];k=len(pr);ond=np.stack([np.interp(t,np.linspace(-np.pi,np.pi,15),np.r_[q:=rng.normal(size=14),q[:1]]) for _ in range(k)]);ond=cv2.GaussianBlur(np.tile(ond,(1,3)),(0,0),1.2)[:,m:2*m]
+        pr=np.array([(.006,-.0008),(-.0005,-.0004),(-.0026,.0016),(-.0022,.0045),(.003,.0064),(.012,.0070),(.0195,.0066),(.0215,.0050),(.0235,.0062),(.032,.0070),(.041,.0064),(.0445,.0046),(.0440,.0022),(.040,.0008)])*([.95,1.10] if gia else 1);S_,H=pr[:,0]-(.010 if gia else 0),pr[:,1];k=len(pr);ond=np.stack([np.interp(t,np.linspace(-np.pi,np.pi,15),np.r_[q:=rng.normal(size=14),q[:1]]) for _ in range(k)]);ond=cv2.GaussianBlur(np.tile(ond,(1,3)),(0,0),1.2)[:,m:2*m]
         sc=np.maximum(S_,.004);P0=(cc+np.cos(t)[None,:,None]*rr[None,:,None]*e1+np.sin(t)[None,:,None]*rr[None,:,None]*e2-sc[:,None,None]*ax).reshape(-1,3);h=(H[:,None]+.0016*(H[:,None]>.003)+ond*.0011*(H[:,None]>.003)).ravel();of=(-(S_-sc)[:,None]-.0018*np.roll(ond,3,1)*(H[:,None]>.003)).reshape(-1,1)*ax
         a=np.arange(m);b=np.roll(a,-1);q=np.concatenate([np.c_[a+m*j,b+m*j,b+m*(j+1),a+m*(j+1)] for j in range(k-1)]);s=np.r_[t+np.pi,2*np.pi]*rr.mean()
         PL=lega(P0,90,.017);AG.append(dict(f=q,P=PL,h=h,o=of,s=s,righe=np.r_[0,np.cumsum(np.hypot(np.diff(S_),np.diff(H)))],tipo='risvolto',osso=cKDTree(X[:n0]).query(P0)[1],strato=4,m=m))
-else:
-    def cordone(pt,r=.0017,lati_=6):
+if ca or fa_ or gia:
+    def cordone(pt,r=.0017,lati_=6,dietro=False):
         """pt: x, z, altezza sulla stoffa davanti"""
-        pt=np.array(pt,float);s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(pt*[1,1,1],axis=0),axis=1))];k=max(4,int(s[-1]/.004));t=np.linspace(0,s[-1],k);from_=__import__('scipy.interpolate',fromlist=['x']).PchipInterpolator(s,pt);q=from_(t);dav=np.where(nor(X)[:,1]<-.2)[0];RF=c.P@Y if fa_ else X;i=dav[cKDTree(RF[dav][:,[0,2]]).query(q[:,:2])[1]];P0=X[i].copy();P0[:,0]+=q[:,0]-RF[i,0];P0[:,2]+=q[:,1]-RF[i,2]
+        pt=np.array(pt,float);s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(pt*[1,1,1],axis=0),axis=1))];k=max(4,int(s[-1]/.004));t=np.linspace(0,s[-1],k);from_=__import__('scipy.interpolate',fromlist=['x']).PchipInterpolator(s,pt);q=from_(t);dav=np.where(nor(X)[:,1]>.2 if dietro else nor(X)[:,1]<-.2)[0];RF=c.P@Y if fa_ or gia else X;i=dav[cKDTree(RF[dav][:,[0,2]]).query(q[:,:2])[1]];P0=X[i].copy();P0[:,0]+=q[:,0]-RF[i,0];P0[:,2]+=q[:,1]-RF[i,2]
         AG.append(dict(tipo='cordone',P=lega(P0,24,.008),h=q[:,2],o=np.zeros((k,3)),r=r,n=lati_,s=t,strato=6,osso=np.repeat(cKDTree(X[:n0]).query(P0)[1],lati_),f=np.concatenate([np.c_[np.arange(lati_)+lati_*j,np.roll(np.arange(lati_),-1)+lati_*j,np.roll(np.arange(lati_),-1)+lati_*(j+1),np.arange(lati_)+lati_*(j+1)] for j in range(k-1)]),fine=(P0,)))
         P1=(AG[-1]['P']@X);AG[-1]['o']=np.c_[P0[:,0]-P1[:,0],np.zeros(k),P0[:,2]-P1[:,2]]
     LX=lambda z:.092+.026*np.clip((1.32-z)/.40,0,1)   # riga dei lacci del farsetto, sul fianco sinistro di Wren
@@ -95,8 +99,11 @@ else:
         for j in range(12):
             a,b=zl[j]-.004,zl[j+1]+.004;xa,xb=LX(a),LX(b)
             for sg in((1,-1) if j%2==0 else (1,-1)):cordone([(xa-.0105*sg,a,-.0015),(xa-.0088*sg,a-.0026,.0032),((xa+xb)/2,(a+b)/2,.0034+.0026*(sg>0)),(xb+.0088*sg,b+.0026,.0032),(xb+.0105*sg,b,-.0015)],.0015)
-    zt=Y[(np.abs(Y[:,0])<.02)&(Y[:,1]<0),2].max();zb=zt-.017
-    for j in range(0 if fa_ else 5):   # lacci incrociati
+    PUNTI=np.linspace(1.584,1.128,21)
+    for zz in PUNTI if gia else ():   # punti grossi di laccio a cavallo della cucitura in mezzo alla schiena
+        d_=rng.uniform(-.0012,.0012);cordone([(-.0118,zz-d_,-.0022),(-.0100,zz-d_,.0020),(0,zz,.0046),(.0100,zz+d_,.0020),(.0118,zz+d_,-.0022)],.0022,5,True)
+    zt=0 if gia else Y[(np.abs(Y[:,0])<.02)&(Y[:,1]<0),2].max();zb=zt-.017
+    for j in range(0 if fa_ or gia else 5):   # lacci incrociati
         a,b=zt-.045-.021*j,zt-.045-.021*(j+1)
         for sg in(1,-1):cordone([(-.0085*sg,a,-.001),(-.006*sg,a-.002,.0026),(0,(a+b)/2,.0026+.0022*(sg>0)),(.006*sg,b+.002,.0026),(.0085*sg,b,-.001)],.0013)
     for sg in(1,-1) if ca else ():
@@ -108,13 +115,13 @@ def fn_cord(a,x,nn):
     p,_=fn_lega(a,x,nn);N_=a['P']@nn;t=np.gradient(p,axis=0);t/=np.maximum(np.linalg.norm(t,axis=1)[:,None],1e-9);b=np.cross(t,N_);b/=np.maximum(np.linalg.norm(b,axis=1)[:,None],1e-9);q=np.cross(b,t);w=np.linspace(0,2*np.pi,a['n'],endpoint=False);d=(np.cos(w)[None,:,None]*b[:,None]+np.sin(w)[None,:,None]*q[:,None]);rr=np.full(len(p),a['r']);return (p[:,None]+d*rr[:,None,None]).reshape(-1,3),d.reshape(-1,3)
 RIENTRA=np.zeros(len(X))
 if not(ca or fa_):   # sotto il risvolto la manica si ritira, cosi' le sue pieghe non lo attraversano
-    s_=.082-(ab(c.P@Y)-G['gomito'])@AV;RIENTRA=.0022*(1-ls((s_-.032)/.012))*ls((c.W[:,col('DEF-forearm','DEF-elbow')].sum(1)-.3)/.3)
+    s_=FM-(ab(c.P@Y)-G['gomito'])@AV;RIENTRA=.0022*(1-ls((s_-.032)/.012))*ls((c.W[:,col('DEF-forearm','DEF-elbow')].sum(1)-.3)/.3)
 if ca:   # sotto la camicia i calzoni stanno 10 mm piu' dentro (la pelle li' e' tolta): piegando l'anca non la bucano. Non davanti, dove poggiano i lacci
     RIENTRA=.010*ls((X[:,2]-.855)/.07)*(1-ls((X[:,2]-.985)/.025))*(1-(X[:,1]<0)*(1-ls((np.abs(X[:,0])-.045)/.03)))
 LIS=np.zeros_like(X)
 if not ca:   # il bordo di colletto e scollo e' una linea pulita: si toglie lo zigzag dei quadrati
     for l in giri:
-        if Y[l,2].mean()>(1.2 if fa_ else 1.4):
+        if Y[l,2].mean()>(1.2 if fa_ or gia else 1.4):
             q=X[l].copy()
             for _ in range(20 if fa_ and Y[l,2].mean()<1.45 else 6):q=.5*q+.25*(np.roll(q,1,0)+np.roll(q,-1,0))
             LIS[l]=np.clip(q-X[l],-(.014 if fa_ else .006),.014 if fa_ else .006)
@@ -127,20 +134,24 @@ def calcola(x):
     for a in AG:
         if a['tipo']=='bordo':p,q=fn_bordo(a,x,nn)
         elif a['tipo']=='cordone':p,q=fn_cord(a,x,nn)
+        elif a['tipo']=='fodera':p,q=x[a['l']]-nn[a['l']]*SP*.75,-nn[a['l']]
         else:
             p,_=fn_lega(a,x,nn);q=norm(p,a['f'])*a.setdefault('sg',np.sign((norm(p,a['f'])[a['m']*5:a['m']*6]*(a['P']@nn)[a['m']*5:a['m']*6]).sum()))
         P_.append(p);N_.append(q)
     p,q=np.concatenate(P_),np.concatenate(N_);return p,q/np.maximum(np.linalg.norm(q,axis=1)[:,None],1e-9)
-p0,q0=calcola(X);base=nu;FQ=[cu];UVA=[co];UVM=[UVm];OS=[vu];ST=[np.full(nu,5 if ca else 3 if fa_ else 4)];xb=M_;yb=fondo+.004;off=nu;CU=[];hb=0
+p0,q0=calcola(X);base=nu;FQ=[cu];UVA=[co];UVM=[UVm];OS=[vu];ST=[np.full(nu,MAT)];xb=M_;yb=fondo+.004;off=nu;CU=[];hb=0
 # strisce: bordi, risvolti, cordini. Le strisce chiuse finiscono sul primo punto: la ripetizione della trama e' coperta da un punto doppio
 pd,add=[np.arange(nu)],[]
 for a in AG:
     q=a['f'];nv=len(a['osso'])
     if a['tipo']=='cordone':k,l_=len(a['s']),a['n'];s=np.repeat(a['s'],l_);rg=np.tile(np.arange(l_)*.0018,k);ori=np.arange(nv)
+    elif a['tipo']=='fodera':s,rg=a['uv'].T;q=q.copy();ori=np.arange(nv)
     else:
         m=len(a['osso'])//len(a['righe']);k=len(a['righe']);ori=np.concatenate([np.r_[np.arange(m),0]+m*j for j in range(k)]);s=np.tile(a['s'],k);rg=np.repeat(a['righe'],m+1);A_=np.arange(m);q=np.concatenate([np.c_[A_+(m+1)*j,A_+1+(m+1)*j,A_+1+(m+1)*(j+1),A_+(m+1)*(j+1)] for j in range(k-1)])
         if a['tipo']=='bordo' :pass
     w,h=s.max(),rg.max()
+    if a['tipo']=='fodera':   # sta nello spazio libero accanto alla prima fila di pezze
+        xr=max(co[isl==k_,0].max() for k_,p_ in pos.items() if p_[1]==M_)+M_;assert xr+w<LATO,(xr,w);UVA.append(a['uv']+[xr,M_]);UVM.append(a['um']);pd.append(ori+base);base+=nv;OS.append(a['osso']);ST.append(np.full(nv,a['strato']));FQ.append(q+off);off+=nv;continue
     t=np.c_[s,rg];
     if w>LATO-2*M_:t[:,0]*=(LATO-2*M_)/w;w=LATO-2*M_
     if xb+w>LATO-M_:xb=M_;yb+=hb+.004;hb=0
@@ -158,11 +169,19 @@ def tang(x,nn):
     for i in range(3):np.add.at(T,TR[:,i],tu*A_);np.add.at(Bv,TR[:,i],tv*A_)
     T-=nn*(T*nn).sum(1)[:,None];T/=np.maximum(np.linalg.norm(T,axis=1)[:,None],1e-12);return T,np.where((np.cross(nn,T)*Bv).sum(1)>=0,1.,-1.)
 T,wt=tang(x,nn);FO={}
+morb=np.concatenate([np.zeros(nu,bool)]+[np.full(len(a['osso']),a['tipo']=='risvolto') for a in AG])[pd]
+def normali_vere(k):
+    """la normale a riposo che, girata dalle ossa nella posa della forma, da' quella vera: dove i pesi schiacciano la stoffa (spalla a braccio alzato) girare quella a riposo la fa guardare dalla parte sbagliata, e il cuoio liscio si macchia di scuro"""
+    global LIS
+    p=pose.di_forma(k);A=ossa(p,p);tieni,LIS=LIS,LIS*0;_,q=calcola(c.posa(p,p));LIS=tieni;M=np.einsum('vb,bij->vij',c.W0[OS],A)[:,:,:3];q=torna(M,q[pd],.12);return q/np.maximum(np.linalg.norm(q,axis=1)[:,None],1e-9)
 for k,d in c.D.items():
+    nv_=normali_vere(k) if gia and k.startswith(('spalla','gomito')) else None
     for L_,l in(('L',c.lato),('R',1-c.lato)):
         dd=d*l[:,None]
         if np.abs(dd).max()<5e-4:continue
-        p,q=calcola(X+dd);FO[f'{k}_{L_}']=((p[pd]-x).astype('f'),(q[pd]-nn).astype('f'))
+        p,q=calcola(X+dd);q=q[pd]
+        if nv_ is not None:q=np.where(morb[:,None],q,nn+(nv_-nn)*l[OS][:,None])
+        FO[f'{k}_{L_}']=((p[pd]-x).astype('f'),(q-nn).astype('f'))
 W_=c.W0[OS]
 # --- texture
 @njit
@@ -179,7 +198,7 @@ def stendi(uv,val,R,out,pieno):
                     pieno[y,x]=1
 def riempi(o,p):
     _,l=cv2.distanceTransformWithLabels(1-p,cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL);y,xq=np.where(p>0);m=np.zeros(l.max()+1,int);m[l[y,xq]]=np.arange(len(y));i=m[l];return o[y[i],xq[i]]
-k=len(x);gr=np.zeros((R,R,16),'f');pi=np.zeros((R,R),'u1');fod=np.zeros(k);fod[nu:]=1;fod[nu:]+=np.concatenate([np.zeros(len(a['osso'])) if a['tipo']=='cordone' else np.repeat(np.arange(len(a['righe']))<3 if a['tipo']=='risvolto' else np.arange(len(a['righe']))>1,len(a['osso'])//len(a['righe'])+1).astype(float) for a in AG]);Yv=np.r_[Y[vu],x[nu:]];stendi(UVA[TR],np.c_[Yv,nn,T,wt,ST/8.,fod,x,np.ones(k)][TR],R,gr,pi)
+k=len(x);gr=np.zeros((R,R,16),'f');pi=np.zeros((R,R),'u1');fod=np.zeros(k);fod[nu:]=1;fod[nu:]+=np.concatenate([np.zeros(len(a['osso'])) if a['tipo'] in('cordone','fodera') else (.35 if gia and a['tipo']=='bordo' else 1)* np.repeat(np.arange(len(a['righe']))<3 if a['tipo']=='risvolto' else np.arange(len(a['righe']))>1,len(a['osso'])//len(a['righe'])+1).astype(float) for a in AG]);Yv=np.r_[Y[vu],x[nu:]];stendi(UVA[TR],np.c_[Yv,nn,T,wt,ST/8.,fod,x,np.ones(k)][TR],R,gr,pi)
 # normale fine della stoffa: la maglia suddivisa porta le pieghe che quella di gioco non ha
 cc_=co[cu]/LATO;mv=.5*(cc_+np.roll(cc_,-1,1));me_=cc_.mean(1);fu=np.stack([cc_,mv,np.repeat(me_[:,None],4,1),np.roll(mv,1,1)],2).reshape(-1,4,2);NF=nor(X);con=X.copy();Lf=sp.identity(len(X))-.6*lap(f,len(X));av=[]
 for g_ in(3,10,30):
@@ -190,7 +209,7 @@ fine=np.zeros((R,R,6),'f');pf=np.zeros((R,R),'u1');val=np.c_[NF,np.stack(av,1)];
 pf&=(gr[:,:,11]<.01).astype('u1');P3,N3,T3,w3=gr[:,:,:3],gr[:,:,3:6],gr[:,:,6:9],gr[:,:,9:10];un_=lambda a:a/np.maximum(np.linalg.norm(a,axis=2)[:,:,None],1e-6);N3,T3=un_(N3),un_(T3);B3=np.cross(N3,T3)*np.sign(w3);Nf=np.where((pf>0)[:,:,None],un_(fine[:,:,:3]),N3)
 nx,ny=(Nf*T3).sum(2),(Nf*B3).sum(2)
 # altezza di cuciture, orli e punti, in metri
-mm=.001;q=P3.reshape(-1,3);H=np.zeros(R*R,'f');filo=np.zeros(R*R,'f');usu=np.zeros(R*R,'f');sul=(gr[:,:,11].ravel()<.01)&(pi.ravel()>0)
+mm=.001;lino_=(np.abs(gr[:,:,10]-.5)<.01)&gia;q=P3.reshape(-1,3);H=np.zeros(R*R,'f');filo=np.zeros(R*R,'f');usu=np.zeros(R*R,'f');sul=(gr[:,:,11].ravel()<.01)&(pi.ravel()>0)
 def cucitura(d,lungo,dove,prof=.8,ribatti=5*mm,punto=3.4*mm,due=False):
     """solco, lembo ripiegato da un lato e punti a vista"""
     global H,filo;d=np.where(dove,d,1.);H-=prof*mm*np.exp(-(d/(.9*mm))**2);H+=.55*mm*prof*ls((d+.5*mm)/(1.2*mm))*(1-ls((d-ribatti-2*mm)/(1.5*mm)))
@@ -226,6 +245,19 @@ elif fa_:
     for zz in np.r_[np.linspace(1.315,.900,13)[:-1]-.004,np.linspace(1.315,.900,13)[1:]+.004]:
         for sg in(1,-1):d=np.where(fl,np.hypot(px-LXv-sg*.0105,pz-zz),1);H+=.6*mm*np.exp(-((d-2.6*mm)/(.9*mm))**2);H-=1.2*mm*np.exp(-(d/(1.5*mm))**2);usu-=.9*np.exp(-(d/(1.4*mm))**2)
     usu+=.35*np.exp(-((pz-1.40)/.05)**2)*ls((np.abs(px)-.09)/.05);spo=.30*(1-ls((pz-.866)/.05))+.16*np.exp(-((colb+.04-pz)/.014)**2)*(np.abs(px)<.12);BASE=np.array([82,75,59.]);FILO=np.array([120,110,84.])
+elif gia:
+    gm=giro(q);fi=fianco(q);ma=gm>0;bm=basso(q);ls_=lsott(q);ct=1.562+.36*(py-.03);col_=sul&(np.abs(px)<.17)&(pz>1.44);an_=np.arctan2(px,-(py-.03))*.09
+    bd_=np.concatenate([np.stack([Y[l]*(1-t)+np.roll(Y[l],-1,0)*t for t in np.linspace(0,1,12,endpoint=False)],1).reshape(-1,3) for l in giri if abs(Y[l,0].mean())<.2]);ss_=np.r_[0,np.cumsum(np.linalg.norm(np.diff(bd_,axis=0),axis=1))];db=np.full(R*R,1.);sb=np.zeros(R*R);iq=np.where(sul&(gm<.02))[0];d_,i_=cKDTree(bd_).query(q[iq],workers=4,distance_upper_bound=.05);ok=np.isfinite(d_);db[iq[ok]]=d_[ok];sb[iq[ok]]=ss_[i_[ok]]
+    cucitura(gm,np.where(pz>1.33,py,pz),sul&(np.abs(px)>.12)&(np.abs(gm)<.03)&(pz>1.30),1.2,5*mm)
+    cucitura(fi,pz,sul&~ma&(np.abs(px)>.1)&(pz<1.26),.9,5*mm)
+    cucitura(ls_,ab(q)@A1,sul&ma&(bm>0),.7,4*mm);cucitura(ls_-.016,ab(q)@A1,sul&ma&(bm<0),1.0,4.5*mm)   # manica in due pezzi, come nei cartamodelli veri
+    spr=np.where(fi>0,pz-1.452-.10*np.maximum(np.abs(px)-.10,0),pz-(1.508-.62*(np.abs(px)-.065)));cucitura(spr,np.abs(px),sul&~ma&(np.abs(px)>.008)&(pz>1.40)&(pz<ct-.048),1.5,5.5*mm,due=True);H+=np.where(sul&~ma&(pz>1.38)&(pz<ct-.046),1.3*mm*np.exp(-((spr-2.2*mm)/(1.8*mm))**2),0)   # sprone con il cordoncino
+    cucitura(pz-(ct-.045),an_,col_,1.5,4*mm)
+    H+=1.5*mm*(1-ls((db-4.5*mm)/(1.8*mm)));cucitura(db-1.*mm,sb,db<.04,.1,5.5*mm,3.9*mm);cucitura(db-1.*mm,sb,(db<.04)&(pz<1.50),.1,19*mm,3.9*mm)
+    sch=sul&(fi>0)&(np.abs(px)<.03)&~ma;H+=np.where(sch,1.7*mm*(np.exp(-((np.abs(px)-2.3*mm)/(1.6*mm))**2)),0);cucitura(np.abs(px)-1*mm,pz,sch,.5,4.6*mm,3.8*mm);usu-=np.where(sch,.6*np.exp(-(px/(1.1*mm))**2),0)
+    for zz in PUNTI:d=np.where(sch,np.hypot(np.abs(px)-.0114,pz-zz),1);H+=.5*mm*np.exp(-((d-2.6*mm)/(.9*mm))**2)-1.2*mm*np.exp(-(d/(1.4*mm))**2);usu-=.9*np.exp(-(d/(1.3*mm))**2)
+    la=(ab(q)-G['gomito'])@A1;usu+=.55*np.exp(-(np.minimum(db,.05)/(6*mm))**2)+.45*ma*np.exp(-((la-.0)/.06)**2)*ls((-bm)/.03)+.35*np.exp(-((pz-1.47)/.04)**2)*ls((np.abs(px)-.09)/.05)
+    spo=.25*(1-ls((pz-1.112)/.05))+.30*np.exp(-((ct-pz)/.016)**2)*(np.abs(px)<.14)+.45*ls((pz-1.40)/.07)*ls((fi+.075)/.11)*(1-.5*ma)+.30*ma*ls((la+.10)/.10);BASE=np.array([110,74,45.]);FILO=np.array([176,142,104.])
 else:
     gm=giro(q);fi=fianco(q);ma=gm>0;cucitura(gm,np.where(pz>1.33,py,pz),sul&(np.abs(px)>.12)&(np.abs(gm)<.03)&(pz>1.315),.8,4.5*mm);cucitura(fi,pz,sul&~ma&(np.abs(px)>.1)&(pz<1.235),.7,4*mm);cucitura(-fi+.006,np.abs(px),sul&~ma&(np.abs(px)>.05)&(pz>1.38),.8,4.5*mm)
     bm=basso(q);cucitura(lsott(q),ab(q)@A1,sul&ma&(bm>.0),.6,4*mm);ct=1.532+.35*(py-.03)
@@ -243,17 +275,22 @@ elif ca:   # lana: saia in diagonale, peli chiari sparsi, feltro irregolare
     TR_=.34*fibre(50,3)+.24*fibre(70,2.4)+.16*rum(.6)+.16*rum(3.2);PELI=np.clip(fibre(55,2.2,.5)-.75,0,1.4)*(.5+.4*np.clip(rum(28),-1,1.5));HT=(TR_*1.1+PELI*.7)*8e-5;vg=(.3+.7*ls((.74-pz)/.16)*ls((pz-.10)/.1)).reshape(R,R);HT=HT+(3.2e-4*rum(30,15)+4.5e-4*np.abs(rum(24,11)+.4*rum(8)))*vg-1.6e-3*np.clip(-fine[:,:,4]/.0022,0,1)**2*(pf>0)   # lana portata: ammaccature larghe un dito, e il fondo delle pieghe piu' stretto della cresta
 else:    # lino: fili di grossezza diversa nei due versi, qualche nodo
     nodi=np.clip(rum(7,.75)-2.0,0,1.5)+np.clip(rum(.75,7)-2.0,0,1.5);TR_=.30*rum(13,.7)+.27*rum(.7,13)+.15*rum(30,1.1)+.15*rum(1.1,30)+.34*rum(.6);HT=(TR_+nodi*.9)*4.5e-5
+if gia:   # cuoio grasso portato: grana fine, rughe sottili, graffi; il lino resta su fodera e risvolti
+    vene=np.exp(-((rum(7)+.5*rum(2.5))/.055)**2)*np.clip(.3+rum(25),0,1);graffi=np.clip(np.maximum.reduce([fibre(g_,11,.5) for g_ in(15,75,140)])-2.3,0,1.2);TL,HL=TR_,HT;TR_=np.where(lino_,TL,.45*rum(.7)+.35*rum(1.6)+.35*rum(4));HT=np.where(lino_,HL,3.0e-5*rum(.8)+5e-5*rum(1.8)+1.5e-4*rum(9)+2.5e-4*rum(22)-9e-5*vene-5e-5*graffi)
 Hi=riempi((H.reshape(R,R)+HT*TESS)[:,:,None],pi)[:,:,0];gx=cv2.Sobel(Hi,cv2.CV_32F,1,0,ksize=3)/8/m_;gy=cv2.Sobel(Hi,cv2.CV_32F,0,1,ksize=3)/8/m_;bd=cv2.erode(pi,np.ones((3,3),'u1'));gx*=bd;gy*=bd
 def combina(a,b):return a/np.sqrt(np.maximum(1-np.minimum(nx**2+ny**2,.8),.2))+b
 a_,b_=combina(nx,-gx),combina(ny,-gy);l=np.sqrt(a_**2+b_**2+1);NO=np.dstack([a_/l,b_/l])
 lin=lambda v:np.where(v<=.04045,v/12.92,((v+.055)/1.055)**2.4);srgb=lambda v:np.where(v<=.0031308,v*12.92,1.055*np.maximum(v,1e-9)**(1/2.4)-.055)
 a1,a2,a3=[np.where(pf>0,fine[:,:,3+i],0) for i in range(3)];cav=np.clip(a1/.0012,-1,1)*.35+np.clip(a2/.003,-1,1)*.4+np.clip(a3/.006,-1,1)*.25   # creste + , fondo delle pieghe -
-U3=usu.reshape(R,R);S3=(spo*1.).reshape(R,R) if np.ndim(spo) else np.zeros((R,R));chi=1+.014*rum(60)+.014*rum(18)+.018*rum(5)+(.15*TR_*TESS if ca else .16*TR_*TESS if fa_ else (.105*TR_+.07*nodi)*TESS)+np.clip(cav,-1,1)*(.20 if ca else .08)+(.20 if ca else .1)*np.maximum(U3,0)+.7*np.minimum(U3,0)
-C=lin(BASE/255)[None,None]*np.clip(chi,.15,1.6)[:,:,None];cor=(np.abs(gr[:,:,10]-.75)<.01);C=np.where(cor[:,:,None],lin(np.array([128,98,66.])/255)*np.clip(chi,.5,1.5)[:,:,None],C);C=C*(1-.22*(PELI*(pf>0))[:,:,None])+lin(np.array([104,86,70.] if ca else [150,140,112.])/255)*.22*(PELI*(pf>0))[:,:,None] if ca or fa_ else C;F_=cv2.GaussianBlur(filo.reshape(R,R),(0,0),.5)[:,:,None]*.75;C=C*(1-F_)+lin(FILO/255)*F_
-ASC=1-ls(2.1-np.linalg.norm(np.c_[np.abs(px),py,pz]-[.172,.03,1.285],axis=1)/.05).reshape(R,R) if not(ca or fa_) else 1.   # l'ascella a riposo e' una piega, a braccio alzato si apre: niente ombra ne' sporco cotti li', si vedrebbero come una macchia
-S3=S3*ASC;S3=np.clip(S3*(1+.45*rum(14)+.25*rum(40)),0,.8)*(pf>0);C=C*(1-S3[:,:,None])+lin((np.array([84,70,56.]) if ca else np.array([96,84,62.]) if fa_ else np.array([122,104,82.]))/255)*S3[:,:,None]
+U3=usu.reshape(R,R);S3=(spo*1.).reshape(R,R) if np.ndim(spo) else np.zeros((R,R));chi=1+.014*rum(60)+.014*rum(18)+.018*rum(5)+(.15*TR_*TESS if ca else .16*TR_*TESS if fa_ else np.where(lino_,.105,.050)*TR_*TESS if gia else (.105*TR_+.07*nodi)*TESS)+np.clip(cav,-1,1)*(.20 if ca else .08)+(.20 if ca else .1)*np.maximum(U3,0)+.7*np.minimum(U3,0)
+C=(np.where(lino_[:,:,None],lin(np.array([146,128,105.])/255),lin(BASE/255)) if gia else lin(BASE/255)[None,None])*np.clip(chi,.15,1.6)[:,:,None]
+if gia:   # il colore del cuoio non e' mai uno solo: macchie piu' brune, creste e bordi schiariti dall'uso
+    cu_=~lino_;br_=np.clip(.36+.36*rum(60)+.20*rum(18)+.16*rum(6),0,.9)*cu_;C=C*(1-br_[:,:,None]*.7)+lin(np.array([84,54,35.])/255)*(br_*.7)[:,:,None];ch_=np.clip(.55*np.clip(cav,0,1)+.38*np.clip(U3,0,1)*(.6+.4*rum(8))+.30*vene+.35*graffi,0,.75)*cu_*(pf>0);C=C*(1-ch_[:,:,None])+lin(np.array([158,112,70.])/255)*ch_[:,:,None]
+cor=(np.abs(gr[:,:,10]-.75)<.01);C=np.where(cor[:,:,None],lin(np.array([128,98,66.])/255)*np.clip(chi,.5,1.5)[:,:,None],C);C=C*(1-.22*(PELI*(pf>0))[:,:,None])+lin(np.array([104,86,70.] if ca else [150,140,112.])/255)*.22*(PELI*(pf>0))[:,:,None] if ca or fa_ else C;F_=cv2.GaussianBlur(filo.reshape(R,R),(0,0),.5)[:,:,None]*.75;C=C*(1-F_)+lin(FILO/255)*F_
+ASC=1-ls(2.1-np.linalg.norm(np.c_[np.abs(px),py,pz]-[.172,.03,1.285],axis=1)/.05).reshape(R,R) if not(ca or fa_ or gia) else 1.   # l'ascella a riposo e' una piega, a braccio alzato si apre: niente ombra ne' sporco cotti li', si vedrebbero come una macchia
+S3=S3*ASC;S3=np.clip(S3*((1+.14*rum(9)+.30*rum(50)) if gia else (1+.45*rum(14)+.25*rum(40))),0,.8)*(pf>0);C=C*(1-S3[:,:,None])+lin((np.array([84,70,56.]) if ca else np.array([96,84,62.]) if fa_ else np.array([78,49,33.]) if gia else np.array([122,104,82.]))/255)*S3[:,:,None]
 LU=np.clip((1-.45*np.clip(-U3,0,1) if fa_ else 1)+np.minimum(a2/.004,0)*.42+np.minimum(a3/.008,0)*(.5 if ca else .22)+np.minimum(a1/.0015,0)*(.25 if ca else .15),.28,1);LU=1-(1-LU)*ASC;LU=cv2.GaussianBlur((LU*(1-.72*np.clip(gr[:,:,11]-1,0,1))).astype('f'),(0,0),1.0);   # l'interno di polsi e orli sta in ombra
-ru=np.clip((.93 if ca or fa_ else .88)-.05*np.maximum(cav,0)-.10*np.maximum(U3,0),0,1)
+ru=np.clip((.93 if ca or fa_ else np.where(lino_,.90,.76+.05*rum(12)) if gia else .88)-.05*np.maximum(cav,0)-.10*np.maximum(U3,0),0,1)
 if ca:
     av_=(np.exp(-((ztop-.030-pz)/.022)**2)*np.clip(r_,-1.5,1.5)*cas).reshape(R,R)[:,:,None];C=C*np.clip(1+.16*av_,.6,1.3)
 salva=lambda n,i:cv2.imwrite(f'texture/{n_c}_{n}.png',(np.clip(riempi(i if i.ndim==3 else i[:,:,None],pi)[::-1],0,1)*255+.5).astype('u1')[:,:,::-1])
