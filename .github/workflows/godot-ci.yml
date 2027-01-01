@@ -271,6 +271,9 @@ jobs:
           timeout 300 godot --headless --path . res://tools/ci/scene_memory.tscn -- \
             res://src/levels/narrows_porto/zone/narrows_zone.tscn "$PWD/caricati.json" > memoria.log 2>&1 \
             || { tail -n 40 memoria.log; echo "::error::La scena del porto non si carica."; exit 1; }
+          # L'immagine di Godot non porta Python.
+          command -v python3 > /dev/null \
+            || { apt-get update -qq; apt-get install -y -qq --no-install-recommends python3; } > /dev/null
           python3 tools/ci/scene_memory.py caricati.json | tee -a "$GITHUB_STEP_SUMMARY"
 
       # Due processi insieme: con tre restavano 670 MB liberi sui 16 GB della macchina (E-313).
