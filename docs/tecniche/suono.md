@@ -8,8 +8,11 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Dove sta:** `src/levels/audio/air_sounds.gd`. Scheda dalla PR 835.
 - **Costo:** non misurato.
 - **Fonte:** inventata.
+- **Problema:** un lettore audio per ogni tenda che si muove sarebbe costato molti lettori in una terra.
 - **Come funziona:** Un solo lettore audio per tutte le tende (e uno per le api).
 - **Esito:** Il suono va al pezzo mosso più vicino e sfuma prima di spostarsi: una terra intera costa tre lettori.
+- **Misurato:** non misurato: manca il confronto di tempi e memoria con un lettore per tenda.
+- **Verdetto:** **Non ancora giudicabile:** una terra intera usa tre lettori, ma non c'è un confronto di tempi o di memoria.
 
 ### Suono di una linea che segue chi ascolta
 - **Che cosa fa:** Il suono di un crepaccio lungo sta sempre nel suo punto più vicino a Wren.
