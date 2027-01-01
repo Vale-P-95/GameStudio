@@ -127,6 +127,8 @@ Valerio ha risposto "Ok per tutto" alle otto domande del coordinatore. Le prime 
 | D-085 | 28/12/2026 | Modelli Higgsfield: **GPT Image 2.6** per le tavole del porto e di Wren, **Muse Image 2.0** per le prove economiche; per altre creature e altre terre si concorda quando si riprendono. Crediti sopra i 60 di riserva: prima alle tavole, video solo se li chiede Valerio. Ogni spesa si concorda come sempre. Sostituisce la regola del 21/12/2026 (Muse per ambienti e prop, Seedream per le creature) | Valerio, scheda di decisione del 28/12/2026: «Sì, entrambe» | Approvata |
 | D-086 | 28/12/2026 | Traguardo di prestazioni del progetto: **60 fotogrammi al secondo stabili a 2560 × 1440** (16,7 ms anche nei punti peggiori) sulla GTX 1660 Super, con la grafica voluta. Supera la risoluzione di D-009 | [misure-prestazioni.md](tech/misure-prestazioni.md) | Approvata |
 | D-087 | 30/12/2026 | Crediti Higgsfield: nessuna riserva. Prima di generare un video si chiede a Valerio. Sostituisce la riserva di 60 crediti citata in D-085 | Valerio, commento al testo delle istruzioni del 30/12/2026 | Approvata |
+| D-096 | 30/12/2026 | Memoria video: nessun limite fisso per ora. Si misura e si confronta; il budget si fisserà a ottimizzazione fatta. Supera i limiti di 4, 4,5 e 5 GB | Valerio, commento alla revisione di REGOLE del 30/12/2026; [REGOLE](REGOLE.md) §3.12 | Approvata |
+| D-097 | 30/12/2026 | Lavoro continuo anche quando Valerio non c'è: da sole le sessioni fanno ricerche, prove, confronti, revisioni, bug e piccoli miglioramenti grafici reversibili; il lavoro pesante che richiede il suo giudizio si programma prima. Aggiorna D-048 | Valerio, chat del progetto del 30/12/2026; [REGOLE](REGOLE.md) §1.6 | Approvata |
 
 ## Proposte aperte (decide Valerio)
 
