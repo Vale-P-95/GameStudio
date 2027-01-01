@@ -328,7 +328,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 32 | 9 | 11 |
 | [Piante](#piante) | 19 | 8 | 4 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 30 | 1 |  |
-| [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 29 | 6 | 1 |
+| [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 6 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 29 | 14 | 5 |
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
@@ -600,6 +600,7 @@ Schede complete: [tecniche/animazioni.md](tecniche/animazioni.md)
 | <a id="posa-viva-da-fermo-e-gesti"></a>[Posa viva da fermo e gesti](tecniche/animazioni.md#posa-viva-da-fermo-e-gesti) | in prova | Tiene vivo Wren quando sta fermo, con respiro, peso che passa da una gamba all'altra e tre gesti. |
 | <a id="salti-capriole-e-colpi-da-movimento-catturato"></a>[Salti, capriole e colpi da movimento catturato](tecniche/animazioni.md#salti-capriole-e-colpi-da-movimento-catturato) | in prova | Salti, capriole e colpi di spada ricavati da movimenti catturati. |
 | <a id="salti-nuovi-atterraggi-passo-furtivo-e-corsa-laterale"></a>[Salti nuovi, atterraggi, passo furtivo e corsa laterale](tecniche/animazioni.md#salti-nuovi-atterraggi-passo-furtivo-e-corsa-laterale) | in prova | Darà a Wren due salti nuovi, atterraggi diversi per altezza, camminata accovacciata e corsa laterale. |
+| <a id="passo-furtivo-da-video-generato"></a>[Passo furtivo da video generato](tecniche/animazioni.md#passo-furtivo-da-video-generato) | in prova | Camminata bassa di Wren sotto i ripari, da un video dell'attore in tuta letto da GEM-X. |
 | <a id="guardia-degli-scarponi"></a>[Guardia degli scarponi](tecniche/animazioni.md#guardia-degli-scarponi) | in prova | Evita che gli scarponi entrino negli scalini, guardando un attimo avanti. |
 | <a id="controllo-delle-clip-con-keyframe-coach"></a>[Controllo delle clip con `keyframe-coach`](tecniche/animazioni.md#controllo-delle-clip-con-keyframe-coach) | strumento in uso | Controlla se in un'animazione i piedi entrano a terra o la ripetizione scatta. |
 | <a id="mano-che-si-chiude-da-sola-prova-semplice"></a>[Mano che si chiude da sola, prova semplice](tecniche/animazioni.md#mano-che-si-chiude-da-sola-prova-semplice) | strumento in uso | Calcola quanto si piega ogni dito attorno a un manico. |

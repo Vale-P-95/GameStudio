@@ -155,7 +155,11 @@ def leggi_falcata(percorso, inizio, fine):
 
 def falcata(percorso, inizio, fine, gamba, regole):
     """Segnali del ciclo, gia' in metri di Wren. gamba = lunghezza della gamba di Wren."""
-    j, dt, rot, pos = leggi_falcata(percorso, inizio, fine)
+    return segnali(*leggi_falcata(percorso, inizio, fine), gamba, regole)
+
+
+def segnali(j, dt, rot, pos, gamba, regole):
+    """Dalle ossa di un ciclo (Z in alto, avanti = -Y) ai segnali periodici."""
     q = lambda a, b: np.linalg.norm(pos[0, j[a]] - pos[0, j[b]])  # noqa: E731
     scala = gamba / (q("LeftUpLeg", "LeftLeg") + q("LeftLeg", "LeftFoot"))
     pos = pos * scala
@@ -283,7 +287,9 @@ def piede(lato, c, forma, regole):
     """Caviglia, beccheggio del piede e della punta per ogni fotogramma, con l'appoggio inchiodato al terreno."""
     n, vel, dt = c["n"], c["velocita"], 1 / FPS
     corsa = regole.get("corsa", False)
-    if corsa:
+    if "fasi" in c:  # gia' letti a mano dal video
+        trovato = c["fasi"][lato]
+    elif corsa:
         trovato = trova_appoggio_corsa(c["beccheggio" + lato], c["caviglia" + lato], vel, regole["stacco"])
     else:
         trovato = trova_appoggio(c["beccheggio" + lato], c["caviglia" + lato], vel, regole["stacco"])
@@ -345,6 +351,9 @@ def piede(lato, c, forma, regole):
         ang_punta[i % n] = th[i % n]
         resto = (ang_punta[prima] - th[prima]) * (1 - liscio(u / 0.45))
         ang_punta[i % n] += max(0.0, resto) + 6 * liscio((u - 0.3) / 0.35) * liscio((1 - u) / 0.3)
+        if "punta_prima" in regole:  # le dita arrivano gia' distese sul terreno, mentre il tallone e' ancora su
+            piatta = liscio((u - 0.55) / 0.4)
+            ang_punta[i % n] = ang_punta[i % n] * (1 - piatta) + 4 * piatta * (1 - u) / 0.45
     for i in range(tallone, stacco + 1):
         k = i % n
         if th[k] > 0:
@@ -510,6 +519,7 @@ def anima(ob, c, regole, forma, scosta=None):
                 d = piedi[q][0][k] - an[q]
                 tetto[k] = min(tetto[k], d[2] + math.sqrt(lungo**2 - d[0] ** 2 - d[1] ** 2))
     quota = float(np.sort(tetto)[n // 8])  # un ottavo dei fotogrammi si adatta, gli altri seguono l'arco
+    quota = min(quota, regole.get("quota", quota))  # da accovacciati l'altezza si sceglie, non la decide la gamba tesa
     adatta = -0.006 * np.log(np.exp(-quota / 0.006) + np.exp(-tetto / 0.006)) - quota
     adatta = campiona(periodico(np.r_[adatta, adatta[0]], 5), n)
     adatta -= max(0.0, float((quota + adatta - tetto).max()))
@@ -524,7 +534,7 @@ def anima(ob, c, regole, forma, scosta=None):
         qb, qp = Matrix(r_bac[k]).to_quaternion(), Matrix(r_pet[k]).to_quaternion()
         for i, nome in enumerate(("DEF-spine.001", "DEF-spine.002", "DEF-spine.003"), 1):
             P.metti(nome, np.array(qb.slerp(qp, (0.3, 0.65, 1.0)[i - 1]).to_matrix()))
-        qt = Matrix(r_tes[k]).to_quaternion()
+        qt = Matrix(giro("X", regole.get("inclina_testa", 0.0)) @ r_tes[k]).to_quaternion()
         P.metti("DEF-neck", np.array(qp.slerp(qt, 0.5).to_matrix()))
         P.metti("DEF-head", np.array(qt.to_matrix()))
         for q in "LR":
@@ -561,6 +571,8 @@ def anima(ob, c, regole, forma, scosta=None):
             alto = math.degrees(math.atan2(-f[1], -f[2]))
             indietro = math.radians(regole["palmo_indietro"] + 0.25 * alto)
             palmo = r_bac[k] @ np.array([-s * math.cos(indietro), math.sin(indietro), 0.0])
+            if "palmo" + q in c:  # letto dalla cattura
+                palmo = c["palmo" + q][k]
             mano = MANI.orienta(q, f, palmo, regole["polso_pende"])
             # parte del giro la fa l'avambraccio intero, il resto le ossa di torsione: il bracciale non si strizza
             tw = giro_su_osso(av, mano, f0)
@@ -569,7 +581,7 @@ def anima(ob, c, regole, forma, scosta=None):
             P.metti(f"DEF-hand.{q}", mano)
             # gamba
             cav, th, pun, fuori, _, _ = piedi[q]
-            gin = c["ginocchio" + q].mean(0) * 0.3 + np.array([0.10 * s, -1, 0])
+            gin = c["ginocchio" + q].mean(0) * 0.3 + np.array([regole.get("ginocchio_fuori", 0.10) * s, -1, 0])
             g, caviglia, tesa = due_ossa(an[q], cav[k], a, b, gin, regole["distesa"], regole["cede"])
             misure["allungo"].append(tesa)
             asse_g = np.cross(verso(g - an[q]), verso(gin))
