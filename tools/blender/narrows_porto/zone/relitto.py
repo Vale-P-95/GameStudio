@@ -200,7 +200,7 @@ def _poppa(k):
             k.solido("zavorra", [p(u, lato * (largo(u, STIVA) - 0.2 - d), STIVA + h) for u in (a, b) for d, h in ((0.0, -0.1), (largo_, -0.1), (0.0, alto_), (largo_ * 0.45, alto_ * 0.62))], "sabbia")
     k.solido("botti della nave", [p(u, w, STIVA + vero(h)) for u in (-3.64, -1.2) for w, h in ((-0.98, 0.0), (-0.98, 0.62), (-1.9, 0.0), (-1.9, 1.30), (-1.28, 1.30))], "legno")
     k.solido("botti della nave", [p(u, w, STIVA + vero(h)) for u in (1.38, 3.0) for w in (1.54, 2.1) for h in (0.0, 0.78)], "legno")
-    for u, w in ((-5.25, 1.12), (-2.62, 1.72)):
+    for u, w in ((-5.30, 1.52), (-2.62, 1.72)):
         k.cilindro("botte dei pescatori", p(u, w, STIVA), p(u, w, STIVA + vero(0.8)), 0.31, 0.31, "legno", 8)
     k.solido("paratia a listelli", [p(u, w, z) for u in (-0.79, -0.60) for w, z in ((-0.92, STIVA), (-0.92, 4.0), (-2.2, STIVA), (-3.0, 2.4), (-3.0, 4.0))], "legno")
     for u in (-2.4, 2.8):
@@ -316,6 +316,6 @@ def costruisci(k):
     tetto = [p(-3.0, 1.1, ponte(-3.0, 1.1)), p(-3.1, 1.8, ponte(-3.1, 1.8)), p(-5.1, 1.8, ponte(-5.1, 1.8) + 0.84), p(-6.0, 1.7, ponte(-6.0, 1.7) + CASSERO), p(-4.2, -1.4, ponte(-4.2, -1.4) + CASSERO)]
     porta = [k.punto(*p(u, 0.0, ponte(u, 0))) for u in (-1.1, -3.4)]
     # fra gli arredi, da un capo all'altro: lo cammina la prova automatica guardando anche la telecamera
-    dentro = dict(stiva=[p(u, w, STIVA) for u, w in ((-6.3, 0.6), (-5.0, 0.3), (-4.0, 0.8), (-2.4, 0.9), (-0.9, 0.8), (0.6, 0.6), (1.9, 0.5), (3.4, 0.5), (5.6, 0.0), (3.4, -0.45), (0.9, -0.45), (-0.3, -0.4), (-1.6, -0.4), (-3.6, -0.4), (-5.0, -0.4))],
+    dentro = dict(stiva=[p(u, w, STIVA) for u, w in ((-6.3, 0.6), (-5.0, 0.3), (-4.0, 0.8), (-2.4, 0.9), (-0.9, 0.8), (-0.7, -0.3), (1.6, -0.45), (2.0, 0.6), (3.4, 0.6), (5.6, 0.0), (3.4, -0.45), (0.9, -0.45), (-0.3, -0.4), (-1.6, -0.4), (-3.6, -0.4), (-5.0, -0.4))],
                   cabina=[p(u, w, ponte(u, w)) for u, w in ((-3.3, 0.0), (-4.4, -0.1), (-5.7, -0.05), (-5.85, 0.8), (-6.5, 0.9), (-5.85, 0.8), (-5.7, -0.05), (-4.2, -0.1), (-3.5, -0.9), (-3.3, -1.45), (-3.3, 0.3), (-3.2, 1.1))])
     return cancelli, scale, [k.punto(*c) for c in alta], porta, [k.punto(*c) for c in giro], [k.punto(*c) for c in scogli], [k.punto(*c) for c in tetto], {n: [k.punto(*c) for c in v] for n, v in dentro.items()}

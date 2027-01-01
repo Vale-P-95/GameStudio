@@ -261,7 +261,7 @@ def botti(c):
             x, y = p[:, 0] * math.cos(gira) - p[:, 1] * math.sin(gira), p[:, 0] * math.sin(gira) + p[:, 1] * math.cos(gira)
             return o + n * (p[:, 2:] - 0.47) + m * x[:, None] + np.cross(n, m) * y[:, None]
         botte(c, stesa)
-    for u, w, aperta in ((-5.25, 1.12, True), (-2.62, 1.72, False)):
+    for u, w, aperta in ((-5.30, 1.52, True), (-2.62, 1.72, False)):
         qui = in_stiva(u, w, 20)
         botte(c, lambda p, qui=qui: qui(0, 0, 0) + p, 0.31, 0.80, aperta)
         if aperta and not orti.LONTANO:  # dentro c'e' il sale
