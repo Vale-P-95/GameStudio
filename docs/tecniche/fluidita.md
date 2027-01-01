@@ -136,7 +136,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** uno script segna le immagini e Godot le rilegge in BC7, un formato che la scheda legge direttamente.
 - **Come si usa:** `tools/godot/memory_lens/import_compresso.bat` (o `.sh`); controllo con `verify_vram.tscn -- <terra>`.
 - **Misurato:** cloud, Cedar Deep: da 2754 a 1227 MB di texture; differenza media nei primi piani 0,8-1,2 su 255.
-- **Limiti:** la prima volta dura ore. Va fatta anche prima di esportare il gioco. Il limite è 4,5 GB di picco per terra (REGOLE §3.12).
+- **Limiti:** la prima volta dura ore. Va fatta anche prima di esportare il gioco. Non c'è un limite fisso di memoria video: si registra il picco (REGOLE §3.12).
 
 ### Modello leggero ricavato da quello ricco
 - **Che cosa fa:** Il modello leggero si ricava da quello ricco, così pietre e foglie restano allo stesso posto.
