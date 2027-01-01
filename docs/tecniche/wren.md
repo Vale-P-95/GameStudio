@@ -383,7 +383,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Braccio nudo anatomico
 - **Che cosa fa:** Dà a Wren un braccio vero dalla spalla al polso, su cui poi costruire manica, risvolto e bracciale.
-- **Stato:** in prova. Mostrato a Valerio l'1/1/2027 accanto a foto e video veri ([tavola](../../production/qa/evidence/wren-definitivo/braccio-nudo.jpg)); il modello del gioco non è ancora cambiato.
+- **Stato:** in prova. Forma respinta da Valerio l'1/1/2027 ([tavola](../../production/qa/evidence/wren-definitivo/braccio-nudo.jpg)): gomito ancora deforme nel colpo leggero. Si riparte dal corpo intero e dalle proporzioni; non usare come base.
 - **Dove sta:** `tools/blender/wren/braccio_nudo/`.
 - **Problema:** al gomito l'avambraccio misurava 173 mm di circonferenza in origine e 138 dopo le correzioni, contro circa 265 di un braccio vero, e il punto più largo stava a metà avambraccio. La pelle inoltre si avvitava già al gomito.
 - **Come funziona:** ogni muscolo è un'ellisse che cambia lungo il braccio, tarata su circonferenze volute: bicipite 308 mm, gomito 266, avambraccio 275, polso 168. Sei ossa nuove per lato si dividono il giro della mano fra gomito e polso. Cinque forme correttive (50, 72, 90, 110, 128°) tengono punta del gomito, tendine del tricipite e piega interna.

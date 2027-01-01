@@ -1,6 +1,6 @@
 # Braccio nudo di Wren
 
-Costruisce un braccio anatomico intero, dalla spalla al polso, sulle ossa di Wren. **In prova:** il modello del gioco non è ancora cambiato, si aspetta il giudizio di Valerio.
+Costruisce un braccio anatomico intero, dalla spalla al polso, sulle ossa di Wren. **Forma respinta da Valerio l'1/1/2027:** non usarla come base. Il modello del gioco non è cambiato.
 
 | Script | Che cosa fa |
 |---|---|
