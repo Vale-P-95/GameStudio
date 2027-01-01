@@ -27,10 +27,11 @@ from pezzi_interni import assi_di  # noqa: E402
 from pezzi_veri import onda  # noqa: E402
 
 V.N = A.N = N
-pv.LATI.update(stiva_calce=1.0, pannello_avorio=1.0, rovere_cabina=1.0, macina=1.5, mattone=1.5, cenere=1.5, vimini_nassa=0.16, ghiaia_zavorra=1.6)
+pv.LATI.update(stiva_calce=1.0, pannello_avorio=1.0, rovere_cabina=1.0, macina=1.5, mattone=1.5, cenere=1.5, vimini_nassa=0.16, ghiaia_zavorra=1.6, carta_nave=1.0)
 P, S, VERO, SALA, TETTO = N.P, R.SCALA, R.vero, R.STIVA, R.CASSERO
 CALCE, AVORIO, ROVERE, TRAVE, SOLE, FERRO, TELA = "stiva_calce", "pannello_avorio", "rovere_cabina", "trave_relitto", "legno_nave", "ferro_nave", "tela_cerata"
 CALDO, GRIGIO, RUGGINE, BIANCO = N.CALDO, N.GRIGIO, N.RUGGINE, np.ones(3)
+FREDDO = np.array([0.68, 0.75, 0.83])  # toglie il rosso a ferro_nave: ferro scuro, non ruggine viva
 SU = np.array([0, 0, 1.0])
 VELO = 0.235  # fin qui arrivano le ordinate leggere: la fodera ci si inchioda sopra, le forti restano in vista
 
@@ -231,7 +232,7 @@ def botte(c, posa, r=0.36, alta=0.94, aperta=False, doghe=15):
     griglia(c, SOLE, p, uv + c.caso.random(2), (CALDO * np.array([1.0, 0.94, 0.86]))[None, None] * tono[:, None, None] * np.ones((1, len(z), 1)), True)
     for h in (0.07, 0.25, 0.75, 0.93):
         q = h * alta
-        N.TORNITO(c, [(pancia(q - 0.022) + 0.0005, q - 0.022), (pancia(q - 0.022) + 0.006, q - 0.021), (pancia(q + 0.022) + 0.006, q + 0.021), (pancia(q + 0.022) + 0.0005, q + 0.022)], posa, FERRO, RUGGINE * c.a_caso(0.42, 0.62), 20)
+        N.TORNITO(c, [(pancia(q - 0.022) + 0.0005, q - 0.022), (pancia(q - 0.022) + 0.006, q - 0.021), (pancia(q + 0.022) + 0.006, q + 0.021), (pancia(q + 0.022) + 0.0005, q + 0.022)], posa, FERRO, FREDDO * c.a_caso(0.36, 0.52), 20)
     bocca = pancia(alta)
     N.TORNITO(c, [(bocca - 0.007, alta), (bocca - 0.026, alta), (bocca - 0.026, alta - (0.20 if aperta else 0.045))], posa, SOLE, CALDO * 0.7, 20)
     capi = [(alta - 0.045, 1)] if not aperta else []
@@ -631,17 +632,6 @@ def tela_a_scacchi(c):
             griglia(c, TELA, p, np.stack([a, b], -1) * S, col.reshape(*a.shape, 3))
 
 
-def nastro(c, qui, punti, larga, h, colore=(0.10, 0.07, 0.05)):
-    """Una riga d'inchiostro sulla carta."""
-    p = np.array(punti, float)
-    d = np.gradient(p, axis=0)
-    n = np.stack([-d[:, 1], d[:, 0]], 1) / np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-9) * larga / 2
-    q = np.array([[qui(*(a - b), h(a[0])) for a, b in zip(p, n)], [qui(*(a + b), h(a[0])) for a, b in zip(p, n)]])
-    if np.cross(q[0, 1] - q[0, 0], q[1, 0] - q[0, 0])[2] > 0:
-        q = q[::-1]
-    griglia(c, TELA, q, np.zeros((2, len(p), 2)) + 0.3, np.array(colore) * np.ones((2, len(p), 1)))
-
-
 def tavolo(c):
     """Il tavolo del capitano, davanti alla panca: ci restano la carta e i candelieri; le ciotole sono di chi ci mangia adesso."""
     u, w = R.TAVOLO
@@ -661,22 +651,10 @@ def tavolo(c):
     lungo = lambda y: 0.011 + 0.06 * np.clip((y - 0.20) / 0.14, 0, 1) ** 2 + 0.004 * np.sin(y * 19)  # noqa: E731
     y, x = np.meshgrid(np.linspace(-0.44, 0.34, 30), np.linspace(-0.25, 0.20, 3), indexing="ij")
     p = np.array([[qui(a, b, alto + lungo(b)) for a, b in zip(*r)] for r in zip(x, y)])
-    griglia(c, TELA, p[::-1], (np.stack([x, y], -1)[::-1] * 0.015 + 0.3), np.array([1.25, 1.13, 0.86]) * (0.94 + 0.08 * np.cos(y * 21))[..., None])
-    gira = lambda a, b, h: qui(b, a, h)  # noqa: E731  # la carta si legge lungo il tavolo
-    sopra = lambda y: alto + float(lungo(y)) + 0.004  # noqa: E731
-    t = np.linspace(0, 1, 50)
-    nastro(c, gira, np.stack([-0.40 + 0.56 * t, -0.07 + 0.07 * np.sin(t * 7) + 0.022 * np.sin(t * 31) + 0.012 * np.sin(t * 57)], 1), 0.0035, sopra)
-    t = np.linspace(0, math.tau, 17)
-    nastro(c, gira, np.stack([-0.02 + 0.035 * np.cos(t) + 0.006 * np.cos(t * 5), 0.11 + 0.024 * np.sin(t)], 1), 0.003, sopra)
-    t = np.linspace(0, 1, 40)
-    nastro(c, gira, np.stack([-0.36 + 0.46 * t, -0.19 + 0.03 * np.sin(t * 9 + 1) + 0.014 * np.sin(t * 37)], 1), 0.003, sopra)
-    for v in (-0.225, 0.172):
-        nastro(c, gira, [(-0.42, v), (-0.27, v), (-0.12, v), (0.03, v), (0.18, v)], 0.002, sopra)
-    for i in range(8):  # la rosa dei venti e le sue linee
-        a = i * math.pi / 4 + 0.2
-        nastro(c, gira, [(-0.25 + math.cos(a) * r, 0.10 + math.sin(a) * r) for r in (0.005, 0.05 if i % 2 else 0.08)], 0.002 if i % 2 else 0.004, sopra, (0.34, 0.09, 0.06) if i % 2 == 0 else (0.10, 0.07, 0.05))
+    foglio = np.stack([(y + 0.44) / 0.78, (0.20 - x) / 0.45], -1)
+    griglia(c, "carta_nave", p[::-1], foglio[::-1], np.array([0.84, 0.81, 0.76]) * (0.96 + 0.04 * np.cos(y * 21))[..., None])
     for x, y, sta in ((0.10, -0.46, 0.10), (-0.20, 0.50, 0.05)):  # due candelieri di ferro, la cera e' colata
-        tondo(c, qui, x, y, alto, [(0.062, 0), (0.060, 0.012), (0.022, 0.026), (0.016, 0.07), (0.028, 0.085), (0.014, 0.10), (0.018, 0.16), (0.038, 0.168), (0.038, 0.178), (0.020, 0.18), (0.021, 0.215), (0.016, 0.215)], FERRO, BIANCO * 0.42, 12)
+        tondo(c, qui, x, y, alto, [(0.062, 0), (0.060, 0.012), (0.022, 0.026), (0.016, 0.07), (0.028, 0.085), (0.014, 0.10), (0.018, 0.16), (0.038, 0.168), (0.038, 0.178), (0.020, 0.18), (0.021, 0.215), (0.016, 0.215)], FERRO, FREDDO * 0.5, 12)
         tondo(c, qui, x, y, alto + 0.20, [(0.024, -0.02), (0.018, 0.02), (0.014, sta), (0.010, sta + 0.008), (0.002, sta + 0.003)], TELA, np.array([1.0, 0.95, 0.78]), 8)
     for x, y, r in ((-0.02, 0.60, 0.085), (0.18, 0.42, 0.075)):
         tondo(c, qui, x, y, alto, [(r * 0.5, 0), (r * 0.9, r * 0.4), (r, r * 0.75), (r * 0.9, r * 0.75), (r * 0.55, r * 0.22), (0.003, r * 0.18)], ROVERE, CALDO * 1.25 * c.a_caso(0.8, 1.0), 12)
@@ -845,14 +823,14 @@ def focolare(c):
     quanti = int((alto[2] - fondo - 0.42) / passo)
     for i in range(quanti):
         d = AVANTI if i % 2 else PORTO
-        V.tubo(c, alto - SU * (i * passo) + np.outer(np.cos(t) * 0.020, d) + np.outer(np.sin(t) * 0.052, SU), 0.0075, FERRO, RUGGINE * 0.9, 4)
+        V.tubo(c, alto - SU * (i * passo) + np.outer(np.cos(t) * 0.020, d) + np.outer(np.sin(t) * 0.052, SU), 0.0075, FERRO, FREDDO * (1.1, 1.0, 0.9) * 0.62, 4)
     o = alto - SU * (quanti * passo + 0.01)
-    V.tubo(c, [o + SU * 0.05, o - SU * 0.10, o - SU * 0.14 + PORTO * 0.03, o - SU * 0.11 + PORTO * 0.055], 0.009, FERRO, RUGGINE * 0.9, 5)
+    V.tubo(c, [o + SU * 0.05, o - SU * 0.10, o - SU * 0.14 + PORTO * 0.03, o - SU * 0.11 + PORTO * 0.055], 0.009, FERRO, FREDDO * (1.1, 1.0, 0.9) * 0.62, 5)
     sta = o - SU * 0.42
     gira = np.stack([AVANTI, PORTO, SU])
-    N.TORNITO(c, [(0.004, 0.0), (0.09, 0.008), (0.145, 0.06), (0.155, 0.12), (0.130, 0.175), (0.145, 0.20), (0.132, 0.20), (0.118, 0.175), (0.13, 0.10), (0.004, 0.06)], lambda p: p @ gira + sta, FERRO, BIANCO * 0.34, 16)
+    N.TORNITO(c, [(0.004, 0.0), (0.09, 0.008), (0.145, 0.06), (0.155, 0.12), (0.130, 0.175), (0.145, 0.20), (0.132, 0.20), (0.118, 0.175), (0.13, 0.10), (0.004, 0.06)], lambda p: p @ gira + sta, FERRO, FREDDO * 0.34, 16)
     a = np.linspace(0, math.pi, 10)
-    V.tubo(c, sta + SU * 0.18 + np.outer(np.cos(a) * 0.14, AVANTI) + np.outer(np.sin(a) * 0.125, SU), 0.008, FERRO, RUGGINE * 0.6, 5)
+    V.tubo(c, sta + SU * 0.18 + np.outer(np.cos(a) * 0.14, AVANTI) + np.outer(np.sin(a) * 0.125, SU), 0.008, FERRO, FREDDO * 0.45, 5)
 
 
 def cuscino(c, qui, x, y, h, a, b, alto, colore, seme, n=(20, 10), squadra=6):
@@ -867,7 +845,7 @@ def cuscino(c, qui, x, y, h, a, b, alto, colore, seme, n=(20, 10), squadra=6):
 
 
 def pagliericcio(c):
-    """Un sacco di paglia per terra, accanto al tavolo: il secondo posto per chi resta bloccato dal mare. Copre le punte dello specchio che passano il pavimento."""
+    """Un sacco di paglia per terra, accanto al tavolo: il secondo posto per chi resta bloccato dal mare."""
     qui = in_cabina(*R.PAGLIERICCIO, 90)
     cuscino(c, qui, 0, 0, 0, 1.06, 0.34, 0.185, (0.98, 0.84, 0.58), 31, squadra=12)
     cuscino(c, qui, -0.84, 0.02, 0.15, 0.17, 0.27, 0.10, (1.05, 0.96, 0.76), 33, (10, 10), 3)

@@ -41,6 +41,7 @@ si cambiano in un nuovo `.tres`, senza immagini nuove.
 | `macina`, `mattone` | nave nera: macine; focolare | 1.5 | granito, 2048 | 0 (già contate) |
 | `vimini_nassa` | nave nera: nasse e ceste | 0.16 | canapa_grossa | 0 (già contate) |
 | `ghiaia_zavorra`, `cenere` | nave nera: zavorra; focolare | 1.6 e 1.5 | `narrows_riva`: ghiaia e sabbia | 0 (già contate) |
+| `carta_nave` | nave nera: carta nautica sul tavolo (disegnata da `carta_nave.py`) | - | carta_nave, 1024 x 592 | 0.8 |
 | `fasciame_rosso` | relitto: scafo dipinto di rosso | 1 | assi_mare, 2048 | 0 (già contate) |
 | `fasciame_ocra` | relitto: fascia ocra | 1 | assi_mare, 2048 | 0 (già contate) |
 | `fasciame_nudo` | relitto: legno senza vernice, con marea | 1 | assi_mare, 2048 | 0 (già contate) |
