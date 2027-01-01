@@ -410,3 +410,17 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Misurato:** nessun punto diverso nelle viste confrontate.
 - **Provato e scartato:** togliere tutte le piante basse: 0,74 ms in meno sulla rupe, ma cambiano 10.284 punti.
 - **Verdetto:** **Buona, guadagno piccolo:** al tramonto sulla rupe A 0,46 ms in meno in QHD e 0,35 in Full HD (media delle viste 0,07 e 0,06), immagine identica.
+
+### Modelli letti dal disco solo quando si vedono
+- **Che cosa fa:** Le armi, gli oggetti rapidi e i vestiti tengono nei loro dati solo il nome del modello: le immagini entrano in memoria quando qualcosa li mostra ed escono quando nessuno li usa più.
+- **Stato:** in gioco.
+- **Dove sta:** `src/data/lazy_scene.gd`, usata da `Weapon`, `WeaponPart`, `WeaponFamily`, `SlingAmmoData`, `QuickToolData` e `Outfit`; il corpo vecchio di Wren in `src/gameplay/player/old_body.tscn`, scelto da `Player._choose_body`; test `tests/unit/player/test_wren_memory.gd`.
+- **Costo:** nessuno a schermo. Fps in QHD prima e dopo da misurare sul PC.
+- **Fonte:** inventata.
+- **Esito in breve:** circa 1 GB di memoria video in meno nel porto, stima dalla lente
+- **Problema:** con il Wren realistico acceso, il vecchio corpo e tutte le sue armi erano nascosti ma caricati: `player.tscn` e `player_stats.tres` li nominavano, e Godot carica tutto ciò che un file nomina.
+- **Come funziona:** nei `.tres` il modello è un percorso di testo (`hero_scene_path`), non un collegamento. La proprietà con il nome di prima (`hero_scene`) lo carica quando qualcuno la legge. Con il Wren realistico nessuno la legge.
+- **Come si usa:** per sapere se un modello c'è si guarda il percorso (`hero_scene_path.is_empty()`), perché leggere `hero_scene` lo carica. Ciò che serve all'improvviso si tiene pronto prima, come `EquipmentRig._keep_at_hand`. Uno strumento che ha bisogno del corpo vecchio spegne `game/wren/realistic` prima di creare Wren.
+- **Misurato:** lente della memoria sul PC dell'1/1/2027, prima della modifica: vecchio Wren 345 MB, armi 372 MB, superfici delle armi 224 MB, oggetti rapidi 64 MB. Dopo, nessuno di questi file è più collegato alla scena del porto né resta in memoria con Wren in scena.
+- **Limiti:** basta un `preload` o un collegamento in una scena per riportare tutto in memoria: il test segue i collegamenti dal giocatore e dice chi li ha rimessi. Non è provato che sia questa memoria a far crollare gli fps in QHD.
+- **Verdetto:** **Buona per la memoria**, da misurare per la fluidità.

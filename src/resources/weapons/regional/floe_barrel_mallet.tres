@@ -5,8 +5,6 @@
 [ext_resource type="Resource" path="res://src/resources/weapons/parts/head_binder_mallet.tres" id="3"]
 [ext_resource type="Resource" path="res://src/resources/weapons/parts/haft_oak_pole.tres" id="4"]
 [ext_resource type="Resource" path="res://src/resources/weapons/parts/binding_sinew_twist.tres" id="5"]
-[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/regional/wpn_floe_barrel_mallet.glb" id="6"]
-[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/regional/wpn_floe_stow_frog.glb" id="7"]
 
 [resource]
 script = ExtResource("1")
@@ -15,8 +13,8 @@ family = ExtResource("2")
 head = ExtResource("3")
 haft = ExtResource("4")
 binding = ExtResource("5")
-hero_scene = ExtResource("6")
-stow_holder = ExtResource("7")
+hero_scene_path = "res://assets/art/3d/weapons/regional/wpn_floe_barrel_mallet.glb"
+stow_holder_path = "res://assets/art/3d/weapons/regional/wpn_floe_stow_frog.glb"
 hero_head = ExtResource("3")
 hero_haft = ExtResource("4")
 hero_binding = ExtResource("5")

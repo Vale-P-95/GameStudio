@@ -17,7 +17,7 @@ extends Resource
 @export var ammo: Array[SlingAmmoData] = []
 ## Worn on the hip while a weapon of this family is carried; its nodes
 ## QuiverArrow1..8 show the shots left.
-@export var quiver_scene: PackedScene
+@export_file("*.glb", "*.tscn") var quiver_scene_path := ""
 ## Light attack chain, in combo order.
 @export var light_moves: Array[AttackData] = []
 ## Heavy attack; charged by holding when its `charge_time` is above 0.
@@ -41,3 +41,10 @@ extends Resource
 @export var trail_span := Vector2(0.6, 1.8)
 ## How far from the back a stowed weapon of this family rides, in metres.
 @export var stow_lift: float = 0.0
+
+## The models, read from disk only when something shows them (see LazyScene).
+var quiver_scene: PackedScene:
+	get:
+		return LazyScene.fetch(quiver_scene_path)
+	set(value):
+		quiver_scene_path = LazyScene.path_of(value)

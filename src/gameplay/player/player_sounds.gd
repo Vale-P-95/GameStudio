@@ -380,6 +380,8 @@ func _start_swing(attack: AttackData, sound: StringName) -> void:
 ## Seconds into `attack` when the blade is seen to strike: read from the clip
 ## that shows it, or the end of the windup without one.
 func strike_time(attack: AttackData) -> float:
+	if player.real_wren != null:
+		return RealWren.STRIKE_AT * attack.total_time()
 	var animator := player.get_node_or_null("PlayerAnimator") as PlayerAnimator
 	var clip := animator.attack_clip(attack) if animator != null else null
 	var skeletons := player.find_children("*", "Skeleton3D", true, false)
