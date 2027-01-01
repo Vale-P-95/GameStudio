@@ -28,9 +28,11 @@ import pezzi_veri as pv  # noqa: E402
 import pianta as P  # noqa: E402
 from vedetta import muratura  # noqa: E402
 
-VESTE = {"muro": ("pietra", "pietra", "pietra_licheni"), "cantone": "arenaria", "camino": "pietra_licheni", "intonaco": "intonaco", "tetto": "ardesia",
-         "trave": "legno", "scuro": "legno", "pergola": "quercia_argento", "tavolo": "legno", "botte": "legno", "foglia": "foglia_vite",
-         "ceppo": "quercia_argento", "lastra": "lastra"}
+VESTE = {"muro": ("pietra", "granito", "pietra_licheni"), "cantone": "arenaria", "camino": "pietra_licheni", "intonaco": "intonaco_rosa", "tetto": "ardesia_licheni",
+         "trave": "trave_vecchia", "scuro": "legno", "pergola": "trave_al_sole", "tavolo": "trave_al_sole", "botte": "legno", "foglia": "foglia_vite",
+         "ceppo": "corteccia_vite", "lastra": "lastra"}
+# le superfici nuove hanno già il loro colore: la tinta pensata per `legno` si riporta intorno al bianco
+NUOVE = ("trave_vecchia", "trave_al_sole")
 pv.LATI.update(foglia_vite=1.0)
 
 X0, X1, Y0, Y1, Z, GRONDA, COLMO, _ = P.EDIFICI["Locanda"]
@@ -50,7 +52,7 @@ CIMA = 34.45
 GRIGIO = np.array([0.66, 0.55, 0.45])
 SCURO = GRIGIO * 0.74
 CHIARO = np.array([0.84, 0.66, 0.50])
-BOSCO = np.array([0.86, 0.68, 0.50])  # il legno della pergola, ancora caldo sotto la vite
+BOSCO = np.array([1.0, 0.95, 0.88])  # il legno della pergola, ancora caldo sotto la vite
 VERDE = np.array([0.36, 0.47, 0.37])
 SPENTA = np.array([0.90, 0.93, 1.03])  # toglie un po' di giallo all'arenaria: i cantoni stanno con il resto del muro
 FERRO = np.array([0.17, 0.155, 0.15])
@@ -85,7 +87,7 @@ def sposta(c, da, vecchio, nuovo):
         return
     k = pv.LATI[vecchio] / pv.LATI[nuovo]
     for p, f, u, t, l in c.parti[vecchio][da:]:
-        c.parti[nuovo].append((p, f, u * k, t, l))
+        c.parti[nuovo].append((p, f, u * k, t / GRIGIO if nuovo in NUOVE else t, l))
     del c.parti[vecchio][da:]
 
 
@@ -376,7 +378,7 @@ def frontone(c):
         ardesie(c, lambda p, v=v, posto=posto: posto(avanti + (p[:, 0] if v > 0 else -p[:, 0]), p[:, 1], p[:, 2]), lungo,
                 lambda s: [(0.0, fine(s) - avanti)] if v > 0 else [(-(fine(s) - avanti), 0.0)])
         sotto = posto(np.array([avanti, fine(0), fine(lungo), avanti]), np.array([0, 0, lungo, lungo]), np.full(4, -0.004))
-        c.aggiungi(VESTE["trave"], sotto, [[0, 1, 2, 3] if v < 0 else [3, 2, 1, 0]], [[(0, 0), (0, 3), (3, 3), (3, 0)]], SCURO * 0.6, False)
+        c.aggiungi(VESTE["trave"], sotto, [[0, 1, 2, 3] if v < 0 else [3, 2, 1, 0]], [[(0, 0), (0, 3), (3, 3), (3, 0)]], SCURO / GRIGIO * 0.6, False)
         n0 = posto(np.array([avanti + 0.02]), np.array([-0.12]), np.array([-0.10]))[0]
         n1 = posto(np.array([avanti + 0.02]), np.array([lungo + 0.62]), np.array([-0.10]))[0]
         tavola_intagliata(c, n0, n1, (0, -1, 0), v)
@@ -527,7 +529,7 @@ def tavola_intagliata(c, da, a, fuori, segno, taglio=None):
                 pv.filo(c, gira(np.array([(u + 0.03, -0.028, h), ((u + v) / 2, -0.028, h), (v - 0.03, -0.028, h)])), 0.010, "legno", CHIARO * 0.85, 5)
         sposta(c, n, "legno", VESTE["trave"])
     testa = [(s, n_ * alza) for s, n_ in TESTA]
-    sagoma(c, testa, 0.085, lambda p: gira(p + (lungo - 0.05, 0, 0)), GRIGIO * 1.02)
+    sagoma(c, testa, 0.085, lambda p: gira(p + (lungo - 0.05, 0, 0)), np.full(3, 1.02))
     if not orti.LONTANO:
         n = len(c.parti["legno"])
         for lato in (-1, 1):
@@ -715,13 +717,13 @@ def foglia(c, dove, dir_, su, grande, quale, tinta, mossa, eta):
 def vite(c):
     ceppi, rami, pendenti, caso = tralci()
     for p, r in ceppi:  # due fusti attorcigliati: la corteccia della vite è a strisce
-        tondo(c, p, r, np.array([0.60, 0.47, 0.37]), "ceppo", 9, 0.16)
+        tondo(c, p, r, np.array([1.0, 0.94, 0.88]), "ceppo", 9, 0.16)
         q = p[2:-2] + np.stack([0.045 * np.cos(np.arange(len(p) - 4) * 0.9), 0.045 * np.sin(np.arange(len(p) - 4) * 0.9), 0 * p[2:-2, 2]], 1)
-        tondo(c, q, r[2:-2] * 0.55, np.array([0.56, 0.45, 0.36]), "ceppo", 7, 0.16)
+        tondo(c, q, r[2:-2] * 0.55, np.array([0.94, 0.90, 0.86]), "ceppo", 7, 0.16)
     for p in rami:
-        tondo(c, p, np.linspace(0.021, 0.007, len(p)), np.array([0.66, 0.50, 0.36]), "ceppo", 6, 0.05)
+        tondo(c, p, np.linspace(0.021, 0.007, len(p)), np.array([1.1, 1.0, 0.86]), "ceppo", 6, 0.05)
     for p in pendenti:
-        tondo(c, p, np.linspace(0.008, 0.004, len(p)), np.array([0.62, 0.62, 0.34]), "ceppo", 5, 0.05)
+        tondo(c, p, np.linspace(0.008, 0.004, len(p)), np.array([0.95, 1.15, 0.65]), "ceppo", 5, 0.05)
     quante, grande = (1300, 1.55) if orti.LONTANO else (4300, 1.0)
     punti_ = np.concatenate(rami)
     fatte = 0
