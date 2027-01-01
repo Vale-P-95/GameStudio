@@ -55,7 +55,7 @@ Chiesto da Valerio: LAAS, Mixkit, CMU e altri archivi pubblici. **Lista rifiutat
 - DVIDS scartati: Box Depth Jump (di fronte), Combat Glide Shuffle (slalom), Individual Movement Techniques (animazione al computer), Ranger Assessment Course (erba alta).
 
 ## Piano Higgsfield (1/1/2027)
-Chiesto da Valerio dopo la lista. [Piano completo](https://claude.ai/artifact/BDkUctJnEsLVccVRRiVAob): 11 mosse, spada compresa. **Prova del passo furtivo approvata (D-108).** Fatti i 4 attori in tuta: destra e sinistra giuste in tutti, e GEM-X sull'immagine ferma non confonde i lati (gomiti e ginocchia dell'attore 2 a 1-3 cm dalle fasce). Valerio deve scegliere l'attore.
+Chiesto da Valerio dopo la lista. [Piano completo](https://claude.ai/artifact/BDkUctJnEsLVccVRRiVAob): 11 mosse, spada compresa. **Prova del passo furtivo approvata (D-108).** Fatti i 4 attori in tuta: destra e sinistra giuste in tutti, e GEM-X sull'immagine ferma non confonde i lati (gomiti e ginocchia dell'attore 2 a 1-3 cm dalle fasce). Valerio ha scelto l'attore 2. Pose chiave fatte (1,5 crediti, una correzione): GEM-X le legge bene, ginocchia 44-77°, busto 31-34°, testa a 1,46-1,49 m. Speso 2,5 su 29,25; prima dei video serve il suo sì su pose e prompt.
 
 - Modelli: proposti da Valerio `muse_image_2_0` 2K (0,25 crediti, 4 varianti 1) per l'attore e `nano_banana_3` 2K (0,75) per le pose chiave dello stesso attore (non di Wren: la giacca nasconde le articolazioni), `gpt_image_2_6` (1,75) di riserva se l'attore cambia, `seedance_2_0_mini` 720p 5 s (5) per i video, `muse_video_2_0` (5, senza immagine iniziale o finale) e `kling_4_5_preview` (12,5) di riserva, GEM-X per il 3D.
 - Prima prova: passo furtivo, 16,75 crediti, massimo 29,25. Totale previsto 178, da 73 a 297; saldo 261 con 60 di riserva.
