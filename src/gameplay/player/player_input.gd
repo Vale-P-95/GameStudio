@@ -16,6 +16,8 @@ var move := Vector2.ZERO
 var sprint := false
 ## Slow walk, toggled by the walk key; sprinting overrides it.
 var walking := false
+## Goes low or gets up again.
+var crouch_pressed := false
 var jump_pressed := false
 var dodge_pressed := false
 var attack_light_pressed := false
@@ -61,6 +63,7 @@ func read_device(delta: float) -> void:
 		dodge_pressed = true
 	if Input.is_action_just_pressed("walk_toggle"):
 		walking = not walking
+	crouch_pressed = Input.is_action_just_pressed("crouch")
 	sprint = sprint or Input.is_action_pressed("sprint")
 	jump_pressed = Input.is_action_just_pressed("jump")
 	attack_light_pressed = Input.is_action_just_pressed("attack_light")
@@ -155,6 +158,7 @@ func update_dodge_button(held: bool, delta: float) -> void:
 
 ## Clears one-shot presses after they are consumed.
 func clear_presses() -> void:
+	crouch_pressed = false
 	jump_pressed = false
 	dodge_pressed = false
 	block_pressed = false

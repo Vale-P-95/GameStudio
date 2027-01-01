@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/art/environments/narrows_porto/superficie_porto.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/trave_vecchia_ca.webp" id="2_ca"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/trave_vecchia_nr.webp" id="3_nr"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/grana_legno.webp" id="4_grana"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/segni.webp" id="5_segni"]
+
+[resource]
+render_priority = 0
+resource_name = "trave_al_sole"
+shader = ExtResource("1_shader")
+shader_parameter/ca = ExtResource("2_ca")
+shader_parameter/nr = ExtResource("3_nr")
+shader_parameter/grana = ExtResource("4_grana")
+shader_parameter/segni = ExtResource("5_segni")
+shader_parameter/grana_volte = 5.0
+shader_parameter/grana_forza = 0.6
+shader_parameter/lato = 1.2
+shader_parameter/tinta = Color(0.93, 0.96, 1, 1)
+shader_parameter/sole = 1.7
+shader_parameter/licheni = 0.25
