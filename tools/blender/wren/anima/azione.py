@@ -37,7 +37,6 @@ PREDEFINITI = {
     "altezza_volo": 1.0,  # amplifica la salita del bacino e dei piedi quando tutti e due sono in aria
     "tempi": None,  # coppie [secondo della cattura, secondo finale]
     "alza_bacino": 0.0,
-    "passo_largo": 1.0,  # di quanto i piedi si aprono e si incrociano di lato rispetto al bacino: un passo laterale che diventa corsa
     "inclina": None,  # coppie [secondo finale, gradi in avanti] aggiunte al busto
     "specchia": False,
     "corpo_a_terra": False,
@@ -197,13 +196,6 @@ def aggiungi_passi(scheda, j, pos):
             sposta[:, j[src + nome]] = piede_
         sposta[:, j[src + "Leg"]] = 0.5 * (piede_ + corpo)
     pos += sposta
-    largo = scheda["passo_largo"]
-    if largo != 1.0:
-        centro = pos[:, 0, 0].copy()
-        for src in ("Left", "Right"):
-            for nome, k in (("Foot", largo), ("ToeBase", largo), ("Leg", (1 + largo) / 2)):
-                i = j[src + nome]
-                pos[:, i, 0] = centro + (pos[:, i, 0] - centro) * k
 
 
 def appoggi(punta, caviglia, terra, scheda, lato):

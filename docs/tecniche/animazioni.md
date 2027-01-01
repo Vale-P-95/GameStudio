@@ -342,15 +342,14 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Scartate al primo giro:** 02_08 per il colpo leggero con la lama su un piano (ora la direzione della lama è data a mano); 80_71 senza specchiarla (caricava dal lato sbagliato).
 
 ### Salti nuovi, atterraggi, passo furtivo e corsa laterale
-- **Che cosa fa:** Dà a Wren le pose di due salti, tre atterraggi, camminata accovacciata, corsa laterale e passo di guardia.
-- **Stato:** in prova. Solo pose ferme, in attesa del parere di Valerio (1/1/2027). Niente nel gioco.
-- **Dove sta:** `tools/blender/wren/anima/azione.py` e `parete_pose.py`, schede `salto_pari`, `presa_volo`, `atterra_basso`, `atterra_corsa`, `furtivo`, `laterale_incrocio`, `laterale`.
+- **Che cosa fa:** Darà a Wren due salti nuovi, atterraggi diversi per altezza, camminata accovacciata e corsa laterale.
+- **Stato:** in prova. Prime pose respinte da Valerio il 1/1/2027; si rifanno dai video veri. Niente nel gioco.
+- **Dove sta:** [fonti e video](../ricerche/salti-e-passi/README.md). Le schede respinte sono nella storia della PR 986.
 - **Costo:** nessuno in gioco oltre alle clip.
-- **Fonte:** [catture CMU e video guardati](../ricerche/salti-e-passi/README.md)
-- **Problema:** mancano un salto che si fermi sui varchi corti, un salto che si aggrappa, il passo furtivo; con il nemico agganciato Wren va di lato con il ciclo della corsa in avanti.
-- **Come funziona:** la cattura passa sullo scheletro con `azione.py`, come gli altri salti. `passo_largo` apre e incrocia di più i piedi: trasforma una camminata laterale nelle pose di una corsa. Il balzo con presa si scrive con `parete_pose.py` e finisce nella posa appesa già approvata.
-- **Misurato:** mani sul bordo a 0 mm nelle tre pose agganciate; ginocchio al massimo a 139° (naturale 138°, atleti 144°).
-- **Limite:** pose provate sul Wren prima dei ritocchi a orecchio, manica e presa. Scivolamento dei piedi, vestiti da vicino e cicli chiusi si controllano quando si anima.
+- **Fonte:** [video guardati](../ricerche/salti-e-passi/README.md)
+- **Problema:** mancano un salto da fermo che copra i varchi corti, un salto che si aggrappa e il passo furtivo; con il nemico agganciato Wren va di lato con il ciclo della corsa in avanti.
+- **Scartato:** pose ricavate dall'archivio CMU, con lo scheletro stilizzato come riferimento, e pose scritte a mano. Le mosse non si capivano e mancava il video vero (E-292).
+- **Come funziona:** per ogni mossa un video vero di lato, pose ricavate dai suoi fotogrammi, tavola con il fotogramma accanto a Wren, poi animazione.
 
 ### Guardia degli scarponi
 - **Che cosa fa:** Evita che gli scarponi entrino negli scalini, guardando un attimo avanti.
