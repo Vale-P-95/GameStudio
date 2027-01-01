@@ -4,7 +4,8 @@
 
 Il ciclo va da un appoggio destro al successivo. Dalla presa vengono tempi, pose, braccia e busto. Si correggono a mano:
 la deriva in altezza e in profondita' di GEM-X, il ritmo (i due passi durano uguale), l'appoggio (neutro: arriva tutta la
-pianta, appena prima il tallone, e resta a terra finche' la caviglia lo permette) e la quota, cosi' la testa resta sotto i ripari. Coordinate di Blender: avanti -Y, sinistra +X.
+pianta, appena prima il tallone, e resta a terra finche' la caviglia lo permette) e la quota,
+cosi' la testa resta sotto i ripari. Il busto sta di tre quarti, sinistra avanti, e la mano sinistra sul fodero. Coordinate di Blender: avanti -Y, sinistra +X.
 """
 
 import math
@@ -22,31 +23,41 @@ sys.path[:0] = [QUI, os.path.join(QUI, "../corpo")]
 import appoggia_cintura  # noqa: E402
 import appoggia_giacca  # noqa: E402
 import cammina as C  # noqa: E402
+import mano_al_fodero  # noqa: E402
 import tocca_corpo  # noqa: E402
 
-APPOGGI = (36.0, 62.0, 83.3)  # fotogrammi del video: destro, sinistro, destro
-DURATA = 118  # fotogrammi a 60 al secondo: 1,97 s, come nel video
-PASSO = 1.65  # metri di un ciclo, due passi
+APPOGGI = (18.0, 42.0, 66.5)  # fotogrammi del video: destro, sinistro, destro
+DURATA = 86  # fotogrammi a 60 al secondo: 1,43 s, un passo ogni 0,7 s. Il video ne fa uno al secondo: cosi' resta la velocita' di gioco
+PASSO = 1.20  # metri di un ciclo, due passi
 # contatto, pianta tutta giu', tallone che si alza, stacco: frazioni del ciclo dal proprio appoggio
 FASI = (0.0, 0.07, 0.31, 0.585)
 REGOLE = C.REGOLE | {
     "falcata": 1.0,
-    "quota": -0.30,  # bacino sotto quello in piedi
+    "quota": -0.325,  # bacino sotto quello in piedi
     "bacino_verticale": 0.6,
     "bacino_arco": 0.0,
-    "bacino_giro": 1.0,
+    "bacino_giro": 0.4,  # nel video il busto si chiude e si apre di 10 gradi a ogni passo: qui resta di tre quarti
     "bacino_laterale": 1.0,  # gia' in metri, vedi ONDEGGIA
     "inclina_bacino": 30.0,
-    "inclina_petto": 55.0,
+    "inclina_petto": 46.0,
     "inclina_testa": 4.0,
-    "petto_giro": 1.0,
+    "petto_giro": 0.2,
     "testa": 0.35,
     "clavicola": 0.6,
-    "braccia": 1.0,
+    "braccia": 0.85,  # la destra resta bassa e oscilla poco
     "gomito": 1.0,
     "gomito_minimo": 10.0,
-    "apri_braccia": 0.0,
-    "larghezza_passo": 0.088,
+    "apri_braccia": 9.0,
+    "larghezza_passo": 0.115,
+    "volta_bacino": -28.0,
+    "volta_petto": -43.0,
+    "volta_testa": 0.0,
+    "piega_bacino": -8.0,
+    "piega_petto": -30.0,
+    "bacino_fianco": 0.08,
+    "punta_fuori_L": 2.0,  # il piede che guida guarda avanti, quello dietro e' piu' aperto: la posa di chi sta di tre quarti
+    "punta_fuori_R": 20.0,
+    "braccia_uguali": False,
     "ginocchio_fuori": 0.2,
     "luce_punta": 0.03,
     "piega_punta": 44.0,
@@ -59,10 +70,10 @@ REGOLE = C.REGOLE | {
 }
 ALZATA = 0.6  # quanto resta dell'altezza del piede in volo
 ARRIVO = 5.0  # gradi del piede al contatto: punta appena su
-SPINTA = 0.7  # quanto resta dell'alzata del tallone dell'attore, in spinta e in volo
+SPINTA = 0.9  # quanto resta dell'alzata del tallone dell'attore, in spinta e in volo
 PUNTA_SU = 7.0  # gradi: l'attore passa con la punta alta 40, Wren la tiene quasi parallela al terreno
 OLTRE = 0.01  # metri oltre il punto d'appoggio a cui il piede puo' arrivare in volo
-ONDEGGIA = 0.025  # metri: il peso va sopra il piede d'appoggio (dal video di fronte)
+ONDEGGIA = 0.025  # metri: il peso va sopra il piede d'appoggio (dal video di fronte della prima versione)
 NOMI = {"Hips": "Hips", "Spine1": "Chest", "Neck": "Neck1", "Head": "Head"}
 for _s in ("Left", "Right"):
     NOMI |= {_s + a: _s + b for a, b in (("UpLeg", "Leg"), ("Leg", "Shin"), ("Foot", "Foot"), ("ToeBase", "ToeBase"), ("Arm", "Arm"),
@@ -82,7 +93,8 @@ def leggi(percorso):
     riposo = netta(d["rest_T"][1:, :3, :3])
     rot = a_mondo @ netta(d["cam_T"][:, 1:, :3, :3]) @ riposo.transpose(0, 2, 1)
     h = pos[:, nomi.index("Hips")]
-    v = h[round(APPOGGI[2])] - h[round(APPOGGI[0])]
+    # la strada e' quella di traverso alla camera: la profondita' che GEM-X stima deriva e la storceva di 18 gradi
+    v = a_mondo[:, 0] * np.sign((h[round(APPOGGI[2])] - h[round(APPOGGI[0])]) @ a_mondo[:, 0])
     m = C.CAMBIO @ np.array(Matrix.Rotation(-math.atan2(v[0], v[2]), 3, "Y"))
     pos = np.einsum("ab,tjb->tja", m, pos[:, quali])
     rot = np.einsum("ab,tjbc,dc->tjad", m, rot[:, quali], C.CAMBIO)
@@ -132,28 +144,51 @@ def ciclo(percorso, gamba):
     return c
 
 
+def mani_fuori_dal_corpo(ob, c, rifai, nome, uguale=False):
+    """Scosta il braccio destro finche' sfiora i vestiti; il sinistro sta sul fodero e non si tocca.
+
+    rifai(scosta) da' le pose; uguale=True usa una sola correzione per tutto il ciclo, cosi' il braccio fermo non trema.
+    """
+    n = c["n"]
+    corpo, scosta = tocca_corpo.Corpo(), {q: np.zeros((n, 3)) for q in "LR"}
+    corpo.punti["L"] = {}
+    for giro in range(5):
+        if uguale:
+            dentro, p, fuori, *_ = corpo.peggiore(0)["R"]
+            peggio, spinta = dentro, np.zeros((n, 3))
+            if dentro > 0.003:
+                leva = p - corpo.ossa["DEF-upper_arm.R"].head
+                spinta[:] = np.array(leva.cross(fuori)) / leva.length_squared * (dentro + 0.004)
+        else:
+            spinte, peggio = corpo.spinte(n, True)
+            spinta = spinte["R"]
+        print("mano e avambraccio destri nel corpo, mm:", round(1000 * peggio))
+        if peggio < 0.005 or giro == 4:
+            return
+        scosta["R"] = scosta["R"] + spinta
+        bpy.data.actions.remove(ob.animation_data.action)
+        C.scrivi(ob, c, *rifai(scosta), nome)
+
+
 def main():
     presa, rig, uscita = sys.argv[1:4]
     bpy.ops.wm.open_mainfile(filepath=rig)
     ob = next(o for o in bpy.data.objects if o.type == "ARMATURE")
     gamba = ob.data.bones["DEF-thigh.L"].length + ob.data.bones["DEF-shin.L"].length
-    c = ciclo(presa, gamba) | {k: REGOLE[k] for k in ("chiude_dita", "lembi")}
-    forma = C.forma_scarpone(ob)
-    P, pose, piedi, misure = C.anima(ob, c, REGOLE, forma)
-    azione = C.scrivi(ob, c, P, pose, "furtivo")
+    c = ciclo(presa, gamba) | {k: REGOLE[k] for k in ("chiude_dita", "lembi")} | {"impugna": "L"}
+    forma, fodero, misure = C.forma_scarpone(ob), mano_al_fodero.Fodero(ob), {}
+
+    def rifai(scosta=None):
+        P, pose, _, m = C.anima(ob, c, REGOLE, forma, scosta)
+        misure.update(m)
+        return P, fodero.tieni(P, pose)
+
+    C.scrivi(ob, c, *rifai(), "furtivo")
     if "svelto" not in sys.argv:
-        corpo, scosta = tocca_corpo.Corpo(), {q: np.zeros((c["n"], 3)) for q in "LR"}
-        for _ in range(4):
-            spinte, peggio = corpo.spinte(c["n"], True)
-            print("mani e avambracci nel corpo, mm:", round(1000 * peggio))
-            if peggio < 0.005:
-                break
-            scosta = {q: scosta[q] + spinte[q] for q in "LR"}
-            P, pose, piedi, misure = C.anima(ob, c, REGOLE, forma, scosta)
-            bpy.data.actions.remove(azione)
-            azione = C.scrivi(ob, c, P, pose, "furtivo")
+        mani_fuori_dal_corpo(ob, c, rifai, "furtivo")
         appoggia_giacca.appoggia(ob, c["n"] + 1, True)
         appoggia_cintura.appoggia(ob, c["n"], True)
+    azione = ob.animation_data.action
     azione["velocita"] = c["velocita"]
     bpy.context.scene.frame_end = c["n"]  # l'ultimo fotogramma ripete il primo: nel gioco il giro si chiude senza sosta
     print("durata %.3f s, velocita' %.2f m/s, ciclo %.2f m, bacino %.3f m, fasi %s"
