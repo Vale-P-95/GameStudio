@@ -1,5 +1,7 @@
 # Roadmap: prima il gioco, poi Steam
 
+> **Il quadro completo e aggiornato del gioco è in [PROGETTO.md](PROGETTO.md).** Le fasi di questa roadmap descrivono il piano iniziale verso Steam; dove non coincidono, vale PROGETTO.md.
+
 Studio: one-person indie studio (Valerio). Obiettivo: pubblicare su Steam almeno un videogioco originale.
 Orizzonte: **9–12 mesi**. Le durate sono stime per uno sviluppatore solo, part-time o full-time ridotto, con forte uso di AI e tool.
 

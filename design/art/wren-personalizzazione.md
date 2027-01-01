@@ -1,5 +1,7 @@
 # Wren: personalizzazione e look di presentazione
 
+> **Archiviato il 30/12/2026 (D-099).** Descrive la fase iniziale superata e non fa testo. Oggi vale la [pagina di Wren](../../docs/stato/wren.md).
+
 > **In pausa dal 27/12/2026.** Wren ha un solo vestito e una sola spada (D-076), è un uomo di 20 anni (D-071) alto 1,80 m (D-080). Questo documento riguarda il modello precedente, ancora nel gioco.
 
 21 dicembre 2026 · Autore: sessione "Personalizzare Wren con armi e vestiti" · Stato: **bozza, modelli dai concept in gioco**

@@ -1,13 +1,13 @@
 # GameStudio
 
-RPG d'azione originale in terza persona, realismo fantasy di ambientazione medievale, senza contorno disegnato (D-078). **Adesso un solo scenario: il porto di The Narrows, con Wren e le sue animazioni.** Il quadro completo e le pagine più recenti sono in `main` (`git show origin/main:docs/PROGETTO.md`).
+RPG d'azione originale in terza persona, realismo fantasy di ambientazione medievale, senza contorno disegnato (D-078). **Adesso un solo scenario: il porto di The Narrows, con Wren e le sue animazioni.** Il quadro completo è in [docs/PROGETTO.md](docs/PROGETTO.md).
 
 **La fase iniziale fantasy (20-27/12/2026) è superata:** `design/narrative/`, `design/bestiary/`, `design/mechanics/`, `docs/world-lore.md`, le altre terre e il vecchio Wren non si usano come regola. Trama, personaggi e creature nuovi arriveranno dopo.
 
 ## Come si lavora
 
 - Parla con Valerio in italiano semplice. Gioco e identificatori del codice in inglese.
-- **Git LFS ha 10 GB di traffico al mese:** mai `git lfs fetch` o `pull` senza i file scritti per nome in `-I`. Prima di scaricare leggi [docs/REGOLE.md](docs/REGOLE.md) §1.11.
+- **Git LFS ha 10 GB di traffico al mese:** mai `git lfs fetch` o `pull` senza i file scritti per nome in `-I`. Prima di scaricare leggi [docs/REGOLE.md](docs/REGOLE.md) §1.15.
 - **Il lavoro concordato si porta avanti senza chiedere il permesso a ogni passo:** file, commit, PR e unione. Si chiede prima di cose nuove non concordate, di passi che non si possono annullare, di spese e di generare video. Una domanda senza risposta non è un sì.
 - Una PR che fissa una scelta di gioco senza una sua decisione non si unisce.
 - Se due fonti si contraddicono vale la decisione più recente di Valerio, poi `docs/REGOLE.md`.
@@ -27,6 +27,8 @@ Solo la parte che serve, cercando i titoli (`grep -n '^##'`) invece di aprire il
 | [docs/ERRORI.md](docs/ERRORI.md) | quando qualcosa non va | cercare per parola; ogni errore nuovo si scrive |
 | [docs/IDEAS.md](docs/IDEAS.md) | se prendi spunto da un altro gioco | ispirazione, mai copia |
 | [design/art/guida-prompt-higgsfield.md](design/art/guida-prompt-higgsfield.md) | prima di un prompt Higgsfield | con `docs/REGOLE.md` §2 |
+| [design/art/guida-riferimenti-reali.md](design/art/guida-riferimenti-reali.md) | prima di riprodurre qualcosa di vero | foto e video di riferimento, licenze, scheda dei tratti |
+| [docs/REPOSITORY.md](docs/REPOSITORY.md) | se serve sapere dove va una cosa o quanto spazio c'è | cartelle e limiti del repository |
 
 ## Tecnica
 
