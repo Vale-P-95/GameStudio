@@ -2,7 +2,7 @@
 
 Regola di Valerio: prima di un compito apri **la riga della tua disciplina**, carica quelle skill ed **eseguile** (passi, modelli, script); leggerle non basta. Nel riepilogo elenca quelle usate e segnala quelle che mancavano. Se una skill contraddice un documento approvato, vince il documento. Le skill danno il metodo, i documenti i contenuti ([PROGETTO.md](PROGETTO.md)).
 
-Le skill stanno in `.claude/skills/`, gli agenti in `.claude/agents/`; fonti e licenze in [third-party/claude-plugins.md](third-party/claude-plugins.md). Se non sai quale serve: `router` o `next-step`.
+Le skill stanno in `.claude/skills/`, gli agenti in `.claude/agents/`; fonti e licenze in [third-party/claude-plugins.md](third-party/claude-plugins.md). Se non sai quale serve: `next-step`.
 
 ## Gioco attuale
 
@@ -11,22 +11,18 @@ Le skill stanno in `.claude/skills/`, gli agenti in `.claude/agents/`; fonti e l
 | Animazioni di Wren | `blender-animation`, `blender-character-rigging`, `keyframe-coach` | `godot-animation`, `game-feel`, `state-machine`, `blender-facial-shapekeys`, `blender-clothing`, `blender-hair-grooming` | `design/art/guida-animazioni.md`, `docs/stato/wren.md` |
 | Modelli 3D | `blender-core`, `blender-export-pipelines` | vedi [Blender](#blender-e-3d) | `docs/REGOLE.md` §3 |
 | Immagini e Higgsfield | `asset-spec`, `create-game-assets` | `game-visuals`, `asset-audit`, `art-bible` (se cambia lo stile), `asset-gen` (solo con spesa concordata) | `design/art/guida-prompt-higgsfield.md`, `docs/REGOLE.md` §2 |
-| Ambienti e mappa | `level-design` | `godot-genre-open-world`, `blender-environment-kits`, `procedural-gen`, `team-level` | `design/levels/narrows/`, `docs/stato/narrows.md` |
+| Ambienti e mappa | `level-design` | `godot-genre-open-world`, `blender-environment-kits`, `procedural-gen` | `design/levels/narrows/`, `docs/stato/narrows.md` |
 | Programmazione | `godot-gdscript`, `godot-nodes-scenes`, `godot-resources` | vedi [Godot](#programmazione-godot) | `docs/decisions/` |
-| Movimento e combattimento | `design-action-combat` | `godot-combat-system`, `ability-system`, `camera-systems`, `input-systems`, `team-combat` | `docs/PROGETTO.md` §5 |
+| Movimento e combattimento | `design-action-combat` | `godot-combat-system`, `ability-system`, `camera-systems`, `input-systems` | `docs/PROGETTO.md` §5 |
 | Meccaniche nuove | `design-system`, `quick-design` | `map-systems`, `brainstorm`, `rpg`, `godot-genre-action-rpg`, `godot-inventory-system`, `balance-check`, `design-review` | `docs/PROGETTO.md` §5 |
 | Prestazioni | `performance-optimization` | `perf-profile`, `multithreading`, `blender-game-optimization`, `soak-test` | `docs/REGOLE.md` §6, `docs/tecniche/fluidita.md` |
-| Audio | `audio-design` | `godot-audio`, `team-audio` | `design/audio/guida-prompt-suoni.md` |
-| Menu e interfaccia | `game-ui-ux`, `godot-ui-control` | `ux-design`, `ux-review`, `team-ui` | `design/ui-ux/` |
-| Test e bug | `godot-gdscript-headless-testing`, `smoke-check` | `qa-plan`, `regression-suite`, `test-helpers`, `bug-report`, `playtest-report`, `team-qa` | `docs/ERRORI.md` |
+| Audio | `audio-design` | `godot-audio` | `design/audio/guida-prompt-suoni.md` |
+| Menu e interfaccia | `game-ui-ux`, `godot-ui-control` | `ux-design`, `ux-review` | `design/ui-ux/` |
+| Test e bug | `godot-gdscript-headless-testing`, `smoke-check` | `qa-plan`, `regression-suite`, `test-helpers`, `bug-report`, `playtest-report` | `docs/ERRORI.md` |
 | Ispirazioni | `analisi-giochi-riferimento`, `verifica-fonti` | | `docs/IDEAS.md` |
 | Produzione e coordinamento | `next-step` | `stay-within-limits`, `scope-check`, `estimate`, `project-stage-detect`, `consistency-check`, `propagate-design-change` | `docs/COORDINATION.md` |
-| Architettura | `architecture-decision` | `architecture-review`, `tech-debt`, `code-review` | `docs/decisions/` |
-| Prototipi | `prototype-fast` | `vertical-slice` | |
-
-## In pausa: trama, personaggi e creature
-
-Da riprendere quando Valerio lo chiede, con personaggi e creature nuovi e realistici: `story-structure-game`, `quest-narrative-coherence`, `game-narrative`, `gd-narrative-design`, `character-design-narrative`, `design-plot-twist`, `worldbuilding`, `worldbuilding-and-lore`, `quest-mission-design`, `narrative-and-quest-design`, `game-quest-narrative-architect`, `godot-quest-system`, `dialogue-manager`, `dialogue-systems`, `localize`, `design-fictional-creature`, `game-ai`, `ai-behavior-trees-utility-ai`, `ai-navigation`, `game-bosses`, `team-narrative`.
+| Architettura | `architecture-decision` | `code-review` | `docs/decisions/` |
+| Prototipi | `prototype-fast` | | |
 
 ## Programmazione Godot
 
@@ -71,14 +67,24 @@ Quando una skill non copre uno strumento o un'API dà errore, consulta il [manua
 | ElevenLabs | suoni e musica, a lotti che Valerio ascolta |
 | playwright, `webapp-testing` | pagine web e schermate |
 
-## Non usate
+## Tolte il 1/1/2027
 
-In `.claude/settings.json` (`skillOverrides`):
+Su richiesta di Valerio: 84 skill mai usate o legate alla fase superata. Il loro nome e la descrizione si caricavano in ogni sessione (circa 22.000 caratteri, su 49.000). Per riprenderne una:
 
-- **Spente**, perché di altri generi o tecniche: `card-game`, `fps-shooter`, `platformer`, `puzzle`, `roguelike`, `tower-defense`, `visual-novel`, `game-jam`, `survival-crafting`, `godot-csharp`, `godot-multiplayer`, `godot-2d-movement`, `godot-tilemap`.
-- **Solo il nome**, perché rimandate: pubblicazione e lancio (`release-checklist`, `launch-checklist`, `team-release`, `day-one-patch`, `hotfix`, `patch-notes`, `write-changelog`), live ops (`team-live-ops`), nomi vecchi (`help`, `settings`, `changelog`).
+```bash
+git checkout 2703eacc -- .claude/skills/<nome>
+```
 
-Gli agenti Unity e Unreal sono archiviati in `.claude/agents-archive/`. Le altre skill del framework (avvio, documenti, sprint, storie, controllo delle skill) restano installate e si usano solo se un compito le richiama.
+Se una skill rimasta o un agente ne nomina una tolta, quel passo si salta.
+
+| Gruppo | Skill |
+|---|---|
+| Trama, personaggi e creature | `ai-authored-content-coherence`, `ai-behavior-trees-utility-ai`, `ai-navigation`, `character-design-narrative`, `design-fictional-creature`, `design-plot-twist`, `dialogue-manager`, `dialogue-systems`, `game-ai`, `game-bosses`, `game-narrative`, `game-quest-narrative-architect`, `gd-narrative-design`, `godot-quest-system`, `localize`, `narrative-and-quest-design`, `pacing-and-the-player-journey`, `quest-mission-design`, `quest-narrative-coherence`, `story-structure-game`, `team-narrative`, `worldbuilding`, `worldbuilding-and-lore` |
+| Altri generi, stili e motori | `blender-stylized-npr`, `card-game`, `engine-guide`, `fps-shooter`, `game-docs`, `game-jam`, `game-loop`, `godot-2d-movement`, `godot-csharp`, `godot-multiplayer`, `godot-tilemap`, `platformer`, `puzzle`, `roguelike`, `router`, `survival-crafting`, `tower-defense`, `visual-novel` |
+| Pubblicazione e gestione dopo il lancio | `patch-notes`, `release-checklist`, `security-audit`, `team-live-ops`, `team-release`, `write-changelog` |
+| Gestione del framework (sprint, storie, documenti di pre-produzione, squadre) | `adopt`, `architecture-review`, `asset-audit`, `bug-triage`, `content-audit`, `create-architecture`, `create-control-manifest`, `create-epics`, `create-stories`, `cut`, `gate-check`, `milestone-review`, `onboard`, `project-settings`, `prototype`, `retrospective`, `reverse-document`, `review-all-gdds`, `setup-engine`, `skill-improve`, `skill-test`, `soak-test`, `sprint-plan`, `sprint-status`, `start`, `story-readiness`, `team-audio`, `team-combat`, `team-level`, `team-polish`, `team-qa`, `team-ui`, `tech-debt`, `test-evidence-review`, `test-flakiness`, `test-setup`, `vertical-slice` |
+
+Tornano quando serve: le skill di trama e creature quando Valerio riapre quel lavoro, quelle di pubblicazione quando chiede di preparare Steam. Restano, senza costo finché non le si chiama, `changelog`, `day-one-patch`, `dev-story`, `help`, `hotfix`, `launch-checklist`, `settings`, `story-done`. Gli agenti Unity e Unreal restano archiviati in `.claude/agents-archive/`.
 
 ## Mancanze note
 
@@ -89,4 +95,4 @@ Gli agenti Unity e Unreal sono archiviati in `.claude/agents-archive/`. Le altre
 
 Chi aggiunge o toglie una skill aggiorna questa pagina nella stessa PR.
 
-**Versioni copiate da fuori:** `keyframe-coach`, commit `9d21312d4984f78188b7317df74c1890f64df812`, MIT, senza modifiche; sui nostri GLB le righe `INTERPOLATION` e le giunte sotto 1 cm sono falsi allarmi. `gd-narrative-design`: `dialogue_audit.py` corretto in locale per riconoscere `$>` e `$>>`; va riapplicato se la skill si aggiorna.
+**Versioni copiate da fuori:** `keyframe-coach`, commit `9d21312d4984f78188b7317df74c1890f64df812`, MIT, senza modifiche; sui nostri GLB le righe `INTERPOLATION` e le giunte sotto 1 cm sono falsi allarmi. Chi riprende `gd-narrative-design` la prende dal commit indicato sopra: contiene la correzione locale a `dialogue_audit.py`.
