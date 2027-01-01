@@ -332,7 +332,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 29 | 14 | 5 |
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
-| [Edifici e oggetti](#edifici-e-oggetti) | 26 | 5 | 21 |
+| [Edifici e oggetti](#edifici-e-oggetti) | 27 | 5 | 22 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
 | [Suono e musica](#suono-e-musica) | 10 | 3 | 3 |
 | [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 23 |  | 1 |
@@ -708,6 +708,7 @@ Schede complete: [tecniche/edifici.md](tecniche/edifici.md)
 | <a id="corno-dallarme-uno-squillo-di-sintesi-con-la-risposta-delle-scogliere"></a>[Corno d'allarme: uno squillo di sintesi con la risposta delle scogliere](tecniche/edifici.md#corno-dallarme-uno-squillo-di-sintesi-con-la-risposta-delle-scogliere) | nel porto di prova | Dal tetto della vedetta Wren suona il corno: uno squillo di tre secondi e quattro echi sempre più sordi. |
 | <a id="sacco-che-dondola-doppio-pendolo-smorzato-senza-corpo-solido"></a>[Sacco che dondola: doppio pendolo smorzato, senza corpo solido](tecniche/edifici.md#sacco-che-dondola-doppio-pendolo-smorzato-senza-corpo-solido) | nel porto di prova | I due sacchi della corderia si piegano al collo e oscillano quando Wren li colpisce o ci passa contro. |
 | <a id="ritoccare-un-oggetto-in-un-modello-finito-e-finestre-con-una-stanza-finta"></a>[Ritoccare un oggetto in un modello finito, e finestre con una stanza finta](tecniche/edifici.md#ritoccare-un-oggetto-in-un-modello-finito-e-finestre-con-una-stanza-finta) | nel porto di prova | cambia un solo oggetto di un modello del porto senza muovere gli altri, anche dentro le stanze con la luce già calcolata; dà profondità alle finestre dei muri pieni. |
+| <a id="vuoti-nei-muri-finiti-un-modello-solo-di-riempimenti-trovati-con-i-raggi"></a>[Vuoti nei muri finiti: un modello solo di riempimenti, trovati con i raggi](tecniche/edifici.md#vuoti-nei-muri-finiti-un-modello-solo-di-riempimenti-trovati-con-i-raggi) | nel porto di prova | chiude i punti dei muri, delle scale e degli archi del porto da cui si vedeva il cielo o il buio, senza rifare i modelli già approvati. |
 | <a id="piante-da-raccogliere-negli-orti"></a>[Piante da raccogliere negli orti](tecniche/edifici.md#piante-da-raccogliere-negli-orti) | nel porto di prova | quattro piante curative con sagoma e colore diversi, riconoscibili da lontano, da raccogliere o masticare per un effetto a tempo. |
 
 ### Modelli, Blender e tavole
