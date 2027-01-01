@@ -427,8 +427,8 @@ def quanta_sabbia(x, y):
     lungo = np.array([math.sin(math.radians(9.8)), -math.cos(math.radians(9.8))])  # dalla poppa alla prua
     levante = sfuma((x - asse.x) * -lungo[1] + (y - asse.y) * lungo[0], -2.0, 3.0)  # il porto sta a levante: di la' l'onda non arriva
     riparo = sfuma(d, 1.2, 3.0) * (0.25 + 0.75 * levante)
-    conche = sfuma(macchia, -0.02, 0.30) * riparo
-    fianco = (1 - sfuma(distance(NAVE, sp), 0.5, 2.6)) * levante * sfuma(macchia, -0.45, 0.0)
+    conche = sfuma(macchia, -0.12, 0.20) * riparo
+    fianco = (1 - sfuma(distance(NAVE, sp), 0.8, 3.1)) * levante * sfuma(macchia, -0.45, 0.0)
     x0, _, y0, y1 = PONTILETTO
     pali = (1 - sfuma(np.hypot(np.maximum(np.maximum(x0 - 0.9 - x, x + 23.4), 0), np.maximum(np.maximum(y0 - 0.9 - y, y - y1 - 0.9), 0)) + 0.9 * macchia, 0.0, 0.9))
     m = np.maximum.reduce([conche, fianco, pali])
@@ -445,7 +445,7 @@ def sabbia(passo=0.07, rado=3):
     roccia = suolo(x, y)[0].reshape(X.shape)
     m, macchia = (k.reshape(X.shape) for k in quanta_sabbia(x, y))
     liscia = gaussian_filter(np.maximum(roccia, -2.4), 0.55 / passo)
-    velo = liscia - 0.085 + 0.10 * m + 0.012 * macchia
+    velo = liscia - 0.085 + 0.115 * m + 0.012 * macchia
     pozza = np.maximum.reduce([sfuma(in_pozza(x, y, i), 0.05, 0.3) for i in range(len(POZZE))]).reshape(X.shape)
     velo = velo * (1 - pozza) + (gaussian_filter(roccia, 0.16 / passo) - 0.015 + 0.06 * m + 0.05 * macchia) * pozza  # nelle pozze segue il fondo
     X, Y, velo, roccia, m, macchia = (k[::rado, ::rado] for k in (X, Y, velo, roccia, m, macchia))

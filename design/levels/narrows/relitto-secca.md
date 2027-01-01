@@ -2,7 +2,7 @@
 
 Grigio percorribile, seconda misura: Valerio ha chiesto la nave più grande del 25% e meno legno monocromo (28/12/2026, 16:25). Misure in `tools/blender/narrows_porto/zone/relitto.py`, disegni con `disegna_relitto.py`, fonti in [relitti e cocche](../../../docs/ricerche/relitti-e-cocche/README.md). Skill usata: `level-design`.
 
-**Modello finito, a passi (1/1/2027):** 1 scafo, ponte, stiva e cabina: fatto, aspetta il parere di Valerio; 2 albero, corde, argano, carico e arredi; 3 roccia della secca e pontiletto: fatti e approvati (1/1/2027, 19:55 UTC); sabbia aggiunta, da far vedere. Script: `tools/blender/narrows_porto/zone/relitto_nave.py`, `secca_rupe.py`, `secca_pontiletto.py`.
+**Modello finito, a passi (1/1/2027):** 1 scafo, ponte, stiva e cabina: fatto, aspetta il parere di Valerio; 2 albero, corde, argano, carico e arredi; 3 roccia della secca e pontiletto: fatti e approvati (1/1/2027, 19:55 UTC); sabbia aggiunta nella quantità chiesta da lui. Script: `tools/blender/narrows_porto/zone/relitto_nave.py`, `secca_rupe.py`, `secca_pontiletto.py`.
 
 ## Nave nera (D-118, supera gli aspetti descritti sotto)
 Script: `relitto_nave.py` (scafo) e `relitto_poppa.py` (poppa e cio' che sporge). Tavole: [prima e dopo](../../../production/qa/evidence/narrows-porto/nave-nera-prima-dopo-2027-01-01.jpg), [misure](../../../production/qa/evidence/narrows-porto/nave-nera-misure-2027-01-01.jpg).
