@@ -326,5 +326,31 @@
     "context7@claude-plugins-official": true,
     "playwright@claude-plugins-official": true,
     "security-guidance@claude-plugins-official": true
+  },
+  "skillOverrides": {
+    "card-game": "off",
+    "fps-shooter": "off",
+    "platformer": "off",
+    "puzzle": "off",
+    "roguelike": "off",
+    "tower-defense": "off",
+    "visual-novel": "off",
+    "game-jam": "off",
+    "survival-crafting": "off",
+    "godot-csharp": "off",
+    "godot-multiplayer": "off",
+    "godot-2d-movement": "off",
+    "godot-tilemap": "off",
+    "release-checklist": "name-only",
+    "launch-checklist": "name-only",
+    "team-release": "name-only",
+    "day-one-patch": "name-only",
+    "hotfix": "name-only",
+    "patch-notes": "name-only",
+    "write-changelog": "name-only",
+    "team-live-ops": "name-only",
+    "help": "name-only",
+    "settings": "name-only",
+    "changelog": "name-only"
   }
 }
