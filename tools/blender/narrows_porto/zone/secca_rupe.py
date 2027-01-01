@@ -74,6 +74,7 @@ def leggi_pianta():
 
 
 NAVE, VIE, SCOGLI = leggi_pianta()
+LUOGHI = MultiPoint([(q["punto"][0], -q["punto"][2]) for q in DATI["luoghi"].values()])  # qui Wren compare: roccia spianata
 
 
 def in_pozza(x, y, i):
@@ -124,6 +125,7 @@ def suolo(x, y):
     vicino_nave, vicino_via = distance(NAVE, sp), distance(VIE, sp)
     calmo = np.minimum(0.16 + 0.84 * sfuma(vicino_nave, 0.3, 2.6), 0.42 + 0.58 * sfuma(vicino_via, 0.5, 2.0))
     calmo = np.minimum(calmo, 0.12 + 0.88 * sfuma(40.6 - y, 0, 3))
+    calmo = np.minimum(calmo, 0.10 + 0.90 * sfuma(distance(LUOGHI, sp), 0.9, 2.6))
     h = PIANO - 0.035 + (salto + 0.012) * calmo - 0.055 * crepa * calmo
     h = h + 0.16 * np.exp(-(((d - 2.6) / 1.5) ** 2)) * (rumore(q, 0.35, 51) + 0.1) * calmo  # dossi verso il mare
     # il bordo: tre o quattro cenge, poi la parete sott'acqua
