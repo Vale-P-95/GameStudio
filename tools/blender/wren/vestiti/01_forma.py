@@ -26,7 +26,8 @@ else:
 GIRO=lambda p:(np.c_[np.abs(p[:,0]),p[:,1:]]-[.200,.05,1.40])@u(np.array([.965,0,-.26]))
 if fa_:   # gilet imbottito: poggia sulla camicia gia' caduta, senza maniche
     k=iu[braccio[iu]<np.interp(V[iu,2],[1.27,1.35],[.16,.8])];d=cKDTree(V[k]).query(P,workers=-1)[0];tr=np.where((s<0)&(arm<.5),-d,d);y=sotto_farsetto()[0];dc=cKDTree(y).query(P,workers=-1,distance_upper_bound=.16)[0]
-    s=chiuso(np.minimum(tr-.006,np.minimum(dc,.16)-.0080),.09);off=0;ef=nd.label((s>0).reshape(sh))[0];s=np.where((ef.ravel()==ef[0,0,0])|(s<0),s,-.02)   # niente vuoti dentro, altrimenti restano due superfici
+    s0_=np.minimum(tr-.006,np.minimum(dc,.16)-.0080);s=chiuso(s0_,.09);zb=1.506+.42*(P[:,1]-.03);wc=ls((z-zb+.010)/.022)*(1-ls((np.hypot(P[:,0],P[:,1]-.035)-.112)/.03));s=s*(1-wc)+chiuso(np.minimum(tr-.012,np.minimum(dc,.16)-.0070),.03)*wc;   # il colletto sta diritto attorno al collo: li' la conca fra collo e spalla non si riempie
+    off=0;ef=nd.label((s>0).reshape(sh))[0];s=np.where((ef.ravel()==ef[0,0,0])|(s<0),s,-.02)   # niente vuoti dentro, altrimenti restano due superfici
 elif not ca:
     k=iu[braccio[iu]<.25];d=cKDTree(V[k]).query(P,workers=-1)[0];dentro_=(s<0)&(arm<.5);tr=np.where(dentro_,-d,d);tr=chiuso(tr,.07)
     s=np.where((z>1.44),s-off,np.minimum(tr-bu,np.where(arm>.02,s-off,.12)))
@@ -71,7 +72,7 @@ if ca:
     v,t=taglia(v,t,1.045-.02*ls((-v[:,1]+.02)/.15)-v[:,2]);v,t=taglia(v,t,v[:,2]-.105)
 elif fa_:
     v,t=taglia(v,t,v[:,2]-.866);gr_=-.012-GIRO(v)+.012*ls((.03-v[:,1])/.10);bs=1.240-v[:,2];v,t=taglia(v,t,np.where(np.abs(v[:,0])>.10,np.maximum(gr_,bs)+.5*np.maximum(.016-np.abs(gr_-bs),0)**2/.032,1))   # giro manica tondo sotto l'ascella
-    v,t=taglia(v,t,1.526+.35*(v[:,1]-.03)-v[:,2]);w=.0012+.030*ls((v[:,2]-1.452)/.085);v,t=taglia(v,t,np.where((v[:,1]<.03)&(v[:,2]>1.448),np.abs(v[:,0])-w,1))
+    v,t=taglia(v,t,1.551+.42*(v[:,1]-.03)-v[:,2]);w=.0012+.017*ls((v[:,2]-1.474)/.05);v,t=taglia(v,t,np.where((v[:,1]<.03)&(v[:,2]>1.470),np.abs(v[:,0])-w,1))
 else:
     v,t=taglia(v,t,v[:,2]-.885);f_=u(G['polso']-G['gomito']);l=np.c_[np.abs(v[:,0]),v[:,1:]]-G['gomito'];v,t=taglia(v,t,np.where(np.abs(v[:,0])>.24,.082-l@f_,1))
     v,t=taglia(v,t,1.532+.35*(v[:,1]-.03)-v[:,2])                       # bordo del colletto, piu' alto dietro

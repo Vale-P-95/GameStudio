@@ -1,4 +1,4 @@
-"""Tavole per il giudizio dalle foto di Godot: 05_tavole.py <cartella d'uscita>. Foto attese in /tmp, da foto.sh della cartella di prova: w1, w6 e dd vestito intero, v1 e w5 senza farsetto, w4 soli calzoni, m1 e m2 braccia aperte e alte, k1 e prec_* la versione subito prima; p_w1, p_w4, p_w5, p_dd per la versione di prima"""
+"""Tavole per il giudizio dalle foto di Godot: 05_tavole.py <cartella d'uscita>. Foto attese in /tmp, da foto.sh della cartella di prova: w1, w6 e dd vestito intero, v1 e w5 senza farsetto, w4 soli calzoni, m1 e m2 braccia aperte e alte, prec_* e pre2_* le versioni subito prima; p_w1, p_w4, p_w5, p_dd per la versione di prima"""
 import sys,numpy as np;from PIL import Image,ImageDraw,ImageFont
 U=sys.argv[1];T='/mnt/project-files/wren/tavole-definitive/';ft=lambda s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',s)
 def foto(n,i):return Image.open(f'/tmp/{n}_{i:02d}.png').convert('RGB')
@@ -32,4 +32,7 @@ Q=lambda n,i:foto(n,i).crop((150,110,650,610))   # dalle 12 pose, la posa a brac
 tavola([[cella(Q('prec_n_dd',2),640,640,'prima: camicia'),cella(Q('n_dd',2),640,640,'adesso: camicia'),cella(Q('prec_dd',2),640,640,'prima: con farsetto'),cella(Q('dd',2),640,640,'adesso: con farsetto')],
     [cella(foto('m1',i),640,640,'adesso: '+s) for i,s in((1,'sotto il braccio'),(2,'dorsali'),(3,'di tre quarti dietro'),(5,'braccia in alto'))],
     [cella(foto('m2',i),640,640,'adesso: '+s) for i,s in((1,'sotto il braccio'),(2,'dorsali'),(3,'di tre quarti dietro'),(5,'braccia in alto'))]],'Braccia aperte, in Godot: la camicia segue fianco e dorsali','6-braccia-aperte.jpg')
-tavola([[cella(foto(n,i),640,640,s) for n,i,s in(('k1',2,'prima, davanti'),('m2',4,'adesso, davanti'),('k1',3,'prima, dietro'),('m2',6,'adesso, dietro'))]],'Bordo della spalla del farsetto con le braccia in alto','7-spalla-braccia-alte.jpg')
+R=lambda n,i,q:rit(foto(n,i),q)   # pre2_ = le stesse foto della versione approvata, prima delle tre correzioni
+tavola([[intera(rit(b,(.235,.02,.335,.37)),560,720,'tavola approvata'),cella(R('pre2_w6',0,(.11,0,.89,1)),560,720,'prima'),cella(R('w6',0,(.11,0,.89,1)),560,720,'adesso')],
+    [cella(R(p+'w6',i,(0,0,1,1)),560,560,e+', '+s) for p,e in(('pre2_','prima'),('','adesso')) for i,s in((2,'collo'),)]+[cella(R('w6',1,(.2,0,.8,.6)),560,560,'adesso, collo dietro')]],'Farsetto: colletto diritto e cucitura in mezzo, in Godot','7-correzioni-farsetto.jpg')
+tavola([[cella(R(p+f,i,q),640,640,f'{e}: {s}') for p,e in(('pre2_','prima'),('','adesso')) for f,i,q,s in C8] for C8 in((('m2',0,(.55,.1,.95,.5),'bordo sulla spalla'),('dd',10,(.3,0,.9,.6),'a gamba alzata')),(('n_dd',8,(.35,.05,.75,.45),'camicia, accosciato'),('n_dd',10,(.35,.1,.75,.5),'camicia, gamba alzata')))],'Le correzioni nelle pose, in Godot','8-correzioni-pose.jpg')

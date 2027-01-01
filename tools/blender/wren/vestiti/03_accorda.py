@@ -115,6 +115,35 @@ if not ca:
     for k in ks:
         if not k.startswith('gomito'):
             for _ in range(12):D[k]=D[k]+fo*(Ls@D[k]-D[k])
+if not ca:   # alzare una gamba non muove le spalle: nella caduta camicia e farsetto scivolavano un po' e a gamba alzata il giro manica si apriva
+    for k in ks:
+        if k.startswith('anca'):D[k]=D[k]*(1-ls((X[:,2]-1.16)/.16))[:,None]
+if fa_:   # il bordo del giro manica: la spinta punto per punto lo seghetta, si liscia lungo il bordo e si accompagna la stoffa vicina
+    eb=e1[np.bincount(ie1.ravel())==1];eb=eb[(X[eb[:,0],2]>1.0)&(np.hypot(X[eb[:,0],0],X[eb[:,0],1]-.035)>.11)];nb=np.unique(eb);dv,vi_=cKDTree(X[nb]).query(X);vi_=nb[vi_];pe=(1-ls(dv/.022))[:,None]
+    Bo=sp.coo_matrix((np.ones(len(eb)*2),(np.r_[eb[:,0],eb[:,1]],np.r_[eb[:,1],eb[:,0]])),shape=(len(X),)*2).tocsr();Bo.data[:]=1;gr_=np.asarray(Bo.sum(1)).ravel();Bo=sp.diags(1/np.maximum(gr_,1))@Bo
+    for k in ks:
+        if k.startswith('spalla'):
+            b_=D[k].copy()
+            for _ in range(60):b_[nb]=.5*b_[nb]+.5*(Bo@b_)[nb]
+            D[k]=D[k]+pe*(b_-D[k])[vi_]
+if fa_ and os.path.exists('ve/camicia_forme.npz'):   # a braccia aperte la manica saliva sopra il bordo del farsetto e lo faceva sembrare strappato: vicino al bordo il farsetto sta sempre 8 mm sopra la camicia (3-4 se li prendono spessori e cuciture)
+    from capo import Capo
+    cm=Capo('camicia');nc=norm(cm.X,cm.f);vc=np.sign(((cm.X-[0,0,1.2])*nc)[np.abs(cm.X[:,0])<.2].sum());vn=dv<.045;pv=(1-ls((dv-.012)/.032));bi=np.where(vn)[0]
+    for h in range(8):
+        for no,(a_,b_) in C:
+            Cp,Vp,Np,T,M,wL,wR=dati[no]
+            if not any(k.startswith('spalla') for k in (*wL,*wR)):continue
+            x=X+sum((w*D[k]*la for k,w in wL.items()),np.zeros_like(X))+sum((w*D[k]*(1-la) for k,w in wR.items()),np.zeros_like(X));y=np.einsum('vij,vj->vi',M[:,:,:3],x)+M[:,:,3];yc=cm.posa(a_,b_);Nc=norm(yc,cm.f)*vc
+            d,i=cKDTree(yc).query(y[bi],k=10);o=np.linalg.norm(cm.X[i]-X[bi][:,None],axis=2)<.06;j=o.argmax(1);r=np.arange(len(bi));i=i[r,j];s=((y[bi]-yc[i])*Nc[i]).sum(1);p_=np.zeros(len(X));p_[bi]=np.where(o[r,j]&(d[r,j]<.04)&(s>-.03),np.clip(.008-s,0,.006),0);p_*=pv
+            if h==7:print('bordo sotto la camicia',no,int((s<0).sum()),flush=True)
+            Nq=np.zeros_like(X);Nq[bi]=Nc[i];q=Nq*p_[:,None];e=q
+            for _ in range(10):
+                e=L@e;e[nb]=.5*e[nb]+.5*(Bo@e)[nb];e=e+Nq*np.maximum(p_*.8-(e*Nq).sum(1),0)[:,None]*(h<6)
+            e=torna(M[:,:,:3],e)
+            for ww,l_ in((wL,la),(wR,1-la)):
+                sp_={k:w for k,w in ww.items() if k.startswith('spalla')};t=sum(w*w for w in sp_.values())
+                if t>.03:
+                    for k,w in sp_.items():D[k]+=e*l_*min(w/t,1.)
 for no,_ in C:
     a=valuta(no,False)
     if os.environ.get('DOVE')==no:x_=X+sum((w*D[k]*la for k,w in dati[no][5].items()),0*X)+sum((w*D[k]*(1-la) for k,w in dati[no][6].items()),0*X);y_=np.einsum('vij,vj->vi',dati[no][4][:,:,:3],x_)+dati[no][4][:,:,3];i_=sub[dati[no][3].query(y_)[1]];s_=((y_-dati[no][1][i_])*dati[no][2][i_]).sum(1);print('dove',np.c_[X,s_*1e3][s_<-.002].round(3)[:30])

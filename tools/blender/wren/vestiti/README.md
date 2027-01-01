@@ -1,6 +1,6 @@
 # Vestiti di Wren sul corpo nuovo: camicia, calzoni e farsetto
 
-Dal corpo approvato (D-122) a tre capi separati, con forme correttive proprie. Aspettano il parere di Valerio; non sono nel gioco. [Piano](../../../../design/art/wren-vestiti-piano.md), [come funziona](../../../../docs/tecniche/wren.md#camicia-e-calzoni-da-stoffa-simulata).
+Dal corpo approvato (D-122) a tre capi separati, con forme correttive proprie. Approvati da Valerio (D-127); non sono nel gioco. [Piano](../../../../design/art/wren-vestiti-piano.md), [come funziona](../../../../docs/tecniche/wren.md#camicia-e-calzoni-da-stoffa-simulata).
 
 ## Che cosa serve
 
@@ -17,6 +17,7 @@ Prima i calzoni, poi la camicia che ci cade sopra, per ultimo il farsetto (`fars
 | `02_cade.py <capo> riposo` | la stoffa cade con il corpo fermo | `ve/<capo>_riposo.npz` |
 | `02_cade.py <capo> <forme>` | la stoffa in ogni posa correttiva | `ve/pose/` |
 | `03_accorda.py <capo> [giri]` | accorda le pieghe fra loro finché la pelle non buca, e misura; 14 giri, per la camicia 18, per il farsetto 5 | `ve/<capo>_forme.npz` |
+| `03b_piega_anca.py` | solo camicia, dopo il suo 03: da accosciato fa ponte sulla piega dell'anca e i calzoni non la bucano | `ve/camicia_forme.npz` |
 | `04_cuci.py <capo>` | spessore, risvolti, lacci, UV e texture | `ve/<capo>_gioco.pkl`, `texture/` |
 | `VESTITI=camicia,calzoni,farsetto ../corpo-nuovo/16_gioco.py` | personaggio per Godot con i capi, senza la pelle sempre nascosta | `gioco/wren_corpo.glb` |
 | `05_tavole.py <cartella>` | tavola approvata, prima e dopo affiancati; legge da `/tmp` le foto elencate in testa allo script, fatte da `aiuti/farsetto/finale.sh` | la cartella indicata |

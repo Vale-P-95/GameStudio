@@ -1,6 +1,6 @@
 # Vestiti di Wren sul corpo nuovo: piano
 
-**Stato:** 1/1/2027. Il corpo è approvato (D-122). Tappa 1, camicia attillata (D-123) e calzoni, e tappa 2, farsetto, fatte: [in piedi](../../production/qa/evidence/wren-vestiti/1-in-piedi.jpg), [farsetto](../../production/qa/evidence/wren-vestiti/3-farsetto.jpg), aspettano il parere di Valerio. Al farsetto mancano il colletto diritto e la cucitura centrale della tavola. Le altre tappe cominciano dopo. Crediti spesi: zero.
+**Stato:** 1/1/2027. Il corpo è approvato (D-122). Tappa 1, camicia attillata (D-123) e calzoni, e tappa 2, farsetto, fatte: [in piedi](../../production/qa/evidence/wren-vestiti/1-in-piedi.jpg), [farsetto](../../production/qa/evidence/wren-vestiti/3-farsetto.jpg): approvate da Valerio (D-127), con il [colletto diritto e la cucitura centrale](../../production/qa/evidence/wren-vestiti/7-correzioni-farsetto.jpg) aggiunti dopo. Prossima: la giacca di cuoio. Crediti spesi: zero.
 
 **Riferimenti approvati** (file del progetto, `wren/tavole-definitive/`): `3-vestito.png` per come cadono addosso, `7-vestito-smontato.png` per i pezzi e i materiali, `8-mani-stivali.png` per gli stivali, `4-spada.png` per i passanti. Un solo vestito (D-071), solo il Wren realistico (D-104).
 

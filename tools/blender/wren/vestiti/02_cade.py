@@ -30,7 +30,7 @@ Lm=sp.identity(len(x))-.5*lap(f,len(x));S.prepara(x,anf,extra);z_=x[:,2]
 if ca:
     sopra=z_>1.0;sotto=z_<.125;stretta=(z_>.36)&(z_<.425);anc=np.where(sopra|sotto|stretta)[0];ka=np.where(sopra[anc],.35,np.where(stretta[anc],.012,.12))   # a meta polpaccio la stringe lo stivale
 else:
-    l=(np.c_[np.abs(x[:,0]),x[:,1:]]-G['gomito'])@AV;pol=(np.abs(x[:,0])>.24)&(l>.040)&(not fa_);col_=z_>1.466;anc=np.where(pol|col_)[0];ka=np.where(pol[anc],.10+.25*ls((l[anc]-.040)/.022),.10)   # sotto il risvolto la manica e' tenuta: se si arriccia lo buca
+    l=(np.c_[np.abs(x[:,0]),x[:,1:]]-G['gomito'])@AV;pol=(np.abs(x[:,0])>.24)&(l>.040)&(not fa_);nk_=(np.hypot(x[:,0],x[:,1]-.035)<.118)|(not fa_);col_=z_>1.466;anc=np.where(pol|col_)[0];ka=np.where(pol[anc],.10+.25*ls((l[anc]-.040)/.022),.10)   # sotto il risvolto la manica e' tenuta: se si arriccia lo buca
 S.presa=.05 if ca else .08;S.appendi(sopra if ca else z_>1.455)
 sub=iu if not(ca or fa_) else iu[braccio[iu]<(.3 if ca else np.interp(V[iu,2],[1.27,1.35],[.3,.9]))]
 t0=time.time()
@@ -67,9 +67,10 @@ if cosa==['riposo']:
             c=S.contatto(y,V,n_,cKDTree(V[S.sub]));s=((y-c[0])*c[1]).sum(1)-c[2];y-=np.where(c[3]&(s<0),s,0)[:,None]*c[1]
             y=y*(1-.3*q)+.3*q*(Lm@y)
     else:   # via il dente di sega dei quadrati sulle creste
-        fe=np.zeros(len(x),bool);fe[anc]=1;fe|=S.bo&(not fa_)
+        fe=np.zeros(len(x),bool);fe[anc]=1;fe|=S.bo&((not fa_)|((z_>1.45)&nk_))
         for _ in range(8 if fa_ else 2):y=np.where(fe[:,None],y,Lm@y)   # l'imbottitura non fa grinze fini
         if fa_:
+            wk=ls((z_-1.33)/.13)[:,None];y=y*(1-wk)+x*wk   # imbottito: le spalle tengono la forma del taglio. Trattenute solo sopra 1,466 il giro manica fa un dente
             q5=(ls((np.abs(x[:,0])-.11)/.04)*ls((1.275-z_)/.02)*ls((z_-1.17)/.05))[:,None]   # sotto l'ascella il bordo accosta al fianco
             for _ in range(40):y=y+q5*(Lm@y-y)
             b_,m_=sotto_farsetto();Tb=cKDTree(b_)
@@ -78,6 +79,8 @@ if cosa==['riposo']:
                 for _ in range(12):e_=np.maximum(Lm@e_,o_)
                 for _ in range(4):e_=Lm@e_
                 nf=norm(y,f);nf*=np.sign((nf*n_[anf]).sum());y=y+nf*e_[:,None]
+            q7=(ls((z_-1.41)/.03)*(1-ls((z_-1.50)/.03))*~S.bo)[:,None]   # dove comincia la parte tenuta al collo, niente gradino
+            for _ in range(40):y=y+q7*(Lm@y-y)
             q6=(ls((z_-.93)/.04)*ls((1.11-z_)/.05))[:,None]   # alla vita, dove sotto finisce la camicia, niente gradino
             for _ in range(45):y=y+q6*(Lm@y-y)
             print('farsetto: luce minima su cio che copre, mm',(s_[d_<.03].min()*1e3).round(1))
@@ -85,6 +88,14 @@ if cosa==['riposo']:
         zb=ls((np.abs(x[:,0])-.10)/.05)*ls((z_-1.02)/.12)*(1-ls((z_-1.22)/.13))*(1-ls((Wf[:,col('DEF-upper_arm','DEF-forearm','DEF-elbow','DEF-deltoid')].sum(1)-.15)/.25)*(not fa_));Ts=cKDTree(V[S.sub]);nb=norm(V,F);nb=nb*np.sign((nb*n_).sum())
         for _ in range(30):
             y=y+.35*(zb*~S.bo)[:,None]*(Lm@y-y);d_,i_=Ts.query(y);i_=S.sub[i_];s_=((y-V[i_])*nb[i_]).sum(1);o_=(.012 if fa_ else .006)+.045*(1-zb);y=y-np.where((zb>0)&(s_>o_),.5*(s_-o_),0)[:,None]*nb[i_]
+    if fa_ and os.path.exists('ve/camicia_riposo.npz'):   # il bordo del giro manica sta 8 mm sopra la camicia gia' a riposo, altrimenti la manica lo copre a tratti e sembra strappato
+        c_=np.load('ve/camicia_riposo.npz');cx,cn=c_['x'],norm(c_['x'],c_['f']);cn=cn*np.sign(((cx-[0,0,1.2])*cn)[np.abs(cx[:,0])<.2].sum());q_=np.sort(np.stack([f,np.roll(f,-1,1)],2).reshape(-1,2),1);u_,k_=np.unique(q_,axis=0,return_counts=True);u_=u_[k_==1]
+        u_=u_[(y[u_[:,0],2]>1.0)&(np.hypot(y[u_[:,0],0],y[u_[:,0],1]-.035)>.11)];nb=np.unique(u_);dv=cKDTree(y[nb]).query(y)[0];pv=1-ls((dv-.012)/.035);Ly=sp.identity(len(y))-lap(f,len(y))
+        for _ in range(12):
+            d_,i_=cKDTree(cx).query(y);s_=((y-cx[i_])*cn[i_]).sum(1);r_=np.where((d_<.03)&(pv>0),np.clip(.008-s_,0,.003),0)*pv;e_=cn[i_]*r_[:,None]
+            for _ in range(8):e_=Ly@e_
+            y=y+e_
+        print('bordo sopra la camicia mm',(np.percentile(s_[nb],[0,5,50])*1e3).round(1))
     np.savez(f've/{capo}_riposo.npz',x=y,f=f,f0=f0,n0=len(x0),W0=W0,K0=K0,P=P.data,Pi=P.indices,Pp=P.indptr,anc=anc,extra=S.extra);print(capo,'riposo s',round(time.time()-t0,1),'moto residuo mm',(S.ultimo.mean()*1e3).round(3),'luce minima mm',(np.percentile(S.luce,[0,1,50])*1e3).round(1));sys.exit()
 z=np.load(f've/{capo}_riposo.npz');X=z['x'];Kf=(P@K0.reshape(len(x0),-1)).reshape(len(x),-1,3)
 def chiavi(p):
