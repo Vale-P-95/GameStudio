@@ -52,6 +52,9 @@
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/pontile.glb" id="46_jetty"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/cancello.glb" id="47_gate"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/panca.glb" id="48_bench"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/banchina.glb" id="51_quay"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/zone/raft_works.gd" id="52_raft"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/zattera.glb" id="53_raft"]
 
 [node name="NarrowsZone" instance=ExtResource("1_harbour")]
 script = ExtResource("2_zone")
@@ -211,6 +214,19 @@ far_from = Dictionary[String, float]({
 script = ExtResource("4_corner")
 model = ExtResource("46_fills")
 casters = PackedStringArray("RiempieCantina", "RiempieCase", "RiempieRimessa", "RiempieTorre", "RiempieVedetta", "RiempieVeleria")
+
+[node name="Banchina" type="Node3D" parent="."]
+script = ExtResource("4_corner")
+model = ExtResource("51_quay")
+replaces = PackedStringArray("Banchina", "Banchina, testa della scala", "Soglia della porta", "Piazzale della rimessa", "Pianerottolo del sale", "soglia del sale")
+
+[node name="ZatteraBotti" type="Node3D" parent="."]
+script = ExtResource("52_raft")
+model = ExtResource("53_raft")
+far_from = Dictionary[String, float]({
+"Zattera": 16.0
+})
+far_shadows = true
 
 [node name="Casotto" type="Node3D" parent="."]
 script = ExtResource("35_works")

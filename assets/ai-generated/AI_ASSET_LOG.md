@@ -1120,6 +1120,10 @@ CONSTRAINTS: no costume, cloak, weapon, props, scenery, other people, text, logo
 
 Due tavole di costruzione, `gpt_image_2_6`, 16:9, 4K, 3,25 crediti l'una (6,5 in tutto): `0187f868-6cd1-4b42-a57f-e50a97c84267` (pontile), `3eba364d-ea68-4833-a8b4-b2ec17c5b442` (cancello e panca). Approvate da Valerio l'1/1/2027. I modelli sono nostri, fatti in Blender. Prompt: [scheda](prompts/pontile-cancello-panca-2027-01-01.md).
 
+## Tavola della zattera di botti (1/1/2027)
+
+Una tavola di costruzione, `gpt_image_2_6`, 16:9, 4K, 3,25 crediti: `edb247c3-ca35-4bf5-84ec-4b1cd7fb0c1d`. Approvata da Valerio l'1/1/2027 con tre correzioni (D-125). Il modello è nostro, fatto in Blender. Prompt: [scheda](prompts/zattera-2027-01-01.md).
+
 ## Passo basso di tre quarti: pose con l'attore 2 (1/1/2027, D-119)
 
 Solo riferimento di movimento, non entrano nel gioco. Richiesta di Valerio: postura più di tre quarti, passi più corti, gambe un po' più larghe; personaggio giocabile, non un ladro; il movimento serve per non farsi notare e per passare sotto gli ostacoli. Higgsfield `gpt_image_2_6`, 2K, 16:9. Spesi 9,75 crediti. File in `/mnt/project-files/animazioni/passo-furtivo-tre-quarti/`. Pose approvate da Valerio.
