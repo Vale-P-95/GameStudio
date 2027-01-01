@@ -15,15 +15,8 @@ on:
       - "**/.gdformatrc"
       - "tools/requirements-dev.txt"
       - ".github/workflows/gdscript-lint.yml"
-  pull_request:
-    paths:
-      - "**/*.gd"
-      - "**/gdlintrc"
-      - "**/.gdlintrc"
-      - "**/gdformatrc"
-      - "**/.gdformatrc"
-      - "tools/requirements-dev.txt"
-      - ".github/workflows/gdscript-lint.yml"
+  # Sulle PR lo chiama godot-ci.yml, che ne riporta l'esito nel controllo "Via libera".
+  workflow_call:
   workflow_dispatch:
 
 permissions:
