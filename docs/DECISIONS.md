@@ -5,7 +5,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 **Come si legge.** Cerca per parola o per numero (`grep -n "acqua" docs/DECISIONS.md`), non leggere il file intero.
 **Come si scrive.** Chi applica una decisione di Valerio aggiunge la riga nella stessa PR, sotto il suo gruppo. Una decisione non si cancella: se cambia idea si aggiunge una riga e la vecchia diventa *Sostituita*. Prima di prendere un numero controlla `main` e le PR aperte. Stato: *Approvata*, *Provvisoria*, *Sostituita*.
 
-**Prossimo numero libero: D-104.**
+**Prossimo numero libero: D-106.**
 
 ## Progetto e processo
 
@@ -27,6 +27,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 | D-101 | 30/12/2026 | Il titolo provvisorio *The Last Word of the Bestiary* va cambiato; il nuovo si sceglie dopo il 1/1/2027. Sostituisce il titolo di D-017 | Valerio, chat del progetto del 30/12/2026 | Approvata |
 | D-102 | 30/12/2026 | Lo stile dei menu "tavola illustrata" va cambiato, dal 1/1/2027. Sostituisce D-067 | Valerio, chat del progetto del 30/12/2026 | Approvata |
 | D-103 | 30/12/2026 | Ciclo giorno e notte: utile in sviluppo per controllare la resa con esposizioni diverse; se resterà nel gioco finale non è deciso | Valerio, chat del progetto del 30/12/2026 | Provvisoria |
+| D-104 | 30/12/2026 | Il Wren precedente è archiviato. In tutto (gioco, prove, tavole, animazioni e documenti) si usa solo il Wren nuovo. Le PR 563 e 580, sul corpo precedente, sono chiuse senza unirle | Valerio, chat del progetto del 30/12/2026; [stato](stato/wren.md) | Approvata |
 
 ## Stile, mondo e costruzione
 
@@ -50,6 +51,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 | D-089 | 29/12/2026 | Torre del porto: calce consumata su pietra scura di scogliera, scala di pietra esterna a giro con corda come corrimano e un tratto rovinato, altezza 22,7 m dal mare. La vedetta tiene il tetto piano e si sale con gradini di pietra, non con una scala a pioli | Valerio, chat del progetto, 29/12/2026 | Approvata; vedetta da rifare in grigio |
 | D-090 | 29/12/2026 | Danni agli edifici: spigoli rotti, crepe e pietre mancanti, pochi per zona e solo dove c'è un motivo. Riferimento: lo spigolo della rimessa verso il mare. Metodo nostro in Blender, nessun componente a pagamento | Valerio, chat del progetto, 29/12/2026 | Approvata |
 | D-092 | 29/12/2026 | Ombre del sole meno morbide solo di giorno; al tramonto restano come sono | Valerio, chat del progetto, 29/12/2026 | Approvata |
+| D-105 | 30/12/2026 | Un appiglio si riconosce dalla pietra che sporge **e** da un colore o un segno, sempre insieme. Forma e colore del segno si scelgono dopo una ricerca sui giochi simili | Valerio, chat del progetto del 30/12/2026 | Approvata; forma del segno da scegliere |
 
 ## Animazioni
 

@@ -67,9 +67,12 @@ Trama, creature e personaggi arriveranno dopo, **nuovi e realistici**: nulla si 
 - Passaggi liberi di 2 m (principali) e 1,2 m (secondari): valori proposti, da confermare con i comandi in mano.
 - Gli interni seguono la grandezza che si vede da fuori; ogni ambiente è diverso dagli altri.
 - Sui tetti non si cammina.
+- Un appiglio si riconosce dalla pietra che sporge e da un colore o un segno (D-105). La forma del segno si sceglie dopo una ricerca su giochi simili.
 - Danni (spigoli rotti, crepe, pietre mancanti): pochi per zona e solo dove c'è un motivo.
 
 ## 4. Wren
+
+Si usa solo il Wren nuovo, in gioco, prove, tavole e animazioni; quello precedente è archiviato (D-104).
 
 | Aspetto | Scelta |
 | --- | --- |
@@ -176,7 +179,7 @@ Si riusa lo **strumento**, non il contenuto: pipeline e controlli in `tools/` e 
 | --- | --- |
 | Trama e mondo | `design/narrative/`, [world-lore.md](world-lore.md), `design/registry/`, [quest-registry.md](quest-registry.md) |
 | Creature | `design/bestiary/` |
-| Meccaniche | `design/mechanics/` |
+| Meccaniche | `design/mechanics/` (le schede della fase iniziale) |
 | Terre | `design/levels/` (tranne ciò che riguarda il nuovo porto) |
 | Piani e presentazione | [ROADMAP.md](ROADMAP.md) (parti sulle fasi), [roadmap-produzione.md](roadmap-produzione.md), [pitch.md](pitch.md), [ADR 0002](decisions/0002-direzione-gioco.md) |
 | Stato delle altre terre | `docs/stato/` (Stillmere, Cedar Deep, Hollow Plains, Eight Vales, Floe, Scrivenhold) |
