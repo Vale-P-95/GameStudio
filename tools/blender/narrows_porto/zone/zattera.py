@@ -25,7 +25,7 @@ import orti  # noqa: E402
 import pezzi_veri as pv  # noqa: E402
 from corderia import CENERE, costruisci, trave  # noqa: E402
 from gru_ruota import FERRO  # noqa: E402
-from pontile_cancello_panca import LARICE, chiodo, perno, ritocca  # noqa: E402
+from pontile_cancello_panca import LARICE, chiodo, perno, ritocca, smussa  # noqa: E402
 
 M = 1.5  # mezzo lato
 PONTE = 0.30  # quota nel mondo del piano: il mare e' a -0,30
@@ -40,7 +40,7 @@ ASSE = -0.63  # l'asse delle botti: appena sotto il pelo dell'acqua
 RITTI_X, RITTO_Y, TESTA = (-1.05, 1.05), 1.40, 0.95
 FUNE = (1.70, 0.82)  # y e z della fune dentro gli anelli
 ANELLO = 0.055
-DOGHE = np.array([0.42, 0.34, 0.27])
+DOGHE = np.array([0.50, 0.40, 0.31])
 CANAPA = CENERE * (0.74, 0.66, 0.54)  # incatramata: piu' scura della fune
 RINOMINA = {"larice_marea": "zattera_larice", "quercia_catrame": "zattera_catrame", "ferro": "zattera_ferro", "scafo_miele": "zattera_doghe"}
 pv.LATI.update({n: pv.LATI[v] for v, n in RINOMINA.items() if v != "ferro"} | {"zattera_ferro": pv.LATI["ferro_arrugginito"], "scafo_miele": 1})
@@ -122,14 +122,17 @@ def botte(c, x, y, gira):
 
         pv.blocco(c, "scafo_miele", (largo * RAGGIO - 0.003, grosso, LUNGA), porta, 0.005, 0.30 if orti.LONTANO else 0.16, 0.0008, 0.0015,
                   DOGHE * c.a_caso(0.78, 1.15) * (1.05, 1, 0.94), fibra=2)
+    # il buio dietro le fessure: senza, fra una doga e l'altra si vedeva la schiuma
+    z = np.linspace(0.05, LUNGA - 0.05, 7)
+    pv.tornito(c, [(0.0, 0.05), *((pancia(q) - 0.012, q) for q in z), (0.0, LUNGA - 0.05)], posa, "scafo_miele", DOGHE * 0.35, 24)
     for h in (0.022, 0.125, 0.285, 0.615, 0.775, 0.878):  # i cerchi: sei, larghi quattro dita, ribattuti fuori dal filo del legno
         largo = 0.019
-        pv.tornito(c, [(pancia(h - largo) - 0.002, h - largo), (pancia(h - largo) + 0.007, h - largo), (pancia(h + largo) + 0.007, h + largo), (pancia(h + largo) - 0.002, h + largo)],
+        pv.tornito(c, [(pancia(h - largo) - 0.002, h - largo), (pancia(h - largo) + 0.010, h - largo), (pancia(h + largo) + 0.010, h + largo), (pancia(h + largo) - 0.002, h + largo)],
                    posa, "ferro", FERRO * c.a_caso(1.25, 1.7), 36)
         if not orti.LONTANO:
             for d in (0.0, 0.11):
                 a = 0.6 + h * 9 + d
-                dove = posa(np.array([[math.cos(a) * (pancia(h) + 0.007), math.sin(a) * (pancia(h) + 0.007), h]]))[0]
+                dove = posa(np.array([[math.cos(a) * (pancia(h) + 0.010), math.sin(a) * (pancia(h) + 0.010), h]]))[0]
                 verso = posa(np.array([[math.cos(a), math.sin(a), h]]))[0] - posa(np.array([[0.0, 0.0, h]]))[0]
                 pv.tornito(c, [(0.011, -0.002), (0.009, 0.004), (0.0, 0.006)], lambda p, v=verso, d_=dove: p @ base_di(v) + d_, "ferro", FERRO * 1.5, 7)
     dentro = pancia(LUNGA) - grosso + 0.002
@@ -184,15 +187,14 @@ def legature(c):
 def ritti(c):
     for x in RITTI_X:
         s = math.copysign(1, x)
-        trave(c, (x, RITTO_Y, SOTTO_CORRENTI - 0.06), (x, RITTO_Y, TESTA), 0.14, 0.14, LARICE * 0.96, (0, 1, 0), "larice_marea", spacchi=2, storta=0.003, tondo=0.022)
+        ritocca(c, lambda: trave(c, (x, RITTO_Y, SOTTO_CORRENTI - 0.06), (x, RITTO_Y, TESTA), 0.14, 0.14, LARICE * 0.96, (0, 1, 0), "larice_marea", spacchi=2, storta=0.003, tondo=0.022, passo=0.06),
+                punti=smussa(TESTA, (x, RITTO_Y), 0.07))
         # il puntone: dal ritto al corrente della fila di botti, in diagonale, cosi' regge e non ingombra il passaggio
         alto, basso = np.array([x - s * 0.05, RITTO_Y - 0.05, 0.60]), np.array([x - s * 0.40, RITTO_Y - 0.40, -0.02])
         trave(c, alto, basso, 0.085, 0.085, LARICE * 0.90, (s * 0.7, -0.7, 0), "larice_marea", spacchi=1, storta=0.002)
-        fuori = np.array([-s, -1, 0]) / math.sqrt(2)
-        for p, z in ((alto + fuori * 0.02, 0.53), (basso - fuori * 0.03, 0.06)):
-            lungo = np.array([s, -1, 0]) / math.sqrt(2)
-            q = np.array([p[0], p[1], z]) + (fuori * -0.04 if z > 0.3 else fuori * -0.005)
-            perno(c, q + lungo * 0.044, lungo, 0.016)
+        lungo = np.array([s, -1, 0]) / math.sqrt(2)  # i perni stanno in mezzo alla faccia del puntone
+        for t in (0.13, 0.80):
+            perno(c, alto + (basso - alto) * t + lungo * 0.0425, lungo, 0.016)
         braccio(c, x)
         perno(c, (x + s * 0.070, RITTO_Y, 0.10), (s, 0, 0), 0.022)
 

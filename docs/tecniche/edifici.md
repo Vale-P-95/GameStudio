@@ -266,18 +266,18 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Zattera a fune e pareti della banchina: che galleggia e che chiude
 - **Che cosa fa:** sostituisce la zattera grigia con una di sei botti che viaggia lungo una fune tesa, e chiude con pietra vera i punti in cui si vedeva il blocco grigio della banchina.
-- **Stato:** nel porto di prova dal 1/1/2027, nodi `Banchina` e `ZatteraBotti`; tavola della zattera approvata da Valerio l'1/1/2027, modello da far vedere.
+- **Stato:** nel porto di prova dal 1/1/2027, nodi `Banchina` e `ZatteraBotti`; tavola della zattera e modello approvati da Valerio l'1/1/2027.
 - **Dove sta:** [zattera.py](../../tools/blender/narrows_porto/zone/zattera.py), [banchina.py](../../tools/blender/narrows_porto/zone/banchina.py), [raft_works.gd](../../src/levels/narrows_porto/zone/raft_works.gd), fossa dell'approdo in `scava_l_approdo` di [zone.py](../../tools/blender/narrows_porto/zone/zone.py); prove `test_the_quay_shows_no_grey` e `test_the_raft_floats_and_runs_on_its_rope`.
 - **Come sta su la zattera:** assi su sei correnti, correnti imbullonati a quattro traverse, traverse posate dove una botte finisce e l'altra comincia, cunei ai lati, due legature doppie per botte. Sei botti chiuse spostano circa 1,7 t (conto sulle misure, non una prova), la zattera con Wren ne pesa circa 0,85.
 - **Fune:** la disegna il gioco, perché gli anelli la sollevano dove passa la zattera e fra un punto e l'altro pende un poco. Si ricalcola solo mentre la zattera si muove. Ferma Wren all'altezza della vita, non la telecamera.
 - **Fondale:** alla spiaggia c'erano 5-30 cm d'acqua e le botti pescano 38 cm: la zattera sarebbe stata in secca. Davanti al pontile la sabbia è scavata a -0,85; cambia solo la quota, non le onde.
 - **Materiali che viaggiano:** macchie, alghe e balani di `superficie_porto.gdshader` stanno fermi nel mondo; su un pezzo che si muove gli scorrerebbero addosso. L'interruttore `viaggia` li attacca al pezzo e lascia la marea all'altezza del mare (`zattera_*.tres`, nessuna immagine nuova).
 - **Banchina:** il blocco grigio non si disegna più. Dentro restano anime piatte color malta, che si vedono solo in fondo alle fessure; a levante c'è il muro che mancava, con i cantonali, e sotto le lastre attorno alla scala un corso di pietre.
-- **Costo:** zattera 100 mila triangoli da vicino e 9 mila da 16 m in poi, un pezzo; banchina 547 KB. Millisecondi e memoria sul PC non misurati.
+- **Costo:** zattera 103 mila triangoli da vicino e 10 mila da 16 m in poi, un pezzo; banchina 547 KB. Millisecondi e memoria sul PC non misurati.
 - **Fonte:** nostra, sulla tavola approvata; traghetti a fune (Wikipedia, «Cable ferry») e ponte di botti in Erodiano 8.4. Nessuna foto vera di zattere di botti guardata: Wikimedia rifiutava i download.
 - **Immagine:** [tavola, prima e dopo](../../production/qa/evidence/narrows-porto/zattera-banchina-2027-01-01.jpg)
 - **Diverso dalla tavola:** le tre correzioni di D-125, quattro traverse invece di tre perché così poggiano sulle botti, il puntone va in diagonale verso la fila di botti.
-- **Errori da non rifare:** E-353.
+- **Errori da non rifare:** E-353. Una botte di sole doghe lascia vedere la schiuma nelle fessure, come puntini bianchi: dentro serve un corpo scuro. In Blender le tavole incatramate sembravano giuste, nel gioco erano arancioni: la tinta si giudica in Godot.
 
 ### Discesa agli scogli e scaletta del montacarichi: gradini di tre pietre, rupe a terrazze, botola che si apre da sotto
 - **Che cosa fa:** Le tre rampe che dal ciglio della vedetta scendono alla secca, e le tre scale a pioli dietro il montacarichi, dalla cantina al cortile della locanda.

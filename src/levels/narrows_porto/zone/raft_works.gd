@@ -8,7 +8,7 @@ class_name RaftWorks
 extends FinishedCorner
 
 const ROPE := "res://assets/art/environments/narrows_porto/corda.tres"
-const HEMP := Color(0.74, 0.66, 0.53)
+const HEMP := Color(0.66, 0.6, 0.5)
 const RAFT := "Zattera"
 ## Metres of rope for one repeat of its texture, and sides of the rope.
 const REPEAT := 0.12
