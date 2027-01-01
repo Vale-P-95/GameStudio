@@ -3,6 +3,10 @@
     python3 togli_dalla_stanza.py STANZA OGGETTO X0 X1 Y0 Y1 Z0 Z1 [CAMPIONI]
     python3 togli_dalla_stanza.py casa_pescatori CasaArredo 17.95 18.75 30.2 31.3 11.2 14 256
 
+    python3 togli_dalla_stanza.py STANZA ANTE [CAMPIONI]
+
+Con ANTE leva porte e scuri: le scatole girate sono gli ingombri del nodo `Ante` della scena, quindi va lanciato prima di `ante.py`.
+
 Rifare la stanza dal suo script sposterebbe di qualche millimetro pietre e assi approvate, perché nel frattempo i pezzi comuni
 sono cambiati. Qui si tolgono solo i corpi interi dentro la scatola (misure di Blender), dal modello e dalla sagoma delle ombre;
 le sonde della luce si rileggono dalla seconda UV, e la cottura riempie gli stessi texel.
@@ -11,6 +15,7 @@ CAMPIONI 0: toglie e basta, la luce resta quella di prima.
 import importlib
 import json
 import math
+import re
 import struct
 import sys
 from pathlib import Path
@@ -59,25 +64,49 @@ def scrivi(file, g, fogli):
                            + struct.pack("<II", len(corpo), 0x004E4942) + corpo)
 
 
-def togli(file, oggetto, scatola):
+def ante(nome):
+    """Le ante della stanza dalla sua scena: (centro, assi, mezze misure) in Godot."""
+    t = (Path(__file__).parents[3] / f"src/levels/narrows_porto/{nome}.tscn").read_text()
+    numeri = lambda q: np.array([float(v) for v in q.split(",")])
+    misure = {k: numeri(v) for k, v in re.findall(r'id="(Anta_\d+)"\]\nsize = Vector3\((.*?)\)', t)}
+    return [(numeri(m)[9:], numeri(m)[:9].reshape(3, 3), misure[k] / 2)
+            for m, k in re.findall(r'parent="Ante"\]\ntransform = Transform3D\((.*?)\)\nshape = SubResource\("(Anta_\d+)"\)', t)]
+
+
+def sporge(p, anta):
+    """Quali punti escono da un'anta con i suoi cardini, le traverse e l'anello."""
+    centro, assi, mezze = anta
+    return (np.abs((p - centro) @ assi) > mezze + (0.06, 0.05, 0.09)).any(1)
+
+
+def togli(file, oggetto, scatola=None, girate=(), salvi=("pietra", "calce", "assi", "coccio", "panno")):
     g, corpo = leggi(file)
     fogli = [dati(g, corpo, i) for i in range(len(g["accessors"]))]
-    x0, x1, y0, y1, z0, z1 = scatola
-    basso, alto = np.array([x0, z0, -y1]), np.array([x1, z1, -y0])
+    if scatola:
+        x0, x1, y0, y1, z0, z1 = scatola
+        basso, alto = np.array([x0, z0, -y1]), np.array([x1, z1, -y0])
+        prove = [lambda p: ((p < basso) | (p > alto)).any(1)]
+    else:
+        prove = [lambda p, a=a: sporge(p, a) for a in girate]
     via = 0
     for nodo in g["nodes"]:
         if "mesh" not in nodo or not nodo["name"].startswith(oggetto):
             continue
         assert not {"translation", "rotation", "scale", "matrix"} & set(nodo)
         for pezzo in g["meshes"][nodo["mesh"]]["primitives"]:
+            if girate and "material" in pezzo and g["materials"][pezzo["material"]]["name"] in salvi:
+                continue
             p, f = fogli[pezzo["attributes"]["POSITION"]], fogli[pezzo["indices"]].reshape(-1, 3).astype(int)
             _, unico = np.unique(np.round(p, 5), axis=0, return_inverse=True)
             unico = unico.reshape(-1)
             h = unico[f]
             a, b = np.r_[h[:, 0], h[:, 1]], np.r_[h[:, 1], h[:, 2]]
             n, corpi = connected_components(coo_matrix((np.ones(len(a)), (a, b)), (unico.max() + 1,) * 2), directed=False)
-            fuori = np.ones(n, bool)
-            fuori[np.unique(corpi[unico[((p < basso) | (p > alto)).any(1)]])] = False
+            fuori = np.zeros(n, bool)
+            for prova in prove:
+                dentro = np.ones(n, bool)
+                dentro[np.unique(corpi[unico[prova(p)]])] = False
+                fuori |= dentro
             male = fuori[corpi[unico]]
             if not male.any():
                 continue
@@ -91,6 +120,14 @@ def togli(file, oggetto, scatola):
                 fogli[i] = fogli[i][resta]
             fogli[pezzo["indices"]] = nuovo[f[buone]].astype(fogli[pezzo["indices"]].dtype).reshape(-1, 1)
     assert via, "nella scatola non c'è niente"
+    for m in g["meshes"]:  # un materiale rimasto senza facce esce dal modello
+        m["primitives"] = [q for q in m["primitives"] if len(fogli[q["indices"]])]
+    usati = sorted({i for m in g["meshes"] for q in m["primitives"] for i in (*q["attributes"].values(), q["indices"])})
+    posto = {i: k for k, i in enumerate(usati)}
+    for m in g["meshes"]:
+        for q in m["primitives"]:
+            q["attributes"], q["indices"] = {k: posto[i] for k, i in q["attributes"].items()}, posto[q["indices"]]
+    g["accessors"], fogli = [g["accessors"][i] for i in usati], [fogli[i] for i in usati]
     scrivi(file, g, fogli)
 
 
@@ -123,10 +160,16 @@ def sonde(file, righe):
 
 
 if __name__ == "__main__":
-    nome, oggetto, scatola = sys.argv[1], sys.argv[2], [float(v) for v in sys.argv[3:9]]
+    nome, oggetto = sys.argv[1], sys.argv[2]
+    if oggetto == "ANTE":
+        sys.argv[2:3] = ["", *["0"] * 6]
+    scatola = [float(v) for v in sys.argv[3:9]]
     campioni = int(sys.argv[9]) if len(sys.argv) > 9 else 256
     modello, luce = cl.CARTELLA / f"{nome}.glb", cl.CARTELLA / f"{nome}_luce.exr"
-    if scatola[0] < scatola[1]:  # una scatola vuota (0 0 0 0 0 0) rifà solo la luce
+    if oggetto == "ANTE":
+        togli(modello, "", girate=ante(nome))
+        togli(cl.CARTELLA / f"{nome}_ombra.glb", "Ombra", girate=ante(nome))
+    elif scatola[0] < scatola[1]:  # una scatola vuota (0 0 0 0 0 0) rifà solo la luce
         togli(modello, oggetto, scatola)
         togli(cl.CARTELLA / f"{nome}_ombra.glb", "Ombra", scatola)
     if campioni:

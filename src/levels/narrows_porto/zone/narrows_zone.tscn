@@ -44,6 +44,7 @@
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/anelli.glb" id="45_rings"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/ponte.glb" id="46_bridge"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/veleria.glb" id="47_loft"]
+[ext_resource type="PackedScene" path="res://src/levels/narrows_porto/zone/locanda_fuori.tscn" id="49_inn"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/riempimenti.glb" id="46_fills"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/raccordi.glb" id="46_joins"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/pontile.glb" id="46_jetty"]
@@ -201,6 +202,8 @@ far_from = Dictionary[String, float]({
 "AnelliOrmeggio": 16.0,
 "PietrePassanti": 16.0
 })
+
+[node name="LocandaFuori" parent="." instance=ExtResource("49_inn")]
 
 [node name="Riempimenti" type="Node3D" parent="."]
 script = ExtResource("4_corner")

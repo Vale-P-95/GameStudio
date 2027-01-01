@@ -20,6 +20,9 @@
   `corderia_erba.tres` e `vedetta_erba.tres` e stampano `far_from`. Si rilanciano se cambia `zone_grigio.json` o `riva_porto.glb`.
 - `ponte.glb`, `veleria.glb`: da `python3 zone/ponte.py USCITA.glb` e `python3 zone/veleria.py USCITA.glb`, che stampano `far_from`. I materiali si
   cambiano nella prima riga di costanti di ogni script.
+- `locanda_fuori.glb`: la locanda da fuori con pergola, tavoli e botti, da `zone/locanda_fuori.py assets/art/environments/narrows_porto`, che stampa anche `far_from`.
+  `intonaco_locanda`, `trave_locanda`, `trave_pergola`, `ceppo_vite`, `ardesia_locanda`: varianti di `intonaco_rosa`, `trave_vecchia`, `trave_al_sole`, `corteccia_vite`, `ardesia_licheni`, stesse immagini. `vetro_soffiato`: i vetri, senza immagini.
+  `foglia_vite_*.webp`: le foglie della pergola, da `zone/foglia_vite.py`. La scena è `src/levels/narrows_porto/zone/locanda_fuori.tscn`.
 - `raccordi.glb`: i pezzi che uniscono prati, rupi e muri. Prima `godot --headless --path . res://tools/godot/harbour_surfaces.tscn -- CARTELLA`, poi
   `python3 tools/blender/narrows_porto/zone/raccordi.py CARTELLA` (20 secondi, senza Blender). Si rilancia se cambia uno dei terreni vicini.
 - `gru_ruota.glb`, `torre_luce.glb`: da `gru_ruota.py` e `torre.py`, con dentro anche le versioni lontane (`Lontano_*`). I pezzi
