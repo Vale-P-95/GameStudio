@@ -53,6 +53,7 @@ Il coordinatore aggiorna questo file ogni volta che Valerio dà una regola nuova
     3. **Poi la tavola:** fotogramma vero e Wren affiancati, stessa vista e stesso istante, angoli entro 10°.
     4. **Non si presentano a Valerio** pose scritte a mano, pose prese solo da archivi di movimento (CMU e simili), scheletri stilizzati al posto del fotogramma. Un archivio può aiutare a rifinire, mai sostituire il video.
     5. **Se il video giusto non si trova,** ci si ferma e lo si dice a Valerio: non si ripiega su altro. Per i video non liberi vale D-106.
+14. **Ogni cosa modellata funziona davvero (regola di Valerio, 1/1/2027: «pensa sempre che ciò che modelli deve essere funzionale e funzionante anche nella realtà, nei limiti del possibile ovviamente»).** Prima di modellare si scrive in una riga a che cosa serve e che cosa la regge: ogni peso arriva a terra o all'acqua, ogni parte mobile ha il suo perno e lo spazio per muoversi, ciò che galleggia sposta abbastanza acqua e ha fondale sotto. Dove si può, un test lo controlla. Se il percorso di gioco obbliga a un'eccezione, la si scrive nella scheda.
 
 ## 4. Errori e controlli prima di consegnare (regola di Valerio, 21/12/2026)
 
