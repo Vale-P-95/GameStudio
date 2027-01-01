@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/art/environments/narrows_porto/superficie_porto.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/tela_cerata_ca.webp" id="2_ca"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/tela_cerata_nr.webp" id="3_nr"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/grana_tela.webp" id="4_grana"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/segni.webp" id="5_segni"]
+
+[resource]
+render_priority = 0
+resource_name = "vela_ocra"
+shader = ExtResource("1_shader")
+shader_parameter/ca = ExtResource("2_ca")
+shader_parameter/nr = ExtResource("3_nr")
+shader_parameter/grana = ExtResource("4_grana")
+shader_parameter/segni = ExtResource("5_segni")
+shader_parameter/grana_volte = 3.0
+shader_parameter/grana_forza = 1.4
+shader_parameter/lato = 1.2
+shader_parameter/tinta = Color(1.5, 1.27, 0.92, 1)
+shader_parameter/colature = 0.3
+shader_parameter/macchie = 0.5
+shader_parameter/sole = 0.15

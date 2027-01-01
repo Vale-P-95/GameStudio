@@ -21,11 +21,13 @@ import orti  # noqa: E402
 import pezzi_veri as pv  # noqa: E402
 import relitto as R  # noqa: E402
 import relitto_poppa as V  # noqa: E402
+import relitto_alberatura as A  # noqa: E402
+import relitto_prua as B  # noqa: E402
 from corderia import costruisci, trave as trave_fine  # noqa: E402
 from pezzi_interni import assi_di  # noqa: E402
 from pezzi_veri import onda  # noqa: E402
 
-pv.LATI.update(fasciame_nero=1.0, fasciame_consumato=1.0, cinta_nera=1.2, legno_scolpito=0.8, vetro_nave=1.0, colatura=1.0)
+pv.LATI.update(albero_nave=1.0, vela_ocra=1.2, fasciame_nero=1.0, fasciame_consumato=1.0, cinta_nera=1.2, legno_scolpito=0.8, vetro_nave=1.0, colatura=1.0)
 TORNITO = pv.tornito  # quello vero: da lontano alla_buona() toglie i torniti piccoli, qui i ciottoli
 # superfici in assets/art/environments/narrows_porto/superfici/README.md: qui solo quale va dove
 MATERIE = dict(nudo="fasciame_nudo", pece="fasciame_nero", alto="fasciame_consumato", ponte="assi_calpestate", trave="trave_relitto", sole="legno_nave",
@@ -161,8 +163,8 @@ def schegge(c, m, s, verso, pos, spesso, lunghe=(0.10, 0.45), quante=4, dietro=N
         striscia(c, m, s + verso * lunga * t, lingua, spesso, ROTTO, (False, True), dietro)
 
 
-def teste(c, dove, verso, raggio=0.025):
-    """Teste di chiodo ribattute, tutte insieme: cinque facce l'una, il materiale fa il resto."""
+def teste(c, dove, verso, raggio=0.025, k=5):
+    """Teste di chiodo ribattute, tutte insieme: `k` facce l'una, il materiale fa il resto."""
     if orti.LONTANO or not len(dove):
         return
     dove, n = np.asarray(dove, float), np.asarray(verso, float)
@@ -170,12 +172,12 @@ def teste(c, dove, verso, raggio=0.025):
     a = np.cross(n, (0.31, 0.2, 0.93))
     a /= np.linalg.norm(a, axis=1, keepdims=True)
     b = np.cross(n, a)
-    t = np.arange(5) * math.tau / 5
+    t = np.arange(k) * math.tau / k
     giro = np.cos(t)[None, :, None] * a[:, None] + np.sin(t)[None, :, None] * b[:, None]
     p = np.concatenate([dove[:, None] + giro * raggio - n[:, None] * 0.003, (dove + n * raggio * 0.6)[:, None]], 1)
-    g = (np.array([[j, (j + 1) % 5, 5] for j in range(5)])[None] + np.arange(len(p))[:, None, None] * 6).reshape(-1, 3)
+    g = (np.array([[j, (j + 1) % k, k] for j in range(k)])[None] + np.arange(len(p))[:, None, None] * (k + 1)).reshape(-1, 3)
     p = p.reshape(-1, 3)
-    c.aggiungi(MATERIE["ferro"], p, g, p[g][..., :2], np.repeat(RUGGINE * c.caso.uniform(0.65, 1.0, (len(dove), 1)), 6, 0))
+    c.aggiungi(MATERIE["ferro"], p, g, p[g][..., :2], np.repeat(RUGGINE * c.caso.uniform(0.65, 1.0, (len(dove), 1)), k + 1, 0))
 
 
 def passi(a, b, fitto=0.2, nodi=()):
@@ -298,23 +300,18 @@ def poppa_coste(lato):
 def listello(c, lato):
     """Il capo di banda, le due cinte e la ringhiera della murata."""
     V.cinte(c, lato)
-    tratti = [(-2.25, 5.0)] if lato > 0 else [(-2.25, 1.2), (2.8, 5.0)]
-    for u0, u1 in tratti:
-        for h, alta, largo_ in ((0.45, 0.07, 0.24), (0.9, 0.10, 0.22), (0.68, 0.08, 0.07)):
-            def pos(u, v, d, h=h, alta=alta, largo_=largo_):
-                z = R.ponte(u, lato * 3.5) + VERO(h) - VERO(alta) + d
-                return P(R.p, u, lato * (largo(u, z) - 0.1 + (v - 0.5) * VERO(largo_)), z)
-            striscia(c, MATERIE["sole"], passi(u0, u1 + c.a_caso(-0.3, 0.0), 0.9), pos, VERO(alta), GRIGIO)
-        for u in np.linspace(u0 + 0.1, u1 - 0.25, max(2, round((u1 - u0) / 0.95))):
-            z = R.ponte(u, lato * 3.5)
-            a, b = (P(R.p, u, lato * (float(largo(u, z + h)) - 0.1), z + h) for h in (0.02, VERO(1.0)))
-            trave(c, a, b, 0.13, 0.13, GRIGIO, (1, 0, 0), MATERIE["sole"])
+    for u0, u1 in [(-2.25, 5.0)] if lato > 0 else [(-2.25, 1.2), (2.8, 5.0)]:
+        def qui(u, h, d):
+            z = R.ponte(u, lato * 3.5) + VERO(0.45) + h
+            return P(R.p, u, lato * (largo(u, z) - 0.1 + d), z)
+        striscia(c, MATERIE["sole"], passi(u0, u1 + c.a_caso(-0.2, 0.0), 0.7), lambda u, v, d: qui(u, -d, (v - 0.5) * 0.24), 0.065, GRIGIO)
+        A.ringhiera(c, qui, u0, u1, VERO(0.50))
 
 
 # ---------------------------------------------------------------- tavolati
 
-def tavolato(c, f, quota, sinistra, destra, u0, u1, colore, spesso=0.05, asse=0.17, buchi=(), rotta0=False, rotta1=False, materia=None, fitto=1.3, appoggi=(), chiodi=True, dietro=None):
-    """Assi lungo la nave, larghe 20 cm circa, con i capi sfalsati. `buchi`: (u0, u1, w0, w1, strappato)."""
+def tavolato(c, f, quota, sinistra, destra, u0, u1, colore, spesso=0.05, asse=0.17, buchi=(), rotta0=False, rotta1=False, materia=None, fitto=1.3, appoggi=(), chiodi=True, dietro=None, stoppa=None):
+    """Assi lungo la nave, larghe 20 cm circa, con i capi sfalsati. `stoppa`: il materiale della pece nei giunti. `buchi`: (u0, u1, w0, w1, strappato)."""
     materia = materia or MATERIE["ponte"]
     prova = np.linspace(u0, u1, 90)
     a, b = sinistra(prova), destra(prova)
@@ -348,6 +345,15 @@ def tavolato(c, f, quota, sinistra, destra, u0, u1, colore, spesso=0.05, asse=0.
                     capi.insert(1, c.a_caso(x + 1.5, y - 1.5))
                 for k, (s, t) in enumerate(zip(capi, capi[1:])):
                     striscia(c, materia, passi(s + 0.002, t - 0.002, fitto), pos, spesso, colore, (not (r0 and k == 0), not (r1 and k == len(capi) - 2)), dietro)
+                if stoppa and not orti.LONTANO:  # un filo di pece in ogni giunto, un po' sbavato sulle assi
+                    t = passi(x + 0.002, y - 0.002, 0.45)
+                    g = 0.007 * (1 + 0.8 * np.abs(onda(np.c_[t, t * 0 + w, t * 0], int(w * 997) % 991, 0.5)))
+                    q = np.stack([P(f, t, np.clip(w1 + k * g, sinistra(t), destra(t)), quota(t, w1) + 0.0025) for k in (-1, 1)], 1).reshape(-1, 3)
+                    i = np.arange(len(t) - 1) * 2
+                    h = np.stack([i, i + 2, i + 3, i + 1], 1)
+                    if np.cross(q[2] - q[0], q[1] - q[0])[2] < 0:
+                        h = h[:, ::-1]
+                    c.aggiungi(stoppa, q, h, q[h][..., :2], np.array([0.5, 0.5, 0.5]))
                 if r0:
                     schegge(c, materia, x + 0.002, -1, pos, spesso, (0.08, 0.35), 2)
                 if r1:
@@ -358,7 +364,7 @@ def tavolato(c, f, quota, sinistra, destra, u0, u1, colore, spesso=0.05, asse=0.
                             punte.append(pos(np.array([u]), np.array([v]), np.array([0.0]))[0])
                             versi.append((0, 0, 1))
         w = w1
-    teste(c, punte, versi, 0.017)
+    teste(c, punte, versi, 0.018, 3 if stoppa is None else 4)
 
 
 BAGLI = [-6.1, -3.7, -3.05, -2.4, -1.5, -0.6, 0.3, 1.2, 2.0, 2.8, 3.6, 4.4, 5.0, 5.6, 6.25]
@@ -376,9 +382,17 @@ def ponte_di_poppa(c):
     lim = lambda s: (lambda u: s * (largo(u, R.ponte(u, s * 3.4)) - ASSE - 0.01))  # noqa: E731
     # dentro la cabina il sole non ha mai sbiancato le tavole: restano brune
     tavolato(c, R.p, R.ponte, lim(-1), lim(1), -6.45, -2.43, CALDO, buchi=[(b[0], b[1], b[2], b[3], False)], materia=MATERIE["marcio"], appoggi=BAGLI)
-    tavolato(c, R.p, R.ponte, lim(-1), lim(1), -2.43, 6.4, GRIGIO, rotta1=True, appoggi=BAGLI, dietro=MATERIE["marcio"])
+    tavolato(c, R.p, R.ponte, lim(-1), lim(1), -2.43, 6.4, GRIGIO, buchi=[(*R.CARICO, False)], rotta1=True, appoggi=BAGLI, stoppa=MATERIE["nero"], dietro=MATERIE["marcio"])
+    g0, g1, gw0, gw1 = R.CARICO
     for u in BAGLI:
-        baglio(c, R.p, u, largo, R.ponte, 0.30, 0.22)
+        if g0 < u < g1:
+            m = float(largo(u, 4.1)) - 0.15
+            baglio(c, R.p, u, largo, R.ponte, 0.30, 0.22, da=-m, a=gw0 - 0.06)
+            baglio(c, R.p, u, largo, R.ponte, 0.30, 0.22, da=gw1 + 0.06, a=m)
+        else:
+            baglio(c, R.p, u, largo, R.ponte, 0.30, 0.22)
+    for w in (gw0 - 0.08, gw1 + 0.08):
+        trave(c, *(P(R.p, u, w, R.ponte(u, w) - 0.05 - 0.15) for u in (g0 - 0.2, g1 + 0.35)), 0.18, 0.34, CALDO, materiale=MATERIE["trave"])
     # la cornice del boccaporto, a filo: due mezzi bagli la portano
     for w in (b[2] - 0.07, b[3] + 0.07):
         trave(c, *(P(R.p, u, w, R.ponte(u, w) - 0.05 - 0.13) for u in (b[0] - 0.05, b[1] + 0.55)), 0.15, 0.32, CALDO, materiale=MATERIE["trave"])
@@ -432,24 +446,54 @@ def cassero(c):
         trave(c, *(P(R.p, -2.47, w, quota_tetto(-2.47, w) + h) for h in (-0.05, VERO(1.05))), 0.13, 0.13, GRIGIO, (1, 0, 0), MATERIE["sole"])
 
 
+VETRI = (1.70, 0.44, 0.92, 1.86)  # finestre della facciata: centro, mezza larghezza, davanzale e architrave sopra il ponte
+
+
 def parete_cabina(c):
-    """Assi ritte fra il ponte e il tetto, con la porta."""
+    """La facciata verso il ponte: assi ritte di rovere impeciato, porta e due finestre con cornici intagliate."""
     def riga(w0, w1, h0, h1):
         w = w0
         while w < w1 - 0.02:
             g = min(w1 - w, 0.19 * c.a_caso(0.8, 1.15))
 
             def pos(h, v, d, w=w, g=g):
-                x = w + 0.003 + v * (g - 0.006)
+                x = w - 0.004 + v * (g + 0.008)
                 z = R.ponte(-2.4, x) + h
                 bordo = largo(-2.4, z) - ASSE * 0.4  # arriva dentro il fasciame a ogni quota: nessuna fessura nell'angolo
                 return P(R.p, -2.35 - d, np.clip(x, -bordo, bordo), z)
-            striscia(c, MATERIE["nudo"], passi(h0, h1, 0.9), pos, 0.05, GRIGIO, dietro=MATERIE["cabina"])
+            striscia(c, MATERIE["alto"], passi(h0, h1, 0.9), pos, 0.05, GRIGIO, dietro=MATERIE["cabina"])
             w += g
     m = float(largo(-2.4, 5)) + 0.06
-    riga(-m, -0.62, 0.0, TETTO - 0.05)
-    riga(0.62, m, 0.0, TETTO - 0.05)
+    fw, fm, f0, f1 = VETRI
+    for s in (-1, 1):
+        for a, b, h0, h1 in ((0.62, fw - fm, 0.0, TETTO - 0.05), (fw - fm, fw + fm, 0.0, f0), (fw - fm, fw + fm, f1, TETTO - 0.05), (fw + fm, m, 0.0, TETTO - 0.05)):
+            riga(*sorted((s * a, s * b)), h0, h1)
+
+        def vetro(x, y, f, s=s):
+            x, y, f = np.broadcast_arrays(*(np.asarray(q, float) for q in (x, y, f)))
+            return P(R.p, -2.36 + f, s * fw + x, R.ponte(-2.36, s * fw) + f0 + 0.05 + y)
+        V.finestra(c, vetro, 2 * fm - 0.09, f1 - f0 - 0.10, 0.25 if s > 0 else 0.12)
     riga(-0.62, 0.62, 2.1, TETTO - 0.05)
+
+    def sulla(w, h, fuori=0.0):
+        return P(R.p, -2.35 + fuori, w, R.ponte(-2.35, w) + h)
+    ms, leg = MATERIE["intaglio"], V.INTAGLIO
+    for h, alta, fuori in ((TETTO - 0.10, 0.13, 0.13), (TETTO - 0.21, 0.07, 0.08)):  # la cornice sotto il tetto
+        striscia(c, ms, passi(-m + 0.12, m - 0.12, 0.6), lambda w, v, d, h=h, alta=alta, fuori=fuori: sulla(w, h + (v - 0.5) * alta, fuori - d), fuori + 0.02, leg, smusso=0.16)
+    if not orti.LONTANO:
+        for w in np.arange(-m + 0.22, m - 0.2, 0.17):
+            trave(c, sulla(w, TETTO - 0.31, 0.03), sulla(w, TETTO - 0.245, 0.03), 0.10, 0.09, leg, (1, 0, 0), ms)
+    for s in (-1, 1):
+        for h, alta, fuori, piu in ((f1 + 0.05, 0.13, 0.14, 0.14), (f0 - 0.04, 0.11, 0.17, 0.12)):
+            striscia(c, ms, np.linspace(s * fw - fm - piu, s * fw + fm + piu, 3), lambda w, v, d, h=h, alta=alta, fuori=fuori: sulla(w, h + (v - 0.5) * alta, fuori - d), fuori + 0.02, leg, smusso=0.16)
+        for x in (-fm - 0.06, fm + 0.06):  # lesene ai lati dei vetri, mensoline sotto il davanzale
+            for dx in (-0.028, 0.028):
+                V.tubo(c, [sulla(s * fw + x + dx, h, 0.03) for h in np.linspace(f0, f1, 3)], 0.042, ms, leg, 6)
+            V.tubo(c, [sulla(s * fw + x - 0.06, f0 - 0.15, 0.07), sulla(s * fw + x + 0.06, f0 - 0.15, 0.07)], 0.075, ms, leg, 9)
+        # le volute sopra la porta
+        v = V.voluta(0, 0, -s, 0.24, 1.7, 30)
+        V.tubo(c, np.array([sulla(s * 0.36 + a / S, 2.44 + b / S - 0.02, 0.05) for a, b in v]), np.linspace(0.055, 0.024, len(v)), ms, leg, 7)
+    V.bozza(c, (0, 0, 0), (0.15, 0.17, 0.10), ms, leg, lambda q: sulla(0, 2.44, 0.04) + q[..., :1] * np.subtract(R.p(0, 1), R.p(0, 0)) / S + q[..., 1:2] * np.array([0, 0, 1.0]) + q[..., 2:] * np.subtract(R.p(1, 0), R.p(0, 0)) / S, 12)
     for lato in (-1, 1):  # il ritto d'angolo: il fianco finisce qui e la parete ci batte contro
         def pos(h, v, d, lato=lato):
             z = R.ponte(-2.4, lato * 3.4) + h
@@ -458,8 +502,8 @@ def parete_cabina(c):
     for w in (-0.70, 0.70):
         trave(c, *(P(R.p, -2.43, w, R.ponte(-2.43, w) + h) for h in (0.0, 2.2)), 0.16, 0.26, GRIGIO, (1, 0, 0), MATERIE["sole"])
     trave(c, *(P(R.p, -2.43, w, R.ponte(-2.43, w) + 2.19) for w in (-0.85, 0.85)), 0.27, 0.17, GRIGIO, materiale=MATERIE["sole"])
-    for h in (0.10, 1.25, 2.45):
-        for w0, w1 in ((-m + 0.2, -0.79), (0.79, m - 0.2)) if h < 2.1 else ((-m + 0.3, m - 0.3),):
+    for h in (0.10, 0.55):
+        for w0, w1 in ((-m + 0.2, -0.79), (0.79, m - 0.2)):
             trave(c, *(P(R.p, -2.46, w, R.ponte(-2.46, w) + h) for w in (w0, w1)), 0.10, 0.14, CALDO, materiale=MATERIE["trave"])
 
 
@@ -531,12 +575,12 @@ def ciottoli(c):
     def giu(f, u, w, r):
         x, y, _ = R.__dict__[f](u, w)
         misure = np.array([1.0, c.a_caso(0.7, 1.0), c.a_caso(0.6, 0.85)]) * r
-        a, n = c.a_caso(0, 3.1), 2 if orti.LONTANO else 3
+        a, n = c.a_caso(0, 3.1), 2
         gira = np.array([[math.cos(a), math.sin(a), 0], [-math.sin(a), math.cos(a), 0], [0, 0, 1]])
         giro = np.linspace(-math.pi * 0.42, math.pi / 2, n + 1)
         profilo = np.stack([np.cos(giro).clip(0.02), np.sin(giro)], 1)
         tinta = pv.tinta_pietra(c, c.a_caso(0.9, 1.35))
-        TORNITO(c, profilo, lambda p: (p * misure) @ gira * (1 + 0.06 * onda(p, int(r * 1e5), 1.5))[:, None] + (x, y, R.SCOGLI + misure[2] * 0.35), MATERIE["sasso"], tinta, 5 if orti.LONTANO else 7)
+        TORNITO(c, profilo, lambda p: (p * misure) @ gira * (1 + 0.06 * onda(p, int(r * 1e5), 1.5))[:, None] + (x, y, R.SCOGLI + misure[2] * 0.35), MATERIE["sasso"], tinta, 4 if orti.LONTANO else 7)
     for lato in (-1, 1):
         for u in np.arange(-6.4, 6.4, 0.16):
             giu("p", u, lato * (float(largo(u, 0.5)) + abs(c.caso.normal(0.02, 0.10))), c.a_caso(0.05, 0.16))
@@ -549,44 +593,16 @@ def ciottoli(c):
         giu("p", 6.42 + c.a_caso(-0.05, 0.12), w, c.a_caso(0.09, 0.17))
 
 
-# ---------------------------------------------------------------- la prua
-
-def bordi_prua(u):
-    u = np.asarray(u, float)
-    q = R.ponte_di_prua(u)
-    return q, q + np.where(u > -3.0, VERO(0.40), 0.0), q + np.where(u > -3.0, VERO(0.40), -0.05)
-
+# ---------------------------------------------------------------- la prua: scafo e sperone stanno in relitto_prua.py
 
 COSTE_PRUA = np.array([-4.4, -3.7, -3.0, -2.25, -1.5, -0.75, 0.0, 0.75, 1.5, 2.25, 3.0, 3.7, 4.4])
-
-
-def prua_scafo(c):
-    for lato in (-1, 1):
-        fianco(c, R.q, largo_prua, lato, bordi_prua, -0.2, PRUA0, 5.3, COSTE_PRUA, -1, fine=lambda z: dritto_u(z) - 0.02, mano=lambda k: "pece" if k >= 7 else "nudo", fitto=0.35, nodi=(-3.01, -2.99, 4.9))
-        ordinate(c, R.q, largo_prua, (lato,), COSTE_PRUA, bordi_prua, -0.1)
-        for giu in (0.12, 1.1):
-            def pos(u, v, d, giu=giu):
-                z = R.ponte_di_prua(u) - giu - 0.16 * (0.5 - v)
-                return P(R.q, u, lato * (largo_prua(u, z) + 0.08 - d), z)
-            striscia(c, MATERIE["sole"], passi(-4.2, 5.95, 0.4), pos, 0.10, GRIGIO * 0.94)
-        for h, alta, largo_ in ((0.43, 0.07, 0.24), (0.75, 0.10, 0.2)):
-            def pos(u, v, d, h=h, alta=alta, largo_=largo_):
-                z = R.ponte_di_prua(u) + VERO(h) - d
-                return P(R.q, u, lato * (largo_prua(u, z) - 0.09 + (v - 0.5) * VERO(largo_)), z)
-            striscia(c, MATERIE["sole"], passi(-2.95 + c.a_caso(0, 0.5), 5.7, 0.4), pos, VERO(alta), GRIGIO)
-        for u in np.arange(-2.7, 5.5, 0.95):
-            z = float(R.ponte_di_prua(u))
-            trave(c, *(P(R.q, u, lato * (float(largo_prua(u, z + h)) - 0.09), z + h) for h in (0.1, VERO(0.82))), 0.12, 0.12, GRIGIO, (1, 0, 0), MATERIE["sole"])
-    n = np.subtract(R.q(0, 1), R.q(0, 0))
-    trave(c, P(R.q, 5.25, 0, -0.7), P(R.q, 6.55, 0, 3.75), 0.40, 0.50, GRIGIO, n, MATERIE["sole"], fine=True)
-    trave(c, P(R.q, 6.5, 0, 3.6), P(R.q, 6.9, 0, 5.5), 0.36, 0.42, GRIGIO, n, MATERIE["sole"], fine=True)
 
 
 def prua_ponte(c):
     lim = lambda s: (lambda u: s * (largo_prua(u, R.ponte_di_prua(u)) - ASSE - 0.01))  # noqa: E731
     quota = lambda u, w=0: R.ponte_di_prua(u)  # noqa: E731
     bagli = (-4.2, -3.35, -2.6, -1.9, -1.1, -0.4, 0.4, 1.1, 1.9, 2.6, 3.4, 4.1, 4.8)
-    tavolato(c, R.q, quota, lim(-1), lim(1), PRUA0, 5.75, GRIGIO, rotta0=True, appoggi=bagli, fitto=0.6)
+    tavolato(c, R.q, quota, lim(-1), lim(1), PRUA0, 5.75, GRIGIO, rotta0=True, appoggi=bagli, fitto=0.6, stoppa=MATERIE["nero"])
     for u in bagli:
         baglio(c, R.q, u, largo_prua, quota, 0.18, 0.18)
     # l'asse per salire, due tavole larghe con le traverse
@@ -605,10 +621,10 @@ def prua_ponte(c):
 LAVORI = {"PoppaPonente": poppa_fianco(-1), "PoppaLevante": poppa_fianco(1), "CostePonente": poppa_coste(-1), "CosteLevante": poppa_coste(1),
           "PontePoppa": ponte_di_poppa, "Stiva": stiva, "Specchio": V.specchio, "Sbalzo": V.sbalzo, "Vetrate": V.vetrate, "Intagli": V.intagli, "Stemma": V.stemma, "Timone": V.timone, "Lanterna": V.lanterna,
           "SartiePonente": V.sartie(-1), "SartieLevante": V.sartie(1), "SportelliPonente": V.sportelli(-1), "SportelliLevante": V.sportelli(1), "Cassero": cassero, "PareteCabina": parete_cabina, "Fodera": fodera, "TettoCaduto": tetto_caduto,
-          "RampaPonte": rampa, "Puntelli": puntelli, "Ciottoli": ciottoli, "PruaScafo": prua_scafo, "PruaPonte": prua_ponte}
+          "RampaPonte": rampa, "Puntelli": puntelli, "Ciottoli": ciottoli, "PruaPonte": prua_ponte} | B.LAVORI | A.LAVORI
 
 if __name__ == "__main__":
-    V.N = sys.modules[__name__]
+    V.N = A.N = B.N = sys.modules[__name__]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     costruisci(LAVORI, 8800)
     bpy.ops.export_scene.gltf(filepath=sys.argv[1], **orti.FILE)
