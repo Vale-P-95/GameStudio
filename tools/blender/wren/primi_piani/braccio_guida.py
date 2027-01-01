@@ -10,6 +10,7 @@ import importlib
 import json
 import os
 import sys
+from pathlib import Path
 
 import numpy as np
 from scipy.spatial.transform import Rotation
@@ -23,7 +24,7 @@ DAVANTI = np.array([0.15, 0.26, 0.95])  # l'interno del gomito di Wren a riposo,
 
 def carica(dati):
     punti, facce, gruppi, gruppo = [], [], [], ""
-    for riga in open(os.path.join(dati, "3dobjs/base.obj")):
+    for riga in Path(dati, "3dobjs/base.obj").read_text().splitlines():
         p = riga.split()
         if not p:
             continue
@@ -37,7 +38,7 @@ def carica(dati):
     punti = np.array(punti)
     pesi = {"caucasian-male-young": 1.0, "universal-male-young-averagemuscle-averageweight": 1 - MUSCOLI, "universal-male-young-maxmuscle-averageweight": MUSCOLI}
     for nome, quanto in pesi.items():
-        for riga in gzip.open(os.path.join(dati, f"targets/macrodetails/{nome}.target.gz"), "rt"):
+        for riga in gzip.decompress(Path(dati, f"targets/macrodetails/{nome}.target.gz").read_bytes()).decode().splitlines():
             p = riga.split()
             if len(p) == 4 and p[0][0] != "#":
                 punti[int(p[0])] += quanto * np.array([float(q) for q in p[1:]])
@@ -71,7 +72,7 @@ def main(modello, dati, esce):
     inv = np.asarray(g.leggi(j, b, pelle["inverseBindMatrices"]), float).reshape(-1, 4, 4).transpose(0, 2, 1)
     teste = np.linalg.inv(inv)[:, :3, 3]
     punti, facce, gruppi = carica(dati)
-    pesi = json.load(open(os.path.join(dati, "rigs/standard/weights.default.json")))["weights"]
+    pesi = json.loads(Path(dati, "rigs/standard/weights.default.json").read_text())["weights"]
     corpo = [f for f, k in zip(facce, gruppi) if k == "body"]
     out = {}
     for lato, segno in (("L", 1), ("R", -1)):
@@ -94,7 +95,7 @@ def main(modello, dati, esce):
         k_o = np.linalg.norm(wgo - wsp) / np.linalg.norm(go - sp)
         k_a = np.linalg.norm(wma - wgo) / np.linalg.norm(ma - go)
         mezza = Rotation.from_rotvec(Rotation.from_matrix(a_a @ da_a.T @ da_o @ a_o.T).as_rotvec() / 2).as_matrix() @ a_o
-        porta = lambda da, a, o, verso, k: verso + ((q - o) @ da * [1, k, 1]) @ a.T
+        porta = lambda da, a, o, verso, k, q=q: verso + ((q - o) @ da * [1, k, 1]) @ a.T
         m = 2 * av * (1 - av)
         fine = porta(da_o, a_o, sp, wsp, k_o) * (1 - av - m / 2) + porta(da_o, mezza, go, wgo, (k_o + k_a) / 2) * m + porta(da_a, a_a, go, wgo, k_a) * (av - m / 2)
         out[f"punti_{lato}"], out[f"facce_{lato}"] = suddividi(fine, [[nuovo[i] for i in f] for f in tenute])

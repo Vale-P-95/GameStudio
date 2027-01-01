@@ -158,7 +158,7 @@ def main(entra, prima, esce, nudo=False):
             c[alto] += (T[alto] + 0.14) * np.polyfit(quote[:20], mezzi[:20, k], 1)[0]
             v = sfuma(*CARNE, T)
             b.c[:, k] = gaussian_filter1d(c * (1 - v) + b.c[:, k] * v, 3)
-        mappa = lambda p, f, m: p78.liscia(p78.riempi(b.mappa(p, f, m), m), 0.006, 8)
+        mappa = lambda p, f, m, b=b: p78.liscia(p78.riempi(b.mappa(p, f, m), m), 0.006, 8)
         v = sfuma(*CARNE, T)[:, None]
         braccio = mappa(nud, fac, np.maximum) * (1 - v) + mappa(carne, facce_carne, np.maximum) * v
         braccia.append((lato, b, braccio, nud, fac))
