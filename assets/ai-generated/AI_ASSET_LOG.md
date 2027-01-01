@@ -973,3 +973,23 @@ Una tavola con `gpt_image_2_6`, 4K, qualità alta, 3,25 crediti (saldo prima 264
 ## Porto dei Narrows, lotto 2 del 1/1/2027 (ElevenLabs, scelto da Valerio)
 
 `audio/sfx/sfx_narrows_wave_sand_01..04.wav`. Prompt: [scheda](prompts/audio-porto-lotto-1-2026-12-30.md).
+
+## Attore in tuta per le animazioni di Wren (1/1/2027, D-108)
+
+Solo riferimento di movimento, non entra nel gioco. Higgsfield `muse_image_2_0`, 2K, 16:9, solo testo, 4 varianti, 1 credito in tutto (job `c8b52cd8-76bf-4614-81f3-c37da701c421`, `09d4eecd-62fd-4481-8a78-adc6341c9176`, `f34d088d-762b-46d2-b160-7ff071c43733`, `ae90543c-b4e4-4777-94eb-b1c9396d538f`, nell'ordine attore 1-4). File in `/mnt/project-files/animazioni/passo-furtivo-higgsfield/`.
+
+```text
+GAME ANIMATION CASTING PLATE. Purpose: the one performer who will act every movement reference for the playable hero of a third-person action-adventure game set in a grounded, realistic medieval fantasy world. The hero is young, light on his feet, alert and resourceful; he survives by agility, not by brute force. This context only guides the casting and attitude. Nothing medieval or fantastic is visible in the picture.
+
+IMAGE: one photorealistic 16:9 studio plate showing the SAME man three times in one row, full body, same height, feet on the same baseline, wide empty space between figures: left, front view; centre, exact right-side profile, facing the right edge of the image; right, back view.
+
+SUBJECT: an original man about 20 years old, 1.80 m tall, slim athletic build, long legs, natural human proportions, head about one seventh and a half of his height. Short dark brown hair clear of face, ears and neck. Clean-shaven, calm, focused.
+
+SUIT: one plain, matte, close-fitting stretch training suit, long sleeves and full-length legs, no shine, no folds hiding the joints. His anatomical RIGHT arm and RIGHT leg are burnt orange #C8622D. His anatomical LEFT arm and LEFT leg are steel blue #2F6F8F. Torso, hips and collar are neutral charcoal #4A4A4F. Flat off-white bands, 4 cm wide, circle both elbows, both knees, both ankles and both forearms just above the wrist. In the front view his orange right side is on the image left; in the back view the orange side is on the image right; in the profile the near arm and leg are orange. Hands completely bare, five separate fingers. Plain flat flexible black shoes.
+
+POSE: relaxed neutral stance, feet hip-width, arms slightly away from the body, palms towards the thighs.
+
+CAMERA AND LIGHT: long lens, waist height, no perspective distortion. Seamless light grey studio background #B4B4B4 and matte floor, soft even light, one soft contact shadow.
+
+CONSTRAINTS: no marker balls, sensors, cables, armour, cloak, belt, bag, weapon, gloves, scenery or other people. No text, labels, logos or watermark. Original person, no likeness of anyone real.
+```
