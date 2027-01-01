@@ -1,12 +1,14 @@
 # Posa con la spada in mano: video di riferimento
 
-Ricerca del 1/1/2027 per la posa che Wren prende quando estrae la spada (D-094). Valerio: oggi "resta in piedi come uno stoccafisso". **I video aspettano il suo sì; nessuna posa è ancora stata fatta.**
+Ricerca del 1/1/2027 per la posa che Wren prende quando estrae la spada (D-094). Valerio: oggi "resta in piedi come uno stoccafisso". **Entrambi i giri di video sono stati rifiutati; nessuna posa è ancora stata fatta.**
 
 "Guardato" vuol dire visto fotogramma per fotogramma nel browser. I fotogrammi non stanno nel repo.
 
 **I video del primo giro sono stati rifiutati da Valerio il 1/1/2027** ("No, cerca altri video", senza motivo scritto): non si ripropongono.
 
-## Secondo giro: proposti
+Anche il secondo giro è stato rifiutato il 1/1/2027: Valerio preferisce realizzare i riferimenti noi, con Higgsfield, secondo il nostro gusto. La valutazione (criteri della posa, riprese, costi, rischi) aspetta la sua risposta; D-094 resta in vigore finché non decide.
+
+## Secondo giro: rifiutati da Valerio
 
 | Che cosa | Video e secondi | Che cosa si vede | Licenza |
 |---|---|---|---|
