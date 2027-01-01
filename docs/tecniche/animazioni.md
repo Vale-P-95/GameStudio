@@ -351,6 +351,18 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Scartato:** pose ricavate dall'archivio CMU, con lo scheletro stilizzato come riferimento, e pose scritte a mano. Le mosse non si capivano e mancava il video vero (E-292).
 - **Come funziona:** per ogni mossa un video vero di lato, pose ricavate dai suoi fotogrammi, tavola con il fotogramma accanto a Wren, poi animazione.
 
+### Passo furtivo da video generato
+- **Che cosa fa:** Camminata bassa di Wren sotto i ripari, da un video dell'attore in tuta letto da GEM-X.
+- **Stato:** in prova. Ripresa 1 scelta da Valerio l'1/1/2027; pose e movimento su Wren aspettano il suo parere. Non nel gioco.
+- **Dove sta:** `tools/blender/wren/anima/furtivo.py`; presa, clip e tavole nei file del progetto, `animazioni/passo-furtivo-higgsfield/`.
+- **Costo:** nessuno in gioco oltre alla clip (310 KB).
+- **Fonte:** video Higgsfield approvato per questa prova (D-108), lettura con GEM-X, script nostro.
+- **Problema:** la presa grezza saliva di 15 cm in un ciclo, aveva due passi di durata diversa e toccava di tallone con la punta alta.
+- **Come funziona:** si leggono le ossa viste dalla camera e raddrizzate con la verticale di GEM-X: lì la quota non deriva. La profondità, che balla di 20 cm, si scarta: conta solo la posizione rispetto al bacino. Il tempo si ridistribuisce perché i due passi durino uguale. L'appoggio si ricostruisce sullo scarpone: punta giù di 13 gradi, contatto, tallone a terra dopo 0,2 s. In volo il piede resta basso e quasi parallelo al terreno. Il resto è quello di `cammina.py`.
+- **Misurato:** ciclo di 1,97 s, 1,65 m, 0,84 m/s. Cima della testa fra 1,33 e 1,35 m, bacino fra 0,67 e 0,70. Busto entro 2 gradi dal video, gomiti entro 7, braccia entro 8, ginocchia entro 12, cosce entro 14. Suola mai oltre 2 mm sotto terra. Spada nel fodero a 11 cm dall'avambraccio (da asse ad asse), punta del fodero a 23 cm da terra.
+- **Scelto a mano:** passo di 1,65 m, peso spostato di 2,5 cm sul piede d'appoggio, piedi a 18 cm l'uno dall'altro.
+- **Limiti:** borsa e una linguetta entrano ancora di 6 mm nella stoffa. La clip sta sulle ossa: lo scheletro della PR 987 è identico a quello usato, quindi vale anche per il braccio rifatto, ma la manica va riguardata.
+
 ### Guardia degli scarponi
 - **Che cosa fa:** Evita che gli scarponi entrino negli scalini, guardando un attimo avanti.
 - **Stato:** in prova. Non nel gioco.
