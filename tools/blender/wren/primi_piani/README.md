@@ -12,11 +12,12 @@ Questi script portano il modello approvato di Wren (`tools/blender/wren/corpo`, 
 | Avambraccio che continua dentro la manica | `76_avambraccio` |
 | Orlo e cintura del farsetto | `77_orlo_liscio` |
 | Risvolto e bracciale aderenti al braccio | `78_polsino_aderente` |
+| Ascella alta della giacca | `80_ascella` |
 | Pelle e ciocche dietro l'orecchio | `79_dietro_orecchio` |
 | Forma di palpebre, ciglia, orecchio, capelli, occhielli | `59_palpebre_ciglia` (usa `orlo`), `60_riposo_e_orecchio`, `55_capelli_fini`, `57_occhielli` |
 | Luce del cielo cotta nel modello | `53_luce_vertici`, `62_luce_occhio`, `69_luce_abiti_margini` |
 | Dettaglio dei vestiti | `56_abiti_dettaglio`, `64_farsetto_uv` |
 | Prova di un pezzo solo in Godot | `54_esporta_pezzo`, `58_esporta_abiti` |
 
-Montaggio finale, in quest'ordine: `30_farsetto_coperto`, `65_monta_definitivo prepara`, `64_farsetto_uv`, `66_polsini`, `67_radici`, `65_monta_definitivo abiti`, `24_lod`, `71_ombra`, `65_monta_definitivo esporta`, `72_collo` (sul GLB e sulle texture già pronti), `73_vita_braghe`, `74_risvolto_stivale`, `75_ginocchio_tondo`, `76_avambraccio`, `77_orlo_liscio`, `78_polsino_aderente` (sul GLB) e `79_dietro_orecchio` (GLB e texture).
+Montaggio finale, in quest'ordine: `30_farsetto_coperto`, `65_monta_definitivo prepara`, `64_farsetto_uv`, `66_polsini`, `67_radici`, `65_monta_definitivo abiti`, `24_lod`, `71_ombra`, `65_monta_definitivo esporta`, `72_collo` (sul GLB e sulle texture già pronti), `73_vita_braghe`, `74_risvolto_stivale`, `75_ginocchio_tondo`, `76_avambraccio`, `77_orlo_liscio`, `78_polsino_aderente` (sul GLB), `79_dietro_orecchio` (GLB e texture) e `80_ascella` (sul GLB).
 `30_farsetto_coperto` e `24_lod` sono copie ritoccate di quelli della PR 890.

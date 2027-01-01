@@ -389,6 +389,18 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Scartato:** spostare tutto il risvolto della distanza minima: la fodera ha lembi interni vicini all'asse e il polsino si apriva a campana. Stringere solo negli ultimi 11 cm: a gomito piegato la manica faceva un pallone e poi una strozzatura. Allargare il gomito senza toccare le ossa: con il polso girato di 90° la stoffa si strizzava lo stesso, fino a pochi centimetri, perché tutta la torsione cadeva fra `DEF-elbow` e `DEF-forearm` (segnalato da Valerio l'1/1, [confronto](../../production/qa/evidence/wren-definitivo/manica-gomito-piegato.jpg)).
 - **Limiti:** guardato da fermo, in camminata, in corsa, in arrampicata, nei due colpi, estraendo la spada e nella presa da un tavolo, scavalcando, raccogliendo da terra e salendo su un bordo, non in tutte le mosse. Chi aggiunge un modificatore alle braccia lo mette prima di `SleeveCuff`. Non guardato nel porto.
 
+### Ascella alta della giacca
+- **Che cosa fa:** Toglie l'effetto ali di pipistrello: la manica si stacca dal fianco subito sotto la spalla.
+- **Stato:** in prova. Fatto l'1/1/2027 su segnalazione di Valerio; aspetta il suo parere.
+- **Dove sta:** `tools/blender/wren/primi_piani/80_ascella.py`, da lanciare dopo `79_dietro_orecchio`, applicato a `assets/art/3d/characters/wren/definitivo/`.
+- **Costo:** nessuno: stessi triangoli, stesse texture.
+- **Fonte:** inventata
+- **Immagine:** [prima e dopo](../../production/qa/evidence/wren-definitivo/giacca-ascella.jpg), [figura intera](../../production/qa/evidence/wren-definitivo/wren-intero-ascella-nuova.jpg)
+- **Problema:** manica e fianco si univano 14-15 cm sotto la spalla; appena il braccio si scostava la stoffa restava tesa in mezzo.
+- **Come funziona:** il punto più alto dell'ascella sale di 6 cm e trascina fianco e sotto della manica, sempre meno con la distanza. Poi 14 passate di media con i vicini distendono la stoffa, senza aprire le cuciture. Vale per i LOD e per `OmbraWren`.
+- **Scartato:** assottigliare anche il sotto della manica: era già sottile e l'angolo di stoffa restava; bastava distendere.
+- **Limiti:** la pelle del fianco si allunga di circa un terzo nella parte alta. Non guardato nel porto.
+
 ### Dietro l'orecchio
 - **Che cosa fa:** Toglie la chiazza rossa dietro le orecchie e riempie di capelli corti lo spazio scoperto.
 - **Stato:** in prova. Fatto l'1/1/2027 dopo gli screen di Valerio; provato in Godot fuori dal porto, aspetta il suo parere.
