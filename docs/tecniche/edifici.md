@@ -254,6 +254,17 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Costo, passo 1:** 154 mila triangoli da vicino in 16 pezzi, circa 33 mila da lontano (prima 716 mila), modello di 13 MB, nessuna texture nuova. Il risparmio viene dai punti messi solo dove la forma cambia, dai chiodi a cinque facce e dalle travi a otto lati; i pochi legni grossi restano quelli ad ascia (`fine=True`). Memoria video e fps sul PC non misurati.
 - **Fonte:** nostra; tavole approvate il 28/12/2026 e fonti in [relitti e cocche](../ricerche/relitti-e-cocche/README.md).
 - **Immagine:** [tavola, prima e dopo](../../production/qa/evidence/narrows-porto/relitto-passo1-2027-01-01.jpg)
+### Secca del relitto: banco di roccia a strati su cui si cammina davvero, e pontiletto su pali
+- **Che cosa fa:** La secca dove è arenata la nave: banco, dieci scogli, quattro scogli da salire, sei pozze, ciottoli, alghe, pontiletto e pali della fune.
+- **Stato:** nel porto di prova dal 1/1/2027, nodi `SeccaTerra` e `Secca`; aspetta il parere di Valerio.
+- **Dove sta:** [secca_rupe.py](../../tools/blender/narrows_porto/zone/secca_rupe.py), [secca_pontiletto.py](../../tools/blender/narrows_porto/zone/secca_pontiletto.py), materiali `roccia_secca` e `roccia_lame`; prova `test_the_reef_is_walked_on_the_rock_one_sees`.
+- **Come funziona:** il banco è una quota calcolata punto per punto (`suolo()`): strati inclinati verso il mare, fratture che li sfalsano, bordo a cenge. Il rilievo si calma vicino a nave, percorsi e punti in cui Wren compare. Il banco disegnato è anche il terreno solido (`gives_ground_to` toglie il grigio); scogli e pontiletto restano solidi sulla scatola grigia. Gli scogli sono pacchi di lastre fusi, con un nocciolo pieno, dentro l'ingombro del grigio.
+- **Materiali:** lo shader dei massi della riva con la linea di marea abbassata a -0,05: a 0,52 tutta la secca sembrava metallo bagnato. Le alghe usano il foglio della riva, in tre livelli di dettaglio.
+- **Costo:** banco 132 mila triangoli in 20 pezzi, scogli 129 mila, ciottoli 34 mila, pontiletto e pali 44 mila (1.300 da lontano); alghe 310 mila in tutto da vicino, ma disegnate solo nelle celle accanto. 43 MB, nessuna texture nuova. Fps e memoria sul PC non misurati; il primo posto da cui togliere, se serve, sono scogli e ciottoli, che non hanno una versione lontana.
+- **Fonte:** nostra; tavole approvate il 28/12/2026.
+- **Immagine:** [tavola, prima e dopo](../../production/qa/evidence/narrows-porto/secca-relitto-2027-01-01.jpg)
+- **Errori da non rifare:** E-362. Una condizione scritta per un pezzo (il tavolato) che vale per tutta la quota lascia un gradino dritto lungo metri: gli scavi si pesano con la distanza, non con un taglio. Strati troppo regolari sembrano denti di sega.
+
 ### Pontile, cancello dello scivolo e panca: incastri veri e due ante disuguali
 - **Che cosa fa:** sostituisce tre pezzi grigi con costruzioni in cui si vede che cosa regge che cosa, e fa aprire davvero il cancello.
 - **Stato:** nel porto di prova dal 1/1/2027, nodi `Pontile`, `Cancello` e `Panca`; approvati da Valerio l'1/1/2027.
