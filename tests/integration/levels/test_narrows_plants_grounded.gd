@@ -5,7 +5,8 @@ extends GdUnitTestSuite
 
 ## By path: tools/ has a .gdignore, so its class names are unknown to the game.
 const PlantedGround := preload("res://tools/godot/planted_ground.gd")
-const LEVEL := preload("res://src/levels/narrows_porto/zone/narrows_zone.tscn")
+## Loaded in `before`, not preloaded: its meshes weigh gigabytes and must go away with the test.
+const LEVEL := "res://src/levels/narrows_porto/zone/narrows_zone.tscn"
 ## Empty space allowed under the foot of a plant (m).
 const LOOSE := 0.1
 ## Share of the foot of a tree that may hang past the edge of its ground, and by how much (m).
@@ -20,16 +21,21 @@ var _lines: Array[Dictionary] = []
 
 
 func before() -> void:
-	var level: NarrowsPorto = LEVEL.instantiate()
+	var level: NarrowsPorto = (load(LEVEL) as PackedScene).instantiate()
 	level.with_player = false
 	add_child(level)
 	var ground := PlantedGround.new()
-	ground.take(level)
-	for i in 3:
-		await get_tree().physics_frame
+	var groups: Array[ShorePlants] = []
+	var spots: PackedVector3Array = []
 	for plants: ShorePlants in level.find_children("*", "ShorePlants", true, false):
 		if not PlantedGround.is_rock(plants) and not ON_A_WALL.has(String(plants.name)):
-			_lines.append_array(ground.measure(plants))
+			groups.append(plants)
+			spots.append_array(ground.spots_of(plants))
+	ground.take(level, spots)
+	for i in 3:
+		await get_tree().physics_frame
+	for plants in groups:
+		_lines.append_array(ground.measure(plants))
 	level.free()
 
 

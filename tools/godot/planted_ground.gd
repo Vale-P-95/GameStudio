@@ -25,8 +25,10 @@ var _names: PackedStringArray = []
 var _feet: Dictionary[Mesh, PackedVector3Array] = {}
 
 
-## Takes every surface drawn in `level`. Two physics ticks must pass before the first ray.
-func take(level: Node3D) -> void:
+## Takes the surfaces drawn in `level`: with `spots` (see `spots_of`) only those that a ray from one
+## of them can meet, which saves over a gigabyte of memory in the harbour; without, all of them.
+## Two physics ticks must pass before the first ray.
+func take(level: Node3D, spots: PackedVector3Array = []) -> void:
 	_body = StaticBody3D.new()
 	_body.name = "PlantedGround"
 	_body.collision_layer = LAYER
@@ -34,6 +36,8 @@ func take(level: Node3D) -> void:
 	level.add_child(_body)
 	for drawn: MeshInstance3D in level.find_children("*", "MeshInstance3D", true, false):
 		if not _is_ground(drawn, level):
+			continue
+		if not spots.is_empty() and not _is_met(drawn, spots):
 			continue
 		var faces := drawn.mesh.get_faces()
 		if faces.is_empty():
@@ -90,6 +94,20 @@ func measure(plants: ShorePlants) -> Array[Dictionary]:
 	return found
 
 
+## Every point of `plants` from which `measure` casts a ray.
+func spots_of(plants: ShorePlants) -> PackedVector3Array:
+	var spots: PackedVector3Array = []
+	for i in plants.planting.kinds.size():
+		var place := plants.planting.places[i]
+		if plants.is_cleared(place.origin):
+			continue
+		spots.append(plants.global_transform * place.origin)
+		for low in foot_of(plants.mesh_of(plants.planting.kinds[i], 1)):
+			var at := place * low
+			spots.append(Vector3(at.x, place.origin.y, at.z))
+	return spots
+
+
 ## The low points of a shape, spread around it: where it should touch the ground.
 func foot_of(mesh: Mesh) -> PackedVector3Array:
 	if _feet.has(mesh):
@@ -111,6 +129,17 @@ func foot_of(mesh: Mesh) -> PackedVector3Array:
 			spots.append(Vector3(flat.x, 0.0, flat.y))
 	_feet[mesh] = spots
 	return spots
+
+
+static func _is_met(drawn: MeshInstance3D, spots: PackedVector3Array) -> bool:
+	var box := (drawn.global_transform * drawn.mesh.get_aabb()).grow(0.01)
+	# A ray from a spot meets the box if the spot is inside the box stretched by the ray.
+	box.position.y -= ABOVE
+	box.size.y += ABOVE + DEEP
+	for spot in spots:
+		if box.has_point(spot):
+			return true
+	return false
 
 
 static func _is_ground(drawn: MeshInstance3D, level: Node3D) -> bool:

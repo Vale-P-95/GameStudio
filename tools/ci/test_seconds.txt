@@ -28,6 +28,7 @@ tests/integration/levels/test_cedar_deep_creatures.gd 31
 tests/integration/player/test_remedy_and_snare.gd 26
 tests/integration/player/test_active_skills.gd 26
 tests/integration/levels/test_swim_depth.gd 23
+tests/integration/levels/test_narrows_plants_grounded.gd 23
 tests/integration/creatures/test_humbaba.gd 22
 tests/integration/levels/test_floe_rooms.gd 21
 tests/integration/creatures/test_walkers_feet.gd 21
