@@ -381,6 +381,17 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Problema:** la pelle finiva 4 cm dopo il gomito e la manica, ritirandosi, scopriva il bordo aperto.
 - **Come funziona:** il bordo si prolunga di 5 cm verso il gomito, un poco più stretto, con gli stessi pesi.
 
+### Braccio nudo anatomico
+- **Che cosa fa:** Dà a Wren un braccio vero dalla spalla al polso, su cui poi costruire manica, risvolto e bracciale.
+- **Stato:** in prova. Mostrato a Valerio l'1/1/2027 accanto a foto e video veri ([tavola](../../production/qa/evidence/wren-definitivo/braccio-nudo.jpg)); il modello del gioco non è ancora cambiato.
+- **Dove sta:** `tools/blender/wren/braccio_nudo/`.
+- **Problema:** al gomito l'avambraccio misurava 173 mm di circonferenza in origine e 138 dopo le correzioni, contro circa 265 di un braccio vero, e il punto più largo stava a metà avambraccio. La pelle inoltre si avvitava già al gomito.
+- **Come funziona:** ogni muscolo è un'ellisse che cambia lungo il braccio, tarata su circonferenze volute: bicipite 308 mm, gomito 266, avambraccio 275, polso 168. Sei ossa nuove per lato si dividono il giro della mano fra gomito e polso. Cinque forme correttive (50, 72, 90, 110, 128°) tengono punta del gomito, tendine del tricipite e piega interna.
+- **Attenzione:** le forme correttive valgono solo se `LimbHelpers` muove `DEF-elbow` e `DEF-cuff` segue la sola piega, senza giro. Le correzioni si calcolano a metà del giro possibile della mano, non a riposo, altrimenti la piega interna si rompe a mano girata.
+- **Costo:** non misurato: 12 ossa e 10 forme correttive in più per Wren, da misurare quando entra nel gioco.
+- **Fonte:** metodo interno, sul principio dell'implicit skinning calcolato fuori dal gioco; confronto con video Mixkit 52091, 52097 e 44442 e foto di Jotpe (CC BY-SA 4.0).
+- **Scartato:** il braccio guida di MakeHuman usato intero (polso di 145 mm, ruotato di 90° rispetto alla mano, senza muscoli).
+
 ### Polsino e bracciale aderenti
 - **Che cosa fa:** Chiude il vuoto fra braccio e manica rimboccata e posa il bracciale sull'avambraccio.
 - **Stato:** in prova. Fatto l'1/1/2027 in più ritocchi, non bastavano: in corsa il braccio restava deforme. Completato da [Braccio vero sotto la manica](#braccio-vero-sotto-la-manica), che Valerio non ha ancora accettato.
