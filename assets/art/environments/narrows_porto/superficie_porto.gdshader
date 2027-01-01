@@ -24,6 +24,10 @@ uniform float grana_forza : hint_range(0.0, 1.5) = 0.7;
 // Per le superfici continue (muri, roccia, fango): mescola due punti dell'immagine, la ripetizione sparisce.
 uniform bool mescola = false;
 
+// Per i pezzi che viaggiano (la zattera): le macchie restano attaccate al pezzo invece di scorrergli addosso;
+// la marea segue sempre l'altezza nel mondo.
+uniform bool viaggia = false;
+
 group_uniforms vernice;
 uniform vec3 vernice : source_color = vec3(0.7, 0.4, 0.35);
 // Quanta ne resta: 0 niente vernice, 1 intera.
@@ -64,6 +68,9 @@ varying vec3 faccia;
 
 void vertex() {
 	posto = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	if (viaggia) {
+		posto.xz = VERTEX.xz;
+	}
 	faccia = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 }
 
