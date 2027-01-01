@@ -283,7 +283,8 @@ sotto_angolo = (p[:, 0] > AX0 + 0.05) & (p[:, 0] < AX1 - 0.05) & (p[:, 1] < AZ -
 h[sotto_angolo] -= 0.05
 umido = np.clip(0.10 + 0.30 * sfuma(p[:, 1], 24, 40) + 0.10 * frattale(p, 0.2, 87, 3) + 0.14 * f_, 0, 1)
 ghiaia = np.clip(0.75 * np.exp(-p[:, 1] / 0.7) + 0.5 * sfuma(frattale(p, 0.13, 89, 3), 0.25, 0.7) + 0.55 * np.exp(-np.abs(p[:, 1] - 27 - 1.5 * rumore(p, 0.1, 91)) / 0.5), 0, 1)
-# verso i bordi la spiaggia prende la tinta del fondale, che continua oltre: nessuna riga fra le due sabbie
+# verso i bordi spariscono ghiaia e umido, e il rosso resta "lontano dalle pozze" come nel fondale che continua oltre:
+# se scende, sabbia.gdshader stende sabbia da pozza e si vede una cornice scura (E-310, tinta_spiaggia.py)
 dentro = sfuma(p[:, 1], 40, 30) * sfuma(p[:, 0], -2, 6) * sfuma(p[:, 0], 60.5, 52)
 umido = 0.30 + (umido - 0.30) * dentro
 ghiaia = ghiaia * dentro
@@ -296,7 +297,7 @@ for j in range(len(passi_z) - 1):
             continue
         a = j * nx + i
         f.append((a, a + nx, a + nx + 1, a + 1))
-spiaggia = maglia("spiaggia", np.c_[p[:, 0], h, p[:, 1]], f, "spiaggia", np.c_[0.5 * (1 - f_) * dentro, umido, ghiaia, np.ones(len(p))])
+spiaggia = maglia("spiaggia", np.c_[p[:, 0], h, p[:, 1]], f, "spiaggia", np.c_[0.5 * (1 - f_), umido, ghiaia, np.ones(len(p))])
 SABBIA = albero([(spiaggia.data, None), (ANGOLO["terreno"], None)])
 
 
