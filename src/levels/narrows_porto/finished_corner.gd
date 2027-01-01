@@ -119,7 +119,9 @@ func _ready() -> void:
 		flame.shadow_enabled = true
 		flame.shadow_caster_mask &= ~SUN_ONLY_LAYER
 		if not _is_in_a_room(at):
-			flame.shadow_caster_mask &= ~(LitRoom.SHAPE_LAYER | LitRoom.NEAR_LAYER)
+			flame.shadow_caster_mask &= ~(
+				LitRoom.SHAPE_LAYER | LitRoom.NEAR_LAYER | LitRoom.NEAR_IN_SHADE_LAYER
+			)
 		flame.distance_fade_enabled = true
 		flame.distance_fade_begin = FLAME_FADE
 		flame.distance_fade_shadow = FLAME_SHADOW

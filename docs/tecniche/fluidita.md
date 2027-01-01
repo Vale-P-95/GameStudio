@@ -336,6 +336,22 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Provato e scartato:** togliere l'occlusione ambientale dentro le stanze cambia un poco i colori di Wren; due facce sole nella locanda disegnano righe sulle pareti lontane.
 - **Verdetto:** **Buona sui triangoli, da confermare in fps.** Cloud: rimessa di sera da 13,8 a 6,3 milioni, casa di sera da 8,1 a 4,8, locanda da 9,3 a 6,7, stessa immagine. Manca la misura sul PC prima e dopo.
 
+### Il sole basso non ridisegna ciò che è già al buio
+- **Che cosa fa:** Al tramonto toglie dall'ombra del sole tutto ciò che la rupe e i muri tengono già in ombra, con la stessa immagine.
+- **Stato:** nel porto di prova.
+- **Dove sta:** [sun_shade.gd](../../src/levels/narrows_porto/sun_shade.gd), [sun_shade_map.gd](../../src/levels/narrows_porto/sun_shade_map.gd), la mappa `data/sun_shade.tres`, [bake.py](../../tools/pipelines/sun_shade/bake.py), sagome in parti in [shape_pieces.gd](../../src/levels/narrows_porto/shape_pieces.gd).
+- **Costo:** mappa di 0,4 MB nel gioco, 5 MB in memoria; 100 oggetti guardati a fotogramma. Fps da misurare sul PC.
+- **Fonte:** nostra.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/sole-basso/porta-sera.jpg)
+- **Esito in breve:** ombre alla porta al tramonto quasi dimezzate, stessa immagine
+- **Problema:** alla porta al tramonto il sole è 2 gradi sopra il mare, dietro la rupe. Disegnava nella sua ombra 15,4 milioni di triangoli, quattro volte ciò che si vede, quasi tutti di cose già al buio. Le lanterne, sospettate all'inizio, ne facevano 5.
+- **Come funziona:** la mappa dice, per ogni quadrato di 2 m e ogni ottavo d'ora, a quali altezze tra il sole e quel punto c'è sempre la rupe o un muro. Chi ci sta tutto dentro passa su uno strato che solo il sole non guarda: lanterne, fuochi e cielo lo disegnano come prima. Rupe e muri della mappa restano sempre disegnati, quindi ogni ombra c'è ancora. Wren segue la stessa regola mentre cammina. Da subito, e non più solo dopo essere entrata in una stanza, Wren fa ombra con la sua forma semplice. Le sagome delle stanze, pezzi unici fino a 350.000 triangoli, sono divise in cubi di 4 m all'importazione: ogni faccia dell'ombra di una lanterna disegna solo i suoi.
+- **Come si usa:** se cambiano rupe, case o percorso del sole si rifà la mappa con i due comandi scritti in `bake.py`; `tests/integration/levels/test_sun_shade.gd` avvisa quando serve. `SunShade.active = false` rimette tutto nell'ombra, per il confronto.
+- **Misurato:** cloud, triangoli d'ombra con Wren alla porta al tramonto: 22,5 → 11,9 milioni (sole 15,4 → 7,9, lanterne e fuochi 5,7 → 2,9), chiamate 3367 → 2668; rupe A al tramonto 5,3 → 4,7. Immagini a 960 × 540 in sei viste: nessuna differenza sulla rupe, al massimo 1-3 livelli su 255 alla porta e di giorno, meno di 30 pixel oltre i 2 livelli alle lanterne e nella loggia. L'ombra leggera di Wren cambia in più, oltre i 12 livelli, 76 pixel del pavimento della loggia la sera, 7 alle lanterne e 5 alla porta di giorno. Fps sul PC non misurati.
+- **Limiti:** serve quando il sole è basso o coperto: a mezzogiorno toglie poco. Le cose che si muovono da sole (gru, montacarichi, sacchi, zattere) restano sempre disegnate nell'ombra. La lanterna della rimessa ha 35 piante mosse dal vento nel suo raggio e quindi ridisegna la sua ombra a ogni fotogramma (0,7 milioni di triangoli): toglierle dalla sua ombra va prima guardato.
+- **Provato e scartato:** altezze in un solo intervallo per quadrato invece che a gradini: lasciava fuori loggia e riva, 4,5 milioni tolti invece di 7,5.
+- **Verdetto:** **Da confermare in fps.** Triangoli d'ombra quasi dimezzati nel conto in cloud, immagine uguale. Manca la misura sul PC.
+
 ### Muri che nascondono nel porto
 - **Che cosa fa:** Quello che sta dietro muri, tetti e rocce non viene disegnato (occlusion culling).
 - **Stato:** nel porto di prova.

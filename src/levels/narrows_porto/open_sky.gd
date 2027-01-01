@@ -12,7 +12,10 @@ extends DirectionalLight3D
 func _ready() -> void:
 	sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 	shadow_caster_mask &= ~(
-		FinishedCorner.SUN_ONLY_LAYER | LitRoom.SHAPE_LAYER | ShorePlants.LOW_LAYER
+		FinishedCorner.SUN_ONLY_LAYER
+		| LitRoom.SHAPE_LAYER
+		| ShorePlants.LOW_LAYER
+		| SunShade.SHADED_LOW_LAYER
 	)
 	# A lit room has the light of the sky worked out already: this one only slips in at the corners.
 	light_cull_mask &= ~LitRoom.ROOM_LAYER
