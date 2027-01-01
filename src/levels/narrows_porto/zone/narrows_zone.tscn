@@ -41,6 +41,7 @@
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/cava_piante.tres" id="39_grass"]
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/pineta_alberi.tres" id="40_pines"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/anelli.glb" id="45_rings"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/relitto.glb" id="50_wreck"]
 
 [node name="NarrowsZone" instance=ExtResource("1_harbour")]
 script = ExtResource("2_zone")
@@ -466,3 +467,26 @@ map_path = "res://src/levels/narrows_porto/data/zone_mare.bin"
 edges_path = "res://src/levels/narrows_porto/data/zone_sponde.bin"
 
 [editable path="HarbourShore"]
+
+[node name="Relitto" type="Node3D" parent="."]
+script = ExtResource("4_corner")
+model = ExtResource("50_wreck")
+replaces = PackedStringArray("fasciame", "ponte di poppa", "pagliolo della stiva", "tetto del cassero", "parapetto del cassero", "ordinata", "baglio", "specchio di poppa", "dritto di poppa", "soglia della porta segata", "parete del cassero", "tetto crollato", "tavole crollate", "puntello", "ponte di prua", "dritto di prua", "asse di salita")
+far_from = Dictionary[String, float]({
+"Cassero": 19.0,
+"Ciottoli": 33.0,
+"CosteLevante": 23.0,
+"CostePonente": 23.0,
+"PareteCabina": 19.0,
+"PontePoppa": 23.0,
+"PoppaLevante": 23.0,
+"PoppaPonente": 23.0,
+"PruaPonte": 22.0,
+"PruaScafo": 22.0,
+"Puntelli": 18.0,
+"RampaPonte": 18.0,
+"Specchio": 20.0,
+"Stiva": 23.0,
+"TettoCaduto": 16.0
+})
+far_shadows = true

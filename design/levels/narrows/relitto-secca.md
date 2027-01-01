@@ -2,6 +2,8 @@
 
 Grigio percorribile, seconda misura: Valerio ha chiesto la nave più grande del 25% e meno legno monocromo (28/12/2026, 16:25). Misure in `tools/blender/narrows_porto/zone/relitto.py`, disegni con `disegna_relitto.py`, fonti in [relitti e cocche](../../../docs/ricerche/relitti-e-cocche/README.md). Skill usata: `level-design`.
 
+**Modello finito, a passi (1/1/2027):** 1 scafo, ponte, stiva e cabina: fatto, aspetta il parere di Valerio; 2 albero, corde, argano, carico e arredi; 3 roccia della secca e pontiletto. Script: `tools/blender/narrows_porto/zone/relitto_nave.py`.
+
 ## La nave
 Cocca da carico di 29 m per 9, un albero di 19 m, cabina sotto il cassero. **Proposta, non ancora trama:** portava macine da mulino. Una mareggiata l'ha posata su due denti di roccia; il peso delle macine, al centro, l'ha spezzata a metà. La poppa è rimasta dritta, la prua è bassa. I pescatori hanno segato una porta nel fasciame, preso vele e cordame, e tengono in stiva le nasse. Stavano sollevando la cima dell'albero con l'argano di prua: la fune è ancora tesa.
 

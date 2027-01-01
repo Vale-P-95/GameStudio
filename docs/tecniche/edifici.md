@@ -236,6 +236,17 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Immagine:** [resa in Godot](../../production/qa/evidence/narrows-porto/casotto-cava-spiaggia-2026-12-30.jpg)
 - **Errori da non rifare:** E-291, E-307. I blocchi con la texture dello scisto sembravano granito arrugginito: ora sono la pietra grigia del porto virata al blu.
 
+### Relitto della secca: nave spezzata con ordinate vere e pittura che si scrosta
+- **Che cosa fa:** La nave spezzata della secca: fasciame a corsi sovrapposti, ordinate, bagli, ponte, stiva, cabina, rampa e puntelli, costruiti asse per asse sulle misure del grigio.
+- **Stato:** in prova dal 1/1/2027 (nodo `Relitto` nella scena con le zone nuove). Passo 1 di 3: restano grigi albero, corde, argano, carico, arredi, testa d'ariete, grata e tutta la roccia della secca.
+- **Dove sta:** [relitto_nave.py](../../tools/blender/narrows_porto/zone/relitto_nave.py), misure in [relitto.py](../../tools/blender/narrows_porto/zone/relitto.py), pittura in [nave_fasciame.gdshader](../../assets/art/environments/narrows_porto/nave_fasciame.gdshader).
+- **Scafo:** il fasciame sta nei 7 cm esterni del muro grigio, le ordinate occupano il resto dello spessore: Wren tocca ancora il grigio. Le ordinate forti stanno dove il grigio aveva le sue, le altre non sporgono più di 4 cm dal muro grigio. `striscia()` piega un'asse su una superficie qualunque, `schegge()` ne consuma la punta.
+- **Pittura:** `vernicia()` decide dove va ogni colore dalla posizione sulla nave; l'alfa dei vertici dice quanto colore resta e lo shader lo toglie a scaglie seguendo la vena. Ogni asse ha un colore solo, letto dal centro del suo pezzo: letto punto per punto i bordi sfumavano come aerografati.
+- **Materiali:** nomi in `MATERIE`, UV in metri veri: un materiale nuovo si mette cambiando il nome, o solo il `.tres`.
+- **Costo:** 716 mila triangoli da vicino in 15 pezzi, circa 33 mila da lontano; modello di 34 MB, nessuna texture nuova. L'obiettivo di 400 mila per il relitto è superato: pesano le teste dei chiodi e i tavolati dei ponti. Memoria video e fps sul PC non misurati.
+- **Fonte:** nostra; tavole approvate il 28/12/2026 e fonti in [relitti e cocche](../ricerche/relitti-e-cocche/README.md).
+- **Immagine:** [tavola, grigio e modello](../../production/qa/evidence/narrows-porto/relitto-passo1-2027-01-01.jpg)
+
 ### Discesa agli scogli e scaletta del montacarichi: gradini di tre pietre, rupe a terrazze, botola che si apre da sotto
 - **Che cosa fa:** Le tre rampe che dal ciglio della vedetta scendono alla secca, e le tre scale a pioli dietro il montacarichi, dalla cantina al cortile della locanda.
 - **Stato:** nel porto di prova dal 29/12, solo nella scena con le zone nuove (nodi `Discesa`, `DiscesaTerra`, `DiscesaPiante`, `Scaletta`, `ScalettaTerra`).
