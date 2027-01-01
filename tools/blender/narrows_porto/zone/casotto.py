@@ -5,9 +5,11 @@
 Scrive casotto.glb. Gli ingombri sono quelli grigi di `cantina()` in zone.py, che restano a fermare Wren; l'aspetto viene dalla tavola
 della cantina sul mare, approvata il 28/12/2026.
 
-Come lavora: la merce sale dalla barca al cortile della locanda. La pedana pende da quattro funi che si uniscono in una sola; quella
-passa sulla ruota grande e sul rinvio, e dall'altra parte tiene il contrappeso, che scende quando la pedana sale. Chi sta sopra tira la
-fune sottile senza fine: fa girare la ruota piccola, che sta sullo stesso asse. Le guide tengono ferma la pedana. In cima la sbarra e' in
+Come lavora: la merce sale dalla barca al cortile della locanda. La pedana pende da quattro funi dritte agli angoli, legate a un
+bilanciere di quercia sopra la testa di chi sale (1/1/2027: prima si univano al centro e attraversavano Wren); la fune che lo regge
+passa sulla ruota della pedana e sul rinvio, e dall'altra parte tiene il contrappeso, che scende quando la pedana sale. Chi sta sopra tira
+la fune sottile senza fine, che corre fra la pedana e il muro di ponente: fa girare la ruota del tiro, larga quasi due metri, sullo stesso
+asse. L'asse grosso con la ruota grande sopra il vuoto viene dagli argani veri (Salisbury, XIV secolo; ruote da cava). Le guide tengono ferma la pedana. In cima la sbarra e' in
 due meta': le alza il telaio della pedana quando arriva, e ricadono da sole quando riparte. Le funi lunghe le disegna il gioco
 (`hoist_works.gd`), perche' crescono e calano; qui ci sono i pezzi, con l'origine dove si muovono.
 """
@@ -29,15 +31,19 @@ from orti import ARGENTO, sasso  # noqa: E402
 
 Q, SALA = 23.0, 0.8
 X0, X1, Y0, Y1, SPESSO = 4.5, 8.5, 59.4, 63.0, 0.4
-ALTO = 2.6  # fin dove arrivano i muri, dal cortile
-COLMO_Y, COLMO, GRONDA = 61.15, Q + 3.86, Q + 2.86
+ALTO = 4.0  # fin dove arrivano i muri, dal cortile: le ruote stanno alte, cosi' la fune si vede anche con la pedana in cima
+COLMO_Y, COLMO, GRONDA = 61.15, Q + ALTO + 1.26, Q + ALTO + 0.26
 MEZZO = 6.5
 # le ruote: la grande lascia cadere la fune in mezzo alla pedana, il rinvio la porta sul contrappeso
 GRANDE, RINVIO = 0.42, 0.25
-ASSE_G, ASSE_R = (61.0 + GRANDE, Q + 2.68), (62.47 - RINVIO, Q + 2.68 + GRANDE - RINVIO)
-PICCOLA_X = 4.955
+ASSE_G, ASSE_R = (61.0 + GRANDE, Q + 3.90), (62.47 - RINVIO, Q + 3.90 + GRANDE - RINVIO)
+# la ruota di chi tira, contro il muro di ponente: piu' e' grande rispetto all'altra, meno si fatica (0,42 / 0,95)
+TIRO, TIRO_X = 0.95, 4.955
+# la luce nel timpano di ponente, dietro la ruota del tiro: le razze si leggono contro il cielo (y, y, z, z)
+LUCE = (60.35, 62.05, Q + 3.08, Q + 4.66)
 PERNO = Q + 0.95  # la sbarra
-PENDE = 1.95  # dalla pedana al nodo delle quattro funi
+LATI_Z, TRAVERSA_Z = 2.04, 2.14  # il bilanciere, dalla pedana: i due lati lungo y e la traversa che ci posa sopra
+PENDE = 2.20  # dalla pedana al nodo della fune; `knot` in hoist_works.gd sta 7 cm piu' su
 MIELE = np.array([0.80, 0.63, 0.46])
 CALDA = np.array([1.05, 0.98, 0.89])
 
@@ -66,12 +72,13 @@ def muri(c):
     sotto = 0.05
     timpano = lambda da, segno: lambda x: falda_z(da + segno * np.asarray(x, float)) - Q + sotto - 0.10
     alto = COLMO - Q + sotto
+    luce = (LUCE[2] - Q + sotto, LUCE[3] - Q + sotto)
     k = dict(scelta=pietre, tinta=tempo, pezzo=(0.20, 0.55), corso=(0.13, 0.27))
-    vedetta.muratura(c, fondo, alto, vedetta.verso("ovest", Y1, X0, Q - sotto), cima=timpano(Y1, -1), **k)
+    vedetta.muratura(c, fondo, alto, vedetta.verso("ovest", Y1, X0, Q - sotto), [(Y1 - LUCE[1], Y1 - LUCE[0], *luce)], cima=timpano(Y1, -1), **k)
     vedetta.muratura(c, fondo, alto, vedetta.verso("est", Y0, X1, Q - sotto), cima=timpano(Y0, 1), **k)
     vedetta.muratura(c, lungo, ALTO + sotto, vedetta.verso("nord", X1, Y1, Q - sotto), **k)
     dentro = {**k, "chiara": 0.86}
-    vedetta.muratura(c, fondo - SPESSO, alto, vedetta.verso("est", Y0, X0 + SPESSO, Q - sotto), cima=timpano(Y0, 1), **dentro)
+    vedetta.muratura(c, fondo - SPESSO, alto, vedetta.verso("est", Y0, X0 + SPESSO, Q - sotto), [(LUCE[0] - Y0, LUCE[1] - Y0, *luce)], cima=timpano(Y0, 1), **dentro)
     vedetta.muratura(c, fondo - SPESSO, alto, vedetta.verso("ovest", Y1 - SPESSO, X1 - SPESSO, Q - sotto), cima=timpano(Y1 - SPESSO, -1), **dentro)
     vedetta.muratura(c, lungo - 2 * SPESSO, ALTO + sotto, vedetta.verso("sud", X0 + SPESSO, Y1 - SPESSO, Q - sotto), **dentro)
     for x, sx in ((X0, 1), (X1, -1)):
@@ -90,6 +97,19 @@ def muri(c):
             return np.stack([x, 59.06 + p[:, 1], Q - 0.19 + p[:, 2] - giu], 1)
         pv.blocco(c, "arenaria", (w - 0.010, 0.345, 0.205), lastra, 0.018, 0.3 if orti.LONTANO else 0.09, 0.003, 0.006, pv.tinta_pietra(c, 0.92), dentro=0.2)
         t += w
+
+
+def luce_del_tiro(c):
+    """L'apertura dietro la ruota: un telaio di quercia profondo quanto il muro, e in mezzo il ritto che porta l'asse."""
+    a, b, giu, su = LUCE
+    x0, fondo, t = X0 - 0.035, SPESSO + 0.045, 0.075
+    col = BRUNO * 0.95
+    for y in (a - 0.02, b + 0.02 - t):
+        pv.blocco(c, "legno", (fondo, t, su - giu), (x0, y, giu), 0.008, 0.2, 0.002, 0.004, col * c.a_caso(0.9, 1.1), fibra=2, dentro=0.15)
+    for z, h in ((giu - 0.05, 0.09), (su - 0.04, 0.12)):
+        pv.blocco(c, "legno", (fondo + 0.02, b - a + 0.30, h), (x0 - 0.01, a - 0.15, z), 0.010, 0.2, 0.002, 0.004, col * c.a_caso(0.9, 1.1), fibra=1, dentro=0.15)
+    y, z = ASSE_G
+    pv.blocco(c, "legno", (0.26, 0.19, z - 0.10 - giu), (X0 + 0.10, y - 0.095, giu), 0.012, 0.2, 0.002, 0.004, col, fibra=2, dentro=0.15)
 
 
 def tetto(c):
@@ -135,7 +155,8 @@ def tetto(c):
     for y, z in (ASSE_G, ASSE_R):
         for x in (X0 + SPESSO + 0.01, X1 - SPESSO - 0.01):
             s = 1 if x < MEZZO else -1
-            pv.blocco(c, "legno", (0.17, 0.34, 0.16), (x - 0.085 - s * 0.055, y - 0.17, z - 0.235), 0.012, 0.12, 0.002, 0.004, PECE * 1.5, fibra=1, dentro=0.15)
+            esce = 0.085 if (s > 0 and y == ASSE_G[0]) else 0.055  # a ponente resta a filo: li' accanto gira la ruota del tiro
+            pv.blocco(c, "legno", (0.17, 0.34, 0.16), (x - 0.085 - s * esce, y - 0.17, z - 0.255), 0.012, 0.12, 0.002, 0.004, PECE * 1.5, fibra=1, dentro=0.15)
 
 
 def ruota(c, x, raggio, largo, razze, colore):
@@ -165,11 +186,42 @@ def asse(c, raggio):
         pv.tornito(c, [(raggio * 1.0, -0.022), (raggio * 1.07, -0.020), (raggio * 1.07, 0.020), (raggio * 1.0, 0.022)], lungo_x((s * (m - 0.24), 0, 0)), "ferro", FERRO, 12 if orti.LONTANO else 24)
 
 
+def ruota_del_tiro(c, x, largo, colore):
+    """La ruota di chi tira: due corone di gavelli a giunti sfalsati con la gola in mezzo, otto razze incastrate nel mozzo."""
+    g, b = TIRO - 0.008, TIRO + 0.045
+    for lato in (-1, 1):
+        n = 8
+        for i in range(n):
+            a0 = 2 * math.pi * (i + (0.5 if lato > 0 else 0)) / n
+            passi = 3 if orti.LONTANO else 12
+            col = colore * c.a_caso(0.88, 1.10)
+
+            def gavello(p, a0=a0, lato=lato):
+                a = a0 + p[:, 0]
+                r = g - 0.105 + p[:, 2]
+                gola = np.clip((p[:, 2] - 0.090) / 0.066, 0, 1)  # verso l'orlo si scosta: e' li' che corre la fune
+                u = lato * (p[:, 1] * (1 - 0.55 * gola) + (largo / 2) * 0.55 * gola)
+                return np.stack([x + u, r * np.sin(a), r * np.cos(a)], 1)
+            pv.blocco(c, "legno", (2 * math.pi / n - 0.006, largo / 2, b - g + 0.105), gavello, 0.003, 2 * math.pi / n / passi, 0.0006, 0.002, col, fibra=0)
+            if not orti.LONTANO:
+                for d in (0.06, 2 * math.pi / n - 0.06):
+                    a = a0 + d
+                    borchia(c, (x + lato * largo / 2, math.sin(a) * (g - 0.055), math.cos(a) * (g - 0.055)), (lato, 0, 0), 0.012)
+    if not orti.LONTANO:  # i cerchi di ferro che stringono i gavelli, uno per faccia
+        for lato in (-1, 1):
+            pv.tornito(c, [(g - 0.100, -0.004), (g - 0.078, -0.004), (g - 0.078, 0.004), (g - 0.100, 0.004)], lungo_x((x + lato * largo / 2, 0, 0)), "ferro", FERRO, 64)
+    pv.tornito(c, [(0.10, -largo * 0.5), (0.205, -largo * 0.5), (0.215, 0), (0.205, largo * 0.5), (0.10, largo * 0.5)], lungo_x((x, 0, 0)), "legno", colore * 0.9, 10 if orti.LONTANO else 32)
+    for i in range(8):
+        a = 2 * math.pi * i / 8 + 0.2
+        f = np.array([0, math.sin(a), math.cos(a)])
+        trave(c, f * 0.18 + (x, 0, 0), f * (g - 0.085) + (x, 0, 0), largo * 0.55, 0.078, colore * c.a_caso(0.85, 1.05), (1, 0, 0), "legno", spacchi=0 if orti.LONTANO else 1)
+
+
 def ruota_grande(c):
-    """L'asse con la ruota della pedana in mezzo e quella della fune senza fine vicino al muro."""
-    asse(c, 0.105)
-    ruota(c, 0.0, GRANDE, 0.16, 6, BRUNO * 1.02)
-    ruota(c, PICCOLA_X - MEZZO, RINVIO, 0.10, 4, BRUNO * 0.88)
+    """L'asse con la ruota della pedana in mezzo e quella del tiro contro il muro."""
+    asse(c, 0.125)
+    ruota(c, 0.0, GRANDE, 0.16, 6, MIELE * 0.82)
+    ruota_del_tiro(c, TIRO_X - MEZZO, 0.096, MIELE * 0.90)  # le mani e la fune la tengono chiara: si deve leggere nell'ombra del tetto
 
 
 def rinvio(c):
@@ -242,14 +294,19 @@ def pedana(c):
             verso = np.array([-sx, -sy, 0.0]) / math.sqrt(2)
             t = np.linspace(-0.35, math.pi + 0.35, 6 if orti.LONTANO else 14)
             pv.filo(c, q + np.stack([verso[0] * 0.062 * np.cos(t), verso[1] * 0.062 * np.cos(t), 0.062 * np.sin(t) + 0.004], 1), 0.013, "ferro", FERRO * 1.25, 7)
-            cima = np.array([sx * 0.030, sy * 0.030, alto - 0.05])
-            piede = q + (0, 0, 0.066)
+            piede, cima = q + (0, 0, 0.066), q + (0, 0, LATI_Z + 0.075)
             u = np.linspace(0, 1, 5 if orti.LONTANO else 40)[:, None]
-            corda(c, piede + (cima - piede) * u - (0, 0, 1) * (0.03 * np.sin(u * math.pi)), 0.019, ORO * c.a_caso(0.78, 0.95))
-            d = (cima - piede) / np.linalg.norm(cima - piede)
-            giri(c, piede + d * 0.13, d, 0.024, 0.008, 6, CENERE)
-    giri(c, (0, 0, alto - 0.03), (0, 0, 1), 0.052, 0.016, 5, ORO * 0.85)
-    giri(c, (0, 0, alto + 0.10), (0, 0, 1), 0.034, 0.010, 5, CENERE)
+            corda(c, piede + (cima - piede) * u, 0.019, ORO * c.a_caso(0.78, 0.95))
+            giri(c, piede + (0, 0, 0.13), (0, 0, 1), 0.024, 0.008, 6, CENERE)
+            giri(c, (q[0], q[1], LATI_Z), (0, 1, 0), 0.066, 0.014, 3, ORO * 0.85)  # la legatura attorno al legno
+    for sx in (-1, 1):
+        trave(c, (sx * 1.405, -1.47, LATI_Z), (sx * 1.405, 1.47, LATI_Z), 0.085, 0.10, BRUNO * 1.1, materiale="legno", spacchi=2)
+        giri(c, (sx * 1.405, 0, TRAVERSA_Z - 0.02), (1, 0, 0), 0.084, 0.014, 3, CENERE)
+        for y in (-1.455, 1.455):
+            pv.blocco(c, "ferro", (0.093, 0.022, 0.108), (sx * 1.405 - 0.0465, y - 0.011, LATI_Z - 0.054), 0.003, 0.2, 0.0005, 0.001, FERRO)
+    trave(c, (-1.47, 0, TRAVERSA_Z), (1.47, 0, TRAVERSA_Z), 0.105, 0.12, BRUNO * 1.1, materiale="legno", spacchi=2)
+    giri(c, (0, 0, TRAVERSA_Z), (1, 0, 0), 0.082, 0.018, 5, ORO * 0.85)
+    giri(c, (0, 0, alto + 0.06), (0, 0, 1), 0.030, 0.010, 4, CENERE)
     # i pattini sulle guide
     for s in (-1, 1):
         for d in (-0.135, 0.135):
@@ -288,7 +345,7 @@ def sbarra(c, s):
 
 if __name__ == "__main__":
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    lavori = {"Muri": muri, "Tetto": tetto, "RuotaGrande": ruota_grande, "Rinvio": rinvio, "Guide": guide, "Pedana": pedana, "Contrappeso": contrappeso, "Pali": pali,
+    lavori = {"Muri": lambda c: (muri(c), luce_del_tiro(c)), "Tetto": tetto, "RuotaGrande": ruota_grande, "Rinvio": rinvio, "Guide": guide, "Pedana": pedana, "Contrappeso": contrappeso, "Pali": pali,
               "SbarraOvest": lambda c: sbarra(c, 1), "SbarraEst": lambda c: sbarra(c, -1)}
     perni = {"RuotaGrande": (MEZZO, *ASSE_G), "Rinvio": (MEZZO, *ASSE_R), "Pedana": (6.5, 61.0, Q + 0.02), "Contrappeso": (MEZZO, 62.47, 4.0),
              "SbarraOvest": (4.985, 59.40, PERNO), "SbarraEst": (8.015, 59.40, PERNO)}

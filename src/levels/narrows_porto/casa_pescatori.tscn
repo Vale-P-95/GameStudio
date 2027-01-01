@@ -100,6 +100,21 @@ gain = Vector3(2.11, 8.07, 18.2)
 script = ExtResource("5_look")
 roughness = 0.4
 
+[sub_resource type="BoxShape3D" id="Anta_1"]
+size = Vector3(1.29, 2.44, 0.05)
+
+[sub_resource type="BoxShape3D" id="Anta_2"]
+size = Vector3(0.788, 1.33, 0.05)
+
+[sub_resource type="BoxShape3D" id="Anta_3"]
+size = Vector3(0.788, 1.33, 0.05)
+
+[sub_resource type="BoxShape3D" id="Anta_4"]
+size = Vector3(0.688, 1.18, 0.05)
+
+[sub_resource type="BoxShape3D" id="Anta_5"]
+size = Vector3(0.688, 1.18, 0.05)
+
 [node name="CasaPescatori" type="Node3D" node_paths=PackedStringArray("fire")]
 script = ExtResource("1_room")
 model = ExtResource("3_model")
@@ -131,3 +146,27 @@ inside = AABB(13.95, 10.4, -33.6, 6.7, 3.5, 7.5)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.87, 10.9, -32.92)
 script = ExtResource("2_fire")
 light_energy = 1.75
+
+[node name="Ante" type="StaticBody3D" parent="."]
+collision_layer = 4
+collision_mask = 0
+
+[node name="Anta1" type="CollisionShape3D" parent="Ante"]
+transform = Transform3D(-0.1219, 0, 0.9925, 0, 1, 0, -0.9925, 0, -0.1219, 16.6012, 11.735, -26.7782)
+shape = SubResource("Anta_1")
+
+[node name="Anta2" type="CollisionShape3D" parent="Ante"]
+transform = Transform3D(-0.9613, 0, 0.2756, 0, 1, 0, -0.2756, 0, -0.9613, 14.1382, 12.027, -26.2676)
+shape = SubResource("Anta_2")
+
+[node name="Anta3" type="CollisionShape3D" parent="Ante"]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, 16.3087, 12.027, -26.4637)
+shape = SubResource("Anta_3")
+
+[node name="Anta4" type="CollisionShape3D" parent="Ante"]
+transform = Transform3D(-0.6428, 0, 0.766, 0, 1, 0, -0.766, 0, -0.6428, 18.308, 12.102, -26.4146)
+shape = SubResource("Anta_4")
+
+[node name="Anta5" type="CollisionShape3D" parent="Ante"]
+transform = Transform3D(0.9511, 0, 0.309, 0, 1, 0, -0.309, 0, 0.9511, 20.2249, 12.102, -26.2175)
+shape = SubResource("Anta_5")
