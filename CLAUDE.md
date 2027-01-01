@@ -7,6 +7,7 @@ RPG d'azione originale in terza persona, realismo fantasy di ambientazione medie
 ## Come si lavora
 
 - Parla con Valerio in italiano semplice. Gioco e identificatori del codice in inglese.
+- **Git LFS ha 10 GB di traffico al mese:** mai `git lfs fetch` o `pull` senza i file scritti per nome in `-I`. Prima di scaricare leggi [docs/REGOLE.md](docs/REGOLE.md) §1.15.
 - **Il lavoro concordato si porta avanti senza chiedere il permesso a ogni passo:** file, commit, PR e unione. Si chiede prima di cose nuove non concordate, di passi che non si possono annullare, di spese e di generare video. Una domanda senza risposta non è un sì.
 - Una PR che fissa una scelta di gioco senza una sua decisione non si unisce.
 - Se due fonti si contraddicono vale la decisione più recente di Valerio, poi `docs/REGOLE.md`.

@@ -13,6 +13,12 @@ Aggiornata al 30/12/2026; numeri letti il 25/12/2026, **da rileggere al prossimo
 
 GitHub conta tutte le versioni mai caricate: **lo spazio occupato non scende mai**, nemmeno cancellando un file o un ramo. Al limite di spesa blocca i file pesanti fino al mese dopo. Con 1 GiB al giorno di nuovi caricamenti può succedere già a febbraio.
 
+**Lettura del 01/01/2027, ore 15:37 (pagina Billing di Valerio):** traffico 0 GB su 10, spazio 0,8 GB su 10, niente da pagare. Il traffico può essere contato in ritardo: il giorno stesso sono stati scaricati 12,7 GB (E-316).
+
+**Misura del 01/01/2027** (puntatori di tutti i rami e di tutte le PR, senza scaricare i file): **44,8 GB (41,7 GiB)** archiviati, 25.279 file. Le versioni attuali di `main` e del ramo di gioco insieme pesano 20,6 GB. Lo 0,8 della pagina è la media di gennaio dopo circa 15 ore, e torna con 41,7 GiB.
+
+**Quando si superano i 10 GiB** ([documentazione](https://docs.github.com/en/billing/concepts/product-billing/git-lfs)): lo spazio è la somma ora per ora divisa per le ore del mese. Senza metodo di pagamento, o con budget a 0 $, LFS si blocca (si scaricano solo puntatori, non si carica): senza nuovi caricamenti, intorno all'8/01. Con metodo di pagamento si paga l'eccedenza fino al budget (circa 0,07 $ per GiB al mese). Cancellare file o rami non libera spazio: serve ricreare il repository o chiedere al supporto GitHub. Limiti e regole: [REGOLE](../REGOLE.md) §1.
+
 ## 2. Decisioni valide
 
 - Il progetto resta pubblico.
