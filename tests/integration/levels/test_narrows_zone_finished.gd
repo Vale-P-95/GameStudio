@@ -16,7 +16,8 @@ const FINISHED: Array[NodePath] = [
 	^"Cantina",
 	^"Discesa",
 	^"Riempimenti",
-	^"Secca"
+	^"Secca",
+	^"Banchina"
 ]
 const HEDGES: Array[String] = [
 	"CengiaPiante",
@@ -46,6 +47,12 @@ const FILLS: Dictionary[String, Vector3] = {
 	"RiempieCantina": Vector3(2.9, 0.4, -49.3)
 }
 const TURNS := 16
+## Where the grey of the quay showed: the open east end of the shoulder by the slide, and the gap
+## under the paving on both sides of the stairs to the water (x, y, z).
+const QUAY: Dictionary[String, Array] = {
+	"BanchinaLevante": [Vector3(40.0, 1.5, -2.0)],
+	"BanchinaScala": [Vector3(26.5, 3.2, -2.0), Vector3(29.0, 3.2, -2.0)]
+}
 ## The radius of the hole in the roof of the tower (m): FORO in torre.py.
 const HOLE := 0.72
 ## From where Valerio saw the sea or the sky through the ground (eye, where the gap was).
@@ -127,6 +134,61 @@ func test_the_walls_have_no_holes_to_look_through() -> void:
 			. is_true()
 		)
 	assert_array(corner.find_children("*", "CollisionShape3D", true, false)).is_empty()
+
+
+## Where Valerio still saw the grey of the quay there is stone, and no grey piece of it is drawn.
+func test_the_quay_shows_no_grey() -> void:
+	var corner: FinishedCorner = _level.get_node("Banchina")
+	for title in QUAY:
+		var wall := corner.find_child(title, true, false) as MeshInstance3D
+		assert_object(wall).override_failure_message(title).is_not_null()
+		var around := (wall.global_transform * wall.get_aabb()).grow(0.1)
+		for at: Vector3 in QUAY[title]:
+			(
+				assert_bool(around.has_point(at))
+				. override_failure_message("%s: %s" % [title, around])
+				. is_true()
+			)
+	var hidden := {}
+	for finished: FinishedCorner in _level.find_children("*", "FinishedCorner", true, false):
+		for title in finished.replaces:
+			hidden[title] = true
+	for piece: Dictionary in _level.data["pezzi"]:
+		if (piece["nome"] as String).begins_with("Banchina") and piece.get("materiale") != null:
+			assert_bool(hidden.has(piece["nome"])).override_failure_message(piece["nome"]).is_true()
+
+
+## The raft works as a real one: it floats clear of the bed all along its way, with half of the
+## barrels out of the water, and the rope goes from post to post through both its rings.
+func test_the_raft_floats_and_runs_on_its_rope() -> void:
+	var works: RaftWorks = _level.get_node("ZatteraBotti")
+	var raft: ZoneCarrier = _level.carriers[1]
+	var hull := raft.find_child("Zattera", true, false) as MeshInstance3D
+	assert_object(hull).is_not_null()
+	for i in hull.mesh.get_surface_count():
+		assert_object(hull.get_surface_override_material(i)).is_not_null()
+	var box := hull.get_aabb()
+	var sea: HarbourSea = _level.get_node("Sea")
+	for step in 24:
+		var at := raft.near.lerp(raft.far, step / 23.0)
+		var bottom := at.y + box.position.y
+		assert_float(bottom).is_less(sea.level - 0.3)
+		for corner in 4:
+			var foot := at + Vector3(1.39 * (corner % 2 * 2 - 1), 0.0, 1.38 * (corner / 2 * 2 - 1))
+			(
+				assert_float(sea.bed_at(Vector2(foot.x, foot.z)))
+				. override_failure_message("la zattera tocca il fondo in %s" % foot)
+				. is_less(bottom)
+			)
+		var line := works.way(at)
+		assert_vector(line[0]).is_equal(works.fast_near)
+		assert_vector(line[-1]).is_equal(works.fast_far)
+		for side: float in [-1.0, 1.0]:
+			var ring := at + Vector3(side * works.RING_ALONG, works.RING.x, works.RING.y)
+			var held := line.find(ring) >= 0
+			assert_bool(held).override_failure_message("fune fuori dall'anello").is_true()
+		for point in line:
+			assert_float(point.y).is_greater(sea.level + 1.0)
 
 
 ## A mesh with a twin for far away needs the distance where they change places: without it both are

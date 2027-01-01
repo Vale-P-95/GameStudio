@@ -415,7 +415,25 @@ def mare(pianta):
 
     M.fondale, M.muri = (lambda *_: fondo), muri
     M.DATI = CARTELLA_MARE
-    return M.main()
+    fatto = M.main()
+    scava_l_approdo()
+    return fatto
+
+
+APPRODO = (-13.5, -9.0, 4.0, 8.0, -0.85)  # x0, x1, z0, z1, quota: dove si ferma la zattera alla spiaggia
+
+
+def scava_l_approdo():
+    """La sabbia tolta davanti al pontile: le botti della zattera scendono a -0,68 e li' il fondale naturale era a -0,35.
+
+    Tocca solo la quota del fondale: una fossa di quattro metri non cambia il cammino delle onde lunghe."""
+    file = DATI / "zone_mare.bin"
+    dati = np.frombuffer(file.read_bytes(), "<f2").reshape(M.LATO, M.LATO, 4).copy()
+    x, z = M.griglia()
+    x0, x1, z0, z1, quota = APPRODO
+    fuori = np.hypot(np.maximum(np.maximum(x0 - x, x - x1), 0), np.maximum(np.maximum(z0 - z, z - z1), 0))
+    dati[..., 3] = np.minimum(dati[..., 3], quota + 0.5 * fuori)
+    file.write_bytes(dati.tobytes())
 
 
 class CARTELLA_MARE:
