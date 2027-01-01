@@ -28,12 +28,12 @@ import pezzi_veri as pv  # noqa: E402
 import pianta as P  # noqa: E402
 from vedetta import muratura  # noqa: E402
 
-VESTE = {"muro": ("pietra", "granito", "pietra_licheni"), "cantone": "arenaria", "camino": "pietra_licheni", "intonaco": "intonaco_locanda", "tetto": "ardesia_licheni",
+VESTE = {"muro": ("pietra", "granito", "pietra_licheni"), "cantone": "arenaria", "camino": "pietra_licheni", "intonaco": "intonaco_locanda", "tetto": "ardesia_locanda",
          "trave": "trave_locanda", "scuro": "legno", "pergola": "trave_pergola", "tavolo": "trave_pergola", "botte": "legno", "foglia": "foglia_vite",
          "ceppo": "ceppo_vite", "lastra": "lastra"}
 # le superfici nuove hanno già il loro colore: la tinta pensata per `legno` si riporta intorno al bianco
 NUOVE = ("trave_locanda", "trave_pergola")
-pv.LATI.update(foglia_vite=1.0, intonaco_locanda=2.0, trave_locanda=1.2, trave_pergola=1.2, ceppo_vite=0.5)  # varianti di colore, stesse immagini
+pv.LATI.update(foglia_vite=1.0, intonaco_locanda=2.0, trave_locanda=1.2, trave_pergola=1.2, ceppo_vite=0.5, ardesia_locanda=1.5, vetro_soffiato=1.0)  # varianti di colore, stesse immagini
 
 X0, X1, Y0, Y1, Z, GRONDA, COLMO, _ = P.EDIFICI["Locanda"]
 META, SPORTO = (Y0 + Y1) / 2, 0.4
@@ -202,7 +202,7 @@ def spalle(c, lato, a, b, z0, z1, fondo=0.17, davanzale=True):
         pietra(a - 0.26, 0.050, b - a + 0.52, z1, 0.27, 1.0)
 
 
-def scuro(c, lato, x, larga, z0, alta, verso, gradi, esce):
+def scuro(c, lato, x, larga, z0, alta, verso, gradi, esce, tinta=VERDE, veste="scuro", assi=3, traverse=(0.14, 0.80)):
     """Uno scuro di fuori, tre assi e due traverse, girato sui cardini in (x). `verso`: da che parte si apre."""
     a = math.radians(180 - gradi)
     co, se = math.cos(a), math.sin(a)
@@ -213,22 +213,57 @@ def scuro(c, lato, x, larga, z0, alta, verso, gradi, esce):
         s = 1 if verso > 0 else -1
         return posa(np.stack([x + u * co + v * se * s, -u * s * se + v * co, z0 + p[:, 2] - 0.006 * np.abs(u)], 1))
     n = len(c.parti["legno"])
-    t = np.r_[0, np.cumsum(c.caso.uniform(0.85, 1.15, 3))]
+    t = np.r_[0, np.cumsum(c.caso.uniform(0.85, 1.15, assi))]
     t = t / t[-1] * larga
     for u0, u1 in zip(t, t[1:]):
         corta = c.a_caso(0, 0.012)
-        pv.blocco(c, "legno", (u1 - u0 - 0.005, 0.028, alta - corta), lambda p, u0=u0: g(p + (u0, 0.022, 0)), 0.005, 0.3, 0.001, 0.003, VERDE * c.a_caso(0.80, 1.12), fibra=2)
-    for h in (0.14, 0.80):
-        pv.blocco(c, "legno", (larga - 0.05, 0.024, 0.095), lambda p, h=h: g(p + (0.025, 0.0, h * alta)), 0.006, 0.3, 0.001, 0.002, VERDE * c.a_caso(0.74, 0.92), fibra=0)
+        pv.blocco(c, "legno", (u1 - u0 - 0.005, 0.028, alta - corta), lambda p, u0=u0: g(p + (u0, 0.022, 0)), 0.005, 0.3, 0.001, 0.003, tinta * c.a_caso(0.80, 1.12), fibra=2)
+    for h in traverse:
+        pv.blocco(c, "legno", (larga - 0.05, 0.024, 0.095), lambda p, h=h: g(p + (0.025, 0.0, h * alta)), 0.006, 0.3, 0.001, 0.002, tinta * c.a_caso(0.74, 0.92), fibra=0)
         pv.blocco(c, "ferro", (larga * 0.72, 0.010, 0.036), lambda p, h=h: g(p + (0.0 if verso > 0 else larga * 0.28, -0.009, h * alta + 0.03)), 0.003, 0.4, 0, 0, FERRO)
         cardine = 0.0 if verso > 0 else larga
         pv.tornito(c, [(0.0, 0.0), (0.013, 0.0), (0.013, 0.085), (0.0, 0.085)], lambda p, h=h: g(p + (cardine, 0.03, h * alta + 0.005)), "ferro", FERRO, 8)
-    sposta(c, n, "legno", VESTE["scuro"])
+    sposta(c, n, "legno", VESTE[veste])
 
 
 # quali scuri restano, e quanto sono aperti: dove due finestre sono vicine uno manca, il cardine no
-SCURI = {("sud", 0): ((-1, 171),), ("sud", 1): ((-1, 96), (1, 168)), ("sud", 2): ((-1, 174), (1, 163)), ("sud", 3): ((-1, 166), (1, 173)),
+SCURI = {("sud", 0): ((-1, 171),), ("sud", 1): ((-1, 170),), ("sud", 2): ((-1, 174), (1, 163)), ("sud", 3): ((-1, 166), (1, 173)),
          ("sud", 4): ((-1, 172), (1, 158)), ("ovest", 0): ((-1, 169), (1, 174)), ("ovest", 1): ((-1, 173), (1, 149))}
+
+
+def imbotte(c, lato, a, b, z0, z1, da, fino, davanzale=True):
+    """Le tavole che foderano il vano dietro le pietre: coprono le spalle chiare della stanza."""
+    posa, n = faccia(lato, PIETRA), len(c.parti["legno"])
+    f = 0.018  # entrano un dito dietro le pietre, così non resta un filo di luce
+    pezzi = [((0.050, fino - da, z1 - z0 + 2 * f), (a - f, da, z0 - f), 2), ((0.050, fino - da, z1 - z0 + 2 * f), (b + f - 0.050, da, z0 - f), 2),
+             ((b - a + 2 * f, fino - da, 0.050), (a - f, da, z1 + f - 0.050), 0)]
+    for misure, dove, fibra in pezzi + ([((b - a + 2 * f, fino - da, 0.050), (a - f, da, z0 - f), 0)] if davanzale else []):
+        pv.blocco(c, "legno", misure, lambda p, dove=dove: posa(p + dove), 0.003, 0.3, 0.001, 0.002, SCURO * c.a_caso(0.9, 1.05), fibra=fibra)
+    sposta(c, n, "legno", VESTE["trave"])
+
+
+def vetrata(c, lato, a, b, z0, z1):
+    """Telaio, due ante e quattro o sei vetri soffiati: ogni lastra sta un po' storta, così ognuna riflette un cielo suo."""
+    imbotte(c, lato, a, b, z0, z1, 0.045, 0.47)
+    posa, n = faccia(lato, PIETRA), len(c.parti["legno"])
+    a, b, z0, z1 = a + 0.03, b - 0.03, z0 + 0.03, z1 - 0.03
+    colonne = 3 if b - a > 1.25 else 2
+    def legnetto(x, z, w, h, y=0.155, spesso=0.055, fibra=2):
+        pv.blocco(c, "legno", (w, spesso, h), lambda p: posa(p + (x, y, z)), 0.006, 0.3, 0.001, 0.002, GRIGIO * c.a_caso(0.80, 0.98), fibra=fibra)
+    legnetto(a, z0, 0.065, z1 - z0), legnetto(b - 0.065, z0, 0.065, z1 - z0)
+    legnetto(a, z0, b - a, 0.075, 0.145, 0.07, 0), legnetto(a, z1 - 0.065, b - a, 0.065, 0.15, 0.06, 0)
+    passo = (b - a) / colonne
+    for i in range(1, colonne):
+        legnetto(a + i * passo - 0.026, z0 + 0.06, 0.052, z1 - z0 - 0.11, 0.150)
+    mezzo = z0 + (z1 - z0) * 0.52
+    legnetto(a + 0.05, mezzo - 0.014, b - a - 0.10, 0.028, 0.162, 0.034, 0)
+    for i in range(colonne):
+        for g, h in ((z0 + 0.06, mezzo), (mezzo, z1 - 0.05)):
+            u, v = a + i * passo + 0.01, a + (i + 1) * passo - 0.01
+            t = c.caso.uniform(-0.006, 0.006, 4)
+            q = posa(np.array([(u, 0.180 + t[0], g), (v, 0.180 + t[1], g), (v, 0.180 + t[2], h), (u, 0.180 + t[3], h)]))
+            c.aggiungi("vetro_soffiato", q, [[0, 1, 2, 3]], np.array([[(0, 0), (v - u, 0), (v - u, h - g), (0, h - g)]]) + c.caso.random(2), (1, 1, 1), False)
+    sposta(c, n, "legno", VESTE["trave"])
 
 
 def finestre(c, lato):
@@ -244,18 +279,24 @@ def finestre(c, lato):
                 legno(c, *punti(q, (x, 0.045, z0 - 0.06), (x, 0.045, z1 + 0.04)), 0.14, 0.17, SCURO, su=fuori, tondo=0.014)
             legno(c, *punti(q, (a - 0.34, 0.035, z1 + 0.085), (b + 0.34, 0.035, z1 + 0.085)), 0.19, 0.17, SCURO, tondo=0.018)
             legno(c, *punti(q, (a - 0.20, 0.0, z0 - 0.045), (b + 0.20, 0.0, z0 - 0.045)), 0.25, 0.09, GRIGIO * 0.9, tondo=0.016)
+        vetrata(c, lato, a, b, z0, z1)
         for verso, gradi in SCURI.get((lato, i), ()):
             scuro(c, lato, a if verso < 0 else b, (b - a) / 2 + 0.01, z0 + 0.012, z1 - z0 - 0.02, verso, gradi, esce)
 
 
 def brocca_scolpita(c, posa):
-    """L'insegna: una brocca a mezzo rilievo nel tondo, com'è nella tavola."""
-    pv.tornito(c, [(0.0, 0.0), (0.205, 0.0), (0.215, 0.018), (0.20, 0.035), (0.178, 0.030), (0.17, 0.014), (0.0, 0.012)],
-               lambda p: posa(np.stack([p[:, 0], -p[:, 2], p[:, 1]], 1)), "legno", CHIARO * 0.9, 32)
-    profilo = [(0.0, -0.115), (0.058, -0.113), (0.088, -0.07), (0.094, -0.02), (0.075, 0.035), (0.043, 0.07), (0.040, 0.092), (0.055, 0.115), (0.0, 0.115)]
-    pv.tornito(c, profilo, lambda p: posa(np.stack([p[:, 0], -0.012 + p[:, 1] * 0.5, p[:, 2]], 1)), "legno", CHIARO * 1.05, 20)
-    a = np.linspace(-1.35, 1.35, 12)
-    pv.filo(c, posa(np.stack([0.060 + 0.066 * np.cos(a), np.full(12, -0.034), 0.018 + 0.062 * np.sin(a)], 1)), 0.011, "legno", CHIARO, 6)
+    """L'insegna: la brocca a due manici della tavola, grande quasi quanto l'asse e di legno più chiaro, che si legge dalla strada."""
+    profilo = [(0.0, -0.265), (0.150, -0.265), (0.176, -0.245), (0.172, -0.205), (0.158, -0.10), (0.132, 0.03), (0.108, 0.115), (0.104, 0.150), (0.122, 0.165), (0.122, 0.190),
+               (0.106, 0.200), (0.114, 0.245), (0.100, 0.258), (0.0, 0.262)]
+    pv.tornito(c, profilo, lambda p: posa(np.stack([p[:, 0], p[:, 1] * 0.62, p[:, 2]], 1)), "legno", CHIARO * 1.12, 24)
+    for z, r in ((-0.215, 0.180), (-0.02, 0.150), (0.09, 0.124)):  # i cerchi incisi
+        a = np.linspace(math.pi, 2 * math.pi, 14)
+        pv.filo(c, posa(np.stack([r * np.cos(a), r * 0.62 * np.sin(a), 0 * a + z], 1)), 0.007, "legno", CHIARO * 0.72, 5)
+    for v, largo in ((1, 0.125), (-1, 0.085)):
+        a = np.linspace(-1.45, 1.62, 16)
+        q = np.stack([v * (0.118 + largo * np.cos(a)), np.full(16, -0.030), 0.045 + 0.150 * np.sin(a)], 1)
+        pv.filo(c, posa(q), 0.021, "legno", CHIARO * 1.05, 8)
+    pv.tornito(c, [(0.0, 0.0), (0.040, 0.0), (0.034, 0.030), (0.0, 0.042)], lambda p: posa(p + (0, -0.01, 0.258)), "legno", CHIARO, 12)
 
 
 def portale(c):
@@ -267,8 +308,10 @@ def portale(c):
     def soglia(p):
         q = p + (x0 - 0.16, -0.34, -0.12)
         q[:, 2] -= np.where(p[:, 2] > 0.06, 0.020 * np.exp(-((q[:, 0] - m) / 0.42) ** 2), 0)
+        q[:, 2] -= 0.014 * np.clip((q[:, 1] - 0.15) / 0.1, 0, 1)
+        q[:, 0] = np.where(q[:, 1] > 0.10, np.clip(q[:, 0], x0 + 0.01, x1 - 0.01), q[:, 0])  # fra le spalle è largo quanto il vano
         return posa(q)
-    pv.blocco(c, VESTE["cantone"], (x1 - x0 + 0.32, 0.52, 0.150), soglia, 0.025, 0.12, 0.002, 0.006, pv.tinta_pietra(c, 0.92), dentro=0.2)
+    pv.blocco(c, VESTE["cantone"], (x1 - x0 + 0.32, 0.86, 0.150), soglia, 0.025, 0.12, 0.002, 0.006, pv.tinta_pietra(c, 0.92), dentro=0.2)
     mezza = 1.42
     arco = lambda x: 0.40 + 0.40 * (1 - (x / mezza) ** 2)
     def curva(da, a, y):
@@ -277,16 +320,23 @@ def portale(c):
             return posa(np.stack([m + x, y + p[:, 1], cima + 0.005 + da(x) + p[:, 2] * (a(x) - da(x))], 1))
         return g
     n = len(c.parti["legno"])
-    pv.blocco(c, "legno", (2 * mezza, 0.14, 1.0), curva(lambda x: 0 * x, arco, -0.125), 0.012, 0.12, 0.002, 0.004, GRIGIO * 0.92, fibra=0)
+    pv.blocco(c, "legno", (2 * mezza, 0.14, 1.0), curva(lambda x: 0 * x, arco, -0.125), 0.012, 0.12, 0.002, 0.004, GRIGIO * 0.74, fibra=0)
     for da, a, y in ((lambda x: arco(x) - 0.03, lambda x: arco(x) + 0.075, -0.20), (lambda x: 0 * x - 0.005, lambda x: 0 * x + 0.085, -0.165)):
         pv.blocco(c, "legno", (2 * mezza, 0.20, 1.0), curva(da, a, y), 0.010, 0.12, 0.001, 0.003, SCURO, fibra=0)
-    brocca_scolpita(c, lambda p: posa(p + (m, -0.128, cima + 0.415)))
     for s in (-1, 1):  # le mensole che portano la tavola
-        pv.blocco(c, VESTE["cantone"], (0.24, 0.30, 0.26), lambda p, s=s: posa(np.stack([m + s * (mezza - 0.16) - 0.12 + p[:, 0], -0.17 + p[:, 1] + 0.12 * np.clip(1 - p[:, 2] / 0.2, 0, 1) * (p[:, 1] < 0.1), cima - 0.265 + p[:, 2]], 1)),
+        pv.blocco(c, VESTE["cantone"], (0.24, 0.30, 0.16), lambda p, s=s: posa(np.stack([m + s * (mezza - 0.16) - 0.12 + p[:, 0], -0.17 + p[:, 1] + 0.12 * np.clip(1 - p[:, 2] / 0.12, 0, 1) * (p[:, 1] < 0.1), cima - 0.165 + p[:, 2]], 1)),
                   0.03, 0.09, 0.003, 0.008, pv.tinta_pietra(c, 1.0), dentro=0.25)
         q = posa(np.array([(m + s * (mezza - 0.14), -0.145, cima + 0.16)]))[0]
         gr.borchia(c, q, (0, -1, 0), 0.020)
     sposta(c, n, "legno", VESTE["trave"])
+    brocca_scolpita(c, lambda p: posa(p + (m, -0.125, cima + 0.40)))
+    imbotte(c, "sud", x0, x1, 0.02, cima, 0.045, 0.45, davanzale=False)
+    n = len(c.parti["legno"])
+    for misure, dove, fibra in (((0.088, 0.13, cima), (x0, 0.44, 0.0), 2), ((0.088, 0.13, cima), (x1 - 0.088, 0.44, 0.0), 2), ((x1 - x0, 0.13, 0.092), (x0, 0.44, cima - 0.092), 0)):
+        pv.blocco(c, "legno", misure, lambda p, dove=dove: posa(p + dove), 0.006, 0.3, 0.001, 0.002, GRIGIO * 0.85, fibra=fibra)  # il telaio su cui battono le ante di dentro
+    sposta(c, n, "legno", VESTE["trave"])
+    for verso, x, gradi in ((-1, x0, 173), (1, x1, 170)):  # le ante d'inverno, spalancate sul muro
+        scuro(c, "sud", x, (x1 - x0) / 2 - 0.01, 0.03, cima - 0.21, verso, gradi, PIETRA + 0.05, GRIGIO * 0.82, "trave", 4, (0.10, 0.48, 0.86))
 
 
 def travi(c, lato, largo, punta):
@@ -387,10 +437,11 @@ def frontone(c):
 
 # ---------------------------------------------------------------- tetto
 
-def ardesie(c, posa, lungo, tratti, esposta=0.27, pezzo=(0.24, 0.56), spesso=0.030):
+def ardesie(c, posa, lungo, tratti, esposta=0.27, pezzo=(0.24, 0.56), spesso=0.040):
     """Lastre spesse e irregolari, file sfalsate. `tratti(s)`: dove la fila esiste, come [(u0, u1)]."""
     m = VESTE["tetto"]
-    facce = np.array([[r * 3 + i, r * 3 + i + 1, r * 3 + i + 4, r * 3 + i + 3] for r in range(2) for i in range(2)] + [[3, 0, 9, 6], [2, 5, 8, 10]])
+    tutte = np.array([[r * 3 + i, r * 3 + i + 1, r * 3 + i + 4, r * 3 + i + 3] for r in range(2) for i in range(2)] + [[3, 0, 9, 6], [2, 5, 8, 10]])
+    facce = np.array([[0, 2, 5, 3], [3, 5, 8, 6]]) if orti.LONTANO else tutte  # da lontano le stesse lastre, due facce l'una
     for i in range(int(math.ceil((lungo + 0.05) / esposta))):
         s = -0.05 + i * esposta
         for u0, u1 in tratti(s + esposta / 2):
@@ -406,15 +457,16 @@ def ardesie(c, posa, lungo, tratti, esposta=0.27, pezzo=(0.24, 0.56), spesso=0.0
                 p = np.array([(x, y + (c.a_caso(-0.012, 0.016) if r < 2 else 0) * (x == w / 2), z) for r, (y, z) in enumerate(((0, 0), (0.006, grosso), (h, grosso))) for x in (0, w / 2, w)]
                              + [(0, h, 0), (w, h, 0)])
                 q = p.copy()
-                q[:, 1] += s + c.a_caso(-0.018, 0.038) + (p[:, 0] - w / 2) * c.a_caso(-0.045, 0.045)
+                scesa = c.a_caso(0.04, 0.09) if c.caso.random() < 0.05 else 0.0  # qualche lastra è scivolata
+                q[:, 1] += s - scesa + c.a_caso(-0.022, 0.045) + (p[:, 0] - w / 2) * c.a_caso(-0.06, 0.06)
                 q[:, 2] += 0.040 * (1 - p[:, 1] / h) + c.a_caso(0, 0.012) + (p[:, 0] / w - 0.5) * c.a_caso(-0.009, 0.009)
                 q[:, 0] += a
-                tinta = c.a_caso(0.62, 1.2) * np.array([c.a_caso(0.94, 1.08), 1, c.a_caso(0.92, 1.08)])
+                tinta = (0.30 + 0.70 * c.caso.random() ** 1.3) * np.array([c.a_caso(0.92, 1.06), 1, c.a_caso(0.94, 1.14)])
                 caso = c.caso.random() - 0.22 * float(np.clip(pv.onda(np.array([[a, s, 0.0]]), 61, 2.4)[0], 0, 1))  # a chiazze, non a caso
-                if caso < 0.10 + 0.25 * math.exp(-max(s, 0) / 0.6):  # licheni gialli, di più in gronda dove l'acqua si ferma
-                    tinta = tinta * (1.34, 1.13, 0.60)
+                if caso < 0.05 + 0.22 * math.exp(-max(s, 0) / 0.6):  # licheni gialli, di più in gronda dove l'acqua si ferma
+                    tinta = np.maximum(tinta, 0.50) * (1.40, 1.12, 0.60)
                 elif caso > 0.95:  # qualche lastra rossa di un'altra cava
-                    tinta = tinta * (1.25, 0.95, 0.85)
+                    tinta = tinta * (1.35, 0.95, 0.80)
                 c.aggiungi(m, posa(q), facce, (p[facce][:, :, :2] + p[facce][:, :, 2:]) + c.caso.random(2) * 2, tinta, False)
 
 
@@ -439,11 +491,7 @@ def falda(c, lato):
         elif CY0 + 0.1 < 2 * META - y < CY1 - 0.1:  # il camino esce dalla falda a levante
             liberi = [(a + (X1 + 0.36 - (X1 - 0.86)) + 0.0, b)]
         return liberi
-    if orti.LONTANO:
-        pv.falda_lontana(c, posa(np.array([(a, -0.05, 0.05), (b, -0.05, 0.05), (b, FALDA, 0.05), (a, FALDA, 0.05)], float)))
-        c.parti["ardesia_lontana"][-1] = (*c.parti["ardesia_lontana"][-1][:3], np.tile((0.70, 0.66, 0.60), (4, 1)), False)  # il tono di ardesia_licheni, se no il tetto cambia colore allontanandosi
-    else:
-        ardesie(c, posa, FALDA, tratti)
+    ardesie(c, posa, FALDA, tratti)
     n = len(c.parti["legno"])
     for u0, u1, s0, s1 in ((a, b, -0.02, 0.62), (a, X0 + 0.1, 0.5, FALDA), (X1 - 0.1, b, 0.5, FALDA)):  # il tavolato sotto la sporgenza
         q = posa(np.array([(u0, s0, 0.0), (u1, s0, 0.0), (u1, s1, 0.0), (u0, s1, 0.0)]))
@@ -741,15 +789,15 @@ def vite(c):
         a = caso.uniform(0, 2 * math.pi)
         d = np.array([math.cos(a), math.sin(a), caso.uniform(-0.75, 0.15)])
         su = np.array([caso.normal(0, 0.38), caso.normal(0, 0.38) - 0.15, 1.0])
-        eta = float(np.clip(caso.normal(0.06, 0.10), 0, 1)) if caso.random() < 0.93 else caso.uniform(0.4, 0.8)
-        foglia(c, q, d, su, caso.uniform(0.11, 0.21) * grande, int(caso.integers(4)), caso.uniform(0.34, 0.60), 0.8, eta)
+        eta = float(np.clip(caso.normal(0.34, 0.15), 0, 1)) if caso.random() < 0.84 else caso.uniform(0.6, 1.0)
+        foglia(c, q, d, su, caso.uniform(0.11, 0.21) * grande, int(caso.integers(4)), caso.uniform(0.24, 0.43), 0.8, eta)
         fatte += 1
     for p in pendenti:
         for q in p[1:]:
             for _ in range(1 if orti.LONTANO else 2):
                 a = caso.uniform(0, 2 * math.pi)
                 d = np.array([math.cos(a), math.sin(a), -1.1])
-                foglia(c, q, d, (math.cos(a) * 1.2, math.sin(a) * 1.2, 0.8), caso.uniform(0.09, 0.16) * grande ** 0.5, int(caso.integers(4)), caso.uniform(0.40, 0.62), 1.0, 0.03)
+                foglia(c, q, d, (math.cos(a) * 1.2, math.sin(a) * 1.2, 0.8), caso.uniform(0.09, 0.16) * grande ** 0.5, int(caso.integers(4)), caso.uniform(0.28, 0.44), 1.0, caso.uniform(0.15, 0.5))
 
 
 # ---------------------------------------------------------------- tavoli, panche e botti

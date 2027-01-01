@@ -16,7 +16,7 @@
 - `corderia.glb`, `corderia_terra.glb`, `vedetta.glb`, `vedetta_terra.glb`: da `zone/corderia.py` e `zone/vedetta.py`, stessi argomenti degli orti; scrivono anche
   `corderia_erba.tres` e `vedetta_erba.tres` e stampano `far_from`. Si rilanciano se cambia `zone_grigio.json` o `riva_porto.glb`.
 - `locanda_fuori.glb`: la locanda da fuori con pergola, tavoli e botti, da `zone/locanda_fuori.py assets/art/environments/narrows_porto`, che stampa anche `far_from`.
-  `intonaco_locanda`, `trave_locanda`, `trave_pergola`, `ceppo_vite`: varianti di tinta di `intonaco_rosa`, `trave_vecchia`, `trave_al_sole`, `corteccia_vite`, stesse immagini.
+  `intonaco_locanda`, `trave_locanda`, `trave_pergola`, `ceppo_vite`, `ardesia_locanda`: varianti di `intonaco_rosa`, `trave_vecchia`, `trave_al_sole`, `corteccia_vite`, `ardesia_licheni`, stesse immagini. `vetro_soffiato`: i vetri, senza immagini.
   `foglia_vite_*.webp`: le foglie della pergola, da `zone/foglia_vite.py`. La scena è `src/levels/narrows_porto/zone/locanda_fuori.tscn`.
 - `gru_ruota.glb`, `torre_luce.glb`: da `gru_ruota.py` e `torre.py`, con dentro anche le versioni lontane (`Lontano_*`). I pezzi
   della gru nascono attorno al loro perno; se cambia un perno, `gru_ruota.py --perni` dà i numeri per il nodo `Gru`.

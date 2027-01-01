@@ -18,6 +18,27 @@ size = Vector3(1.84, 0.45, 0.25)
 [sub_resource type="BoxShape3D" id="Box_Panca11"]
 size = Vector3(1.84, 0.45, 0.26)
 
+[sub_resource type="BoxShape3D" id="Box_Vetrata0"]
+size = Vector3(1.2, 1.25, 0.06)
+
+[sub_resource type="BoxShape3D" id="Box_Vetrata1"]
+size = Vector3(1.1, 1.25, 0.06)
+
+[sub_resource type="BoxShape3D" id="Box_Vetrata2"]
+size = Vector3(1.5, 1.25, 0.06)
+
+[sub_resource type="BoxShape3D" id="Box_Vetrata3"]
+size = Vector3(1.1, 1.2, 0.06)
+
+[sub_resource type="BoxShape3D" id="Box_Vetrata4"]
+size = Vector3(1.1, 1.2, 0.06)
+
+[sub_resource type="BoxShape3D" id="Box_Vetrata5"]
+size = Vector3(0.06, 1.25, 1)
+
+[sub_resource type="BoxShape3D" id="Box_Vetrata6"]
+size = Vector3(0.06, 0.95, 1.2)
+
 [node name="LocandaFuori" type="Node3D"]
 script = ExtResource("1_corner")
 model = ExtResource("2_model")
@@ -66,3 +87,31 @@ shape = SubResource("Box_Panca10")
 [node name="Panca11" type="CollisionShape3D" parent="Ingombri"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 23.225, -51.2)
 shape = SubResource("Box_Panca11")
+
+[node name="Vetrata0" type="CollisionShape3D" parent="Ingombri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 24.575, -55.15)
+shape = SubResource("Box_Vetrata0")
+
+[node name="Vetrata1" type="CollisionShape3D" parent="Ingombri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.7, 24.575, -55.15)
+shape = SubResource("Box_Vetrata1")
+
+[node name="Vetrata2" type="CollisionShape3D" parent="Ingombri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.15, 24.575, -55.15)
+shape = SubResource("Box_Vetrata2")
+
+[node name="Vetrata3" type="CollisionShape3D" parent="Ingombri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.95, 27.35, -55.15)
+shape = SubResource("Box_Vetrata3")
+
+[node name="Vetrata4" type="CollisionShape3D" parent="Ingombri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.15, 27.35, -55.15)
+shape = SubResource("Box_Vetrata4")
+
+[node name="Vetrata5" type="CollisionShape3D" parent="Ingombri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.15, 24.575, -56.25)
+shape = SubResource("Box_Vetrata5")
+
+[node name="Vetrata6" type="CollisionShape3D" parent="Ingombri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.15, 27.725, -59.6)
+shape = SubResource("Box_Vetrata6")
