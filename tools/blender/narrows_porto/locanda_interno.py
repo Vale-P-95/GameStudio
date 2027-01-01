@@ -290,11 +290,15 @@ def capriata(c, x):
         if x == BORDO and not lato:
             ritto = Z
         trave_vera(c, (x, y + v * 0.065, ritto), (x, y + v * 0.065, sotto + 0.02), 0.23, 0.17, t(), su=(0, 1, 0), spacchi=2, ascia=0.005, passo=0.08)
-        saetta(c, (x, y + v * 0.12, sotto - 0.95), (x, y + v * 0.98, sotto + 0.05), 0.15, 0.17, t(), spacchi=1, ascia=0.004, passo=0.08)
+        # in cima alla scala la saetta stava ad altezza di testa e intralciava (Valerio, 1/1/2027): si fa su un banco a parte, così il caso
+        # degli altri legni non cambia, e non si monta. Le altre stanno sopra i 2,4 m o fuori dai passaggi.
+        banco = Cantiere() if x == BORDO and lato else c
+        banco.caso = c.caso
+        saetta(banco, (x, y + v * 0.12, sotto - 0.95), (x, y + v * 0.98, sotto + 0.05), 0.15, 0.17, t(), spacchi=1, ascia=0.004, passo=0.08)
         if not libero:
             blocco(c, "pietra", (0.32, 0.27, 0.20), (x - 0.16, min(y - v * 0.05, y + v * 0.22), ritto - 0.19), 0.03, 0.1, 0.004, 0.010, tinta_pietra(c, 0.95), dentro=0.3)
-        cavicchio(c, (x - 0.122, y + v * 0.75, CATENA), (-1, 0, 0), 0.018, 0.012, QUERCIA * 0.7)
-        cavicchio(c, (x + 0.122, y + v * 0.75, CATENA), (1, 0, 0), 0.018, 0.012, QUERCIA * 0.7)
+        cavicchio(banco, (x - 0.122, y + v * 0.75, CATENA), (-1, 0, 0), 0.018, 0.012, QUERCIA * 0.7)
+        cavicchio(banco, (x + 0.122, y + v * 0.75, CATENA), (1, 0, 0), 0.018, 0.012, QUERCIA * 0.7)
     for s in (-1, 1):
         blocco(c, "ferro", (0.008, 0.055, 0.60), (x + s * 0.126 - 0.004, META - 0.0275, CATENA - 0.15), 0.002, 0.3, 0, 0, FERRO)
     blocco(c, "ferro", (0.262, 0.055, 0.010), (x - 0.131, META - 0.0275, CATENA - 0.158), 0.002, 0.3, 0, 0, FERRO)
