@@ -212,10 +212,10 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Esito:** Più vicine alle tavole delle superfici dipinte di `library3d`; 4K compresse BC7, 167 MB per quattro materiali condivisi da tutto il porto.
 
 ### Molti materiali da poche immagini, invecchiati dal posto
-- **Che cosa fa:** dà al porto 29 superfici diverse e mai uguali fra loro con 15 coppie di immagini.
+- **Che cosa fa:** dà al porto 29 superfici diverse e mai uguali fra loro con 16 coppie di immagini.
 - **Stato:** in prova. Da montare nei modelli: i primi sono locanda, veleria, ponte e relitto.
 - **Dove sta:** `assets/art/environments/narrows_porto/superficie_porto.gdshader`, [indice](../../assets/art/environments/narrows_porto/superfici/README.md), script in `tools/blender/narrows_porto/superfici/`, maschere in `tools/art/material_maker/harbour_masks.py`.
-- **Costo:** 127 MB di memoria video con tutto caricato (calcolato, BC7 con mipmap); 8-11 MB un'immagine nuova da 2K, niente una variante. Millisecondi sul PC **non misurati**.
+- **Costo:** 137 MB di memoria video con tutto caricato (calcolato, BC7 con mipmap); 8-11 MB un'immagine nuova da 2K, niente una variante. Millisecondi sul PC **non misurati**.
 - **Fonte:** adattata.
 - **Come funziona:** colore e altezza in un'immagine, normale, ruvidità e occlusione nell'altra (due letture invece di tre). Maschere comuni, lette dal posto nel mondo, mettono licheni, muschio, colature, vernice caduta, riga della marea e balani; una lettura sette volte più larga decide le zone, così il disegno non torna. Entro 11 m una trama fitta aggiunge fibre e grana. I balani e la gomena sono modellati in Blender e cotti; gli altri partono da scansioni CC0 con tavolozza, spacchi e rilievo nostri.
 - **Come si usa:** il nome della superficie in Blender è il nome del materiale; lati in `LATI` di `pezzi_veri.py`. Una variante è una voce in `materiali.py`. L'alfa dei vertici a 0 bagna il pezzo.
