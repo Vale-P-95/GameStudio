@@ -28,12 +28,12 @@ import pezzi_veri as pv  # noqa: E402
 import pianta as P  # noqa: E402
 from vedetta import muratura  # noqa: E402
 
-VESTE = {"muro": ("pietra", "granito", "pietra_licheni"), "cantone": "arenaria", "camino": "pietra_licheni", "intonaco": "intonaco_rosa", "tetto": "ardesia_licheni",
-         "trave": "trave_vecchia", "scuro": "legno", "pergola": "trave_al_sole", "tavolo": "trave_al_sole", "botte": "legno", "foglia": "foglia_vite",
-         "ceppo": "corteccia_vite", "lastra": "lastra"}
+VESTE = {"muro": ("pietra", "granito", "pietra_licheni"), "cantone": "arenaria", "camino": "pietra_licheni", "intonaco": "intonaco_locanda", "tetto": "ardesia_licheni",
+         "trave": "trave_locanda", "scuro": "legno", "pergola": "trave_pergola", "tavolo": "trave_pergola", "botte": "legno", "foglia": "foglia_vite",
+         "ceppo": "ceppo_vite", "lastra": "lastra"}
 # le superfici nuove hanno già il loro colore: la tinta pensata per `legno` si riporta intorno al bianco
-NUOVE = ("trave_vecchia", "trave_al_sole")
-pv.LATI.update(foglia_vite=1.0)
+NUOVE = ("trave_locanda", "trave_pergola")
+pv.LATI.update(foglia_vite=1.0, intonaco_locanda=2.0, trave_locanda=1.2, trave_pergola=1.2, ceppo_vite=0.5)  # varianti di colore, stesse immagini
 
 X0, X1, Y0, Y1, Z, GRONDA, COLMO, _ = P.EDIFICI["Locanda"]
 META, SPORTO = (Y0 + Y1) / 2, 0.4
@@ -441,6 +441,7 @@ def falda(c, lato):
         return liberi
     if orti.LONTANO:
         pv.falda_lontana(c, posa(np.array([(a, -0.05, 0.05), (b, -0.05, 0.05), (b, FALDA, 0.05), (a, FALDA, 0.05)], float)))
+        c.parti["ardesia_lontana"][-1] = (*c.parti["ardesia_lontana"][-1][:3], np.tile((0.70, 0.66, 0.60), (4, 1)), False)  # il tono di ardesia_licheni, se no il tetto cambia colore allontanandosi
     else:
         ardesie(c, posa, FALDA, tratti)
     n = len(c.parti["legno"])
