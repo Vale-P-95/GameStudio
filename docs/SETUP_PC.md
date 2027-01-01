@@ -20,7 +20,7 @@ Stato al 20/12/2026. Il PC di sviluppo è Windows; il progetto è clonato in `C:
 
 | Servizio | Piano | Uso |
 |---|---|---|
-| Higgsfield | Plus | Collegato a Claude come connettore: immagini e video AI (concept, animazioni di prova, materiale social). Registrare ogni asset in `assets/ai-generated/AI_ASSET_LOG.md` |
+| Higgsfield | vedi il riferimento privato ([REPOSITORY](REPOSITORY.md)) | Collegato a Claude come connettore: immagini e video AI (concept, animazioni di prova, materiale social). Registrare ogni asset in `assets/ai-generated/AI_ASSET_LOG.md` |
 | GitHub | — | Repo `Vale-P-95/GameStudio`, CI con GitHub Actions |
 
 ## Claude Code nel repo

@@ -1,5 +1,7 @@
 # Direzione audio e asset audio dello slice di Stillmere
 
+> **Archiviato il 30/12/2026 (D-099).** Descrive la fase iniziale superata e non fa testo. Oggi vale la [guida ai suoni](guida-prompt-suoni.md).
+
 21 dicembre 2026 · **Proposta, non canone.** Nessuna sessione Audio esiste ancora: il documento nasce dalla sessione Ispirazioni e vale finché Valerio o una sessione Audio non lo correggono. Fonti: idee I-10, I-11, I-31, I-40, I-41, I-42, I-43, I-77, I-78 in [IDEAS.md](../../docs/IDEAS.md), note di [market-notes.md](../../docs/market-notes.md), stile in `design/art/art-direction.md`, livello in `design/levels/stillmere/`.
 
 Skill usata: `audio-design` (bus, decibel, ducking, loudness, musica adattiva, varietà degli effetti). La parte tecnica è lì; qui ci sono le scelte di gioco.
