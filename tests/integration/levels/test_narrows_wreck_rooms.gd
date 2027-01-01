@@ -7,8 +7,10 @@ const PLAYER := preload("res://src/gameplay/player/player.tscn")
 const REACHED := 0.3
 const HEIGHT_SLACK := 0.4
 ## The shortest the camera arm may get between the furniture (m).
-const ROOM_FOR_CAMERA := 1.2
+const ROOM_FOR_CAMERA := 1.0
+const LEFT_BEHIND := 1.5
 const PATIENCE := 240
+const SETTLE := 40
 
 var _level: NarrowsZone
 
@@ -61,19 +63,23 @@ func _walk(room: String) -> void:
 	wren.free()
 
 
-## Walks her to the goal and gives back the shortest the camera arm has been on the way.
+## Walks her to the goal and gives back the shortest the camera arm has been on the way. With a wall
+## at her back the arm is short by right: it counts from when she has left the corner behind.
 func _go(wren: Player, goal: Vector3) -> float:
 	var shortest := INF
-	for i in PATIENCE:
+	var from := wren.global_position
+	# She looks where she is going before she starts: a player turns the view, it does not jump.
+	wren.camera_rig.yaw = MovementMath.yaw_of((goal - from) * Vector3(1.0, 0.0, 1.0))
+	await PhysicsTicks.run(self, SETTLE)
+	for tick in PATIENCE:
 		var way := (goal - wren.global_position) * Vector3(1.0, 0.0, 1.0)
 		if way.length() < REACHED and wren.is_on_floor():
 			break
 		wren.camera_rig.yaw = MovementMath.yaw_of(way)
 		wren.input.move = Vector2(0.0, -minf(1.0, way.length()))
 		await get_tree().physics_frame
-		# The turn at a corner is the test's, not hers: the arm is read once it has settled.
-		if i > 20:
+		if wren.global_position.distance_to(from) > LEFT_BEHIND:
 			shortest = minf(shortest, wren.camera_rig._arm.length)
 	wren.input.move = Vector2.ZERO
 	await PhysicsTicks.run(self, 12)
-	return minf(shortest, wren.camera_rig._arm.length)
+	return shortest

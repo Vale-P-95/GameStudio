@@ -36,6 +36,7 @@ BOMPRESSO = ((3.75, 0.30, 2.98), (11.3, 0.30, 6.34))  # dal calcio fra le bitte 
 MACINE = ((0.75, -1.7, 3), (1.9, -1.55, 5), (3.05, -1.5, 4), (4.2, -1.55, 2), (5.3, -1.75, 1))  # u, w, quante una sull'altra
 TAVOLO, ARMADIO = (-6.55, -0.10), (-5.15, -2.22)  # u, w: davanti alla panca; contro il fianco di ponente, oltre la botola
 PAGLIERICCIO = (-6.51, -1.49)  # per terra, di fianco al tavolo
+PUNTALI = ((-2.4, 0.0), (2.8, -0.84))  # il secondo contro le macine: in mezzo stringeva la telecamera
 TRONCONI, SALTO = 0.0, 0.0  # distanza fra i due pezzi e lunghezza dei salti, scritte da _massi_alti
 
 
@@ -203,8 +204,8 @@ def _poppa(k):
     for u, w in ((-5.30, 1.52), (-2.62, 1.72)):
         k.cilindro("botte dei pescatori", p(u, w, STIVA), p(u, w, STIVA + vero(0.8)), 0.31, 0.31, "legno", 8)
     k.solido("paratia a listelli", [p(u, w, z) for u in (-0.79, -0.60) for w, z in ((-0.92, STIVA), (-0.92, 4.0), (-2.2, STIVA), (-3.0, 2.4), (-3.0, 4.0))], "legno")
-    for u in (-2.4, 2.8):
-        k.solido("puntale", [p(u + a, b, z) for a in (-0.08, 0.08) for b in (-0.08, 0.08) for z in (STIVA, ponte(u, 0) - 0.3)], "legno")
+    for u, w in PUNTALI:
+        k.solido("puntale", [p(u + a, w + b, z) for a in (-0.08, 0.08) for b in (-0.08, 0.08) for z in (STIVA, ponte(u, 0) - 0.3)], "legno")
     k.solido("banco delle nasse", [p(-4.02 + vero(a), 1.60 + vero(b), STIVA + vero(h)) for a in (-0.85, 0.85) for b in (-0.33, 0.33) for h in (0.0, 0.87)], "legno")
     k.solido("sacchi di sale", [p(-5.72 + vero(a), -0.93 + vero(b), STIVA + vero(h)) for a in (-0.42, 0.42) for b in (-0.24, 0.24) for h in (0.0, 0.55)], "sabbia")
     # puntelli verso il mare aperto
@@ -316,6 +317,6 @@ def costruisci(k):
     tetto = [p(-3.0, 1.1, ponte(-3.0, 1.1)), p(-3.1, 1.8, ponte(-3.1, 1.8)), p(-5.1, 1.8, ponte(-5.1, 1.8) + 0.84), p(-6.0, 1.7, ponte(-6.0, 1.7) + CASSERO), p(-4.2, -1.4, ponte(-4.2, -1.4) + CASSERO)]
     porta = [k.punto(*p(u, 0.0, ponte(u, 0))) for u in (-1.1, -3.4)]
     # fra gli arredi, da un capo all'altro: lo cammina la prova automatica guardando anche la telecamera
-    dentro = dict(stiva=[p(u, w, STIVA) for u, w in ((-6.3, 0.6), (-5.0, 0.3), (-4.0, 0.8), (-2.4, 0.9), (-0.9, 0.8), (-0.7, -0.3), (1.6, -0.45), (2.0, 0.6), (3.4, 0.6), (5.6, 0.0), (3.4, -0.45), (0.9, -0.45), (-0.3, -0.4), (-1.6, -0.4), (-3.6, -0.4), (-5.0, -0.4))],
+    dentro = dict(stiva=[p(u, w, STIVA) for u, w in ((-6.3, 0.6), (-5.0, 0.3), (-4.0, 0.8), (-2.4, 0.9), (-0.9, 0.8), (-0.7, -0.3), (1.6, -0.45), (2.0, 0.6), (3.4, 0.6), (5.6, 0.0), (3.4, -0.3), (0.9, -0.4), (-0.3, -0.4), (-1.6, -0.4), (-3.6, -0.4), (-5.0, -0.4))],
                   cabina=[p(u, w, ponte(u, w)) for u, w in ((-3.3, 0.0), (-4.4, -0.1), (-5.7, -0.05), (-5.85, 0.8), (-6.5, 0.9), (-5.85, 0.8), (-5.7, -0.05), (-4.2, -0.1), (-3.5, -0.9), (-3.3, -1.45), (-3.3, 0.3), (-3.2, 1.1))])
     return cancelli, scale, [k.punto(*c) for c in alta], porta, [k.punto(*c) for c in giro], [k.punto(*c) for c in scogli], [k.punto(*c) for c in tetto], {n: [k.punto(*c) for c in v] for n, v in dentro.items()}

@@ -286,12 +286,11 @@ def paratia(c):
         N.trave(c, P(R.p, u + 0.075, fuori, z), P(R.p, u + 0.075, -0.93, z + storta), 0.028, 0.12, GRIGIO * c.a_caso(0.8, 1.0), SU, SOLE, passo=3)
 
 
-PUNTALI = [(-2.4, 0.0), (2.8, 0.0)]
 
 
 def puntali(c):
     """I ritti che portano i bagli in mezzo alla stiva, consumati ad altezza di spalla."""
-    for u, w in PUNTALI:
+    for u, w in R.PUNTALI:
         cima = float(R.ponte(u, w)) - 0.34
         N.trave(c, P(R.p, u, w, SALA), P(R.p, u, w, cima), 0.19, 0.19, CALDO, AVANTI, TRAVE, passo=0.5)
         N.trave(c, P(R.p, u - 0.30, w, cima - 0.06), P(R.p, u + 0.30, w, cima - 0.06), 0.21, 0.13, CALDO * 0.9, SU, TRAVE, passo=3)
