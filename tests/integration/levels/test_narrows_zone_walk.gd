@@ -572,8 +572,12 @@ func test_her_sword_swings_the_sack_and_her_shoulder_moves_it() -> void:
 	await get_tree().physics_frame
 	wren.input.attack_light_pressed = false
 	var farthest := 0.0
-	for i in 60:
+	# A second of the game, not sixty ticks: the freeze of the blow is counted in real time, and the
+	# faster the machine the more ticks it eats.
+	var played := 0.0
+	while played < 1.0:
 		await get_tree().physics_frame
+		played += Engine.time_scale / Engine.physics_ticks_per_second
 		farthest = maxf(farthest, sack.point_of_bag(sack.weight_below).x - hangs.x)
 	assert_float(farthest).is_greater(0.12)
 	var bag: Node3D = _level.get_node("Corderia").find_child("Sacco0", true, false)
