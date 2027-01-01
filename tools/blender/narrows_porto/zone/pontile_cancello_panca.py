@@ -27,7 +27,7 @@ from pezzi_interni import cavicchio  # noqa: E402
 from rupe_strati import sfuma  # noqa: E402
 
 pv.LATI.update(legno_barca=0.8, scisto=1.6)
-LARICE, MIELE, CATRAME = np.array([0.93, 0.87, 0.80]), np.array([1.0, 0.70, 0.43]), np.array([0.50, 0.365, 0.265])
+LARICE, MIELE, CATRAME = np.array([0.98, 0.95, 0.90]), np.array([1.0, 0.78, 0.52]), np.array([0.80, 0.76, 0.72])
 MARE = -0.3
 
 
@@ -67,17 +67,9 @@ TRAVI_Y = (Y0 + 0.28, Y1 - 0.28)
 SOTTO = PIANO - SPESSO - 0.15  # dove le travi lunghe posano sulle traverse
 
 
-def marea(p, colore):
-    """Il legno che il mare bagna due volte al giorno: nero in basso, verde d'alghe, poi asciutto."""
-    alto = p[:, 2] + 0.05 * pv.onda(p, 41, 0.25)
-    verde, secco = sfuma(alto, MARE - 0.22, MARE + 0.02)[:, None], sfuma(alto, MARE + 0.10, MARE + 0.34)[:, None]
-    bagnato = np.array([0.20, 0.19, 0.16]) * (1 - verde) + np.array([0.37, 0.42, 0.22]) * verde
-    return bagnato * (1 - secco) + colore * secco
-
-
 def ruggine(p, colore):
-    """La marea, e sotto ogni perno la colata di ruggine che si vede sui pontili veri."""
-    c = marea(p, colore)
+    """Sotto ogni perno la colata di ruggine che si vede sui pontili veri. La marea la mette il materiale `larice_marea`."""
+    c = colore
     for x in PALI_X:
         for y in (Y0, Y1):
             giu = SOTTO - 0.07 - p[:, 2]
@@ -102,7 +94,7 @@ def chiodo(c, x, y, z):
     def poligono(raggio, alto):
         return giro * raggio + (x, y, z + alto)
     macchia = poligono(0.019, 0.0016)
-    c.aggiungi("quercia_argento", macchia, np.array([[0, 1, 2, 3]]), np.array([macchia[:, :2]]), np.array([0.42, 0.27, 0.18]))
+    c.aggiungi("larice_marea", macchia, np.array([[0, 1, 2, 3]]), np.array([macchia[:, :2]]), np.array([0.42, 0.27, 0.18]))
     p = np.r_[poligono(0.0125, -0.002), poligono(0.0115, 0.0035), poligono(0.004, 0.0065)]
     f = np.array([[a + k, a + (k + 1) % 4, a + 4 + (k + 1) % 4, a + 4 + k] for a in (0, 4) for k in range(4)] + [[8, 9, 10, 11]])
     c.aggiungi("ferro", p, f, p[f][:, :, :2], FERRO * c.a_caso(0.9, 1.5), False)
@@ -134,7 +126,7 @@ def assi(c):
             conca = 0.004 * (2 * p[:, 0] / larga - 1) ** 2  # l'asse asciugando si imbarca
             return np.stack([a + p[:, 0] + storta * v, y0 + p[:, 1], PIANO - giu - SPESSO + p[:, 2] + conca - 0.004], 1)
 
-        materiale = "legno" if nuova or c.caso.random() < 0.45 else "quercia_argento"
+        materiale = "assi_calpestate" if nuova else "larice_marea"
         ritocca(c, lambda: pv.blocco(c, materiale, (b - a - fuga, y1 - y0, SPESSO), posa, 0.009, 0.6 if orti.LONTANO else 0.13, 0.0012, 0.003, tono, fibra=1, dentro=0.30), colore=passi)
         if not orti.LONTANO:
             for y in TRAVI_Y:
@@ -154,7 +146,7 @@ def perno(c, dove, verso, largo=0.028):
 def denti_di_cane(c, x, y):
     """I balani che incrostano il palo appena sopra l'acqua, e le alghe che pendono sotto di loro."""
     for asse, s in ((0, -1), (0, 1), (1, -1), (1, 1)):
-        for _ in range(16):
+        for _ in range(8):
             z, lato = MARE + c.caso.normal(0.07, 0.055), c.a_caso(-0.095, 0.095)
             r = c.a_caso(0.006, 0.014)
             n = np.eye(3)[asse] * s
@@ -180,17 +172,17 @@ def sostegni(c):
     for x in PALI_X:
         for y in (Y0, Y1):
             z = 0.9 + c.a_caso(-0.03, 0.02)
-            ritocca(c, lambda: trave(c, (x, y, -3.0), (x, y, z), 0.24, 0.24, LARICE * 0.86, (0, 1, 0), c.caso.choice(["legno", "quercia_argento"]), spacchi=3, storta=0.004, tondo=0.035, passo=0.08),
+            ritocca(c, lambda: trave(c, (x, y, -3.0), (x, y, z), 0.24, 0.24, LARICE * c.a_caso(0.86, 0.98), (0, 1, 0), "larice_marea", spacchi=3, storta=0.004, tondo=0.035, passo=0.08),
                     smussa(z, (x, y), MEZZO), ruggine)
             if not orti.LONTANO and x < -3:
                 denti_di_cane(c, x, y)
         t = x - MEZZO - 0.04  # la traversa entra nel palo di tre centimetri
-        ritocca(c, lambda: trave(c, (t, Y0 - 0.27, SOTTO - 0.095), (t, Y1 + 0.27, SOTTO - 0.095), 0.14, 0.19, LARICE * 0.80, materiale="legno", spacchi=2, storta=0.003, tondo=0.016, passo=0.03), colore=ruggine)
+        ritocca(c, lambda: trave(c, (t, Y0 - 0.27, SOTTO - 0.095), (t, Y1 + 0.27, SOTTO - 0.095), 0.14, 0.19, LARICE * 0.88, materiale="larice_marea", spacchi=2, storta=0.003, tondo=0.016, passo=0.03), colore=ruggine)
         for y in (Y0, Y1):
             perno(c, (t - 0.07, y, SOTTO - 0.09), (-1, 0, 0))
             perno(c, (x + MEZZO, y, SOTTO - 0.09), (1, 0, 0), 0.024)
     for y in TRAVI_Y:
-        ritocca(c, lambda: trave(c, (X0 + 0.03, y, SOTTO + 0.075), (X1 - 0.03, y, SOTTO + 0.075), 0.14, 0.152, LARICE * 0.78, materiale="quercia_argento", spacchi=2, storta=0.003), colore=marea)
+        trave(c, (X0 + 0.03, y, SOTTO + 0.075), (X1 - 0.03, y, SOTTO + 0.075), 0.14, 0.152, LARICE * 0.84, materiale="larice_marea", spacchi=2, storta=0.003)
 
 
 def cima(c):
@@ -235,7 +227,7 @@ def polvere(p, colore):
     z = p[:, 2] - TERRA
     k = np.clip(1 - z / (0.34 + 0.16 * pv.onda(p * (1, 1, 0.3), 12, 0.10)), 0, 1)[:, None] ** 0.8 * 0.72
     sole = 1 + 0.16 * sfuma(z, 1.6, 2.5)[:, None]
-    return colore * sole * (1 - k) + np.array([0.80, 0.78, 0.74]) * k
+    return colore * sole * (1 - k) + np.array([1.0, 1.0, 1.0]) * k
 
 
 def nel_mondo(anta, aperta):
@@ -284,12 +276,12 @@ def anta_di(c, anta, quote, da_fuori):
     t = np.r_[0, np.cumsum(w / w.sum())] * larga
     for a, b in zip(t[:-1], t[1:]):
         alto, basso, fuori = ALTO + c.a_caso(-0.025, 0.02), 0.035 + c.a_caso(0, 0.018), c.a_caso(-0.002, 0.002)
-        pv.blocco(c, "legno", (b - a - 0.003, 0.040, alto - basso), lambda p, a=a: p + (a + 0.0015, fuori, basso), 0.006, 0.5 if orti.LONTANO else 0.13, 0.001, 0.003,
+        pv.blocco(c, "quercia_catrame", (b - a - 0.003, 0.040, alto - basso), lambda p, a=a: p + (a + 0.0015, fuori, basso), 0.006, 0.5 if orti.LONTANO else 0.13, 0.001, 0.003,
                   CATRAME * c.a_caso(0.72, 1.12) * (1, c.a_caso(0.95, 1.02), c.a_caso(0.90, 1.02)), fibra=2, dentro=0.35)
-    chiaro = CATRAME * 1.22
+    chiaro = CATRAME * 0.95
     passo = 0.6 if orti.LONTANO else 0.16
     for z in (0.36, 2.16):
-        pv.blocco(c, "legno", (larga - 0.10, 0.045, 0.14), (0.055, 0.038, z - 0.07), 0.008, passo, 0.0012, 0.003, chiaro * c.a_caso(0.92, 1.05), fibra=0, dentro=0.2)
+        pv.blocco(c, "trave_vecchia", (larga - 0.10, 0.045, 0.14), (0.055, 0.038, z - 0.07), 0.008, passo, 0.0012, 0.003, chiaro * c.a_caso(0.92, 1.05), fibra=0, dentro=0.2)
         if not orti.LONTANO:
             for a, b in zip(t[:-1], t[1:]):
                 x = (a + b) / 2
@@ -298,7 +290,7 @@ def anta_di(c, anta, quote, da_fuori):
                     borchia(c, (x, 0.083, z + c.a_caso(-0.02, 0.02)), (0, 1, 0), 0.013)
     da, a = np.array([0.13, 0.40]), np.array([larga - 0.13, 2.12])
     d = (a - da) / np.linalg.norm(a - da)
-    pv.blocco(c, "legno", (np.linalg.norm(a - da), 0.040, 0.13), lambda p: np.stack([da[0] + p[:, 0] * d[0] - (p[:, 2] - 0.065) * d[1], 0.038 + p[:, 1], da[1] + p[:, 0] * d[1] + (p[:, 2] - 0.065) * d[0]], 1),
+    pv.blocco(c, "trave_vecchia", (np.linalg.norm(a - da), 0.040, 0.13), lambda p: np.stack([da[0] + p[:, 0] * d[0] - (p[:, 2] - 0.065) * d[1], 0.038 + p[:, 1], da[1] + p[:, 0] * d[1] + (p[:, 2] - 0.065) * d[0]], 1),
               0.008, passo, 0.0012, 0.003, chiaro * 0.96, fibra=0, dentro=0.2)
     if not orti.LONTANO:
         for k in np.linspace(0.12, 0.88, max(3, round(larga * 1.6))):
@@ -326,15 +318,15 @@ def ante(c, aperte):
             anta_di(c, anta, quote, da_fuori)
             if anta is LARGA:
                 inizio = 0.165 if aperte else 6.20 - LARGA["capo"]
-                pv.blocco(c, "legno", (SBARRA, 0.074, 0.112), lambda p: np.stack([inizio + p[:, 0], 0.103 + p[:, 1], SBARRA_Z - 0.057 + p[:, 2] - 0.006 * np.sin(p[:, 0])], 1), 0.016, 0.6 if orti.LONTANO else 0.10,
-                          0.0015, 0.004, np.array([0.80, 0.62, 0.44]), fibra=0, dentro=0.15)
+                pv.blocco(c, "trave_vecchia", (SBARRA, 0.074, 0.112), lambda p: np.stack([inizio + p[:, 0], 0.103 + p[:, 1], SBARRA_Z - 0.057 + p[:, 2] - 0.006 * np.sin(p[:, 0])], 1), 0.016, 0.6 if orti.LONTANO else 0.10,
+                          0.0015, 0.004, np.array([1.0, 0.95, 0.88]), fibra=0, dentro=0.15)
         ritocca(c, tutto, posa, lambda p, t: polvere(p, t), rovescia)
 
 
 def montanti(c):
     for y in MONTANTI:
         z = TERRA + 2.75 + c.a_caso(-0.03, 0.03)
-        ritocca(c, lambda: trave(c, (40.12, y, TERRA - 0.05), (40.12, y, z), 0.26, 0.30, CATRAME * 1.05, (0, 1, 0), "legno", spacchi=4, storta=0.003, tondo=0.022), smussa(z, (40.12, y), 0.15), polvere)
+        ritocca(c, lambda: trave(c, (40.12, y, TERRA - 0.05), (40.12, y, z), 0.26, 0.30, CATRAME * 1.05, (0, 1, 0), "quercia_catrame", spacchi=4, storta=0.003, tondo=0.022), smussa(z, (40.12, y), 0.15), polvere)
         y0, y1 = (y - 0.155, y + 0.148) if y < 7 else (y - 0.148, y + 0.149)
         for x0, x1, h in ((39.88, 40.12, 0.25), (40.12, 40.36, 0.22)):  # due pietre incavate stringono il piede
             pv.blocco(c, "pietra_licheni", (x1 - x0 - 0.004, y1 - y0, h + 0.05), (x0 + 0.002, y0, TERRA - 0.05), 0.030, 0.3 if orti.LONTANO else 0.07, 0.006, 0.010, pv.tinta_pietra(c, 0.95), dentro=0.15, muschio=0.18)
@@ -345,26 +337,6 @@ def montanti(c):
 # ---------------------------------------------------------------- la panca
 
 PX0, PX1, PY0, PY1, TERRAZZA = 20.0, 22.4, 18.2, 18.7, 10.5
-
-
-VERNICE = np.array([1.55, 1.32, 1.05])
-
-
-def vernice(c, punti, cima_z):
-    """Quel che resta del verde mare di quando era una barca: scaglie sottili sul fianco, mangiate dall'alto e a chiazze."""
-    n, m = 190, 8
-    X, Z = np.meshgrid(np.linspace(PX0 + 0.20, PX1 - 0.20, n), np.linspace(cima_z - 0.082, cima_z - 0.022, m), indexing="ij")
-    p = np.stack([X.ravel(), np.full(X.size, PY1 - 0.0025), Z.ravel()], 1)
-    p[:, (0, 2)] += c.caso.uniform(-0.0038, 0.0038, (len(p), 2))
-    tondo = np.clip(0.032 - (p[:, 2] - cima_z + 0.095), 0, 0.031)
-    p[:, 1] -= 0.032 - np.sqrt(0.032 ** 2 - tondo ** 2)  # segue lo spigolo consumato
-    i, j = (k.ravel() for k in np.meshgrid(np.arange(n - 1), np.arange(m - 1), indexing="ij"))
-    f = np.stack([i * m + j, i * m + j + 1, (i + 1) * m + j + 1, (i + 1) * m + j], 1)
-    q = p[f].mean(1)
-    alto = (q[:, 2] - cima_z + 0.082) / 0.060
-    resta = 0.55 - alto * 0.75 + 0.55 * pv.onda(q * (1, 0, 2), 5, 0.30) + 0.35 * pv.onda(q * (1, 0, 2), 6, 0.07) > 0
-    f = f[resta]
-    c.aggiungi("legno_barca", punti(p), f, p[f][:, :, (2, 0)], VERNICE)
 
 
 def panca(c):
@@ -388,20 +360,38 @@ def panca(c):
         lucido = (1.06 - 0.16 * u ** 2 + 0.07 * pv.onda(p, 3, 0.4))[:, None]
         return t * lucido
 
-    ritocca(c, lambda: trave(c, (PX0, my, cima_z - 0.0475), (PX1, my, cima_z - 0.0475), 0.49, 0.095, np.array([0.98, 0.76, 0.53]), materiale="legno", spacchi=1, storta=0.0, tondo=0.032, ascia=0.0012, passo=0.03), punti, colore)
-    if orti.LONTANO:
-        pv.blocco(c, "legno_barca", (2.2, 0.01, 0.055), lambda p: punti(p + (PX0 + 0.1, PY1 - 0.007, cima_z - 0.088)), 0.002, 0.3, 0, 0, VERNICE)
-    else:
-        vernice(c, punti, cima_z)
+    ritocca(c, lambda: trave(c, (PX0, my, cima_z - 0.0475), (PX1, my, cima_z - 0.0475), 0.49, 0.095, np.array([0.98, 0.91, 0.80]), materiale="assi_calpestate", spacchi=1, storta=0.0, tondo=0.032, ascia=0.0012, passo=0.03), punti, colore)
+    # il fianco verso la terrazza ha ancora la vernice di quando era una barca: stessa vena, l'altro materiale
+    tavola, c.parti["assi_calpestate"] = c.parti["assi_calpestate"], []
+    for p, f, u, t, liscio in tavola:
+        davanti = np.zeros(len(f), bool)
+        if f.shape[1] == 4:
+            q = p[f]
+            n = np.cross(q[:, 2] - q[:, 0], q[:, 3] - q[:, 1])
+            davanti = np.abs(n[:, 1]) / np.maximum(np.linalg.norm(n, axis=1), 1e-12) > 0.6
+            davanti &= (q[:, :, 1].mean(1) > my + 0.15) & (q[:, :, 2].mean(1) < cima_z - 0.030)
+        for nome, quali in (("assi_calpestate", ~davanti), ("scafo_miele", davanti)):
+            if quali.any():
+                c.parti[nome].append((p, f[quali], u[quali], t, liscio))
     for x, y in ((PX0 + 0.33, my - 0.12), (PX0 + 0.37, my + 0.13), (PX1 - 0.36, my - 0.13), (PX1 - 0.31, my + 0.12)):
         u = (x - mx) / 1.2
         if not orti.LONTANO:
-            cavicchio(c, (x, y, cima_z - 0.030 * (1 - u * u) - 0.001), (0, 0, 1), 0.021, 0.004, np.array([0.80, 0.58, 0.38]))
+            cavicchio(c, (x, y, cima_z - 0.030 * (1 - u * u) - 0.001), (0, 0, 1), 0.021, 0.004, np.array([0.66, 0.56, 0.46]), "assi_calpestate")
     for x, lungo, mat in ((PX0 + 0.38, 0.36, "pietra_licheni"), (PX1 - 0.38, 0.42, "pietra_licheni")):
         u = (x - mx) / 1.2
         h = cima_z - 0.095 - 0.030 * (1 - u * u) - TERRAZZA + 0.012
         pv.blocco(c, mat, (lungo, 0.40, h + 0.04), lambda p: np.stack([x + (p[:, 0] - lungo / 2) * (1.10 - 0.20 * p[:, 2] / h), my + (p[:, 1] - 0.20) * (1.10 - 0.16 * p[:, 2] / h), TERRAZZA - 0.04 + p[:, 2]], 1),
                   0.045, 0.3 if orti.LONTANO else 0.055, 0.007, 0.010, pv.tinta_pietra(c, 0.95), dentro=0.12, muschio=0.22)
+
+
+def forgia(fai):
+    """Il ferro di questi pezzi e' `ferro_forgiato`, che porta gia' il suo scuro."""
+    def tutto(c):
+        fai(c)
+        for p, f, u, t, liscio in c.parti["ferro"]:
+            c.parti["ferro_forgiato"].append((p, f, u * pv.LATI["ferro"] / pv.LATI["ferro_forgiato"], np.clip(t / FERRO * 0.8, 0, 1), liscio))
+        c.parti["ferro"] = []
+    return tutto
 
 
 if __name__ == "__main__":
@@ -412,5 +402,5 @@ if __name__ == "__main__":
         ("panca", {"Panca": panca}, 3300),
     ) if v[0] in (sys.argv[2:] or v[0])]:
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        costruisci(lavori, seme)
+        costruisci({k: forgia(v) for k, v in lavori.items()}, seme)
         bpy.ops.export_scene.gltf(filepath=str(modelli / f"{nome}.glb"), **orti.FILE)
