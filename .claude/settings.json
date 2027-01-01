@@ -187,11 +187,6 @@
             "type": "command",
             "command": "echo `# <#` >/dev/null; bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-start.sh\"; exit $? #> ; echo 'Claude Code Game Studios hooks are off: Claude Code found no Git Bash, so the checks on reads, writes and commits are skipped this session. Install Git for Windows (https://git-scm.com/download/win) and restart Claude Code. See .claude/docs/setup-requirements.md.'; exit 0",
             "timeout": 20
-          },
-          {
-            "type": "command",
-            "command": "echo `# <#` >/dev/null; bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/detect-gaps.sh\"; exit $? #> ; exit 0",
-            "timeout": 10
           }
         ]
       }
@@ -328,27 +323,9 @@
     "security-guidance@claude-plugins-official": true
   },
   "skillOverrides": {
-    "card-game": "off",
-    "fps-shooter": "off",
-    "platformer": "off",
-    "puzzle": "off",
-    "roguelike": "off",
-    "tower-defense": "off",
-    "visual-novel": "off",
-    "game-jam": "off",
-    "survival-crafting": "off",
-    "godot-csharp": "off",
-    "godot-multiplayer": "off",
-    "godot-2d-movement": "off",
-    "godot-tilemap": "off",
-    "release-checklist": "name-only",
     "launch-checklist": "name-only",
-    "team-release": "name-only",
     "day-one-patch": "name-only",
     "hotfix": "name-only",
-    "patch-notes": "name-only",
-    "write-changelog": "name-only",
-    "team-live-ops": "name-only",
     "help": "name-only",
     "settings": "name-only",
     "changelog": "name-only"
