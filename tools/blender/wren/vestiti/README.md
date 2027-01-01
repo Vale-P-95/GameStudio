@@ -9,14 +9,14 @@ Dal corpo approvato (D-122) a quattro capi separati, con forme correttive propri
 
 ## Ordine
 
-Prima i calzoni, poi la camicia che ci cade sopra, poi il farsetto (`farsetto`), che poggia su tutti e due, per ultima la giacca (`giacca`), che poggia sul farsetto. Se cambia uno strato, si rifanno quelli sopra.
+Prima i calzoni, poi la camicia che ci cade sopra, poi il farsetto (`farsetto`), che poggia su tutti e due, per ultima la giacca (`giacca`), che poggia sul farsetto. Se cambia uno strato, si rifanno quelli sopra. Eccezione del 1/1/2027: alzando l'ascella della camicia il farsetto è rimasto quello approvato, perché quello rifatto a riposo era diverso di meno di 4 mm e apriva un foro al fianco da accosciato.
 
 | Comando | Che cosa fa | Scrive |
 | --- | --- | --- |
 | `01_forma.py <capo>` | superficie larga attorno al corpo, tagliata agli orli, a quadrati regolari | `ve/<capo>_forma.npz` |
 | `02_cade.py <capo> riposo` | la stoffa cade con il corpo fermo | `ve/<capo>_riposo.npz` |
 | `02_cade.py <capo> <forme>` | la stoffa in ogni posa correttiva | `ve/pose/` |
-| `03_accorda.py <capo> [giri]` | accorda le pieghe fra loro finché la pelle non buca, e misura; 14 giri, per la camicia 18, per il farsetto 5, per la giacca 7 | `ve/<capo>_forme.npz` |
+| `03_accorda.py <capo> [giri]` | accorda le pieghe fra loro finché la pelle non buca, e misura; 14 giri, per la camicia 18, per il farsetto 5, per la giacca 9 | `ve/<capo>_forme.npz` |
 | `03b_piega_anca.py` | solo camicia, dopo il suo 03: da accosciato fa ponte sulla piega dell'anca e i calzoni non la bucano | `ve/camicia_forme.npz` |
 | `04_cuci.py <capo>` | spessore, risvolti, lacci, UV e texture | `ve/<capo>_gioco.pkl`, `texture/` |
 | `VESTITI=camicia,calzoni,farsetto,giacca ../corpo-nuovo/16_gioco.py` | personaggio per Godot con i capi, senza la pelle sempre nascosta | `gioco/wren_corpo.glb` |

@@ -5,7 +5,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 **Come si legge.** Cerca per parola o per numero (`grep -n "acqua" docs/DECISIONS.md`), non leggere il file intero.
 **Come si scrive.** Chi applica una decisione di Valerio aggiunge la riga nella stessa PR, sotto il suo gruppo. Una decisione non si cancella: se cambia idea si aggiunge una riga e la vecchia diventa *Sostituita*. Prima di prendere un numero controlla `main` e le PR aperte. Stato: *Approvata*, *Provvisoria*, *Sostituita*.
 
-**Prossimo numero libero: D-127.**
+**Prossimo numero libero: D-128.**
 
 ## Progetto e processo
 

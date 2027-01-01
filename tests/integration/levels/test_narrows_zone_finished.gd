@@ -16,6 +16,7 @@ const FINISHED: Array[NodePath] = [
 	^"Cantina",
 	^"Discesa",
 	^"Riempimenti",
+	^"Secca",
 	^"Banchina"
 ]
 const HEDGES: Array[String] = [
@@ -68,6 +69,18 @@ const GAPS: Dictionary[String, Array] = {
 	"top of the slide, by the sled": [Vector3(53.33, 16.9, -25.47), Vector3(53.56, 14.0, -29.3)],
 	"under the cliff behind the inn": [Vector3(-11.0, 24.1, -52.0), Vector3(2.2, 20.9, -68.4)],
 }
+
+## Ways over the reef of the wreck, on the plan (x, z): the landing, the field between the halves,
+## and the foot of the bow.
+const REEF_WAYS: Dictionary[String, Array] = {
+	"landing": [Vector2(-25.0, 6.0), Vector2(-32.0, 4.0)],
+	"field": [Vector2(-32.0, 4.0), Vector2(-46.0, -6.5)],
+	"bow": [Vector2(-32.0, 4.0), Vector2(-30.0, 0.0)],
+	"stern": [Vector2(-46.0, -6.5), Vector2(-51.0, -36.0)],
+	"descent": [Vector2(-48.6, -42.7), Vector2(-49.0, -38.0)],
+}
+## The highest ledge she walks up without climbing (m): step_height of the player.
+const STEP := 0.35
 
 var _level: NarrowsZone
 
@@ -394,6 +407,41 @@ func test_no_gap_in_the_ground_shows_the_sea() -> void:
 			assert_float(facing.dot(way)).override_failure_message("di spalle: " + title).is_less(
 				0.0
 			)
+
+
+## The reef of the wreck carries her on the rock one sees: no hole, no ledge taller than a step.
+func test_the_reef_is_walked_on_the_rock_one_sees() -> void:
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var space := _level.get_world_3d().direct_space_state
+	for title in REEF_WAYS:
+		var from: Vector2 = REEF_WAYS[title][0]
+		var to: Vector2 = REEF_WAYS[title][1]
+		var before_it := NAN
+		for i in range(floori(from.distance_to(to) / 0.1) + 1):
+			var at := from.move_toward(to, i * 0.1)
+			var place := "%s, %s" % [title, at]
+			var hit := space.intersect_ray(
+				PhysicsRayQueryParameters3D.create(
+					Vector3(at.x, 1.6, at.y), Vector3(at.x, -2.0, at.y)
+				)
+			)
+			assert_bool(hit.is_empty()).override_failure_message("vuoto: " + place).is_false()
+			if hit.is_empty() or not _is_reef(hit):
+				before_it = NAN
+				continue
+			var height: float = hit["position"].y
+			if not is_nan(before_it):
+				var rise := absf(height - before_it)
+				assert_float(rise).override_failure_message("gradino: " + place).is_less(STEP)
+			before_it = height
+
+
+## True if what the ray met is the rock or the landing, and not the wreck lying on them.
+func _is_reef(hit: Dictionary) -> bool:
+	var body: CollisionObject3D = hit["collider"]
+	var owner_of_shape := body.shape_find_owner(hit["shape"])
+	return String(body.shape_owner_get_owner(owner_of_shape).name).begins_with("secca")
 
 
 ## The triangles of the meshes of `shore`, to ask them with rays.

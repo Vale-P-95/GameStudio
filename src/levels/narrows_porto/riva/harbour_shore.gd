@@ -7,7 +7,7 @@ extends Node3D
 const SEAWEED := "alghe_l"
 const SAND := "spiaggia"
 ## Thin things that throw no shadow worth its price.
-const NO_SHADOW: Array[String] = ["alghe_l", "prato_", "spiaggia", "lembo_"]
+const NO_SHADOW: Array[String] = ["alghe_l", "prato_", "spiaggia", "lembo_", "pozza_"]
 
 ## The model: its surfaces are named after the materials they wear.
 @export var model: PackedScene
