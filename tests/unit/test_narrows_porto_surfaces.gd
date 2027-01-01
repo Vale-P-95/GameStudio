@@ -1,6 +1,6 @@
 extends GdUnitTestSuite
-## The surfaces that share superficie_porto.gdshader: a model asks for them by name, and a texture that
-## does not load would leave the piece white without an error.
+## The surfaces that share superficie_porto.gdshader: a model asks for them by name, and a texture
+## that does not load would leave the piece white without an error.
 
 const FOLDER := "res://assets/art/environments/narrows_porto/"
 const SHADER := FOLDER + "superficie_porto.gdshader"
