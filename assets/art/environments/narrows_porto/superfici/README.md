@@ -6,7 +6,7 @@ Generato da `tools/blender/narrows_porto/superfici/materiali.py`: non modificarl
 legno corre lungo V, la gomena lungo U. Il colore dei vertici tinge il pezzo; l'alfa dei vertici a 0 lo bagna. I parametri (vernice, licheni, muschio, marea...)
 si cambiano in un nuovo `.tres`, senza immagini nuove.
 
-![Tutti i materiali](indice.jpg)
+![Tutti i materiali](../../../../../production/qa/evidence/narrows-porto/materiali-nuovi-indice-2027-01-01.jpg)
 
 | Materiale | Per che cosa | Lato (m) | Immagini | MB |
 | --- | --- | --- | --- | --- |

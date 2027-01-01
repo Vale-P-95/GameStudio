@@ -87,7 +87,7 @@ def indice():
     f = ["# Superfici nuove del porto: indice", "", "Generato da `tools/blender/narrows_porto/superfici/materiali.py`: non modificarlo a mano.", "",
          "**Come si usano:** il nome della superficie in Blender è il nome del materiale, le UV sono metri divisi per il lato (`LATI` in `pezzi_veri.py`), la vena del",
          "legno corre lungo V, la gomena lungo U. Il colore dei vertici tinge il pezzo; l'alfa dei vertici a 0 lo bagna. I parametri (vernice, licheni, muschio, marea...)",
-         "si cambiano in un nuovo `.tres`, senza immagini nuove.", "", "![Tutti i materiali](indice.jpg)", "",
+         "si cambiano in un nuovo `.tres`, senza immagini nuove.", "", "![Tutti i materiali](../../../../../production/qa/evidence/narrows-porto/materiali-nuovi-indice-2027-01-01.jpg)", "",
          "| Materiale | Per che cosa | Lato (m) | Immagini | MB |", "| --- | --- | --- | --- | --- |"]
     visti = set()
     for nome, (im, uso, _) in MATERIALI.items():

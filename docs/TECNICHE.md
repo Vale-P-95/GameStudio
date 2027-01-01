@@ -324,7 +324,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Vento e vita nell'aria](#vento-e-vita-nellaria) | 4 | 4 |  |
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 12 | 8 | 3 |
 | [Luce e ombre](#luce-e-ombre) | 40 | 8 | 20 |
-| [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 6 | 4 | 1 |
+| [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 7 | 4 | 1 |
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 34 | 9 | 11 |
 | [Piante](#piante) | 19 | 8 | 4 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 30 | 1 |  |
@@ -462,7 +462,8 @@ Schede complete: [tecniche/nebbia.md](tecniche/nebbia.md)
 | <a id="banchi-di-nebbia-bassa"></a>[Banchi di nebbia bassa](tecniche/nebbia.md#banchi-di-nebbia-bassa) | in gioco | Mette veli di nebbia sull'acqua e sul fondo del bosco. |
 | <a id="fumo-dei-camini"></a>[Fumo dei camini](tecniche/nebbia.md#fumo-dei-camini) | in gioco | Fa salire dai camini un fumo che si allarga, si arriccia e piega con il vento. |
 | <a id="raggi-dipinti-che-seguono-il-sole"></a>[Raggi dipinti che seguono il sole](tecniche/nebbia.md#raggi-dipinti-che-seguono-il-sole) | in gioco | Coni di luce leggeri fra gli alberi, sempre puntati verso il sole. |
-| <a id="fumo-illuminato-da-sei-lati"></a>[Fumo illuminato da sei lati](tecniche/nebbia.md#fumo-illuminato-da-sei-lati) | nel porto di prova | Il fumo prende luce dal lato giusto, grazie a sei illuminazioni calcolate prima. |
+| <a id="fumo-filmato-da-una-simulazione"></a>[Fumo filmato da una simulazione](tecniche/nebbia.md#fumo-filmato-da-una-simulazione) | nel porto di prova | Il fumo di un fuoco che non si spegne: un velo sfilacciato che sale, si arrotola e si perde, invece di una fila di sbuffi. |
+| <a id="fumo-illuminato-da-sei-lati"></a>[Fumo illuminato da sei lati](tecniche/nebbia.md#fumo-illuminato-da-sei-lati) | spenta | Il fumo prende luce dal lato giusto, grazie a sei illuminazioni calcolate prima. |
 | <a id="aria-con-volume"></a>[Aria con volume](tecniche/nebbia.md#aria-con-volume) | spenta | Riempie l'aria di foschia vera, con raggi di sole che si fermano contro le cose. |
 
 ### Superfici, suolo e sabbia
@@ -488,7 +489,7 @@ Schede complete: [tecniche/superfici.md](tecniche/superfici.md)
 | <a id="intonaco-scrostato-con-spessore"></a>[Intonaco scrostato con spessore](tecniche/superfici.md#intonaco-scrostato-con-spessore) | nel porto di prova | Dà profondità vera ai bordi dell'intonaco caduto. |
 | <a id="pochi-danni-nel-porto-scelti-a-mano"></a>[Pochi danni nel porto, scelti a mano](tecniche/superfici.md#pochi-danni-nel-porto-scelti-a-mano) | in prova | Rompe il muro solo dove c'è un motivo: la facciata della Casa 1 sulla terrazza (crepa che sale dal crollo per le fughe, due pietre cadute ai piedi) quattro spigoli sulla banchina (stipite della porta del porto, due del pilastro di mezzo della rimessa, quello verso il mare) e due più in alto (la testa del muro all'arrivo della scala, l'angolo della Casa 3), con la sagoma che cambia e i blocchi ai piedi. |
 | <a id="scansioni-libere-rielaborate-per-il-porto"></a>[Scansioni libere rielaborate per il porto](tecniche/superfici.md#scansioni-libere-rielaborate-per-il-porto) | nel porto di prova | Parte da fotografie misurate di intonaco, ardesia e pietra e le avvicina alle tavole. |
-| <a id="molti-materiali-da-poche-immagini-invecchiati-dal-posto"></a>[Molti materiali da poche immagini, invecchiati dal posto](tecniche/superfici.md#molti-materiali-da-poche-immagini-invecchiati-dal-posto) | in prova | dà al porto 29 superfici diverse e mai uguali fra loro con 15 coppie di immagini. |
+| <a id="molti-materiali-da-poche-immagini-invecchiati-dal-posto"></a>[Molti materiali da poche immagini, invecchiati dal posto](tecniche/superfici.md#molti-materiali-da-poche-immagini-invecchiati-dal-posto) | in prova | dà al porto 29 superfici diverse e mai uguali fra loro con 16 coppie di immagini. |
 | <a id="mappe-del-porto-a-2k-dove-il-4k-non-aggiunge-niente"></a>[Mappe del porto a 2K dove il 4K non aggiunge niente](tecniche/superfici.md#mappe-del-porto-a-2k-dove-il-4k-non-aggiunge-niente) | solo studiata | libera memoria video dai materiali di oggi senza togliere dettaglio. |
 | <a id="lastre-del-selciato-e-assi-del-pontile-da-scansioni-a-confronto-con-le-foto"></a>[Lastre del selciato e assi del pontile da scansioni, a confronto con le foto](tecniche/superfici.md#lastre-del-selciato-e-assi-del-pontile-da-scansioni-a-confronto-con-le-foto) | nel porto di prova | Dà al selciato del porto e al pontile una superficie propria, diversa da quella dei muri e delle travi. |
 | <a id="ardesia-dei-tetti-dallo-spacco-di-una-scansione"></a>[Ardesia dei tetti dallo spacco di una scansione](tecniche/superfici.md#ardesia-dei-tetti-dallo-spacco-di-una-scansione) | nel porto di prova | Dà ai tetti del porto lastre grigio azzurre lisce come nella tavola 6, al posto di una superficie granulosa e gialla. |
