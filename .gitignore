@@ -330,3 +330,6 @@ tools/godot/water_tanks/cieli/*
 !tools/godot/water_tanks/cieli/.gdignore
 tools/godot/harbour_sky/cieli/*
 !tools/godot/harbour_sky/cieli/.gdignore
+
+# Indice del registro errori, generato da tools/errori/errori.py
+/docs/errori/INDICE.md
