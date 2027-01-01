@@ -302,10 +302,10 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Stato:** nel porto di prova dal 1/1/2027, nodo `Riempimenti` della scena a zone; da far vedere a Valerio.
 - **Dove sta:** [riempimenti.py](../../tools/blender/narrows_porto/zone/riempimenti.py) scrive `riempimenti.glb`; prova `test_the_walls_have_no_holes_to_look_through`.
 - **Come funziona:** dalle viste degli screen si lanciano raggi contro tutti i modelli del porto: dove passano c'è il vuoto. Ogni vuoto prende quello che avrebbe un muro vero, con gli stessi aiutanti degli edifici (stessa pietra, stessi giunti): letto di malta sotto i gradini, cuore dietro lo spigolo e sopra l'arco, corsi interi sotto un parapetto. Nei muretti a secco un raggio ogni centimetro trova i buchi neri larghi più di 5 cm, e una scaglia della stessa misura li chiude.
-- **Costo:** 142 mila triangoli in otto pezzi sparsi nel porto, 78 mila negli orti (LOD automatici di Godot); nessuna texture nuova; cinque pezzi fanno ombra. Ms sul PC non misurati.
+- **Costo:** 135 mila triangoli in otto pezzi sparsi nel porto, 78 mila negli orti (LOD automatici di Godot); nessuna texture nuova; cinque pezzi fanno ombra. Ms sul PC non misurati.
 - **Fonte:** nostra, nessun credito.
 - **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/muri-senza-vuoti-2027-01-01.jpg)
-- **Errori da non rifare:** E-320, E-321. Se si rifà un edificio si rilancia anche `riempimenti.py`, che ne legge le misure.
+- **Errori da non rifare:** E-335, E-336. Se si rifà un edificio si rilancia anche `riempimenti.py`, che ne legge le misure.
 
 ### Piante da raccogliere negli orti
 - **Che cosa fa:** quattro piante curative con sagoma e colore diversi, riconoscibili da lontano, da raccogliere o masticare per un effetto a tempo.

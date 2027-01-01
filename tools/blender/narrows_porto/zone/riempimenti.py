@@ -174,11 +174,13 @@ MURO = dict(pezzo=(0.36, 0.82), corso=(0.28, 0.40), passo=0.30, sporge=0.016, to
 
 
 def sotto_la_veleria(c):
-    """La fondazione del parapetto della veleria: partiva a mezz'aria, adesso scende finche' trova la rupe."""
+    """La fondazione del parapetto della veleria: partiva a mezz'aria. A ponente si posa sullo sperone di roccia, che resta intero
+    fino a terra; a levante, dove la rupe rientra, scende lungo di lei."""
     verde = lambda z: 0.16
-    x0, x1, y, giu, su = 5.0, 13.95, 33.0, 12.6, P.VELERIA + 0.02
-    pv.muro(c, x1 - x0, su - giu, verso("sud", x0, y - 0.012, giu), muschio=verde, **MURO)
-    pv.muro(c, 1.9, su - giu - 1.0, verso("ovest", y + 1.9, x0 - 0.012, giu + 1.0), muschio=verde, **MURO)
+    x0, x1, sperone, y, giu, posa, su = 5.0, 13.95, 6.85, 33.0, 12.6, 16.35, P.VELERIA + 0.02
+    pv.muro(c, x1 - sperone, su - giu, verso("sud", sperone, y - 0.012, giu), muschio=verde, **MURO)
+    pv.muro(c, sperone - x0, su - posa, verso("sud", x0, y - 0.012, posa), muschio=verde, **MURO)
+    pv.muro(c, 1.9, su - posa, verso("ovest", y + 1.9, x0 - 0.012, posa), muschio=verde, **MURO)
 
 
 def angolo_scale(c):
