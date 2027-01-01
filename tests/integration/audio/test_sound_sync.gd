@@ -23,6 +23,8 @@ const GESTURES: Array[String] = [
 	"_roar_",
 	"_bellow_",
 ]
+## Longest silence at the head of a step: the foot is seen to land on one frame.
+const MAX_STEP_LEAD := 0.02
 ## Longest silence accepted at the head of a gesture sound, in seconds.
 const MAX_LEAD := 0.06
 
@@ -34,7 +36,7 @@ func test_gesture_sounds_start_at_once() -> void:
 			if not file.ends_with(".wav") or not _is_gesture(file):
 				continue
 			var lead := _silence_of("%s/%s" % [folder, file])
-			if lead > MAX_LEAD:
+			if lead > (MAX_STEP_LEAD if file.begins_with("wren_step") else MAX_LEAD):
 				late.append("%s starts after %d ms" % [file, roundi(lead * 1000.0)])
 	assert_array(late).is_empty()
 

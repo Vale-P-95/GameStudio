@@ -2,6 +2,7 @@
 ## shores, gusts on the heights, the pines, the drops of the cellar, the creaks of the wreck, the
 ## fires, and now and then gulls, hulls, piers, ropes and nets. No bed under everything: waves and
 ## wind breathe, going down until they are nearly gone. Inside a house the open air falls back.
+## Against rocks and quays each wave is also heard breaking, timed on the sea that is drawn.
 ## Places and levels are in data/porto_suoni.json. The theme is played by LandAudio.
 class_name HarbourAudio
 extends Node3D
@@ -24,6 +25,9 @@ const NIGHT := Vector2i(20, 6)
 const DOOR_TIME := 0.8
 ## Seconds between two strains of the rope of a hoist or a raft on its way.
 const PULL_EVERY := 1.7
+## The crashes of a wave, one file each, and the seconds from its start to the blow.
+const BREAK := "res://audio/sfx/sfx_narrows_wave_break_%02d.wav"
+const BREAK_LEAD: Array[float] = [0.54, 0.73, 0.5, 0.57]
 ## A loop this low (dB) is as good as silent.
 const SILENT := -60.0
 
@@ -37,6 +41,8 @@ var _carriers: Array = []
 var _pull: AudioStreamPlayer3D
 var _to_pull := 0.0
 var _night := false
+var _sea: HarbourSea
+var _breaks: Array[Dictionary] = []
 var _time := 0.0
 var _clock: DayNightCycle
 
@@ -53,6 +59,9 @@ func set_up(level: Node, clock: DayNightCycle) -> void:
 		_loops.append({"spot": spot, "spec": fires, "phase": 0.0, "open": false, "kind": "fuochi"})
 	for title: String in said["voci"]:
 		_add_call(title, said["voci"][title])
+	_sea = level.get_node_or_null("Sea") as HarbourSea
+	if _sea != null and _sea.map != null:
+		_add_breaks(said["frangenti"])
 	add_child(_theme())
 	_clock.hour_changed.connect(func(hour: int) -> void: set_night(is_night(hour)))
 	set_night(is_night(int(_clock.time_of_day)))
@@ -90,6 +99,7 @@ func _process(delta: float) -> void:
 	for call in _calls:
 		_wait_for(call, ear, walls, delta)
 	_follow_carriers(delta)
+	_follow_waves(ear, walls)
 
 
 static func is_night(hour: int) -> bool:
@@ -121,6 +131,90 @@ static func places_near(places: Array, ear: Vector3, reach: float) -> Array[Vect
 		if at.distance_to(ear) <= reach:
 			near.append(at)
 	return near
+
+
+## The wave against a standing thing bursts when its turn is whole (harbour_sea.gdshader,
+## lapping_at). The number of the wave whose blow is due `lead` seconds from `time`.
+static func wave_due(at: Vector2, here: Color, time: float, lead: float) -> int:
+	return floori(HarbourSwell.turns(at, here, time + lead))
+
+
+## How much weaker a low wave of its group sounds (dB), as group_at in the shader.
+static func wave_strength(at: Vector2, turns: float) -> float:
+	var along := at.dot(Vector2(-HarbourSwell.WAY.y, HarbourSwell.WAY.x))
+	var group := (
+		0.78 + 0.22 * sin(turns * 0.9 + along * 0.06) * cos(turns * 0.37 - along * 0.035 + 1.0)
+	)
+	return linear_to_db(group * group)
+
+
+## The spot near `near` where the water meets something standing and the swell is highest, as
+## [found, place]. `edges` is the map of the distances from what stands in the water.
+static func break_spot(sea: HarbourSea, edges: Image, near: Vector2, reach: float) -> Array:
+	var best := Vector2.ZERO
+	var worth := 0.0
+	var cell := HarbourSea.EDGE_SIDE / HarbourSea.EDGE_CELLS
+	var steps := ceili(reach / 0.5)
+	for i in range(-steps, steps + 1):
+		for j in range(-steps, steps + 1):
+			var at := near + Vector2(i, j) * 0.5
+			var on := Vector2i(((at - HarbourSea.EDGE_CORNER) / cell).floor())
+			if not Rect2i(Vector2i.ZERO, edges.get_size()).has_point(on):
+				continue
+			var far := edges.get_pixelv(on).r
+			if far < 0.1 or far > 0.8:
+				continue
+			var here := sea.sea_at(at)
+			if sea.level - here.a < 0.5:
+				continue
+			var value := here.g * (1.0 - at.distance_to(near) / (reach * 3.0))
+			if value > worth:
+				worth = value
+				best = at
+	return [worth > 0.05, best]
+
+
+func _add_breaks(spec: Dictionary) -> void:
+	var edges := HarbourSea.read_edges(_sea.edges_path)
+	if edges == null:
+		return
+	var taken: Array[Vector2] = []
+	for place: Array in said["mare"]["punti"]:
+		var near := NarrowsPorto.point_of(place)
+		var found := break_spot(_sea, edges, Vector2(near.x, near.z), spec["cerca"])
+		if not found[0]:
+			continue
+		var at: Vector2 = found[1]
+		if taken.any(func(other: Vector2) -> bool: return other.distance_to(at) < spec["spazio"]):
+			continue
+		taken.append(at)
+		var spot := _player(spec, StringName(spec["gruppo"]))
+		spot.position = Vector3(at.x, _sea.level, at.y)
+		var take := randi() % BREAK_LEAD.size()
+		var here := _sea.sea_at(at)
+		var wave := wave_due(at, here, _sea.time, BREAK_LEAD[take])
+		_breaks.append({"spot": spot, "at": at, "here": here, "take": take, "wave": wave})
+
+
+## Starts each crash so early that its blow falls as the crest reaches the rock.
+func _follow_waves(ear: Vector3, walls: float) -> void:
+	for crash in _breaks:
+		var at: Vector2 = crash["at"]
+		var take: int = crash["take"]
+		var wave := wave_due(at, crash["here"], _sea.time, BREAK_LEAD[take])
+		if wave <= int(crash["wave"]):
+			continue
+		crash["wave"] = wave
+		var spot: AudioStreamPlayer3D = crash["spot"]
+		if spot.position.distance_to(ear) > spot.max_distance:
+			continue
+		var spec: Dictionary = said["frangenti"]
+		spot.stream = load(BREAK % (take + 1))
+		spot.volume_db = float(spec["livello"]) + wave_strength(at, wave) + walls
+		spot.pitch_scale = 1.0
+		spot.play()
+		var next := randi() % BREAK_LEAD.size()
+		crash["take"] = next
 
 
 ## The shores change their water with the hour.
