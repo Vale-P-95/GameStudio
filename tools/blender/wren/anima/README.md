@@ -8,6 +8,7 @@ Servono Blender 5.3 come modulo Python (`bpy`), `numpy` e, per i filmati, `WREN_
 | `cammina.py` | porta la camminata sullo scheletro di Wren: `python3 cammina.py cattura.bvh 273 401 rig.blend uscita.blend` |
 | `furtivo.py` | passo furtivo da una presa GEM-X: `python3 furtivo.py presa.npz rig.blend uscita.blend`. Servono `/tmp/wren-corpo/giunte_mani.json` e `WREN_TOOLS`; `svelto` in fondo salta giacca, borsa e braccia nel corpo |
 | `furtivo_fermo.py` | accovacciato fermo, discesa e risalita, dalla stessa presa: `python3 furtivo_fermo.py presa.npz rig.blend fermo.blend cartella`; `passaggi` in fondo rifà solo discesa e risalita |
+| `mano_al_fodero.py` | mano sinistra che tiene il fodero durante una mossa; la usano `furtivo.py` e `furtivo_fermo.py` |
 | `mani.py` | direzione del palmo e dita a riposo |
 | `dita_vive.py` | rifà le sole dita di una mossa a mani vuote: `python3 dita_vive.py mossa.blend uscita.blend 0.45 ciclo` |
 | `azione.py` | mosse singole (salto, capriola, colpi) da una scheda: `python3 azione.py schede/salta.json rig.blend uscita.blend` |

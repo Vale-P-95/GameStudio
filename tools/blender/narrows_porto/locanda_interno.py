@@ -8,6 +8,7 @@ lumi si cala con la corda legata al montante per accendere le candele. Remi, man
 Tavole di riferimento: interni-1, 2 e 3. Fuori la locanda è ancora la sagoma grigia di `pianta.py`.
 """
 
+import importlib
 import math
 import sys
 from pathlib import Path
@@ -21,7 +22,7 @@ import pianta as P  # noqa: E402
 import rimessa_barche as R  # noqa: E402
 from pezzi_interni import (BLU, CALCE, CASTAGNO, CORDA, LINO, MIELE, OCRA, anta_a_doghe, brocca, cavicchio, ceppo, chiodo, filo_grosso, liscia,  # noqa: E402
                            nodo, parete_calce, pesa_normali, raddrizza, rigira, ritorta, sgabello, spalla, stoffa, tavola, trave_vera)
-from pezzi_veri import Cantiere, anello, blocco, botte, ciotola, filo, lastricato, onda, piano_fitto, tinta_pietra, tornito  # noqa: E402
+from pezzi_veri import LATI, Cantiere, anello, blocco, botte, ciotola, filo, lastricato, onda, piano_fitto, tinta_pietra, tornito  # noqa: E402
 from rimessa_interno import nastro  # noqa: E402
 
 X0, X1, Y0, Y1, Z, GRONDA, COLMO, _ = P.EDIFICI["Locanda"]
@@ -114,6 +115,9 @@ def assito(c, x0, x1, y0, y1, z, larga=0.215, consumo=None, travetti=0.95, passo
 def pavimento(c):
     ex0, ex1, ey = 17.0, 19.0, C + 1.3
     lastricato(c, ex0, ex1, C - 0.05, ey, Z, riga=(0.40, 0.55), pezzo=(0.5, 0.95), spesso=0.08, chiara=0.98, passo=0.12)
+    for m in ("lastra", "giunta"):  # lastre e giunte del selciato di fuori: qui dentro la pietra è una sola
+        c.parti["pietra"] += [(p, f, uv * (LATI[m] / LATI["pietra"]), t, l) for p, f, uv, t, l in c.parti[m]]
+        c.parti[m] = []
     piano_fitto(c, "legno", A, B, C, D, Z - 0.045, (0.10, 0.075, 0.055))
     assito(c, A - 0.05, ex0 - 0.07, C - 0.05, ey, Z, consumo=usura)
     assito(c, ex1 + 0.07, B + 0.05, C - 0.05, ey, Z, consumo=usura)
@@ -143,7 +147,20 @@ def rosa(p):
 
 def pietre(c, lato, u0, u1, alto=ZOCCOLO, da=0.0):
     R.muro_magro(c, u1 - u0, alto - da, lambda p: verso(lato)(p + (u0, -0.015, Z + da)), pezzo=(0.20, 0.52), corso=(0.15, 0.27), chiara=1.0,
-                 sporge=0.022, storto=0.012, tondo=0.030, passo=0.15, giunta=0.012, sporco=0.24)
+                 sporge=0.022, storto=0.012, tondo=0.030, passo=0.15, giunta=0.012, sporco=0.24, malta_fitta=True)
+
+
+def angoli(c, alto=ZOCCOLO - 0.03):
+    """La malta nell'angolo fra due pareti di pietra: ogni muro finiva al suo filo e fra i due restava una fessura da cui si vedeva fuori."""
+    zs = np.linspace(-0.05, alto, 10)
+    for x, y, sx, sy in ((A, C, 1, 1), (B, C, -1, 1), (B, D, -1, -1), (A, D, 1, -1)):
+        giro = [(-0.020, 0.075), (-0.008, 0.030), (0.012, 0.012), (0.030, -0.008), (0.075, -0.020)]
+        p = np.array([(x + sx * a, y + sy * b, Z + z) for z in zs for a, b in giro])
+        n = len(giro)
+        f = np.array([[i * n + k, i * n + k + 1, (i + 1) * n + k + 1, (i + 1) * n + k] for i in range(len(zs) - 1) for k in range(n - 1)])
+        f = f[:, ::-1] if sx * sy > 0 else f
+        uv = np.stack([np.tile(np.arange(n) * 0.03, len(zs)), np.repeat(zs, n)], 1)
+        c.aggiungi("pietra", p, f, uv[f], np.array([0.50, 0.46, 0.41]) * 0.9, True)
 
 
 def muri(c):
@@ -180,6 +197,7 @@ def muri(c):
     for y0, y1, z0, z1 in OVEST:
         vano(c, "O", y0, y1, z0, z1, 0)
     K.blocchi_specchiati(c)
+    angoli(c)
 
 
 def vano(c, lato, u0, u1, z0, z1, porta):
@@ -247,6 +265,14 @@ def tetto(c):
         c.aggiungi("tavole", q, [[0, 1, 2, 3] if lato else [3, 2, 1, 0]], [[(0, 0), (1, 0), (1, 1), (0, 1)]], (0.05, 0.042, 0.036), False)
 
 
+def saetta(c, da, a, largo, alto, colore, dentro=(0.09, 0.09), **modi):
+    """Un legno di sbieco fra due travi: le teste entrano nel legno che le riceve, come un tenone. Prima si fermavano al filo e la testa
+    segata restava a mezz'aria. `dentro`: quanto entra di qua e di là (m)."""
+    da, a = np.asarray(da, float), np.asarray(a, float)
+    v = (a - da) / np.linalg.norm(a - da)
+    trave_vera(c, da - v * dentro[0], a + v * dentro[1], largo, alto, colore, **modi)
+
+
 def capriata(c, x):
     """Catena, puntoni, monaco e saette; ai muri i montanti con il saettone, su mensole di pietra dove c'è un vano."""
     t = lambda: QUERCIA * c.a_caso(0.86, 1.0)
@@ -256,7 +282,7 @@ def capriata(c, x):
     trave_vera(c, (x, META, base - 0.02), (x, META, cima), 0.19, 0.20, t(), su=(1, 0, 0), spacchi=2, ascia=0.004, passo=0.08)
     for lato in (False, True):
         trave_vera(c, in_falda(x, 0.10, 0.42, lato), in_falda(x, FALDA - 0.30, 0.42, lato), 0.20, 0.21, t(), spacchi=2, ascia=0.005, passo=0.08, storta=0.010)
-        trave_vera(c, (x, META + (0.08 if lato else -0.08), base + 0.16), in_falda(x, FALDA * 0.55, 0.50, lato), 0.15, 0.16, t(), spacchi=1, ascia=0.004, passo=0.08)
+        saetta(c, (x, META + (0.08 if lato else -0.08), base + 0.16), in_falda(x, FALDA * 0.55, 0.50, lato), 0.15, 0.16, t(), spacchi=1, ascia=0.004, passo=0.08)
         y, v = (D, -1) if lato else (C, 1)
         sotto = CATENA - 0.14
         libero = lato or x != 17.4  # sopra la porta il montante non può scendere
@@ -264,11 +290,15 @@ def capriata(c, x):
         if x == BORDO and not lato:
             ritto = Z
         trave_vera(c, (x, y + v * 0.065, ritto), (x, y + v * 0.065, sotto + 0.02), 0.23, 0.17, t(), su=(0, 1, 0), spacchi=2, ascia=0.005, passo=0.08)
-        trave_vera(c, (x, y + v * 0.12, sotto - 0.95), (x, y + v * 0.98, sotto + 0.05), 0.15, 0.17, t(), spacchi=1, ascia=0.004, passo=0.08)
+        # in cima alla scala la saetta stava ad altezza di testa e intralciava (Valerio, 1/1/2027): si fa su un banco a parte, così il caso
+        # degli altri legni non cambia, e non si monta. Le altre stanno sopra i 2,4 m o fuori dai passaggi.
+        banco = Cantiere() if x == BORDO and lato else c
+        banco.caso = c.caso
+        saetta(banco, (x, y + v * 0.12, sotto - 0.95), (x, y + v * 0.98, sotto + 0.05), 0.15, 0.17, t(), spacchi=1, ascia=0.004, passo=0.08)
         if not libero:
             blocco(c, "pietra", (0.32, 0.27, 0.20), (x - 0.16, min(y - v * 0.05, y + v * 0.22), ritto - 0.19), 0.03, 0.1, 0.004, 0.010, tinta_pietra(c, 0.95), dentro=0.3)
-        cavicchio(c, (x - 0.122, y + v * 0.75, CATENA), (-1, 0, 0), 0.018, 0.012, QUERCIA * 0.7)
-        cavicchio(c, (x + 0.122, y + v * 0.75, CATENA), (1, 0, 0), 0.018, 0.012, QUERCIA * 0.7)
+        cavicchio(banco, (x - 0.122, y + v * 0.75, CATENA), (-1, 0, 0), 0.018, 0.012, QUERCIA * 0.7)
+        cavicchio(banco, (x + 0.122, y + v * 0.75, CATENA), (1, 0, 0), 0.018, 0.012, QUERCIA * 0.7)
     for s in (-1, 1):
         blocco(c, "ferro", (0.008, 0.055, 0.60), (x + s * 0.126 - 0.004, META - 0.0275, CATENA - 0.15), 0.002, 0.3, 0, 0, FERRO)
     blocco(c, "ferro", (0.262, 0.055, 0.010), (x - 0.131, META - 0.0275, CATENA - 0.158), 0.002, 0.3, 0, 0, FERRO)
@@ -288,7 +318,7 @@ def soppalco(c):
     trave_vera(c, (BORDO, META, Z), (BORDO, META, Q - 0.31), 0.25, 0.25, QUERCIA * 0.98, su=(1, 0, 0), spacchi=3, ascia=0.006, tondo=0.022, passo=0.06)
     blocco(c, "pietra", (0.34, 0.34, 0.06), (BORDO - 0.17, META - 0.17, Z - 0.012), 0.015, 0.08, 0.002, 0.004, tinta_pietra(c, 0.9))
     for v in (-1, 1):  # saette: tengono dritto il pilastro
-        trave_vera(c, (BORDO, META + v * 0.10, Q - 1.05), (BORDO, META + v * 0.78, Q - 0.30), 0.12, 0.13, QUERCIA * 0.95, spacchi=1, ascia=0.004)
+        saetta(c, (BORDO, META + v * 0.10, Q - 1.05), (BORDO, META + v * 0.78, Q - 0.30), 0.12, 0.13, QUERCIA * 0.95, spacchi=1, ascia=0.004)
         cavicchio(c, (BORDO + 0.128, META + v * 0.05, Q - 0.40), (1, 0, 0), 0.016, 0.012)
     # la balaustra
     y1 = SCALA[2] - 0.06
@@ -455,19 +485,15 @@ def botti(c):
         blocco(c, "tavole", (0.12, 0.03, 0.20), (A + 1.12, y, Z), 0.004, 0.2, 0, 0.001, QUERCIA * 0.75)
     for dx in (0.0, 0.155):
         tavola(c, (0.02, ys[-1] - ys[0] + 0.5, 0.055), (A + 1.09 + dx, ys[0] - 0.25, Z + 0.20), QUERCIA * 0.8, passo=0.3, fibra=1)
-    r = c.caso
     for h in (1.62, 2.18):
         tavola(c, (0.30, 4.1, 0.036), (A + 0.012, 56.95, Z + h), QUERCIA, passo=0.12, fibra=1)
         for y in (57.15, 58.35, 59.65, 60.85):
             trave_vera(c, (A + 0.03, y, Z + h - 0.24), (A + 0.03, y, Z + h), 0.05, 0.05, QUERCIA * 0.9, su=(0, 1, 0), spacchi=0, ascia=0.002)
             trave_vera(c, (A + 0.03, y, Z + h - 0.21), (A + 0.26, y, Z + h - 0.015), 0.045, 0.05, QUERCIA * 0.9, spacchi=0, ascia=0.002)
-        y = 57.12
-        while y < 60.88:
-            p = c.a_caso(0.075, 0.125)
-            col = np.array(((0.70, 0.36, 0.22), (0.76, 0.43, 0.27), (0.60, 0.31, 0.20), (0.86, 0.80, 0.70))[int(r.integers(4))])
-            brocca(c, (A + 0.165 + c.a_caso(-0.012, 0.02), y + p, Z + h + 0.036), p * c.a_caso(2.3, 2.9), p, p * 0.48, col, manici=int(r.integers(1, 3)), gira=c.a_caso(0.9, 2.2), spicchi=22,
-                   smalto=(0.90, 0.85, 0.74) if r.random() < 0.25 else None)
-            y += 2 * p + c.a_caso(0.05, 0.12)
+    stoviglie = Cantiere(900)  # un caso suo: escono identiche a quelle che `stoviglie.py` mette nel modello finito
+    importlib.import_module("stoviglie").mensole_locanda(stoviglie)
+    for m, pezzi in stoviglie.parti.items():
+        c.parti[m] += pezzi
 
 
 # ---------------------------------------------------------------- camino
@@ -485,7 +511,14 @@ def coperte(p):
     """Punti dei muri nascosti dietro la cappa e il camino: nessuno li vede e sono al buio."""
     t = np.clip((p[:, 2] - Z - 2.05) / (COLMO - 1.0 - Z - 2.05), 0, 1)
     x, y0, y1 = cappa_a(t)
-    return (p[:, 2] > Z + 2.08) & (p[:, 0] > x + 0.05) & (p[:, 1] > y0 + 0.05) & (p[:, 1] < y1 - 0.05)
+    return (p[:, 2] > Z + 2.08) & (p[:, 0] > x + 0.05) & (p[:, 1] > y0 + 0.05) & (p[:, 1] < y1 - 0.05) | malta(p)
+
+
+def malta(p):
+    """La malta dello zoccolo, mezzo palmo dietro il filo delle pietre: i suoi punti cadono quasi tutti dietro un sasso e verrebbero neri, e con
+    loro i giunti. Prende la luce delle pietre accanto, come il fondo delle lastre (`con_i_fondi` in cuoci_luce.py)."""
+    muro = np.min([np.abs(p[:, 0] - (A - 0.015)), np.abs(p[:, 0] - (B + 0.015)), np.abs(p[:, 1] - (C - 0.015)), np.abs(p[:, 1] - (D + 0.015))], 0)
+    return (muro < 0.0045) & (p[:, 2] < Z + ZOCCOLO + 0.02)
 
 
 def focolare(c):

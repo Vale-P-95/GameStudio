@@ -42,11 +42,13 @@
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/cava_piante.tres" id="39_grass"]
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/pineta_alberi.tres" id="40_pines"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/anelli.glb" id="45_rings"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/relitto.glb" id="50_wreck"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/ponte.glb" id="46_bridge"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/veleria.glb" id="47_loft"]
 [ext_resource type="PackedScene" path="res://src/levels/narrows_porto/zone/locanda_fuori.tscn" id="49_inn"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/riempimenti.glb" id="46_fills"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/raccordi.glb" id="46_joins"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/forca.glb" id="48_fork"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/pontile.glb" id="46_jetty"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/cancello.glb" id="47_gate"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/panca.glb" id="48_bench"]
@@ -208,7 +210,7 @@ far_from = Dictionary[String, float]({
 [node name="Riempimenti" type="Node3D" parent="."]
 script = ExtResource("4_corner")
 model = ExtResource("46_fills")
-casters = PackedStringArray("RiempieCase", "RiempieRimessa", "RiempieTorre", "RiempieVedetta", "RiempieVeleria")
+casters = PackedStringArray("RiempieCantina", "RiempieCase", "RiempieRimessa", "RiempieTorre", "RiempieVedetta", "RiempieVeleria")
 
 [node name="Casotto" type="Node3D" parent="."]
 script = ExtResource("35_works")
@@ -375,6 +377,13 @@ far_from = Dictionary[String, float]({
 "Vasca": 21.0
 })
 far_shadows = true
+
+[node name="Forca" type="Node3D" parent="."]
+script = ExtResource("4_corner")
+model = ExtResource("48_fork")
+far_from = Dictionary[String, float]({
+"Forca": 15.0
+})
 
 [node name="OrtiTerra" type="Node3D" parent="."]
 script = ExtResource("13_shore")
@@ -556,3 +565,54 @@ edges_path = "res://src/levels/narrows_porto/data/zone_sponde.bin"
 leaves = PackedStringArray()
 
 [editable path="HarbourShore"]
+
+[node name="Relitto" type="Node3D" parent="."]
+script = ExtResource("4_corner")
+model = ExtResource("50_wreck")
+replaces = PackedStringArray("fasciame", "ponte di poppa", "pagliolo della stiva", "tetto del cassero", "parapetto del cassero", "ordinata", "baglio", "specchio di poppa", "dritto di poppa", "soglia della porta segata", "parete del cassero", "tetto crollato", "tavole crollate", "puntello", "ponte di prua", "dritto di prua", "asse di salita", "timone", "mensola delle sartie", "panca di poppa", "tagliamare", "pavimento dello sperone", "ringhiera dello sperone", "polena", "bompresso", "bitte del bompresso", "ancora", "boccaporto di carico", "cavigliera", "albero spezzato", "pennone", "vela strappata", "fune dell'argano", "ritto dell'argano", "argano", "bordo rotto del tetto")
+far_from = Dictionary[String, float]({
+"Albero": 25.0,
+"Ancora": 16.0,
+"Argano": 16.0,
+"Bompresso": 19.0,
+"Cassero": 18.0,
+"CimaAlzata": 17.0,
+"CimaCaduta": 18.0,
+"Ciottoli": 33.0,
+"Coffa": 16.0,
+"Corde": 27.0,
+"CosteLevante": 23.0,
+"CostePonente": 23.0,
+"Cubie": 16.0,
+"Fodera": 18.0,
+"GruAncora": 18.0,
+"Intagli": 18.0,
+"Lanterna": 16.0,
+"PareteCabina": 18.0,
+"Pennone": 21.0,
+"Polena": 15.0,
+"PonteArredo": 29.0,
+"PontePoppa": 23.0,
+"PoppaLevante": 23.0,
+"PoppaPonente": 23.0,
+"PruaPonte": 22.0,
+"PruaScafo": 22.0,
+"Puntelli": 18.0,
+"RampaPonte": 18.0,
+"SartieLevante": 17.0,
+"SartiePonente": 20.0,
+"Sbalzo": 19.0,
+"Specchio": 18.0,
+"Sperone": 18.0,
+"SportelliLevante": 21.0,
+"SportelliPonente": 21.0,
+"Stemma": 16.0,
+"Stiva": 23.0,
+"Tagliamare": 17.0,
+"TettoCaduto": 16.0,
+"Timone": 18.0,
+"VelaLevante": 16.0,
+"VelaPonente": 16.0,
+"Vetrate": 18.0
+})
+far_shadows = true

@@ -104,7 +104,7 @@ func test_low_her_planted_foot_stays_where_it_is() -> void:
 	var feet := [bones.find_bone("DEF-toe.L"), bones.find_bone("DEF-toe.R")]
 	var last := []
 	var slid := 0.0
-	for tick in 118:
+	for tick in 86:
 		await PhysicsTicks.run(self, 1)
 		var now := feet.map(
 			func(bone: int) -> Vector3:
@@ -117,5 +117,21 @@ func test_low_her_planted_foot_stays_where_it_is() -> void:
 			)
 			slid += steps.min()
 		last = now
-	# Over a whole cycle of 1.65 m.
+	# Over a whole cycle of 1.2 m.
 	assert_float(slid).is_less(0.06)
+
+
+func test_low_her_chest_stays_three_quarters_and_her_hand_on_the_sheath() -> void:
+	await _press()
+	_player.input.move = Vector2(0, -1)
+	await PhysicsTicks.run(self, 60)
+	var bones := _player.real_wren.skeleton
+	var at := func(bone: String) -> Vector3:
+		return bones.get_bone_global_pose(bones.find_bone(bone)).origin
+	for tick in 86:
+		await PhysicsTicks.run(self, 1)
+		# In her own space: +X is her left, +Z where she goes.
+		var shoulders: Vector3 = at.call("DEF-upper_arm.L") - at.call("DEF-upper_arm.R")
+		assert_float(rad_to_deg(atan2(shoulders.z, shoulders.x))).is_between(22.0, 38.0)
+		var hand: Vector3 = at.call("DEF-hand.L") - at.call("DEF-hips")
+		assert_float(hand.length()).is_less(0.32)

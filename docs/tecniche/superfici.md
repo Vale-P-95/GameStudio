@@ -60,14 +60,14 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** Chiude le fessure fra prati, muri e rupi da cui si vedeva il mare.
 - **Stato:** nel porto di prova. Messa il 1/1/2027.
 - **Dove sta:** `tools/blender/narrows_porto/zone/{vuoti,raccordi}.py`, `tools/godot/harbour_surfaces.tscn`, nodo `Raccordi` in `narrows_zone.tscn`.
-- **Costo:** 16.384 triangoli, 1,4 MB, nessuna texture nuova; triangoli per fotogramma fra +0,1 e +0,9% in dieci viste. Millisecondi sul PC non misurati.
+- **Costo:** 21.448 triangoli, 1,9 MB, nessuna texture nuova; triangoli per fotogramma fra +0,1 e +0,9% in dieci viste, misurati con i primi 16.384. Millisecondi sul PC non misurati.
 - **Fonte:** inventata.
 - **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/vuoti-terreno-2027-01-01.jpg)
 - **Problema:** ogni terreno è un foglio tagliato sulla sua forma grigia, senza niente dietro: dove due fogli non si toccano si vede il mare.
-- **Come funziona:** `harbour_surfaces` scrive ciò che il gioco disegna. Da lì tre tipi di pezzi: l'orlo basso vero di rupi e fronti continua in giù; il prato si allarga fin sotto il muro o la rupe accanto; dietro una crepa stretta si mette la pelle della forma grigia, sempre più indietro dei fogli visibili. I materiali si stendono sul mondo, quindi il disegno continua senza stacco.
+- **Come funziona:** `harbour_surfaces` scrive ciò che il gioco disegna. Da lì cinque tipi di pezzi: l'orlo basso vero di rupi e fronti continua in giù; il prato si allarga fin sotto il muro o la rupe accanto; dietro una crepa stretta si mette la pelle della forma grigia, sempre più indietro dei fogli visibili; dove una parete scolpita finisce prima del suo grigio, gli ultimi metri si ripetono specchiati e combaciano da soli (testa della cava); lungo lo scivolo un piede di roccia basso copre l'orlo dentellato della parete; sotto uno spigolo che sporge con il taglio piatto si mette una mensola di roccia che lo raccorda alla rupe (dietro la locanda). I materiali si stendono sul mondo, quindi il disegno continua senza stacco.
 - **Come si usa:** [come si rifà](../../assets/art/environments/narrows_porto/README.md). `vuoti.py` elenca i posti sospetti visti dagli occhi di Wren: è un elenco da guardare, non il conto dei difetti, perché una rupe guardata di striscio dà lo stesso segnale.
-- **Controlli:** `test_no_gap_in_the_ground_shows_the_sea` guarda sette punti dagli screen di Valerio.
-- **Limiti:** si rilancia quando cambia un terreno. Se in un posto nuovo due fogli non si toccano, va aggiunto un pezzo a mano in `raccordi.py`.
+- **Controlli:** `test_no_gap_in_the_ground_shows_the_sea` guarda undici punti dagli screen di Valerio.
+- **Limiti:** si rilancia quando cambia un terreno. Una parete specchiata va bene per pochi metri: su tratti lunghi la simmetria si vede. Se in un posto nuovo due fogli non si toccano, va aggiunto un pezzo a mano in `raccordi.py`.
 - **Provato e scartato:** roccia di fondo sotto tutto il porto (117.734 triangoli, 10,9 MB, 5-14% di triangoli in più a fotogramma nella prima prova, e restavano fori e schegge).
 
 ### Suoli cuciti dalle tavole approvate
