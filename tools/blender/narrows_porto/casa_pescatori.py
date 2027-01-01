@@ -3,7 +3,7 @@
     python3 casa_pescatori.py USCITA.glb [USCITA.blend]
 
 Si entra dalla terrazza sulle lastre bagnate, poi si sale sulle assi asciutte. Sotto la finestra grande si ripara la
-rete, sotto la piccola si mangia; nell'angolo il focolare affumica il pesce e scalda la culla; letto chiuso e scala
+rete, sotto la piccola si mangia; nell'angolo il focolare affumica il pesce; letto chiuso e scala
 stanno dove la luce non serve. Tavole di riferimento: interni-4 e interni-5. Ogni oggetto risponde a "a che serve".
 """
 
@@ -255,7 +255,7 @@ def focolare(c):
             blocco(c, "pietra", (v - u - 0.007, b - a - 0.007, 0.115), (u, y0 + a - (0.02 if a == 0 else 0), Z + 0.29 - c.a_caso(0, 0.004)), 0.016, 0.075, 0.003, 0.006, tinta_pietra(c, 0.88), dentro=0.35)
     # spalle di calce, piene dal piano alla trave
     zt = Z + 1.62
-    # la spalla verso la stanza è corta: dal fianco aperto il fuoco scalda la culla e chi rammenda
+    # la spalla verso la stanza è corta: dal fianco aperto il fuoco scalda chi rammenda
     for a, b, g, h in ((x0 - 0.01, 19.17, y0 + 0.05, y0 + 0.25), (x0 - 0.01, 19.17, D - 0.34, D), (20.24, x1, y0 + 0.05, D)):
         blocco(c, "calce", (b - a, h - g, 1.24), lambda p, a=a, g=g: p + (a, g, Z + 0.395), 0.030, 0.07, 0.0025, 0.005, CALCE, senza=((2, 0), (2, 1)))
     # fondo annerito, di mattoni di pietra
@@ -514,68 +514,6 @@ def letto(c):
         cesta(c, lambda p, x=x, y=y: p + (x, y, Z + 2.443), r, h, 13, CORDA * c.a_caso(0.9, 1.05), fine=1)
 
 
-def culla(c):
-    """Pende dalla trave vicino al fuoco: chi ripara la rete la spinge con il piede."""
-    kx, ky, z = 18.35, 30.75, Z + 0.86
-    trave_y = min(TRAVI, key=lambda y: abs(y - ky))
-    r, l = 0.25, 0.86
-    n = 7
-    for i in range(n):  # doghe curve, sovrapposte come il fasciame di una barca
-        a0, a1 = math.pi * (1.03 + 0.94 * i / n), math.pi * (1.03 + 0.94 * (i + 1) / n)
-        corda = r * (a1 - a0) + 0.010
-
-        def porta(p, a0=a0, corda=corda):
-            a = a0 + p[:, 1] / r
-            q = r - 0.010 + p[:, 2] + 0.007 * (p[:, 1] / corda)
-            gonfio = 1 - 0.07 * ((p[:, 0] / l * 2 - 1) ** 2)
-            return np.stack([kx + np.cos(a) * q * gonfio, ky - l / 2 + p[:, 0], z + 0.26 + np.sin(a) * q * gonfio], 1)
-
-        blocco(c, "tavole", (l, corda, 0.014), porta, 0.004, 0.035, 0.0004, 0.0008, MIELE * c.a_caso(0.92, 1.12), fibra=0)
-    for y, s in ((ky - l / 2 + 0.03, -1), (ky + l / 2 - 0.03, 1)):  # testate tagliate a mezzaluna
-        a = np.linspace(math.pi, 2 * math.pi, 25)
-        arco = np.stack([np.cos(a) * r * 0.955, np.sin(a) * r * 0.955 + 0.26], 1)
-        cima = np.stack([np.linspace(r * 0.955, -r * 0.955, 13), 0.26 + 0.075 * np.sin(np.linspace(0, math.pi, 13)) ** 0.7], 1)
-        orlo = np.concatenate([arco, cima[1:-1]])
-        mezzo = np.array([[0, 0.16]])
-        k = len(orlo)
-        for t, v in ((0.012, 1), (-0.012, -1)):
-            q = np.concatenate([orlo, orlo * 0.5 + mezzo * 0.5, mezzo])
-            q = np.stack([kx + q[:, 0], np.full(len(q), y + t), z + q[:, 1]], 1)
-            f4 = np.array([[j, (j + 1) % k, k + (j + 1) % k, k + j] for j in range(k)])
-            f3 = np.array([[k + j, k + (j + 1) % k, 2 * k] for j in range(k)])
-            for f in (f4, f3):
-                f = f if v < 0 else f[:, ::-1]
-                c.aggiungi("tavole", q, f, q[f][:, :, [2, 0]], MIELE * 0.95, False)
-        q = np.concatenate([np.stack([kx + orlo[:, 0], np.full(k, y + t), z + orlo[:, 1]], 1) for t in (0.012, -0.012)])
-        f = np.array([[j, k + j, k + (j + 1) % k, (j + 1) % k] for j in range(k)])
-        c.aggiungi("tavole", q, f, np.tile([(0, 0), (0.024, 0), (0.024, 0.03), (0, 0.03)], (k, 1, 1)), MIELE * 0.8)
-    for s in (-1, 1):
-        tavola(c, (0.026, l + 0.02, 0.05), (kx + s * r * 0.95 - 0.013, ky - l / 2 - 0.01, z + 0.245), MIELE, passo=0.1, fibra=1)
-        for y in (ky - l / 2 + 0.07, ky + l / 2 - 0.07):
-            q = np.array([kx + s * r * 0.95, y, z + 0.27])
-            cima = np.array([kx + s * 0.03, trave_y + (0.02 if y > ky else -0.02), Z + H - 0.27])
-            t = np.linspace(0, 1, 14)[:, None]
-            ritorta(c, q + (0, 0, 0.03) + (cima - q - (0, 0, 0.03)) * t, 0.0105)
-            nodo(c, q + (0, 0, 0.035), cima - q, 0.017, 0.009, 3)
-            a = np.linspace(0, 2 * math.pi, 17)
-            ritorta(c, np.stack([np.cos(a) * 0.024, 0 * a, np.sin(a) * 0.040 - 0.004], 1) + q, 0.009)
-    for dx in (-0.03, 0.03):  # il giro sulla trave
-        a = np.linspace(0, 2 * math.pi, 29)
-        ritorta(c, np.stack([np.full(29, kx + dx), trave_y + 0.110 * np.sign(np.cos(a)) * np.abs(np.cos(a)) ** 0.45, Z + H - 0.125 + 0.145 * np.sign(np.sin(a)) * np.abs(np.sin(a)) ** 0.45], 1), 0.0105)
-    nodo(c, (kx, trave_y, Z + H - 0.29), (1, 0, 0), 0.026, 0.0105, 4)
-    # lenzuolo di lino morbido dentro, lasciato cadere nella culla
-    n, m = 34, 40
-    u, v = np.meshgrid(np.linspace(-1, 1, n), np.linspace(-1, 1, m), indexing="ij")
-    u, v = u.ravel(), v.ravel()
-    p = np.stack([kx + u * 0.205, ky + v * 0.375, z + 0.235 + 0.0 * u], 1)
-    p[:, 2] += 0.022 * (1 - u ** 4) * (1 - v ** 6) + onda(p, 21, 0.2) * 0.010 + 0.010 * np.sin(v * 14 + 1.5 * np.sin(u * 3)) * (1 - u ** 2)
-    stoffa(c, p, n, m, (0.41, 0.75), LINO * 1.05)
-    p2 = np.stack([kx + u * 0.21, ky - 0.10 + v * 0.27, z + 0.275 + 0.045 * (1 - u ** 4) * (1 - np.abs(v) ** 5) ** 0.5 + 0.0 * u], 1)
-    p2[:, 2] += onda(p2, 23, 0.11) * 0.006 + 0.014 * np.sin(u * 5 + v * 9 + 0.8 * np.sin(v * 5)) * (1 - u ** 4)
-    righe = lambda g, col: np.where((np.abs(g[:, 1:] - 0.45) < 0.016) | (np.abs(g[:, 1:] - 0.41) < 0.008), (0.30, 0.38, 0.46), col)
-    stoffa(c, p2, n, m, (0.42, 0.54), LINO * 0.92, righe)
-
-
 def tavolo(c):
     """Il piano sotto la finestra piccola si ribalta contro il muro quando serve spazio."""
     x0, x1 = 18.55, 20.35
@@ -713,7 +651,7 @@ def sporca(o):
 
 
 PARTI = {"Struttura": (pavimento, soffitto, muri, infissi, scala), "Focolare": (lambda c: al_suo_posto(c, focolare, SPIGOLO, alza=True),),
-         "Arredo": (posto_rete, lambda c: al_suo_posto(c, letto, (-0.15, 1.5, 0)), culla, tavolo, lambda c: al_suo_posto(c, parete_est, (0.15, 0.55, 0)),
+         "Arredo": (posto_rete, lambda c: al_suo_posto(c, letto, (-0.15, 1.5, 0)), tavolo, lambda c: al_suo_posto(c, parete_est, (0.15, 0.55, 0)),
                     lambda c: al_suo_posto(c, mantelle, (-0.15, 0.35, 0)))}
 
 
