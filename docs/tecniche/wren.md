@@ -383,7 +383,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Polsino e bracciale aderenti
 - **Che cosa fa:** Chiude il vuoto fra braccio e manica rimboccata e posa il bracciale sull'avambraccio.
-- **Stato:** in prova. Fatto l'1/1/2027 in più ritocchi, non bastavano: in corsa il braccio restava deforme. Completato da [Braccio vero sotto la manica](#braccio-vero-sotto-la-manica), che aspetta il parere di Valerio.
+- **Stato:** in prova. Fatto l'1/1/2027 in più ritocchi, non bastavano: in corsa il braccio restava deforme. Completato da [Braccio vero sotto la manica](#braccio-vero-sotto-la-manica), che Valerio non ha ancora accettato.
 - **Dove sta:** `tools/blender/wren/primi_piani/78_polsino_aderente.py` e, nel gioco, `src/gameplay/player/sleeve_cuff.gd` (prova `tests/unit/player/test_sleeve_cuff.gd`), applicato a `assets/art/3d/characters/wren/definitivo/`. [Prima e dopo](../../production/qa/evidence/wren-definitivo/orecchio-manica-bracciale-prima-dopo.jpg).
 - **Costo:** due ossa in più (104) e due rotazioni a fotogramma; stessi triangoli, stesse texture. Millisecondi non misurati.
 - **Fonte:** inventata
@@ -395,7 +395,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Braccio vero sotto la manica
 - **Che cosa fa:** La giacca segue la forma di un braccio vero: spalla, bicipite, gomito a punta, avambraccio.
-- **Stato:** in prova. Fatto l'1/1/2027 su segnalazione di Valerio; provato in Godot fuori dal porto, aspetta il suo parere.
+- **Stato:** in prova. Fatto l'1/1/2027; non accettato da Valerio: gomito e avambraccio ancora deformi. Si rifà prima il braccio nudo intero, poi la manica.
 - **Dove sta:** `tools/blender/wren/primi_piani/81_braccio_manica.py`, da lanciare dopo `80_ascella`; il braccio è `braccio_guida.npz`, fatto da `braccio_guida.py`. Applicato a `assets/art/3d/characters/wren/definitivo/`.
 - **Costo:** nessuno: stessi triangoli, stesse texture, stesse ossa.
 - **Fonte:** forma del braccio da MakeHuman (CC0), dati nel pacchetto `anny` 0.6.2; il resto è inventato.
@@ -408,7 +408,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Ascella alta della giacca
 - **Che cosa fa:** Toglie l'effetto ali di pipistrello: la manica si stacca dal fianco subito sotto la spalla.
-- **Stato:** in prova. Fatto l'1/1/2027 in più ritocchi, non bastavano: in corsa il braccio restava deforme. Completato da [Braccio vero sotto la manica](#braccio-vero-sotto-la-manica), che aspetta il parere di Valerio.
+- **Stato:** in prova. Fatto l'1/1/2027 in più ritocchi, non bastavano: in corsa il braccio restava deforme. Completato da [Braccio vero sotto la manica](#braccio-vero-sotto-la-manica), che Valerio non ha ancora accettato.
 - **Dove sta:** `tools/blender/wren/primi_piani/80_ascella.py`, da lanciare dopo `79_dietro_orecchio`, applicato a `assets/art/3d/characters/wren/definitivo/`.
 - **Costo:** nessuno: stessi triangoli, stesse texture.
 - **Fonte:** inventata
