@@ -27,7 +27,7 @@ uniform bool mescola = false;
 group_uniforms vernice;
 uniform vec3 vernice : source_color = vec3(0.7, 0.4, 0.35);
 // Quanta ne resta: 0 niente vernice, 1 intera.
-uniform float vernice_resta : hint_range(0.0, 1.3) = 0.0;
+uniform float vernice_resta : hint_range(0.0, 1.6) = 0.0;
 // Come cade: 0 a placche (intonaco), 1 a scaglie lungo la vena (legno).
 uniform float vernice_legno : hint_range(0.0, 1.0) = 0.0;
 uniform float vernice_ruvida : hint_range(0.0, 1.0) = 0.8;
