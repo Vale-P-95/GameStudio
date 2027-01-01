@@ -1,10 +1,10 @@
 # Stivali, cintura e bracciale di Wren sul corpo nuovo
 
-Si montano sopra camicia, calzoni, farsetto e giacca. [Come funziona](../../../../docs/tecniche/wren.md#stivali-cintura-e-bracciale), [piano](../../../../design/art/wren-vestiti-piano.md). Aspettano il giudizio di Valerio; non sono nel gioco.
+Si montano sopra camicia, calzoni, farsetto e giacca. [Come funziona](../../../../docs/tecniche/wren.md#stivali-cintura-e-bracciale), [piano](../../../../design/art/wren-vestiti-piano.md). Approvati da Valerio (D-129); non sono nel gioco.
 
 ## Che cosa serve
 
-- Lo stesso Python e la stessa cartella di lavoro di [vestiti](../vestiti/README.md), con i dati del farsetto e dei calzoni in `ve/`. Servono gli script di `vestiti/` e `corpo-nuovo/` nella versione della giacca (PR 1056).
+- Lo stesso Python e la stessa cartella di lavoro di [vestiti](../vestiti/README.md), con i dati del farsetto e dei calzoni in `ve/`. Servono gli script di `vestiti/` e `corpo-nuovo/` nella versione con la giacca.
 - Risultati già pronti (griglie, texture, prova Godot, pose) in `/mnt/project-files/wren/vestiti-nuovi/accessori/lavoro.tgz`.
 
 ## Ordine
