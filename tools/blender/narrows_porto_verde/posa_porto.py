@@ -283,7 +283,8 @@ sotto_angolo = (p[:, 0] > AX0 + 0.05) & (p[:, 0] < AX1 - 0.05) & (p[:, 1] < AZ -
 h[sotto_angolo] -= 0.05
 umido = np.clip(0.10 + 0.30 * sfuma(p[:, 1], 24, 40) + 0.10 * frattale(p, 0.2, 87, 3) + 0.14 * f_, 0, 1)
 ghiaia = np.clip(0.75 * np.exp(-p[:, 1] / 0.7) + 0.5 * sfuma(frattale(p, 0.13, 89, 3), 0.25, 0.7) + 0.55 * np.exp(-np.abs(p[:, 1] - 27 - 1.5 * rumore(p, 0.1, 91)) / 0.5), 0, 1)
-# verso i bordi la spiaggia prende la tinta del fondale, che continua oltre: nessuna riga fra le due sabbie
+# verso i bordi spariscono ghiaia e umido, e il rosso resta "lontano dalle pozze" come nel fondale che continua oltre:
+# se scende, sabbia.gdshader stende sabbia da pozza e si vede una cornice scura (E-310, tinta_spiaggia.py)
 dentro = sfuma(p[:, 1], 40, 30) * sfuma(p[:, 0], -2, 6) * sfuma(p[:, 0], 60.5, 52)
 umido = 0.30 + (umido - 0.30) * dentro
 ghiaia = ghiaia * dentro
@@ -296,7 +297,7 @@ for j in range(len(passi_z) - 1):
             continue
         a = j * nx + i
         f.append((a, a + nx, a + nx + 1, a + 1))
-spiaggia = maglia("spiaggia", np.c_[p[:, 0], h, p[:, 1]], f, "spiaggia", np.c_[0.5 * (1 - f_) * dentro, umido, ghiaia, np.ones(len(p))])
+spiaggia = maglia("spiaggia", np.c_[p[:, 0], h, p[:, 1]], f, "spiaggia", np.c_[0.5 * (1 - f_), umido, ghiaia, np.ones(len(p))])
 SABBIA = albero([(spiaggia.data, None), (ANGOLO["terreno"], None)])
 
 
@@ -466,7 +467,7 @@ for prato, x0, x1, z0, z1, orlo_z, erba, cespugli in (("est_bassa", 41, 59.5, -1
         for _ in range(3):
             pianta("erica_" + "abb"[int(caso.integers(3))], x + caso.normal(0, 1.3), max(z, z0) + caso.normal(0.4, 0.8), caso.uniform(0.9, 1.4), prato, 0.35)
     tappeto(prato, x0, x1, z0, z1, erba * 2, lambda x, z, o=orlo_z: math.exp(-(o - z) / 5), (0.9, 1.5))
-for che, x, z, k, prato in (("pino_b", 47.5, -12.0, 1.0, "est_bassa"), ("pino_d", 50.2, -10.4, 1.0, "est_bassa"), ("pino_c", 41.5, -30.0, 1.0, "est_media"), ("pino_a", 49.5, -28.5, 1.0, "est_media"),
+for che, x, z, k, prato in (("pino_b", 47.5, -12.0, 1.0, "est_bassa"), ("pino_d", 50.2, -10.4, 1.0, "est_bassa"), ("pino_c", 41.5, -30.0, 1.0, "est_media"), ("pino_a", 45.8, -28.6, 1.0, "est_media"),
                             ("pino_c", 34.5, -63.0, 1.1, "est_alta"), ("pino_b", 38.0, -61.5, 1.0, "est_alta"), ("pino_a", 49.0, -64.0, 1.1, "est_alta"), ("pino_a", 6.0, -71.5, 1.1, "dietro"), ("pino_d", 9.0, -70.0, 1.1, "dietro"), ("pino_c", 21.5, -72.5, 1.05, "dietro")):
     pianta(che, x, z, k, prato, 0.5, pini, 0.08)
 # erba bassa ai margini dei piani di sopra: lungo muri e parapetti, dove nessuno cammina

@@ -24,7 +24,7 @@ import pezzi_interni as pi  # noqa: E402
 import pezzi_veri as pv  # noqa: E402
 from corderia import BRUNO, CENERE, ORO, PECE, corda, costruisci, giri, griglia, trave  # noqa: E402
 from gru_ruota import FERRO  # noqa: E402
-from lanterne import lanterna  # noqa: E402
+from lanterne import al_muro_accesa  # noqa: E402
 from rupe_strati import sfuma  # noqa: E402
 
 SALA, VOLTA = 0.8, 10.4
@@ -32,7 +32,9 @@ MARE = -0.3
 BARCA = barche.Scafo(4.15, 0.84, -0.50, 0.60, 0.16, 0.20, 0.60)
 BARCA_QUI = (5.85, 56.2)  # prua verso la bocca
 BITTE = ((9.5, 54.9), (9.5, 57.7))
-LUMI = ((5.6, 52.6, 3.4), (12.6, 58.6, 3.6), (8.7, 62.8, 3.4), (20.6, 61.5, 3.4))
+# dove la piastra tocca la roccia (x, y), quota della fiamma, verso: la parete della bocca, il primo pilastro sopra il banco, la parete
+# dietro le botti, la parete di levante. Le luci stanno in zone.py (`lumi`), 39 cm piu' in fuori
+LUMI = ((6.42, 51.3, 3.4, -math.pi / 2), (13.2, 57.36, 3.6, math.pi), (8.9, 65.03, 3.4, 0.0), (18.9, 63.90, 3.4, 0.0))
 UMIDO = np.array([0.80, 0.78, 0.76])
 
 
@@ -256,15 +258,9 @@ def remi(c):
 
 
 def lumi(c):
-    """Le quattro lanterne che portano dalla bocca al montacarichi: calate dalla volta con una fune, per riempirle da terra."""
-    for i, (x, y, z) in enumerate(LUMI):
-        prima = len(c.parti["corno"])
-        lanterna(c, x, y, z + 0.36, 0.3 + i)
-        c.parti["corno_acceso"] += c.parti["corno"][prima:]
-        c.parti["corno"] = c.parti["corno"][:prima]
-        volta = 9.0 if i == 0 else VOLTA
-        u = np.linspace(0, 1, 40)[:, None]
-        pv.filo(c, np.array([x, y, z + 0.38]) + (0, 0, volta - z - 0.38) * u, 0.011, colore=CENERE, k=7)
+    """Le quattro lanterne che portano dalla bocca al montacarichi: su un braccio di ferro murato nella roccia, dove si arriva da terra."""
+    for lume in LUMI:
+        al_muro_accesa(c, *lume)
 
 
 if __name__ == "__main__":

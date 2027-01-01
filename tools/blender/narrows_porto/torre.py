@@ -610,23 +610,27 @@ def lanterna(c):
 
 
 # ardesie portate via dal vento: falda, fila dalla gronda, dove lungo la fila
+# il foro del fumo in cima: mezza larghezza dell'apertura, orlo del cappello che la ripara, quanto sta alzato e quanto è alto
+FORO, CAPPELLO, ALZATO, PUNTA = 0.72, 1.02, 0.42, 0.40
 VOLATE = [(5, 3, 0.35), (5, 4, 0.30), (6, 6, -0.55), (7, 2, 1.0), (4, 5, 0.1)]
 
 
 def tetto(c):
-    """Otto falde d'ardesia sulla loro orditura; gli spigoli coperti da canali di bronzo battuto, e in cima la palla."""
+    """Otto falde d'ardesia sulla loro orditura; gli spigoli coperti da canali di bronzo battuto. In cima il foro da cui esce il fumo
+    del fuoco, sotto un cappello di bronzo su otto pilastrini che lo ripara dalla pioggia, e la palla."""
     ap0, z0, z1 = 3.75, GRONDA - 0.02, COLMO
     lungo = math.hypot(ap0, z1 - z0)
     su = np.array([-ap0, z1 - z0]) / lungo
     fuori = np.array([su[1], -su[0]])
     esposta = 0.225
+    fine = lungo * (1 - FORO / ap0)  # le falde si fermano all'orlo del foro
     for k in range(8):
         for i in range(int(math.ceil(lungo / esposta))):
             s = -0.05 + i * esposta
             mezzo0 = (ap0 - max(s, 0) * ap0 / lungo) * TAN
-            if mezzo0 < 0.07:
+            if s > fine - 0.10:
                 break
-            h = min(esposta * 1.9, lungo - s + 0.02)
+            h = min(esposta * 1.9, fine - s + 0.02)
             x = -mezzo0 - c.a_caso(0, 0.2)
             while x < mezzo0:
                 w = c.a_caso(0.20, 0.36)
@@ -651,26 +655,44 @@ def tetto(c):
                 gr.cassa(c, "ardesia", (b - a - 0.006, h, 0.022 * c.a_caso(0.8, 1.3)), porta, 0.007, 0.24, 0.003, 0.003, tinta, senza=((2, 0), (1, 1)), dentro=0.15)
         # il tavolato sotto, che si vede da chi sta al fuoco e dalla banchina
         for i in range(6):
-            s0, s1 = lungo * i / 6 * 0.99, lungo * (i + 1) / 6 * 0.99
+            s0, s1 = fine * i / 6, fine * (i + 1) / 6
             r = np.array([ap0 + su[0] * s for s in (s0, s0, s1, s1)])
             z = np.array([z0 + su[1] * s for s in (s0, s0, s1, s1)]) - 0.004
             x = np.array([-1, 1, 1, -1]) * r * TAN
             uv = np.stack([np.array([s0, s0, s1, s1]), x], 1)[None]
-            c.aggiungi("legno", su_lato(k, x, np.zeros(4), z, r)[::-1], [[0, 1, 2, 3]], uv[:, ::-1] + c.caso.random(2), QUERCIA * c.a_caso(0.45, 0.6), False)
+            c.aggiungi("legno", su_lato(k, x, np.zeros(4), z, r)[::-1], [[0, 1, 2, 3]], uv[:, ::-1] + c.caso.random(2), QUERCIA * c.a_caso(0.45, 0.6) * (1 - 0.62 * ((i + 0.5) / 6) ** 2), False)  # fuliggine verso il foro
         # il puntone sotto lo spigolo, dalla gronda al colmo, e il canale di bronzo sopra
         a = (k + 0.5) * math.pi / 4
         d = np.array([math.cos(a), math.sin(a), 0]) / math.cos(math.pi / 8)
         basso, cima = np.array([X, Y, z0]) + d * ap0, np.array([X, Y, z1])
         v = (cima - basso) / np.linalg.norm(cima - basso)
-        gr.legno(basso + v * 0.03 - (0, 0, 0.075), cima - v * 0.10 - (0, 0, 0.075), 0.09, 0.12, c, 0.85)
-        punti = [basso - v * 0.05 + v * t + (0, 0, 0.062) for t in np.linspace(0, np.linalg.norm(cima - basso) - 0.05, 9)]
+        orlo = basso + (cima - basso) * (1 - FORO / ap0)
+        gr.legno(basso + v * 0.03 - (0, 0, 0.075), orlo - (0, 0, 0.075), 0.09, 0.12, c, 0.85)
+        punti = [basso - v * 0.05 + (orlo + v * 0.05 - basso) * t + (0, 0, 0.062) for t in np.linspace(0, 1, 9)]
         pv.filo(c, punti, 0.036, "ferro", np.array([0.36, 0.38, 0.30]) * c.a_caso(0.85, 1.1), 7)
         # la tavola di gronda
         r = ap0 - 0.02
         p0, p1 = su_lato(k, np.array([-r * TAN, r * TAN]), np.zeros(2), np.full(2, z0 - 0.045), r)
         gr.legno(p0, p1, 0.035, 0.11, c, 0.9, passo=0.7)
     centro = lambda p: p + (X, Y, 0)
-    pv.tornito(c, [(0.0, z1 - 0.52), (0.78, z1 - 0.46), (0.78, z1 - 0.45), (0.0, z1 - 0.49)], centro, "ferro", FERRO * 0.7, 24)  # il lamierino contro le scintille
+    # il telaio del foro, annerito dal fumo, e la scossalina che tiene fuori l'acqua delle falde
+    zf = z0 + (z1 - z0) * (1 - FORO / ap0)
+    for k in range(8):
+        m = FORO * TAN
+        p0, p1 = su_lato(k, np.array([-m, m]), np.zeros(2), np.full(2, zf - 0.02), FORO)
+        gr.legno(p0, p1, 0.075, 0.17, c, 0.34, passo=0.4)
+        a = (k + 0.5) * math.pi / 4
+        d = np.array([math.cos(a), math.sin(a), 0]) / math.cos(math.pi / 8)
+        piede = np.array([X, Y, zf + 0.02]) + d * (FORO + 0.01)
+        gr.legno(piede, piede + (0, 0, ALZATO + 0.06), 0.075, 0.075, c, 0.42, passo=0.3)
+        angolo = np.array([X, Y, 0]) + d * (FORO + 0.07)
+        pv.filo(c, [angolo + (0, 0, zf + 0.075), su_lato(k + 1, np.zeros(1), np.zeros(1), np.full(1, zf + 0.075), FORO + 0.07)[0],
+                    np.array([X, Y, zf + 0.075]) + np.array([math.cos(a + math.pi / 4), math.sin(a + math.pi / 4), 0]) / math.cos(math.pi / 8) * (FORO + 0.07)], 0.028, "ferro", BRONZO * 0.8, 6)
+    # il cappello: lamiera di bronzo battuta a cono, nera sotto
+    zc = zf + ALZATO
+    pv.tornito(c, [(CAPPELLO - 0.02, zc - 0.035), (CAPPELLO, zc - 0.03), (CAPPELLO, zc), (0.62, zc + PUNTA * 0.34), (0.30, zc + PUNTA * 0.68), (0.10, zc + PUNTA * 0.93), (0.0, zc + PUNTA)], centro, "ferro", BRONZO * (0.78, 0.84, 0.86), 24)
+    pv.tornito(c, [(0.0, zc + PUNTA - 0.05), (0.60, zc + PUNTA * 0.30), (CAPPELLO - 0.02, zc - 0.035)], centro, "ferro", FERRO * 0.35, 24)
+    z1 = zc + PUNTA
     pv.tornito(c, [(0.24, z1 - 0.06), (0.20, z1 + 0.052), (0.085, z1 + 0.114), (0.07, z1 + 0.210), (0.11, z1 + 0.236), (0.07, z1 + 0.263), (0.12, z1 + 0.298), (0.175, z1 + 0.376),
                    (0.185, z1 + 0.438), (0.15, z1 + 0.525), (0.07, z1 + 0.586), (0.03, z1 + 0.647), (0.0, z1 + 0.700)], centro, "ferro", BRONZO, 24)
 
@@ -755,7 +777,9 @@ def ombre(conti):
             gr.prisma(fuoco, [(*q, PIANO - 0.05) for q in giro], [(*q, PIANO + 0.96) for q in giro])
         giro = su_lato(k, np.array([-m, -m, m, m]), np.array([0.36, 0.04, 0.04, 0.36]), np.full(4, PIANO), GALLERIA)[:, :2]
         gr.prisma(fuoco, [(*q, PIANO + 2.63) for q in giro], [(*q, GRONDA - 0.12) for q in giro])
-    gr.prisma(sopra, otto(3.73, GRONDA - 0.05), otto(0.05, COLMO - 0.03))
+    zf = GRONDA - 0.02 + (COLMO - GRONDA + 0.02) * (1 - FORO / 3.75)
+    gr.prisma(sopra, otto(3.73, GRONDA - 0.05), otto(FORO, zf - 0.03))
+    gr.prisma(sopra, otto(CAPPELLO - 0.02, zf + ALZATO), otto(0.05, zf + ALZATO + PUNTA - 0.03))
     x0, x1, y0, y1, q = pianta.RIPIANO
     for a, b, d, e, z in ((x0, x1, y0, y1, q), (x0, x1 - 0.55, y0, 0.25, q + 0.95), (x1 - 0.25, x1, 0.5, y1, q + 0.95), (pianta.VARCO_RIPIANO, x1 - 0.2, y1 - 0.25, y1, q + 0.95)):
         a, b, d, e = a + 0.04, b - 0.04, d + 0.04, e - 0.04

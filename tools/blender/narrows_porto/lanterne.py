@@ -75,6 +75,37 @@ def catena(c, x, y, z0, z1):
         anello(c, np.zeros(3), 0.024, 0.005, posa, colore=FERRO, n=10, k=4, schiaccia=1.55)
 
 
+def a_braccio(c, x, y, z, gira=0.0, murato=0.0):
+    """Una lanterna al muro, su un braccio di ferro a quota `z`. Con `gira` 0 il muro guarda verso -y; `murato`: di quanto i due
+    arpioni entrano nel muro, dove la pietra non è piana. Dà il punto della fiamma."""
+    co, se = math.cos(gira), math.sin(gira)
+
+    def qui(p):  # dal muro in piano, con la piastra nell'origine, al suo posto
+        p = np.asarray(p, float)
+        return np.stack([x + p[:, 0] * co - p[:, 1] * se, y + p[:, 0] * se + p[:, 1] * co, p[:, 2]], 1)
+
+    punta = -SBRACCIO
+    blocco(c, "ferro", (0.07, 0.03, 0.42), lambda p: qui(p + (-0.035, -0.012, z - 0.34)), 0.006, 0.3, 0, 0.002, FERRO)
+    if murato:  # una zocca di quercia murata: la roccia non è piana, e la piastra sola resterebbe staccata in alto o in basso
+        blocco(c, "legno", (0.15, 0.11, 0.54), lambda p: qui(p + (-0.075, 0.016, z - 0.40)), 0.010, 0.12, 0.002, 0.004, np.array([0.42, 0.33, 0.25]), fibra=2)
+    for h in (-0.29, 0.03):  # i due chiodi che la tengono al muro
+        blocco(c, "ferro", (0.026, 0.014, 0.026), lambda p, h=h: qui(p + (-0.013, -0.024, z + h)), 0.006, 0.2, 0, 0, FERRO * 1.2)
+        if murato:
+            blocco(c, "ferro", (0.034, murato, 0.034), lambda p, h=h: qui(p + (-0.017, 0.010, z + h - 0.004)), 0.004, 0.2, 0, 0, FERRO * 0.9)
+    filo(c, qui([(0, 0, z), (0, punta, z), (0, punta - 0.035, z + 0.012), (0, punta - 0.05, z + 0.045), (0, punta - 0.028, z + 0.06)]), 0.011, "ferro", FERRO, 6)
+    t = np.linspace(0, 1, 8)  # la saetta curva che regge il braccio
+    filo(c, qui(np.stack([np.zeros(8), -0.01 - (SBRACCIO * 0.72) * np.sin(t * math.pi / 2), z - 0.30 * np.cos(t * math.pi / 2)], 1)), 0.009, "ferro", FERRO, 6)
+    return lanterna(c, *qui([(0, punta + 0.03, 0)])[0, :2], z - 0.02, gira)
+
+
+def al_muro_accesa(c, x, y, fiamma, gira):
+    """Come `a_braccio`, murata nella roccia e sempre accesa, con la fiamma a quota `fiamma`."""
+    prima = len(c.parti["corno"])
+    a_braccio(c, x, y, fiamma + 0.38, gira, 0.20)
+    c.parti["corno_acceso"] += c.parti["corno"][prima:]
+    c.parti["corno"] = c.parti["corno"][:prima]
+
+
 def lanterne(c):
     fiamme = []
     for nome, x, y, z, sopra in APPESE:
@@ -83,15 +114,7 @@ def lanterne(c):
         blocco(c, "ferro", (0.09, 0.09, 0.012), (x - 0.045, y - 0.045, sopra - 0.012), 0.003, 0.2, 0, 0, FERRO)
         filo(c, np.array([(x, y, sopra), (x, y, sopra - 0.03), (x + 0.02, y, sopra - 0.055), (x, y, sopra - 0.075)]), 0.007, "ferro", FERRO, 5)
     for nome, x, y, z in AL_MURO:
-        punta = y - SBRACCIO
-        blocco(c, "ferro", (0.07, 0.03, 0.42), (x - 0.035, y - 0.012, z - 0.34), 0.006, 0.3, 0, 0.002, FERRO)
-        for h in (-0.29, 0.03):  # i due chiodi che la tengono al muro
-            blocco(c, "ferro", (0.026, 0.014, 0.026), (x - 0.013, y - 0.024, z + h), 0.006, 0.2, 0, 0, FERRO * 1.2)
-        trave_ferro = np.array([(x, y, z), (x, punta, z), (x, punta - 0.035, z + 0.012), (x, punta - 0.05, z + 0.045), (x, punta - 0.028, z + 0.06)])
-        filo(c, trave_ferro, 0.011, "ferro", FERRO, 6)
-        t = np.linspace(0, 1, 8)  # la saetta curva che regge il braccio
-        filo(c, np.stack([np.full(8, x), y - 0.01 - (SBRACCIO * 0.72) * np.sin(t * math.pi / 2), z - 0.30 * np.cos(t * math.pi / 2)], 1), 0.009, "ferro", FERRO, 6)
-        fiamme.append((nome, *lanterna(c, x, punta + 0.03, z - 0.02)))
+        fiamme.append((nome, *a_braccio(c, x, y, z)))
     return fiamme
 
 

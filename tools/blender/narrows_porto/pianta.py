@@ -259,7 +259,7 @@ INTERNI = {
         ("casa tavolo", 18.55, 20.35, 26.1, 26.82, 0.8), ("casa sgabello", 18.65, 18.95, 26.87, 27.17, 0.43),
         ("casa sgabello", 19.3, 19.6, 27.0, 27.3, 0.43), ("casa sgabello", 19.93, 20.23, 26.85, 27.15, 0.43),
         ("casa sgabello", 18.62, 18.92, 32.4, 32.7, 0.38), ("casa pietra dell'acqua", 20.12, 20.65, 28.83, 29.89, 1.0),
-        ("casa culla", 18.1, 18.6, 30.3, 31.2, 1.2), ("casa cesta", 14.22, 14.66, 26.8, 27.24, 0.3)]),
+        ("casa cesta", 14.22, 14.66, 26.8, 27.24, 0.3)]),
     "Locanda": (None, [  # la sala sale fino al tetto
         ("locanda pedana del camino", 23.1, 24.5, 57.83, 61.17, 0.32), ("locanda spalla del camino", 23.45, 24.5, 57.95, 58.39, 5.0),
         ("locanda spalla del camino", 23.45, 24.5, 60.61, 61.05, 5.0), ("locanda fuoco", 23.6, 24.5, 58.39, 60.61, 0.9),
