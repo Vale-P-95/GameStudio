@@ -10,7 +10,7 @@
 > - **Nel gioco dal 29/12:** scavalco, arrampicata e risalita sul bordo, [sul Wren di oggi](../tecniche/animazioni.md#mosse-nuove-nel-gioco-di-oggi). Il Wren definitivo non è ancora montato.
 > - **Spada (30/12):** il Wren definitivo la estrae e la rinfodera nel gioco, [scheda](../tecniche/animazioni.md#estrazione-e-rinfodero-della-spada); aspetta il parere di Valerio.
 > - **Presa di oggetti e manovella (30/12, PR 964):** il Wren definitivo raccoglie da terra e da un tavolo e gira la gru del porto, [schede](../tecniche/animazioni.md#presa-di-oggetti-e-raccolta); aspetta il parere di Valerio. I gesti da fermo sono già accesi.
-> - **Mosse nuove (1/1/2027):** salti da fermo e con presa, atterraggi per altezza, camminata accovacciata e corsa laterale. Prime pose respinte da Valerio: si rifanno dai video veri, [scheda](../tecniche/animazioni.md#salti-nuovi-atterraggi-passo-furtivo-e-corsa-laterale). Si animano dopo i ritocchi al modello.
+> - **Mosse nuove (1/1/2027):** salti da fermo e con presa, atterraggi per altezza, camminata accovacciata e corsa laterale. Prime pose respinte da Valerio. Anche la lista di video veri da archivi pubblici è rifiutata; [piano Higgsfield](https://claude.ai/artifact/BDkUctJnEsLVccVRRiVAob) approvato per la sola prova del passo furtivo (D-108): attore 2 scelto, pose chiave pronte, video da approvare ([ricerca](../ricerche/salti-e-passi/README.md)), [scheda](../tecniche/animazioni.md#salti-nuovi-atterraggi-passo-furtivo-e-corsa-laterale). Si animano dopo i ritocchi al modello.
 > - **Prossimo passo:** montare il Wren definitivo; appiglio più faticoso; spostamento di lato e appeso a una mano; scala a pioli (torre e vedetta hanno gradini di pietra, D-089). Ogni animazione parte da video veri dello stesso movimento (D-094).
 > - **Da fare nel gioco:** montare il modello con tutte le mosse; capriola con le gambe raccolte; spinta propria per il salto lungo (3,2 m/s invece di 5).
 
@@ -36,6 +36,18 @@ Stato al 29/12/2026. Le PR in corso cambiano in fretta: prima di riprendere cont
   - **Camminata** da movimento catturato, con giacca, borsa e capelli che seguono ([come](../TECNICHE.md#camminata-dal-movimento-catturato)); [provata su scale e rampe](../../prototypes/wren-passo/README.md). In attesa del parere di Valerio.
   - **Le sei animazioni** (camminata, corsa a 6 m/s, salto, capriola, colpo leggero, colpo pesante) vengono da movimento catturato ([come](../tecniche/animazioni.md#salti-capriole-e-colpi-da-movimento-catturato)). Dopo il parere di Valerio (28/12) corsa e atterraggio sono corretti e i due colpi sono scelti: montante a una mano e spazzata larga. Sono la base, quelli personalizzati verranno dopo. Non nel gioco.
   - Modello e texture definitivi nei file del progetto, `wren/corpo/definitivo/`.
+
+## Mosse in pausa sul Wren realistico (1/1/2027)
+
+Il Wren realistico non ha ancora queste mosse. Le loro prove girano sul corpo di prima (`tests/helpers/old_wren.gd`): il verde **non** vuol dire che ci siano nel gioco. Quando una torna, la sua prova va riportata sul Wren realistico.
+
+- Parata, contrattacco, colpo di pagina e passo laterale (`test_defense.gd`).
+- Colpo caricato, attacco in corsa, in aria, dalla schivata e terzo colpo rotante (`test_pole_moveset.gd`).
+- Seconda arma e asta (`test_equipment_on_wren.gd`, `test_movement_feel.gd`), arco (`test_shortbow.gd`), abilità attive (`test_active_skills.gd`).
+- Frenata e scivolata (`test_movement_feel.gd`, `test_traversal.gd`).
+- Fluidità delle pose (`test_animation_smoothness.gd`): sul Wren realistico non c'è ancora una prova.
+
+La capriola vera fa 2,8 m in 1 s; allungarla oltre 3,3 m resta fra i lavori sulle animazioni.
 
 ## Decisioni e perché
 - 28/12: Wren passa da 1,70 a 1,80 m, prima delle animazioni e insieme alle stanze.

@@ -84,6 +84,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** la seconda parte si regola con `thin_share` e `thin_over` (0 la spegne).
 - **Misurato:** ciuffi saltati: 0,05% di punti diversi nell'immagine, millisecondi non misurati (PR 560). Fili coricati: nessuna misura annotata.
 - **Limiti:** il guadagno in millisecondi non è noto.
+- **Verdetto:** **Non ancora giudicabile:** immagine quasi uguale (0,05% di punti diversi), millisecondi mai misurati.
 
 ### Cortecce con rilievo inciso nel tronco
 - **Che cosa fa:** Incide le scanalature della corteccia nella forma del tronco, non solo nel disegno.
@@ -239,7 +240,8 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** `render_mode cull_disabled, depth_draw_opaque, alpha_to_coverage;`
 - **Misurato:** cloud (Compatibility, 960 × 540, soli pini, bordi 2x): cambia lo 0,08% dei punti oltre 8 livelli su 255, punti isolati sui bordi (controllo: 0); sfarfallio con la camera in movimento uguale (19,39 contro 19,40 e 13,84 contro 13,84 su 255).
 - **Misurato sul PC (29/12, GTX 1660 Super, QHD, 18 viste):** 0,84 ms in media e fino a 5,57 in meno; cambiano punti isolati in 4 viste ([dati](../ricerche/alleggerimento/dati/giro-2026-12-29-pomeriggio.md)).
-- **Limiti:** nella frangia di due aghi sovrapposti vince l'ultimo disegnato e non il più vicino. Non provato con Forward+ né sul PC.
+- **Limiti:** nella frangia di due aghi sovrapposti vince l'ultimo disegnato e non il più vicino. La prova delle immagini e dello sfarfallio non è stata fatta con Forward+.
+- **Verdetto:** **Buona:** PC, QHD, 0,84 ms in meno in media e fino a 5,57, con punti isolati diversi in 4 viste su 18. Full HD non misurato.
 
 ### Foglie ritagliate sulla forma
 - **Che cosa fa:** Le carte che portano le foglie delle piante basse seguono la forma della foglia, così la scheda disegna meno punti trasparenti.
@@ -253,3 +255,4 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Misurato:** a vento fermo sulla rupe A cambiano 21.735 punti su 3,7 milioni (0,6%), sparsi; il colore medio resta uguale.
 - **Limiti:** l'immagine non è identica punto per punto.
 - **Provato e scartato:** lo stesso sugli aghi dei pini: 0,06 ms in QHD e 0,02 in Full HD, troppo poco.
+- **Verdetto:** **Buona:** sulla rupe A di giorno 1,00 ms in meno in QHD e 0,47 in Full HD (media 0,26 e 0,05); cambia lo 0,6% dei punti, non si vede a occhio.

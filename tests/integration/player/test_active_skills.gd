@@ -9,6 +9,9 @@ var _player: Player
 
 
 func before_test() -> void:
+	# PAUSED MOVE: the realistic Wren does not have the active skills yet. Bring these tests to her
+	# when it is back.
+	OldWren.use()
 	var world: Node3D = auto_free(Node3D.new())
 	var body := StaticBody3D.new()
 	var shape := CollisionShape3D.new()
@@ -31,6 +34,7 @@ func before_test() -> void:
 
 
 func after_test() -> void:
+	OldWren.restore()
 	GameSession.skills.load_state({})
 
 

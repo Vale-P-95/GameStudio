@@ -280,7 +280,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Altre prove di alleggerimento | adattata | scartate | nessun guadagno, o immagine cambiata | [scheda](#altre-prove-di-alleggerimento) |
 | Corteccia da immagine generata o da scansione pura | adattata | scartata | luce dipinta, niente altezza vera, giunte e bande visibili | [prove](ricerche/cortecce/README.md) |
 | Filo chiaro dipinto sugli spigoli | adattata | messa da parte | si vede poco: la libreria dipinge già cavità e creste | [prova](ricerche/video-youtube/README.md#la-prova-fatta-filo-chiaro-sugli-spigoli) |
-**In questa pagina:** [come si aggiorna](#quando-si-aggiorna) · [modello di scheda](#modello-di-scheda) · [indice](#indice) · [scartate](#scartate) · [trovate, da provare](#trovate-non-ancora-provate)
+**In questa pagina:** [come si aggiorna](#quando-si-aggiorna) · [modello di scheda](#modello-di-scheda) · [indice](#indice) · [verdetti sull'alleggerimento](#verdetti-sullalleggerimento) · [scartate](#scartate) · [trovate, da provare](#trovate-non-ancora-provate)
 
 ## Quando si aggiorna
 
@@ -309,6 +309,8 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 
 **Fonte.** *Trovata*: di altri, usata com'è. *Adattata*: idea nota, riscritta per il nostro gioco. *Inventata* o *nostra*: costruita da noi; non abbiamo verificato che nessun altro l'abbia già fatta. Le schede senza PR annotata sono state ricavate dal codice.
 
+**Tecniche di alleggerimento** (richiesta di Valerio, 31/12/2026). La scheda dice sempre quattro cose: **Problema** (perché serve), **Come funziona** o **Che cosa fa** (che cosa fa in pratica), **Misurato** (la prova e il risultato; se manca, che cosa manca) e **Verdetto**: buona o no, con il confronto prima e dopo in numeri, in fps quando i dati lo permettono (1000 diviso i millisecondi registrati), in QHD e Full HD. Il verdetto non si basa su stime. La tabella dei [verdetti](#verdetti-sullalleggerimento) si genera da quel campo.
+
 **Le misure.** "PC" è il computer di Valerio (GTX 1660 Super). "Cloud" è il disegno fatto dal processore, senza scheda grafica: vale per confrontare le immagini e contare i triangoli, **non** per i millisecondi. Le regole di misura sono in [tech/misure-prestazioni.md](tech/misure-prestazioni.md).
 
 ## Indice
@@ -332,7 +334,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
 | [Edifici e oggetti](#edifici-e-oggetti) | 23 | 5 | 18 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
-| [Suono e musica](#suono-e-musica) | 9 | 3 | 2 |
+| [Suono e musica](#suono-e-musica) | 10 | 3 | 3 |
 | [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 23 |  | 1 |
 
 ### Pioggia e bagnato
@@ -732,6 +734,7 @@ Schede complete: [tecniche/suono.md](tecniche/suono.md)
 | <a id="suono-dambiente-misurato-contro-musica-e-sottofondo"></a>[Suono d'ambiente misurato contro musica e sottofondo](tecniche/suono.md#suono-dambiente-misurato-contro-musica-e-sottofondo) | strumento in uso | Dice di quanto un suono della scena sta sopra o sotto il sottofondo. |
 | <a id="suoni-del-porto-che-respirano-e-dipendono-dal-posto"></a>[Suoni del porto che respirano e dipendono dal posto](tecniche/suono.md#suoni-del-porto-che-respirano-e-dipendono-dal-posto) | nel porto di prova | nel porto si sente solo ciò che c'è vicino a Wren, e mare e vento salgono e quasi si spengono invece di restare sempre uguali. |
 | <a id="passi-letti-dal-nome-del-pezzo"></a>[Passi letti dal nome del pezzo](tecniche/suono.md#passi-letti-dal-nome-del-pezzo) | nel porto di prova | i passi di Wren suonano sabbia, pietra, legno, erba, ghiaia o aghi secondo il pezzo del porto che ha sotto. |
+| <a id="suono-agganciato-allonda-disegnata"></a>[Suono agganciato all'onda disegnata](tecniche/suono.md#suono-agganciato-allonda-disegnata) | nel porto di prova | contro scogli e banchine si sente ogni onda che si rompe, e sulla spiaggia la risalita sulla sabbia, quando la cresta arriva. |
 
 ### Strumenti di misura e controllo
 
@@ -762,6 +765,58 @@ Schede complete: [tecniche/strumenti.md](tecniche/strumenti.md)
 | <a id="collaudatore-nel-cloud-con-opengl"></a>[Collaudatore nel cloud con OpenGL](tecniche/strumenti.md#collaudatore-nel-cloud-con-opengl) | strumento in uso | Fa girare il controllo automatico delle terre nel cloud usando meno memoria. |
 | <a id="oggetti-sospesi-cercati-nella-scena"></a>[Oggetti sospesi cercati nella scena](tecniche/strumenti.md#oggetti-sospesi-cercati-nella-scena) | scartata | Cercava nella terra intera gli oggetti che non toccano nulla. |
 | <a id="mappa-dipinta-sulla-pianta-vera"></a>[Mappa dipinta sulla pianta vera](tecniche/strumenti.md#mappa-dipinta-sulla-pianta-vera) | nel porto di prova | Trasforma la geometria del gioco in una mappa dipinta e controlla che ogni luogo cada nel punto giusto. |
+
+## Verdetti sull'alleggerimento
+
+Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nella scheda.
+
+| Tecnica | Stato | Verdetto |
+|---|---|---|
+| [Acqua senza copia dello schermo](tecniche/acqua.md#acqua-senza-copia-dello-schermo) | in gioco | Non ancora giudicabile |
+| [Velo bagnato solo dove serve](tecniche/acqua.md#velo-bagnato-solo-dove-serve) | nel porto di prova | Buona, guadagno trascurabile |
+| [Schiuma e bagnato senza calcoli che si buttano](tecniche/acqua.md#schiuma-e-bagnato-senza-calcoli-che-si-buttano) | nel porto di prova | Buona, guadagno trascurabile |
+| [Ombra del sole con metà letture](tecniche/luce.md#ombra-del-sole-con-metà-letture) | in gioco | Buona, adottata |
+| [Massi e radici con ombra leggera](tecniche/luce.md#massi-e-radici-con-ombra-leggera) | in gioco | Non buona per la fluidità |
+| [Ombra di un edificio affidata a forme piene](tecniche/luce.md#ombra-di-un-edificio-affidata-a-forme-piene) | nel porto di prova | Buona |
+| [Sagome d'ombra con meno triangoli](tecniche/luce.md#sagome-dombra-con-meno-triangoli) | scartata | Non buona |
+| [Forma semplice per l'ombra della stanza](tecniche/luce.md#forma-semplice-per-lombra-della-stanza) | nel porto di prova | Buona |
+| [Ombre del sole un gradino meno morbide di giorno](tecniche/luce.md#ombre-del-sole-un-gradino-meno-morbide-di-giorno) | nel porto di prova | Buona con riserva |
+| [Sabbia senza i conti che non si vedono](tecniche/superfici.md#sabbia-senza-i-conti-che-non-si-vedono) | nel porto di prova | Buona |
+| [Erba: meno lavoro per ciò che non si vede](tecniche/piante.md#erba-meno-lavoro-per-ciò-che-non-si-vede) | in gioco | Non ancora giudicabile |
+| [Pini sfumati senza colorare il nascosto](tecniche/piante.md#pini-sfumati-senza-colorare-il-nascosto) | nel porto di prova | Buona |
+| [Foglie ritagliate sulla forma](tecniche/piante.md#foglie-ritagliate-sulla-forma) | nel porto di prova | Buona |
+| [Versioni per la distanza con le espressioni](tecniche/wren.md#versioni-per-la-distanza-con-le-espressioni) | in prova | Buona con riserva |
+| [Ombra leggera per le lanterne](tecniche/wren.md#ombra-leggera-per-le-lanterne) | in prova | Non ancora giudicabile |
+| [Dissolvenza in lontananza](tecniche/fluidita.md#dissolvenza-in-lontananza) | in gioco | Buona |
+| [Stesso punto di misura per i livelli di dettaglio](tecniche/fluidita.md#stesso-punto-di-misura-per-i-livelli-di-dettaglio) | in gioco | Buona come correzione di un difetto |
+| [Cambio in dissolvenza fra modello vicino e lontano](tecniche/fluidita.md#cambio-in-dissolvenza-fra-modello-vicino-e-lontano) | in gioco | Buona per l'immagine, quasi neutra per i tempi |
+| [Scambio di terra con le raccolte svuotate](tecniche/fluidita.md#scambio-di-terra-con-le-raccolte-svuotate) | in gioco | Buona per i file in memoria, da confermare sul PC |
+| [Vernici di una terra preparate in caricamento](tecniche/fluidita.md#vernici-di-una-terra-preparate-in-caricamento) | in gioco | Buona per le vernici preparate in gioco |
+| [Effetti preparati in caricamento](tecniche/fluidita.md#effetti-preparati-in-caricamento) | in gioco | Non ancora giudicabile |
+| [Terreno: un passaggio dove il suolo è uniforme](tecniche/fluidita.md#terreno-un-passaggio-dove-il-suolo-è-uniforme) | in gioco | Buona, guadagno piccolo |
+| [Terreno: solo gli strati che si vedono](tecniche/fluidita.md#terreno-solo-gli-strati-che-si-vedono) | in gioco | Buona |
+| [Memoria del suolo](tecniche/fluidita.md#memoria-del-suolo) | in gioco | Buona con riserva, solo dall'alto |
+| [Compressione BC7 delle texture dei modelli](tecniche/fluidita.md#compressione-bc7-delle-texture-dei-modelli) | in gioco | Buona per la memoria |
+| [Modello leggero ricavato da quello ricco](tecniche/fluidita.md#modello-leggero-ricavato-da-quello-ricco) | in gioco | Buona per l'immagine, costa in triangoli e memoria |
+| [Facce che nessuno vede](tecniche/fluidita.md#facce-che-nessuno-vede) | in gioco | Buona per l'immagine, guadagno trascurabile |
+| [Atlante dei riflessi a 8 posti](tecniche/fluidita.md#atlante-dei-riflessi-a-8-posti) | nel porto di prova | Buona per la memoria, manca il numero finale |
+| [Texture caricate solo quando servono](tecniche/fluidita.md#texture-caricate-solo-quando-servono) | in prova | Promettente, non ancora adottabile |
+| [Regista del fotogramma](tecniche/fluidita.md#regista-del-fotogramma) | in prova | Non adottata per ora |
+| [Lontananza in cartolina](tecniche/fluidita.md#lontananza-in-cartolina) | in prova | Non buona allo stato attuale |
+| [Grafica automatica](tecniche/fluidita.md#grafica-automatica) | spenta | Non ancora giudicabile |
+| [Bordi pieni, colori su un quarto dei punti](tecniche/fluidita.md#bordi-pieni-colori-su-un-quarto-dei-punti) | spenta | Veloce ma peggiora l'immagine, resta spenta |
+| [Scelta pianta per pianta sulla scheda grafica ("setaccio")](tecniche/fluidita.md#scelta-pianta-per-pianta-sulla-scheda-grafica-setaccio) | spenta | Non ancora giudicabile |
+| [Precisione di calcolo adattiva (VRS)](tecniche/fluidita.md#precisione-di-calcolo-adattiva-vrs) | scartata | Non buona |
+| [Altre prove di alleggerimento](tecniche/fluidita.md#altre-prove-di-alleggerimento) | scartata | Non buone |
+| [Passare a Godot 4.8 per il caricamento delle texture](tecniche/fluidita.md#passare-a-godot-48-per-il-caricamento-delle-texture) | scartata | Non buona per ora |
+| [Ombre leggere delle stanze](tecniche/fluidita.md#ombre-leggere-delle-stanze) | nel porto di prova | Buona sui triangoli, da confermare in fps |
+| [Muri che nascondono nel porto](tecniche/fluidita.md#muri-che-nascondono-nel-porto) | nel porto di prova | Buona |
+| [Ombre leggere delle piante basse](tecniche/fluidita.md#ombre-leggere-delle-piante-basse) | nel porto di prova | Buona, guadagno piccolo, immagine da guardare |
+| [FSR 2 al 67% e scheda Prestazioni](tecniche/fluidita.md#fsr-2-al-67-e-scheda-prestazioni) | in gioco | Buona, adottata |
+| [Limite a 30 fotogrammi al secondo](tecniche/fluidita.md#limite-a-30-fotogrammi-al-secondo) | in gioco | Buona per chi vuole un ritmo costante |
+| [Piante piccole fuori dall'ombra del cielo aperto](tecniche/fluidita.md#piante-piccole-fuori-dallombra-del-cielo-aperto) | nel porto di prova | Buona, guadagno piccolo |
+| [Ardesie e ceste semplificate da lontano](tecniche/edifici.md#ardesie-e-ceste-semplificate-da-lontano) | nel porto di prova | Buona contro il tremolio; effetto sulla fluidità non misurato |
+| [Un solo lettore audio per tutte le tende](tecniche/suono.md#un-solo-lettore-audio-per-tutte-le-tende) | in gioco | Non ancora giudicabile |
 
 ## Scartate
 
