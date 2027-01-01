@@ -19,6 +19,7 @@ import bmesh
 import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
+from scipy.ndimage import gaussian_filter
 from scipy.spatial import ConvexHull
 from shapely import contains_xy, distance, points
 from shapely.geometry import LineString, MultiPoint, Polygon
@@ -417,6 +418,54 @@ def acqua():
         orti.maglia(f"pozza_{i}", v, [tuple(range(40))] + [(j, 40 + j, 40 + (j + 1) % 40, (j + 1) % 40) for j in range(40)], "pozza", None, np.array(v)[:, :2])
 
 
+def quanta_sabbia(x, y):
+    """Dove il mare la lascia: conche riparate, fondo delle pozze, fianco della nave verso il porto, pali del pontiletto. 0 dove batte l'onda."""
+    sp, q = points(x, y), np.c_[x, y]
+    macchia = frattale(q, 0.23, 91, 3) + 0.25 * rumore(q, 1.3, 92)
+    d = dal_bordo(x, y)
+    asse = NAVE.centroid
+    lungo = np.array([math.sin(math.radians(9.8)), -math.cos(math.radians(9.8))])  # dalla poppa alla prua
+    levante = sfuma((x - asse.x) * -lungo[1] + (y - asse.y) * lungo[0], -2.0, 3.0)  # il porto sta a levante: di la' l'onda non arriva
+    riparo = sfuma(d, 1.2, 3.0) * (0.25 + 0.75 * levante)
+    conche = sfuma(macchia, -0.02, 0.30) * riparo
+    fianco = (1 - sfuma(distance(NAVE, sp), 0.5, 2.6)) * levante * sfuma(macchia, -0.45, 0.0)
+    x0, _, y0, y1 = PONTILETTO
+    pali = (1 - sfuma(np.hypot(np.maximum(np.maximum(x0 - 0.9 - x, x + 23.4), 0), np.maximum(np.maximum(y0 - 0.9 - y, y - y1 - 0.9), 0)) + 0.9 * macchia, 0.0, 0.9))
+    m = np.maximum.reduce([conche, fianco, pali])
+    m = m * sfuma(distance(LUOGHI, sp), 0.8, 1.8)  # dove Wren compare resta la roccia spianata
+    for i in range(len(POZZE)):
+        m = np.maximum(m * sfuma(-in_pozza(x, y, i), -0.1, 0.25), sfuma(in_pozza(x, y, i), 0.12, 0.4))
+    return m, macchia
+
+
+def sabbia(passo=0.07, rado=3):
+    """Un velo liscio che riempie i bassi: la roccia ne esce da sola, e il bordo e' dove le due superfici si incrociano."""
+    X, Y = np.meshgrid(np.arange(-58, -22.5, passo), np.arange(-14, 41.2, passo), indexing="ij")
+    x, y = X.ravel(), Y.ravel()
+    roccia = suolo(x, y)[0].reshape(X.shape)
+    m, macchia = (k.reshape(X.shape) for k in quanta_sabbia(x, y))
+    liscia = gaussian_filter(np.maximum(roccia, -2.4), 0.55 / passo)
+    velo = liscia - 0.085 + 0.10 * m + 0.012 * macchia
+    pozza = np.maximum.reduce([sfuma(in_pozza(x, y, i), 0.05, 0.3) for i in range(len(POZZE))]).reshape(X.shape)
+    velo = velo * (1 - pozza) + (gaussian_filter(roccia, 0.16 / passo) - 0.015 + 0.06 * m + 0.05 * macchia) * pozza  # nelle pozze segue il fondo
+    X, Y, velo, roccia, m, macchia = (k[::rado, ::rado] for k in (X, Y, velo, roccia, m, macchia))
+    pozza = pozza[::rado, ::rado]
+    n, k = X.shape
+    i, j = (t.ravel() for t in np.meshgrid(np.arange(n - 1), np.arange(k - 1), indexing="ij"))
+    f = np.stack([i * k + j, (i + 1) * k + j, (i + 1) * k + j + 1, i * k + j + 1], 1)
+    sopra = (velo - roccia).ravel()
+    f = f[(sopra[f].max(1) > -0.03) & (m.ravel()[f].max(1) > 0.12) & (velo.ravel()[f].max(1) > -2.3)]
+    usati, f = np.unique(f, return_inverse=True)
+    v = np.c_[X.ravel(), Y.ravel(), velo.ravel()][usati]
+    spessa, chiazza = sopra[usati], macchia.ravel()[usati]
+    umida = np.maximum(0.42 * pozza.ravel()[usati], np.clip(0.20 + 0.9 * sfuma(0.40 - v[:, 2], 0.0, 0.25) + 0.25 * sfuma(0.03 - spessa, 0, 0.03), 0, 0.95))
+    ghiaia = np.clip(0.55 * sfuma(0.035 - spessa, 0, 0.04) + 0.35 * sfuma(chiazza, 0.2, 0.5), 0, 0.8)
+    me = bpy.data.meshes.new("sabbia")
+    me.from_pydata(v.tolist(), [], f.reshape(-1, 4).tolist())
+    vesti(me, np.c_[0.30 * (1 - umida), umida, ghiaia])
+    posa_a_tratti(me, "spiaggia_secca", 16.0, "spiaggia", 180.0)
+
+
 def sassi():
     """Ciottoli e massi tondi dove l'onda li lascia: in fondo alle pozze, contro le testate, al piede degli scogli. Fuori dai passi."""
     tondi = {}
@@ -477,6 +526,7 @@ def main(modelli):
         (scoglio if nome == "scoglio" else scalino)(i, v)
     alghe()
     acqua()
+    sabbia()
     sassi()
     for m in list(bpy.data.meshes):
         if not m.users:

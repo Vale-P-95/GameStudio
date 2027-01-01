@@ -375,11 +375,12 @@ func test_the_reef_is_walked_on_the_rock_one_sees() -> void:
 			before_it = height
 
 
-## True if what the ray met is the rock or the landing, and not the wreck lying on them.
+## True if what the ray met is the rock, its sand or the landing, and not the wreck lying on them.
 func _is_reef(hit: Dictionary) -> bool:
 	var body: CollisionObject3D = hit["collider"]
 	var owner_of_shape := body.shape_find_owner(hit["shape"])
-	return String(body.shape_owner_get_owner(owner_of_shape).name).begins_with("secca")
+	var title := String(body.shape_owner_get_owner(owner_of_shape).name)
+	return title.begins_with("secca") or title.begins_with("spiaggia_secca")
 
 
 ## The triangles of the meshes of `shore`, to ask them with rays.
