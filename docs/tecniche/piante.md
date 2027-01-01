@@ -30,7 +30,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Piante sempre a terra nel porto
 - **Che cosa fa:** Trova nel gioco ogni pianta staccata da terra o a sbalzo e la riporta sul terreno, spostandola il meno possibile.
-- **Stato:** in gioco dal 1/1/2027, dopo la segnalazione di Valerio del 31/12 (E-293).
+- **Stato:** in gioco dal 1/1/2027, dopo la segnalazione di Valerio del 31/12 (E-296).
 - **Dove sta:** `tools/godot/{planted_ground,harbour_plants}.gd`, `tools/blender/narrows_porto_verde/{orlo_a_terra,riappoggia}.py`, prova `tests/integration/levels/test_narrows_plants_grounded.gd`.
 - **Costo:** niente durante il gioco; la misura di 10.700 piante dura circa 40 s.
 - **Fonte:** inventata.

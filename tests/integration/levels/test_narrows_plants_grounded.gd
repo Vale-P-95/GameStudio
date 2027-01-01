@@ -1,5 +1,5 @@
 ## Every tree, bush and tuft of the harbour in zones stands on what is drawn under it: digging or
-## reshaping the ground after the sowing leaves them in the air (31/12/2026, E-293).
+## reshaping the ground after the sowing leaves them in the air (31/12/2026, E-296).
 ## If it fails: tools/blender/narrows_porto_verde/riappoggia.py puts them back.
 extends GdUnitTestSuite
 
