@@ -11,7 +11,13 @@ uniform float infittisce = 0.10;
 
 void vertex() {
 	vec3 mondo = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	vec3 spinta = wind_offset(NODE_POSITION_WORLD, mondo, COLOR.g, oscilla, TIME);
+#ifdef FERME
+	// Pendono come col vento fermo a un istante: senza TIME il motore le disegna una volta sola, e da qui lo scarto e' un punto.
+	const float ora = 0.0;
+#else
+	float ora = TIME;
+#endif
+	vec3 spinta = wind_offset(NODE_POSITION_WORLD, mondo, COLOR.g, oscilla, ora);
 	VERTEX += (inverse(MODEL_MATRIX) * vec4(spinta, 0.0)).xyz;
 }
 

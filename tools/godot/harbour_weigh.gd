@@ -44,8 +44,9 @@ const PLAIN_WITHOUT: Array[StringName] = [
 ]
 
 ## What can be taken back while it runs, to compare.
-const TECHNIQUES: Array[String] = ["erba", "stanze", "rocce"]
+const TECHNIQUES: Array[String] = ["erba", "aghi", "vento", "stanze", "rocce"]
 const ROCK_MESHES: Array[String] = ["rupe_fondo", "cava", "roccia_lame", "roccia_secca"]
+const FRAMES := 6
 ## A rock with this lod_bias never steps down to a lighter level.
 const WHOLE_ROCK := 1000.0
 ## Seconds of the world before it stops for the pictures: the eye gets used to the light.
@@ -100,6 +101,10 @@ func _ready() -> void:
 	viewport.msaa_3d = Viewport.MSAA_DISABLED
 	viewport.scaling_3d_scale = 1.0
 	viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+	if args.has("foto"):
+		# As a new game draws it; the needles of the pines are cut in another way without.
+		viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2
+		viewport.scaling_3d_scale = 0.67
 	viewport.mesh_lod_threshold *= size.x / GAME_WIDTH
 	for light: String in lights:
 		_level.show_light(light)
@@ -140,8 +145,11 @@ func _lighten(on: Array) -> void:
 	for one in _level.find_children("*", "", true, false):
 		if one is ShorePlants:
 			one.middle_lightened = on.has("erba")
+			one.sharp_needles = on.has("aghi")
 		elif one is LitRoom:
 			one.lightened = on.has("stanze")
+	for leaves in ShorePlants.still_leaves():
+		leaves.set(&"shader", ShorePlants.STILL_LEAVES if on.has("vento") else ShorePlants.LEAVES)
 	for rock in _rocks:
 		rock.lod_bias = 1.0 if on.has("rocce") else WHOLE_ROCK
 
@@ -175,7 +183,8 @@ func _take(spot: Vector4, title: String, steps: int) -> void:
 
 func _shoot(title: String, on: Array) -> void:
 	_lighten(on)
-	for i in 2:
+	# FSR 2 builds the picture out of some frames.
+	for i in FRAMES:
 		await RenderingServer.frame_post_draw
 	print("FOTO|%s|%s" % [title, await _count()])
 	get_viewport().get_texture().get_image().save_png(_folder.path_join(title + ".png"))

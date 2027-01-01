@@ -19,6 +19,18 @@ const TWIGS := 0.35
 const LEAST_HEART := 0.2
 ## A middle level with fewer triangles than this is not worth a shadow of its own.
 const MIDDLE_ABOVE := 250
+const NEEDLES := &"needles"
+## Leaves as they are drawn near, those of the farthest level without the wind, and the needles of
+## the pines with their edges faded by the antialiasing.
+const LEAVES := preload("res://assets/art/environments/narrows_riva/foglie_porto.gdshader")
+const STILL_LEAVES := preload(
+	"res://assets/art/environments/narrows_riva/foglie_porto_ferme.gdshader"
+)
+const FADED_NEEDLES := preload("res://assets/art/environments/narrows_riva/chiome_porto.gdshader")
+
+## The material of the farthest leaves for each of the near ones, the same for all
+## the plantings.
+static var _still: Dictionary[Material, Material] = {}
 
 ## All the plants, one mesh for each shape and level: armeria_a_l0, armeria_a_l1 and so on.
 @export var library: PackedScene
@@ -50,6 +62,17 @@ var middle_lightened := true:
 		middle_lightened = value
 		_shade()
 
+## The needles of the pines are cut sharp while FSR 2 rebuilds the picture. Faded edges belong to
+## the antialiasing that FSR 2 takes the place of: with it they only cost, all of them drawn among
+## the transparent things, and come out more ragged. Off only to compare.
+var sharp_needles := true:
+	set(value):
+		sharp_needles = value
+		_edge_needles()
+
+## Materials of the needles worn here, and how each of them is cut sharp.
+var _needles: Dictionary[ShaderMaterial, Shader] = {}
+var _edged_for := -1
 var _meshes: Dictionary[String, Mesh] = {}
 var _triangles: Dictionary[String, int] = {}
 ## [drawn, its shadow] of the plants whose shadow is light only while `lightened`.
@@ -99,6 +122,27 @@ func _ready() -> void:
 	else:
 		thorns.free()
 	_shade()
+	set_process(not _needles.is_empty())
+
+
+func _process(_delta: float) -> void:
+	# The player may change how the picture is rebuilt at any time.
+	if get_viewport().scaling_3d_mode != _edged_for:
+		_edge_needles()
+
+
+func _edge_needles() -> void:
+	if not is_inside_tree():
+		return
+	_edged_for = get_viewport().scaling_3d_mode
+	var sharp := sharp_needles and _edged_for == Viewport.SCALING_3D_MODE_FSR2
+	for needles in _needles:
+		needles.shader = _needles[needles] if sharp else FADED_NEEDLES
+
+
+## The materials of leaves that stand still because they are far, needles aside.
+static func still_leaves() -> Array[Material]:
+	return _still.values().filter(func(worn: Material) -> bool: return not worn.has_meta(NEEDLES))
 
 
 ## True if nothing is planted at `at` any more.
@@ -189,14 +233,34 @@ func _read_library() -> void:
 		return
 	var built := library.instantiate()
 	for found: MeshInstance3D in built.find_children("*", "MeshInstance3D", true, false):
-		_dress(found.mesh)
+		_dress(found.mesh, String(found.name).ends_with("_l%d" % (LEVELS - 1)))
 		_meshes[String(found.name)] = found.mesh
 	built.free()
 
 
-func _dress(mesh: Mesh) -> void:
+func _dress(mesh: Mesh, far: bool) -> void:
 	for i in mesh.get_surface_count():
-		var worn := mesh.surface_get_material(i).resource_name
+		var worn := mesh.surface_get_material(i)
 		# A mesh already dressed has a material without a name of its own.
-		if not worn.is_empty():
-			mesh.surface_set_material(i, load(TideCorner.MATERIALS % worn) as Material)
+		if not worn.resource_name.is_empty():
+			worn = load(TideCorner.MATERIALS % worn.resource_name) as Material
+			if far:
+				worn = _still_of(worn)
+			mesh.surface_set_material(i, worn)
+		var leaves := worn as ShaderMaterial
+		if leaves != null and leaves.get_meta(NEEDLES, leaves.shader == FADED_NEEDLES):
+			leaves.set_meta(NEEDLES, true)
+			_needles[leaves] = STILL_LEAVES if far else LEAVES
+
+
+## What `worn` becomes where the wind is too small to be seen, or itself if it is not of leaves.
+static func _still_of(worn: Material) -> Material:
+	var leaves := worn as ShaderMaterial
+	if leaves == null or leaves.shader not in [LEAVES, FADED_NEEDLES]:
+		return worn
+	if not _still.has(worn):
+		var still := leaves.duplicate() as ShaderMaterial
+		if still.shader == LEAVES:
+			still.shader = STILL_LEAVES
+		_still[worn] = still
+	return _still[worn]

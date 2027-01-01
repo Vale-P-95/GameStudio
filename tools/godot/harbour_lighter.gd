@@ -13,13 +13,12 @@ const BEFORE := "nessun alleggerimento (com'era prima)"
 const GRASS := "ombre leggere dell'erba"
 const ROOMS := "stanze lontane leggere"
 const ROCKS := "rocce lontane leggere"
-## The trees: how much they cost, and how much of it is the soft edge of the needles of the pines.
+## The trees: how much they cost, pines and the others.
 const PINES := "tutti i pini"
 const TREES := "corbezzoli, lecci e Hawserwood"
-const SOFT := "bordi sfumati degli aghi"
+const SHARP := "aghi a bordo netto"
+const STILL := "vento spento sulle piante lontane"
 const PINE_NODES: Array[NodePath] = [^"HarbourShore/Pines", ^"PinetaAlberi"]
-const NEEDLES := "res://assets/art/environments/narrows_riva/foglie_alte.tres"
-const SHARP_SHADER := "res://assets/art/environments/narrows_riva/foglie_porto.gdshader"
 const VIEWS: Array[String] = ["promontorio", "pineta"]
 const LAPS := 3
 
@@ -41,24 +40,30 @@ func _find_voices() -> void:
 	var grass: Array = []
 	var rooms: Array = []
 	var rocks: Array = []
+	var needles: Array = []
+	var still: Array = []
 	for one in _level.find_children("*", "", true, false):
 		if one is ShorePlants:
 			grass.append([one, &"middle_lightened", false])
+			needles.append([one, &"sharp_needles", false])
 		elif one is LitRoom:
 			rooms.append([one, &"lightened", false])
 	for rock in Weigh.rocks_of(_level):
 		rocks.append([rock, &"lod_bias", Weigh.WHOLE_ROCK])
+	for leaves in ShorePlants.still_leaves():
+		still.append([leaves, &"shader", ShorePlants.LEAVES])
 	_say(GRASS, grass)
+	_say(SHARP, needles)
+	_say(STILL, still)
 	_say(ROOMS, rooms)
 	_say(ROCKS, rocks)
-	_say(BEFORE, grass + rooms + rocks)
+	_say(BEFORE, grass + needles + still + rooms + rocks)
 	_say("interni delle stanze", _rooms_hidden())
 	var pines: Array = []
 	for path in PINE_NODES:
 		pines.append([_level.get_node(path), &"visible", false])
 	_say(PINES, pines)
 	_say(TREES, [[_level.get_node(^"HarbourShore/TrialTrees"), &"visible", false]])
-	_say(SOFT, [[load(NEEDLES), &"shader", load(SHARP_SHADER)]])
 
 
 func _rooms_hidden() -> Array:
