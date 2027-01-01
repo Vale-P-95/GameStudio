@@ -1,8 +1,8 @@
 """Controlla che la luce cotta di una stanza sia attaccata alla maglia giusta.
 
-    python controlla_luce.py STANZA.glb STANZA_luce.exr
+    python controlla_luce.py STANZA.glb STANZA_luce.hdr
 
-Ogni punto della maglia legge un solo pixel dell'EXR (cuoci_luce.py). Se l'uno viene rifatto senza
+Ogni punto della maglia legge un solo pixel dell'HDR (cuoci_luce.py). Se l'uno viene rifatto senza
 l'altro la luce finisce a chiazze sui muri: qui si misura quanto cambia il cielo fra due punti vicini
 dello stesso muro, che con la luce giusta è quasi niente. Esce con errore se un materiale salta.
 """

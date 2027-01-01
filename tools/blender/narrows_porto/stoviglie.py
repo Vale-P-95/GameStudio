@@ -383,7 +383,7 @@ def main(stanza):
     print("ingombro", p.min(0).round(2), p.max(0).round(2), "triangoli", sum(len(q.vertices) - 2 for q in me.polygons))
     vicino = ((dove > s[:, ::2].min(0) - 0.5) & (dove < s[:, 1::2].max(0) + 0.5)).all(1)
     dove, versi, uv = dove[vicino], versi[vicino], uv[vicino]
-    chi = texel_simile(CARTELLA / f"{stanza}_luce.exr", dove, versi, uv, p, n)
+    chi = texel_simile(CARTELLA / f"{stanza}_luce.hdr", dove, versi, uv, p, n)
     me.uv_layers.new(name="Luce").data.foreach_set("uv", np.stack([uv[chi, 0], 1 - uv[chi, 1]], 1).astype("f4").ravel())
     me.uv_layers.active_index = 0
     dentro = lambda a, b: any(q[0] < a[0] and b[0] < q[1] and q[2] < -b[2] and -a[2] < q[3] and q[4] < a[1] and b[1] < q[5] for q in scatole)
