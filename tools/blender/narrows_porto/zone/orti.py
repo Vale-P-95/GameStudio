@@ -16,6 +16,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
+from scipy.spatial import ConvexHull
 
 QUI = Path(__file__).parent
 sys.path[:0] = [str(QUI.parent), str(QUI.parent.parent / "narrows_porto_verde")]
@@ -99,6 +100,30 @@ def lega(c, dove, asse, raggio, giri=4, corda=0.008):
         base, _ = assi_di((0, 0, 0), asse)
         a = np.linspace(0, 2 * math.pi * giri, 13 * giri)
         pv.filo(c, np.stack([(a / a[-1] - 0.5) * giri * corda * 2.1, np.cos(a) * raggio, np.sin(a) * raggio], 1) @ base + np.asarray(dove, float), corda, colore=CORDA * c.a_caso(0.7, 1.0), k=6)
+
+
+def stretta(c, centro, asse, tondi, giri=4, corda=0.007, passo=2.05, fitta=18, k=6):
+    """Una legatura tesa: la corda fa il giro piu' corto attorno ai legni che stringe. `tondi`: (punto, direzione, raggio) di ognuno."""
+    if LONTANO:
+        return
+    base, _ = assi_di((0, 0, 0), asse)  # righe: asse, e due versi nel piano del giro
+    n, centro, punti = base[0], np.asarray(centro, float), []
+    for dove, verso, raggio in tondi:
+        d = np.asarray(verso, float) / np.linalg.norm(verso)
+        a = np.linspace(0, 2 * math.pi, 48, endpoint=False)
+        u = np.cross(d, (0.31, 0.52, 0.79))
+        u /= np.linalg.norm(u)
+        q = np.asarray(dove, float) + (raggio + corda * 0.8) * (np.cos(a)[:, None] * u + np.sin(a)[:, None] * np.cross(d, u))
+        q = q - ((q - centro) @ n / (d @ n))[:, None] * d  # lungo il legno fino al piano del giro
+        punti.append((q - centro) @ base[1:].T)
+    punti = np.concatenate(punti)
+    giro = punti[ConvexHull(punti).vertices]
+    giro = np.r_[giro, giro[:1]]
+    lungo = np.r_[0, np.cumsum(np.linalg.norm(np.diff(giro, axis=0), axis=1))]
+    s = np.linspace(0, giri, fitta * giri + 1)
+    p = np.stack([np.interp(s % 1.0, lungo / lungo[-1], giro[:, k]) for k in (0, 1)], 1)
+    largo = (s / giri - 0.5) * giri * corda * passo
+    pv.filo(c, centro + largo[:, None] * n + p @ base[1:], corda, colore=CORDA * c.a_caso(0.7, 1.0), k=k)
 
 
 # ---------------------------------------------------------------- muretti a secco
@@ -422,40 +447,54 @@ def rastrelliera(c, k):
     (x, y), (altro, fila) = PALI[2 * k], PALI[2 * k + 1]
     assert fila == y and 3 < altro - x < 4, "i due montanti non sono della stessa rastrelliera"
     x0, x1, y = x + 0.06, x + 3.66, y + 0.06
+    pali, aste = [], []
     fatta_ieri = k == 3  # un traverso cambiato da poco: il legno e' ancora biondo
     for i, px in enumerate((x0, x1)):
-        storto = c.a_caso(-0.03, 0.03)
-        legno(c, (px, y, Q - 0.12), (px + storto, y + c.a_caso(-0.03, 0.03), Q + 1.93), 0.082, ARGENTO * (0.80 if (k + i) % 3 else 1.0), 0.010, 0.18)
+        storto, pende = c.a_caso(-0.03, 0.03), c.a_caso(-0.03, 0.03)
+        piede, testa = np.array((px, y, Q - 0.12)), np.array((px + storto, y + pende, Q + 1.93))
+        pali.append((piede, testa - piede))
+        legno(c, piede, testa, 0.082, ARGENTO * (0.80 if (k + i) % 3 else 1.0), 0.010, 0.18)
         n = 7
         for j in range(n):  # l'anello di sassi al piede
             a, s = j / n * 6.283 + c.a_caso(-0.2, 0.2), c.a_caso(0.16, 0.25)
             sasso(c, (px + math.cos(a) * 0.19, y + math.sin(a) * 0.19, Q - 0.05), (s * 1.15, s * 0.85, s * 0.80), a + 1.57, c.a_caso(-0.2, 0.2), campo(c.caso), 0.98, 0.42, 0.25)
-        for h in (0.925, 1.785):
-            for v in (1, -1):
-                lega(c, (px + storto * h / 1.9, y - 0.055, Q + h), (0.75 * v, 0.0, 0.66), 0.100, 3)
     for h, sotto in ((0.925, True), (1.785, False)):
-        legno(c, (x0 - 0.20, y - 0.10, Q + h + c.a_caso(-0.015, 0.015)), (x1 + 0.19, y - 0.10, Q + h + c.a_caso(-0.015, 0.015)), 0.043, FRESCO if fatta_ieri and not sotto else ARGENTO * 0.95, 0.007, 0.25)
+        # sta addosso ai montanti, che pendono ognuno a modo suo
+        capi = [p + d * (Q + h - p[2]) / d[2] for p, d in pali]
+        capi = [q + (0, -0.118, c.a_caso(-0.015, 0.015)) for q in capi]
+        d = (capi[1] - capi[0]) / np.linalg.norm(capi[1] - capi[0])
+        legno(c, capi[0] - d * 0.20, capi[1] + d * 0.19, 0.043, FRESCO if fatta_ieri and not sotto else ARGENTO * 0.95, 0.003, 0.15)
+        aste.append((capi[0], d))
+        for (p, su), q in zip(pali, capi):
+            for v in (1, -1):
+                stretta(c, q + (0, 0.05, 0), (0.75 * v, 0.0, 0.66), [(p, su, 0.083), (q, d, 0.047)], 3, 0.0075)
     if k in (0, 5):  # le due di testa prendono il vento: hanno la saetta
         px, v = (x0, 1) if k == 0 else (x1, -1)
         legno(c, (px + v * 0.62, y + 0.07, Q - 0.04), (px, y + 0.07, Q + 1.02), 0.040, ARGENTO * 0.75)
-        lega(c, (px + v * 0.02, y + 0.03, Q + 0.96), (0, 0, 1), 0.105, 4)
+        p, su = pali[0 if k == 0 else 1]
+        verso = np.array((-v * 0.62, 0, 1.06))
+        stretta(c, (px, y + 0.03, Q + 0.94), (0, 0, 1), [(p, su, 0.083), ((px, y + 0.07, Q + 1.02), verso, 0.041)], 4)
     if k == 1:  # un montante spaccato, tenuto con due stecche e la corda
         for v in (-1, 1):
             legno(c, (x1 + v * 0.085, y + 0.02, Q + 0.42), (x1 + v * 0.085, y + 0.02, Q + 1.16), 0.024, FRESCO * 0.9, 0.003)
         for h in (0.52, 0.80, 1.06):
-            lega(c, (x1, y + 0.01, Q + h), (0, 0, 1), 0.112, 5)
+            stretta(c, (x1, y + 0.01, Q + h), (0, 0, 1), [(*pali[1], 0.084)] + [((x1 + v * 0.085, y + 0.02, Q + h), (0, 0, 1), 0.026) for v in (-1, 1)], 5)
     # il pesce: file mai uguali, qualcuna gia' alleggerita
     s, fine = x0 + 0.24, x1 - 0.20
     vuoto = {2: (x0 + 1.5, x0 + 2.9), 4: (x0 + 0.1, x0 + 0.9)}.get(k, (0, 0))
     while s < fine:
         if not vuoto[0] < s < vuoto[1]:
             lungo = c.a_caso(0.60, 0.80)
-            for v in (-1, 1):  # la coppia, a cavallo del traverso
-                merluzzo(c, np.array([s + v * 0.022, y - 0.10 + v * 0.052, RAIL - 0.02]), c.a_caso(-0.7, 0.7) + (0 if (v < 0) != (c.caso.random() < 0.5) else math.pi), lungo * c.a_caso(0.93, 1.05), int(c.caso.integers(1 << 30)))
+            # la coppia sta a cavallo del traverso: una coda per parte, addosso al legno, e sotto lo spago che le stringe insieme
+            su, d = aste[1]
+            asta = su + d * (s - su[0]) / d[0]
+            for v in (-1, 1):
+                gira = c.a_caso(-0.45, 0.45) + (0 if (v < 0) != (c.caso.random() < 0.5) else math.pi)
+                merluzzo(c, asta + (v * 0.006, v * 0.049, 0.032), gira, lungo * c.a_caso(0.93, 1.05), int(c.caso.integers(1 << 30)))
             if not LONTANO:
-                a = np.linspace(0, 6.283 * 3, 25)
-                pv.filo(c, np.stack([s + (a / a[-1] - 0.5) * 0.030, y - 0.10 + np.cos(a) * 0.050, RAIL + np.sin(a) * 0.050], 1), 0.005, colore=CORDA * 0.95, k=4)
-                pv.filo(c, np.stack([s + np.cos(a) * 0.040, y - 0.10 + np.sin(a) * 0.058, RAIL - 0.085 + (a / a[-1] - 0.5) * 0.026], 1), 0.0045, colore=CORDA * 0.95, k=4)
+                code = [(asta + (0, v * 0.049, -0.07), (0, 0, 1), 0.017) for v in (-1, 1)]
+                stretta(c, asta + (0, 0, -0.058), (0, 0, 1), code, 4, 0.0042, fitta=12, k=4)
+                stretta(c, asta + (0, 0, -0.01), d + (0, 0.10, 0), [(asta, d, 0.047)] + [(asta + (0, v * 0.052, 0), d, 0.010) for v in (-1, 1)], 2, 0.0042, fitta=14, k=4)
         s += c.a_caso(0.25, 0.36)
 
 
