@@ -7,7 +7,7 @@ RPG d'azione originale in terza persona, realismo fantasy di ambientazione medie
 ## Come si lavora
 
 - Parla con Valerio in italiano semplice. Gioco e identificatori del codice in inglese.
-- **Il lavoro concordato si porta avanti senza chiedere il permesso a ogni passo:** file, commit, PR e unione. Si chiede prima di cose nuove non concordate, di passi che non si possono annullare, di spese e di generare video.
+- **Il lavoro concordato si porta avanti senza chiedere il permesso a ogni passo:** file, commit, PR e unione. Si chiede prima di cose nuove non concordate, di passi che non si possono annullare, di spese e di generare video. Una domanda senza risposta non è un sì.
 - Una PR che fissa una scelta di gioco senza una sua decisione non si unisce.
 - Se due fonti si contraddicono vale la decisione più recente di Valerio, poi `docs/REGOLE.md`.
 
@@ -40,6 +40,7 @@ Solo la parte che serve, cercando i titoli (`grep -n '^##'`) invece di aprire il
 - Le regole di codice si caricano da `.claude/rules/` quando si lavora sui file interessati.
 - Skill e agenti vengono dal framework CCGS 1.3.0 (MIT: `docs/ccgs/LICENSE-claude-code-game-studios`); la sua configurazione è in `project.yaml`. Quelli tolti si recuperano come scritto in `docs/SKILLS.md`.
 - Niente issue o PR nei repository di Godot, addon o librerie: si prepara la bozza e la invia Valerio.
+- La pubblicazione su Steam è rimandata: niente skill di release o lancio finché Valerio non lo chiede.
 
 ## Prove
 
@@ -47,4 +48,3 @@ Solo la parte che serve, cercando i titoli (`grep -n '^##'`) invece di aprire il
 - Lint: `gdlint src tests` e `gdformat --check src tests`.
 - Schede delle tecniche: `python3 -m unittest discover -s tests/tecniche` e `python3 tools/tecniche/tecniche.py controlla`.
 - Un test disattivato o saltato non conta come verde.
-- La pubblicazione su Steam è rimandata: niente skill di release o lancio finché Valerio non lo chiede.
