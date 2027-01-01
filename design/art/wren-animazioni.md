@@ -1,5 +1,7 @@
 # Wren: clip di andature, schivata e fionda (seconda ondata)
 
+> **Archiviato il 30/12/2026 (D-099).** Descrive la fase iniziale superata e non fa testo. Oggi valgono la [guida alle animazioni](guida-animazioni.md) e la [pagina di Wren](../../docs/stato/wren.md).
+
 > **Superato dal 28/12/2026 (D-081).** Il nuovo Wren riparte da sei animazioni catturate dal vero e rifinite in Blender, su uno scheletro da 98 ossa. Questo documento riguarda il modello precedente, ancora nel gioco.
 
 > Responsabile: sessione Wren (scheletro, clip nel modello, Blender). Il codice in Godot

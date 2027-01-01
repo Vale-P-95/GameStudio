@@ -1,5 +1,7 @@
 # Prompt degli ambienti sonori delle terre
 
+> **Archiviato il 30/12/2026 (D-099).** Descrive la fase iniziale superata e non fa testo. Oggi vale la [guida ai suoni](guida-prompt-suoni.md).
+
 21 dicembre 2026 · **Pronti, non generati.** Ogni lotto parte solo con il sì di Valerio e un tetto di crediti. Regola: `docs/REGOLE.md` §2.7 e `guida-prompt-suoni.md`. Fonti: `direzione-audio.md` (musica rada, silenzio prima del Warden), `sfx-e-firme-sonore.md` §3-4, `docs/world-lore.md`, `design/narrative/regioni-e-creature.md`, concept in `assets/art/concept/`.
 
 ## Come si montano
