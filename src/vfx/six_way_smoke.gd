@@ -48,6 +48,8 @@ static var _octagon: ArrayMesh
 ## Radius of the ball where the puffs are born, and how far under the node it lies (m).
 @export var mouth := 0.11
 @export var depth := 1.2
+## Radius of a ring where they are born instead (m): smoke that comes out all around a hood.
+@export var ring := 0.0
 @export var wind_carry := 0.24
 @export var curl := 0.34
 ## First and last moment of the sheets that are shown: dust starts already open.
@@ -146,7 +148,7 @@ func burst(parent: Node, where: Vector3) -> SixWaySmoke:
 ## the wind moves the puffs in the shader, where the engine cannot see them.
 func reach() -> AABB:
 	var wide := size * growth
-	var side := mouth + wide + curl + wind_carry * 3.0 * 1.35 * life
+	var side := maxf(mouth, ring) + wide + curl + wind_carry * 3.0 * 1.35 * life
 	side += sin(deg_to_rad(spread)) * speed.y * life
 	var top := speed.y * life + absf(lift) * life * life * 0.5 + wide
 	var bottom := maxf(depth, 0.0) + mouth + wide
@@ -183,6 +185,12 @@ func _motion() -> ParticleProcessMaterial:
 	var motion := ParticleProcessMaterial.new()
 	motion.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
 	motion.emission_sphere_radius = mouth
+	if ring > 0.0:
+		motion.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_RING
+		motion.emission_ring_axis = Vector3.UP
+		motion.emission_ring_radius = ring
+		motion.emission_ring_inner_radius = ring * 0.75
+		motion.emission_ring_height = mouth
 	motion.emission_shape_offset = Vector3.DOWN * depth
 	motion.direction = Vector3.UP
 	motion.spread = spread
