@@ -353,14 +353,16 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Passo furtivo da video generato
 - **Che cosa fa:** Camminata bassa di Wren sotto i ripari, da un video dell'attore in tuta letto da GEM-X.
-- **Stato:** in prova. Ripresa 1, pose e movimento su Wren approvati da Valerio l'1/1/2027 (D-112). Non ancora nel gioco: è il prossimo passo.
-- **Dove sta:** `tools/blender/wren/anima/furtivo.py`; presa, clip e tavole nei file del progetto, `animazioni/passo-furtivo-higgsfield/`.
-- **Costo:** nessuno in gioco oltre alla clip (310 KB).
+- **Stato:** in prova. Ripresa 1, pose e movimento su Wren approvati da Valerio l'1/1/2027 (D-112). Dall'1/1/2027 è nel gioco con Ctrl sinistro; posa ferma, discesa e risalita aspettano il suo parere.
+- **Dove sta:** `tools/blender/wren/anima/furtivo.py` e `furtivo_fermo.py`; nel gioco `src/gameplay/player/player_crouch.gd` (corpo) e `real_wren.gd` (clip); filmato con `tools/godot/crouch_film.tscn`; presa, clip e tavole nei file del progetto, `animazioni/passo-furtivo-higgsfield/`.
+- **Costo:** nessuno in gioco oltre alle quattro clip (1,4 MB).
 - **Fonte:** video Higgsfield approvato per questa prova (D-108), lettura con GEM-X, script nostro.
 - **Problema:** la presa grezza saliva di 15 cm in un ciclo, aveva due passi di durata diversa e toccava di tallone con la punta alta.
 - **Come funziona:** si leggono le ossa viste dalla camera e raddrizzate con la verticale di GEM-X: lì la quota non deriva. La profondità, che balla di 20 cm, si scarta: conta solo la posizione rispetto al bacino. Il tempo si ridistribuisce perché i due passi durino uguale. L'appoggio si ricostruisce sullo scarpone: punta giù di 13 gradi, contatto, tallone a terra dopo 0,2 s. In volo il piede resta basso e quasi parallelo al terreno. Il resto è quello di `cammina.py`.
 - **Misurato:** ciclo di 1,97 s, 1,65 m, 0,84 m/s. Cima della testa fra 1,33 e 1,35 m, bacino fra 0,67 e 0,70. Busto entro 2 gradi dal video, gomiti entro 7, braccia entro 8, ginocchia entro 12, cosce entro 14. Suola mai oltre 2 mm sotto terra. Spada nel fodero a 11 cm dall'avambraccio (da asse ad asse), punta del fodero a 23 cm da terra.
 - **Scelto a mano:** passo di 1,65 m, peso spostato di 2,5 cm sul piede d'appoggio, piedi a 18 cm l'uno dall'altro.
+- **Posa ferma, discesa e risalita:** la posa ferma è quella dell'attore nei primi 7 fotogrammi della stessa ripresa, con il respiro di `fermo.py`. L'attore nel video è già basso: il movimento per scendere e rialzarsi **non è ripreso**, è calcolato fra la posa in piedi del gioco e quella ferma. Piede destro fermo, passo avanti del sinistro, 0,6 s.
+- **Nel gioco:** la clip avanza con i metri percorsi e la velocità viene dal passo (1,65 m in 1,97 s), così i piedi non scivolano. Camminando si passa da un'andatura all'altra a parità di piede. Corpo alto 1,40 m invece di 1,80; sotto un tetto basso la richiesta di alzarsi resta in attesa finché c'è posto per tutta la larghezza del corpo. Corsa, salto, capriola e colpi la fanno alzare, se c'è posto. La camera scende di 35 cm.
 - **Limiti:** borsa e una linguetta entrano ancora di 6 mm nella stoffa. La clip sta sulle ossa: lo scheletro della PR 987 è identico a quello usato, quindi vale anche per il braccio rifatto, ma la manica va riguardata.
 
 ### Guardia degli scarponi

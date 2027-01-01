@@ -18,6 +18,7 @@ const ACTIONS: Array[StringName] = [
 	&"sprint",
 	&"dodge_sprint",
 	&"walk_toggle",
+	&"crouch",
 	&"attack_light",
 	&"attack_heavy",
 	&"block",
