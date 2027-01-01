@@ -54,6 +54,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 | D-105 | 30/12/2026 | Un appiglio si riconosce dalla pietra che sporge **e** da un colore o un segno, sempre insieme. Forma e colore del segno si scelgono dopo una ricerca sui giochi simili | Valerio, chat del progetto del 30/12/2026 | Approvata; la forma del segno è D-107 |
 | D-106 | 30/12/2026 | Per ciò che esiste nella realtà si parte da foto e video veri: raccolta, controllo della licenza, scheda dei tratti distintivi, prompt e confronto. Foto e video con licenza libera si scaricano senza chiedere il permesso; per i video generati serve ancora il sì. Aggiorna la guida alle animazioni §2 | Valerio, chat del progetto del 30/12/2026; [guida-riferimenti-reali](../design/art/guida-riferimenti-reali.md) | Approvata |
 | D-107 | 01/01/2027 | Il segno sugli appigli del porto è la **calce sul bordo** delle pietre buone, oltre alla sporgenza: un filo bianco sporco consumato dalle mani, come lo segnerebbe chi lavora al porto. Si può spegnere nelle opzioni. Completa D-105 | Valerio, scheda di decisione del 01/01/2027; [direzione artistica](../design/art/art-direction.md) §6 | Approvata; da provare nel gioco |
+| D-114 | 01/01/2027 | I limiti di Git LFS (10 GB di traffico al mese, 10 GB di spazio) sono una regola: prima la cache condivisa, solo file scritti per nome, conteggio prima di scaricare. Soglia per fermarsi e chiedere, scelta dalla sessione: 500 MB o 200 file | Valerio; REGOLE §1.15 | Approvata (soglia provvisoria) |
 
 ## Animazioni
 

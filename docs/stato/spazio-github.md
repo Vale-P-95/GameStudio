@@ -13,6 +13,8 @@ Aggiornata al 30/12/2026; numeri letti il 25/12/2026, **da rileggere al prossimo
 
 GitHub conta tutte le versioni mai caricate: **lo spazio occupato non scende mai**, nemmeno cancellando un file o un ramo. Al limite di spesa blocca i file pesanti fino al mese dopo. Con 1 GiB al giorno di nuovi caricamenti può succedere già a febbraio.
 
+**Lettura del 01/01/2027, ore 15:37 (pagina Billing di Valerio):** traffico 0 GB su 10, spazio 0,8 GB su 10, niente da pagare. Lo spazio è la media di gennaio e cresce durante il mese: 0,8 dopo circa 15 ore fa stimare circa 40 GB archiviati, quindi una media di fine mese sopra i 10 inclusi. Il traffico può essere contato in ritardo: il giorno stesso sono stati scaricati 12,7 GB (E-316). Limiti e regole: [REGOLE](../REGOLE.md) §1.
+
 ## 2. Decisioni valide
 
 - Il progetto resta pubblico.

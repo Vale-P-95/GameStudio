@@ -85,6 +85,11 @@ Se due regole si contraddicono, valgono la gerarchia di [COORDINATION.md](COORDI
 12. **Sessioni corte.** Soglie di contesto, controlli di chiusura, riepilogo e nota di ripresa sono nelle istruzioni del progetto (Chiusura di un lavoro). La sessione successiva legge solo documenti, nota e istruzioni ricevute.
 13. **Ricerche.** Salva i riferimenti (manuali, articoli, link) in una cartella dedicata, con un README che guida la lettura e dice che fonti sono e da dove vengono.
 14. **Modelli.** La scelta del modello segue le istruzioni del progetto. Non c'è un tetto al numero di sessioni.
+15. **Git LFS: limiti e scaricamenti** (Valerio, 01/01/2027, D-114). Prima di scaricare qualunque file pesante:
+    - **Limiti (GitHub Free):** 10 GB di traffico al mese (ogni scaricamento) e 10 GB di spazio, contato come media del mese. Ogni file caricato resta per sempre.
+    - **Prima la cache condivisa:** clone con `GIT_LFS_SKIP_SMUDGE=1`, poi `python3 tools/pipelines/lfs_cache.py prendi <percorsi>`. Da GitHub solo ciò che manca, poi `lfs_cache.py aggiungi` e `git lfs checkout`.
+    - **Solo file scritti per nome:** `git lfs pull -I "file1,file2"`. **Mai** `git lfs fetch` o `pull` senza `-I`, **mai** con un filtro preso da una variabile che può essere vuota (un filtro vuoto scarica tutto), mai cartelle intere.
+    - **Prima si conta:** `git lfs ls-files --size -I "file1,file2"` elenca i file e il loro peso (il segno `-` indica quelli che non hai). Se da GitHub arriverebbero **oltre 500 MB o 200 file** nello stesso compito, fermati e chiedi a Valerio.
 
 ## 2. Generazione con Higgsfield
 
@@ -319,8 +324,7 @@ Se due regole si contraddicono, valgono la gerarchia di [COORDINATION.md](COORDI
 10. **Pulizia a fine lotto.** Dopo il merge, verificato che i file finali siano su `main` e che non resti lavoro non salvato, rimuovi i tuoi worktree e svuota la tua cartella `_work`. Non toccare quelli delle altre sessioni (E-21).
 11. **File e spazio su GitHub.**
     - **Su `main` solo i file finali:** GLB con texture incorporate (LOD1 e LOD2 a 2K e 1K), README, script, `.toml` ed evidenze JPEG. `.blend`, PNG separati e intermedi restano sul PC, su OneDrive o in `/mnt/project-files` (lì le immagini vanno in un archivio tar, perché il servizio può modificarle).
-    - **Git LFS:** ogni caricamento occupa spazio per sempre, anche su un ramo poi eliminato. Il limite gratuito di 10 GiB è sulla media del mese, e ci sono 10 GiB al mese di download.
-    - **Prima di scaricare** usa la copia condivisa: nel clone con `GIT_LFS_SKIP_SMUDGE=1` esegui `python3 tools/pipelines/lfs_cache.py prendi [percorsi]`, poi `git lfs pull` solo per ciò che manca, `lfs_cache.py aggiungi` e `git lfs checkout`.
+    - **Git LFS:** limiti, cache condivisa e come si scarica sono in §1.15.
     - **Soglie:** la qualità non si riduce per lo spazio; se serve, Valerio alza il budget. Oltre 1 GiB al giorno, o 150 MB per un solo modello, controlla che non ci siano doppioni o versioni intermedie. Se ci si avvicina al limite (`git lfs ls-files -s`) avvisa il coordinatore. Dettagli: `docs/stato/spazio-github.md`.
 12. **Blender e Godot a confronto.** Prima di unire, ogni modello 3D passa da `tools/godot/model_lab/model_lab.py`; le foto di Godot si fanno solo in Forward+ e le texture si completano con `tools/blender/pad_textures.py` (E-42). Cause e rimedi: README di `tools/godot/model_lab/`.
 13. **Tecniche.** Chi prova, adotta, spegne o scarta una tecnica o uno strumento aggiorna la sua scheda in [tecniche/](tecniche/) nella stessa pull request, con il motivo, e lancia `python3 tools/tecniche/tecniche.py genera`, che rifà [TECNICHE.md](TECNICHE.md).
