@@ -27,7 +27,7 @@ from pezzi_interni import cavicchio  # noqa: E402
 from rupe_strati import sfuma  # noqa: E402
 
 pv.LATI.update(legno_barca=0.8, scisto=1.6)
-LARICE, MIELE, CATRAME = np.array([0.98, 0.95, 0.90]), np.array([1.0, 0.78, 0.52]), np.array([0.84, 0.82, 0.80])
+LARICE, MIELE, CATRAME = np.array([0.98, 0.95, 0.90]), np.array([1.0, 0.78, 0.52]), np.array([0.41, 0.405, 0.40])
 MARE = -0.3
 
 
@@ -119,7 +119,7 @@ def assi(c):
         y0, y1 = ((Y0 + MEZZO + 0.012, Y1 - MEZZO - 0.012) if al_palo else (Y0 - c.a_caso(0, 0.04), Y1 + c.a_caso(0, 0.04)))
         giu, storta, fuga = c.a_caso(0, 0.006), c.a_caso(-0.006, 0.006), c.a_caso(0.008, 0.015)
         nuova = i in nuove
-        tono = MIELE * c.a_caso(0.92, 1.05) if nuova else LARICE * c.a_caso(0.70, 1.10) * (1, c.a_caso(0.96, 1.0), c.a_caso(0.90, 1.0))
+        tono = np.array([0.72, 0.60, 0.47]) * c.a_caso(0.92, 1.05) if nuova else LARICE * c.a_caso(0.70, 1.10) * (1, c.a_caso(0.96, 1.0), c.a_caso(0.90, 1.0))
 
         def posa(p, a=a, y0=y0, lungo=y1 - y0, giu=giu, storta=storta, larga=b - a):
             v = p[:, 1] / lungo - 0.5
@@ -147,7 +147,7 @@ def denti_di_cane(c, x, y):
     """I balani che incrostano il palo appena sopra l'acqua, e le alghe che pendono sotto di loro."""
     for asse, s in ((0, -1), (0, 1), (1, -1), (1, 1)):
         for _ in range(8):
-            z, lato = MARE + c.caso.normal(0.07, 0.055), c.a_caso(-0.095, 0.095)
+            z, lato = MARE + c.caso.normal(0.20, 0.10), c.a_caso(-0.095, 0.095)
             r = c.a_caso(0.006, 0.014)
             n = np.eye(3)[asse] * s
             u = np.cross(n, (0, 0, 1.0))
@@ -159,7 +159,7 @@ def denti_di_cane(c, x, y):
             n = np.eye(3)[asse] * s
             u = np.cross(n, (0, 0, 1.0))
             t = np.linspace(0, 1, 5)
-            riga = np.array([x, y, MARE + c.a_caso(0.0, 0.12)]) + n * (MEZZO + 0.005 + 0.006 * np.sin(t * 5 + lato * 40))[:, None] + u * (lato + 0.012 * np.sin(t * 4 + lato * 90))[:, None] - np.array([0, 0, lunga]) * t[:, None]
+            riga = np.array([x, y, MARE + c.a_caso(0.12, 0.28)]) + n * (MEZZO + 0.005 + 0.006 * np.sin(t * 5 + lato * 40))[:, None] + u * (lato + 0.012 * np.sin(t * 4 + lato * 90))[:, None] - np.array([0, 0, lunga]) * t[:, None]
             mezza = (larga * (1 - 0.55 * t) / 2)[:, None] * u
             p = np.r_[riga - mezza, riga + mezza]
             f = np.array([[k, k + 1, k + 6, k + 5] for k in range(4)])
@@ -172,7 +172,7 @@ def sostegni(c):
     for x in PALI_X:
         for y in (Y0, Y1):
             z = 0.9 + c.a_caso(-0.03, 0.02)
-            ritocca(c, lambda: trave(c, (x, y, -3.0), (x, y, z), 0.24, 0.24, LARICE * c.a_caso(0.86, 0.98), (0, 1, 0), "larice_marea", spacchi=3, storta=0.004, tondo=0.035, passo=0.08),
+            ritocca(c, lambda: trave(c, (x, y, -3.0), (x, y, z), 0.24, 0.24, LARICE * c.a_caso(0.86, 0.98), (0, 1, 0), "larice_palo", spacchi=3, storta=0.004, tondo=0.035, passo=0.08),
                     smussa(z, (x, y), MEZZO), ruggine)
             if not orti.LONTANO and x < -3:
                 denti_di_cane(c, x, y)
@@ -223,11 +223,11 @@ SBARRA, SBARRA_Z = 3.2, 1.15
 
 
 def polvere(p, colore):
-    """In basso il catrame e' andato: schizzi, zoccoli, polvere d'ardesia."""
+    """In basso il catrame e' andato: schizzi, zoccoli, polvere d'ardesia. Il tono e' freddo perche' moltiplica un legno caldo: cosi' sbianca, non ingiallisce."""
     z = p[:, 2] - TERRA
-    k = np.clip(1 - z / (0.34 + 0.16 * pv.onda(p * (1, 1, 0.3), 12, 0.10)), 0, 1)[:, None] ** 0.8 * 0.72
+    k = np.clip(1 - z / (0.55 + 0.25 * pv.onda(p * (1, 1, 0.3), 12, 0.10)), 0, 1)[:, None] ** 0.6 * 0.95
     sole = 1 + 0.16 * sfuma(z, 1.6, 2.5)[:, None]
-    return colore * sole * (1 - k) + np.array([1.0, 1.0, 1.0]) * k
+    return colore * sole * (1 - k) + np.array([0.80, 0.93, 1.0]) * k
 
 
 def nel_mondo(anta, aperta):
@@ -247,7 +247,7 @@ def bandella(c, cardine, y, z, lunga, fuori):
     """Una bandella battuta: larga al cardine, stretta verso la punta a lancia. `fuori`: il verso in cui sta la sua faccia."""
     def posa(p):
         x = p[:, 0]
-        mezza = np.interp(x / lunga, [0, 1 - 0.13 / lunga, 1 - 0.10 / lunga, 1 - 0.055 / lunga, 1], [0.040, 0.023, 0.020, 0.034, 0.003])
+        mezza = np.interp(x / lunga, [0, 1 - 0.13 / lunga, 1 - 0.10 / lunga, 1 - 0.055 / lunga, 1], [0.050, 0.032, 0.026, 0.042, 0.003])
         # dal cardine, che sta piu' in dentro o piu' in fuori, la bandella scende sul legno
         piega = (cardine[1] - y - fuori * 0.004) * (1 - sfuma(x, 0.02, 0.09))
         return np.stack([cardine[0] + x, y + (p[:, 1] if fuori > 0 else p[:, 1] - 0.008) + piega, z + (p[:, 2] / 0.08 - 0.5) * 2 * mezza], 1)
@@ -257,7 +257,7 @@ def bandella(c, cardine, y, z, lunga, fuori):
     if orti.LONTANO:
         return
     for x in np.linspace(0.13, lunga - 0.16, max(3, round(lunga / 0.33))):
-        borchia(c, (x, y + fuori * 0.008, z), (0, fuori, 0), 0.016)
+        borchia(c, (x, y + fuori * 0.008, z), (0, fuori, 0), 0.020)
 
 
 def gangheri(c, anta, quote):
@@ -277,20 +277,20 @@ def anta_di(c, anta, quote, da_fuori):
     for a, b in zip(t[:-1], t[1:]):
         alto, basso, fuori = ALTO + c.a_caso(-0.025, 0.02), 0.035 + c.a_caso(0, 0.018), c.a_caso(-0.002, 0.002)
         pv.blocco(c, "quercia_catrame", (b - a - 0.003, 0.040, alto - basso), lambda p, a=a: p + (a + 0.0015, fuori, basso), 0.006, 0.5 if orti.LONTANO else 0.13, 0.001, 0.003,
-                  CATRAME * c.a_caso(0.72, 1.12) * (1, c.a_caso(0.95, 1.02), c.a_caso(0.90, 1.02)), fibra=2, dentro=0.35)
-    chiaro = CATRAME * 0.95
+                  CATRAME * c.a_caso(0.84, 1.06) * (1, c.a_caso(0.95, 1.02), c.a_caso(0.90, 1.02)), fibra=2, dentro=0.35)
+    chiaro = np.array([0.52, 0.48, 0.44])
     passo = 0.6 if orti.LONTANO else 0.16
     for z in (0.36, 2.16):
-        pv.blocco(c, "trave_vecchia", (larga - 0.10, 0.045, 0.14), (0.055, 0.038, z - 0.07), 0.008, passo, 0.0012, 0.003, chiaro * c.a_caso(0.92, 1.05), fibra=0, dentro=0.2)
+        pv.blocco(c, "scafo_seduta", (larga - 0.10, 0.045, 0.14), (0.055, 0.038, z - 0.07), 0.008, passo, 0.0012, 0.003, chiaro * c.a_caso(0.92, 1.05), fibra=0, dentro=0.2)
         if not orti.LONTANO:
             for a, b in zip(t[:-1], t[1:]):
                 x = (a + b) / 2
-                borchia(c, (x, -0.001, z + c.a_caso(-0.02, 0.02)), (0, -1, 0), 0.015)
+                borchia(c, (x, -0.001, z + c.a_caso(-0.02, 0.02)), (0, -1, 0), 0.022)
                 if da_fuori:
                     borchia(c, (x, 0.083, z + c.a_caso(-0.02, 0.02)), (0, 1, 0), 0.013)
     da, a = np.array([0.13, 0.40]), np.array([larga - 0.13, 2.12])
     d = (a - da) / np.linalg.norm(a - da)
-    pv.blocco(c, "trave_vecchia", (np.linalg.norm(a - da), 0.040, 0.13), lambda p: np.stack([da[0] + p[:, 0] * d[0] - (p[:, 2] - 0.065) * d[1], 0.038 + p[:, 1], da[1] + p[:, 0] * d[1] + (p[:, 2] - 0.065) * d[0]], 1),
+    pv.blocco(c, "scafo_seduta", (np.linalg.norm(a - da), 0.040, 0.13), lambda p: np.stack([da[0] + p[:, 0] * d[0] - (p[:, 2] - 0.065) * d[1], 0.038 + p[:, 1], da[1] + p[:, 0] * d[1] + (p[:, 2] - 0.065) * d[0]], 1),
               0.008, passo, 0.0012, 0.003, chiaro * 0.96, fibra=0, dentro=0.2)
     if not orti.LONTANO:
         for k in np.linspace(0.12, 0.88, max(3, round(larga * 1.6))):
@@ -318,8 +318,8 @@ def ante(c, aperte):
             anta_di(c, anta, quote, da_fuori)
             if anta is LARGA:
                 inizio = 0.165 if aperte else 6.20 - LARGA["capo"]
-                pv.blocco(c, "trave_vecchia", (SBARRA, 0.074, 0.112), lambda p: np.stack([inizio + p[:, 0], 0.103 + p[:, 1], SBARRA_Z - 0.057 + p[:, 2] - 0.006 * np.sin(p[:, 0])], 1), 0.016, 0.6 if orti.LONTANO else 0.10,
-                          0.0015, 0.004, np.array([1.0, 0.95, 0.88]), fibra=0, dentro=0.15)
+                pv.blocco(c, "scafo_seduta", (SBARRA, 0.074, 0.112), lambda p: np.stack([inizio + p[:, 0], 0.103 + p[:, 1], SBARRA_Z - 0.057 + p[:, 2] - 0.006 * np.sin(p[:, 0])], 1), 0.016, 0.6 if orti.LONTANO else 0.10,
+                          0.0015, 0.004, np.array([0.66, 0.64, 0.62]), fibra=0, dentro=0.15)
         ritocca(c, tutto, posa, lambda p, t: polvere(p, t), rovescia)
 
 
@@ -402,5 +402,5 @@ if __name__ == "__main__":
         ("panca", {"Panca": panca}, 3300),
     ) if v[0] in (sys.argv[2:] or v[0])]:
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        costruisci({k: forgia(v, "ferro_arrugginito" if nome == "pontile" else "ferro_forgiato") for k, v in lavori.items()}, seme)
+        costruisci({k: forgia(v, "ferro_arrugginito" if nome == "pontile" else "ferro_cancello") for k, v in lavori.items()}, seme)
         bpy.ops.export_scene.gltf(filepath=str(modelli / f"{nome}.glb"), **orti.FILE)
