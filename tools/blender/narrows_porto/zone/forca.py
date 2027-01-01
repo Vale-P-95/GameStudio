@@ -26,7 +26,7 @@ LUNGO = 1.22  # il manico (m)
 
 def forca(c):
     x0, x1, y0, y1, z0, _ = orti.MUCCHIO
-    testa = np.array([(x0 + x1) / 2 + 0.10, (y0 + y1) / 2 + 0.02, z0 + 0.69])  # dove i rebbi si uniscono
+    testa = np.array([(x0 + x1) / 2 + 0.10, (y0 + y1) / 2 + 0.02, z0 + 0.58])  # dove i rebbi si uniscono
     su = np.array([0.20, 0.16, 1.0])
     su /= np.linalg.norm(su)
     lato = np.cross(su, (0.5, -0.86, 0))

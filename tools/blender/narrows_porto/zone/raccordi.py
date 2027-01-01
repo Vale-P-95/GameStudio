@@ -7,7 +7,7 @@ Ogni pezzo finito (prato, pavimento, rupe) e' un foglio a se', che finisce dove 
 Qui si aggiunge solo cio' che manca, nei punti trovati con tools/godot/harbour_surfaces.tscn e vuoti.py, in cinque modi:
 
 - LEMBI: l'orlo vero di un foglio continua in giu' (il piede della rupe sott'acqua, i fronti della cava sotto il pavimento);
-- FASCE: un prato arriva fin sotto il muro o la rupe accanto;
+- FASCE: un prato arriva fin sotto il muro o la rupe accanto; lungo lo scivolo della cava un piede di roccia copre l'orlo dentellato della parete;
 - FONDI: dietro una fessura sta la pelle della forma grigia, ritirata di qualche decimetro: si vede una crepa nella roccia, non il mare;
 - SPECCHI: dove una parete scolpita si ferma prima della fine, i suoi ultimi metri si ripetono rovesciati: stessa roccia, stesso orlo;
 - MENSOLE: sotto una rupe che sporge nel vuoto con il fondo piatto, la roccia torna verso la parete di sotto.
@@ -42,7 +42,7 @@ FONDI = (
 )
 RITIRO = 0.05  # la pelle parte appena dentro la forma grigia (m)
 # nome, materiale, orlo interno da un capo all'altro (x, quota, z), di quanto si allarga (dx, dz), quote dell'altro orlo ai due capi, verso
-ALTO, SUD, PONENTE = (0, 1, 0), (0, 0, 1), (-1, 0, 0)
+ALTO, SUD, PONENTE, PIEDE = (0, 1, 0), (0, 0, 1), (-1, 0, 0), (0.57, 0.70, 0.41)
 FASCE = (
     ("prato_orti_ponente", "prato", ((30.75, 18.99, -42.3), (30.75, 18.99, -19.0)), (-0.62, 0.0), (18.96, 18.96), ALTO),
     ("prato_orti_mare", "prato", ((30.2, 18.99, -19.55), (41.4, 18.99, -19.55)), (0.0, 0.72), (18.96, 18.96), ALTO),
@@ -56,6 +56,9 @@ FASCE = (
     ("accanto_alla_rimessa", "rupe_fondo", ((39.1, 7.2, -13.6), (39.1, 6.5, -10.3)), (1.3, 0.0), (7.45, 6.5), ALTO),
     ("angolo_testa_cava", "rupe_fondo", ((56.3, 16.0, -68.9), (61.3, 16.0, -68.9)), (0.0, 0.0), (33.95, 33.95), SUD),
     ("accanto_allo_scivolo", "rupe_fondo", ((43.34, 3.42, -8.0), (56.7, 13.9, -26.75)), (0.98, 0.7), (3.4, 13.6), ALTO),
+    ("piede_dello_scivolo", "cava", ((42.34, 5.1, -13.52), (53.56, 13.9, -29.27)), (-0.29, -0.21), (5.66, 14.46), PIEDE),
+    ("piede_in_cima", "cava", ((53.5, 13.9, -29.18), (54.56, 13.9, -30.68)), (-0.29, -0.21), (14.46, 14.46), PIEDE),
+    ("suolo_in_cima", "cava", ((53.32, 13.95, -29.16), (56.26, 13.95, -33.29)), (-1.18, -0.84), (13.95, 13.95), ALTO),
 )
 PASSO_FASCIA = 0.3
 # nome, file, foglio, scatola dei triangoli da ripetere (da, a), z attorno a cui si rovesciano
@@ -126,11 +129,13 @@ def fascia(linea, fuori, quote, verso):
     a, b = np.array(linea, float)
     scarto = np.array([[fuori[0], q - p[1], fuori[1]] for p, q in zip((a, b), quote)])
     quanti = int(np.linalg.norm(b - a) / PASSO_FASCIA) + 1
-    larghi = max(2, int(np.linalg.norm(scarto, axis=1).max() / PASSO_FASCIA) + 1)
+    larghi = max(3 if verso == PIEDE else 2, int(np.linalg.norm(scarto, axis=1).max() / PASSO_FASCIA) + 1)
     t, s = (q.ravel()[:, None] for q in np.meshgrid(np.linspace(0, 1, quanti), np.linspace(0, 1, larghi), indexing="ij"))
     v = a + (b - a) * t + (scarto[0] * (1 - t) + scarto[1] * t) * s
-    mosso = 0.05 if verso == ALTO else 0.3
+    mosso = {ALTO: 0.05, PIEDE: 0.3}.get(verso, 0.3)
     v += ((vuoti.onda(v, 0.8, 702) - 0.5) * mosso * np.minimum(s[:, 0] * 3, 1) - 0.02 * (s[:, 0] < 0.01))[:, None] * np.array(verso)
+    if verso == PIEDE:  # spezzato come la parete: niente cordolo diritto
+        v += ((vuoti.onda(v, 0.35, 704) - 0.5) * 0.22 * np.minimum(s[:, 0] * 3, 1))[:, None] * np.array(verso)
     i, j = (q.ravel() for q in np.meshgrid(np.arange(quanti - 1), np.arange(larghi - 1), indexing="ij"))
     k = i * larghi + j
     f = np.r_[np.c_[k, k + 1, k + larghi + 1], np.c_[k, k + larghi + 1, k + larghi]]

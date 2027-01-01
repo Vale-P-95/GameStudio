@@ -12,7 +12,9 @@ import sys
 import numpy as np
 from PIL import Image
 
-LARGO, PROFONDO, ALTO = 0.66, 0.52, 0.47  # mezzi assi e altezza del cumulo (m): sta nell'ingombro grigio
+LARGO, PROFONDO, ALTO = 0.86, 0.66, 0.36  # mezzi assi e altezza del cumulo (m): la parte alta sta nell'ingombro grigio
+# le forcate: centro, larghezza e altezza di ognuna (m, e quota di ALTO)
+FORCATE = ((0.14, 0.02, 0.36, 0.34, 0.86), (-0.44, 0.12, 0.28, 0.28, 0.80), (0.50, -0.20, 0.24, 0.24, 0.50), (-0.12, -0.34, 0.30, 0.20, 0.42), (0.34, 0.32, 0.26, 0.20, 0.40))
 FOGLIO = (4096, 2048)  # le alghe della riva
 FUCO = [((i % 4) * 640 + 5, (i // 4) * 1024 + 6, (i % 4) * 640 + 635, (i // 4) * 1024 + 1018) for i in range(8)]
 VERDI, ROSSE = ((2620, 6, 2920, 1016), (2950, 6, 3320, 1016)), ((3350, 6, 4060, 650), (3370, 690, 4070, 1340), (3370, 1366, 4070, 2030))
@@ -21,12 +23,15 @@ NASTRI = [(4, 4, 204, 1020), (214, 4, 414, 1020), (424, 4, 624, 1020)]  # fresco
 
 
 def quota(x, y):
-    """Il cumulo: pendio ripido, cima larga e storta, niente cupola perfetta."""
-    r = math.hypot(x / LARGO, y / PROFONDO)
+    """Il cumulo: forcate buttate una accanto all'altra, basse e larghe, con una sella in mezzo; niente cupola."""
     a = math.atan2(y, x)
-    r *= 1 + 0.07 * math.sin(2 * a + 0.6) + 0.05 * math.sin(5 * a + 2.0)
-    gobbe = 0.035 * math.sin(x * 9 + 1) * math.cos(y * 11) * max(1 - r, 0) ** 0.5
-    return max(ALTO * (1 - min(r, 1.0) ** 2.5), 0.0) + gobbe
+    bordo = 1 + 0.10 * math.sin(2 * a + 0.6) + 0.08 * math.sin(3 * a + 4.0) + 0.05 * math.sin(7 * a + 2.0)
+    r = math.hypot(x / LARGO, y / PROFONDO) / bordo
+    if r >= 1:
+        return 0.0
+    somma = sum(h * math.exp(-(((x - cx) / lx) ** 2 + ((y - cy) / ly) ** 2)) for cx, cy, lx, ly, h in FORCATE)
+    gobbe = 0.03 * math.sin(x * 8 + 1) * math.cos(y * 10)
+    return (ALTO * min(somma, 1.08) + gobbe) * min((1 - r) * 2.6, 1.0) ** 0.8
 
 
 def mucchio(nome, seme):
@@ -46,7 +51,7 @@ def mucchio(nome, seme):
             t = i / m
             for j in range(colonne + 1):
                 s = j / colonne * 2 - 1
-                su = onda * largo * abs(s) * math.sin(fase + i * 2.1 + (1.3 if s > 0 else 0)) + (0.10 * largo * (1 - s * s) if colonne > 1 else 0)
+                su = onda * largo * abs(s) * math.sin(fase + i * 2.1 + (1.3 if s > 0 else 0)) + (0.05 * largo * (1 - s * s) if colonne > 1 else 0)
                 q = p + l * (largo * 0.5 * s) + n * su
                 u = x1 - (x1 - x0) * j / colonne if rovescia else x0 + (x1 - x0) * j / colonne
                 a = P.vertice(k, q, (n + l * s * 0.35).normalized(), (u / foglio[0], 1 - (y0 + (y1 - y0) * t) / foglio[1]), (tono, radice + (1 - radice) * t, fase % 1.0, bagnata))
@@ -83,7 +88,7 @@ def mucchio(nome, seme):
             for j in range(spicchi + 1):
                 a, d = j / spicchi * 2 * math.pi, i / giri * 1.0
                 x, y = math.cos(a) * d * LARGO, math.sin(a) * d * PROFONDO
-                rete.append(P.vertice(k, (x, y, quota(x, y) - 0.02), tuple(normale(x, y)), ((x0 + 60 + 80 * (j % 2)) / LATO, 1 - (300 + 400 * d) / LATO), (0.85, 1.0, 0, 0.3)))
+                rete.append(P.vertice(k, (x, y, quota(x, y) - 0.02), tuple(normale(x, y)), ((x0 + 60 + 80 * (j % 2)) / LATO, 1 - (300 + 400 * d) / LATO), (0.45, 1.0, 0, 0.3)))
         for i in range(giri):
             for j in range(spicchi):
                 a = i * (spicchi + 1) + j
@@ -102,9 +107,9 @@ def mucchio(nome, seme):
                 striscia(k, percorso(x, y, verso, lungo, passi, 0.0 if vecchio else 0.03, 0.4, np.random.default_rng(s)), lungo * (0.60, 0.72, 1.0)[k], pezzo, FOGLIO, 1, tono, bagnata, 1, 0.06, i * 0.37, 0.3, i % 2 == 0)
 
     # qualche brandello di lattuga di mare e di alga rossa: da lontano dicono subito che e' roba di mare
-    for i in range(20):
+    for i in range(9):
         x, y, a = a_caso(0.95)
-        verde = i < 13
+        verde = i < 5
         pezzo = VERDI[i % 2] if verde else ROSSE[i % 3]
         lungo, s = r.uniform(0.16, 0.30), int(r.integers(1 << 30))
         for k, passi in enumerate((4, 2, 1)):
@@ -112,19 +117,19 @@ def mucchio(nome, seme):
                 striscia(k, percorso(x, y, a + r.normal(0, 0.8), lungo, passi, 0.07, 0.3, np.random.default_rng(s)), lungo * (0.42 if verde else 0.85), pezzo, FOGLIO, 1, r.uniform(1.0, 1.5), 1.0, 2 if k == 0 else 1, 0.12, i * 0.7, 0.5)
 
     # le laminarie: un gambo e i suoi nastri a ventaglio, buttate una sull'altra
-    for i in range(34):
+    for i in range(40):
         # una pianta su tre scavalca la cima, che altrimenti resta scoperta
         x, y, a = a_caso(0.45 if i % 3 == 0 else 0.70)
         verso = a + (math.pi if i % 3 == 0 else 0) + r.normal(0, 0.5 if i % 3 == 0 else 1.2)
-        quale = 0 if r.random() < 0.52 else 1
-        tono, bagnata, alta = r.uniform(0.85, 1.35) * (1.0, 1.35)[quale], r.uniform(0.55, 0.9), 0.03 + 0.05 * i / 34
+        quale = 0 if r.random() < 0.68 else 1
+        tono, bagnata, alta = r.uniform(0.62, 1.0), r.uniform(0.8, 1.0), 0.03 + 0.05 * i / 40
         for j in range(int(r.integers(4, 7))):
             apre = (j - 2.3) * 0.34 + r.normal(0, 0.08)
-            lungo, largo, s = r.uniform(0.50, 1.05), r.uniform(0.048, 0.088), int(r.integers(1 << 30))
-            pezzo = NASTRI[2] if r.random() < 0.06 else NASTRI[quale]
+            lungo, largo, s = r.uniform(0.60, 1.25), r.uniform(0.075, 0.130), int(r.integers(1 << 30))
+            pezzo = NASTRI[2] if r.random() < 0.004 else NASTRI[quale]
             for k, (passi, colonne) in enumerate(((10, 2), (5, 1), (3, 1))):
                 if k == 0 or (k == 1 and j % 2 == 0) or (k == 2 and j == 0):
-                    striscia(k, percorso(x, y, verso + apre * 0.8, lungo, passi, alta + 0.006 * j, apre * 0.5 + 0.5 * math.sin(i * 2.3), np.random.default_rng(s)), largo * (1, 1.5, 2.8)[k], pezzo, (LATO, LATO), 0, tono, bagnata, colonne, 0.20, s % 628 / 100, 0.42)
+                    striscia(k, percorso(x, y, verso + apre * 0.8, lungo, passi, alta + 0.008 * j, apre * 0.5 + 0.5 * math.sin(i * 2.3), np.random.default_rng(s)), largo * (1, 1.5, 2.8)[k], pezzo, (LATO, LATO), 0, tono, bagnata, colonne, 0.20, s % 628 / 100, 0.42)
         if i % 5 > 2:
             continue
         # il gambo esce dal mucchio dalla parte opposta ai nastri
@@ -148,6 +153,61 @@ def mucchio(nome, seme):
                         P.l[k][1].append((prima[w], prima[w + 1], anello[w + 1], anello[w]))
                         P.l[k][5].append(0)
                 prima = anello
+    # i gambi: corde tonde e lucide, arrotolate in cima e di lato, con il piede a dita che le teneva allo scoglio
+    def gambo_lungo(x, y, verso, lungo, piega, grosso, alza):
+        for k, (passi, lati) in enumerate(((16, 7), (8, 4), (4, 3))):
+            p, v, punti = Vector((x, y, 0)), verso, []
+            for h in range(passi + 1):
+                t = h / passi
+                punti.append(Vector((p.x, p.y, max(quota(p.x, p.y), 0) + grosso * 0.8 + 0.075 * min(quota(p.x, p.y) / 0.12, 1) + 0.012 + alza * math.sin(t * math.pi))))
+                p = p + Vector((math.cos(v), math.sin(v), 0)) * lungo / passi
+                v += piega / passi * (0.5 + t)
+            prima = None
+            for h, c in enumerate(punti):
+                t, d = h / passi, (punti[min(h + 1, passi)] - punti[max(h - 1, 0)]).normalized()
+                u = d.cross(SU).normalized()
+                raggio = grosso * 1.35 * (1.15 - 0.5 * t) * (1, 1.15, 1.5)[k]
+                anello = []
+                for w in range(lati + 1):
+                    b = w / lati * 2 * math.pi
+                    n = u * math.cos(b) + d.cross(u) * math.sin(b)
+                    anello.append(P.vertice(k, c + n * raggio, n, ((NASTRI[0][0] + 70 + 60 * w / lati) / LATO, 1 - (150 + 500 * t) / LATO), (1.0, 1.0, 0, 1.0)))
+                if prima:
+                    for w in range(lati):
+                        P.l[k][1].append((prima[w], prima[w + 1], anello[w + 1], anello[w]))
+                        P.l[k][5].append(0)
+                prima = anello
+            if k == 0:  # le dita del piede
+                fuori = (punti[0] - punti[1]).normalized()
+                for q in range(7):
+                    b = q / 7 * 6.283
+                    lato = (fuori.cross(SU).normalized() * math.cos(b) + SU * math.sin(b) * 0.7)
+                    p0, p1, p2 = punti[0], punti[0] + fuori * 0.035 + lato * 0.03, punti[0] + fuori * 0.05 + lato * 0.055
+                    for da, al in ((p0, p1), (p1, p2)):
+                        w = (al - da).cross(SU).normalized() * grosso * 0.35
+                        n = (lato + SU).normalized()
+                        quattro = [P.vertice(0, c, n, ((NASTRI[1][0] + 100) / LATO, 0.6), (1.5, 1.0, 0, 0.6)) for c in (da - w, da + w, al + w, al - w)]
+                        P.l[0][1].append(tuple(quattro))
+                        P.l[0][5].append(0)
+
+    for x, y, verso, lungo, piega, grosso, alza in (
+        (-0.10, -0.20, 0.3, 1.25, 7.6, 0.015, 0.03), (0.30, 0.16, 2.6, 1.05, -6.8, 0.013, 0.05), (-0.46, 0.06, 4.4, 0.95, 5.6, 0.014, 0.03),
+        (0.62, -0.24, 5.6, 0.90, 4.4, 0.013, 0.0), (-0.30, -0.52, 3.5, 0.95, -4.6, 0.014, 0.0), (-0.98, 0.22, 2.2, 0.80, 5.0, 0.013, 0.0), (0.12, 0.44, 0.6, 1.0, 5.2, 0.013, 0.02)):
+        gambo_lungo(x, y, verso, lungo, piega, grosso, alza)
+
+    # le alghe cadute portandole verso le aiuole (dalla parte di x negativo) e qualcuna attorno
+    for i in range(12):
+        if i < 9:
+            x, y = -0.95 - 0.13 * i + r.normal(0, 0.08), 0.15 + r.normal(0, 0.28)
+        else:
+            a = r.uniform(-1.8, 1.8)
+            x, y = math.cos(a) * 1.15, math.sin(a) * 0.95
+        verso = r.uniform(0, 6.283)
+        for j in range(int(r.integers(1, 4))):
+            lungo, s = r.uniform(0.30, 0.70), int(r.integers(1 << 30))
+            for k, (passi, colonne) in enumerate(((8, 2), (4, 1), (2, 1))):
+                if k < 2 or j == 0:
+                    striscia(k, percorso(x, y, verso + j * 0.45, lungo, passi, 0.004 * j, r.normal(0, 0.8) if k == 0 else 0.3, np.random.default_rng(s)), r.uniform(0.070, 0.115) * (1, 1.2, 1.8)[k], NASTRI[(i + j) % 2], (LATO, LATO), 0, r.uniform(0.6, 1.0), r.uniform(0.6, 0.95), colonne, 0.20, s % 628 / 100, 0.55)
     P.finisci()
 
 
@@ -193,6 +253,7 @@ def foglio(cartella):
         c = c * (1 - k) + np.array(punta) * k
         c *= (0.72 + 0.16 * vene + 0.30 * (macchie - 0.5) + 0.22 * (bolle - 0.5))[..., None]
         punti = gaussian_filter((r.random((h, w)) > 0.9996).astype(float), 1.1) * 7
+        c *= 1.75  # i vertici tengono il tono solo fino a 1: il chiaro sta qui
         c += np.clip(punti, 0, 1)[..., None] * 0.12  # crosticine di briozoi e sale
         # fuori dalla sagoma continua il colore piu' vicino, cosi' il bordo non si sporca da lontano
         vicino = distance_transform_edt(~dentro, return_distances=False, return_indices=True)

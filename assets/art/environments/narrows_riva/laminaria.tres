@@ -8,5 +8,5 @@
 shader = ExtResource("1_shader")
 shader_parameter/colore = ExtResource("2_colore")
 shader_parameter/normali = ExtResource("3_normali")
-shader_parameter/bagnate = 0.75
-shader_parameter/riflesso = 0.6
+shader_parameter/bagnate = 0.9
+shader_parameter/riflesso = 0.65
