@@ -127,6 +127,8 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** nostra.
 - **Come funziona:** Ardesie da lontano cotte in una texture che si ripete, con cambio netto (`far_from` in `FinishedCorner`).
 - **Esito:** Lastre e vimini più fini di un pixel tremolano a ogni passo, le mipmap no; 4 MB in tutto. Le lastre di bordo sono ripetute identiche dall'altra parte: nessuna giunta. Scartati: il passaggio a puntini di Godot (si vede attraverso la cesta) e la cesta liscia senza intreccio (sembra un secchio). Il tremolio si misura con `tools/godot/shimmer_check.tscn`.
+- **Misurato:** scelta contro due alternative scartate (puntini di Godot e cesta liscia). Il tremolio si misura con `shimmer_check`, ma i numeri non sono annotati; millisecondi non misurati.
+- **Verdetto:** **Buona contro il tremolio; effetto sulla fluidità non misurato.** Costa 4 MB.
 
 ### Torre a facce con pietre piegate sugli spigoli
 - **Che cosa fa:** Una torre ottagonale in cui le pietre d'angolo sono intere, una lunga e una corta, e non due muri accostati. In alto una galleria più larga del fusto, portata da mensole; gli spigoli dal lato del vento sono rotti davvero.

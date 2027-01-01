@@ -47,6 +47,16 @@
 		"cerca": 9.0,
 		"spazio": 9.0
 	},
+	"battigia": {
+		"gruppo": "Sea",
+		"misura": 7.0,
+		"portata": 35.0,
+		"livello": 0.0,
+		"punti": [
+			[3.0, -0.3, 47.25], [13.0, -0.3, 45.25], [23.0, -0.3, 47.75],
+			[33.0, -0.3, 47.75], [43.0, -0.3, 45.75], [53.0, -0.3, 47.5]
+		]
+	},
 	"vento": {
 		"gruppo": "Wind",
 		"suoni": ["amb_narrows_cliff_wind_01", "amb_narrows_cliff_wind_02"],
