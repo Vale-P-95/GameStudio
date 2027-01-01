@@ -2,8 +2,37 @@
 
 Grigio percorribile, seconda misura: Valerio ha chiesto la nave più grande del 25% e meno legno monocromo (28/12/2026, 16:25). Misure in `tools/blender/narrows_porto/zone/relitto.py`, disegni con `disegna_relitto.py`, fonti in [relitti e cocche](../../../docs/ricerche/relitti-e-cocche/README.md). Skill usata: `level-design`.
 
+**Modello finito, a passi (1/1/2027):** 1 scafo, ponte, stiva e cabina: fatto, aspetta il parere di Valerio; 2 albero, corde, argano, carico e arredi; 3 roccia della secca e pontiletto. Script: `tools/blender/narrows_porto/zone/relitto_nave.py`.
+
+## Nave nera (D-118, supera gli aspetti descritti sotto)
+Script: `relitto_nave.py` (scafo) e `relitto_poppa.py` (poppa e cio' che sporge). Tavole: [prima e dopo](../../../production/qa/evidence/narrows-porto/nave-nera-prima-dopo-2027-01-01.jpg), [misure](../../../production/qa/evidence/narrows-porto/nave-nera-misure-2027-01-01.jpg).
+
+| Misura | Prima | Ora | Navi vere |
+|---|---|---|---|
+| Scafo | 28,8 x 9,0 m (3,2 a 1) | 28,8 x 8,25 m (3,5 a 1) + 1,4 m di sbalzo | Mayflower II 27 x 7,8 m; Golden Hinde 31,1 x 7,0 m |
+| Specchio a terra / al dragante | 5,2 / 7,2 m | 4,2 / 6,7 m | stretto in basso, largo sopra |
+| Cabina | alta 3,3, lunga 5,1 m | alta 2,9, lunga 6,5 m | alta circa 2 m (stima) |
+| Porta segata | 1,75 x 2,7 m | 1,3 x 2,7 m | - |
+
+Cabina e stiva restano piu' alte del vero per la telecamera. **Ogni pezzo ha un motivo:** le cinte legano lo scafo; la mensola allarga le sartie e i suoi ferri scaricano sulla seconda cinta; l'albero pende verso il porto, quindi le sartie di ponente sono tese e quelle di levante pendono; gli sportelli danno aria e luce alla stiva; il timone e' girato verso il mare e libera la porta; le tavole dello specchio sono oblique come nelle poppe quadre; l'ariete dello stemma e' quello della polena. Niente cannoni, niente fasce dipinte.
+**Colori:** pece su fianchi e cinte, pece consumata con il rovere che affiora sui fianchi della cabina, spigoli delle cinte piu' chiari perche' si leggano in ombra, legno nudo negli intagli, ruggine solo sotto i ferri.
+**Foto di riferimento** (Flickr, CC BY 2.0): HMS Surprise, tiarescott e Port of San Diego; Mayflower II, Jeff Egnaczyk; USS Constitution, Abi Skipp; Vasa, Derek Morrison.
+**Seconda tappa: prua, ponte, argano, albero** (`relitto_prua.py`, `relitto_alberatura.py`; [prima e dopo](../../../production/qa/evidence/narrows-porto/nave-nera-prua-prima-dopo-2027-01-01.jpg), [misure](../../../production/qa/evidence/narrows-porto/nave-nera-prua-misure-2027-01-01.jpg)).
+
+| Misura | Modello | Navi vere |
+|---|---|---|
+| Albero, dalla chiglia alla rottura | circa 20 m, 62 cm in basso | regola: 2,5 volte la larghezza, 20,6 m; circa 57 cm (stima) |
+| Bompresso | circa 11,5 m, spezzato | regola: come l'albero di prua, 18 m intero |
+| Sperone oltre la ruota | 4,4 m | 4-6 m (stima dalle foto) |
+| Ancora | 2,7 m | 2,5-3,5 m (stima) |
+| Parapetto di prua | circa 0,9 m | circa 1 m (stima) |
+
+La regola e' quella riportata da [Jonas Moore](https://distantreader.org/stacks/earlyprint/txt/A50859.txt), che la da' come indicativa. **Perche' ogni pezzo e' li':** il bompresso e' legato allo sperone con la trinca; l'ancora di levante e' rimasta appesa alla gru, a ponente pende solo la gomena; il corrimano alto di ponente si e' rotto nell'urto; la coffa sta dove finiscono le sartie; la fune dell'argano va dritta al bozzello dell'albero, e quando la cima si alza il modello cambia con lei. L'argano resta orizzontale perche' la fune lo prende di fronte; quello della foto di HMS Victory e' verticale.
+**Foto di riferimento** (Flickr, CC BY 2.0): CaptMikey9, Roser Goula, Ian Dick, Forsaken Fotos, xiquinhosilva, Port of San Diego.
+**Mancano:** stiva e cabina (terza tappa), roccia della secca e pontiletto.
+
 ## La nave
-Cocca da carico di 29 m per 9, un albero di 19 m, cabina sotto il cassero. **Proposta, non ancora trama:** portava macine da mulino. Una mareggiata l'ha posata su due denti di roccia; il peso delle macine, al centro, l'ha spezzata a metà. La poppa è rimasta dritta, la prua è bassa. I pescatori hanno segato una porta nel fasciame, preso vele e cordame, e tengono in stiva le nasse. Stavano sollevando la cima dell'albero con l'argano di prua: la fune è ancora tesa.
+Nave da carico di 29 m, un albero di 19 m, cabina sotto il cassero. **Proposta, non ancora trama:** portava macine da mulino. Una mareggiata l'ha posata su due denti di roccia; il peso delle macine, al centro, l'ha spezzata a metà. La poppa è rimasta dritta, la prua è bassa. I pescatori hanno segato una porta nel fasciame, preso vele e cordame, e tengono in stiva le nasse. Stavano sollevando la cima dell'albero con l'argano di prua: la fune è ancora tesa.
 
 ## Il giro
 1. Dalla scala si arriva a poppa. Porta segata nel fasciame; sopra, una finestra della cabina.
@@ -14,7 +43,7 @@ Cocca da carico di 29 m per 9, un albero di 19 m, cabina sotto il cassero. **Pro
 6. Strada alta: tre salti di 2,2 m su due scogli fino alla prua. Chi cade è nel campo e risale.
 7. L'argano solleva la cima. In cabina la cassa sta al sole, sotto il tetto crollato; il focolare è contro la parete.
 8. Dalla cabina si apre la grata: cala una scala, e stiva e ponte restano collegati. La scala sta sul bordo di prua della botola, lunga 2,25 m verso poppa: quando Wren comincia a scendere la vista le gira dietro in mezzo secondo e passa dalla botola con lei.
-9. Le tavole del tetto cadute dentro fanno da rampa fino alla vedetta, facoltativa. Dal ponte la vedetta non si raggiunge: una prova automatica lo controlla, perché altrimenti si salterebbe l'argano.
+9. Le tavole del tetto cadute dentro fanno da rampa fino alla vedetta, facoltativa; le assi spezzate che pendono dal bordo la fermano in cima alla rampa, dove si arrampica. Dal ponte la vedetta non si raggiunge: una prova automatica lo controlla, perché altrimenti si salterebbe l'argano.
 
 ## Misure
 Ponte a 6 gradi in lungo, prua a 9,6, salti sotto 2,5 m, un solo scontro. Stiva alta 4,3 m, larga 5,3-6,1 m a terra; cabina alta 3,1 m, larga 7,4; campo 11 x 14 m. La secca si è allargata di 1-3 m per lato: intorno alla nave si passa ovunque.

@@ -240,6 +240,20 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Immagine:** [resa in Godot](../../production/qa/evidence/narrows-porto/casotto-cava-spiaggia-2026-12-30.jpg)
 - **Errori da non rifare:** E-291, E-307. I blocchi con la texture dello scisto sembravano granito arrugginito: ora sono la pietra grigia del porto virata al blu.
 
+### Relitto della secca: nave spezzata con ordinate vere e pittura che si scrosta
+- **Che cosa fa:** La nave spezzata della secca: fasciame a corsi sovrapposti, ordinate, bagli, ponte, stiva, cabina, rampa e puntelli, costruiti asse per asse sulle misure del grigio.
+- **Stato:** in prova dal 1/1/2027 (nodo `Relitto` nella scena con le zone nuove). Nave nera (D-118): poppa, prua, ponte, argano e albero fatti; restano grigi carico, arredi e tutta la roccia della secca.
+- **Dove sta:** [relitto_nave.py](../../tools/blender/narrows_porto/zone/relitto_nave.py), misure in [relitto.py](../../tools/blender/narrows_porto/zone/relitto.py), materiali in [materiali.py](../../tools/blender/narrows_porto/superfici/materiali.py).
+- **Scafo:** il fasciame sta nei 7 cm esterni del muro grigio, le ordinate occupano il resto dello spessore: Wren tocca ancora il grigio. Le ordinate forti stanno dove il grigio aveva le sue, le altre non sporgono più di 4 cm dal muro grigio. `striscia()` piega un'asse su una superficie qualunque, `schegge()` ne consuma la punta.
+- **Pittura:** ogni asse porta un materiale solo (rosso, ocra, pece, nudo), scelto dal suo corso in `mano_poppa()` e in `specchio()`; una su otto è stata cambiata e resta nuda. La vernice si scrosta nello shader comune `superficie_porto`. La prima versione la scriveva nel colore dei vertici: sembrava una macchia piatta.
+- **Assi che si leggono:** contano lo smusso scuro sui bordi, il tono diverso per asse (da 0,70 a 1,06) e il corso da 31 cm invece di 42; la grana fitta da sola faceva rumore.
+- **Cabina:** `fodera()` chiude con assi ritte lo spazio fra una costa e l'altra, così le coste escono dalla parete per metà.
+- **Materiali:** nomi in `MATERIE`, UV in metri veri; nove varianti nuove senza immagini proprie. `legno_marcio` è troppo scuro per la stiva: la sua sostituta è `stiva_legno`. `relitto_nave.py` decide da sé da che parte guarda ogni faccia: ricalcolare le normali in Blender le rovesciava sulle assi con due materiali.
+- **Nave nera, prua e alberatura:** [relitto_prua.py](../../tools/blender/narrows_porto/zone/relitto_prua.py) e [relitto_alberatura.py](../../tools/blender/narrows_porto/zone/relitto_alberatura.py). La polena nasce da solidi fusi con `REMESH`, poi ridotti e incisi; le vele cadono davvero (`cade`), da lontano con una maglia su quattro; `CimaCaduta` e `CimaAlzata` si scambiano con il cancello. Il nero vero (albedo 0,011) in ombra era un buco: a 0,03 e neutro si leggono le tavole e al sole resta nero; una vernice calda con molto rovere scoperto faceva la prua marrone.
+- **Costo:** nave nera, 320 mila triangoli visibili da vicino (327 mila nel file), 59 mila da lontano, 22 MB.
+- **Costo, passo 1:** 154 mila triangoli da vicino in 16 pezzi, circa 33 mila da lontano (prima 716 mila), modello di 13 MB, nessuna texture nuova. Il risparmio viene dai punti messi solo dove la forma cambia, dai chiodi a cinque facce e dalle travi a otto lati; i pochi legni grossi restano quelli ad ascia (`fine=True`). Memoria video e fps sul PC non misurati.
+- **Fonte:** nostra; tavole approvate il 28/12/2026 e fonti in [relitti e cocche](../ricerche/relitti-e-cocche/README.md).
+- **Immagine:** [tavola, prima e dopo](../../production/qa/evidence/narrows-porto/relitto-passo1-2027-01-01.jpg)
 ### Pontile, cancello dello scivolo e panca: incastri veri e due ante disuguali
 - **Che cosa fa:** sostituisce tre pezzi grigi con costruzioni in cui si vede che cosa regge che cosa, e fa aprire davvero il cancello.
 - **Stato:** nel porto di prova dal 1/1/2027, nodi `Pontile`, `Cancello` e `Panca`; approvati da Valerio l'1/1/2027.

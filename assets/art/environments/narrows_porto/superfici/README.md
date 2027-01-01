@@ -28,11 +28,25 @@ si cambiano in un nuovo `.tres`, senza immagini nuove.
 | `blocchi_al_sole` | ponte di corda: piloni sulla cima, asciutti e chiari | 1.5 | blocchi_pilone, 2048 | 0 (già contate) |
 | `assi_calpestate` | ponte: assi dove si passa | 1 | assi_calpestate, 2048 | 10.7 |
 | `canapa_grossa` | ponte: gomene portanti e corrimano | 0.16 | canapa_grossa, 1024 | 2.7 |
+| `fasciame_nero`, `cinta_nera` | nave nera: fasciame e cinte di pece | 1 e 1.2 | assi_mare e trave_vecchia, 2048 | 0 (già contate) |
+| `fasciame_consumato` | nave nera: fianchi della cabina, pece mangiata dal sole | 1 | assi_mare, 2048 | 0 (già contate) |
+| `legno_scolpito` | nave nera: cornici e stemma | 0.8 | come `legno_nave` | 0 (già contate) |
+| `albero_nave` | nave nera: albero, bompresso, pennone, aste | 1 | come `legno_nave` | 0 (già contate) |
+| `vela_ocra` | nave nera: vela strappata | 1.2 | tela_cerata | 0 (già contate) |
+| `vetro_nave` | nave nera: finestre e lanterna | - | nessuna | 0 |
+| `colatura` | ruggine e sale sotto i ferri, colore dai vertici | - | colatura_ca, 512 | 0.3 |
 | `fasciame_rosso` | relitto: scafo dipinto di rosso | 1 | assi_mare, 2048 | 0 (già contate) |
 | `fasciame_ocra` | relitto: fascia ocra | 1 | assi_mare, 2048 | 0 (già contate) |
 | `fasciame_nudo` | relitto: legno senza vernice, con marea | 1 | assi_mare, 2048 | 0 (già contate) |
 | `legno_marcio` | relitto: interno, chiglia, coste rotte | 0.8 | legno_marcio, 2048 | 10.7 |
-| `ferro_forgiato` | staffe, fasce, catene, chiodi | 0.5 | ferro_forgiato, 1024 | 2.7 |
+| `fasciame_pece` | relitto: opera viva, pece sbiadita | 1 | assi_mare, 2048 | 0 (già contate) |
+| `stiva_legno` | relitto: assi e pagliolo visti da dentro | 1 | assi_mare, 2048 | 0 (già contate) |
+| `trave_relitto` | relitto: coste, bagli e traverse al riparo | 1 | assi_mare, 2048 | 0 (già contate) |
+| `ferro_nave` | relitto: cardini, fasce e chiodi mangiati dal sale | 0.5 | ferro_forgiato, 1024 | 2.7 |
+| `legno_nave` | relitto: murate, puntelli, dritti e telai al sole | 1 | assi_mare, 2048 | 0 (già contate) |
+| `cabina_rossa` | relitto: pareti della cabina | 1 | assi_mare, 2048 | 0 (già contate) |
+| `cabina_ocra` | relitto: fasce della cabina | 1 | assi_mare, 2048 | 0 (già contate) |
+| `ferro_forgiato` | staffe, fasce, catene, chiodi | 0.5 | ferro_forgiato, 1024 | 0 (già contate) |
 | `ferro_carico` | montacarichi: catene, ganci, fasce lucidate dall'uso | 0.5 | ferro_forgiato, 1024 | 0 (già contate) |
 | `ferro_arrugginito` | chiodi e ferri del relitto | 0.5 | ferro_rugginoso, 1024 | 2.7 |
 | `larice_marea` | pontile della spiaggia: assi e travi | 1 | assi_mare, 2048 | 0 (già contate) |

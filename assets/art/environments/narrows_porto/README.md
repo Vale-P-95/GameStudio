@@ -51,6 +51,7 @@
 | scisto | 1,6 m, 4K (orm 2K) | [tiger_rock](https://polyhaven.com/a/tiger_rock), con `zone/materiali_corderia.py` | 48 MB |
 | arenaria | 1,7 m, 4K (orm 2K) | [rock_2](https://polyhaven.com/a/rock_2), con `zone/materiali_corderia.py` | 48 MB |
 | legno_barca | 0,8 m, 2K | [wood_peeling_paint_weathered](https://polyhaven.com/a/wood_peeling_paint_weathered), con `zone/materiali_corderia.py` | 16 MB |
+| fasciame_*, stiva_legno, trave_relitto, legno_nave, cabina_*, ferro_nave (relitto) | 1 m (ferro 0,5) | nessuna texture sua: vedi [superfici](superfici/README.md) | 0 MB |
 | tela_sacco | 0,8 m, 2K | [rough_linen](https://polyhaven.com/a/rough_linen), con `zone/materiali_corderia.py` | 16 MB |
 | corno_bue | un corno, 1K | nessuna, fatto da `zone/materiali_corderia.py` | 4 MB |
 | corda (cime, rete, vimini) | 0,12 m, 512 | nessuna, fatta dallo script | 0,7 MB |
