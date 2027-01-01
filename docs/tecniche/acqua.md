@@ -4,7 +4,6 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Onde del lago legate al vento
 - **Che cosa fa:** Muove laghi e mari con tre onde che seguono il vento, e fa salire e scendere le barche ormeggiate.
-- **Stato:** in gioco.
 - **Dove sta:** `src/levels/atmosphere/water_waves.gd`, `src/levels/atmosphere/water_motion.gd`, `assets/art/shaders/storybook_water.gdshaderinc`. PR non annotata.
 - **Costo:** non misurato.
 - **Fonte:** adattata: onde di acqua profonda, con velocità che dipende dalla lunghezza ([fisica](../ricerche/fisica/README.md)).
