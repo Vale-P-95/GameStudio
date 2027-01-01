@@ -2,7 +2,7 @@
 
 > **Cosa è già installato e in uso** è in [SETUP_PC.md](SETUP_PC.md). Questo file resta la panoramica di tutte le opzioni; le skill e i plugin di Claude Code sono in [third-party/claude-plugins.md](third-party/claude-plugins.md).
 >
-> In uso: Godot 4.7.2, VS Code, Git + LFS, Blender 5.3.1 (con MCP), Krita 5.3.5, Material Maker 1.8, Claude Code, Higgsfield (piano Plus, collegato a Claude come connettore). Rimandati: ArmorPaint, motore AI di Krita.
+> In uso: Godot 4.7.2, VS Code, Git + LFS, Blender 5.3.1 (con MCP), Krita 5.3.5, Material Maker 1.8, Claude Code, Higgsfield (collegato a Claude come connettore). Rimandati: ArmorPaint, motore AI di Krita.
 
 Legenda costo: **Gratis** · **Freemium** (piano gratuito + piani a pagamento) · **Pagamento**. I prezzi non sono riportati di proposito: cambiano spesso, controllali sul sito ufficiale al momento dell'acquisto.
 

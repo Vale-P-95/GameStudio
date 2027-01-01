@@ -376,7 +376,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### FSR 2 al 67% e scheda Prestazioni
 - **Che cosa fa:** Disegna il 3D più piccolo e lo ricostruisce alla grandezza dello schermo; chi gioca sceglie quanto dal menu Prestazioni.
-- **Stato:** in gioco. Accesa di partenza al 67% (D-095).
+- **Stato:** in gioco. Accesa di partenza al 67% (D-096).
 - **Dove sta:** `src/core/settings/graphics_settings.gd`, `src/ui/settings/graphics_screen.gd`, `src/ui/menu/options_hub.gd`, prova `tools/godot/harbour_options.tscn`. PR 955.
 - **Costo:** guadagno medio nel porto 5,3 ms in QHD e 3,3 in Full HD, fino a 8,8 e 5,3 sulla rupe al tramonto; circa 42 MB di memoria video in più in QHD (GTX 1660 Super, 29/12/2026, contro la risoluzione piena con il suo antialiasing).
 - **Fonte:** trovata (FSR 2.2 di Godot).
