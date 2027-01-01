@@ -159,7 +159,7 @@ def niente_tetti(z):
     z.scatola("muro scala a valle", 26.6, 27.0, 27.8, 30.16, 14.7, 16.4, "muro")  # oltre la gronda della casa 3
     for nome, x0, x1, y0, y1, z0, z1 in (
             ("davanti alla veleria", 5, 27, 33.05, 33.35, VELERIA, VELERIA + 5.5),
-            ("scala delle case", 26.65, 26.95, 23, 36.7, TERRAZZA, VELERIA + 5.5),
+            ("scala delle case", 26.65, 26.95, 25.4, 36.7, TERRAZZA, VELERIA + 5.5),
             ("davanti alla terrazza delle reti", 5, 24, 17.65, 17.95, TERRAZZA, TERRAZZA + 5.5),
             ("scala della porta, lato loggia", 23.55, 23.95, 17, 23, 6, TERRAZZA + 5.5),
             ("scala della porta, sopra il deposito del sale", 23.65, 23.95, 9.9, 17, 6.8, TERRAZZA + 5.5),

@@ -1063,3 +1063,55 @@ In figures 2 and 4 the front foot points down at the toes, like a person testing
 
 CONSTRAINTS: photorealistic, sharp from head to feet. Two arms, two legs and five fingers on each bare hand. No wall, text, numbers, arrows, logos, props, weapons, costume, scenery or other people.
 ```
+
+## Video del passo furtivo, di lato e di fronte (1/1/2027, D-108)
+
+Solo riferimento di movimento, non entrano nel gioco. Higgsfield `seedance_2_0_mini`, 5 s, 720p, 16:9, `bitrate_mode` high, senza audio, 5 crediti l'uno. File in `/mnt/project-files/animazioni/passo-furtivo-higgsfield/`.
+
+**Di lato, due riprese** (job `f9cef9c0-113a-4ccc-a087-f2cda0be675f` = `lato-1.mp4`, **scelta da Valerio**; `40e083ed-56bf-4761-b623-99e6880391b7` = `lato-2.mp4`; primo e ultimo fotogramma `video-inizio.png` e `video-fine.png`, pose 1 e 5 della tavola bassa). Testa a 1,29-1,37 m, piedi fermi, destra e sinistra giuste. Difetti: quattro passi da circa 80 cm invece di sei da 55, e tallone prima della punta.
+
+```text
+PERFORMANCE CAPTURE REFERENCE FOR A PLAYABLE GAME ANIMATION: STEALTH WALK, SIDE VIEW. Photorealistic, one continuous take, 5 seconds, real-time speed. Start exactly on the first image and finish exactly on the last image. Same performer, suit and left/right colours throughout.
+
+DESIGN INTENT: this becomes the stealth walk of the young hero in a third-person action-adventure game set in a grounded medieval fantasy world. He passes a few metres behind someone who must not hear him, and stays low enough to remain hidden behind a wall about 1.4 metres high. Each foot tests the ground before it takes weight. He is tense but controlled, patient, ready to sprint. The movement must loop and respond well in the player's hands: steady rhythm, clear foot contacts, no flourish. The fantasy setting is only acting motivation and never appears.
+
+CAMERA: locked on a tripod at waist height, long lens, exact side view. No pan, tilt, zoom, tracking, cut, shake, slow motion, depth-of-field effect or cinematic lighting. The whole body stays inside the frame at constant scale, about 42 percent of the frame height. He crosses the frame from left to right.
+
+STAGE: empty light grey studio, matte floor, soft even light, soft contact shadow under the feet.
+
+TIMING:
+0.0-0.5 s: still in the low ready pose, one quiet breath.
+0.5-4.1 s: six even steps, starting with the orange right foot and alternating orange and blue, one every 0.6 seconds, each about 55 cm long, covering about 3.3 metres. In each step the free foot passes low beside the ankle, the front of the sole touches the floor first, never the heel, then the heel lowers silently, and only then do the hips move over that foot.
+4.1-4.5 s: the last step settles, the knees absorb the weight.
+4.5-5.0 s: he stops low, turns his head towards the camera and listens.
+
+BODY: he keeps the same deep crouch as the first image for the whole walk and never rises between steps. Weight-bearing knees bent about 70 to 80 degrees, torso inclined about 43 degrees, head and hips travel almost level with only 2-3 cm of natural rise and fall. Arms stay bent in front of the ribs and make small balancing movements opposite to the legs. Slight human irregularity from step to step, never robotic.
+
+PHYSICS: real weight and friction. A planted foot never slides, rolls or changes place. Left and right legs never swap or merge when they cross. Limb lengths stay constant. Two arms, two legs, five fingers on each bare hand.
+
+CONSTRAINTS: no costume, cloak, weapon, props, scenery, other people, text, logos or music.
+```
+
+**Di fronte** (job `22c97a1c-df0c-4b0a-9389-95cd16fb6b5c` = `fronte-1.mp4`; riferimenti: attore 2 e `lato-1.mp4`).
+
+Postura, colori e destra/sinistra giusti, ma **non è la stessa camminata vista da davanti**: circa sette passi più brevi invece di quattro, nessuna sosta, appoggi non allineati nel tempo. Alla fine il piede destro esce dal quadro in basso; compaiono una riga sul pavimento e un treppiede al bordo. Serve solo per la larghezza dei piedi, la direzione delle ginocchia e lo spostamento del peso, non come seconda camera.
+
+```text
+PERFORMANCE CAPTURE REFERENCE FOR A PLAYABLE GAME ANIMATION: STEALTH WALK, FRONT VIEW. Photorealistic, one continuous take, 5 seconds, real-time speed.
+
+REFERENCES: the image defines the performer, the suit and its left/right colours. The video defines the performance: repeat the same stealth walk with the same start, the same four long steps, the same foot on every step (orange right foot first, then blue, orange, blue), the same timing, body height and final stop. Change only the viewpoint, as if a second synchronised camera had filmed the same take from the front.
+
+DESIGN INTENT: this second view lets the animators rebuild the exact stance width, knee direction and side-to-side weight shift of a playable stealth walk. The hero of this third-person action-adventure game, set in a grounded medieval fantasy world, moves low and silently behind someone who must not hear him. The setting is only acting motivation and never appears.
+
+CAMERA: locked on a tripod at waist height, directly in front of him, very long lens, so his size grows only slightly as he walks straight towards the camera. No pan, tilt, zoom, tracking, cut, shake, slow motion or cinematic lighting. Whole body inside the frame from hair to soles for the entire take, with clear space above and below.
+
+VIEW: his orange right arm and right leg are on the image left; his blue left arm and left leg are on the image right, in every frame.
+
+BODY: feet land on two close parallel tracks about 15 cm apart, toes pointing forward or slightly outward. Each knee travels above its own toes and never collapses inward. The hips shift sideways over the supporting foot before the other foot leaves the floor. Shoulders stay low and almost level, hands relaxed in front of the ribs, eyes ahead.
+
+STAGE: empty light grey studio, matte floor, soft even light, soft contact shadows.
+
+PHYSICS: real weight and friction, planted feet never slide, constant limb lengths, legs never swap or merge, two arms, two legs, five fingers on each bare hand.
+
+CONSTRAINTS: no costume, cloak, weapon, props, scenery, other people, text, logos or music.
+```

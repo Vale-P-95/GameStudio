@@ -35,9 +35,23 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** Raggi dipinti che seguono il sole.
 - **Esito:** Coni leggeri che puntano sempre al sole disegnato in cielo e si allungano quando è basso (`light_shafts.gd`); prima avevano un angolo fisso e non tornavano.
 
+### Fumo filmato da una simulazione
+- **Che cosa fa:** Il fumo di un fuoco che non si spegne: un velo sfilacciato che sale, si arrotola e si perde, invece di una fila di sbuffi.
+- **Stato:** nel porto di prova dal 1/1/2027: torre della luce (`light_tower.gd`), dentro e sopra il tetto. Approvato da Valerio il 1/1/2027 (D-111).
+- **Dove sta:** `src/vfx/smoke_column.gd`, `assets/art/shaders/smoke_column.gdshader`; i filmati si rifanno con `tools/vfx/make_smoke_column.py fire` e `vent`.
+- **Costo:** due nastri al posto di 84 sbuffi; circa 40 MB di memoria video in più (misurati in cloud). Millisecondi sul PC **non misurati**: in cloud, senza scheda grafica, un fotogramma è stato più lento del 9-22% rispetto agli sbuffi, misura che non vale per il PC.
+- **Fonte:** nostra; il modo di far scorrere un fotogramma sull'altro viene dai "motion vector flipbook" in uso negli effetti.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/fumo-torre-2027-01-01.jpg)
+- **Esito in breve:** densità e forma vicine al video vero
+- **Problema:** gli sbuffi tondi sovrapposti restano batuffoli anche se sono tanti e poco densi.
+- **Come funziona:** lo script fa salire aria calda e sporca in una scatola (peso dell'aria, vortici, cappello che la devia) e fotografa 96 momenti: luce da sei lati, opacità e quanto si sposta ogni pezzo di fumo. Nel gioco un nastro solo segue la strada che il vento dà al fumo e si gira verso chi guarda; fra due momenti il fumo scorre invece di sdoppiarsi.
+- **Come si usa:** `SmokeColumn.over_fire(altezza)` fra un fuoco e un foro, `SmokeColumn.from_hood(raggio)` sopra un cappello. `throat` e `narrows` lo stringono nel foro; `density` 2 copre come due colonne una dietro l'altra; `span` sceglie quale tratto del filmato si vede: mai schiacciarlo in un'altezza diversa, o i rotoli diventano strisce; `reach` nel codice sono i numeri che lo script stampa.
+- **Preso dal vero:** due video Mixkit, [fuoco a legna in un focolare di pietra](https://mixkit.co/free-stock-video/man-serving-hot-water-in-the-forest-2771/) e [comignoli di case](https://mixkit.co/free-stock-video/steam-coming-out-of-household-chimneys-28825/) (fumo o vapore, usato per forma e vento): in entrambi il fumo copre il 12% a metà classifica, il 25% a tre quarti e il 53% nei punti più densi; colore grigio neutro. Il filmato ha la stessa densità; nel gioco è rinforzato con `density` (2,1 dentro, 5,5 fuori) perché si legga contro il cielo.
+- **Limiti:** filmato di 6 secondi dentro e 8 fuori che ricomincia, coperto da due respiri lenti della densità; è un nastro piatto, quindi guardato proprio da sotto perde volume; all'aperto non riceve ombre.
+
 ### Fumo illuminato da sei lati
 - **Che cosa fa:** Il fumo prende luce dal lato giusto, grazie a sei illuminazioni calcolate prima.
-- **Stato:** nel porto di prova dal 1/1/2027: fumo della torre della luce (`light_tower.gd`). Altrove spenta.
+- **Stato:** spenta. Provata sulla torre della luce il 1/1/2027 e sostituita lo stesso giorno dal fumo filmato: gli sbuffi restavano batuffoli.
 - **Dove sta:** `src/vfx/six_way_smoke.gd`, `assets/art/shaders/six_way_smoke.gdshader`; le texture si rifanno con `tools/vfx/make_six_way_smoke.py`; [tech](../tech/tecniche-nuove-rendering-2026-12.md) §C. Scheda dalla PR 685.
 - **Costo:** Millisecondi **non misurati**.
 - **Fonte:** adattata.

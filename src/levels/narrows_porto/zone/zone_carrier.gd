@@ -8,7 +8,11 @@ signal arrived(at_far_end: bool)
 
 const LAYER_WORLD := 1
 const LAYER_PLAYER_BODY := 2
+## Only bodies stop there: neither the camera nor her hands.
+const LAYER_BODIES_ONLY := 1 << 2
 const THICKNESS := 0.3
+## Nearer than this to the way in the platform waits: the bar would come down on her (m).
+const CLEAR_OF_BAR := 0.4
 const WAITING_ROOM := Vector3(2.0, 2.0, 2.4)
 
 ## Side of the square platform (m).
@@ -36,6 +40,9 @@ var _drawn: MeshInstance3D
 var _wait_near: Area3D
 var _wait_far: Area3D
 var _bar: CollisionShape3D
+## Toward the way in of the upper stop, where the bar is.
+var _bar_side := Vector3.ZERO
+var _fence: AnimatableBody3D
 
 
 ## Raises it from an entry of "trasporti" in the layout, painted with `material`. Call once.
@@ -73,6 +80,19 @@ func wear(looks: Array) -> void:
 		look.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_INHERIT
 
 
+## Stops her, not the camera, at these boxes that travel with the platform; from the middle of where
+## she stands.
+func fence(boxes: Array[AABB]) -> void:
+	_fence = AnimatableBody3D.new()
+	_fence.name = "Fence"
+	_fence.collision_layer = LAYER_BODIES_ONLY
+	_fence.collision_mask = 0
+	_fence.position = _platform.position
+	for box in boxes:
+		_fence.add_child(_box(box.size, box.get_center()))
+	add_child(_fence)
+
+
 ## Height of where she stands, as it is drawn between one tick and the next.
 func height() -> float:
 	return to_local(_platform.get_global_transform_interpolated().origin).y
@@ -106,11 +126,18 @@ func _physics_process(delta: float) -> void:
 		return
 	if not _armed:
 		return
+	if _is_under_the_bar(wren.global_position):
+		_dwelt = 0.0
+		return
 	_dwelt += delta
 	if _dwelt >= dwell:
 		freed = true
 		_armed = false
 		_leave(1.0 - roundf(_along))
+
+
+func _is_under_the_bar(at: Vector3) -> bool:
+	return _along > 0.5 and _platform.to_local(at).dot(_bar_side) > side * 0.5 - CLEAR_OF_BAR
 
 
 func _leave(goal: float) -> void:
@@ -128,6 +155,8 @@ func _travel(delta: float) -> void:
 	var done := minf(_elapsed * speed / near.distance_to(far), 1.0)
 	_along = _goal if done >= 1.0 else lerpf(_start, _goal, smoothstep(0.0, 1.0, done))
 	_platform.position = near.lerp(far, _along)
+	if _fence != null:
+		_fence.position = _platform.position
 	if done >= 1.0:
 		_moving = false
 		if _bar != null:
@@ -138,11 +167,12 @@ func _travel(delta: float) -> void:
 ## A bar across the way in of the upper stop, there while the platform is not.
 func _guard_the_drop(way_in: Array) -> void:
 	var out := Vector3(way_in[0], 0.0, way_in[1]).normalized()
+	_bar_side = out
 	var body := StaticBody3D.new()
 	body.collision_layer = LAYER_WORLD
-	body.position = far + out * (side * 0.5 + 0.1)
+	body.position = far + out * (side * 0.5 + 0.15)
 	var across := Vector3(out.z, 0.0, out.x).abs() * side
-	_bar = _box(across + out.abs() * 0.2 + Vector3.UP * 1.4, Vector3.UP * 0.7)
+	_bar = _box(across + out.abs() * 0.1 + Vector3.UP * 1.4, Vector3.UP * 0.7)
 	body.add_child(_bar)
 	add_child(body)
 

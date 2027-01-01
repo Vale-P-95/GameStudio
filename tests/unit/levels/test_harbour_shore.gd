@@ -125,7 +125,8 @@ func test_the_light_shadows_of_the_low_plants_can_be_made_whole_again() -> void:
 
 ## The plants that both show and throw their own shadow.
 func _casting(plants: ShorePlants) -> int:
-	return plants.get_children().reduce(
+	# The thorns that stop her are a child too: only what is drawn counts.
+	return plants.find_children("*", "MeshInstance3D", false, false).reduce(
 		func(count: int, drawn: MeshInstance3D) -> int:
 			return count + int(drawn.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_ON),
 		0

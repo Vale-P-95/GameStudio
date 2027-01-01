@@ -35,6 +35,8 @@ const LANTERN := 0.3
 const ARM := 0.6
 const ROCK: Array[String] = ["Grotta", "Pilastri", "Nicchia", "rupe_nord_4"]
 const TURNS := 16
+## The radius of the hole in the roof of the tower (m): FORO in torre.py.
+const HOLE := 0.72
 
 var _level: NarrowsZone
 
@@ -189,10 +191,36 @@ func test_every_cellar_lantern_is_on_a_wall() -> void:
 
 func test_the_smoke_of_the_tower_fits_the_hole_and_comes_out_above_it() -> void:
 	var tower: LightTower = _level.get_node(^"Torre")
-	var inside: SixWaySmoke = tower.get_node(^"SmokeInside")
-	var outside: SixWaySmoke = tower.get_node(^"SmokeOutside")
+	var inside: SmokeColumn = tower.get_node(^"SmokeInside")
+	var outside: SmokeColumn = tower.get_node(^"SmokeOutside")
 	assert_float(inside.position.y).is_greater(tower.fire_at.y)
-	assert_float(inside.position.y + inside.speed.x * inside.life).is_greater(tower.vent_at.y)
+	assert_float(inside.position.y + inside.extent.y).is_greater(tower.vent_at.y)
 	assert_float(outside.position.y).is_greater(tower.vent_at.y)
-	assert_float(inside.size * inside.growth * 0.5).is_less(tower.hood_radius)
-	assert_float(outside.ring).is_equal_approx(tower.hood_radius, 0.01)
+	# Where it meets the roof the film is no wider than the hole, and it has narrowed by then.
+	assert_float(inside.extent.x * inside.throat * 0.5).is_less(HOLE)
+	assert_float(inside.position.y + inside.extent.y * inside.narrows.y).is_less_equal(
+		tower.vent_at.y + 0.05
+	)
+	# The smoke outside comes from all around the hood, not from inside it.
+	assert_float(outside.in_front).is_equal_approx(tower.hood_radius, 0.01)
+
+
+## Leaves of doors and shutters, and tall gorse: her body finds them where they are seen.
+func test_open_leaves_and_tall_gorse_stop_her_body() -> void:
+	await PhysicsTicks.run(self, 3)
+	var space := _level.get_world_3d().direct_space_state
+	var solid: Array[Node3D] = []
+	for room: String in ["LocandaInterno", "CasaPescatori"]:
+		solid.append_array(_level.get_node(room + "/Ante").find_children("*", "", false, false))
+	for thorns: Node in _level.find_children("Thorns", "", true, false):
+		solid.append_array(thorns.find_children("*", "", false, false))
+	assert_int(solid.size()).is_greater(100)
+	for shape in solid:
+		var query := PhysicsPointQueryParameters3D.new()
+		query.position = shape.global_position
+		query.collision_mask = NarrowsZone.BODY_LAYER
+		(
+			assert_array(space.intersect_point(query))
+			. override_failure_message("%s non ferma" % shape.get_path())
+			. is_not_empty()
+		)

@@ -343,12 +343,13 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Salti nuovi, atterraggi, passo furtivo e corsa laterale
 - **Che cosa fa:** Darà a Wren due salti nuovi, atterraggi diversi per altezza, camminata accovacciata e corsa laterale.
-- **Stato:** in prova. Prime pose respinte da Valerio il 1/1/2027; si rifanno dai video veri. Niente nel gioco.
+- **Stato:** in prova. Prime pose respinte da Valerio il 1/1/2027. Per il solo passo furtivo si provano video generati con Higgsfield (D-108). Niente nel gioco.
 - **Dove sta:** [fonti e video](../ricerche/salti-e-passi/README.md). Le schede respinte sono nella storia della PR 986.
 - **Costo:** nessuno in gioco oltre alle clip.
 - **Fonte:** [video guardati](../ricerche/salti-e-passi/README.md)
 - **Problema:** mancano un salto da fermo che copra i varchi corti, un salto che si aggrappa e il passo furtivo; con il nemico agganciato Wren va di lato con il ciclo della corsa in avanti.
 - **Scartato:** pose ricavate dall'archivio CMU, con lo scheletro stilizzato come riferimento, e pose scritte a mano. Le mosse non si capivano e mancava il video vero (E-292).
+- **Visto nella prova Higgsfield (Seedance Mini):** con primo e ultimo fotogramma dati, il video di lato tiene altezza, colori e piedi fermi, ma decide da solo quanti passi fare (quattro lunghi invece di sei) e appoggia il tallone per primo. Il numero di passi si guida con la distanza tra i due fotogrammi, non con le parole. Il video di fronte ricavato da quello di lato non è sincronizzato: non vale come seconda camera.
 - **Come funziona:** per ogni mossa un video vero di lato, pose ricavate dai suoi fotogrammi, tavola con il fotogramma accanto a Wren, poi animazione.
 
 ### Passo furtivo da video generato
