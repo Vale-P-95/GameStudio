@@ -17,6 +17,17 @@ func before_test() -> void:
 	await PhysicsTicks.run(self, 5)
 
 
+func after_test() -> void:
+	OldWren.restore()
+
+
+## Same test scene again, on the body that still has the paused moves.
+func _reload_as_old_wren() -> void:
+	_runner.scene().free()
+	OldWren.use()
+	await before_test()
+
+
 func test_active_weapon_model_rides_in_the_hand_once_drawn() -> void:
 	var held := func() -> Array:
 		return _player.weapon_pivot.get_children().filter(
@@ -35,6 +46,10 @@ func test_active_weapon_model_rides_in_the_hand_once_drawn() -> void:
 
 
 func test_switching_moves_the_other_pole_to_the_back() -> void:
+	# The realistic Wren carries one sword only.
+	assert_int(_player.stats.melee_weapons.size()).is_equal(1)
+	# PAUSED MOVE: bring back to the realistic Wren when the second weapon returns.
+	await _reload_as_old_wren()
 	var rig: EquipmentRig = _runner.find_child("EquipmentRig")
 	var back := rig.slot(rig.back_bone)
 	var first: String = back.get_child(0).name

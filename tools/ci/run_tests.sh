@@ -17,15 +17,23 @@ grep -rlE '^extends[[:space:]]+GdUnitTestSuite' tests --include='*.gd' | LC_ALL=
 total=$(wc -l < "$work/all")
 [ "$total" -gt 0 ] || { echo "::error::Nessun file di test trovato"; exit 1; }
 
-# Dal più lento al più veloce, ognuno nel gruppo più scarico. Chi non è in elenco vale 1 secondo.
-awk 'NR == FNR { if ($0 !~ /^#/ && NF == 2) cost[$1] = $2; next }
-     { print (($1 in cost) ? cost[$1] : 1), $1 }' "$times" "$work/all" \
-  | LC_ALL=C sort -k1,1nr -k2,2 \
+# Il porto è il livello che pesa di più in memoria: caricato in più processi insieme esaurisce i
+# 16 GB della macchina, che si spegne senza risultati. I file che lo nominano vanno tutti nel
+# gruppo 1, così in memoria ce n'è al massimo uno (docs/ERRORI.md).
+xargs grep -lE 'narrows_porto|narrows_zone|harbour|Harbour' < "$work/all" > "$work/harbour" || true
+
+# Prima i file del porto, nel gruppo 1. Gli altri, dal più lento al più veloce, ognuno nel gruppo
+# più scarico. Chi non è in elenco vale 1 secondo.
+awk 'FILENAME == ARGV[1] { if ($0 !~ /^#/ && NF == 2) cost[$1] = $2; next }
+     FILENAME == ARGV[2] { harbour[$1] = 1; next }
+     { print (($1 in harbour) ? 0 : 1), (($1 in cost) ? cost[$1] : 1), $1 }' \
+    "$times" "$work/harbour" "$work/all" \
+  | LC_ALL=C sort -k1,1n -k2,2nr -k3,3 \
   | awk -v n="$groups" -v dir="$work" '{
       best = 1
-      for (g = 2; g <= n; g++) if (load[g] + 0 < load[best] + 0) best = g
-      load[best] += $1
-      print $2 > (dir "/group-" best)
+      if ($1 == 1) for (g = 2; g <= n; g++) if (load[g] + 0 < load[best] + 0) best = g
+      load[best] += $2
+      print $3 > (dir "/group-" best)
     }'
 
 pids=()
@@ -41,6 +49,35 @@ for g in $(seq 1 "$groups"); do
     -rd "res://reports/gruppo-$g" --ignoreHeadlessMode > "test-$g.log" 2>&1 &
   pids+=($!)
 done
+
+# Memoria mentre i gruppi girano: se la macchina si spegne, il registro di GitHub conserva
+# solo ciò che è già stato scritto qui.
+watch_memory() {
+  local n=0 g pid child rss used line suite low=999999
+  declare -A peak peak_suite
+  trap 'for g in $(seq 1 "$groups"); do echo "Picco gruppo $g: ${peak[$g]:-0} MB in ${peak_suite[$g]:-?}"; done
+        echo "Memoria libera minima: $low MB"; exit 0' TERM
+  while true; do
+    used=$(awk '/^MemTotal/ { t = $2 } /^MemAvailable/ { a = $2 } END { printf "%d %d", (t - a) / 1024, a / 1024 }' /proc/meminfo)
+    line="Memoria: usata ${used% *} MB, libera ${used#* } MB"
+    [ "${used#* }" -lt "$low" ] && low=${used#* }
+    for g in $(seq 1 "$groups"); do
+      pid=${pids[$((g - 1))]}
+      child=$(cat "/proc/$pid/task/$pid/children" 2> /dev/null)
+      rss=$(awk '/^VmRSS/ { printf "%d", $2 / 1024 }' "/proc/${child%% *}/status" 2> /dev/null)
+      [ -n "$rss" ] || continue
+      suite=$(grep -ao 'Run Test Suite: res://[^ ]*\.gd' "test-$g.log" | tail -n 1 | sed 's|.*/||')
+      line+=" | g$g $rss MB $suite"
+      if [ "$rss" -gt "${peak[$g]:-0}" ]; then peak[$g]=$rss; peak_suite[$g]=$suite; fi
+    done
+    [ $((n % 6)) = 0 ] && echo "$line"
+    n=$((n + 1))
+    sleep 5 &
+    wait $!
+  done
+}
+watch_memory &
+monitor=$!
 
 failed=0
 for g in $(seq 1 "$groups"); do
@@ -64,6 +101,8 @@ for g in $(seq 1 "$groups"); do
     *) echo "::error::Gruppo $g terminato con codice $code"; failed=1 ;;
   esac
 done
+kill "$monitor" 2> /dev/null
+wait "$monitor"
 
 if [ "$failed" = 0 ]; then
   touch "$work/done"
