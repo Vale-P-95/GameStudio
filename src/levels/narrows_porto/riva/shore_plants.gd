@@ -9,6 +9,14 @@ const LEVELS := 3
 const LOW := 0.7
 ## Render layer of the low plants, which OpenSky leaves out of its shadow.
 const LOW_LAYER := 1 << 14
+## Gorse is all thorns: nobody walks into one this tall (m). Only bodies stop there, neither the
+## camera nor her hands.
+const THORNY := "ginestrone"
+const THORNY_FROM := 0.9
+const THORNY_LAYER := 1 << 2
+## The outer twigs give way to who passes by (m).
+const TWIGS := 0.35
+const LEAST_HEART := 0.2
 
 ## All the plants, one mesh for each shape and level: armeria_a_l0, armeria_a_l1 and so on.
 @export var library: PackedScene
@@ -41,9 +49,15 @@ var _far: Array[MeshInstance3D] = []
 
 func _ready() -> void:
 	_read_library()
+	var thorns := StaticBody3D.new()
+	thorns.name = "Thorns"
+	thorns.collision_layer = THORNY_LAYER
+	thorns.collision_mask = 0
 	for i in planting.kinds.size():
 		if is_cleared(planting.places[i].origin):
 			continue
+		if planting.kinds[i].begins_with(THORNY):
+			_stop_at(thorns, mesh_of(planting.kinds[i], LEVELS - 1), planting.places[i])
 		for level in LEVELS:
 			var drawn := MeshInstance3D.new()
 			drawn.mesh = mesh_of(planting.kinds[i], level)
@@ -62,6 +76,10 @@ func _ready() -> void:
 				_split_shadow(drawn, planting.kinds[i])
 			elif level == LEVELS - 1 and drawn.mesh.get_aabb().size.y < far_unshaded_under:
 				_far.append(drawn)
+	if thorns.get_child_count() > 0:
+		add_child(thorns)
+	else:
+		thorns.free()
 	_shade()
 
 
@@ -71,6 +89,21 @@ func is_cleared(at: Vector3) -> bool:
 	return clearings.any(
 		func(plot: PackedVector2Array) -> bool: return Geometry2D.is_point_in_polygon(spot, plot)
 	)
+
+
+## Makes the heart of a bush solid, if it is tall. It is round on top, so nobody stands on it.
+func _stop_at(body: StaticBody3D, mesh: Mesh, at: Transform3D) -> void:
+	var bounds := mesh.get_aabb()
+	var size := bounds.size * at.basis.get_scale()
+	if size.y < THORNY_FROM:
+		return
+	var heart := CapsuleShape3D.new()
+	heart.radius = clampf(minf(size.x, size.z) * 0.5 - TWIGS, LEAST_HEART, size.y * 0.5)
+	heart.height = size.y
+	var shape := CollisionShape3D.new()
+	shape.shape = heart
+	shape.position = at * bounds.get_center()
+	body.add_child(shape)
 
 
 ## Gives the nearest level the shadow of the next one, if its shape is heavy.

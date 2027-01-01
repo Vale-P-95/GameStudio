@@ -1,0 +1,29 @@
+[remap]
+
+importer="2d_array_texture"
+type="CompressedTexture2DArray"
+uid="uid://yog717a3v8qb"
+path.bptc="res://.godot/imported/smoke_fire_a.png-504168a084deea14d3ab65e068f4df5e.bptc.ctexarray"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+
+[deps]
+
+source_file="res://assets/art/textures/vfx/smoke_fire_a.png"
+dest_files=["res://.godot/imported/smoke_fire_a.png-504168a084deea14d3ab65e068f4df5e.bptc.ctexarray"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=true
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+slices/horizontal=12
+slices/vertical=8
