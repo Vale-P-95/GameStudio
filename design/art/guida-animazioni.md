@@ -8,10 +8,12 @@ Una mossa è finita quando passa tutti i controlli qui sotto. La colonna "Come s
 
 Regola di Valerio del 29/12/2026 (D-094), per ogni animazione, di Wren e delle creature: si parte da riprese vere dello stesso movimento, non dall'immaginazione. Lo scavalco è stato respinto due volte con pose inventate e approvato alla prima versione fatta sulle riprese.
 
+**Controllo d'ingresso (1/1/2027).** Senza il link al video e i secondi esatti non si apre Blender. Archivi di movimento, scheletri stilizzati e pose scritte a mano non sostituiscono il video e non si mostrano a Valerio ([REGOLE §3](../../docs/REGOLE.md)).
+
 1. **Cercare** riprese vere del movimento: meglio più persone, di lato e di tre quarti. Per una creatura si usa l'animale vero più vicino per forma e peso. Fonti già raccolte: [`docs/ricerche/`](../../docs/ricerche/) (scavalco, salto, camminata). Prima di scaricare qualcosa serve il sì di Valerio.
 2. **Controllare la licenza.** Senza una licenza che lo permetta, le riprese servono solo per studiare e misurare: nessun file entra nel gioco o nel repo e nessun movimento si copia.
 3. **Scegliere i fotogrammi chiave** (stacco, contatto, passaggio, arrivo) e misurare tempi, angoli delle giunture e punti d'appoggio.
-4. **Scrivere le pose** partendo da bacino e peso, poi affiancarle ai fotogrammi veri nella stessa inquadratura. Gli angoli si confrontano con quelli naturali (`tools/blender/wren/anima/angoli_gambe.py`).
+4. **Ricavare le pose dai fotogrammi chiave**, partendo da bacino e peso, poi affiancarle ai fotogrammi veri nella stessa inquadratura. Ogni posa porta il secondo del video da cui viene. Gli angoli si confrontano con quelli naturali (`tools/blender/wren/anima/angoli_gambe.py`).
 5. **Guardare ogni giuntura piegata** da vicino, in grigio e vestita, dall'inquadratura in cui la vedrà Valerio, e i vestiti da dietro e di lato.
 6. **Mostrare le pose** a Valerio prima di animare, e salvare le fonti in `docs/ricerche/<tema>/README.md`.
 

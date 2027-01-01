@@ -30,7 +30,7 @@ func test_box_of_no_print_holds_nothing() -> void:
 
 
 func test_the_beach_ends_as_the_bed_goes_on() -> void:
-	# The bed has no colours: far from the pools, no gravel. Anything else there draws a line (E-292).
+	# The bed has no colours: far from the pools, no gravel. Anything else there draws a line (E-293).
 	var shore: Node = auto_free(load(SHORE).instantiate())
 	var beach := shore.find_child(HarbourShore.SAND, true, false) as MeshInstance3D
 	var drawn := beach.mesh.surface_get_arrays(0)

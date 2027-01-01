@@ -1,7 +1,7 @@
 """Riscrive il rosso dei vertici di "spiaggia" in riva_porto.glb, senza Blender e senza toccare altro.
 
 Il rosso dice a sabbia.gdshader quanto sono lontane le pozze (0,5 = lontane). Ai bordi deve restare 0,5, come nel
-fondale che continua oltre: se scende, lo shader stende sabbia scura da pozza e si vede una cornice (E-292).
+fondale che continua oltre: se scende, lo shader stende sabbia scura da pozza e si vede una cornice (E-293).
 Stessa formula di posa_porto.py. Uso: python3 tinta_spiaggia.py riva_porto.glb
 """
 import json
