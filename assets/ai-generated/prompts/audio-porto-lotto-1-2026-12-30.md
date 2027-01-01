@@ -30,3 +30,11 @@ Un tasto che invia la scelta, al posto di «copia e incolla». Da verificare con
 - **onda_sabbia (SCARTATO):** `One gentle wave running up a sandy beach and retreating: soft rounded break, hissing foam spreading over sand, then thin water sliding back with tiny bubbles popping, fading out. Calm harbour day, realistic close field recording, one wave only, no gulls, no wind, no music. (4 s, 0,6)`
 - **gru_giro (SCARTATO):** `A heavy timber treadwheel crane house slowly turning on its central oak pivot: deep grinding wood on wood, slow creaking groans of loaded beams, a dry iron collar squeal once, audible mid and high detail. Realistic, close, outdoors, no music, no voice. (3 s, 0,6)`
 
+
+## Lotto 2, 1/1/2027: onda sulla sabbia (4 prese, tenute tutte)
+
+`Beach surf, one small wave: a soft splash as it folds onto sand, then a long wet hiss rushing up the beach, a pause, and a fine fizzing retreat. Calm sea, close field recording, clear beginning and end, no wind, no birds, no music.` (5 s)
+
+Casotto della gru, stesso lotto, scartato da Valerio ("è solo una corda che viene messa in tensione, non mi sembra quello di una gru che muove ruote dentate tramite corde"):
+
+`Men pushing by hand an old wooden hut round on a wooden post: slow dry creak of oak beams, a thick hemp rope stretching, a soft wooden rub, one low groan. Medieval, handmade, slow and uneven. No metal, no gears, no motor, no machine, no squeal, no music.`

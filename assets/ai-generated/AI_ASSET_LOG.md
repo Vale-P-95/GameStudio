@@ -969,3 +969,74 @@ Una tavola con `gpt_image_2_6`, 4K, qualità alta, 3,25 crediti (saldo prima 264
 ## Porto dei Narrows, lotto 1 del 30/12 (ElevenLabs, scelto da Valerio)
 
 `audio/wren/wren_step_{stone,wood,leaves}_NN.wav`, `audio/sfx/sfx_narrows_pawl_01..04.wav`, `audio/sfx/sfx_narrows_wave_break_01..04.wav`. Prompt: [scheda](prompts/audio-porto-lotto-1-2026-12-30.md).
+
+## Porto dei Narrows, lotto 2 del 1/1/2027 (ElevenLabs, scelto da Valerio)
+
+`audio/sfx/sfx_narrows_wave_sand_01..04.wav`. Prompt: [scheda](prompts/audio-porto-lotto-1-2026-12-30.md).
+
+## Attore in tuta per le animazioni di Wren (1/1/2027, D-108)
+
+Solo riferimento di movimento, non entra nel gioco. Higgsfield `muse_image_2_0`, 2K, 16:9, solo testo, 4 varianti, 1 credito in tutto (job `c8b52cd8-76bf-4614-81f3-c37da701c421`, `09d4eecd-62fd-4481-8a78-adc6341c9176`, `f34d088d-762b-46d2-b160-7ff071c43733`, `ae90543c-b4e4-4777-94eb-b1c9396d538f`, nell'ordine attore 1-4). File in `/mnt/project-files/animazioni/passo-furtivo-higgsfield/`.
+
+```text
+GAME ANIMATION CASTING PLATE. Purpose: the one performer who will act every movement reference for the playable hero of a third-person action-adventure game set in a grounded, realistic medieval fantasy world. The hero is young, light on his feet, alert and resourceful; he survives by agility, not by brute force. This context only guides the casting and attitude. Nothing medieval or fantastic is visible in the picture.
+
+IMAGE: one photorealistic 16:9 studio plate showing the SAME man three times in one row, full body, same height, feet on the same baseline, wide empty space between figures: left, front view; centre, exact right-side profile, facing the right edge of the image; right, back view.
+
+SUBJECT: an original man about 20 years old, 1.80 m tall, slim athletic build, long legs, natural human proportions, head about one seventh and a half of his height. Short dark brown hair clear of face, ears and neck. Clean-shaven, calm, focused.
+
+SUIT: one plain, matte, close-fitting stretch training suit, long sleeves and full-length legs, no shine, no folds hiding the joints. His anatomical RIGHT arm and RIGHT leg are burnt orange #C8622D. His anatomical LEFT arm and LEFT leg are steel blue #2F6F8F. Torso, hips and collar are neutral charcoal #4A4A4F. Flat off-white bands, 4 cm wide, circle both elbows, both knees, both ankles and both forearms just above the wrist. In the front view his orange right side is on the image left; in the back view the orange side is on the image right; in the profile the near arm and leg are orange. Hands completely bare, five separate fingers. Plain flat flexible black shoes.
+
+POSE: relaxed neutral stance, feet hip-width, arms slightly away from the body, palms towards the thighs.
+
+CAMERA AND LIGHT: long lens, waist height, no perspective distortion. Seamless light grey studio background #B4B4B4 and matte floor, soft even light, one soft contact shadow.
+
+CONSTRAINTS: no marker balls, sensors, cables, armour, cloak, belt, bag, weapon, gloves, scenery or other people. No text, labels, logos or watermark. Original person, no likeness of anyone real.
+```
+
+## Pose chiave del passo furtivo con l'attore 2 (1/1/2027, D-108)
+
+Solo riferimento di movimento, non entra nel gioco. Higgsfield `nano_banana_3`, 2K, 16:9, `thinking_level` high, 0,75 crediti l'una. File in `/mnt/project-files/animazioni/passo-furtivo-higgsfield/` (`pose-1.png`, `pose-2.png`).
+
+**Prima tavola** (job `a97b5caa-2f1b-4b89-98d8-f33e7e8eb337`, riferimento: attore 2 `09d4eecd-62fd-4481-8a78-adc6341c9176`). Pose 1 e 5 buone; nella 3 il piede di dietro non passa ancora, nella 4 è avanti la gamba sbagliata.
+
+```text
+KEY-POSE SHEET FOR A PLAYABLE GAME ANIMATION: STEALTH WALK. Use the performer in the reference image: same face, body, proportions, suit and left/right colours.
+
+GAMEPLAY PURPOSE: in a third-person action-adventure game set in a grounded medieval fantasy world, the player holds this walk to pass close to someone without being heard and to stay below low cover. The silhouette must say at a glance: low, silent, listening, ready to run. It is a practical human movement: no cartoon tiptoe, no martial-arts pose, no crawling. The fantasy world is context only and is not visible.
+
+LAYOUT: one photorealistic 16:9 plate, five full-body figures of the same man in one row, exact right-side profile, all facing the right edge, same scale, same floor line, clear empty space between figures, nothing overlapping or cropped. His orange right side is nearest to the camera in all five.
+
+SHARED POSTURE: head top at about 75 percent of his standing height. Hips low, knees bent about 65 degrees, torso inclined 35 degrees from the hips with a long natural back, neck raised so the eyes look ahead. Elbows bent, hands relaxed and open in front of the ribs, shoulders loose.
+
+POSES, left to right:
+1. READY: feet staggered, left foot forward and flat, right foot behind on its ball, weight slightly more on the left leg, completely still.
+2. RIGHT CONTACT: right foot reaches one short step ahead, only the outer ball of the foot touches, heel 3 cm above the floor; the weight is still on the bent left leg.
+3. PASSING: all weight on the flat right foot, hips directly above it and no higher than before; left foot passes beside the right ankle, 5 cm above the floor.
+4. LEFT CONTACT: mirror of pose 2, left foot ahead touching with its ball, weight still on the right leg.
+5. LISTENING STOP: same stagger as pose 1, left foot forward and flat, head turned 15 degrees towards the camera, breath held, ready to move again.
+
+BALANCE: every pose could be held by a real person; the centre of mass stays above the supporting foot or between both feet. Small asymmetries, real effort in thighs and ankles.
+
+CAMERA AND LIGHT: long lens, waist height. Plain uniform light grey background #B4B4B4 and matte floor, soft even light, soft contact shadows.
+
+CONSTRAINTS: bare hands with five fingers, two arms and two legs per figure. No motion trails, arrows, numbers, text, logos, props, weapons, costume, scenery or other people.
+```
+
+**Correzione delle gambe** (job `c0235f44-1ab0-4f41-869a-969db0b20eb1`, riferimenti: prima tavola e attore 2). Indicare le gambe per colore funziona meglio che per destra e sinistra. Resta un difetto: nelle pose 2 e 4 la punta del piede davanti è un po' sollevata.
+
+```text
+Correct the key-pose sheet in the first image. It is an animation reference for the stealth walk of the hero in a third-person action-adventure game set in a grounded medieval fantasy world; nothing of that world is visible. The second image shows the performer and his suit.
+
+KEEP UNCHANGED: figure 1 (far left) and figure 5 (far right), the same man, face, hair, suit, colours, scale, floor line, camera, light and plain grey background. Keep the low crouch, the forward torso and the relaxed arms of all five figures. Five figures in one row, all in right-side profile facing the right edge.
+
+CHANGE ONLY THE LEGS AND FEET OF FIGURES 2, 3 AND 4. The orange leg is always the one nearest to the camera, the blue leg is always the far one.
+
+FIGURE 2, soft contact of the orange foot: the ORANGE leg is in front, the BLUE leg is behind. The blue foot is completely flat and carries the weight on a deeply bent blue knee. The orange foot reaches one short step forward and touches the floor only with the front of the sole, just behind the toes. Its heel is lifted 3 cm, higher than its toes. Toes never point up.
+
+FIGURE 3, passing: the ORANGE foot is flat directly under the hips and carries all the weight on a bent orange knee. The BLUE leg is in the middle of its forward swing: the blue foot hangs right beside the orange ankle, its whole sole parallel to the floor and 5 cm above it, touching nothing. The blue knee is slightly ahead of the orange knee.
+
+FIGURE 4, soft contact of the blue foot: the BLUE leg is now in front, clearly visible and extended one short step ahead of the body, and the ORANGE leg is behind. The orange foot is completely flat and carries the weight on a deeply bent orange knee. The blue foot touches the floor only with the front of the sole, its heel lifted 3 cm, higher than its toes. This is figure 2 with the two legs exchanged.
+
+Balanced, physically possible poses with real weight on the supporting foot, hips at the same height in all figures. Two arms, two legs and five fingers on each bare hand. No text, numbers, arrows, logos, props, weapons, costume, scenery or extra people.
+```

@@ -117,6 +117,16 @@ def indice_md(argomenti: list[tuple[str, str, list[dict]]]) -> str:
                 f"| <a id=\"{s['ancora']}\"></a>[{s['titolo']}](tecniche/{argomento}.md#{s['ancora']}) "
                 f"| {s['stato']} | {valore_di(s, 'Che cosa fa').replace('|', '/')} |"
             )
+    righe += ["", "## Verdetti sull'alleggerimento", "",
+              "Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nella scheda.", "",
+              "| Tecnica | Stato | Verdetto |", "|---|---|---|"]
+    for argomento, _, schede in argomenti:
+        for s in schede:
+            verdetto = valore_di(s, "Verdetto")
+            if verdetto:
+                breve = verdetto.split("**")[1] if verdetto.startswith("**") else verdetto.split("\n")[0]
+                righe.append(f"| [{s['titolo']}](tecniche/{argomento}.md#{s['ancora']}) | {s['stato']} "
+                             f"| {breve.rstrip('.:,')} |")
     righe += ["", "## Scartate", "", "Non rifarle senza un motivo nuovo: il perché è nella scheda.", ""]
     for argomento, _, schede in argomenti:
         for s in schede:

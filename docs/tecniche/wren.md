@@ -243,6 +243,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Dove sta:** `tools/blender/wren/corpo/24_lod.py`. PR 890.
 - **Costo:** 267.829 triangoli da vicino, 117.852 dalla distanza di gioco, 25.096 da lontano. Millisecondi non misurati.
 - **Fonte:** inventata
+- **Problema:** Wren intera pesa 267.829 triangoli anche quando è lontana.
 - **Come funziona:** Blender riduce ogni pezzo e interpola pesi e UV; le espressioni si riportano dal pezzo intero con le coordinate dentro il triangolo più vicino. I capelli perdono anelli, poi ciocche, e quelle rimaste si allargano.
 - **Misurato:** 267.829 triangoli da vicino, 117.852 dalla distanza di gioco, 25.096 da lontano. A 3,4 m le due immagini differiscono in media di 0,56 su 255 (rendering in Cycles, rumore compreso).
 - **Sul PC:** (GTX 1660 SUPER, 1920x1080, mediana di due corse, scena vuota di 0,36 ms compresa):
@@ -255,6 +256,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 | Lontano | 0,61 | 0,54 | 0,48 |
 - **Memoria:** 652 MiB con le tre versioni caricate (95 di mesh, 426 di texture; la scena vuota ne usa 204). Senza armi né ambiente.
 - **Lezione:** Blender crea le espressioni nuove già accese: senza azzerarle il volto è deformato.
+- **Verdetto:** **Buona con riserva:** PC, 1920 × 1080, dialogo 3,55 → 2,65 ms, gioco 1,10 → 0,91, lontano 0,61 → 0,48. Misurata in scena vuota, QHD no, e non è nel gioco.
 
 ### Capelli mossi da quattro ossa
 - **Che cosa fa:** Muove i capelli con quattro ossa, lasciando ferme le radici.
@@ -328,10 +330,12 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Dove sta:** pezzo `OmbraWren` in `wren_intero.glb`, `ombra_leggera()` in `wren_materiali.gd`, script `tools/blender/wren/primi_piani/71_ombra.py`.
 - **Costo:** un undicesimo dei triangoli per ogni lanterna; millisecondi non misurati.
 - **Fonte:** pratica comune, script nostro.
+- **Problema:** il corpo intero di Wren, 302 mila triangoli, veniva ridisegnato nell'ombra di ogni lanterna.
 - **Immagine:** [corpo intero a sinistra, ombra leggera a destra](../../production/qa/evidence/wren-primi-piani/ombra-leggera-lanterna.jpg)
 - **Come funziona:** la versione da lontano di ogni pezzo, unita in uno solo, 2 mm più dentro della superficie vera; le ciocche sono strette al 60% perché senza trasparenza farebbero un'ombra gonfia. Il sole continua a usare il corpo vero.
 - **Misurato:** sul muro cambia in modo visibile lo 0,26% dei punti dell'immagine, tutti sul bordo dell'ombra (senza scheda video, una sola posa).
 - **Trappole:** il materiale deve essere visto dai due lati, altrimenti nell'ombra si aprono dei buchi dove i vestiti sono gusci aperti.
+- **Verdetto:** **Non ancora giudicabile:** un undicesimo dei triangoli e 0,26% di punti diversi, ma millisecondi mai misurati.
 
 ### Vita chiusa sotto farsetto e giacca
 - **Che cosa fa:** Toglie i buchi neri che si aprivano in vita quando Wren si piega o alza una gamba.
@@ -389,6 +393,19 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Scartato:** spostare tutto il risvolto della distanza minima: la fodera ha lembi interni vicini all'asse e il polsino si apriva a campana. Stringere solo negli ultimi 11 cm: a gomito piegato la manica faceva un pallone e poi una strozzatura. Allargare il gomito senza toccare le ossa: con il polso girato di 90° la stoffa si strizzava lo stesso, fino a pochi centimetri, perché tutta la torsione cadeva fra `DEF-elbow` e `DEF-forearm` (segnalato da Valerio l'1/1, [confronto](../../production/qa/evidence/wren-definitivo/manica-gomito-piegato.jpg)).
 - **Limiti:** guardato da fermo, in camminata, in corsa, in arrampicata, nei due colpi, estraendo la spada e nella presa da un tavolo, scavalcando, raccogliendo da terra e salendo su un bordo, non in tutte le mosse. Chi aggiunge un modificatore alle braccia lo mette prima di `SleeveCuff`. Non guardato nel porto.
 
+### Braccio vero sotto la manica
+- **Che cosa fa:** La giacca segue la forma di un braccio vero: spalla, bicipite, gomito a punta, avambraccio.
+- **Stato:** in prova. Fatto l'1/1/2027 su segnalazione di Valerio; provato in Godot fuori dal porto, aspetta il suo parere.
+- **Dove sta:** `tools/blender/wren/primi_piani/81_braccio_manica.py`, da lanciare dopo `80_ascella`; il braccio è `braccio_guida.npz`, fatto da `braccio_guida.py`. Applicato a `assets/art/3d/characters/wren/definitivo/`.
+- **Costo:** nessuno: stessi triangoli, stesse texture, stesse ossa.
+- **Fonte:** forma del braccio da MakeHuman (CC0), dati nel pacchetto `anny` 0.6.2; il resto è inventato.
+- **Immagine:** [foto vera, prima e dopo](../../production/qa/evidence/wren-definitivo/braccia-foto-prima-dopo.jpg)
+- **Problema:** sotto la giacca non c'era un braccio: la carne comincia dopo il gomito e la manica era stretta attorno a un asse stimato. Sotto l'ascella era più sottile di un braccio (36-41 mm dall'asse invece di 48-49) e la mezza piega, spalmata su 10 cm, faceva un gomito a palla.
+- **Come funziona:** il braccio anatomico si posa sulle ossa di Wren; la manica diventa quel braccio più 7,5 mm di agio (2 verso il fianco) e tiene il 60% delle pieghe che aveva. I pesi vengono dal braccio: mezza piega in 4,5 cm sopra e 4 sotto il gomito, poi il risvolto. Sotto l'ascella la manica segue il braccio fino alla piega e il fianco cede piano, con 8 medie fra vicini; la fodera copia i pesi del cuoio che ha sopra. A destra torna l'avambraccio pieno dentro il risvolto.
+- **Prove:** su 105 pose carne e bracciale non escono mai dal risvolto (margine minimo 4,8 mm); nessuna cucitura aperta in 8 pose; LOD 1 e 2 e figura intera guardati in Godot.
+- **Scartato:** lasciare il braccio nel gioco sotto la giacca: non si vede mai. Campi diversi per cuoio e risvolto: buchi neri lungo il taglio. Mediare i pesi di cuoio e fodera separatamente: la fodera, a 2 mm, bucava il fianco con una macchia nera.
+- **Limiti:** a braccio alto restano sotto l'ascella chiazze scure dipinte nella texture, già presenti prima. Non guardato nel porto.
+
 ### Ascella alta della giacca
 - **Che cosa fa:** Toglie l'effetto ali di pipistrello: la manica si stacca dal fianco subito sotto la spalla.
 - **Stato:** in prova. Fatto l'1/1/2027 su segnalazione di Valerio; aspetta il suo parere.
@@ -397,7 +414,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** inventata
 - **Immagine:** [prima e dopo](../../production/qa/evidence/wren-definitivo/giacca-ascella.jpg), [figura intera](../../production/qa/evidence/wren-definitivo/wren-intero-ascella-nuova.jpg)
 - **Problema:** manica e fianco si univano 14-15 cm sotto la spalla; appena il braccio si scostava la stoffa restava tesa in mezzo.
-- **Come funziona:** il punto più alto dell'ascella sale di 6 cm e trascina fianco e sotto della manica, sempre meno con la distanza. Poi 14 passate di media con i vicini distendono la stoffa, senza aprire le cuciture. Vale per i LOD e per `OmbraWren`.
+- **Come funziona:** il punto più alto dell'ascella sale di 6 cm e trascina fianco e sotto della manica, sempre meno con la distanza. Poi 14 passate di media con i vicini distendono la stoffa, senza aprire le cuciture. Vale per i LOD e per `OmbraWren`. Un secondo passaggio di 2,4 cm (`80_ascella.py entra esce 0.024`) la porta a circa 10 cm sotto la spalla: erano 16 nel modello generato e 11 dopo il primo; in un braccio nudo sono circa 8.
 - **Scartato:** assottigliare anche il sotto della manica: era già sottile e l'angolo di stoffa restava; bastava distendere.
 - **Limiti:** la pelle del fianco si allunga di circa un terzo nella parte alta. Non guardato nel porto.
 

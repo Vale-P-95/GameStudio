@@ -70,3 +70,14 @@ func test_a_wave_is_due_its_lead_before_the_crest_hits() -> void:
 	var crest := HarbourSwell.PERIOD * (2.0 - HarbourSwell.turns(at, here, 0.0))
 	assert_int(HarbourAudio.wave_due(at, here, crest - 0.6, 0.5)).is_equal(1)
 	assert_int(HarbourAudio.wave_due(at, here, crest - 0.49, 0.5)).is_equal(2)
+
+
+func test_every_place_of_the_beach_is_on_the_waterline() -> void:
+	var said: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(HarbourAudio.FILE))
+	var map := HarbourSea.read_map("res://src/levels/narrows_porto/data/porto_mare.bin")
+	var sea: HarbourSea = auto_free(HarbourSea.new())
+	sea.map = map
+	for place: Array in said["battigia"]["punti"]:
+		var at := NarrowsPorto.point_of(place)
+		var depth := sea.level - sea.sea_at(Vector2(at.x, at.z)).a
+		assert_float(depth).is_between(HarbourAudio.WATERLINE.x, HarbourAudio.WATERLINE.y)

@@ -14,6 +14,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** agisce da sola. Per shader e oggetti nuovi valgono le regole di [tech/pop-in.md](../tech/pop-in.md).
 - **Misurato:** PC: fotogrammi oltre 20 ms da 26-39 a 1-2 a Stillmere e da 30-37 a 4-6 nelle Pianure, insieme al limite sulla creazione dell'erba (PR 462). Bambù che sfuma fra 90 e 109 m; comparse nel Floe da 185 a 8 punti dello schermo (PR 561).
 - **Limiti:** uno shader nuovo che non include `far_fade.gdshaderinc` torna a far comparire le cose di colpo.
+- **Verdetto:** **Buona.** Sul PC i fotogrammi oltre 20 ms scendono da 26-39 a 1-2 a Stillmere e da 30-37 a 4-6 nelle Pianure, insieme al limite sulla creazione dell'erba: il merito delle due cose non è separato. Fps medi e risoluzione non annotati.
 
 ### Stesso punto di misura per i livelli di dettaglio
 - **Che cosa fa:** Tutti i pezzi di una casa cambiano versione alla stessa distanza, così nessuno sparisce correndo.
@@ -27,6 +28,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** `LodBounds.share(radice, parti)` quando si costruiscono i livelli.
 - **Misurato:** 55 pezzi su 82 avevano centri diversi di oltre 2 cm (PR 486).
 - **Limiti:** vale solo per chi lo chiama.
+- **Verdetto:** **Buona come correzione di un difetto**, non come guadagno di fluidità: toglie la sparizione delle case in corsa. Manca un confronto prima e dopo in gioco: 55 pezzi su 82 è la misura del difetto, non del risultato.
 
 ### Cambio in dissolvenza fra modello vicino e lontano
 - **Che cosa fa:** Quando un oggetto passa dalla versione vicina a quella lontana, le due sfumano l'una nell'altra.
@@ -42,6 +44,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Misurato:** PC, QHD, due giri per versione: Stillmere con i paesani svegli 16,38 → 16,36 ms (p95 18,71 → 19,04), memoria 4290 MB invariata; corsa verso il borgo delle Pianure 18,94 → 18,50 ms (p95 21,7 → 22,0), memoria 3705 → 3725 MB; 164 cambi in 15 secondi senza fermi legati ai cambi. Cloud, 28 camminate nelle sette terre: triangoli da 0 a 10% in più, oggetti disegnati da 0 a 17% in più, da 0 a 19 MB in più.
 - **Limiti:** la dissolvenza nasconde il momento del cambio, non le differenze fra i due modelli: dove quello lontano ha meno dettagli, chi guarda fisso li vede sciogliersi in un secondo. Per questo gli edifici cambiano un terzo più lontano di quanto chiede il catalogo (`KitBuilding.LATER` 1,3): 29-34 m. Costo a Narrows, il borgo più fitto: 7-14% di triangoli in più (con 1,5 erano 13-19%); i millisecondi vanno misurati sul PC, e se pesano si riporta a 1. Quelli più pesanti restano a 12-20 m.
 - **Attenzioni:** i punti si scartano alla fine dello shader, altrimenti quelli accanto leggono le immagini alla grandezza sbagliata; un'immagine passata allo shader con il solo numero (`RID`) la conosce soltanto il renderer, e va chiesta a lui.
+- **Verdetto:** **Buona per l'immagine, quasi neutra per i tempi.** PC, QHD: Stillmere 61 → 61 fps (16,38 → 16,36 ms; p95 53 → 53), corsa alle Pianure 53 → 54 fps (18,94 → 18,50 ms; p95 46 → 45). Costa fino al 10% di triangoli e al 17% di oggetti disegnati in più. Full HD non misurato; manca la misura a Narrows, dove i triangoli crescono del 7-14%.
 
 ### Scambio di terra con le raccolte svuotate
 - **Che cosa fa:** Viaggiando fra due terre, la prima esce davvero dalla memoria prima che entri la seconda.
@@ -55,6 +58,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** automatico. Una raccolta nuova che sopravvive alla sua terra deve avere un `forget()` ed essere aggiunta a `LandMemory`.
 - **Misurato:** nel cloud, contando i file della terra ancora caricati: dopo il passaggio da Stillmere al castello ne resta 1 della palude, quanti a gioco appena aperto (prima 10), e gli alberi non più usati spariscono (prima restavano tutti). Un giro completo Stillmere, castello, Sentina, castello, Stillmere, castello finisce con lo stesso numero di risorse del primo arrivo (2.356). Memoria video e tempi sul PC da misurare
 - **Limiti:** tornando indietro la terra si ricarica da capo: il caricamento dura quanto il primo.
+- **Verdetto:** **Buona per i file in memoria, da confermare sul PC.** Nel cloud la palude lascia 1 file caricato invece di 10. Mancano memoria video e tempi di caricamento sul PC.
 
 ### Vernici di una terra preparate in caricamento
 - **Che cosa fa:** Prepara tutti i materiali di una terra durante il caricamento, per non avere fermi camminando.
@@ -70,6 +74,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Misurato:** le vernici di una terra si preparano tutte al caricamento (91 tipi a Narrows, 112 nelle Pianure, 115 a Stillmere). Vernici preparate correndo verso il borgo di Narrows: da 6 a 0; nelle altre camminate delle sette terre restano 0
 - **Limiti:** ciò che nasce a gioco avviato con una vernice mai vista prepara la sua in quel momento.
 - **Attenzioni:** i campioni delle foglie si vedono, perché il vento le sposta in metri veri, e tutti contano fra i disegni: chi apre una terra copre lo schermo con `ScreenFade.lift_over`, chi misura o fotografa aspetta `PaintWarmup.over` (E-179).
+- **Verdetto:** **Buona per le vernici preparate in gioco**: correndo verso il borgo di Narrows da 6 a 0. Mancano i tempi dei fotogrammi prima e dopo sul PC e quanto si allunga il caricamento.
 
 ### Effetti preparati in caricamento
 - **Che cosa fa:** Prepara in caricamento scintille, colpi e altri effetti, così il primo non fa scattare il gioco.
@@ -81,8 +86,9 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Problema:** la prima volta che compare un effetto la scheda deve preparare il suo programma, e il gioco fa uno scatto.
 - **Come funziona:** appena c'è una camera 3D, ogni effetto viene disegnato una volta dietro uno schermo nero.
 - **Come si usa:** automatico. Un effetto creato a gioco avviato va aggiunto qui; il test elenca quelli attesi.
-- **Misurato:** non ho trovato misure annotate.
+- **Misurato:** non misurato. Manca la durata del fotogramma al primo effetto, con e senza la preparazione, sul PC.
 - **Limiti:** copre solo gli effetti dell'elenco.
+- **Verdetto:** **Non ancora giudicabile:** nessuna prova registrata.
 
 ### Terreno: un passaggio dove il suolo è uniforme
 - **Che cosa fa:** Dove il suolo è di un solo tipo, il terreno prende una strada di calcolo più corta.
@@ -96,6 +102,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** automatico.
 - **Misurato:** cloud: immagine uguale (differenza massima 1 su 255), il 63-76% del suolo prende la via breve. PC: da 0 a 0,5 ms (PR 619). La stima iniziale era 3 ms.
 - **Limiti:** se il plugin cambia il suo shader, va ricontrollato.
+- **Verdetto:** **Buona, guadagno piccolo.** PC: da 0 a 0,5 ms in meno, immagine uguale (differenza massima 1 su 255). Mancano fps e risoluzione.
 
 ### Terreno: solo gli strati che si vedono
 - **Che cosa fa:** Il terreno legge solo gli strati di suolo che si vedono davvero in quel punto.
@@ -109,6 +116,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** automatico, `LAYER_REACH` in `TerrainQuality`.
 - **Misurato:** cloud, solo suolo: strati letti 6,6 → 5,0 alla pozza e 7,4 → 4,6 alla polla di Cedar Deep; punti che cambiano di più di 8 su 255: 0,09% e 0,28% (Stillmere 0,02-0,39%). Con 0,5 si dimezzano le letture ma le chiazze di terra rossa prendono bordi dritti: scartato. PC (QHD, Wren e armi, tutta la PR 727): pozza 19,76 → 18,74 ms, polla 19,67 → 18,53, cascata 21,57 → 19,62, arrivo delle Pianure 18,21 → 16,96, Stillmere 19,52 → 19,63 (rumore).
 - **Limiti:** se il plugin cambia il suo shader, la modifica si toglie da sola e avvisa.
+- **Verdetto:** **Buona.** PC, QHD, dati di tutta la PR 727 (non della sola tecnica): pozza 51 → 53 fps, polla 51 → 54, cascata 46 → 51, Pianure 55 → 59, Stillmere 51 → 51. Full HD non misurato.
 
 ### Memoria del suolo
 - **Che cosa fa:** Ricorda il colore del suolo già calcolato e lo riusa finché non serve rifarlo.
@@ -123,6 +131,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** a Floe si accende da sola con la qualità alta. Si prova con `tools/godot/rendering_ideas_probe.tscn`.
 - **Misurato:** PC, QHD: 1,4-2,4 ms in meno nelle viste dall'alto, niente a piedi. Memoria video in più: circa 680-850 MB (PR 638). Floe, cloud: vista del campo circa 17% più svelta; sul PC non misurato qui.
 - **Limiti:** in gioco si sta quasi sempre a piedi, dove l'erba copre il suolo. A Stillmere la memoria video è già quasi al limite.
+- **Verdetto:** **Buona con riserva, solo dall'alto.** PC, QHD: 1,4-2,4 ms in meno nelle viste dall'alto, niente a piedi, al prezzo di 680-850 MB di memoria video. Full HD non misurato.
 
 ### Compressione BC7 delle texture dei modelli
 - **Che cosa fa:** Comprime le immagini dei modelli per la scheda video: stessa risoluzione, meno della metà della memoria.
@@ -132,6 +141,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** trovata.
 - **Immagine:** [prima e dopo](../../production/qa/evidence/texture-bc7/cedar-deep-prima-dopo.jpg)
 - **Esito in breve:** evita il crash di memoria, sulle copie dove è stata lanciata
+- **Verdetto:** **Buona per la memoria:** le texture di Cedar Deep scendono da 2754 a 1227 MB (meno 55%) con differenza media di 0,8-1,2 su 255. Misura fatta nel cloud; tempi dei fotogrammi non misurati.
 - **Problema:** Godot estrae le immagini dai `.glb` e le lascia non compresse: un 4K occupa 85 MB invece di 21. Le Pianure andavano in crash (E-134).
 - **Come funziona:** uno script segna le immagini e Godot le rilegge in BC7, un formato che la scheda legge direttamente.
 - **Come si usa:** `tools/godot/memory_lens/import_compresso.bat` (o `.sh`); controllo con `verify_vram.tscn -- <terra>`.
@@ -154,8 +164,10 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **In più:** con `--slim` spariscono dal modello ricco le facce da cui nessun raggio esce per almeno 1 m (castello da 306 a 249 mila triangoli).
 - **Come si usa:** `python tools/blender/village_kit/relod.py <cartella del pezzo>` (numpy, scipy, embreex, pillow; Blender non serve). `build.py` lo lancia da solo su ogni pezzo che costruisce. Per le piante: `python tools/blender/flora/relevel.py tree_<nome>`.
 - **Risultati:** ([castello di corsa, prima e dopo](../../production/qa/evidence/luce-e-dettagli/castello-edera-prima-dopo.jpg)) su 1.542 pezzi il verde cambiava a vista in 484 al primo cambio e in 459 al secondo; ora i cambi da rifare sono 176 su 3.084, quasi tutti ciuffi, cespugli e alberi. Costo misurato nel cloud, sulla stessa camminata: castello da 1,34 a 1,50 milioni di triangoli e di corsa da 1,75 a 2,06; Eight Vales da 2,2-2,6 a 2,7-3,1. Memoria video da 1.240 a 1.316 MB nelle Pianure e da 632 a 669 in Eight Vales, senza Wren. Millisecondi sul PC da misurare.
+- **Misurato:** cloud, su 1.542 pezzi: cambi visibili da 484 al primo cambio e 459 al secondo a 176 in tutto su 3.084. Castello 1,34 → 1,50 milioni di triangoli, memoria video nelle Pianure 1240 → 1316 MB. Millisecondi sul PC non misurati.
 - **Limiti:** il bambù fitto e gli steli del grano, a centinaia, si notano ancora un poco. Gli alberi grandi hanno la chioma costruita a parte, da un altro generatore. I pezzi con un secondo colore per vertice (`COLOR_1`: cedri) si saltano.
 - **Provato e scartato:** `Decimate` di Blender (mescola il nero delle fughe con le pietre: muro scuro); rimettere il verde del modello ricco sulle pietre di quello vecchio (le pietre cambiano lo stesso); togliere fili d'erba a caso invece che i meno visibili (peggio nelle prove sul grano); contare la superficie persa senza quella spazzata dai bordi (un pezzo di muro scivolava sulla porta, i tetti si aprivano: E-201).
+- **Verdetto:** **Buona per l'immagine, costa in triangoli e memoria.** I cambi di modello visibili scendono da 943 a 176; nel cloud i triangoli del castello salgono da 1,34 a 1,50 milioni (da 1,75 a 2,06 di corsa) e la memoria video nelle Pianure da 1240 a 1316 MB. Mancano i fps sul PC.
 
 ### Facce che nessuno vede
 - **Che cosa fa:** Toglie dai modelli le facce nascoste dentro i muri.
@@ -169,6 +181,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** automatico in `tools/blender/village_kit/build.py`, livelli di dettaglio 0 e 1.
 - **Misurato:** confronto a raggi con il pezzo intero: diverso dallo 0,005% allo 0,06%. Sulla scena intera il guadagno è minimo.
 - **Limiti:** guarda il pezzo da solo; non sa che cosa gli altri pezzi coprono.
+- **Verdetto:** **Buona per l'immagine, guadagno trascurabile:** differenza dal pezzo intero fra 0,005% e 0,06%, sulla scena intera il guadagno è minimo. Nessuna misura di fps o di triangoli risparmiati annotata.
 
 ### Atlante dei riflessi a 8 posti
 - **Che cosa fa:** Prenota meno posti per i riflessi e libera memoria video.
@@ -176,8 +189,11 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Dove sta:** [progetto](../../project.godot). PR 889.
 - **Costo:** fa risparmiare memoria video: la prima sonda di una scena ne prenotava 520 MB. Millisecondi non misurati.
 - **Fonte:** adattata.
+- **Problema:** Godot prenota memoria video per 64 riflessi anche quando la scena ne usa uno solo.
 - **Come funziona:** Atlante dei riflessi a 8 posti al posto dei 64 di fabbrica.
 - **Esito:** La prima sonda di una scena prenotava 520 MB di memoria video; la scena che ne usa di più ne ha una.
+- **Misurato:** con 64 posti la prima sonda di una scena prenotava 520 MB. Manca la misura con 8 posti.
+- **Verdetto:** **Buona per la memoria, manca il numero finale.** La prima sonda prenotava 520 MB con 64 posti; la memoria dopo il cambio a 8 non è annotata. Millisecondi non misurati.
 
 ### Texture caricate solo quando servono
 - **Che cosa fa:** Carica le immagini grandi solo quando servono e le toglie quando ci si allontana.
@@ -193,6 +209,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
   - **Oltre il 4K:** dettaglio calcolato quando serve. Bene su tessuto e muratura; la corteccia sembra sughero.
 - **Misurato:** solo cloud. Millisecondi **non misurati**.
 - **Prossimo passo:** Cedar Deep vera, con Wren e le armi.
+- **Verdetto:** **Promettente, non ancora adottabile:** nel corridoio di prova il picco scende da 672 a 251 MB (cloud). Mancano la prova in una terra vera e i millisecondi sul PC.
 
 ### Regista del fotogramma
 - **Che cosa fa:** Distribuisce i lavori pesanti su più fotogrammi, così nessuno dura troppo.
@@ -207,6 +224,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Misurato:** cloud, resto del gioco simulato: fotogrammi oltre 16,7 ms da 229 a 2. Millisecondi sul PC non misurati.
 - **Limiti:** non accorcia un passo grosso; l'anticipo sul movimento non ha dato vantaggi.
 - **Verdetto per ora (25/12/2026):** non si aggancia. Nelle misure esistenti nessuno scatto del gioco viene dal creare oggetti mentre si gioca; l'erba ha già il suo limite di 3 ms. Da riaprire se `popin_walk bench` sul PC mostra picchi con `process_ms` alto e nodi nuovi.
+- **Verdetto:** **Non adottata per ora:** nella simulazione i fotogrammi oltre 16,7 ms scendono da 229 a 2, ma nessuno scatto misurato nel gioco nasce dal creare oggetti. Manca la misura sul PC.
 
 ### Lontananza in cartolina
 - **Che cosa fa:** Sostituisce il paesaggio lontano con immagini aggiornate ogni tanto.
@@ -220,6 +238,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** progetto Godot autonomo, comandi nel suo README.
 - **Misurato:** cloud: draw da circa 500 a 100 da fermi. Millisecondi sul PC non misurati.
 - **Limiti:** si rompe dall'alto; guadagno gonfiato dalla scena di prova.
+- **Verdetto:** **Non buona allo stato attuale:** da fermi i disegni scendono da circa 500 a 100 (cloud), ma si rompe guardando dall'alto e la scena di prova gonfia il guadagno. Millisecondi sul PC non misurati.
 
 ### Grafica automatica
 - **Che cosa fa:** Abbassa e rialza da sola la qualità per restare fluida.
@@ -234,6 +253,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** menu Grafica, "Grafica automatica". Confronto sul PC: `tools/godot/graphics_compare.tscn`.
 - **Misurato:** non misurata sul PC.
 - **Limiti:** sotto il 100% l'immagine perde qualcosa; da controllare contorno, erba e foglie in movimento.
+- **Verdetto:** **Non ancora giudicabile:** manca qualsiasi misura sul PC e il confronto visto da Valerio.
 
 ### Bordi pieni, colori su un quarto dei punti
 - **Che cosa fa:** Calcola i colori su un quarto dei punti e tiene i bordi a piena finezza.
@@ -248,6 +268,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** si accende aggiungendo il nodo `SplitShading` sotto la vista della terra.
 - **Misurato:** cloud, errore medio su 255 contro un'immagine di riferimento: 3,4-4,7, contro 2,6-3,2 del disegno normale e 5,0-6,3 dell'FSR 2 di Godot a parità di punti. PC, QHD (27/12/2026, Cedar Deep): villaggio 25,53 → 19,23 ms, torrente 18,51 → 12,90.
 - **Limiti:** immagine più morbida; non provata con Wren e creature in movimento; non va sommata all'FSR 2.
+- **Verdetto:** **Veloce ma peggiora l'immagine, resta spenta.** PC, QHD, Cedar Deep: villaggio 39 → 52 fps, torrente 54 → 78; immagine più morbida (errore 3,4-4,7 contro 2,6-3,2 su 255). Non provata con Wren; Full HD non misurato.
 
 ### Scelta pianta per pianta sulla scheda grafica ("setaccio")
 - **Che cosa fa:** La scheda video sceglie da sola quali piante disegnare.
@@ -260,7 +281,9 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Problema:** Godot sceglie cosa disegnare a celle di piante, quindi disegna anche ciò che è fuori vista, nascosto o troppo fine.
 - **Come funziona:** la scheda grafica controlla ogni pianta e ogni sasso e disegna solo quelli che servono, con il dettaglio giusto. Alberi e cespugli tengono il dettaglio di oggi, perché cambiandolo perdono rami (E-105).
 - **Come si usa:** nessun livello lo usa. Prova sul PC: `tools/godot/instance_sieve_probe.tscn -- <terra> <viste> <cartella>`, lanciata con `tools/godot/model_lab/godot_forward.sh`.
+- **Misurato:** cloud, conteggi: triangoli in meno dal 21% al 58% (borgo delle Pianure da 7,0 a 2,9 milioni), disegni al cantiere di Cedar Deep da 3665 a 1481. Millisecondi sul PC non misurati.
 - **Limiti:** non tocca ombre, collisioni, erba ad anelli e pezzi dei kit. Più memoria video (circa 50 MB nella prima prova sulle Pianure). Dopo una svolta secca un oggetto può comparire con un fotogramma di ritardo.
+- **Verdetto:** **Non ancora giudicabile:** 21-58% di triangoli in meno nel cloud, ma per adottarla serve almeno 1 ms in meno sul PC, che non è stato misurato.
 
 ### Precisione di calcolo adattiva (VRS)
 - **Che cosa fa:** Calcolava meno colori nelle zone piatte dell'immagine.
@@ -272,6 +295,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Perché si era provata:** calcolare un colore ogni 2×2 punti nelle zone piatte.
 - **Misurato:** PC: 0 ms. Cloud: salta solo l'11% dei colori, quasi tutti nel cielo e nel prato lontano (E-102).
 - **Perché no:** il nostro stile ha pennellate e fili d'erba ovunque.
+- **Verdetto:** **Non buona:** sul PC 0 ms guadagnati. Scartata.
 
 ### Altre prove di alleggerimento
 - **Che cosa fa:** Quattro prove per disegnare meno: oggetti coperti, ombre più corte, celle più piccole, letture condivise.
@@ -279,8 +303,11 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Dove sta:** PR 583, non unita; PR 462.
 - **Costo:** non misurato.
 - **Fonte:** adattata.
+- **Problema:** cercare altri modi di disegnare meno.
 - **Esito in breve:** nessun guadagno, o immagine cambiata
 - **Note:** Occlusion culling a Eight Vales, ombre a metà distanza, celle di piante da 20 m e letture di texture condivise sul terreno (PR 583, non unita) non hanno dato guadagno o cambiavano l'immagine (E-74). Le ombre fuse fra un livello e l'altro (`blend_splits`) costavano circa 1,1 ms (PR 462).
+- **Misurato:** occlusion culling a Eight Vales, ombre a metà distanza, celle di piante da 20 m e letture condivise sul terreno: nessun guadagno o immagine cambiata (E-74), numeri non annotati.
+- **Verdetto:** **Non buone:** nessun guadagno o immagine cambiata. Unico numero registrato: le ombre fuse fra due livelli (`blend_splits`) costavano circa 1,1 ms. Per le altre tre prove non sono annotati i numeri.
 
 ### Passare a Godot 4.8 per il caricamento delle texture
 - **Che cosa fa:** Passare a una versione più nuova del motore per caricare le texture a pezzi.
@@ -292,6 +319,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Perché si era provato:** la 4.8 ha un caricamento delle texture già pronto.
 - **Misurato:** cloud, stesso corridoio: 57 fotogrammi sfocati su 466, contro 1 del nostro prototipo.
 - **Perché no:** arriva in ritardo, è sperimentale e chiede una versione più nuova del plugin LimboAI. Si resta alla 4.7.2; da rivedere quando sarà stabile.
+- **Verdetto:** **Non buona per ora:** 57 fotogrammi sfocati su 466 contro 1 del nostro prototipo (cloud). Nessuna misura sul PC.
 
 ### Ombre leggere delle stanze
 - **Che cosa fa:** Le ombre di fuoco, cielo e sole ridisegnano solo ciò che possono mostrare, con la stessa immagine.
@@ -304,7 +332,9 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Problema:** Wren vestita e armata conta mezzo milione di triangoli e veniva ridisegnata intera in ogni ombra; il fuoco di una stanza ridisegnava tutto il porto.
 - **Come funziona:** Wren fa ombra con una copia ridotta che si vede solo nelle ombre. Il fuoco guarda solo la sagoma della stanza e chi ci sta dentro. La sua mappa ha due facce invece di sei, tranne nella locanda. Sole e cielo ridisegnano la sagoma di una stanza solo se le si è entro 10 m. Da 10 a 15 m di distanza l'ombra del fuoco smette anche di oscillare, e la luce ferma tiene quella già disegnata.
 - **Come si usa:** una lampada nuova dentro una stanza deve vedere `LitRoom.SHAPE_LAYER`; una di fuori può escluderlo.
+- **Misurato:** cloud, triangoli del fotogramma: rimessa di sera 13,8 → 6,3 milioni, casa di sera 8,1 → 4,8, casa di giorno 6,5 → 4,4, locanda 9,3 → 6,7, loggia 6,9 → 6,0. Millisecondi sul PC non misurati.
 - **Provato e scartato:** togliere l'occlusione ambientale dentro le stanze cambia un poco i colori di Wren; due facce sole nella locanda disegnano righe sulle pareti lontane.
+- **Verdetto:** **Buona sui triangoli, da confermare in fps.** Cloud: rimessa di sera da 13,8 a 6,3 milioni, casa di sera da 8,1 a 4,8, locanda da 9,3 a 6,7, stessa immagine. Manca la misura sul PC prima e dopo.
 
 ### Muri che nascondono nel porto
 - **Che cosa fa:** Quello che sta dietro muri, tetti e rocce non viene disegnato (occlusion culling).
@@ -316,19 +346,23 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Problema:** il porto disegnava anche stanze e piante coperte dai muri.
 - **Come funziona:** le forme grigie, le forme d'ombra di case e stanze e le rocce lontane, rese semplici, fanno da schermo.
 - **Come si usa:** agisce da sola nel porto. `tools/godot/harbour_trials.tscn` la spegne per confronto.
+- **Misurato:** PC, QHD, 29/12: 0,5-1,4 ms in meno vicino ai muri; acceso contro spento su tutte le viste, media 0,53 ms e massimo 1,18 ([registro](../misure/REGISTRO.md), giro 2).
 - **Limiti:** controllata con immagini ferme: in movimento va guardata. Nelle Pianure non dava guadagno (E-74). Non nasconde le ombre.
+- **Verdetto:** **Buona:** 0,5-1,4 ms di scheda video in meno vicino ai muri (QHD), nulla sulla rupe, immagine identica in 16 viste ferme. Nel giro per interventi la media è 0,53 ms. Manca il controllo in movimento e la misura in Full HD.
 
 ### Ombre leggere delle piante basse
 - **Che cosa fa:** I ciuffi d'erba gettano l'ombra con la forma più semplice, e quelli lontani non ne gettano.
 - **Stato:** nel porto di prova.
 - **Dove sta:** `src/levels/narrows_porto/riva/shore_plants.gd` (`light_above`, `far_unshaded_under`), `harbour_shore.tscn`.
-- **Costo:** nessuna memoria in più. Guadagno sul PC **non misurato**.
+- **Costo:** nessuna memoria in più. Guadagno sul PC: 0,21 ms in media in QHD (29/12/2026).
 - **Fonte:** pratica comune (ombre con un livello di dettaglio più basso).
-- **Esito in breve:** meno triangoli d'ombra, guadagno da misurare
+- **Esito in breve:** meno triangoli d'ombra, guadagno piccolo
 - **Problema:** le piante basse portano 6-9 milioni di triangoli, e il sole li disegna più volte per le ombre.
 - **Come funziona:** sopra 1.500 triangoli il ciuffo vicino proietta il secondo livello; il terzo livello, oltre 26 m, non proietta per le piante più basse di 70 cm.
 - **Come si usa:** `lightened = false` rimette le ombre intere, per il confronto.
+- **Misurato:** PC, QHD, 29/12: rimettendo le ombre intere il fotogramma costa 0,21 ms in più in media, fino a 0,88 ([registro](../misure/REGISTRO.md), giro 2).
 - **Limiti:** le ombre dei fili vicini cambiano disegno: da guardare sulle immagini.
+- **Verdetto:** **Buona, guadagno piccolo, immagine da guardare.** PC, QHD: 0,21 ms in meno in media e fino a 0,88. Le ombre dei fili vicini cambiano disegno e il confronto visivo non è annotato; Full HD non misurato.
 
 ### Regolarità misurata camminando
 - **Che cosa fa:** Misura la durata di ogni fotogramma lungo i percorsi del porto, per trovare gli scatti che le medie nascondono.
@@ -352,6 +386,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Misurato:** media delle 8 viste, QHD / Full HD: piena 20,6 / 14,0 ms; 77% 17,3 / 11,9; 67% 15,3 / 10,7; 59% 13,8 / 9,9; 50% 12,3 / 9,0. Con il sole in movimento le ombre stanno ferme come a risoluzione piena; con la camera che scivola l'immagine trema meno, tranne sulla banchina in QHD, dove trema di più anche senza ombre.
 - **Limiti:** misurata nel porto; nelle altre terre va guardata. Ingrandendo due volte, il bordo delle ombre ha un pettine finissimo.
 - **Provato e scartato:** ombre meno morbide di un gradino con FSR 2 acceso: fino a 1,6 ms in meno al tramonto in QHD, ma il bordo si stringe e si vede.
+- **Verdetto:** **Buona, adottata.** Media di 8 viste nel porto: QHD da 49 a 65 fps, Full HD da 71 a 93, con circa 42 MB di memoria video in più in QHD. Restano sotto i 60 fps in QHD la rupe al tramonto (48) e la porta al tramonto (54). Nelle altre terre non è stata guardata.
 
 ### Limite a 30 fotogrammi al secondo
 - **Che cosa fa:** Tiene il gioco a 30 fotogrammi regolari, per chi preferisce un ritmo costante.
@@ -359,8 +394,10 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Dove sta:** `src/core/settings/graphics_settings.gd`; prova `tools/godot/harbour_walk.tscn`. PR 955.
 - **Costo:** nessuno.
 - **Fonte:** trovata (funzione di Godot).
+- **Problema:** dove il gioco non arriva a 60 fps il ritmo cambia da un punto all'altro.
 - **Esito in breve:** ritmo regolare, nessuno scatto in 34 passaggi
 - **Misurato:** al tramonto con v-sync, 33,3 ms di media; il fotogramma più lungo 36,5 ms in QHD e 36,7 in Full HD (GTX 1660 Super, 29/12/2026).
+- **Verdetto:** **Buona per chi vuole un ritmo costante:** al tramonto 33,3 ms di media, fotogramma più lungo 36,5 ms in QHD e 36,7 in Full HD, nessuno scatto. Non aumenta gli fps.
 
 ### Piante piccole fuori dall'ombra del cielo aperto
 - **Che cosa fa:** Le piante sotto i 70 cm non entrano nell'ombra della luce del cielo, dove non lasciavano traccia.
@@ -368,6 +405,8 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Dove sta:** `src/levels/narrows_porto/riva/shore_plants.gd` (`LOW`, `LOW_LAYER`), `src/levels/narrows_porto/open_sky.gd`. PR 955.
 - **Costo:** al tramonto 0,46 ms in meno sulla rupe A in QHD e 0,35 in Full HD; 0,07 e 0,06 di media (GTX 1660 Super, 29/12/2026).
 - **Fonte:** nostra.
+- **Problema:** le piante sotto i 70 cm venivano disegnate nell'ombra della luce del cielo senza lasciare traccia.
 - **Esito in breve:** immagine identica, guadagno piccolo al tramonto
 - **Misurato:** nessun punto diverso nelle viste confrontate.
 - **Provato e scartato:** togliere tutte le piante basse: 0,74 ms in meno sulla rupe, ma cambiano 10.284 punti.
+- **Verdetto:** **Buona, guadagno piccolo:** al tramonto sulla rupe A 0,46 ms in meno in QHD e 0,35 in Full HD (media delle viste 0,07 e 0,06), immagine identica.
