@@ -98,3 +98,11 @@ func test_old_skeleton_gets_no_helpers() -> void:
 	var plain: Skeleton3D = auto_free(Skeleton3D.new())
 	plain.add_bone("DEF-upper_arm.L")
 	assert_object(LimbHelpers.attach(plain)).is_null()
+
+
+func test_the_bend_always_takes_the_short_way() -> void:
+	var turn := Quaternion(Vector3.RIGHT, 1.5)
+	for same: Quaternion in [turn, -turn]:
+		var bent := LimbHelpers.bend(same)
+		assert_float(bent.w).is_greater_equal(0.0)
+		assert_float(bent.get_angle()).is_equal_approx(1.5, 0.001)

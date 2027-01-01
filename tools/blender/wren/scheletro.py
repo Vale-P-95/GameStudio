@@ -142,6 +142,8 @@ def aiuti(ob, attivi=True):
         for nome, osso, spinta in (("elbow", "forearm", .006), ("knee", "shin", -.014), ("deltoid", "upper_arm", .006), ("glute", "thigh", .012)):
             q = pb[f"DEF-{osso}.{lato}"].matrix_basis.to_quaternion()
             q = q @ Quaternion((0, 1, 0), torsione(q)).inverted()  # solo la piega
+            if q.w < 0:
+                q = -q  # la via corta: con quella lunga la spinta va dalla parte sbagliata
             p = pb[f"DEF-{nome}.{lato}"]
             p.rotation_mode = "QUATERNION"
             mezza = Quaternion().slerp(q, .5)
