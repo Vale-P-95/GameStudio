@@ -2,7 +2,7 @@
 
 Regola di Valerio: prima di un compito apri **la riga della tua disciplina**, carica quelle skill ed **eseguile** (passi, modelli, script); leggerle non basta. Nel riepilogo elenca quelle usate e segnala quelle che mancavano. Se una skill contraddice un documento approvato, vince il documento. Le skill danno il metodo, i documenti i contenuti ([PROGETTO.md](PROGETTO.md)).
 
-Le skill stanno in `.claude/skills/`, gli agenti in `.claude/agents/`; fonti e licenze in [third-party/claude-plugins.md](third-party/claude-plugins.md). Se non sai quale serve: `next-step`.
+Le skill stanno in `.claude/skills/`, gli agenti in `.claude/agents/`; fonti e licenze in [third-party/claude-plugins.md](third-party/claude-plugins.md).
 
 ## Gioco attuale
 
@@ -14,13 +14,13 @@ Le skill stanno in `.claude/skills/`, gli agenti in `.claude/agents/`; fonti e l
 | Ambienti e mappa | `level-design` | `godot-genre-open-world`, `blender-environment-kits`, `procedural-gen` | `design/levels/narrows/`, `docs/stato/narrows.md` |
 | Programmazione | `godot-gdscript`, `godot-nodes-scenes`, `godot-resources` | vedi [Godot](#programmazione-godot) | `docs/decisions/` |
 | Movimento e combattimento | `design-action-combat` | `godot-combat-system`, `ability-system`, `camera-systems`, `input-systems` | `docs/PROGETTO.md` §5 |
-| Meccaniche nuove | `design-system`, `quick-design` | `map-systems`, `brainstorm`, `rpg`, `godot-genre-action-rpg`, `godot-inventory-system`, `balance-check`, `design-review` | `docs/PROGETTO.md` §5 |
+| Meccaniche nuove | `design-system`, `quick-design` | `brainstorm`, `rpg`, `godot-genre-action-rpg`, `godot-inventory-system`, `balance-check`, `design-review` | `docs/PROGETTO.md` §5 |
 | Prestazioni | `performance-optimization` | `perf-profile`, `multithreading`, `blender-game-optimization`, `soak-test` | `docs/REGOLE.md` §6, `docs/tecniche/fluidita.md` |
 | Audio | `audio-design` | `godot-audio` | `design/audio/guida-prompt-suoni.md` |
 | Menu e interfaccia | `game-ui-ux`, `godot-ui-control` | `ux-design`, `ux-review` | `design/ui-ux/` |
-| Test e bug | `godot-gdscript-headless-testing`, `smoke-check` | `qa-plan`, `regression-suite`, `test-helpers`, `bug-report`, `playtest-report` | `docs/ERRORI.md` |
+| Test e bug | `godot-gdscript-headless-testing`, `smoke-check` | `test-helpers`, `bug-report`, `playtest-report` | `docs/ERRORI.md` |
 | Ispirazioni | `analisi-giochi-riferimento`, `verifica-fonti` | | `docs/IDEAS.md` |
-| Produzione e coordinamento | `next-step` | `stay-within-limits`, `scope-check`, `estimate`, `project-stage-detect`, `consistency-check`, `propagate-design-change` | `docs/COORDINATION.md` |
+| Produzione e coordinamento | | `stay-within-limits` | `docs/COORDINATION.md` |
 | Architettura | `architecture-decision` | `code-review` | `docs/decisions/` |
 | Prototipi | `prototype-fast` | | |
 
@@ -84,7 +84,23 @@ Se una skill rimasta o un agente ne nomina una tolta, quel passo si salta.
 | Pubblicazione e gestione dopo il lancio | `patch-notes`, `release-checklist`, `security-audit`, `team-live-ops`, `team-release`, `write-changelog` |
 | Gestione del framework (sprint, storie, documenti di pre-produzione, squadre) | `adopt`, `architecture-review`, `asset-audit`, `bug-triage`, `content-audit`, `create-architecture`, `create-control-manifest`, `create-epics`, `create-stories`, `cut`, `gate-check`, `milestone-review`, `onboard`, `project-settings`, `prototype`, `retrospective`, `reverse-document`, `review-all-gdds`, `setup-engine`, `skill-improve`, `skill-test`, `soak-test`, `sprint-plan`, `sprint-status`, `start`, `story-readiness`, `team-audio`, `team-combat`, `team-level`, `team-polish`, `team-qa`, `team-ui`, `tech-debt`, `test-evidence-review`, `test-flakiness`, `test-setup`, `vertical-slice` |
 
-Tornano quando serve: le skill di trama e creature quando Valerio riapre quel lavoro, quelle di pubblicazione quando chiede di preparare Steam. Restano, senza costo finché non le si chiama, `changelog`, `day-one-patch`, `dev-story`, `help`, `hotfix`, `launch-checklist`, `settings`, `story-done`. Gli agenti Unity e Unreal restano archiviati in `.claude/agents-archive/`.
+Tornano quando serve: le skill di trama e creature quando Valerio riapre quel lavoro, quelle di pubblicazione quando chiede di preparare Steam.
+
+### Seconda pulizia: skill di gestione e agenti
+
+Approvata da Valerio il 1/1/2027. Tolte altre 17 skill di gestione: `dev-story`, `story-done`, `project-stage-detect`, `next-step`, `propagate-design-change`, `consistency-check`, `estimate`, `scope-check`, `map-systems`, `qa-plan`, `regression-suite`, `changelog`, `day-one-patch`, `hotfix`, `launch-checklist`, `help`, `settings`. Per riprenderne una:
+
+```bash
+git checkout 153c7eb5 -- .claude/skills/<nome>
+```
+
+Restano 16 agenti (Godot, codice, grafica, audio, prove). Gli altri, compresi Unity e Unreal, sono in `.claude/agents-archive/` e non si caricano. Per riprenderne uno:
+
+```bash
+git mv .claude/agents-archive/<nome>.md .claude/agents/
+```
+
+Il testo di un agente ripreso contiene ancora la vecchia regola del kit «chiedi il permesso prima di ogni file»: va sostituita come negli altri.
 
 ## Mancanze note
 

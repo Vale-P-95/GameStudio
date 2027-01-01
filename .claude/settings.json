@@ -321,13 +321,5 @@
     "context7@claude-plugins-official": true,
     "playwright@claude-plugins-official": true,
     "security-guidance@claude-plugins-official": true
-  },
-  "skillOverrides": {
-    "launch-checklist": "name-only",
-    "day-one-patch": "name-only",
-    "hotfix": "name-only",
-    "help": "name-only",
-    "settings": "name-only",
-    "changelog": "name-only"
   }
 }
