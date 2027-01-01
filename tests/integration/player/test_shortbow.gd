@@ -11,6 +11,9 @@ var _arrows: Array[SlingStone] = []
 
 
 func before_test() -> void:
+	# PAUSED MOVE: the realistic Wren does not have the bow yet. Bring these tests to her
+	# when it is back.
+	OldWren.use()
 	_runner = scene_runner(TEST_RANGE)
 	_player = _runner.find_child("Player")
 	_player.read_device_input = false
@@ -24,6 +27,10 @@ func before_test() -> void:
 	_arrows.clear()
 	_player.stone_thrown.connect(func(shot: SlingStone) -> void: _arrows.append(shot))
 	await PhysicsTicks.run(self, 20)
+
+
+func after_test() -> void:
+	OldWren.restore()
 
 
 func test_the_bow_is_held_in_the_left_hand_with_a_full_quiver() -> void:

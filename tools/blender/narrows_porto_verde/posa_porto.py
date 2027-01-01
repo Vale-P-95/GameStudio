@@ -284,7 +284,7 @@ h[sotto_angolo] -= 0.05
 umido = np.clip(0.10 + 0.30 * sfuma(p[:, 1], 24, 40) + 0.10 * frattale(p, 0.2, 87, 3) + 0.14 * f_, 0, 1)
 ghiaia = np.clip(0.75 * np.exp(-p[:, 1] / 0.7) + 0.5 * sfuma(frattale(p, 0.13, 89, 3), 0.25, 0.7) + 0.55 * np.exp(-np.abs(p[:, 1] - 27 - 1.5 * rumore(p, 0.1, 91)) / 0.5), 0, 1)
 # verso i bordi spariscono ghiaia e umido, e il rosso resta "lontano dalle pozze" come nel fondale che continua oltre:
-# se scende, sabbia.gdshader stende sabbia da pozza e si vede una cornice scura (E-293, tinta_spiaggia.py)
+# se scende, sabbia.gdshader stende sabbia da pozza e si vede una cornice scura (E-310, tinta_spiaggia.py)
 dentro = sfuma(p[:, 1], 40, 30) * sfuma(p[:, 0], -2, 6) * sfuma(p[:, 0], 60.5, 52)
 umido = 0.30 + (umido - 0.30) * dentro
 ghiaia = ghiaia * dentro

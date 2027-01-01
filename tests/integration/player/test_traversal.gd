@@ -1,3 +1,4 @@
+# gdlint: disable=max-public-methods
 extends GdUnitTestSuite
 ## Traversal moves of the moveset plan (mosse 5-10) on boxes built by each test
 ## in an empty corner of the test range, away from the hodag.
@@ -22,6 +23,17 @@ func before_test() -> void:
 	_states.clear()
 	_player.state_changed.connect(func(s: Player.State) -> void: _states.append(s))
 	await PhysicsTicks.run(self, 10)
+
+
+func after_test() -> void:
+	OldWren.restore()
+
+
+## Same test scene again, on the body that still has the paused moves.
+func _reload_as_old_wren() -> void:
+	_runner.scene().free()
+	OldWren.use()
+	await before_test()
 
 
 ## A static box whose base centre sits at `base`.
@@ -72,11 +84,13 @@ func test_jumping_at_a_ledge_climbs_onto_it() -> void:
 
 
 func test_dodge_while_sprinting_slides_low_then_stands() -> void:
-	_player.input.sprint = true
-	_player.input.move = Vector2(0, -1)
-	await PhysicsTicks.run(self, 40)
-	_player.input.dodge_pressed = true
-	await PhysicsTicks.run(self, 2)
+	# The realistic Wren has no slide yet: at a sprint the dodge is her roll, standing capsule.
+	await _sprint_and_dodge()
+	assert_int(_player.state).is_equal(Player.State.DODGE)
+	assert_float((_player.body_shape.shape as CapsuleShape3D).height).is_greater(1.5)
+	# PAUSED MOVE: bring back to the realistic Wren when her slide exists.
+	await _reload_as_old_wren()
+	await _sprint_and_dodge()
 	assert_int(_player.state).is_equal(Player.State.SLIDE)
 	var capsule := _player.body_shape.shape as CapsuleShape3D
 	assert_float(capsule.height).is_equal_approx(_player.stats.slide_height, 0.001)
@@ -85,7 +99,17 @@ func test_dodge_while_sprinting_slides_low_then_stands() -> void:
 	assert_float(capsule.height).is_greater(1.5)
 
 
+func _sprint_and_dodge() -> void:
+	_player.input.sprint = true
+	_player.input.move = Vector2(0, -1)
+	await PhysicsTicks.run(self, 40)
+	_player.input.dodge_pressed = true
+	await PhysicsTicks.run(self, 2)
+
+
 func test_a_slide_keeps_going_under_a_low_ceiling() -> void:
+	# PAUSED MOVE (slide): bring back to the realistic Wren when she has it.
+	await _reload_as_old_wren()
 	_player.input.sprint = true
 	_player.input.move = Vector2(0, -1)
 	await PhysicsTicks.run(self, 20)

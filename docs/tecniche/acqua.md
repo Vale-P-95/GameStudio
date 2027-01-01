@@ -60,6 +60,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** `StorybookAtmosphere.drop_mirror(materiale)`. `Brook` lo fa da solo quando `mirror` è 0,3 o meno.
 - **Misurato:** cloud: stesso aspetto. PC: non ancora misurato da solo.
 - **Limiti:** se nella vista c'è un'altra acqua con lo specchio, la copia si fa lo stesso. La lettura della profondità resta.
+- **Verdetto:** **Non ancora giudicabile:** stesso aspetto nel cloud, ma il guadagno non è mai stato misurato da solo sul PC.
 
 ### Torrente a pozze e salti
 - **Che cosa fa:** Il torrente scende a gradini, con pozze ferme e salti fra massi veri.
@@ -213,6 +214,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** niente da fare, è automatico.
 - **Misurato:** PC (GTX 1660 Super, 2560 × 1440), 0 punti diversi in 18 viste, da fermo e in movimento; 0,03 ms in media, fino a 0,25 nella vista della torre ([misure](../ricerche/alleggerimento/dati/giro-2026-12-29-pomeriggio.md)). Cloud: 0 punti diversi.
 - **Limiti:** il guadagno è vicino al rumore tranne dove si vede molto velo.
+- **Verdetto:** **Buona, guadagno trascurabile:** PC, QHD, 0,03 ms in media (fino a 0,25), 0 punti diversi in 18 viste. Full HD non misurato.
 
 ### Schiuma e bagnato senza calcoli che si buttano
 - **Che cosa fa:** La schiuma e il bagnato lasciati dal mare (pietra, sabbia, grigio) saltano i conti che non arrivano nell'immagine.
@@ -226,3 +228,4 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** niente da fare, è automatico.
 - **Misurato:** PC (GTX 1660 Super, 2560 × 1440), 0 punti diversi in 18 viste, da fermo e in movimento; 0,06 ms in media, fino a 0,29 ([misure](../ricerche/alleggerimento/dati/giro-2026-12-29-pomeriggio.md)). Nel cloud i colori coincidono solo con un sorteggio a numeri interi.
 - **Limiti:** il guadagno è vicino al rumore in molte viste.
+- **Verdetto:** **Buona, guadagno trascurabile:** PC, QHD, 0,06 ms in media (fino a 0,29), 0 punti diversi in 18 viste. Full HD non misurato.
