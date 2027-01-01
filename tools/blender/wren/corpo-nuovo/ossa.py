@@ -25,7 +25,8 @@ def fk(pose):
     D=dict(M);L='L'
     for osso,dopo in(('upper_arm','forearm'),('forearm','hand'),('thigh','shin'),('shin','foot')):
         rad=osso in('upper_arm','thigh');a,b=[G[k] for k in TR[osso]];y=u(b-a);q=pose.get(f'DEF-{osso if rad else dopo}.L',np.eye(3))
-        g=scomponi(q,y)[1];Rc,tc=M[f'DEF-{osso}.L']
+        ym=y if rad else u(MAN['f_middle'][0]-G['polso']) if dopo=='hand' else u(G['avampiede']-G['caviglia'])   # il gioco misura il giro sull'asse dell'osso che comanda
+        g=scomponi(q,ym)[1];Rc,tc=M[f'DEF-{osso}.L']
         for n in(1,2,3):r=rod(y,g*(-(4-n)/3 if rad else n/3));h=a+(b-a)*(n-1)/3;D[f'DEF-{osso}.tw{n}.L']=(Rc@r,Rc@h+tc-Rc@r@h)
     for nome,osso in(('elbow','forearm'),('knee','shin'),('deltoid','upper_arm'),('glute','thigh')):
         a,b=[G[k] for k in TR[osso]];y=u(b-a);S,_=scomponi(pose.get(f'DEF-{osso}.L',np.eye(3)),y);ax,g=asse_ang(S);p=PA[f'DEF-{osso}.L'];Rp,tp=M[p];r=rod(ax,g/2);f=(r@np.cross(ax,y))*-SPINTA[nome]*(1-np.cos(g));D[f'DEF-{nome}.L']=(Rp@r,Rp@(a+f)+tp-Rp@r@a)

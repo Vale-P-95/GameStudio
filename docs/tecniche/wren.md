@@ -406,13 +406,27 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Pieghe del corpo da carne simulata
 - **Che cosa fa:** Fa piegare gomiti, polsi, spalle, ginocchia e anche senza che si schiaccino o si assottiglino.
-- **Stato:** in prova. In Blender, pieghe approvate da Valerio (D-114). Non provata in Godot.
-- **Dove sta:** [script](../../tools/blender/wren/corpo-nuovo/README.md), da `04_giunture.py` a `08_blender.py`.
-- **Costo:** nel gioco non misurato. Quattro ossa al massimo per punto e 25 forme correttive per lato: la memoria va misurata e le forme si possono ridurre.
+- **Stato:** in prova. Pieghe approvate da Valerio in Blender (D-114); provata in Godot, il corpo completo aspetta il suo parere.
+- **Dove sta:** [script](../../tools/blender/wren/corpo-nuovo/README.md), da `03b_rilievo.py` a `08_blender.py`; nel gioco `src/gameplay/player/limb_correctives.gd`, dopo `limb_helpers.gd`.
+- **Costo:** quattro ossa al massimo per punto. Memoria delle 50 forme: 54,9 MiB in un pezzo solo, 28,7 MiB con il corpo diviso in pezzi che portano solo le forme che li muovono. Millisecondi sul PC non misurati.
 - **Fonte:** adattata.
 - **Immagine:** [gomiti](../../production/qa/evidence/wren-corpo-nuovo/pieghe-1-gomiti.jpg), [polsi](../../production/qa/evidence/wren-corpo-nuovo/pieghe-2-polsi.jpg), [spalle](../../production/qa/evidence/wren-corpo-nuovo/pieghe-3-spalle.jpg), [ginocchia e anche](../../production/qa/evidence/wren-corpo-nuovo/pieghe-4-ginocchia-anche.jpg)
 - **Problema:** con i soli pesi il gomito si appiattisce e la spalla si svuota: fino a 25 mm di errore.
 - **Come funziona:** una simulazione lenta, fatta una volta sola, trova la forma della carne per ogni posa (volume conservato, pelle che si tocca senza entrare). Da lì si ricavano i pesi e poi le forme correttive, accese dall'angolo dell'osso. Il gioco non simula nulla. La spalla si corregge anche sulle viste approvate a braccia aperte.
 - **Misurato:** in cloud, ad angoli mai usati per calcolare le correzioni, scarto massimo dalla carne simulata: gomito 1,1 mm a 30°, 2,8 a 75°, 5,6 a 130°; ginocchio 1,7, 3,0 e 5,7 (a 132°); polso 2,4 a 35°. Il volume del corpo cambia al massimo del 2,3%. Il file di Blender coincide con il calcolo entro 0,25 mm, salvo il polso piegato a 60° (2,9 mm).
-- **Limiti:** i muscoli non si gonfiano quando lavorano. Le braccia sopra la testa non hanno una vista approvata con cui confrontarle. A 130° il gomito resta un po' appuntito, con una fessura sottile nella piega.
+- **In Godot:** pelle identica al calcolo (0,00 mm) con gomito a 130°, braccia aperte, alte e incrociate e accosciata; polso a 60° 2,9 mm, misurato prima dell'ultima correzione dell'asse e non rifatto.
+- **Gomito, rilievo e bicipite:** oltre 90° la punta si stringe e si arrotonda, scostandosi apposta fino a 8,8 mm dalla simulazione; il bicipite si gonfia con la piega; il rilievo di addome e schiena viene da Tripo, senza vene. [Prima e adesso](../../production/qa/evidence/wren-corpo-nuovo/completo-5-gomito-prima-e-adesso.jpg).
+- **Limiti:** le braccia sopra la testa non hanno una vista approvata con cui confrontarle. A 130° il gomito resta un po' appuntito, con una fessura sottile nella piega.
 - **Provato e scartato:** fidarsi della sola simulazione per la spalla: l'ascella scendeva 50 mm più in basso che nella vista (E-314).
+
+### Testa e mani cucite al corpo
+- **Che cosa fa:** Unisce la testa e le mani già approvate al corpo nuovo in una sola pelle, senza riga al collo e ai polsi.
+- **Stato:** in prova. Aspetta il parere di Valerio.
+- **Dove sta:** [script](../../tools/blender/wren/corpo-nuovo/README.md), da `11_cuoci.py` a `16_gioco.py`.
+- **Costo:** 109 mila triangoli di pelle e pantaloncini, senza occhi e capelli; vertici e forme di tutto il personaggio 65-82 MiB nelle prove, compresa la memoria delle viste. Millisecondi sul PC non misurati.
+- **Fonte:** nostra.
+- **Immagine:** [collo e polso da vicino](../../production/qa/evidence/wren-corpo-nuovo/completo-2-giunzioni.jpg)
+- **Problema:** testa, mani e corpo vengono da modelli diversi, con punti, colore e lucentezza diversi.
+- **Come funziona:** i pezzi si tagliano con un piano e si ricuciono sullo stesso anello di punti, con pesi e normali in comune. Il colore del corpo prende la tinta di testa e mani agli anelli e la porta in mezzo sfumando; anche la ruvidezza parte dagli anelli. Il dettaglio viene dalle viste approvate, tolte luce e ombre dipinte. La mano sinistra è la destra specchiata.
+- **Misurato:** nessun lato aperto e nessun lato con più di due facce su tutta la pelle. Testa e mani alla misura di prima; 1,785 m scalzo, senza capelli.
+- **Limiti:** sulla nuca, sotto i capelli, da molto vicino resta una lieve differenza di tono; a braccia alte due segni leggeri dietro il braccio. Mancano le versioni per la distanza.

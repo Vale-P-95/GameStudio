@@ -1,6 +1,6 @@
 # Corpo nuovo di Wren: maglia, ossa e pieghe a corpo nudo
 
-Dal modello Tripo senza vestiti (D-113) a un corpo con maglia ordinata, scheletro con i nomi del gioco e pieghe corrette. [Pieghe](../../../../docs/stato/wren.md) approvate da Valerio (D-114). Testa, mano definitiva e vestiti non ci sono.
+Dal modello Tripo senza vestiti (D-113) a un corpo con maglia ordinata, scheletro con i nomi del gioco e pieghe corrette. [Pieghe](../../../../docs/stato/wren.md) approvate da Valerio (D-114). Testa e mani già approvate sono cucite al corpo per Godot; i vestiti non ci sono.
 
 ## Che cosa serve
 
@@ -21,13 +21,22 @@ Gli script leggono e scrivono nella **cartella da cui si lanciano**. I risultati
 | `04_giunture.py` | centri e assi delle articolazioni | `giunture0.npz` |
 | `05_simula.py zona posa...` | forma della carne in ogni posa (`gomito`, `ginocchio`, `spalla`, `anca`, `polso`) | `sim/` |
 | `06_pesi.py` | pesi, al massimo quattro ossa per punto | `pesi.npz` |
+| `03b_rilievo.py` | rilievo dei muscoli da Tripo, senza vene; si lancia dopo `06_pesi.py` | `rilievo.npz` |
 | `07_correzioni.py` | forme correttive, con la spalla corretta sulla serie T | `corpo.npz` |
 | `colore.py` | colore provvisorio dalla texture di Tripo | `colore.npy` |
 | `08_blender.py` | file di Blender, riaperto e confrontato con il calcolo | `fuori/*.blend` |
 | `09_tavole.py tavola riga`, `monta.py` | immagini per il giudizio | `tav/`, `fuori/` |
 | `10_confronto.py tripo\|nuovo\|t\|monta` | vista approvata, prima e dopo | `fuori/0-confronto.jpg` |
+| `11_cuoci.py colore\|normale` | porta colore e rilievo di Tripo sulla maglia | `cotto_*.npy` |
+| `12_prova_godot.py`, `13_confronta_godot.py` | corpo da solo in Godot, confrontato punto per punto con il calcolo | `gioco/` |
+| `13b_mano_posa.py` | posizione della mano approvata sul polso | `mano_T.npz` |
+| `14_cuci.py` | taglia e cuce testa e mani | `cucito.pkl` |
+| `15_colore.py`, `15b_luce.py` | colore, rilievo, ruvidezza e ombra del corpo | `texture/` |
+| `16_gioco.py` | personaggio per Godot e regola delle correttive | `gioco/wren_corpo.glb`, `gioco/correttive.json` |
 | `misura.py`, `sagoma_t.py` | volume, compenetrazioni, contorno a braccia aperte | a video |
 
 `gioco.py` calcola il corpo come farà il gioco (pesi lineari più correttive); `pose.py` contiene le pose di prova; `ossa.py`, `carne.py`, `maglia.py`, `mh.py`, `vedi.py` sono parti comuni. Le simulazioni usate sono quelle presenti in `dati/sim/`: il nome del file è `zona_posa`.
 
 `00_tripo.py` e `01b_dita.py` sono stati scritti alla fine e rifanno gli stessi dati al numero esatto. Il percorso intero, da zero in una volta sola, non è stato rilanciato.
+
+Da `13b` in poi servono anche `def.blend` e la cartella `def/` (il contenuto di `wren/definitivo-godot` nei file del progetto). I risultati, i dati intermedi, il progetto di prova per Godot e gli script delle foto sono in `/mnt/project-files/wren/corpo-nuovo/completo/`.
