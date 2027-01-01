@@ -621,7 +621,7 @@ far_shadows = true
 [node name="RelittoDentro" type="Node3D" parent="." node_paths=PackedStringArray("sun")]
 script = ExtResource("4_corner")
 model = ExtResource("51_inside")
-replaces = PackedStringArray("macina", "nassa", "cassa del capitano", "cuccetta", "focolare", "zavorra", "botti della nave", "botte dei pescatori", "paratia a listelli", "puntale", "banco delle nasse", "sacchi di sale", "tavolo del capitano", "credenza", "pagliericcio")
+replaces = PackedStringArray("macina", "nassa", "cassa del capitano", "cuccetta", "focolare", "zavorra", "botti della nave", "botte dei pescatori", "paratia a listelli", "puntale", "banco delle nasse", "sacchi di sale", "tavolo del capitano", "credenza", "pagliericcio", "scala della stiva")
 far_from = Dictionary[String, float]({
 "Armadio": 15.0,
 "Attrezzi": 21.0,

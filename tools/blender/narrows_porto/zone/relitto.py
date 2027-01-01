@@ -309,7 +309,7 @@ def costruisci(k):
         cancello("Grata del boccaporto", um, wm, zb - 0.1, b1 - b0, b3 - b2, 0.1, p(b1 + 0.35, wm + 0.5, zb + vero(1.3)), grata=True,
                  modello=dict(nodo="RelittoDentro", chiuso="GrataChiusa", aperto="GrataAperta")),
     ]
-    scale = [pioli(b1 - 0.05, wm, STIVA, ponte(b1, wm), dopo="Grata del boccaporto")]
+    scale = [pioli(b1 - 0.05, wm, STIVA, ponte(b1, wm), nome="scala della stiva", dopo="Grata del boccaporto")]
     alta = [p(3.0, -1.4, ponte(3, -1.4)), p(6.35, -2.0, ponte(6.35, -2.0)), *centri, q(-4.0, -1.6, ponte_di_prua(-4)), q(0.4, 0, ponte_di_prua(0.4))]
     giro = [p(-9.6, 0.8), p(-6.0, 0.8), p(-3.4, 0.9), p(0.4, 1.3), p(6.8, 0.0), p(9.0, 0.85), p(12.0, 1.9), p(11.7, 2.35), p(4.6, 2.2), p(2.7, 1.9), p(2.6, -0.6), p(3.0, -1.5), *alta[1:], q(-4.0, -1.6), *centri[::-1],
             p(5.6, -2.0), p(3.0, -1.6), p(-1.1, 0.0), p(-3.4, 0.0), p(-4.8, 0.2), p(-3.6, -0.3), p(-3.65, wm), p(-4.9, wm), p(-6.0, 0.8), p(-9.6, 0.8)]

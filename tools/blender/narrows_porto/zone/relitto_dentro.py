@@ -4,7 +4,7 @@
 
 Un modello a parte da relitto_nave.py, che non cambia: qui ci sono solo pezzi che si aggiungono, posati sul suo fasciame e sul suo ponte.
 Posti e ingombri sono quelli di relitto.py; le foto vere (HMS Victory, HMS Trincomalee, Shtandart) sono in design/levels/narrows/relitto-secca.md.
-GrataChiusa e GrataAperta sono i due aspetti del cancello: campo `modello` in relitto.costruisci.
+GrataChiusa e GrataAperta sono i due aspetti del cancello, ciascuno con la scala della stiva al suo posto: campo `modello` in relitto.costruisci.
 Coordinate come in relitto_nave.py: P(f, u, w, z) in unita' della nave (1,25 m); `qui(x, y, h)` e' in metri, sul posto del pezzo.
 """
 import math
@@ -892,11 +892,72 @@ def anta(c, lato, aperta):
         return
     n = qui(1, 0, 0) - qui(0, 0, 0)
     for x in (-L * 0.62, L * 0.62):  # bandelle e cardini
-        A.staffa(c, [qui(x, lato * y, 0.003) for y in (0.05, W + 0.02)], 0.06, n if (lato > 0) != aperta else -n)
+        A.staffa(c, [qui(x, lato * y, 0.003) for y in (0.05, W + 0.02)], 0.06, n if (lato > 0) != aperta else -n, colore=FREDDO)
+
+
+PIOLI, CAMPATA, SPALLA = 16, 0.3, 0.25  # i pioli che KitLadder fa salire: uno ogni 30 cm
+
+
+def scala_a_pioli(c, qui, alta):
+    """La scala della stiva: x di traverso, y lungo i montanti dal piede, h verso chi sale. Un piolo rifatto, uno fermato con la canapa."""
+    tinta = CALDO * 0.92
+    for s in (-1, 1):
+        x = s * (SPALLA + 0.032)
+        asse(c, qui, (x, 0.05, 0), (x, alta - 0.05, 0), 0.052, 0.095, SOLE, tinta * c.a_caso(0.9, 1.05))
+        # il gancio di ferro che la tiene alla battuta del boccaporto
+        su = [(x, alta - 0.50, -0.052), (x, alta - 0.25, -0.052), (x, alta - 0.03, -0.054), (x, alta + 0.02, -0.075), (x, alta + 0.032, -0.13), (x, alta + 0.03, -0.24)]
+        A.staffa(c, [qui(*p) for p in su], 0.045, qui(1, 0, 0) - qui(0, 0, 0), colore=FREDDO)
+        if orti.LONTANO:
+            continue
+        asse(c, qui, (x, 0.0, 0), (x, 0.14, 0), 0.062, 0.105, FERRO, FREDDO * 0.9)  # la scarpa
+        N.teste(c, [qui(x, y, 0.049) for y in (0.45, alta * 0.5, alta - 0.40)], [qui(0, 0, 1) - qui(0, 0, 0)] * 3, 0.012)
+    for i in range(PIOLI):
+        y, r = (i + 0.5) * CAMPATA, 0.0215 * c.a_caso(0.95, 1.06)
+        t = np.linspace(0, 1, lontano(9, 2))
+        passi = np.exp(-(((t - 0.5) / 0.2) ** 2)) * (not orti.LONTANO)  # dove si mette il piede e' liscio, chiaro e un po' mangiato
+        lungo = 2 * (SPALLA + 0.078)
+        profilo = np.r_[[(0.0, 0.0)], np.stack([r * (1 - 0.14 * passi), t * lungo], 1), [(0.0, lungo)]]
+        nuovo = i == 3
+        tinte = (tinta * (1.25 if nuovo else c.a_caso(0.9, 1.08))) * (1 + 0.32 * np.r_[0, passi, 0])[:, None]
+        storto = c.a_caso(-0.009, 0.009)
+        N.TORNITO(c, profilo, lambda p, y=y, k=storto: np.array([qui(z - lungo / 2, y + b + k * (2 * z / lungo - 1), a) for a, b, z in p]), SOLE, tinta, 4 if orti.LONTANO else 8, tinte)
+        if i == 5 and not orti.LONTANO:
+            for s in (-1, 1):
+                legatura(c, qui, s * (SPALLA + 0.032), y)
+
+
+def legatura(c, qui, x, y):
+    """Canapa incrociata fra piolo e montante."""
+    for v in (-1, 1):
+        a = np.linspace(0, 2 * math.pi * 3, 28)
+        pv.filo(c, [qui(x + 0.036 * math.cos(b) + 0.004 * (b / 6 - 1.5), y + v * 0.036 * math.cos(b) + 0.006 * (b / 6 - 1.5), 0.056 * math.sin(b)) for b in a], 0.006, k=4)
+
+
+def scala_calata(c):
+    """Agganciata alla battuta di prua del boccaporto, ritta fino al pagliolo: dove KitLadder la fa salire."""
+    u, w = R.BOCCAPORTO[1] - 0.05, (R.BOCCAPORTO[2] + R.BOCCAPORTO[3]) / 2
+    piede = in_stiva(u, w)
+    alta = float((P(R.p, u, w, R.ponte(u, w)) - piede(0, 0, 0)) @ SU)
+    scala_a_pioli(c, lambda x, y, h: piede(-h, x, y), alta)
+
+
+def scala_riposta(c):
+    """Finche' la grata e' chiusa: coricata sotto i bagli, in braghe di canapa. Si vede attraverso la grata."""
+    u, w = -6.65, (R.BOCCAPORTO[2] + R.BOCCAPORTO[3]) / 2
+    ponte = in_cabina(u, w)
+    sotto = -0.62
+    alta = float((P(R.p, R.BOCCAPORTO[1], w, R.ponte(R.BOCCAPORTO[1], w)) - P(R.p, R.BOCCAPORTO[1], w, SALA)) @ SU)
+    scala_a_pioli(c, lambda x, y, h: ponte(y, x, sotto - h), alta)
+    for y in (0.35, alta - 0.55):
+        for s in (-1, 1):
+            x = s * (SPALLA + 0.032)
+            giro = [(x - s * 0.01, -0.12), (x + s * 0.034, sotto + 0.07), (x + s * 0.036, sotto - 0.05), (x, sotto - 0.062), (x - s * 0.036, sotto - 0.05), (x - s * 0.034, sotto + 0.07), (x - s * 0.02, -0.12)]
+            pv.filo(c, [ponte(y + 0.01 * k, a, h) for k, (a, h) in enumerate(giro)], 0.010, k=lontano(6, 3))
 
 
 def grata(aperta):
     def fai(c):
+        (scala_calata if aperta else scala_riposta)(c)
         for lato in (-1, 1):
             anta(c, lato, aperta)
         if not aperta and not orti.LONTANO:  # il paletto
