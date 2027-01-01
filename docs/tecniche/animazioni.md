@@ -353,7 +353,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Passo furtivo da video generato
 - **Che cosa fa:** Camminata bassa di Wren sotto i ripari, da un video dell'attore in tuta letto da GEM-X.
-- **Stato:** in prova. Ripresa 1 scelta da Valerio l'1/1/2027; pose e movimento su Wren aspettano il suo parere. Non nel gioco.
+- **Stato:** in prova. Ripresa 1, pose e movimento su Wren approvati da Valerio l'1/1/2027 (D-112). Non ancora nel gioco: è il prossimo passo.
 - **Dove sta:** `tools/blender/wren/anima/furtivo.py`; presa, clip e tavole nei file del progetto, `animazioni/passo-furtivo-higgsfield/`.
 - **Costo:** nessuno in gioco oltre alla clip (310 KB).
 - **Fonte:** video Higgsfield approvato per questa prova (D-108), lettura con GEM-X, script nostro.
