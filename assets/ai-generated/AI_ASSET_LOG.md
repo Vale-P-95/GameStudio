@@ -933,6 +933,8 @@ Presa sulla spada (2 tavole `gpt_image_2_6`, 4 crediti), viste rasate della test
 
 Corpo di Wren (28/12/2026): quattro viste e un ritocco delle mani (`gpt_image_2_6`, 15 crediti), basi 3D con Meshy 7.1 (46) e Tripo H3.1 (18, dopo un lancio fallito e rimborsato). Prompt, job ed esito: [prompts/wren-corpo-3d-2026-12-28.md](prompts/wren-corpo-3d-2026-12-28.md).
 
+Wren senza vestiti (1/1/2027): otto viste e due correzioni delle mani (`gpt_image_2_6`, 31,25 crediti) e base 3D con Tripo H3.1 (18). Job ed esito: [prompts/wren-corpo-nuovo-2027-01-01.md](prompts/wren-corpo-nuovo-2027-01-01.md).
+
 Mano destra di Wren (28/12/2026): cinque immagini (`gpt_image_2_6`, 13,75 crediti, una scartata) e base 3D con Tripo H3.1 (18). Saldo dopo: 330,17. Prompt, job ed esito: [prompts/wren-mano-2026-12-28.md](prompts/wren-mano-2026-12-28.md).
 
 Interni del porto: otto tavole e due correzioni (`gpt_image_2_6`, 2K), 10 immagini, 17,5 crediti sui 20 concordati. Approvate da Valerio il 28/12/2026. Prompt e job: [prompts/interni-porto-narrows-2026-12-28.md](prompts/interni-porto-narrows-2026-12-28.md).
