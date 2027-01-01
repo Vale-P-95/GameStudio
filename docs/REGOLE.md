@@ -237,9 +237,9 @@ Se due regole si contraddicono, valgono la gerarchia di [COORDINATION.md](COORDI
    - **Verifica:** immagini con e senza filtro dalla stessa inquadratura, costo sulle prestazioni, sì di Valerio. La scelta si scrive nella scheda del livello.
 7. **Wren, il protagonista.**
    - **Chi è:** uomo di 20 anni, alto 1,80 m, con un solo vestito (giacca ocra su farsetto trapuntato verde salvia, bracciale a sinistra) e una sola spada a foglia (D-071, D-072, D-076, D-080). Altri vestiti e armi sono in pausa.
-   - **Stato:** volto e corpo definitivi approvati il 28/12; gli occhi non si toccano più. File e versioni in [docs/stato/wren.md](stato/wren.md).
-   - **Metodo dei modelli:** per il volto Meshy per la forma e Tripo per la pelle; per il corpo vestito solo Tripo (D-083).
-   - **Animazioni:** partono da movimento vero, rifinito in Blender (D-081), e non si affidano a sotto-agenti.
+   - **Stato:** volto e mano approvati il 28/12, gli occhi non si toccano più. Il corpo è stato rifatto da zero senza vestiti e approvato il 1/1/2027 (D-113, D-115, D-122); i vestiti sono pezzi separati. File e versioni in [docs/stato/wren.md](stato/wren.md).
+   - **Metodo dei modelli:** per il volto Meshy per la forma e Tripo per la pelle (D-083); per il corpo viste con GPT Image 2.6, 3D con Tripo e maglia di MakeHuman in Blender (D-113).
+   - **Animazioni:** partono da video veri (§3.15), rifinite in Blender (D-081), e non si affidano a sotto-agenti.
    - **Ogni modifica** si controlla in movimento e non solo a riposo, da vicino alla distanza di dialogo, con le armi in mano e in gioco.
 8. **Lavori in parallelo.** Si avviano insieme solo lavori indipendenti, che non toccano gli stessi file (per esempio protagonista, ambienti, suoni), nell'ordine di priorità del progetto e nei limiti di §2.5. Un lavoro nuovo non parte se quelli finiti aspettano ancora di essere controllati o portati nel gioco.
 9. **Volti puliti a monte.** Quasi tutti i difetti del volto nascono nelle viste di partenza.
@@ -301,6 +301,12 @@ Se due regole si contraddicono, valgono la gerarchia di [COORDINATION.md](COORDI
     | 4. Rifinitura | Peso, archi, appoggio dei piedi, vestiti e capelli; adattamento alla durata di gioco | Soglie del §1.8 |
     | 5. In gioco | Transizioni, risposta ai comandi, impatto, suono ed effetti | Video da vicino, alla distanza di gioco e rallentato |
 
+    **Solo da video veri (D-094).** Vale per ogni mossa, anche la più semplice:
+    - Link del video e secondi esatti si scrivono prima di aprire Blender; ogni posa dichiara da quale secondo viene.
+    - A Valerio non si presentano pose scritte a mano, pose prese solo da archivi di movimento (CMU e simili) o scheletri stilizzati al posto del fotogramma. Un archivio può aiutare a rifinire, mai sostituire il video.
+    - Se il video giusto non si trova, ci si ferma e lo si dice a Valerio. Per i video non liberi vale D-106.
+    - **Deroga:** solo per il passo furtivo il riferimento è un video generato con Higgsfield (D-108, D-119).
+
     Per le creature che non esistono si parte dall'animale o dal corpo vero più simile per peso e struttura. Il gioco viene prima della copia: un tempo si può accorciare se i comandi rispondono meglio, e si dichiara. Il giudizio finale è di Valerio.
 
 16. **Texture e memoria video.** Si completa con §3.12.
@@ -309,6 +315,8 @@ Se due regole si contraddicono, valgono la gerarchia di [COORDINATION.md](COORDI
     - **Senza sprechi:** materiali e texture condivisi, mappe unite quando si può, niente copie della stessa immagine.
     - **Controllo:** primi piani prima e dopo, senza bande, blocchi o perdita di dettaglio.
     - **Misura:** la pull request che aggiunge modelli o texture indica la memoria video prima e dopo, con Wren e le armi in scena.
+
+17. **Ogni cosa modellata funziona davvero (regola di Valerio, 1/1/2027: «pensa sempre che ciò che modelli deve essere funzionale e funzionante anche nella realtà, nei limiti del possibile ovviamente»).** Prima di modellare si scrive in una riga a che cosa serve e che cosa la regge: ogni peso arriva a terra o all'acqua, ogni parte mobile ha il suo perno e lo spazio per muoversi, ciò che galleggia sposta abbastanza acqua e ha fondale sotto. Dove si può, un test lo controlla. Se il percorso di gioco obbliga a un'eccezione, la si scrive nella scheda.
 
 ## 4. Controlli ed errori
 
@@ -369,6 +377,11 @@ Una prova vale solo se si può ripetere e confrontare. Condizioni di base e stru
    5. **Cosa non è stato misurato** e perché.
 
    I dati completi e le condizioni si salvano nel repository, per la prova successiva.
+
+4. **Registro delle prove (D-088).** Ogni prova si registra in `docs/misure/REGISTRO.md` (nel ramo del gioco): data, scena, commit, viste, fps e ms nelle due risoluzioni, memoria, temperature e limiti di confronto.
+   - Il registro si genera, non si scrive a mano: `python3 tools/misure/registro.py`. I sensori li legge `tools/misure/sensori.py`, avviato da `giro_misure.py`; la regolarità si misura camminando (`tools/godot/harbour_walk.tscn`).
+   - La temperatura della CPU su Windows non si legge: si segna come mancante, non si stima.
+   - Ogni giro aggiorna la classifica delle voci che pesano di più e il confronto con i giri precedenti.
 
 ## Come si aggiunge o si cambia una regola
 
