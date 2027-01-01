@@ -3,6 +3,15 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Porto di oggi, misure dell'1/1/2027** (commit f5dcc663f, FSR 2 al 67%, camminata su 31 percorsi, giorno e tramonto):
+
+  | Camminando | QHD | Full HD |
+  | --- | --- | --- |
+  | Media | 30-32 fps | 86-95 fps |
+  | 1% peggiore | 26-27 fps | 66-71 fps |
+  | Memoria video del gioco | 4,7-4,8 GB | 4,5-4,6 GB |
+
+  Il traguardo dei 60 fps (D-086) non è raggiunto in QHD. La scheda arriva a 5,8 GB su 6: la memoria video è la causa più probabile, non ancora dimostrata. Nella camminata il registro ripete migliaia di volte `Parameter "uniform_set" is null`, da indagare. Dettagli nel [registro delle misure](../misure/REGISTRO.md).
 - **Porto di The Narrows, misure del 29/12** (GTX 1660 Super, porto intero, quattro viste di giorno e al tramonto; scene in parte diverse, confronto indicativo):
 
   | Giro | QHD | Full HD |
