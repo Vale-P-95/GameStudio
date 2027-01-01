@@ -44,7 +44,6 @@ GRIGIO = ARGENTO * (0.80, 0.80, 0.82)
 BUIO = np.array([0.055, 0.050, 0.045])
 
 VELA_TINTA = np.array([0.92, 0.90, 0.88])  # l'ocra sta nella tela cerata: qui solo luce e ombra
-STINTA = np.array([1.0, 1.0, 1.0])
 
 
 def giri(c, dove, asse, raggio, grosso, quanti, colore=ORO):
@@ -262,31 +261,52 @@ def dentro(c):
         asse_lunga(c, posa, (0.12, 0.28 + k * 0.30, z - 0.03), (LARGA - 0.12, 0.28 + k * 0.30, z - 0.03), 0.292, 0.06, GRIGIO * 0.84 * c.a_caso(0.85, 1.1), spacchi=0, passo=0.5)
     for u in np.arange(0.8, LARGA, 2.6):
         asse_lunga(c, posa, (u - 0.1, fondo - 0.10, 0.6), (u - 0.1, fondo - 0.10, 3.3), 0.16, 0.16, GRIGIO * 0.6, spacchi=0)
-    ocra, grezza = VELA_TINTA * scuro, pr.TELA * scuro
+    ocra, grezza = pr.TELA * (0.90, 0.72, 0.50), pr.TELA * scuro
 
     def rotolo(a, b, v, h, r, tinta, telo=TELA):
-        """Una vela arrotolata sul banco: le spire si vedono in testa, tre legacci la stringono."""
-        n = 4 if orti.LONTANO else 20
-        u = np.linspace(a, b, n)
-        k = 8 if orti.LONTANO else 22
-        t = np.linspace(0, 2 * math.pi, k + 1)
-        U, T = np.meshgrid(u, t, indexing="ij")
-        stretto = 1 - 0.10 * np.exp(-((((U - a) / (b - a) * 3) % 1 - 0.5) / 0.10) ** 2)
-        R = r * stretto * (1 + 0.035 * np.sin(T * 3 + U * 4) + 0.02 * np.sin(T * 7 + U * 9))
-        p = np.stack([U, v + np.cos(T) * R, h + np.sin(T) * R * 0.94], -1)
-        uv = np.stack([T * r, U], -1)
-        co.griglia(c, telo, posa(p.reshape(-1, 3)).reshape(p.shape)[:, ::-1], uv[:, ::-1], np.asarray(tinta))
-        for uu, s in ((a, -1), (b, 1)):
-            t = np.linspace(0, 2 * math.pi * 3.5, 10 if orti.LONTANO else 60)
-            g = r * (0.14 + 0.80 * t / t[-1])
-            i = np.arange(len(t))
-            disco = np.r_[[(uu, v, h)], np.stack([0 * t + uu, v + np.cos(t[:] / 3.5) * r * 0.93, h + np.sin(t / 3.5) * r * 0.88], 1)]
-            f = np.array([(0, j, j + 1) if s > 0 else (0, j + 1, j) for j in i[1:]])
-            c.aggiungi(telo, posa(disco), f, disco[f][:, :, 1:], np.asarray(tinta) * 0.62, False)
+        """Una vela arrotolata a mano: molle fra un legaccio e l'altro, grinze dove la cima stringe, il lembo che pende davanti."""
+        lega = [a + (b - a) * (q + c.a_caso(-0.03, 0.03)) for q in (0.13, 0.36, 0.62, 0.87)]
+        n, k = (6, 8) if orti.LONTANO else (64, 36)
+        fase = c.caso.uniform(0, 6.28, 4)
+
+        def pelle(U, T, fuori=0.0):
+            vicino = np.min([np.abs(U - q) for q in lega], axis=0)
+            stretto = 1 - 0.15 * np.exp(-((vicino / 0.055) ** 2)) - 0.06 * np.exp(-vicino / 0.14)
+            grinze = 0.085 * np.exp(-vicino / 0.13) * np.cos(T * 11 + fase[0] + 1.5 * np.sin(U * 9)) * np.clip(vicino / 0.03, 0.2, 1)
+            molle = 0.055 * np.sin(T * 2 + U * 2.6 + fase[1]) + 0.030 * np.sin(T * 3 - U * 5.1 + fase[2]) + 0.014 * np.sin(T * 7 + U * 13 + fase[3])
+            capo = 1 - 0.12 * np.exp(-np.minimum(U - a, b - U) / 0.10)
+            R = r * stretto * capo * (1 + grinze + molle) + fuori
+            z = np.maximum(np.sin(T) * R * 0.94, -r * 0.80)  # sotto si schiaccia sul banco
+            return np.stack([U + 0.03 * np.sin(T * 2 + fase[1]) * (np.abs(2 * (U - a) / (b - a) - 1) > 0.97), v + np.cos(T) * R * 1.04, h + z], -1), stretto * (1 + grinze * 3)
+
+        U, T = np.meshgrid(np.linspace(a, b, n), np.linspace(0, 2 * math.pi, k + 1), indexing="ij")
+        p, luce = pelle(U, T)
+        col = np.asarray(tinta) * np.clip(luce, 0.6, 1.1)[..., None]
+        co.griglia(c, telo, posa(p.reshape(-1, 3)).reshape(p.shape)[:, ::-1], np.stack([U, T * r], -1)[:, ::-1], col[:, ::-1])
+        m = 3 if orti.LONTANO else 12  # il lembo: gira da sopra verso chi guarda e pende
+        U, K = np.meshgrid(np.linspace(a + 0.05, b - 0.07, n), np.linspace(0, 1, m), indexing="ij")
+        p, luce = pelle(U, math.pi * (0.58 + 0.45 * np.minimum(K / 0.7, 1)), 0.010)
+        giu = np.clip((K - 0.7) / 0.3, 0, 1)
+        p[..., 2] -= giu * (0.085 + 0.035 * np.sin(U * 6.1 + fase[2]) + 0.015 * np.sin(U * 15))
+        p[..., 1] -= giu * (0.012 + 0.022 * np.sin(U * 17 + fase[0]))
+        col = np.asarray(tinta) * 1.06 * np.clip(luce, 0.6, 1.1)[..., None]
+        uv = np.stack([U, K * r * 2.1], -1)
+        co.griglia(c, telo, posa(p.reshape(-1, 3)).reshape(p.shape), uv, col)
+        co.griglia(c, telo, posa((p + (0, 0.004, 0)).reshape(-1, 3)).reshape(p.shape)[:, ::-1], uv[:, ::-1], col[:, ::-1] * 0.6)
+        for uu, s in ((a, -1), (b, 1)):  # in testa si vedono i giri della tela
+            T = np.linspace(0, 2 * math.pi, k + 1)
+            bordo = pelle(0 * T + uu, T)[0]
+            disco = np.r_[[(uu - s * 0.03, v, h)], bordo]
+            f = np.array([(0, j, j + 1) if s > 0 else (0, j + 1, j) for j in range(1, k + 1)])
+            c.aggiungi(telo, posa(disco), f, disco[f][:, :, 1:], np.asarray(tinta) * 0.45, False)
             if not orti.LONTANO:
-                pv.filo(c, posa(np.stack([0 * t + uu + s * 0.004, v + np.cos(t) * g, h + np.sin(t) * g * 0.94], 1)), 0.008, telo, np.asarray(tinta) * 1.05, 4)
-        for q in (1 / 6, 0.5, 5 / 6):
-            giri(c, punti(posa, (a + (b - a) * q, v, h))[0], (1, 0, 0), r * 0.91, 0.010, 2, CENERE * 0.8)
+                t = np.linspace(0, 2 * math.pi * 4.5, 100)
+                g = r * 0.86 * (0.10 + 0.88 * t / t[-1]) * (1 + 0.05 * np.sin(t * 2 + fase[1]))
+                pv.filo(c, posa(np.stack([0 * t + uu + s * 0.003, v + np.cos(t) * g, h + np.maximum(np.sin(t) * g * 0.94, -r * 0.78)], 1)), 0.007, telo, np.asarray(tinta), 4)
+        for k_, q in enumerate(lega):  # due giri storti e un capo che avanza
+            T = np.linspace(-0.5, 4 * math.pi + 0.3, 10 if orti.LONTANO else 52)
+            giro = pelle(q + 0.022 * np.sin(T * 0.5 + k_) + 0.004 * T, T, 0.008)[0]
+            pv.filo(c, posa(giro), 0.009, colore=CENERE * 0.85, k=4)
 
     def matassa(u, v, h, r, strati):
         for s in range(strati):
@@ -300,13 +320,13 @@ def dentro(c):
     pv.botte(c, messo(u[0] + 0.45, 0.62, z), 0.27, 0.72)
     matassa(u[0] + 1.10, 0.52, z, 0.20, 5)
     matassa(u[0] + 1.68, 0.60, z, 0.23, 3)
-    rotolo(u[1] + 0.10, u[1] + 2.15, 0.62, z + 0.24, 0.25, ocra, VELO)
+    rotolo(u[1] + 0.10, u[1] + 2.15, 0.62, z + 0.24, 0.25, ocra)
     rotolo(u[1] + 0.22, u[1] + 2.05, 1.14, z + 0.21, 0.21, grezza * 0.8)
     for du, dv, r in ((0.42, 0.50, 0.24), (1.72, 0.56, 0.27)):
         pv.cesta_lontana(c, messo(u[2] + du, dv, z), r, 0.36, colore=np.array([0.55, 0.46, 0.34]) * 0.8)
     matassa(u[2] + 1.08, 0.55, z, 0.19, 4)
     rotolo(u[4] + 0.20, u[4] + 2.0, 0.58, z + 0.22, 0.22, grezza)
-    rotolo(u[4] + 0.30, u[4] + 1.9, 1.05, z + 0.20, 0.20, ocra * 0.8, VELO)
+    rotolo(u[4] + 0.30, u[4] + 1.9, 1.05, z + 0.20, 0.20, ocra * 0.8)
 
 
 # ---------------------------------------------------------------- le altre tre pareti
@@ -484,24 +504,44 @@ def pennone_e_vela(c):
     vela(c, y)
 
 
+OCCHI = (0.008, 0.19, 0.41, 0.60, 0.81, 0.992)  # dove la vela e' appesa al pennone
+
+
+def pieghe(u, v):
+    """Quanto la tela sporge verso il mare (m): le pieghe partono da dove e' tirata, gli occhi in alto e le due bugne in basso."""
+    x, z = u * 4.8, v * 3.0
+    d = 0
+    for k, o in enumerate(OCCHI):  # sotto ogni occhio una cresta che si apre scendendo
+        largo = 0.045 + 0.16 * v
+        d = d + (0.095 + 0.03 * math.sin(k * 2.3)) * np.exp(-(((x - o * 4.8) - 0.25 * math.sin(k * 1.9) * v) / largo) ** 2) * np.exp(-v / 0.5) * np.clip(v / 0.04, 0, 1)
+    for a, b, quante, alta, fase in ((0, 0, 11, 0.145, 0.4), (1, 1, 9, 0.135, 1.7), (0, 1, 8, 0.105, 2.6), (1, 0, 9, 0.100, 0.9)):  # a raggiera dagli angoli
+        dx, dz = np.abs(x - a * 4.8), np.abs(z - b * 3.0)
+        lungo, giro = np.hypot(dx, dz), np.arctan2(dz, dx + 1e-6)
+        passo = giro * quante + fase + 0.6 * np.sin(giro * 3.1 + fase) + 0.25 * np.sin(lungo * 2.1)
+        cresta = 1.5 * np.exp(-((np.sin(passo / 2) / 0.50) ** 2)) - 0.60  # creste tonde e strette, valli larghe
+        d = d + alta * cresta * np.clip(lungo / 1.1, 0, 1) * np.exp(-(np.maximum(lungo - 1.1, 0) / 1.25) ** 2)
+    orlo_molle = 0.080 * np.sin(x * 7.4 + 0.8 * np.sin(x * 2.3)) + 0.025 * np.sin(x * 13.1 + 1)
+    d = d + orlo_molle * np.clip((v - 0.62) / 0.38, 0, 1) ** 1.5 * np.sin(math.pi * u) ** 0.4
+    return 0.14 * np.tanh(d / 0.14)  # mai lontano dalla collisione
+
+
 def vela(c, y):
-    """Otto ferzi cuciti (le cuciture stanno nella tela, una ogni 60 cm), tinti con la corteccia di quercia: piu' scura dove la tinta e' colata, stinta dove piega."""
+    """Otto ferzi cuciti (le cuciture stanno nella tela, una ogni 60 cm), pesanti, tinti con la corteccia di quercia. Il vento la gonfia verso il mare."""
     larga = VELA[1] - VELA[0]
-    nu, nv = (16, 8) if orti.LONTANO else (76, 48)
+    nu, nv = (20, 10) if orti.LONTANO else (120, 72)
 
     def telo(u, v):
         x = VELA[0] + larga * u
-        su, giu = sul_pennone(x) - 0.175 - 0.035 * np.abs(np.sin(u * math.pi * 9)), orlo(x)
-        pancia = 0.13 * np.sin(math.pi * u) * np.sin(math.pi * np.clip(v, 0, 1) ** 0.8)
-        pieghe = (0.030 * np.sin(x * 5.1 + 1.3 * v) + 0.014 * np.sin(x * 12.7 - v * 2)) * (0.35 + 0.65 * v) + 0.020 * np.sin((u * 1.1 + v) * 9) * v
-        rientra = 0.07 * np.sin(math.pi * v) * (1 - 2 * u)  # i fianchi si incavano
-        return np.stack([x + rientra, y - pancia - pieghe, su + (giu - su) * v], -1)
+        tra = np.interp(u, OCCHI, np.arange(len(OCCHI))) % 1  # fra un occhio e l'altro il bordo cede
+        su = sul_pennone(x) - 0.20 - 0.11 * np.sin(math.pi * tra) ** 0.8 - 0.10 * np.sin(math.pi * u)
+        giu = orlo(x) + 0.055 * np.sin(x * 3.3 + 0.7) * np.sin(math.pi * u) + 0.025 * np.sin(x * 8.9) * np.sin(math.pi * u)
+        vento = 0.16 * np.sin(math.pi * u) ** 0.75 * np.sin(math.pi * 0.66 * np.clip(v, 0, 1)) ** 0.9
+        rientra = 0.12 * np.sin(math.pi * v) * (1 - 2 * u) * np.abs(1 - 2 * u)  # i fianchi si incavano
+        return np.stack([x + rientra, y - vento - pieghe(u, v), su + (giu - su) * v], -1)
 
     def tinta(u, v, p):
-        k = 1 + 0.10 * pv.onda(p, 5, 0.9) + 0.06 * pv.onda(p, 6, 0.22)
-        k = k - 0.30 * np.exp(-(1 - v) / 0.07) - 0.10 * np.exp(-v / 0.05)
-        stinta = np.clip(pv.onda(p * (1, 1, 0.35), 9, 1.1) * 0.5 + 0.25, 0, 1)[:, None] * 0.45
-        return (VELA_TINTA * (1 - stinta) + STINTA * stinta) * k[:, None]
+        k = 1 + 0.05 * pv.onda(p, 5, 0.9)
+        return VELA_TINTA * (k - 0.22 * np.exp(-(1 - v) / 0.06) - 0.10 * np.exp(-v / 0.05))[:, None]
 
     def pezza(u0, u1, v0, v1, n, m, stacca, colore=None):
         U, V = np.meshgrid(np.linspace(u0, u1, n + 1), np.linspace(v0, v1, m + 1), indexing="ij")
@@ -513,20 +553,23 @@ def vela(c, y):
         col = tinta(U, V, p) if colore is None else np.asarray(colore) * (1 + 0.1 * pv.onda(p, 8, 0.3))[:, None]
         for verso in (1, -1):
             q = p - (0, verso * (0.002 + stacca), 0)
-            c.aggiungi(VELO if colore is None else TELA, q, f if verso > 0 else f[:, ::-1], uv if verso > 0 else uv[:, ::-1], col * (1 if verso > 0 else 0.9))
+            fondo = 1 - 0.45 * np.clip(-verso * (pieghe(U, V) - 0.01) / 0.10, 0, 1)[:, None]  # nelle valli arriva meno luce
+            c.aggiungi(VELO if colore is None else TELA, q, f if verso > 0 else f[:, ::-1], uv if verso > 0 else uv[:, ::-1], col * fondo)
 
     pezza(0, 1, 0, 1, nu, nv, 0)
-    for u0, u1, v0, v1, k in ((0.56, 0.68, 0.52, 0.68, 0.80), (0.24, 0.32, 0.24, 0.33, 0.95), (0.84, 0.93, 0.74, 0.84, 0.70)):
-        pezza(u0, u1, v0, v1, 3 if orti.LONTANO else 10, 3 if orti.LONTANO else 10, 0.004, pr.TELA * k * (1, 0.9, 0.74))
+    for u0, u1, v0, v1, k in ((0.56, 0.68, 0.52, 0.68, 0.80), (0.45, 0.53, 0.20, 0.29, 0.95), (0.84, 0.93, 0.74, 0.84, 0.70)):
+        pezza(u0, u1, v0, v1, 3 if orti.LONTANO else 14, 3 if orti.LONTANO else 12, 0.005, pr.TELA * k * (0.86, 0.66, 0.44))
     for u0, v0, u1, v1 in ((0, 0, 1, 0), (0, 1, 1, 1), (0, 0, 0, 1), (1, 0, 1, 1)):  # la ralinga
-        t = np.linspace(0, 1, 9 if orti.LONTANO else 40)
+        t = np.linspace(0, 1, 11 if orti.LONTANO else 90)
         corda(c, telo(u0 + (u1 - u0) * t, v0 + (v1 - v0) * t), 0.012, ORO * 0.72)
-    for k in range(10):  # inferita al pennone, un giro per ogni occhio
-        u = 0.012 + 0.976 * k / 9
+    for k, u in enumerate(OCCHI):  # appesa al pennone per sei occhi di ferro; i due di capo sono legati stretti
         q = telo(np.array([u]), np.array([0.0]))[0]
         x = float(q[0])
-        giri(c, (x, y, float(sul_pennone(x))), PENNONE[1] - PENNONE[0], 0.122, 0.009, 2, CENERE)
-        pv.filo(c, [(x, y, float(sul_pennone(x)) - 0.12), q, q - (0, 0, 0.03)], 0.010, colore=CENERE, k=4)
+        capo = k in (0, len(OCCHI) - 1)
+        giri(c, (x, y, float(sul_pennone(x))), PENNONE[1] - PENNONE[0], 0.122, 0.012 if capo else 0.010, 4 if capo else 2, CENERE)
+        for dy in (-0.05, 0.05):
+            pv.filo(c, [(x, y + dy, float(sul_pennone(x)) - 0.115), q + (0, dy * 0.2, -0.02), q - (0, 0, 0.045)], 0.009, colore=CENERE, k=4)
+        pv.anello(c, (0, 0, 0), 0.026, 0.007, lambda p, q=q: p + q - (0, 0, 0.045), colore=FERRO, n=10)
     if not orti.LONTANO:
         for v in (0.30, 0.34 + 0.26):  # i matafioni: due file di cimette per ridurla
             for k in range(11):
@@ -554,4 +597,12 @@ if __name__ == "__main__":
     lavori = {"VeleriaFronte": fronte, "VeleriaDentro": dentro, "VeleriaRetro": retro, "VeleriaTestate": testate, "VeleriaTetto": tetto, "VeleriaVela": pennone_e_vela}
     vecchi = {"quercia_argento": TRAVI, "ardesia": TETTO}
     co.costruisci({nome: vesti(fai, TINTE, vecchi | ({ASSI: OMBRA} if nome == "VeleriaRetro" else {})) for nome, fai in lavori.items()}, 2500)
+    for o in bpy.data.objects:  # la stoffa non ha spigoli: dove la piega e' ripida lo spigolo vivo la farebbe a denti
+        stoffa = [i for i, m in enumerate(o.data.materials) if m.name in (VELO, TELA)]
+        vivi = o.data.attributes.get("sharp_edge")
+        if stoffa and vivi:
+            for f in o.data.polygons:
+                if f.material_index in stoffa and f.use_smooth:
+                    for k in f.loop_indices:
+                        vivi.data[o.data.loops[k].edge_index].value = False
     bpy.ops.export_scene.gltf(filepath=sys.argv[1], **orti.FILE)
