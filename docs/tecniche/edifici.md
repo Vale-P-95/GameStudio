@@ -302,7 +302,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 ### Stoviglie diverse sulle mensole
 - **Che cosa fa:** sulle mensole della casa dei pescatori e della locanda ci sono scodelle impilate, piatti ritti, boccali, caraffe, fiaschi e vasi chiusi, al posto di 38 brocche quasi uguali.
 - **Stato:** nel porto di prova dal 1/1/2027, approvate da Valerio.
-- **Dove sta:** [stoviglie.py](../../tools/blender/narrows_porto/stoviglie.py), da lanciare sui modelli che hanno ancora le brocche vecchie.
+- **Dove sta:** [stoviglie.py](../../tools/blender/narrows_porto/stoviglie.py), da lanciare sui modelli che hanno ancora le brocche vecchie. Per la locanda le mette anche `locanda_interno.py` quando la stanza si ricostruisce da capo; la casa dei pescatori ricostruita da capo ha ancora le brocche vecchie e va ripassata.
 - **Come funziona:** toglie le brocche dal modello finito e dalla sagoma delle ombre e mette i pezzi nuovi. La luce della stanza è già cotta: per ogni punto si fa la media di quella intorno che guarda dalla stessa parte e si usa il texel che le somiglia di più.
 - **Costo:** casa da 213 a 224 mila triangoli, locanda da 108 a 153 mila; nessuna texture nuova. Millisecondi sul PC non misurati.
 - **Fonte:** nostra, nessun credito.
@@ -343,10 +343,12 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Stato:** nel porto di prova dal 1/1/2027, nodo `Riempimenti` della scena a zone; da far vedere a Valerio.
 - **Dove sta:** [riempimenti.py](../../tools/blender/narrows_porto/zone/riempimenti.py) scrive `riempimenti.glb`; prova `test_the_walls_have_no_holes_to_look_through`.
 - **Come funziona:** dalle viste degli screen si lanciano raggi contro tutti i modelli del porto: dove passano c'è il vuoto. Ogni vuoto prende quello che avrebbe un muro vero, con gli stessi aiutanti degli edifici (stessa pietra, stessi giunti): letto di malta sotto i gradini, cuore dietro lo spigolo e sopra l'arco, corsi interi sotto un parapetto. Nei muretti a secco un raggio ogni centimetro trova i buchi neri larghi più di 5 cm, e una scaglia della stessa misura li chiude.
-- **Costo:** 135 mila triangoli in otto pezzi sparsi nel porto, 78 mila negli orti (LOD automatici di Godot); nessuna texture nuova; cinque pezzi fanno ombra. Ms sul PC non misurati.
+- **Bocca della cantina:** `RiempieCantina` è roccia scolpita con gli stessi strati della cengia (`rupe_strati.py`), da blocchi fusi in una maglia sola; dove si passa si ritira, verso il mare sporge fino a mezzo metro. `cantina_rupe.py` toglie prima le falde tagliate.
+- **Stanze con la luce calcolata:** un vuoto si chiude nel modello della stanza, non qui, e la luce si ricalcola una volta alla fine (`cuoci_luce.py`, poi `ombra_stanza.py`). La malta vuole `malta_fitta=True` e la luce delle pietre accanto (`coperte`), o i giunti vengono neri.
+- **Costo:** 144 mila triangoli in nove pezzi sparsi nel porto, 78 mila negli orti (LOD automatici di Godot); nessuna texture nuova; sei pezzi fanno ombra. Ms sul PC non misurati.
 - **Fonte:** nostra, nessun credito.
 - **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/muri-senza-vuoti-2027-01-01.jpg)
-- **Errori da non rifare:** E-335, E-336. Se si rifà un edificio si rilancia anche `riempimenti.py`, che ne legge le misure.
+- **Errori da non rifare:** E-335, E-336, E-340, E-341. Se si rifà un edificio si rilancia anche `riempimenti.py`, che ne legge le misure.
 
 ### Piante da raccogliere negli orti
 - **Che cosa fa:** quattro piante curative con sagoma e colore diversi, riconoscibili da lontano, da raccogliere o masticare per un effetto a tempo.

@@ -22,6 +22,8 @@ SALONE = [(3, 52), (18.5, 52), (23, 56), (23, 60), (18, 65), (4.9, 65), (4.9, 58
 CUPOLA = [(5, 53.5), (21, 53.5), (21, 63.5), (5, 63.5)]
 PORTE = ((1, 4.3, 49.6, 52.4, 0.5, 5.2), (4.3, 6.4, 50.6, 52.4, 0.5, 5.2), (0.6, 3.4, 54.4, 58.4, -1.5, 4.6),
          (2.75, 5.2, 58.3, 59.5, -1.5, 8.7), (2.75, 5.2, 51.0, 54.4, 0.5, 8.7))  # la bocca, la sua svasatura, il mare; la parete di qua e di la' della barca: x, y, z
+SPORGENTI = ((-0.5, 4.85, 48.6, 52.4, 0.45, 5.3), (-0.5, 2.9, 49.0, 54.3, 0.3, 5.3))  # quello che restava a mezz'aria davanti alla bocca: ora li' c'e' la roccia di riempimenti.py
+GRIGLIA = np.array([(a, b, 12 - a - b) for a in range(13) for b in range(13 - a)]) / 12
 MARGINE = 0.35  # la roccia della grotta si ritira fin qui dietro il grigio
 TIPI = {5121: "u1", 5123: "<u2", 5125: "<u4"}
 
@@ -61,7 +63,13 @@ def main(riva, uscita):
             vuoto = contains_xy(sala, x, y) & (z < 8.4 + MARGINE) & (z > -1.6) | contains_xy(cupola, x, y) & (z < 10 + MARGINE) & (z > 8)
             for x0, x1, y0, y1, z0, z1 in PORTE:
                 vuoto |= (x > x0) & (x < x1) & (y > y0) & (y < y1) & (z > z0) & (z < z1)
-            resta = f[~vuoto[f].any(1)]
+            via = vuoto[f].any(1)
+            grandi = np.flatnonzero(~via)  # una faccia grande puo' attraversare la bocca senza avere un vertice dentro
+            dentro = np.einsum("gk,fkc->fgc", GRIGLIA, p[f[grandi]])
+            x, z, y = dentro[..., 0], dentro[..., 1], -dentro[..., 2]
+            for x0, x1, y0, y1, z0, z1 in SPORGENTI:
+                via[grandi] |= ((x > x0) & (x < x1) & (y > y0) & (y < y1) & (z > z0) & (z < z1)).any(1)
+            resta = f[~via]
             print(nodo["name"], len(f), "->", len(resta), "triangoli")
             parti.append(dict(material=q["material"], attributes={k: aggiungi(*crudo(i), 34962) for k, i in q["attributes"].items()},
                               indices=aggiungi(a | dict(count=resta.size), resta.tobytes(), 34963)))

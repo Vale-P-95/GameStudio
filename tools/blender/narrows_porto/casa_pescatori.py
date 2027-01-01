@@ -173,7 +173,7 @@ def blocchi_specchiati(c):
             continue
         a, b, d = p[f[:, 0]], p[f[:, 1]], p[f[:, 2]]
         n = np.cross(b - a, d - a)
-        if ((a - p.mean(0)) * n).sum() < 0:
+        if ((a - p.mean(0)) * n).sum() < -1e-6:  # un foglio piano (la malta) fa zero, e un arrotondamento lo girava verso il muro
             c.parti["pietra"][k] = (p, f[:, ::-1], u[:, ::-1], col, l)
 
 
