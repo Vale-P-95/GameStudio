@@ -327,6 +327,11 @@ func _check_the_works() -> void:
 	assert_float(works.weight_height(high)).is_less(works.weight_height(low))
 	assert_float(works.bar_lift(low)).is_equal(0.0)
 	assert_float(works.bar_lift(high)).is_equal(1.0)
+	# With the platform all the way up there is still rope to see between it and its wheel, and the
+	# rope that is pulled runs beside the boards, not through them.
+	var axle := works.find_child("RuotaGrande", true, false) as Node3D
+	assert_float(axle.position.y - high - works.knot).is_greater(1.2)
+	assert_float(absf(works.pull_x - carrier.near.x)).is_greater(carrier.side * 0.5)
 
 
 func test_the_way_out_of_the_hoist_is_open_when_she_arrives() -> void:

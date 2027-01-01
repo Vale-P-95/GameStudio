@@ -195,8 +195,8 @@ def cantina():
         scatola(nome, x0, x1, y0, y1, SALA, SALA + h, "legno")
     # il casotto in cortile, aperto verso la pergola
     for a, b, c, d in ((4.5, 4.9, 59.4, 63.0), (8.1, 8.5, 59.4, 63.0), (4.5, 8.5, 62.6, 63.0)):
-        scatola("casotto del pozzo", a, b, c, d, LOCANDA, 25.6, "muro")
-    scatola("casotto del pozzo tetto", 4.2, 8.8, 59.0, 63.3, 25.6, 25.8, "tetto")
+        scatola("casotto del pozzo", a, b, c, d, LOCANDA, 27.0, "muro")
+    scatola("casotto del pozzo tetto", 4.2, 8.8, 59.0, 63.3, 27.0, 27.2, "tetto")
     percorso("Alla cengia", BANCHINA, [(4.5, 7.6), (2.85, 8.4), (2.85, 14.9), (2.9, 30), (2.9, 48)], CENGIA)
     percorso("Nella cantina", CENGIA, [(2.9, 48), (3.2, 51), (4.6, 53.1), (10.6, 53.6), (11, 59), (9, 61)], SALA)
     percorso("Dal pozzo alla locanda", LOCANDA, [(6.5, 58.6), (6.5, 55.5), (10.2, 53.2), (18, 53)], LOCANDA)
