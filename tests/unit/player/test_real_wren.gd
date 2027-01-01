@@ -35,7 +35,8 @@ func test_fit_stats_leaves_one_sword_with_one_light_and_one_heavy_blow() -> void
 
 
 func test_every_clip_the_code_asks_for_has_its_data() -> void:
-	for id: StringName in RealWren.TRAVERSAL.values() + RealWren.GESTURES + RealWren.BLENDS.keys():
+	var all := RealWren.TRAVERSAL.values() + RealWren.GESTURES + RealWren.BLENDS.keys()
+	for id: StringName in all + [RealWren.LOW_STEP]:
 		assert_bool(RealWren.clip_data(id).has("dura")).is_true()
 
 
@@ -77,3 +78,15 @@ func test_the_hand_is_on_the_thing_only_around_the_moment_it_closes() -> void:
 	assert_float(RealWren.pick_lead(0.0, 1.0)).is_equal(0.0)
 	assert_float(RealWren.pick_lead(1.0, 1.0)).is_equal(1.0)
 	assert_float(RealWren.pick_lead(1.6, 1.0)).is_equal(0.0)
+
+
+func test_low_pace_is_the_one_of_the_low_step() -> void:
+	var out := RealWren.fit_stats(PlayerStats.new())
+	var seconds := float(RealWren.clip_data(RealWren.LOW_STEP)["dura"])
+	assert_float(out.crouch_speed * seconds).is_equal_approx(RealWren.LOW_STRIDE, 0.001)
+	assert_float(out.crouch_height).is_less(1.5)
+
+
+func test_getting_up_halfway_down_starts_from_the_same_height() -> void:
+	assert_float(RealWren.low_turn(-1.0, 0.6)).is_equal(0.0)
+	assert_float(RealWren.low_turn(0.2, 0.6)).is_equal_approx(0.4, 0.001)

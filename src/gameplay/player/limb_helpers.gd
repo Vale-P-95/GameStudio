@@ -55,8 +55,10 @@ static func roll(turn: Quaternion) -> float:
 
 
 ## `turn` without its roll: only the bend of the joint.
+## Always the short way round: the long one would push the half bone to the wrong side.
 static func bend(turn: Quaternion) -> Quaternion:
-	return turn * Quaternion(Vector3.UP, -roll(turn))
+	var bent := turn * Quaternion(Vector3.UP, -roll(turn))
+	return -bent if bent.w < 0.0 else bent
 
 
 ## Offset of a half bone for a joint bent by `bent`, away from the inside of the bend.

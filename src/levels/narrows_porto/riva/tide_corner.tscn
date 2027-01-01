@@ -9,6 +9,7 @@
 [node name="TideCorner" type="Node3D"]
 script = ExtResource("1_corner")
 model = ExtResource("2_model")
+leaves = PackedStringArray("filo_acqua")
 
 [node name="WallPlants" type="Node3D" parent="."]
 script = ExtResource("3_plants")

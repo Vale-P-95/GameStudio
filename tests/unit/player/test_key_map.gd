@@ -42,6 +42,11 @@ func test_walk_toggle_is_c() -> void:
 	assert_array(_keys(&"walk_toggle")).is_equal([KEY_C])
 
 
+func test_crouch_is_left_ctrl_and_can_be_changed() -> void:
+	assert_array(_keys(&"crouch")).is_equal([KEY_CTRL])
+	assert_array(ControlBindings.ACTIONS).contains([&"crouch"])
+
+
 func test_no_key_or_mouse_button_is_bound_twice() -> void:
 	var seen := {}
 	for action in InputMap.get_actions():

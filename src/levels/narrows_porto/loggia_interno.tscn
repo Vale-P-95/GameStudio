@@ -55,11 +55,6 @@ repeats = 2.86
 gain = Vector3(1.8, 2.0, 2.45)
 roughness = 1.0
 
-[sub_resource type="Resource" id="Look_acqua"]
-script = ExtResource("5_look")
-roughness = 0.07
-flow = 0.55
-
 [sub_resource type="Resource" id="Look_corda"]
 script = ExtResource("5_look")
 texture = "interni/corda"
@@ -85,7 +80,6 @@ looks = Dictionary[String, ExtResource("5_look")]({
 "panno": SubResource("Look_panno"),
 "pesce": SubResource("Look_pesce"),
 "sale": SubResource("Look_sale"),
-"acqua": SubResource("Look_acqua"),
 "corda": SubResource("Look_corda"),
 "ferro": SubResource("Look_ferro")
 })
