@@ -13,6 +13,8 @@
 - `scale_alte.glb` e `protezioni.glb`: da `zone/scale_alte.py` e `zone/protezioni.py`, che scrive anche le piante `src/levels/narrows_porto/zone/fence_plants.tres`.
 - `orti.glb` e `orti_terra.glb`: da `python zone/orti.py assets/art/environments/narrows_porto src/levels/narrows_porto/zone`, che scrive anche
   `orti_plants.tres` e `orti_erba.tres` e stampa le distanze di `far_from`. Si rilancia se cambia `zone_grigio.json`, `riva_porto.glb` o `ortaggi.glb`.
+- `riempimenti.glb`: malta e sassi che chiudono i vuoti degli altri modelli, da `zone/riempimenti.py CARTELLA` (7 secondi). Legge `orti.glb` e le misure degli
+  altri script: si rilancia dopo di loro.
 - `corderia.glb`, `corderia_terra.glb`, `vedetta.glb`, `vedetta_terra.glb`: da `zone/corderia.py` e `zone/vedetta.py`, stessi argomenti degli orti; scrivono anche
   `corderia_erba.tres` e `vedetta_erba.tres` e stampano `far_from`. Si rilanciano se cambia `zone_grigio.json` o `riva_porto.glb`.
 - `gru_ruota.glb`, `torre_luce.glb`: da `gru_ruota.py` e `torre.py`, con dentro anche le versioni lontane (`Lontano_*`). I pezzi

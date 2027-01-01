@@ -14,7 +14,8 @@ const FINISHED: Array[NodePath] = [
 	^"Vedetta",
 	^"Scaletta",
 	^"Cantina",
-	^"Discesa"
+	^"Discesa",
+	^"Riempimenti"
 ]
 const HEDGES: Array[String] = [
 	"CengiaPiante",
@@ -34,6 +35,14 @@ const LANTERN := 0.3
 ## The longest arm a lantern stands on, with the unevenness of the rock (m).
 const ARM := 0.6
 const ROCK: Array[String] = ["Grotta", "Pilastri", "Nicchia", "rupe_nord_4"]
+## What fills the walls, by where one could see through them: under the steps of the tower, over an
+## arch of the fish market, under the sail loft, and the corner of the boat house (x, y, z).
+const FILLS: Dictionary[String, Vector3] = {
+	"RiempieTorre": Vector3(0.75, 6.1, 0.1),
+	"RiempieArchi": Vector3(14.84, 6.62, -10.5),
+	"RiempieVeleria": Vector3(6.9, 15.0, -33.0),
+	"RiempieRimessa": Vector3(39.0, 4.9, -10.2)
+}
 const TURNS := 16
 ## The radius of the hole in the roof of the tower (m): FORO in torre.py.
 const HOLE := 0.72
@@ -75,6 +84,21 @@ func test_the_finished_pieces_take_their_place() -> void:
 	for title in shore.leaves:
 		assert_object(shore.find_child(title, true, false)).is_null()
 		assert_object(shore.find_child(FinishedCorner.FAR + title, true, false)).is_null()
+
+
+## The holes Valerio found in the walls stay filled, with stone that does not stand in Wren's way.
+func test_the_walls_have_no_holes_to_look_through() -> void:
+	var corner: FinishedCorner = _level.get_node("Riempimenti")
+	for title in FILLS:
+		var fill := corner.find_child(title, true, false) as MeshInstance3D
+		assert_object(fill).override_failure_message(title).is_not_null()
+		var around := (fill.global_transform * fill.get_aabb()).grow(0.15)
+		(
+			assert_bool(around.has_point(FILLS[title]))
+			. override_failure_message("%s: %s" % [title, around])
+			. is_true()
+		)
+	assert_array(corner.find_children("*", "CollisionShape3D", true, false)).is_empty()
 
 
 ## A mesh with a twin for far away needs the distance where they change places: without it both are

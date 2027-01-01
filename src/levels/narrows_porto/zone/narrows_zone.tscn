@@ -41,6 +41,7 @@
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/cava_piante.tres" id="39_grass"]
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/pineta_alberi.tres" id="40_pines"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/anelli.glb" id="45_rings"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/riempimenti.glb" id="46_fills"]
 
 [node name="NarrowsZone" instance=ExtResource("1_harbour")]
 script = ExtResource("2_zone")
@@ -193,6 +194,11 @@ far_from = Dictionary[String, float]({
 "AnelliOrmeggio": 16.0,
 "PietrePassanti": 16.0
 })
+
+[node name="Riempimenti" type="Node3D" parent="."]
+script = ExtResource("4_corner")
+model = ExtResource("46_fills")
+casters = PackedStringArray("RiempieCase", "RiempieRimessa", "RiempieTorre", "RiempieVedetta", "RiempieVeleria")
 
 [node name="Casotto" type="Node3D" parent="."]
 script = ExtResource("35_works")
