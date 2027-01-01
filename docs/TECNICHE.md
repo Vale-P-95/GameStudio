@@ -325,7 +325,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 6 | 4 |  |
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 32 | 9 | 11 |
 | [Piante](#piante) | 18 | 7 | 4 |
-| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 30 | 1 |  |
+| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 32 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 28 | 6 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 29 | 14 | 5 |
@@ -562,6 +562,8 @@ Schede complete: [tecniche/wren.md](tecniche/wren.md)
 | <a id="ginocchio-e-risvolto-dello-stivale"></a>[Ginocchio e risvolto dello stivale](tecniche/wren.md#ginocchio-e-risvolto-dello-stivale) | in prova | Tiene pulito il ginocchio di Wren quando la gamba si chiude molto. |
 | <a id="orlo-e-cintura-del-farsetto"></a>[Orlo e cintura del farsetto](tecniche/wren.md#orlo-e-cintura-del-farsetto) | in prova | Tiene pulito l'orlo del farsetto quando le cosce si alzano, e chiusa la vita dietro quando la schiena si curva. |
 | <a id="avambraccio-dentro-la-manica"></a>[Avambraccio dentro la manica](tecniche/wren.md#avambraccio-dentro-la-manica) | in prova | Toglie la macchia scura che si apriva nella piega del gomito a braccio piegato. |
+| <a id="polsino-e-bracciale-aderenti"></a>[Polsino e bracciale aderenti](tecniche/wren.md#polsino-e-bracciale-aderenti) | in prova | Chiude il vuoto fra braccio e manica rimboccata e posa il bracciale sull'avambraccio. |
+| <a id="dietro-lorecchio"></a>[Dietro l'orecchio](tecniche/wren.md#dietro-lorecchio) | in prova | Toglie la chiazza rossa dietro le orecchie e riempie di capelli corti lo spazio scoperto. |
 | <a id="collo-cucito-alla-testa"></a>[Collo cucito alla testa](tecniche/wren.md#collo-cucito-alla-testa) | in prova | Toglie dal collo di Wren le striature simili a cicatrici, le macchie e la riga orizzontale. |
 
 ### Animazioni e contatto dei piedi

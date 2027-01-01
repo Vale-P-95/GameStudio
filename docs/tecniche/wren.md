@@ -370,12 +370,35 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Avambraccio dentro la manica
 - **Che cosa fa:** Toglie la macchia scura che si apriva nella piega del gomito a braccio piegato.
-- **Stato:** in prova. Fatta il 29/12, provata in Blender; in Godot è da guardare.
+- **Stato:** in prova. Guardata in Godot l'1/1/2027: la macchia non c'è, ma a gomito molto piegato la pelle aggiunta usciva dalla manica; corretto da [78](#polsino-e-bracciale-aderenti).
 - **Dove sta:** `tools/blender/wren/primi_piani/76_avambraccio.py`, applicato a `assets/art/3d/characters/wren/definitivo/`. PR 953.
 - **Costo:** stesse texture; circa 480 triangoli in più sul modello pieno e 0,06 MB nel file.
 - **Fonte:** inventata
 - **Problema:** la pelle finiva 4 cm dopo il gomito e la manica, ritirandosi, scopriva il bordo aperto.
 - **Come funziona:** il bordo si prolunga di 5 cm verso il gomito, un poco più stretto, con gli stessi pesi.
+
+### Polsino e bracciale aderenti
+- **Che cosa fa:** Chiude il vuoto fra braccio e manica rimboccata e posa il bracciale sull'avambraccio.
+- **Stato:** in prova. Fatto l'1/1/2027 dopo gli screen di Valerio; provato in Godot fuori dal porto, aspetta il suo parere.
+- **Dove sta:** `tools/blender/wren/primi_piani/78_polsino_aderente.py`, applicato a `assets/art/3d/characters/wren/definitivo/`. [Prima e dopo](../../production/qa/evidence/wren-definitivo/orecchio-manica-bracciale-prima-dopo.jpg).
+- **Costo:** nessuno: stessi triangoli, stesse texture.
+- **Fonte:** inventata
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/wren-definitivo/orecchio-manica-bracciale-prima-dopo.jpg)
+- **Problema:** il risvolto stava fino a 37 mm lontano dalla pelle da un lato e ci entrava dall'altro; il bracciale aveva lo stesso vuoto e bucava il risvolto. A braccio piegato la pelle allungata da `76_avambraccio` usciva dalla piega del gomito.
+- **Come funziona:** ogni punto si sposta solo verso l'asse vero dell'avambraccio, letto dalla pelle e non dalle ossa. Il bracciale si posa sulla pelle, il risvolto sulla pelle o sul bracciale; la stretta sfuma fra 3,5 cm sotto e 7,5 cm sopra il gomito. Il rotolo del risvolto si riduce a 11 mm. In fondo la pelle si stringe a metà e rientra. Normali ruotate insieme alla superficie; stesso spostamento per i LOD e per `OmbraWren`.
+- **Scartato:** spostare tutto il risvolto della distanza minima: la fodera ha lembi interni vicini all'asse e il polsino si apriva a campana.
+- **Limiti:** guardato da fermo, in corsa, in arrampicata, nel colpo leggero e nella presa da un tavolo, non in tutte le mosse. Non guardato nel porto.
+
+### Dietro l'orecchio
+- **Che cosa fa:** Toglie la chiazza rossa dietro le orecchie e riempie di capelli corti lo spazio scoperto.
+- **Stato:** in prova. Fatto l'1/1/2027 dopo gli screen di Valerio; provato in Godot fuori dal porto, aspetta il suo parere.
+- **Dove sta:** `tools/blender/wren/primi_piani/79_dietro_orecchio.py`, applicato a modello e texture in `assets/art/3d/characters/wren/definitivo/`. [Prima e dopo](../../production/qa/evidence/wren-definitivo/orecchio-manica-bracciale-prima-dopo.jpg).
+- **Costo:** 2.444 triangoli in più sul modello pieno, 1.270 e 270 sui due leggeri; stesse texture. Millisecondi non misurati.
+- **Fonte:** inventata
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/wren-definitivo/orecchio-manica-bracciale-prima-dopo.jpg)
+- **Problema:** nella texture, dietro l'orecchio vero, c'era dipinto il contorno di un secondo orecchio con macchie rosse. I capelli lo lasciavano scoperto.
+- **Come funziona:** i texel del cranio dietro l'orecchio prendono colore e rilievo dalla pelle attorno e la grana dal collo; la mappa della luce che passa va a zero. Il padiglione si riconosce perché sporge di oltre 6-9 mm dal cranio e non si tocca. Le ciocche sono copie, accorciate, di quelle subito dietro.
+- **Trappole:** nella conca dell'orecchio il cranio non c'è: senza un valore preso lì vicino lo script dipingeva quadratini scuri dentro l'orecchio. Con i capelli nascosti il difetto si vede subito.
 
 ### Collo cucito alla testa
 - **Che cosa fa:** Toglie dal collo di Wren le striature simili a cicatrici, le macchie e la riga orizzontale.
