@@ -43,10 +43,11 @@ for g in $(seq 1 "$groups"); do
   echo "Gruppo $g: $(wc -l < "$work/group-$g") file"
   # Ogni processo ha la sua cartella user://, così i salvataggi di prova non si pestano.
   mkdir -p "$work/home-$g"
+  # -c: dopo una prova rossa il file continua, così nessuna prova resta nascosta.
   XDG_DATA_HOME="$work/home-$g" timeout "$limit" \
     godot --headless --path . -s -d --remote-debug tcp://127.0.0.1:0 \
     res://addons/gdUnit4/bin/GdUnitCmdTool.gd "${args[@]}" \
-    -rd "res://reports/gruppo-$g" --ignoreHeadlessMode > "test-$g.log" 2>&1 &
+    -c -rd "res://reports/gruppo-$g" --ignoreHeadlessMode > "test-$g.log" 2>&1 &
   pids+=($!)
 done
 
@@ -66,7 +67,7 @@ watch_memory() {
       child=$(cat "/proc/$pid/task/$pid/children" 2> /dev/null)
       rss=$(awk '/^VmRSS/ { printf "%d", $2 / 1024 }' "/proc/${child%% *}/status" 2> /dev/null)
       [ -n "$rss" ] || continue
-      suite=$(grep -ao 'Run Test Suite: res://[^ ]*\.gd' "test-$g.log" | tail -n 1 | sed 's|.*/||')
+      suite=$(grep -a 'Run Test Suite' "test-$g.log" | tail -n 1 | sed 's/\x1b\[[0-9;]*m//g' | grep -o '[a-z0-9_]*\.gd' | tail -n 1)
       line+=" | g$g $rss MB $suite"
       if [ "$rss" -gt "${peak[$g]:-0}" ]; then peak[$g]=$rss; peak_suite[$g]=$suite; fi
     done

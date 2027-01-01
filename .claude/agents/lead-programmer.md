@@ -4,7 +4,6 @@ description: "Lead programmer — code-level architecture, coding standards, cod
 tools: Read, Glob, Grep, Write, Edit, Bash
 model: sonnet
 maxTurns: 20
-skills: [tech-debt]
 memory: project
 ---
 
