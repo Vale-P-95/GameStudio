@@ -66,7 +66,7 @@ def bordi(u):
 
 def scafo(c):
     for lato in (-1, 1):
-        N.fianco(c, R.q, N.largo_prua, lato, bordi, -0.2, N.PRUA0, 5.3, N.COSTE_PRUA, -1, fine=lambda z: N.dritto_u(z) - 0.02, mano=lambda k: "pece" if k >= 0 else "alto", fitto=0.42, nodi=(-3.01, -2.99, 4.9))
+        N.fianco(c, R.q, N.largo_prua, lato, bordi, -0.2, N.PRUA0, 5.3, N.COSTE_PRUA, -1, fine=lambda z: N.dritto_u(z) - 0.02, mano=lambda k: "pece", fitto=0.42, nodi=(-3.01, -2.99, 4.9))
         N.ordinate(c, R.q, N.largo_prua, (lato,), N.COSTE_PRUA, bordi, -0.1)
         f = sul_fianco(lato)
         punte, versi = [], []
@@ -252,6 +252,27 @@ def sperone(c):
 _teste = {}
 
 
+def muso(tondo, lato):
+    """I rilievi di un lato del muso, in coordinate del muso: t lungo la canna del naso, h sopra la sua linea."""
+    def qui(t, h, y):
+        return 0.06 + 0.785 * t + 0.62 * h, lato * y, 0.92 - 0.62 * t + 0.785 * h
+    tondo([qui(0.14, 0.255, 0.030), qui(0.30, 0.272, 0.036), qui(0.45, 0.248, 0.036), qui(0.62, 0.186, 0.032), qui(0.76, 0.122, 0.022)], (0.028, 0.040, 0.038, 0.030, 0.016), 10)  # l'osso del naso, arcuato
+    tondo([qui(0.05, 0.085, 0.125), qui(0.17, 0.060, 0.142), qui(0.32, 0.055, 0.112), qui(0.46, 0.060, 0.080)], (0.036, 0.048, 0.034, 0.010), 10)  # lo zigomo
+    tondo([qui(0.06, -0.13, 0.085), qui(0.17, -0.14, 0.105), qui(0.28, -0.12, 0.085)], (0.05, 0.090, 0.04), 12)  # la mascella
+    a = np.linspace(-0.6, 3.9, 14)  # l'ala della narice, a virgola
+    tondo([qui(0.765 + 0.042 * math.cos(b), 0.068 + 0.042 * math.sin(b), 0.082 - 0.0015 * i) for i, b in enumerate(a)], np.linspace(0.027, 0.014, 14), 8)
+    tondo([qui(0.32, -0.040, 0.088), qui(0.48, -0.030, 0.084), qui(0.63, -0.028, 0.078), qui(0.76, -0.016, 0.068), qui(0.85, 0.004, 0.028)], (0.012, 0.025, 0.028, 0.028, 0.020), 8)  # labbro di sopra
+    tondo([qui(0.34, -0.095, 0.080), qui(0.50, -0.090, 0.070), qui(0.63, -0.084, 0.058), qui(0.75, -0.078, 0.024)], (0.012, 0.023, 0.025, 0.018), 8)  # labbro di sotto
+    for i, (t, y, lungo) in enumerate(((0.34, 0.075, 0.17), (0.43, 0.030, 0.25), (0.50, 0.062, 0.22), (0.58, 0.022, 0.27))):  # la barba, a ciocche ondulate
+        x, _, z = qui(t, -0.13, 0)
+        g = np.linspace(0, 1, 9)
+        tondo(np.stack([x - 0.10 * g ** 1.5 + 0.018 * np.sin(g * 7 + i), np.full(9, lato * y), z + 0.03 - lungo * g], 1), 0.050 * (1 - g) ** 0.7 + 0.008, 8)
+    for i, (y, lungo) in enumerate(((0.028, 0.30), (0.082, 0.24), (0.132, 0.16))):  # il ciuffo sulla fronte
+        g = np.linspace(0, 1, 10)
+        x, _, z = (np.array(v) for v in qui(-0.10 + lungo * g, 0.165 + 0.030 * np.sin(g * 9 + i * 1.7) - 0.02 * i, 0))
+        tondo(np.stack([x, lato * (y + 0.012 * np.sin(g * 8 + i)), z], 1), 0.038 * (1 - g) ** 0.6 + 0.008, 8)
+
+
 def scolpisci(fine):
     """La testa d'ariete in un solo corpo di legno. x avanti, y di lato, z in alto, in metri; corna a sezione triangolare con gli anelli di crescita."""
     if fine in _teste:
@@ -284,8 +305,8 @@ def scolpisci(fine):
         g = np.ones(k) if forma is None else forma(a)
         corpo(p[:, None] + (r[:, None] * g)[..., None] * (np.cos(a)[None, :, None] * v[:, None] + np.sin(a)[None, :, None] * w[:, None]))
     tronco([(-0.42, -0.62, 0.14, 0.24), (-0.28, -0.25, 0.19, 0.29), (-0.17, 0.12, 0.20, 0.29), (-0.12, 0.45, 0.175, 0.255), (-0.07, 0.72, 0.165, 0.215), (0.06, 0.92, 0.170, 0.185),
-            (0.27, 0.90, 0.150, 0.185), (0.46, 0.76, 0.128, 0.170), (0.61, 0.60, 0.118, 0.142), (0.71, 0.48, 0.108, 0.108), (0.755, 0.425, 0.06, 0.06)])
-    tronco([(0.10, 0.70, 0.105, 0.11), (0.30, 0.59, 0.095, 0.10), (0.48, 0.46, 0.080, 0.065), (0.60, 0.365, 0.068, 0.045), (0.635, 0.335, 0.03, 0.02)])
+            (0.27, 0.90, 0.138, 0.172), (0.46, 0.76, 0.098, 0.148), (0.61, 0.60, 0.084, 0.118), (0.71, 0.48, 0.080, 0.092), (0.755, 0.425, 0.045, 0.05)])
+    tronco([(0.10, 0.70, 0.105, 0.11), (0.30, 0.585, 0.082, 0.085), (0.48, 0.470, 0.064, 0.050), (0.60, 0.385, 0.055, 0.038), (0.635, 0.355, 0.028, 0.02)])
     for lato in (-1, 1):
         g = np.linspace(0, 1, 170)
         a = math.radians(70) + g * math.tau * 1.38
@@ -295,15 +316,20 @@ def scolpisci(fine):
         r = (0.150 * (1 - g) ** 0.75 + 0.018) * (0.76 + 0.27 * anelli)
         tondo(p, r, 16, lambda b: 1.0 + 0.20 * np.cos(3 * b + 0.6) * 0.8)
         tondo([(0.03, lato * 0.16, 0.76), (-0.01, lato * 0.28, 0.70), (-0.05, lato * 0.38, 0.60), (-0.07, lato * 0.43, 0.52)], (0.035, 0.060, 0.045, 0.010), 10)
-        tondo([(0.08, lato * 0.095, 1.00), (0.20, lato * 0.160, 0.985), (0.34, lato * 0.158, 0.885)], (0.03, 0.055, 0.026), 8)
-        tondo([(0.215, lato * 0.118, 0.895), (0.236, lato * 0.172, 0.888)], (0.050, 0.034), 12)
-        for i in range(5):  # il vello del collo: bande di riccioli che scendono
-            for j in range(3):
-                z, x = 0.42 - i * 0.22, -0.02 - i * 0.055 - j * 0.155
-                b = np.linspace(0, math.tau * 1.1, 16)
-                w = 0.055 * (1 - b / b[-1] * 0.75)
-                y = lato * (0.185 - 0.02 * abs(j - 1) * 1.5 + 0.012)
-                tondo(np.stack([x + np.cos(b) * w, np.full(16, y), z + (j % 2) * 0.08 + np.sin(b) * w * 1.3], 1), np.linspace(0.026, 0.014, 16), 6)
+        tondo([(0.08, lato * 0.095, 1.00), (0.20, lato * 0.160, 0.990), (0.34, lato * 0.140, 0.875)], (0.03, 0.050, 0.022), 8)
+        tondo([(0.215, lato * 0.118, 0.895), (0.240, lato * 0.165, 0.888)], (0.052, 0.038), 12)
+        muso(tondo, lato)
+        for i in range(7):  # il vello del collo: file di riccioli che si coprono
+            for j in range(4):
+                lungo = 0.44 - i * 0.165
+                fuori = -0.215 + j * 0.143 + (i % 2) * 0.05
+                if i == 0 and j < 2:
+                    continue
+                x0 = np.interp(lungo, (-0.62, -0.25, 0.12, 0.45), (-0.42, -0.28, -0.17, -0.12))
+                y = (0.14 if lungo < -0.4 else 0.185) * max(0.05, 1 - abs(fuori / 0.285) ** 2.3) ** (1 / 2.3)
+                b = np.linspace(0, math.tau * 1.35, 20)
+                w = 0.074 * (1 - b / b[-1] * 0.92)
+                tondo(np.stack([x0 + fuori * 0.95 + np.cos(b + i) * w, lato * (y + 0.016 * b / b[-1]), lungo + fuori * 0.28 + np.sin(b + i) * w * 1.15], 1), np.linspace(0.020, 0.032, 20), 6)
     maglia = bpy.data.meshes.new("ariete")
     base, punti, facce = 0, [], []
     for p, f in solidi:
@@ -314,10 +340,10 @@ def scolpisci(fine):
     o = bpy.data.objects.new("ariete", maglia)
     bpy.context.scene.collection.objects.link(o)
     r = o.modifiers.new("uno", "REMESH")
-    r.mode, r.voxel_size = "VOXEL", 0.0125 if fine else 0.045
+    r.mode, r.voxel_size = "VOXEL", 0.0105 if fine else 0.045
     s = o.modifiers.new("liscio", "SMOOTH")
-    s.factor, s.iterations = 0.5, 2 if fine else 1
-    o.modifiers.new("meno", "DECIMATE").ratio = 0.07 if fine else 0.25
+    s.factor, s.iterations = 0.5, 1
+    o.modifiers.new("meno", "DECIMATE").ratio = 0.075 if fine else 0.25
     o.modifiers.new("tre", "TRIANGULATE")
     m = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
     p = np.empty(len(m.vertices) * 3)
@@ -347,7 +373,7 @@ def polena(c):
         buio = buio * (1 - scuro * q)
         return q[:, None] * n * fondo
     occhio = np.hypot(x - 0.232, z - 0.890)
-    sposta = -solco(np.where(muso & (t > 0.36), h + 0.095, 9), 0.014, 0.016) - solco(np.where(muso, np.hypot(t - 0.77, h - 0.005), 9), 0.022, 0.020, 0.75)
+    sposta = -solco(np.where(muso & (t > 0.36), h + 0.060, 9), 0.014, 0.014) - solco(np.where(muso, np.hypot(t - 0.768, h - 0.066), 9), 0.022, 0.020, 0.75)
     sposta -= solco(np.where((np.abs(y) > 0.10) & (x > 0.1), np.abs(occhio - 0.053), 9), 0.010, 0.010)
     corno = (np.abs(y) > 0.20) & (z > 0.2) & (x < 0.28)
     raggio = np.hypot(x + 0.14, z - 0.66)
