@@ -379,7 +379,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Polsino e bracciale aderenti
 - **Che cosa fa:** Chiude il vuoto fra braccio e manica rimboccata e posa il bracciale sull'avambraccio.
-- **Stato:** in prova. Fatto l'1/1/2027 dopo gli screen di Valerio; provato in Godot fuori dal porto, aspetta il suo parere.
+- **Stato:** in prova. Fatto l'1/1/2027 in più ritocchi; Valerio non lo accetta ancora: in corsa il braccio sembra deforme. Si rifanno braccio e manica insieme, sulla forma vera del braccio.
 - **Dove sta:** `tools/blender/wren/primi_piani/78_polsino_aderente.py` e, nel gioco, `src/gameplay/player/sleeve_cuff.gd` (prova `tests/unit/player/test_sleeve_cuff.gd`), applicato a `assets/art/3d/characters/wren/definitivo/`. [Prima e dopo](../../production/qa/evidence/wren-definitivo/orecchio-manica-bracciale-prima-dopo.jpg).
 - **Costo:** due ossa in più (104) e due rotazioni a fotogramma; stessi triangoli, stesse texture. Millisecondi non misurati.
 - **Fonte:** inventata
@@ -391,7 +391,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Ascella alta della giacca
 - **Che cosa fa:** Toglie l'effetto ali di pipistrello: la manica si stacca dal fianco subito sotto la spalla.
-- **Stato:** in prova. Fatto l'1/1/2027 su segnalazione di Valerio; aspetta il suo parere.
+- **Stato:** in prova. Fatto l'1/1/2027 in più ritocchi; Valerio non lo accetta ancora: in corsa il braccio sembra deforme. Si rifanno braccio e manica insieme, sulla forma vera del braccio.
 - **Dove sta:** `tools/blender/wren/primi_piani/80_ascella.py`, da lanciare dopo `79_dietro_orecchio`, applicato a `assets/art/3d/characters/wren/definitivo/`.
 - **Costo:** nessuno: stessi triangoli, stesse texture.
 - **Fonte:** inventata
