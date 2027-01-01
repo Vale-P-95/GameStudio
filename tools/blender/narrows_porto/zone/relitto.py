@@ -11,14 +11,20 @@ import os
 
 LUNGA = float(os.environ.get("NAVE", 28.75))  # NAVE=23 rifa' la nave piu' piccola
 SCALA = LUNGA / 23.0
-MEZZA = 3.6  # mezza larghezza a mezza nave
+MEZZA = 3.3  # mezza larghezza a mezza nave: 8,25 m su 28,75 (piu' 1,4 di sbalzo), rapporto 3,6 come il Mayflower II (3,5)
 STIVA = 0.75
-CASSERO = 2.7  # dal ponte al tetto della cabina
+CASSERO = 2.35  # dal ponte al tetto della cabina
 SCOGLI = 0.5  # il piano su cui e' posata, uguale a SECCA in zone.py
 POPPA, GRADI_POPPA = (-44.0, 21.5), -80.0
 PRUA, GRADI_PRUA = (-35.4, -0.4), -55.0
 # larghezza dello scafo a ogni quota, in parti della mezza nave
 SEZIONE = [(-0.6, 0.50), (0.45, 0.68), (1.6, 0.86), (2.9, 0.97), (4.2, 1.0), (5.4, 0.97), (8.5, 0.9)]
+# quanto lo scafo si stringe a poppa, a ogni quota: in basso corre verso il dritto, in alto rientra
+RIENTRO = [(0.0, 0.68), (0.75, 0.70), (2.9, 0.78), (4.4, 0.82), (5.4, 0.81), (7.8, 0.75)]
+SPECCHIO = -6.55  # lo specchio piatto, sotto
+SBALZO = 1.1  # di quanto la cabina sporge sopra il timone
+PORTA = (0.27, 1.32)  # la porta segata nello specchio
+FINESTRE = (5.5, 6.5)  # davanzale e architrave delle finestre di poppa
 BOCCAPORTO = (-6.1, -4.3, -1.75, -0.65)  # lunga verso poppa: chi scende guarda la prua e la telecamera la segue da qui
 # il tetto crollato della cabina: u0, u1 e il lato verso il ponente; dall'altro arriva alla murata
 CROLLO = (-5.5, -2.9, 0.1)
@@ -63,7 +69,19 @@ def _a_quota(z):
 
 def largo(u, z):
     """Mezza larghezza della poppa."""
-    return MEZZA * _a_quota(z) * min(1.0, 0.80 + 0.2 * (u + 6.5) / 5.5)
+    return MEZZA * _a_quota(z) * (lambda a: a + (1 - a) * min(1.0, max(0.0, (u + 6.5) / 5.5)))(_rientro(z))
+
+
+def _rientro(z):
+    for (z0, a0), (z1, a1) in zip(RIENTRO, RIENTRO[1:]):
+        if z <= z1:
+            return a0 + (a1 - a0) * max(0.0, (z - z0) / (z1 - z0))
+    return RIENTRO[-1][1]
+
+
+def fuori_poppa(z):
+    """Il piano delle finestre: sporge sul timone e pende appena all'indietro."""
+    return SPECCHIO - SBALZO - 0.10 * (z - 5.1)
 
 
 def largo_prua(u, z):
@@ -112,23 +130,30 @@ def _poppa(k):
     for u in ordinate[1:-1]:
         if u not in (-4.3, -5.5):
             _tavolato(k, p, u - 0.12, u + 0.12, lambda _: -largo(u, 4.0) + 0.15, lambda _: largo(u, 4.0) - 0.15, lambda a, w: ponte(a, w) - 0.2, 0.22, "baglio")
-    # lo specchio: due guance che si chiudono sul dritto di poppa; a destra la porta segata e, sopra, la finestra
+    # lo specchio piatto, con la porta segata a destra del timone
     tetto = ponte(-6.5, 0) + CASSERO
-    quote = [-0.6, 0.45, 1.6, 2.9, 4.2, 5.5, 6.25, tetto + vero(0.9)]
+    quote = [-0.6, 0.45, 1.6, 2.9, 4.4]
     for lato in (-1, 1):
         for z0, z1 in zip(quote, quote[1:]):
-            if lato > 0 and z0 == 5.5:
-                continue
-            dentro = 1.65 if lato > 0 and 0.45 <= z0 < 2.9 else 0.0
-            punti = []
-            for z in (z0, z1):
-                fuori = largo(-6.5, z)
-                for w in (dentro, fuori):
-                    u = -6.5 - 0.75 * (1.0 - (w / fuori) ** 2)
-                    punti += [p(u, lato * w, z), p(u + 0.22, lato * w, z)]
-            k.solido("specchio di poppa", punti, "legno")
-    k.solido("dritto di poppa", [p(u, w, z) for u in (-7.6, -7.1) for w in (-0.2, 0.2) for z in (-0.8, tetto + 1.1)], "legno")
-    _tavolato(k, p, -8.9, -6.4, lambda u: 0.25, lambda u: 1.65, lambda u, w: STIVA if u > -7 else 0.45, 0.4, "soglia della porta segata")
+            aperto = lato > 0 and 0.45 <= z0 < 2.9
+            for dentro, fuori in (((0.0, PORTA[0]), (PORTA[1], None)) if aperto else ((0.0, None),)):
+                k.solido("specchio di poppa", [p(SPECCHIO + d, lato * (fuori or largo(-6.5, z)) if b else lato * dentro, z) for z in (z0, z1) for b in (0, 1) for d in (0.0, 0.22)], "legno")
+    # lo sbalzo: la volta sotto, la parete delle finestre, i due fianchi, il pavimento e la panca sotto i vetri
+    giu, cima = fuori_poppa(4.95), tetto + 0.85
+    a, b = largo(-6.5, 4.4), largo(-6.5, 5.1)
+    k.solido("specchio di poppa", [p(u, s * w, z) for s in (-1, 1) for u, w, z in ((-6.5, a, 4.35), (-6.5, b, 4.95), (giu, b, 4.95), (giu, b, 4.8))], "legno")
+    for z0, z1 in ((4.95, 6.5), (6.5, cima)):
+        k.solido("specchio di poppa", [p(fuori_poppa(z) + d, s * largo(-6.5, z), z) for s in (-1, 1) for z in (z0, z1) for d in (0.0, 0.2)], "legno")
+        for s in (-1, 1):
+            k.solido("specchio di poppa", [p(u, s * (largo(-6.5, z) - d), z) for z in (z0, z1) for u in (fuori_poppa(z), -6.45) for d in (0.0, 0.2)], "legno")
+    _tavolato(k, p, giu + 0.1, -6.45, lambda u: -b + 0.1, lambda u: b - 0.1, ponte, 0.15, "ponte di poppa")
+    _tavolato(k, p, fuori_poppa(7.3) + 0.1, -6.45, lambda u: -largo(-6.5, 7.3), lambda u: largo(-6.5, 7.3), lambda u, w: ponte(u, w) + CASSERO, 0.2, "tetto del cassero")
+    k.solido("panca di poppa", [p(u, s * (b - 0.25), ponte(-7.3, 0) + h) for s in (-1, 1) for u in (giu + 0.2, giu + 0.68) for h in (-0.1, vero(0.48))], "legno")
+    k.solido("dritto di poppa", [p(u, w, z) for u in (-6.95, -6.5) for w in (-0.2, 0.2) for z in (-0.8, 4.5)], "legno")
+    k.solido("timone", [p(-6.95 - d * 0.94, -d * 0.34 + w, z) for d in (0.0, 0.95) for w in (-0.1, 0.1) for z in (-0.3, 2.6)], "legno")
+    _tavolato(k, p, -8.9, -6.4, lambda u: PORTA[0], lambda u: PORTA[1], lambda u, w: STIVA if u > -7 else 0.45, 0.4, "soglia della porta segata")
+    for lato in (-1, 1):  # le mensole delle sartie
+        k.solido("mensola delle sartie", [p(u, lato * (largo(u, 4.1) + d), ponte(u, lato * 3.3) - 0.03 - h) for u in (-1.3, 1.1) for d in (-0.05, 0.5) for h in (0.0, 0.1)], "legno")
     # la parete del cassero con la porta
     for a, b, basso in ((-largo(-2.4, 5), -0.62, 0.0), (0.62, largo(-2.4, 5), 0.0), (-0.62, 0.62, 2.1)):
         k.solido("parete del cassero", [p(u, w, ponte(u, w) + h) for u in (-2.5, -2.35) for w in (a, b) for h in (basso, CASSERO - 0.1)], "legno")
@@ -137,7 +162,7 @@ def _poppa(k):
     for nome, h0, h1, m in (("parapetto del cassero", 0.0, 0.95, "legno"), ("ferma al parapetto", 0.95, 1.5, None)):
         k.solido(nome, [p(u, w, ponte(u, w) + CASSERO + vero(h)) for u in (-2.55, -2.4) for w in (-a, a) for h in (h0, h1)], m)
     # le tavole del tetto cadute dentro: una rampa fino a un passo dal tetto, da scalare
-    k.solido("tetto crollato", [p(u, w, ponte(u, w) + h - d) for u, h in ((-3.3, 0.02), (-5.45, 1.35)) for w in (1.75, 2.95) for d in (0.0, 0.16)], "legno")
+    k.solido("tetto crollato", [p(u, w, ponte(u, w) + h - d) for u, h in ((-3.3, 0.02), (-5.45, 1.35)) for w in (1.3, 2.3) for d in (0.0, 0.16)], "legno")
     # ponte crollato: la rampa
     fondo = 6.45 + (ponte(6.45, 2.2) - SCOGLI) / 0.75
     _tavolato(k, p, 6.45, fondo, lambda u: 1.5, lambda u: 3.2, lambda u, w: ponte(6.45, w) - 0.75 * (u - 6.45), 0.22, "tavole crollate")
@@ -156,8 +181,8 @@ def _poppa(k):
     for u in (-5.0, -2.6, -0.4):
         k.cilindro("puntello", p(u, -largo(u, 3.4) + 0.05, 3.4), p(u - 0.4, -6.4, 0.3), 0.17, 0.2, "legno", 6)
     # nella cabina: la cassa, scivolata in avanti fin sotto il cielo aperto, e la cuccetta che sporge dal tetto caduto
-    k.solido("cassa del capitano", [p(-5.0 + vero(a), 1.05 + vero(b), ponte(-5.0, 1.05) + vero(h)) for a in (-0.55, 0.55) for b in (-0.3, 0.3) for h in (-0.05, 0.6)], "sabbia")
-    k.solido("cuccetta", [p(-5.7 + vero(a), 2.25 + vero(b), ponte(-5.7, 2.25) + vero(h)) for a in (-0.7, 0.7) for b in (-0.45, 0.45) for h in (-0.05, 0.5)], "legno")
+    k.solido("cassa del capitano", [p(-5.0 + vero(a), 0.7 + vero(b), ponte(-5.0, 0.7) + vero(h)) for a in (-0.55, 0.55) for b in (-0.3, 0.3) for h in (-0.05, 0.6)], "sabbia")
+    k.solido("cuccetta", [p(-6.25 + vero(a), 1.65 + vero(b), ponte(-6.25, 1.65) + vero(h)) for a in (-0.7, 0.7) for b in (-0.45, 0.45) for h in (-0.05, 0.5)], "legno")
     # il focolare della nave: mattoni su un letto di terra, contro la parete, lontano dalle assi del passaggio
     k.solido("focolare", [p(-3.1 + vero(a), -2.3 + vero(b), ponte(-3.1, -2.3) + vero(h)) for a in (-0.6, 0.6) for b in (-0.65, 0.65) for h in (-0.1, 0.45)], "muro")
     # una macina rotolata fuori dalla spaccatura: segna il campo e fa da riparo
@@ -168,7 +193,7 @@ def _poppa(k):
         capi = [[a + (b - a) * t for a, b in zip((1.6, -4.2, 11.6), (4.0, 6.0, 13.4))] for t in (t0, t1)]
         k.solido("vela strappata", [p(u + a, w, z - h) for u, w, z in capi for a in (0.0, 0.05) for h in (0.0, giu)], "sabbia")
     # la salita sugli scogli di ponente fino al varco nella murata
-    for u, w, r, z1 in ((3.6, -5.6, 1.0, 1.75), (2.0, -4.75, 1.05, 3.2)):
+    for u, w, r, z1 in ((3.6, -5.3, 1.0, 1.75), (2.0, -4.45, 1.05, 3.2)):
         x, y, cima = p(u, w, z1)
         r *= SCALA
         k.solido("scoglio di salita", [(x + r * s * math.cos(t), y + r * s * math.sin(t), z) for z, s in ((-0.5, 1.35), (cima, 1.0))
@@ -240,9 +265,9 @@ def costruisci(k):
     ]
     scale = [pioli(b1 - 0.05, wm, STIVA, ponte(b1, wm), dopo="Grata del boccaporto")]
     alta = [p(3.0, -1.4, ponte(3, -1.4)), p(6.35, -2.0, ponte(6.35, -2.0)), *centri, q(-4.0, -1.6, ponte_di_prua(-4)), q(0.4, 0, ponte_di_prua(0.4))]
-    giro = [p(-9.6, 0.95), p(-6.0, 0.95), p(-3.4, 0.9), p(0.4, 1.3), p(6.8, 0.0), p(9.0, 0.85), p(12.0, 1.9), p(11.7, 2.35), p(4.6, 2.2), p(3.0, -0.6), *alta[1:], q(-4.0, -1.6), *centri[::-1],
-            p(5.6, -2.0), p(3.0, -1.6), p(-1.1, 0.0), p(-3.4, 0.0), p(-4.8, 0.2), p(-3.6, -0.3), p(-3.65, wm), p(-4.9, wm), p(-6.0, 0.95), p(-9.6, 0.95)]
-    scogli = [p(5.2, -7.4, 0.5), p(3.6, -5.6, 1.75), p(2.0, -4.75, 3.2), p(2.0, -2.4, ponte(2.0, -2.4))]
-    tetto = [p(-3.0, 1.1, ponte(-3.0, 1.1)), p(-3.1, 2.35, ponte(-3.1, 2.35)), p(-5.1, 2.35, ponte(-5.1, 2.35) + 1.13), p(-6.0, 2.2, ponte(-6.0, 2.2) + CASSERO), p(-4.2, -1.4, ponte(-4.2, -1.4) + CASSERO)]
+    giro = [p(-9.6, 0.8), p(-6.0, 0.8), p(-3.4, 0.9), p(0.4, 1.3), p(6.8, 0.0), p(9.0, 0.85), p(12.0, 1.9), p(11.7, 2.35), p(4.6, 2.2), p(3.0, -0.6), *alta[1:], q(-4.0, -1.6), *centri[::-1],
+            p(5.6, -2.0), p(3.0, -1.6), p(-1.1, 0.0), p(-3.4, 0.0), p(-4.8, 0.2), p(-3.6, -0.3), p(-3.65, wm), p(-4.9, wm), p(-6.0, 0.8), p(-9.6, 0.8)]
+    scogli = [p(5.2, -7.1, 0.5), p(3.6, -5.3, 1.75), p(2.0, -4.45, 3.2), p(2.0, -2.4, ponte(2.0, -2.4))]
+    tetto = [p(-3.0, 1.1, ponte(-3.0, 1.1)), p(-3.1, 1.8, ponte(-3.1, 1.8)), p(-5.1, 1.8, ponte(-5.1, 1.8) + 1.13), p(-6.0, 1.7, ponte(-6.0, 1.7) + CASSERO), p(-4.2, -1.4, ponte(-4.2, -1.4) + CASSERO)]
     porta = [k.punto(*p(u, 0.0, ponte(u, 0))) for u in (-1.1, -3.4)]
     return cancelli, scale, [k.punto(*c) for c in alta], porta, [k.punto(*c) for c in giro], [k.punto(*c) for c in scogli], [k.punto(*c) for c in tetto]

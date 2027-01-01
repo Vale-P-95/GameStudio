@@ -471,14 +471,16 @@ edges_path = "res://src/levels/narrows_porto/data/zone_sponde.bin"
 [node name="Relitto" type="Node3D" parent="."]
 script = ExtResource("4_corner")
 model = ExtResource("50_wreck")
-replaces = PackedStringArray("fasciame", "ponte di poppa", "pagliolo della stiva", "tetto del cassero", "parapetto del cassero", "ordinata", "baglio", "specchio di poppa", "dritto di poppa", "soglia della porta segata", "parete del cassero", "tetto crollato", "tavole crollate", "puntello", "ponte di prua", "dritto di prua", "asse di salita")
+replaces = PackedStringArray("fasciame", "ponte di poppa", "pagliolo della stiva", "tetto del cassero", "parapetto del cassero", "ordinata", "baglio", "specchio di poppa", "dritto di poppa", "soglia della porta segata", "parete del cassero", "tetto crollato", "tavole crollate", "puntello", "ponte di prua", "dritto di prua", "asse di salita", "timone", "mensola delle sartie", "panca di poppa")
 far_from = Dictionary[String, float]({
-"Cassero": 19.0,
+"Cassero": 18.0,
 "Ciottoli": 33.0,
 "CosteLevante": 23.0,
 "CostePonente": 23.0,
-"Fodera": 19.0,
-"PareteCabina": 19.0,
+"Fodera": 18.0,
+"Intagli": 18.0,
+"Lanterna": 16.0,
+"PareteCabina": 18.0,
 "PontePoppa": 23.0,
 "PoppaLevante": 23.0,
 "PoppaPonente": 23.0,
@@ -486,8 +488,16 @@ far_from = Dictionary[String, float]({
 "PruaScafo": 22.0,
 "Puntelli": 18.0,
 "RampaPonte": 18.0,
-"Specchio": 20.0,
+"SartieLevante": 17.0,
+"SartiePonente": 20.0,
+"Sbalzo": 19.0,
+"Specchio": 18.0,
+"SportelliLevante": 21.0,
+"SportelliPonente": 21.0,
+"Stemma": 16.0,
 "Stiva": 23.0,
-"TettoCaduto": 16.0
+"TettoCaduto": 16.0,
+"Timone": 18.0,
+"Vetrate": 18.0
 })
 far_shadows = true

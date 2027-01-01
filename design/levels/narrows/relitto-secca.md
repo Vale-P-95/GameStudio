@@ -4,8 +4,23 @@ Grigio percorribile, seconda misura: Valerio ha chiesto la nave più grande del 
 
 **Modello finito, a passi (1/1/2027):** 1 scafo, ponte, stiva e cabina: fatto, aspetta il parere di Valerio; 2 albero, corde, argano, carico e arredi; 3 roccia della secca e pontiletto. Script: `tools/blender/narrows_porto/zone/relitto_nave.py`.
 
+## Nave nera (D-118, supera gli aspetti descritti sotto)
+Script: `relitto_nave.py` (scafo) e `relitto_poppa.py` (poppa e cio' che sporge). Tavole: [prima e dopo](../../../production/qa/evidence/narrows-porto/nave-nera-prima-dopo-2027-01-01.jpg), [misure](../../../production/qa/evidence/narrows-porto/nave-nera-misure-2027-01-01.jpg).
+
+| Misura | Prima | Ora | Navi vere |
+|---|---|---|---|
+| Scafo | 28,8 x 9,0 m (3,2 a 1) | 28,8 x 8,25 m (3,5 a 1) + 1,4 m di sbalzo | Mayflower II 27 x 7,8 m; Golden Hinde 31,1 x 7,0 m |
+| Specchio a terra / al dragante | 5,2 / 7,2 m | 4,2 / 6,7 m | stretto in basso, largo sopra |
+| Cabina | alta 3,3, lunga 5,1 m | alta 2,9, lunga 6,5 m | alta circa 2 m (stima) |
+| Porta segata | 1,75 x 2,7 m | 1,3 x 2,7 m | - |
+
+Cabina e stiva restano piu' alte del vero per la telecamera. **Ogni pezzo ha un motivo:** le cinte legano lo scafo; la mensola allarga le sartie e i suoi ferri scaricano sulla seconda cinta; l'albero pende verso il porto, quindi le sartie di ponente sono tese e quelle di levante pendono; gli sportelli danno aria e luce alla stiva; il timone e' girato verso il mare e libera la porta; le tavole dello specchio sono oblique come nelle poppe quadre; l'ariete dello stemma e' quello della polena. Niente cannoni, niente fasce dipinte.
+**Colori:** pece su fianchi e cinte, rovere ingrigito su murate e cabina, legno nudo negli intagli, ruggine solo sotto i ferri.
+**Foto di riferimento** (Flickr, CC BY 2.0): HMS Surprise, tiarescott e Port of San Diego; Mayflower II, Jeff Egnaczyk; USS Constitution, Abi Skipp; Vasa, Derek Morrison.
+**Mancano:** prua, ponte, argano, albero (seconda tappa); stiva e cabina (terza).
+
 ## La nave
-Cocca da carico di 29 m per 9, un albero di 19 m, cabina sotto il cassero. **Proposta, non ancora trama:** portava macine da mulino. Una mareggiata l'ha posata su due denti di roccia; il peso delle macine, al centro, l'ha spezzata a metà. La poppa è rimasta dritta, la prua è bassa. I pescatori hanno segato una porta nel fasciame, preso vele e cordame, e tengono in stiva le nasse. Stavano sollevando la cima dell'albero con l'argano di prua: la fune è ancora tesa.
+Nave da carico di 29 m, un albero di 19 m, cabina sotto il cassero. **Proposta, non ancora trama:** portava macine da mulino. Una mareggiata l'ha posata su due denti di roccia; il peso delle macine, al centro, l'ha spezzata a metà. La poppa è rimasta dritta, la prua è bassa. I pescatori hanno segato una porta nel fasciame, preso vele e cordame, e tengono in stiva le nasse. Stavano sollevando la cima dell'albero con l'argano di prua: la fune è ancora tesa.
 
 ## Il giro
 1. Dalla scala si arriva a poppa. Porta segata nel fasciame; sopra, una finestra della cabina.

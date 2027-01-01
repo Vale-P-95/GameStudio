@@ -25,6 +25,10 @@ si cambiano in un nuovo `.tres`, senza immagini nuove.
 | `blocchi_pilone` | ponte di corda: piloni | 1.5 | blocchi_pilone, 2048 | 10.7 |
 | `assi_calpestate` | ponte: assi dove si passa | 1 | assi_calpestate, 2048 | 10.7 |
 | `canapa_grossa` | ponte: gomene portanti e corrimano | 0.16 | canapa_grossa, 1024 | 2.7 |
+| `fasciame_nero`, `cinta_nera` | nave nera: fasciame e cinte di pece | 1 e 1.2 | assi_mare e trave_vecchia, 2048 | 0 (già contate) |
+| `legno_scolpito` | nave nera: cornici e stemma | 0.8 | come `legno_nave` | 0 (già contate) |
+| `vetro_nave` | nave nera: finestre e lanterna | - | nessuna | 0 |
+| `colatura` | ruggine e sale sotto i ferri, colore dai vertici | - | colatura_ca, 512 | 0.3 |
 | `fasciame_rosso` | relitto: scafo dipinto di rosso | 1 | assi_mare, 2048 | 0 (già contate) |
 | `fasciame_ocra` | relitto: fascia ocra | 1 | assi_mare, 2048 | 0 (già contate) |
 | `fasciame_nudo` | relitto: legno senza vernice, con marea | 1 | assi_mare, 2048 | 0 (già contate) |

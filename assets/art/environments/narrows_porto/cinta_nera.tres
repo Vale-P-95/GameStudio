@@ -1,0 +1,27 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/art/environments/narrows_porto/superficie_porto.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/trave_vecchia_ca.webp" id="2_ca"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/trave_vecchia_nr.webp" id="3_nr"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/grana_legno.webp" id="4_grana"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/segni.webp" id="5_segni"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/scaglie.webp" id="6_scaglie"]
+
+[resource]
+render_priority = 0
+resource_name = "cinta_nera"
+shader = ExtResource("1_shader")
+shader_parameter/ca = ExtResource("2_ca")
+shader_parameter/nr = ExtResource("3_nr")
+shader_parameter/grana = ExtResource("4_grana")
+shader_parameter/segni = ExtResource("5_segni")
+shader_parameter/scaglie = ExtResource("6_scaglie")
+shader_parameter/grana_volte = 5.0
+shader_parameter/grana_forza = 0.6
+shader_parameter/lato = 1.2
+shader_parameter/vernice = Color(0.07, 0.061, 0.054, 1)
+shader_parameter/vernice_resta = 0.95
+shader_parameter/vernice_legno = 1.0
+shader_parameter/vernice_ruvida = 0.52
+shader_parameter/colature = 0.3
+shader_parameter/sole = 0.1
