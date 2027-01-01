@@ -1,6 +1,6 @@
 """Forme correttive: quello che le 4 ossa non sanno fare. Tenute da parte alcune pose per controllare gli angoli mai visti."""
-import sys,numpy as np,glob,scipy.sparse as sp;sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)));from ossa import *;from maglia import *;import gioco
-z=np.load('vol.npz');V,F=z['v'],z['f'];q=np.load('pesi.npz');W=q['W'];B=[str(b) for b in q['B']];n=len(V);L=sp.identity(n)-lap(F,n)
+import sys,numpy as np,glob,scipy.sparse as sp;sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)));from ossa import *;from maglia import *;import gioco,forma_gomito as FG
+z=np.load('vol.npz');V,F=z['v'],z['f'];q=np.load('pesi.npz');W=q['W'];q_mi=q['mi'];B=[str(b) for b in q['B']];n=len(V);L=sp.identity(n)-lap(F,n)
 CH={'gomito':['60','90','115','140'],'ginocchio':['60','90','120','145'],'polso':['65','-65'],'spalla':list(SPALLE),'anca':['45+0','90+0','115+0','0+40','-25+0','60+35']}
 def posa(zo,no):
     if zo=='spalla':return spalla(SPALLE[no])
@@ -29,6 +29,9 @@ def punta(y,vi,no):
     for _ in range(3):a=L@a
     for _ in range(22):Y=Y+.6*a[:,None]*(L@Y-Y)
     Y[vi]+=(ls((s+.005)/.03)*vic*.0035*min(1,(float(no)-45)/45))[:,None]*o   # la lisciatura accorcia la punta: si rimette
+    if float(no)<90:return Y[vi]
+    Y[vi]=FG.tonda(Y[vi],E,o,lat,{'90':.9}.get(no,1.))
+    for _ in range(6):Y=Y+.5*a[:,None]*(L@Y-Y)
     return Y[vi]
 def bicipite(no):
     """il muscolo si accorcia e si gonfia davanti, il tricipite si stende appena"""
@@ -75,6 +78,7 @@ for zo,l in CH.items():
         for no in l:p=posa(zo,no);d=p[b]@y;c.append(p['DEF-shoulder.L']@d if zo=='spalla' else d)
         c=np.array(c);R[zo+'_c']=c;R[zo+'_i']=np.linalg.inv(gioco.dist(c,c)).T
 V0=V;V=V+norm(V,F)*np.load('rilievo.npz')['r'][:,None]   # le correzioni valgono uguali: si sommano al corpo a riposo
+V=V+FG.riposo(V,W[:,[i for i,b in enumerate(B) if b.startswith(('DEF-upper_arm','DEF-elbow','DEF-forearm','DEF-deltoid')) and b.endswith('.L')]].sum(1),q_mi)
 np.savez('corpo.npz',V=V,F=F,W=W,B=q['B'],mi=q['mi'],nomi=np.array(list(K)),**{'K_'+k:v for k,v in K.items()},**{'R_'+k:v for k,v in R.items()})
 g=gioco.Gioco();Nn=lambda Y:norm(Y,F)
 for f in sorted(glob.glob('sim/*.npz')):

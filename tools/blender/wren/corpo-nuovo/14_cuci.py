@@ -2,12 +2,12 @@
 Il volto e le mani non cambiano forma: e' il corpo che li raggiunge. Scrive cucito.npz (pelle) e gioco/scheletro.json"""
 import sys,os,json,pickle,numpy as np;Q=os.path.dirname(os.path.abspath(__file__));sys.path[:0]=[Q,os.path.dirname(Q)]
 from scipy.ndimage import gaussian_filter1d as gf;from scipy.spatial import cKDTree
-import gioco,glb,uvmh;from maglia import *;from ossa import *
+import gioco,glb,uvmh,pose;from maglia import *;from ossa import *
 ls=lambda t:np.clip(t,0,1)**2*(3-2*np.clip(t,0,1));SX=np.array([-1.,1,1]);inv=lambda x:x@glb.C
 TESTA=np.array([0,.019,-.015])            # letto sulle viste A di fronte e di lato: mento, naso, nuca
 g=gioco.Gioco();V,F,W,B=g.V.copy(),g.F,g.W,g.B;nB=len(B);U,FT=uvmh.uv()
 NK=[f'{k}_{L}' for k in g.K for L in'LR'];K=np.stack([g.K[k] if L=='L' else g.K[k][g.mi]*SX for k in g.K for L in'LR'],1)
-K*=(1-ls((V[:,2]-1.465)/.045))[:,None,None]
+K*=(1-ls((V[:,2]-1.465)/.045)*(1-ls((np.abs(V[:,0])-.085)/.05)))[:,None,None]   # solo attorno al collo: sopra la spalla la correzione serve intera
 P=glb.pezzi('def/wren_intero.glb')
 def taglia(A,T,s):
     """tiene s>=0; i punti nuovi hanno attributi interpolati. Ritorna A,T,sul taglio"""
@@ -88,7 +88,7 @@ for L,nome in(('L','wren_mano_sx'),('R','wren_mano_dx')):
 # ---------------------------------------------------------------- il corpo raggiunge i pezzi
 zona=(np.abs(V[:,0])<.19)&(V[:,2]>1.40)&(V[:,2]<1.60);print('collo');V=raggiungi(V,T0,zona,pc,Xt,t['i'],.032,.010)
 for L,h in mani.items():
-    s=1 if L=='L' else -1;pi=h['pi'];zona=(V[:,0]*s>.28)&(np.linalg.norm(V-pi.p,axis=1)<.14);print('polso',L);V=raggiungi(V,T0,zona,pi,h['x'],h['i'],.085)
+    s=1 if L=='L' else -1;pi=h['pi'];zona=(V[:,0]*s>.28)&(np.linalg.norm(V-pi.p,axis=1)<.14);print('polso',L);V=raggiungi(V,T0,zona,Piano(pi.p,-pi.n),h['x'],h['i'],.085)   # il piano guarda verso la mano, come quello del collo guarda la testa: altrimenti si allarga tutto l'avambraccio
 # il corpo con la mappa: un punto per coppia (posizione, uv)
 c=np.stack([F.ravel(),FT.ravel()],1);co,i=np.unique(c,axis=0,return_inverse=True);i=i.reshape(-1,4);Tb=np.r_[i[:,[0,1,2]],i[:,[0,2,3]]];v=co[:,0]
 nk=len(NK);Ab=np.c_[V[v],W[v],K[v].reshape(len(v),-1),U[co[:,1]]];copia=np.arange(3+nB+nk*3)      # posizione, pesi, forme, uv
@@ -118,7 +118,17 @@ def normali(X):
     n/=np.maximum(np.linalg.norm(n,axis=1)[:,None],1e-12);return n[sa]
 N0=normali(X);KK=np.concatenate([a[:,3+nB:3+nB+nk*3] for _,a,_ in tutti]).reshape(-1,nk,3)
 e=np.sort(np.concatenate([sa[TT][:,[0,1]],sa[TT][:,[1,2]],sa[TT][:,[2,0]]]),1);_,c_=np.unique(e[e[:,0]!=e[:,1]],axis=0,return_counts=True);print('lati aperti in tutta la pelle',(c_==1).sum(),'(occhi, bocca e interni della testa compresi) lati con piu di 2 facce',(c_>2).sum())
-NKn=np.stack([normali(X+KK[:,j])-N0 if np.abs(KK[:,j]).max()>0 else np.zeros_like(X) for j in range(nk)],1)
+# la normale di una forma e' quella giusta nella posa finita, riportata indietro attraverso le ossa: dove le ossa si mescolano molto
+# (dietro l'ascella a braccia alte) quella calcolata a riposo, girata dal gioco, punterebbe altrove e lascerebbe segni scuri
+WW=np.concatenate([a[:,3:3+nB] for _,a,_ in tutti]);NKn=np.zeros((len(X),nk,3));S3=np.diag(SX)
+for j,k in enumerate(NK):
+    if np.abs(KK[:,j]).max()==0:continue
+    L=k[-1];Mo=fk(pose.di_forma(k[:-2]));A=np.tile(np.eye(3,4),(nB,1,1))
+    for i,b in enumerate(B):
+        if b[-2:]!='.'+L:continue
+        q=Mo.get(b[:-1]+'L',Mo['DEF-hand.L'] if b.startswith(('DEF-f_','DEF-thumb')) else None)
+        if q is not None:A[i]=np.c_[q] if L=='L' else np.c_[S3@q[0]@S3,S3@q[1]]
+    c=np.flatnonzero(np.abs(KK[:,j]).max(1)>0);T_=np.einsum('vb,bij->vij',WW,A);n=normali(np.einsum('vij,vj->vi',T_[:,:,:3],X+KK[:,j])+T_[:,:,3]);r=np.linalg.solve(T_[c][:,:,:3],n[c][:,:,None])[:,:,0];NKn[c,j]=r/np.linalg.norm(r,axis=1)[:,None]-N0[c]
 NKn[np.linalg.norm(NKn,axis=2)<1e-4]=0
 o={'B':B,'NK':NK,'nf':nf}
 for (nome,A,Ti),a,b in zip(tutti,of,of[1:]):
