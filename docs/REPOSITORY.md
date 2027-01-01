@@ -34,7 +34,7 @@ Specifiche del PC, abbonamenti e programmi installati non stanno qui, perché il
 | Repository pubblico | tutto ciò che si carica è visibile e resta nella storia | Niente dati personali, percorsi del PC, crediti, spese o materiali senza licenza di ridistribuzione |
 | File normale in Git | GitHub rifiuta oltre 100 MB | I file pesanti passano da LFS |
 | Spazio LFS | non scende mai, anche cancellando | Si caricano solo versioni finali. Numeri e soglie: [spazio-github](stato/spazio-github.md) |
-| Traffico LFS | 10 GB al mese | Prima di scaricare si usa la copia condivisa ([REGOLE](REGOLE.md) §4.11) |
+| Traffico LFS | 10 GiB al mese | Prima di scaricare si usa la copia condivisa ([REGOLE](REGOLE.md) §4.11) |
 | Scritture dalle sessioni cloud | non si cancellano né si riscrivono i rami altrui | La pulizia della storia si fa con Valerio |
 
 ## 4. Controlli automatici

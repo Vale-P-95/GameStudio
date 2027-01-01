@@ -67,7 +67,7 @@ Trama, creature e personaggi arriveranno dopo, **nuovi e realistici**: nulla si 
 - Passaggi liberi di 2 m (principali) e 1,2 m (secondari): valori proposti, da confermare con i comandi in mano.
 - Gli interni seguono la grandezza che si vede da fuori; ogni ambiente è diverso dagli altri.
 - Sui tetti non si cammina.
-- Un appiglio si riconosce dalla pietra che sporge e da un colore o un segno (D-105). La forma del segno si sceglie dopo una ricerca su giochi simili.
+- Un appiglio si riconosce dalla pietra che sporge e dalla calce sul bordo (D-105, D-107), che si può spegnere nelle opzioni. Nel gioco è ancora da provare.
 - Danni (spigoli rotti, crepe, pietre mancanti): pochi per zona e solo dove c'è un motivo.
 
 ## 4. Wren
