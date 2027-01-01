@@ -67,7 +67,30 @@ def valuta(no,corr=True):
             if t>.03:
                 for k,w in ww.items():D[k]+=qs*l_*min(w/t,1.)*m[k.split('_')[0]][:,None]**.25
     return (s*1e3<0).mean()*100,(s*1e3).min(),(s*1e3<-2).mean()*100,(s2<0).mean()*100
+if not ca:   # dove la camicia ricalca il corpo: fianco, dorsali, ascella e sopra la spalla; non davanti al petto e lungo la schiena, dove la stoffa tesa fa ponte, ne' vicino agli orli
+    e1,ie1=lati(c.f);b1=np.unique(e1[np.bincount(ie1.ravel())==1]);b2=b1[(X[b1,2]>1.30)|(X[b1,2]<1)] if fa_ else b1;ax_=np.abs(X[:,0]);bw=c.W[:,col('DEF-upper_arm','DEF-forearm','DEF-elbow','DEF-deltoid')].sum(1);b0=np.interp(X[:,2],[1.36,1.42],[.085,.05])
+    ZA=ls((X[:,2]-1.03)/.14)*(1-ls((ab_@A1-G['gomito']@A1+.19)/.10)*ls((bw-.5)/.3))*ls((ax_-b0)/.055)*ls((cKDTree(X[b2]).query(X)[0]-.012)/.03);ZL=ZA*ls((cKDTree(X[b1]).query(X)[0]-.004)/.02)   # il giro manica del farsetto accosta anche lui, ma il bordo non si leviga: si ritirerebbe
+lmin=.009 if fa_ else .004
+def aderisci(no,giri_=24,leviga=.35):
+    """la stoffa attillata segue la pelle anche dove a riposo fa da ponte (ascella, dorsali): nella posa si tira verso il corpo fino alla luce che ha a riposo, si distende e si riporta nelle forme"""
+    Cp,Vp,Np,T,M,wL,wR=dati[no]
+    if not any(k.startswith('spalla') for k in (*wL,*wR)):return
+    x=X+sum((w*D[k]*la for k,w in wL.items()),np.zeros_like(X))+sum((w*D[k]*(1-la) for k,w in wR.items()),np.zeros_like(X));y=np.einsum('vij,vj->vi',M[:,:,:3],x)+M[:,:,3];q=y.copy();za=ZL[:,None]
+    for h in range(giri_):
+        q=q+za*leviga*(L@q-q)
+        d,i=T.query(q,k=8,workers=4);i=sub[i];o=np.linalg.norm(V[i]-ra[:,None],axis=2)<.16;j=o.argmax(1);r=np.arange(len(q));i=i[r,j];ok=o[r,j];s=((q-Vp[i])*Np[i]).sum(1)
+        q=q-(ok*np.where(s>luceZ,.6*(s-luceZ),(ZA>0)*np.maximum(s-lmin,-.006)*(s<lmin)))[:,None]*Np[i]
+    e=q-y
+    for _ in range(12 if fa_ else 0):e=L@e   # si liscia lo spostamento, non la maglia: il bordo del giro manica resta una linea continua
+    e=torna(M[:,:,:3],e)
+    for ww,l_ in((wL,la),(wR,1-la)):
+        sp_={k:w for k,w in ww.items() if k.startswith('spalla')};t=sum(w*w for w in sp_.values())
+        if t>.03:
+            for k,w in sp_.items():D[k]+=e*l_*min(w/t,1.)
+    return s
+d_,i_=cKDTree(V[sub]).query(X,k=8);luce0=np.clip(((X-V[sub[i_[:,0]]])*(norm(V,F)*Sg)[sub[i_[:,0]]]).sum(1),.010 if fa_ else .005,.016 if fa_ else .009);luceZ=luce0+.045*(1-ZA)   # fuori zona la soglia cresce piano: con una maschera sullo spostamento i giri ripetuti farebbero uno scalino
 t0=time.time()
+if os.environ.get('RIPRENDI'):D.update({k:v.astype('f8') for k,v in np.load(f've/{n}_forme.npz').items()});giri=0   # solo l'ultima parte, dalle forme gia' accordate
 for gi in range(giri):
     r=[valuta(no) for no,_ in C];print(gi,'media punti sotto la pelle %',np.mean([a[0] for a in r]).round(3),'peggiore %',max(a[0] for a in r).round(2),'s',round(time.time()-t0),flush=True)
 ascella(12)
@@ -78,7 +101,22 @@ if fa_:   # le spinte ripetute increspano la spalla: si distende, poi pochi giri
                 for _ in range(45):D[k]=Ls@D[k]
         spallina(80)
         for no,_ in C:valuta(no)
+if not ca:
+    for gi in range(4):
+        for no,_ in C:aderisci(no)
+        for no,_ in C:valuta(no)
+    li=(ls((X[:,2]-1.03)/.14)*(1-ls((bw-.5)/.3))*ls(cKDTree(X[b1]).query(X)[0]/.03)*(1-.9*ls(1.9-np.linalg.norm(ab_-[.168,.03,1.275],axis=1)/.07)))[:,None]   # sul busto resta la curva del corpo, non il rilievo minuto della pelle
+    for h in range(2):
+        for k in ks:
+            if k.startswith('spalla'):
+                for _ in range(14):D[k]=D[k]+li*(Ls@D[k]-D[k])
+        for no,_ in C:valuta(no)
+    fo=ls((1.14-X[:,2])/.08)[:,None]   # l'orlo, spinto ogni volta dai calzoni, si increspa
+    for k in ks:
+        if not k.startswith('gomito'):
+            for _ in range(12):D[k]=D[k]+fo*(Ls@D[k]-D[k])
 for no,_ in C:
     a=valuta(no,False)
+    if os.environ.get('DOVE')==no:x_=X+sum((w*D[k]*la for k,w in dati[no][5].items()),0*X)+sum((w*D[k]*(1-la) for k,w in dati[no][6].items()),0*X);y_=np.einsum('vij,vj->vi',dati[no][4][:,:,:3],x_)+dati[no][4][:,:,3];i_=sub[dati[no][3].query(y_)[1]];s_=((y_-dati[no][1][i_])*dati[no][2][i_]).sum(1);print('dove',np.c_[X,s_*1e3][s_<-.002].round(3)[:30])
     if no in pose.P or a[2]>.3:print(f'{no:16s} sotto pelle {a[0]:.2f}%  oltre 2 mm {a[2]:.2f}%  minimo {a[1]:.1f} mm  calzoni che bucano {a[3]:.2f}%')
 np.savez(f've/{n}_forme.npz',**{k:d.astype('f') for k,d in D.items()})

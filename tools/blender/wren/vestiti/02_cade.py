@@ -81,6 +81,10 @@ if cosa==['riposo']:
             q6=(ls((z_-.93)/.04)*ls((1.11-z_)/.05))[:,None]   # alla vita, dove sotto finisce la camicia, niente gradino
             for _ in range(45):y=y+q6*(Lm@y-y)
             print('farsetto: luce minima su cio che copre, mm',(s_[d_<.03].min()*1e3).round(1))
+    if not ca:   # sotto il giro manica camicia e farsetto accostano ai dorsali: se il farsetto fa ponte verso il braccio, a braccia aperte sporge come uno spigolo
+        zb=ls((np.abs(x[:,0])-.10)/.05)*ls((z_-1.02)/.12)*(1-ls((z_-1.22)/.13))*(1-ls((Wf[:,col('DEF-upper_arm','DEF-forearm','DEF-elbow','DEF-deltoid')].sum(1)-.15)/.25)*(not fa_));Ts=cKDTree(V[S.sub]);nb=norm(V,F);nb=nb*np.sign((nb*n_).sum())
+        for _ in range(30):
+            y=y+.35*(zb*~S.bo)[:,None]*(Lm@y-y);d_,i_=Ts.query(y);i_=S.sub[i_];s_=((y-V[i_])*nb[i_]).sum(1);o_=(.012 if fa_ else .006)+.045*(1-zb);y=y-np.where((zb>0)&(s_>o_),.5*(s_-o_),0)[:,None]*nb[i_]
     np.savez(f've/{capo}_riposo.npz',x=y,f=f,f0=f0,n0=len(x0),W0=W0,K0=K0,P=P.data,Pi=P.indices,Pp=P.indptr,anc=anc,extra=S.extra);print(capo,'riposo s',round(time.time()-t0,1),'moto residuo mm',(S.ultimo.mean()*1e3).round(3),'luce minima mm',(np.percentile(S.luce,[0,1,50])*1e3).round(1));sys.exit()
 z=np.load(f've/{capo}_riposo.npz');X=z['x'];Kf=(P@K0.reshape(len(x0),-1)).reshape(len(x),-1,3)
 def chiavi(p):

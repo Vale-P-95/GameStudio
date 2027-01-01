@@ -1,4 +1,4 @@
-"""Tavole per il giudizio dalle foto di Godot: 05_tavole.py <cartella d'uscita>. Foto attese in /tmp, da foto.sh della cartella di prova: w1, w6 e dd vestito intero, v1 e w5 senza farsetto, w4 soli calzoni; p_w1, p_w4, p_w5, p_dd per la versione di prima"""
+"""Tavole per il giudizio dalle foto di Godot: 05_tavole.py <cartella d'uscita>. Foto attese in /tmp, da foto.sh della cartella di prova: w1, w6 e dd vestito intero, v1 e w5 senza farsetto, w4 soli calzoni, m1 e m2 braccia aperte e alte, k1 e prec_* la versione subito prima; p_w1, p_w4, p_w5, p_dd per la versione di prima"""
 import sys,numpy as np;from PIL import Image,ImageDraw,ImageFont
 U=sys.argv[1];T='/mnt/project-files/wren/tavole-definitive/';ft=lambda s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',s)
 def foto(n,i):return Image.open(f'/tmp/{n}_{i:02d}.png').convert('RGB')
@@ -28,4 +28,8 @@ for k,nome in((0,'4-da-vicino-sopra.jpg'),(3,'4-da-vicino-sotto.jpg')):
     tavola([[cella(foto(p+f,i),640,640,f'{n}: {s}') for s,f,i in N3[k:k+3]] for p,n in(('p_','prima'),('','adesso'))],'Camicia e calzoni da vicino, in Godot',nome)
 N=['gomito a 130 gradi','gomito a 90','braccia aperte','braccia in alto','braccia alte piegate','braccio davanti al petto','braccia avanti','avambracci girati','accosciato','affondo','gamba alzata','ginocchio a 130']
 tavola([[cella(foto('dd',r*4+k),640,640,N[r*4+k]) for k in range(4)] for r in range(3)],'Le 12 pose con il farsetto, in Godot','5-dodici-pose.jpg')
-tavola([[cella(foto('k1',2),800,800,'davanti'),cella(foto('k1',3),800,800,'dietro')]],'Difetto rimasto: bordo della spalla con le braccia in alto','6-difetto-spalla.jpg')   # k1: alto, fronte e retro, larghezza .7
+Q=lambda n,i:foto(n,i).crop((150,110,650,610))   # dalle 12 pose, la posa a braccia aperte o alte da vicino; prec_ = le stesse foto della versione di prima
+tavola([[cella(Q('prec_n_dd',2),640,640,'prima: camicia'),cella(Q('n_dd',2),640,640,'adesso: camicia'),cella(Q('prec_dd',2),640,640,'prima: con farsetto'),cella(Q('dd',2),640,640,'adesso: con farsetto')],
+    [cella(foto('m1',i),640,640,'adesso: '+s) for i,s in((1,'sotto il braccio'),(2,'dorsali'),(3,'di tre quarti dietro'),(5,'braccia in alto'))],
+    [cella(foto('m2',i),640,640,'adesso: '+s) for i,s in((1,'sotto il braccio'),(2,'dorsali'),(3,'di tre quarti dietro'),(5,'braccia in alto'))]],'Braccia aperte, in Godot: la camicia segue fianco e dorsali','6-braccia-aperte.jpg')
+tavola([[cella(foto(n,i),640,640,s) for n,i,s in(('k1',2,'prima, davanti'),('m2',4,'adesso, davanti'),('k1',3,'prima, dietro'),('m2',6,'adesso, dietro'))]],'Bordo della spalla del farsetto con le braccia in alto','7-spalla-braccia-alte.jpg')
