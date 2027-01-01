@@ -210,8 +210,7 @@ func test_open_leaves_and_tall_gorse_stop_her_body() -> void:
 	await PhysicsTicks.run(self, 3)
 	var space := _level.get_world_3d().direct_space_state
 	var solid: Array[Node3D] = []
-	for room: String in ["LocandaInterno", "CasaPescatori"]:
-		solid.append_array(_level.get_node(room + "/Ante").find_children("*", "", false, false))
+	solid.append_array(_level.get_node("CasaPescatori/Ante").find_children("*", "", false, false))
 	for thorns: Node in _level.find_children("Thorns", "", true, false):
 		solid.append_array(thorns.find_children("*", "", false, false))
 	assert_int(solid.size()).is_greater(100)
@@ -236,6 +235,7 @@ func test_the_benches_the_chimney_and_the_panes_of_the_inn_stop_her() -> void:
 		Vector3(7.4, 23.3, -51.9): Vector3(7.4, 23.3, -51.2),
 		Vector3(26.4, 24.5, -60.5): Vector3(25.2, 24.5, -60.5),
 		Vector3(15.7, 24.5, -53.0): Vector3(15.7, 24.5, -56.0),  # the panes of a window
+		Vector3(16.8, 24.2, -54.2): Vector3(16.8, 24.2, -54.9),  # an open leaf of the door
 	}
 	for from in solids:
 		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(from, solids[from]))

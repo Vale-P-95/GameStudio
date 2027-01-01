@@ -202,33 +202,11 @@ def vano(c, lato, u0, u1, z0, z1, porta):
 
 
 def infissi(c):
-    """Porta a due ante spalancate e scuri verdi: qui non c'è vetro, si chiude quando tira vento."""
-    def anta(lato, u, z, larga, alta, gradi, segno, **k):
-        a = math.radians(gradi)
-        v = verso(lato)
-        prima = {m: len(q) for m, q in c.parti.items()}
-        e, n = np.array([math.cos(a) * segno, -math.sin(a), 0]), np.array([-math.sin(a) * segno, -math.cos(a), 0]) * -1
-        # y dell'anta: lo spessore sta dalla parte del muro quando è aperta
-        g = lambda p: v(np.array([u, -0.035, z]) + p[:, :1] * e + p[:, 1:2] * n + p[:, 2:] * (0, 0, 1))
-        anta_a_doghe(c, larga, alta, g, **k)
-        q = g(np.eye(3)) - g(np.zeros((1, 3)))
-        if np.linalg.det(q) < 0:
-            rigira(c, prima)
-
+    """Il telaio della porta. Ante e scuri stanno fuori, sulla facciata (zone/locanda_fuori.py): una coppia sola per apertura."""
     x0, x1, z0, z1 = PORTA
     for x in (x0 + 0.035, x1 - 0.035):
         trave_vera(c, (x, C - 0.02, Z), (x, C - 0.02, z1), 0.085, 0.09, QUERCIA * 0.92, su=(1, 0, 0), spacchi=1, ascia=0.0015)
     trave_vera(c, (x0, C - 0.02, z1 - 0.04), (x1, C - 0.02, z1 - 0.04), 0.09, 0.085, QUERCIA * 0.92, spacchi=1, ascia=0.0015)
-    m = (x1 - x0) / 2 - 0.085
-    noce = MIELE * (0.86, 0.82, 0.78)
-    anta("S", -(x1 - 0.085), Z + 0.015, m, z1 - Z - 0.10, 158, 1, colore=noce, traverse=(0.10, 0.82), cinghie=True, anello_a=(m - 0.09, 1.02))
-    anta("S", -(x0 + 0.085), Z + 0.015, m, z1 - Z - 0.10, 122, -1, colore=noce, traverse=(0.10, 0.82), cinghie=True, anello_a=(m - 0.09, 1.02))
-    for i, (a, b, z, w) in enumerate((*BASSE, *ALTE)):
-        for x, segno, gradi in ((-(b - 0.01), 1, (148, 143, 150, 160, 158)[i]), (-(a + 0.01), -1, (152, 150, 148, 157, 161)[i])):
-            anta("S", x, z + 0.012, (b - a) / 2 - 0.012, w - z - 0.02, gradi, segno, colore=VERDE, traverse=(0.12, 0.78))
-    for a, b, z, w in OVEST:
-        for y, segno, gradi in ((a + 0.01, 1, 118), (b - 0.01, -1, 150)):
-            anta("O", y, z + 0.012, (b - a) / 2 - 0.012, w - z - 0.02, gradi, segno, colore=VERDE, traverse=(0.12, 0.78))
 
 
 # ---------------------------------------------------------------- tetto

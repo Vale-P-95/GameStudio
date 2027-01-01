@@ -39,6 +39,9 @@ size = Vector3(0.06, 1.25, 1)
 [sub_resource type="BoxShape3D" id="Box_Vetrata6"]
 size = Vector3(0.06, 0.95, 1.2)
 
+[sub_resource type="BoxShape3D" id="Box_AntaPorta"]
+size = Vector3(0.78, 2.4, 0.16)
+
 [node name="LocandaFuori" type="Node3D"]
 script = ExtResource("1_corner")
 model = ExtResource("2_model")
@@ -115,3 +118,11 @@ shape = SubResource("Box_Vetrata5")
 [node name="Vetrata6" type="CollisionShape3D" parent="Ingombri"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.15, 27.725, -59.6)
 shape = SubResource("Box_Vetrata6")
+
+[node name="AntaPorta0" type="CollisionShape3D" parent="Ingombri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.83, 24.23, -54.87)
+shape = SubResource("Box_AntaPorta")
+
+[node name="AntaPorta1" type="CollisionShape3D" parent="Ingombri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.17, 24.23, -54.87)
+shape = SubResource("Box_AntaPorta")
