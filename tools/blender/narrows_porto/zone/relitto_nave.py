@@ -491,13 +491,15 @@ def fodera(c):
 def tetto_caduto(c):
     """Le tavole del tetto cadute dentro: la rampa, con le due traverse che le tengono insieme."""
     def quota(u, w):
-        return R.ponte(u, w) + np.interp(u, (-5.45, -3.3), (1.35, 0.02))
+        return R.ponte(u, w) + np.interp(u, (-5.45, -3.3), (R.RAMPA, 0.02))
     w0, w1 = 1.3, 2.3
     tavolato(c, R.p, quota, lambda u: np.full(np.shape(u), w0), lambda u: np.full(np.shape(u), w1), -5.5, -3.3, GRIGIO, 0.05, 0.22, rotta0=True, appoggi=(-5.0, -3.9))
     for u in (-5.0, -3.9):
         trave(c, P(R.p, u, w0 + 0.05, quota(u, w0) - 0.10), P(R.p, u, w1 - 0.05, quota(u, w1) - 0.10), 0.14, 0.10, CALDO, materiale=MATERIE["trave"])
     for w in (w0 + 0.2, w1 - 0.2):  # il moncone di baglio su cui si sono fermate
         trave(c, P(R.p, -5.25, w, R.ponte(-5.25, w)), P(R.p, -5.25, w, quota(-5.25, w) - 0.06), 0.16, 0.16, CALDO, (1, 0, 0), MATERIE["trave"])
+    for w, largo_asse, h, storta in ((1.42, 0.21, 0.02, 0.03), (1.67, 0.22, -0.06, -0.02), (1.92, 0.19, 0.10, 0.02), (2.17, 0.22, -0.02, -0.04)):  # le assi spezzate che pendono dal bordo
+        trave(c, P(R.p, -5.53, w + storta, R.ponte(-5.53, w) + R.RAMPA + h), P(R.p, -5.53, w, R.ponte(-5.53, w) + R.CASSERO - 0.03), 0.05, largo_asse, GRIGIO, (1, 0, 0), MATERIE["trave"])
 
 
 # ---------------------------------------------------------------- fuori: rampa, puntelli, ciottoli
