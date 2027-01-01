@@ -64,6 +64,10 @@ func test_gate_of_the_slide_opens_its_two_leaves_out_of_the_way() -> void:
 	await PhysicsTicks.run(self, 3)
 	assert_bool(shut.visible).is_false()
 	assert_bool(ajar.visible).is_true()
+	# The small leaf is drawn on the side of the yard, the wide one on the side of the quarry.
+	var drawn: AABB = (ajar as MeshInstance3D).get_aabb()
+	assert_float(drawn.position.x).is_between(38.2, 38.8)
+	assert_float(drawn.end.x).is_between(43.3, 43.8)
 	assert_object(_stopper(Vector3(42.0, 4.5, -6.0), Vector3(42.0, 4.7, -4.2))).is_same(gate)
 	assert_object(_stopper(Vector3(39.5, 4.5, -8.8), Vector3(39.5, 4.5, -9.9))).is_same(gate)
 	var corners: Array[Vector3] = [

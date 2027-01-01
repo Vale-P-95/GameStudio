@@ -27,7 +27,7 @@ from pezzi_interni import cavicchio  # noqa: E402
 from rupe_strati import sfuma  # noqa: E402
 
 pv.LATI.update(legno_barca=0.8, scisto=1.6)
-LARICE, MIELE, CATRAME = np.array([0.98, 0.95, 0.90]), np.array([1.0, 0.78, 0.52]), np.array([0.80, 0.76, 0.72])
+LARICE, MIELE, CATRAME = np.array([0.98, 0.95, 0.90]), np.array([1.0, 0.78, 0.52]), np.array([0.84, 0.82, 0.80])
 MARE = -0.3
 
 
@@ -126,7 +126,7 @@ def assi(c):
             conca = 0.004 * (2 * p[:, 0] / larga - 1) ** 2  # l'asse asciugando si imbarca
             return np.stack([a + p[:, 0] + storta * v, y0 + p[:, 1], PIANO - giu - SPESSO + p[:, 2] + conca - 0.004], 1)
 
-        materiale = "assi_calpestate" if nuova else "larice_marea"
+        materiale = "scafo_seduta" if nuova else "larice_marea"
         ritocca(c, lambda: pv.blocco(c, materiale, (b - a - fuga, y1 - y0, SPESSO), posa, 0.009, 0.6 if orti.LONTANO else 0.13, 0.0012, 0.003, tono, fibra=1, dentro=0.30), colore=passi)
         if not orti.LONTANO:
             for y in TRAVI_Y:
@@ -218,7 +218,7 @@ TERRA, ALTO = 3.5, 2.5
 DENTRO = 40.05  # la faccia delle assi verso il piazzale
 MONTANTI = (4.55, 9.85)  # al parapetto e al muro
 LARGA = dict(capo=4.712, verso=1, larga=3.382, cardine=(0.020, 0.107), apri=-93, ganci=(1.79, 3.04))
-STRETTA = dict(capo=9.688, verso=-1, larga=1.582, cardine=(0.023, -0.022), apri=100, ganci=(0.47, 1.33))
+STRETTA = dict(capo=9.688, verso=-1, larga=1.582, cardine=(0.023, -0.022), apri=-100, ganci=(0.47, 1.33))
 SBARRA, SBARRA_Z = 3.2, 1.15
 
 
@@ -360,9 +360,9 @@ def panca(c):
         lucido = (1.06 - 0.16 * u ** 2 + 0.07 * pv.onda(p, 3, 0.4))[:, None]
         return t * lucido
 
-    ritocca(c, lambda: trave(c, (PX0, my, cima_z - 0.0475), (PX1, my, cima_z - 0.0475), 0.49, 0.095, np.array([0.98, 0.91, 0.80]), materiale="assi_calpestate", spacchi=1, storta=0.0, tondo=0.032, ascia=0.0012, passo=0.03), punti, colore)
+    ritocca(c, lambda: trave(c, (PX0, my, cima_z - 0.0475), (PX1, my, cima_z - 0.0475), 0.49, 0.095, np.array([1.0, 0.97, 0.92]), materiale="scafo_seduta", spacchi=1, storta=0.0, tondo=0.032, ascia=0.0012, passo=0.03), punti, colore)
     # il fianco verso la terrazza ha ancora la vernice di quando era una barca: stessa vena, l'altro materiale
-    tavola, c.parti["assi_calpestate"] = c.parti["assi_calpestate"], []
+    tavola, c.parti["scafo_seduta"] = c.parti["scafo_seduta"], []
     for p, f, u, t, liscio in tavola:
         davanti = np.zeros(len(f), bool)
         if f.shape[1] == 4:
@@ -370,13 +370,13 @@ def panca(c):
             n = np.cross(q[:, 2] - q[:, 0], q[:, 3] - q[:, 1])
             davanti = np.abs(n[:, 1]) / np.maximum(np.linalg.norm(n, axis=1), 1e-12) > 0.6
             davanti &= (q[:, :, 1].mean(1) > my + 0.15) & (q[:, :, 2].mean(1) < cima_z - 0.030)
-        for nome, quali in (("assi_calpestate", ~davanti), ("scafo_miele", davanti)):
+        for nome, quali in (("scafo_seduta", ~davanti), ("scafo_miele", davanti)):
             if quali.any():
                 c.parti[nome].append((p, f[quali], u[quali], t, liscio))
     for x, y in ((PX0 + 0.33, my - 0.12), (PX0 + 0.37, my + 0.13), (PX1 - 0.36, my - 0.13), (PX1 - 0.31, my + 0.12)):
         u = (x - mx) / 1.2
         if not orti.LONTANO:
-            cavicchio(c, (x, y, cima_z - 0.030 * (1 - u * u) - 0.001), (0, 0, 1), 0.021, 0.004, np.array([0.66, 0.56, 0.46]), "assi_calpestate")
+            cavicchio(c, (x, y, cima_z - 0.030 * (1 - u * u) - 0.001), (0, 0, 1), 0.021, 0.004, np.array([0.66, 0.56, 0.46]), "scafo_seduta")
     for x, lungo, mat in ((PX0 + 0.38, 0.36, "pietra_licheni"), (PX1 - 0.38, 0.42, "pietra_licheni")):
         u = (x - mx) / 1.2
         h = cima_z - 0.095 - 0.030 * (1 - u * u) - TERRAZZA + 0.012
@@ -384,12 +384,12 @@ def panca(c):
                   0.045, 0.3 if orti.LONTANO else 0.055, 0.007, 0.010, pv.tinta_pietra(c, 0.95), dentro=0.12, muschio=0.22)
 
 
-def forgia(fai):
-    """Il ferro di questi pezzi e' `ferro_forgiato`, che porta gia' il suo scuro."""
+def forgia(fai, ferro):
+    """Il ferro di questi pezzi e' quello nuovo, che porta gia' il suo scuro; sul mare e' arrugginito."""
     def tutto(c):
         fai(c)
         for p, f, u, t, liscio in c.parti["ferro"]:
-            c.parti["ferro_forgiato"].append((p, f, u * pv.LATI["ferro"] / pv.LATI["ferro_forgiato"], np.clip(t / FERRO * 0.8, 0, 1), liscio))
+            c.parti[ferro].append((p, f, u * pv.LATI["ferro"] / pv.LATI[ferro], np.clip(t / FERRO * 0.8, 0, 1), liscio))
         c.parti["ferro"] = []
     return tutto
 
@@ -402,5 +402,5 @@ if __name__ == "__main__":
         ("panca", {"Panca": panca}, 3300),
     ) if v[0] in (sys.argv[2:] or v[0])]:
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        costruisci({k: forgia(v) for k, v in lavori.items()}, seme)
+        costruisci({k: forgia(v, "ferro_arrugginito" if nome == "pontile" else "ferro_forgiato") for k, v in lavori.items()}, seme)
         bpy.ops.export_scene.gltf(filepath=str(modelli / f"{nome}.glb"), **orti.FILE)

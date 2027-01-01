@@ -17,7 +17,7 @@ LATI.update({
     "intonaco_rosa": 2, "intonaco_rosa_riparo": 2, "intonaco_rosa_rovinato": 2, "ardesia_licheni": 1.5, "trave_vecchia": 1.2, "trave_al_sole": 1.2,
     "corteccia_vite": 0.5, "assi_mare": 1, "assi_mare_umide": 1, "tela_cerata": 1.2, "tela_cerata_bagnata": 1.2, "granito": 1.5,
     "blocchi_pilone": 1.5, "assi_calpestate": 1, "canapa_grossa": 0.16, "fasciame_rosso": 1, "fasciame_ocra": 1, "fasciame_nudo": 1,
-    "legno_marcio": 0.8, "ferro_forgiato": 0.5, "ferro_arrugginito": 0.5, "larice_marea": 1, "quercia_catrame": 1.2, "scafo_miele": 1,
+    "legno_marcio": 0.8, "ferro_forgiato": 0.5, "ferro_arrugginito": 0.5, "larice_marea": 1, "quercia_catrame": 1, "scafo_miele": 1, "scafo_seduta": 1,
     "roccia_viva": 1.8, "muschio_fitto": 1.5, "fango": 1.5, "bronzo_verde": 0.5, "piombo": 0.5,
 })
 # il colore dei vertici arriva lineare al gioco: qui si scrive come lo si vede
