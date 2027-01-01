@@ -321,7 +321,7 @@ Se due regole si contraddicono, valgono la gerarchia di [COORDINATION.md](COORDI
 ## 4. Controlli ed errori
 
 1. **Imparare dagli errori.** Ogni errore si registra (punto 2). Diventa una regola solo se può ripetersi o ha fatto un danno serio: in quel caso proponila al coordinatore. Meglio ancora un controllo automatico che lo impedisca.
-2. **Registro degli errori.** In [ERRORI.md](ERRORI.md) vanno i tuoi errori e le correzioni chieste da Valerio: che cosa è successo, la causa vera, la soluzione e come evitarlo. Prima di un lavoro, cerca lì gli errori dello stesso argomento.
+2. **Registro degli errori.** Nel registro ([ERRORI.md](ERRORI.md), un file per errore in `docs/errori/`) vanno i tuoi errori e le correzioni chieste da Valerio: che cosa è successo, la causa vera, la soluzione e come evitarlo. Prima di un lavoro, cerca lì gli errori dello stesso argomento (`grep -ril "parola" docs/errori/`). Un errore nuovo si crea con `python3 tools/errori/errori.py nuovo "titolo"`: non si assegnano numeri.
 3. **Apri ciò che consegni.** Ogni file si apre e si guarda prima di consegnarlo o unirlo: immagini, modelli, audio, video e documenti. Con `file` si scopre se è un puntatore Git LFS invece del file vero (E-08).
 4. **Controlli rossi.** Non unire una pull request con un controllo rosso. Un controllo deve contare anche i test falliti, non solo quelli in corso (E-09).
 5. **CI.** Dopo una modifica alla CI verifica un giro completo su `main` (E-10).

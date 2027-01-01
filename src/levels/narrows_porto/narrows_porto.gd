@@ -122,6 +122,7 @@ func _ready() -> void:
 	welcome(player)
 	_sea.welcome(player)
 	($Sand as HarbourSand).walker = player
+	($Sand as HarbourSand).floor_at = ground_floor
 	_start_playing()
 
 

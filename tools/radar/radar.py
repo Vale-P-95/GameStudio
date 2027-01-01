@@ -7,7 +7,7 @@ fetch, non scarica file LFS, non scrive niente.
     radar.py conflitti                 richieste aperte che toccano gli stessi file
     radar.py conflitti FILE...         chi sta già toccando questi file
     radar.py conflitti --mio           lo stesso per i file cambiati nel tuo ramo
-    radar.py numeri                    numeri di errori e decisioni ripetuti
+    radar.py numeri                    numeri di decisione ripetuti
     radar.py rami                      documenti diversi tra main e il ramo di gioco
 
 Uscita: 0 tutto libero, 1 c'è qualcuno sui tuoi file (solo con FILE o --mio),
@@ -32,7 +32,8 @@ REPO = "Vale-P-95/GameStudio"
 RAMO_GIOCO = "claude/project-thread-so3ybj"
 ELENCO = Path("/mnt/project-files/blocchi/elenco.md")
 DURATA_BLOCCO = timedelta(hours=24)
-REGISTRI = {"docs/ERRORI.md": "E", "docs/DECISIONS.md": "D"}
+# Gli errori non hanno più numeri da contendersi: sono un file ciascuno in docs/errori/.
+REGISTRI = {"docs/DECISIONS.md": "D"}
 DOCUMENTI_COMUNI = [
     "CLAUDE.md",
     "docs/REGOLE.md",
