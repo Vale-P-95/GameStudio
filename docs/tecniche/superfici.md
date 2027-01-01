@@ -77,7 +77,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** adattata. Scansioni CC0 per grana e colore.
 - **Problema:** la sabbia del porto era piatta e uguale ovunque.
 - **Come funziona:** cinque superfici da 1,9 m; increspature e calpestio da un nodo shader di Material Maker; conchiglie e sassolini disegnati in Python. Nel porto lo stato è scelto da quota sul mare e bagnato di `shore_at`; le orme sono mappe di altezza che agiscono solo su normale e colore, quindi geometria e collisioni non si muovono.
-- **Limiti:** un rumore fine sul bordo dell'orma diventa a denti di sega; il bagnato non va dipinto nella texture; la scansione di gusci triti da sola sembrava terra screpolata. Il rosso dei vertici della spiaggia vale «lontano dalle pozze»: ai bordi deve restare 0,5, o contro il fondale compare una riga (E-305).
+- **Limiti:** un rumore fine sul bordo dell'orma diventa a denti di sega; il bagnato non va dipinto nella texture; la scansione di gusci triti da sola sembrava terra screpolata. Il rosso dei vertici della spiaggia vale «lontano dalle pozze»: ai bordi deve restare 0,5, o contro il fondale compare una riga (E-310).
 
 ### Sabbia senza i conti che non si vedono
 - **Che cosa fa:** La sabbia salta i sorteggi che non arrivano nell'immagine e cerca le orme solo nel riquadro dove ce ne sono.
