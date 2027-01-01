@@ -2,8 +2,8 @@ shader_type spatial;
 render_mode blend_premul_alpha, cull_disabled, depth_draw_never, shadows_disabled;
 // Goccioline lanciate dal getto quando arriva: ognuna sale, ricade e ricomincia altrove.
 // UV l'angolo del quadretto; UV2 due numeri a caso della goccia.
-uniform float alto = 1.15;
-uniform float largo = 0.42;
+uniform float alto = 1.5;
+uniform float largo = 0.62;
 uniform float grossa = 0.0032;
 varying float viva;
 
@@ -37,8 +37,11 @@ void fragment() {
 	float d = dot(q, q);
 	float goccia = smoothstep(1.0, 0.6, d) * viva;
 	NORMAL = normalize(vec3(q, sqrt(max(1.0 - d, 0.05))));
-	ALBEDO = vec3(0.35, 0.38, 0.39) * goccia;
-	SPECULAR = 0.6 * goccia;
+	// una goccia e' una lente: chiara in un punto, scura sull'orlo, quasi niente in mezzo
+	float orlo = smoothstep(0.35, 0.9, d);
+	float lume = smoothstep(0.35, 0.0, length(q - vec2(-0.25, -0.35)));
+	ALBEDO = vec3(0.60, 0.64, 0.66) * goccia * (0.10 + 0.55 * lume);
+	SPECULAR = 0.5 * goccia;
 	ROUGHNESS = 0.12;
-	ALPHA = 0.35 * goccia;
+	ALPHA = goccia * (0.12 + 0.30 * orlo);
 }

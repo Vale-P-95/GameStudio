@@ -102,20 +102,21 @@ def cerchi(nome, dove, raggio):
     maglia("cerchi_" + nome, v, [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)], "cerchi_acqua", np.r_[[(0.5, 0.5)], giro * 0.5 + 0.5], np.full((n + 1, 2), raggio))
 
 
-def velo(nome, sasso, x, orlo, da_dentro, in_basso, largo, colonne=25):
+def velo(nome, sasso, x, orlo, da_dentro, in_basso, largo, materiale="velo_acqua", colonne=25):
     """Acqua che scavalca l'orlo e scende aderente: raggi dall'alto sull'orlo, poi di fronte sulla parete."""
     righe_x = np.linspace(x - largo / 2, x + largo / 2, colonne)
     file_ = []
-    for y in np.arange(da_dentro, -0.1, -0.012):
+    for y in np.arange(da_dentro, -0.1, -0.005):
         colpi = [sasso.ray_cast(Vector((u, orlo + y, in_basso + 2)), Vector((0, 0, -1)))[0] for u in righe_x]
         if None in colpi or (file_ and min(q.z for q in colpi) < min(q.z for q in file_[-1]) - 0.03):
             break  # oltre lo spigolo: da qui la parete si prende di fronte
         file_.append(colpi)
-    cima = min(q.z for q in file_[-1]) - 0.015
-    for z in np.linspace(cima, in_basso, int((cima - in_basso) / 0.022)):
-        colpi = [sasso.ray_cast(Vector((u, orlo - 0.07, z)), Vector((0, 1, 0)))[0] for u in righe_x]
+    cime = np.array([q.z for q in file_[-1]]) - 0.008  # ogni colonna scende dal suo orlo: in una tacca sono diversi
+    for k in np.linspace(0, 1, int((cime.max() - in_basso) / 0.016)):
+        zz = cime * (1 - k) + in_basso * k
+        colpi = [sasso.ray_cast(Vector((u, orlo - 0.07, z)), Vector((0, 1, 0)))[0] for u, z in zip(righe_x, zz)]
         # sotto il piede della pietra l'acqua continua a piombo
-        file_.append([q or Vector((prima.x, prima.y, z)) for q, prima in zip(colpi, file_[-1])])
+        file_.append([q or Vector((prima.x, prima.y, z)) for q, prima, z in zip(colpi, file_[-1], zz)])
     p = np.array([[tuple(q) for q in riga] for riga in file_])
     liscio = p.copy()
     for _ in range(2):  # l'acqua non entra in ogni buco dello scalpello
@@ -133,7 +134,7 @@ def velo(nome, sasso, x, orlo, da_dentro, in_basso, largo, colonne=25):
     uv = np.stack([np.tile(np.linspace(0, 1, c), righe), 1 - np.repeat(lungo, c)], 1)
     uv2 = np.stack([np.tile((np.linspace(0, 1, c) - 0.5) * largo, righe), 1 - np.repeat(lungo / lungo[-1], c)], 1)
     f = [(i * c + j, (i + 1) * c + j, (i + 1) * c + j + 1, i * c + j + 1) for i in range(righe - 1) for j in range(c - 1)]
-    maglia("velo_" + nome, liscio.reshape(-1, 3), f, "velo_acqua", uv, uv2, m.reshape(-1, 3))
+    maglia("velo_" + nome, liscio.reshape(-1, 3), f, materiale, uv, uv2, m.reshape(-1, 3))
 
 
 def specchio(nome, x0, x1, y0, y1, z):
@@ -155,8 +156,8 @@ def main(uscita):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     # lo scolo della banchina: cade nel solco che si è scavato e corre alla pozza grande
     x = 16.5
-    fine = getto("scolo", (x, -0.352, 0.893), -0.004, 0.42, 0.034, 0.060)
-    spruzzi("scolo", fine, 46)
+    fine = getto("scolo", (x, -0.352, 0.893), -0.004, 0.55, 0.050, 0.085)
+    spruzzi("scolo", fine, 130)
     cerchi("scolo", fine, 0.62)
     # il fondo sotto il getto sta fino a 6 cm piu' giu' della sabbia attorno: l'acqua lo riempie fin quasi all'orlo
     specchio("conca", 15.5, 17.7, -1.62, -0.12, -0.004)
@@ -165,15 +166,15 @@ def main(uscita):
     # la gronda degli orti nella sua vasca, e il trabocco dalla tacca
     _, _, y0, _, _, alto = orti.VASCA
     livello = alto - 0.075
-    fine = getto("gronda", (orti.FILO_X, orti.MURO_Y - 0.36, orti.Q + 1.842), livello, 0.30, 0.034, 0.045)
-    spruzzi("gronda", fine, 46)
+    fine = getto("gronda", (orti.FILO_X, orti.MURO_Y - 0.36, orti.Q + 1.842), livello, 0.42, 0.054, 0.062)
+    spruzzi("gronda", fine, 150)
     cerchi("gronda", fine, 0.36)
-    velo("tacca", pietra("narrows_porto/orti.glb", "Vasca", ("pietra", "lastra", "pietra_licheni")), orti.TACCA, y0, 0.13, orti.Q + 0.03, 0.40)
+    velo("tacca", pietra("narrows_porto/orti.glb", "Vasca", ("pietra", "lastra", "pietra_licheni")), orti.TACCA, y0, 0.13, orti.Q + 0.03, 0.50, "velo_vasca")
     # la sorgente della loggia: vasca piena fino all'orlo, acqua che scavalca e va nel canale
     m, z = lo.M, lo.Z
     pieno = z + 0.728
-    fine = getto("loggia", (m, lo.D - 0.655, z + 1.232), pieno, 0.45, 0.023, 0.036)
-    spruzzi("loggia", fine, 34)
+    fine = getto("loggia", (m, lo.D - 0.655, z + 1.232), pieno, 0.45, 0.032, 0.040)
+    spruzzi("loggia", fine, 70)
     cerchi("loggia", fine, 0.34)
     specchio("loggia", m - 0.9, m + 0.9, lo.VASCA + 0.09, lo.D - 0.02, pieno)
     specchio("canale", m - 0.13, m + 0.13, 10.72, lo.VASCA + 0.02, lo.SUOLO - 0.022)

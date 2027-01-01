@@ -5,6 +5,8 @@ render_mode blend_premul_alpha, cull_back, depth_draw_never;
 uniform sampler2D macchie : filter_linear_mipmap, repeat_enable;
 // Mezza larghezza dell'acqua che corre (m): il resto e' pietra bagnata.
 uniform float corre = 0.085;
+// Quanta aria porta: bianco sulle creste, per un trabocco abbondante in piena luce.
+uniform float aria : hint_range(0.0, 1.0) = 0.0;
 
 void fragment() {
 	float piano = texture(macchie, vec2(UV2.x * 1.3, UV.y * 0.55)).r - 0.5;
@@ -21,8 +23,15 @@ void fragment() {
 	vec3 giu = normalize((VIEW_MATRIX * vec4(0.0, -1.0, 0.0, 0.0)).xyz);
 	vec3 fianco = normalize(cross(NORMAL, giu));
 	NORMAL = normalize(NORMAL + (fianco * a + giu * b) * mix(0.25, 0.9, acqua));
-	ALBEDO = vec3(0.0);
+	// fili d'aria lunghi e morbidi, non macchie
+	float cresta = smoothstep(0.44, 0.80, texture(macchie, vec2(UV2.x * 4.0, UV.y * 0.45 - TIME * 0.38), 2.0).g * 0.6 + texture(macchie, vec2(UV2.x * 2.3 + 0.4, UV.y * 0.25 - TIME * 0.22), 2.0).b * 0.55);
+	float bianco = aria * acqua * (0.10 + 0.90 * cresta);
+	ALBEDO = vec3(0.72, 0.77, 0.78) * bianco;
 	SPECULAR = mix(0.25, 0.5, acqua) * max(umido, acqua);
 	ROUGHNESS = mix(0.30, 0.13, acqua);
-	ALPHA = max(umido * 0.42, acqua * 0.34);
+	ALPHA = max(max(umido * 0.42, acqua * 0.34), bianco);
+	float piede = smoothstep(1.0, 0.90, UV2.y); // in fondo si perde, senza un taglio
+	ALPHA *= piede;
+	ALBEDO *= piede;
+	SPECULAR *= piede;
 }

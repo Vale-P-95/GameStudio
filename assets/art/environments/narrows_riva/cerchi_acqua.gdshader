@@ -15,11 +15,12 @@ void fragment() {
 	float fase = d * 150.0 - TIME * 26.0 + storto * 7.0;
 	float fase2 = d * 88.0 - TIME * 19.0 - storto * 9.0;
 	float forza = smoothstep(raggio, raggio * 0.35, d) * (0.35 + 0.65 * smoothstep(0.02, 0.07, d));
-	float salita = (cos(fase) + 0.8 * cos(fase2)) * 0.15 * forza;
+	float salita = (cos(fase) + 0.8 * cos(fase2)) * 0.19 * forza;
 	vec4 v = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, textureLod(fondo, SCREEN_UV, 0.0).r, 1.0);
 	float sotto = smoothstep(0.004, 0.03, VERTEX.z - v.z / v.w);
-	float ribolle = texture(macchie, p * 9.0 - via * TIME * 0.35).b * 0.6 + texture(macchie, p * 15.0 + vec2(TIME * 0.4, -TIME * 0.3)).g * 0.6;
-	float schiuma = smoothstep(0.52, 0.85, ribolle + 0.35 * smoothstep(0.07, 0.01, d)) * smoothstep(0.13, 0.03, d + storto * 0.05) * sotto;
+	// bolle a grappoli, non coriandoli: lette sfocate, fitte solo sotto il getto
+	float ribolle = texture(macchie, p * 5.0 - via * TIME * 0.30, 1.5).b * 0.6 + texture(macchie, p * 8.0 + vec2(TIME * 0.4, -TIME * 0.3), 1.5).g * 0.6;
+	float schiuma = smoothstep(0.46, 1.0, ribolle + 0.25 * smoothstep(0.08, 0.01, d)) * smoothstep(0.13, 0.02, d + storto * 0.06) * sotto;
 	vec3 n = normalize(vec3(-via.x * salita, 1.0, -via.y * salita));
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
 	ALBEDO = vec3(0.60, 0.64, 0.65) * schiuma * 0.7;

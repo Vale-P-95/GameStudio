@@ -8,7 +8,7 @@ uniform sampler2D macchie : filter_linear_mipmap, repeat_enable;
 // Strozzature al secondo: oltre la meta' dei fotogrammi sembrerebbero ferme o salire.
 uniform float battiti = 13.0;
 // Da che punto della caduta il filo comincia a spezzarsi, e dove e' tutto gocce.
-uniform vec2 rottura = vec2(0.35, 1.25);
+uniform vec2 rottura = vec2(0.25, 1.15);
 varying float acqua;
 varying float rotto;
 varying float pancia;
