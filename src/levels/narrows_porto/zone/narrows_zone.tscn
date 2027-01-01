@@ -208,7 +208,7 @@ far_from = Dictionary[String, float]({
 [node name="Riempimenti" type="Node3D" parent="."]
 script = ExtResource("4_corner")
 model = ExtResource("46_fills")
-casters = PackedStringArray("RiempieCase", "RiempieRimessa", "RiempieTorre", "RiempieVedetta", "RiempieVeleria")
+casters = PackedStringArray("RiempieCantina", "RiempieCase", "RiempieRimessa", "RiempieTorre", "RiempieVedetta", "RiempieVeleria")
 
 [node name="Casotto" type="Node3D" parent="."]
 script = ExtResource("35_works")

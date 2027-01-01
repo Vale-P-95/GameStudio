@@ -427,7 +427,7 @@ def frontone(c):
             return Y0 - SPORTO + (FC - mezza * FK + s * su[1] - GRONDA) / SALE + 0.16
         ardesie(c, lambda p, v=v, posto=posto: posto(avanti + (p[:, 0] if v > 0 else -p[:, 0]), p[:, 1], p[:, 2]), lungo,
                 lambda s: [(0.0, fine(s) - avanti)] if v > 0 else [(-(fine(s) - avanti), 0.0)])
-        sotto = posto(np.array([avanti, fine(0), fine(lungo), avanti]), np.array([0, 0, lungo, lungo]), np.full(4, -0.004))
+        sotto = posto(np.array([avanti, fine(0) - 0.16, fine(lungo) - 0.16, avanti]), np.array([0, 0, lungo, lungo]), np.full(4, -0.004))
         c.aggiungi(VESTE["trave"], sotto, [[0, 1, 2, 3] if v < 0 else [3, 2, 1, 0]], [[(0, 0), (0, 3), (3, 3), (3, 0)]], SCURO / GRIGIO * 0.6, False)
         n0 = posto(np.array([avanti + 0.02]), np.array([-0.12]), np.array([-0.10]))[0]
         n1 = posto(np.array([avanti + 0.02]), np.array([lungo + 0.62]), np.array([-0.10]))[0]
@@ -617,7 +617,7 @@ def tavole_dei_fianchi(c):
 def camino(c):
     """Contro il muro di levante, sopra il focolare: largo sotto, due spalle, la canna e il cappello aperto ai lati."""
     m = VESTE["camino"]
-    def torre(x0, x1, y0, y1, z0, z1, fuori=0.0):
+    def torre(x0, x1, y0, y1, z0, z1, fuori=0.0, sul_tetto=False):
         t = pv.corsi(c, z1 - z0, 0.20, 0.34) + z0
         for i, (a, b) in enumerate(zip(t, t[1:])):  # ogni corso gira gli spigoli dalla parte opposta di quello sotto
             k = 0.27
@@ -636,7 +636,8 @@ def camino(c):
                     pv.blocco(c, m, (mx - 0.014 + 2 * e, my - 0.014 + 2 * e, b - a - 0.014), (lx + 0.007 - e, ly + 0.007 - e, a + 0.007), 0.034, 0.20, 0.005, 0.016,
                               pv.tinta_pietra(c, 1.0) * fumo, dentro=0.33, muschio=0.12 * c.a_caso(0, 1))
         q = np.array([(x0 + .05, y0 + .05), (x1 - .05, y0 + .05), (x1 - .05, y1 - .05), (x0 + .05, y1 - .05)])
-        p = np.concatenate([np.c_[q, np.full(4, z0)], np.c_[q, np.full(4, z1 - 0.02)]])
+        giu = np.maximum(z0, tetto_a(q[:, 1]) + 0.01) if sul_tetto else np.full(4, z0)  # sotto il tetto c'e' la sala
+        p = np.concatenate([np.c_[q, giu], np.c_[q, np.full(4, z1 - 0.02)]])
         f = np.array([[i, (i + 1) % 4, 4 + (i + 1) % 4, 4 + i] for i in range(4)] + [[4, 5, 6, 7]])
         c.aggiungi(m, p, f, np.tile([(0, 0), (1, 0), (1, 1), (0, 1)], (5, 1, 1)), (0.20, 0.18, 0.16), False)  # il nucleo: nelle giunte non si vede il cielo
     dentro = X1 - 0.10
@@ -644,7 +645,8 @@ def camino(c):
     for i in range(3):  # le spalle salgono a gradoni
         torre(dentro, CX - 0.01 * i, CY0 - 0.50 + 0.16 * (i + 1), CY1 + 0.40 - 0.13 * (i + 1), Z + 3.30 + 0.26 * i, Z + 3.56 + 0.26 * i)
     torre(dentro, CX, CY0, CY1, Z + 4.08, GRONDA + 0.6)
-    torre(X1 - 0.88, CX, CY0, CY1, GRONDA + 0.6, CIMA - 0.62)
+    torre(X1 - 0.88, CX, CY0, CY1, GRONDA + 0.6, CIMA - 0.62, sul_tetto=True)
+    pv.blocco(c, m, (CX - X1 + 0.05, CY1 - CY0 - 0.1, COLMO - GRONDA - 0.5), (X1 - 0.10, CY0 + 0.05, GRONDA + 0.6), 0.01, 0.5, 0, 0, (0.20, 0.18, 0.16))  # il nucleo della canna fuori dal muro
     torre(X1 - 0.88, CX, CY0, CY1, CIMA - 0.62, CIMA - 0.36, 0.06)
     x0, x1, y0, y1 = X1 - 0.88, CX, CY0, CY1
     c.aggiungi(m, [(x0, y0, CIMA - .35), (x1, y0, CIMA - .35), (x1, y1, CIMA - .35), (x0, y1, CIMA - .35)], [[0, 1, 2, 3]], [[(0, 0), (1, 0), (1, 1), (0, 1)]], (0.05, 0.045, 0.04), False)
@@ -876,6 +878,31 @@ LAVORI = {"MuroSud": muro_sud, "MuroOvest": lambda c: muro_a_punta(c, "ovest"), 
           "Tavolo0": lambda c: tavolo(c, 3.2, 0), "Tavolo1": lambda c: tavolo(c, 6.4, 1), "BottiFuori": botti, "Lastre": lastre}
 
 
+def fuori_dalla_stanza(c):
+    """Travi del frontone e pietre della canna entravano nella sala, sotto le assi del tetto e nella punta di levante. I punti che ci cadono
+    dentro tornano nello spessore del tetto o del muro; le facce tutte dentro si tolgono. Da fuori non cambia niente."""
+    a, b, y0, y1, filo = X0 + 0.47, X1 - 0.40, Y0 + 0.5, Y1 - 0.5, 0.008  # la stanza di locanda_interno.py: `filo` e' sopra le sue assi
+    tolte = 0
+    for parti in c.parti.values():
+        for k, (p, f, uv, col, liscio) in enumerate(parti):
+            dietro = p[:, 1] > META
+            y = np.where(dietro, 2 * META - p[:, 1], p[:, 1])
+            giu = (y - y0) * SU[1] - (p[:, 2] - tetto_a(y0)) * SU[0] - filo
+            dentro = (giu > 0) & (p[:, 0] > a) & (p[:, 0] < b) & (p[:, 1] > y0) & (p[:, 1] < y1) & (p[:, 2] > Z)
+            if not dentro.any():
+                continue
+            via = dentro[f].all(1)
+            tolte += int(via.sum())
+            p = p.copy()
+            su = dentro & (giu <= 0).any()  # un pezzo che buca il tetto si accorcia; uno tutto sotto si stringe contro il muro
+            di_qua = dentro & ~su
+            p[su, 2] += giu[su] * SU[0]
+            p[su, 1] -= giu[su] * SU[1] * np.where(dietro[su], -1, 1)
+            p[di_qua, 0] = b
+            parti[k] = (p, f[~via], uv[~via], col, liscio)
+    return tolte
+
+
 def costruisci(solo=()):
     conti, far = {}, {}
     for prefisso in ("", "Lontano_"):
@@ -887,6 +914,8 @@ def costruisci(solo=()):
                 continue
             c = pv.Cantiere(4100 + i)
             fai(c)
+            if nome in ("Frontone", "Camino") and (tolte := fuori_dalla_stanza(c)):  # le ante aperte del portale in sala ci devono entrare
+                print(prefisso + nome, "facce tolte dalla stanza:", tolte)
             o = c.finisci(prefisso + nome)
             conti[o.name] = sum(len(p.vertices) - 2 for p in o.data.polygons)
             if not prefisso:

@@ -201,11 +201,12 @@ def corsi(can, alto, da=0.22, a=0.36):
 
 
 def muro(can, largo, alto, posa, spesso=0.18, pezzo=(0.28, 0.62), corso=(0.22, 0.36), giunta=0.012, sporge=0.018,
-         fondo=None, chiara=1.0, passo=0.16, sporco=0.35, tono=None, tondo=0.03, storto=0.012, muschio=None):
+         fondo=None, chiara=1.0, passo=0.16, sporco=0.35, tono=None, tondo=0.03, storto=0.012, muschio=None, malta_fitta=False):
     """Muro di pietre squadrate a corsi irregolari, davanti a un piano di malta.
 
     Locale: x lungo il muro, y dentro il muro (0 = faccia), z in alto. `fondo(x)`: sotto quella quota il muro non c'è,
     così le pietre si tagliano sopra gli archi. `sporco`: quanto si scurisce il primo mezzo metro.
+    `malta_fitta`: la malta ha un punto ogni palmo, per le stanze dove la luce calcolata sta sui punti.
     `tono(z)`: tinta in più secondo l'altezza. `storto`: quanto le pietre escono di squadra. `muschio(z)`: da 0 a 1.
     """
     fondo = fondo or (lambda x: np.zeros_like(x))
@@ -239,7 +240,7 @@ def muro(can, largo, alto, posa, spesso=0.18, pezzo=(0.28, 0.62), corso=(0.22, 0
             verde = muschio((z0 + z1) / 2) * can.a_caso(0, 1) if muschio else 0
             blocco(can, "pietra", (b - a - giunta, spesso, h), porta, tondo * can.a_caso(0.7, 1.5), passo, 0.005, storto, c,
                    senza=((1, 1),), dentro=0.35, muschio=verde)
-        xs = np.linspace(0, largo, max(2, int(largo / 0.12)) if fondo(np.array([0.0, largo / 2, largo])).any() else 2)
+        xs = np.linspace(0, largo, max(2, int(largo / 0.12)) if malta_fitta or fondo(np.array([0.0, largo / 2, largo])).any() else 2)
         giu = np.minimum(np.maximum(z0, fondo(xs)), z1)
         q = np.stack([np.r_[xs, xs], np.full(len(xs) * 2, 0.035), np.r_[giu, np.full(len(xs), z1)]], 1)
         n = len(xs)
