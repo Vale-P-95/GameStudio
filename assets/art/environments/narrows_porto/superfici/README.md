@@ -19,8 +19,8 @@ si cambiano in un nuovo `.tres`, senza immagini nuove.
 | `corteccia_vite` | tronco e tralci della pergola | 0.5 | corteccia_vite, 1024 | 2.7 |
 | `assi_mare` | veleria: pareti e imposte | 1 | assi_mare, 2048 | 10.7 |
 | `assi_mare_umide` | veleria: piede delle pareti, lato nord | 1 | assi_mare, 2048 | 0 (già contate) |
-| `tela_cerata` | veleria: vela stesa e teli | 1.2 | tela_cerata, 1024 | 2.7 |
-| `tela_cerata_bagnata` | teli sotto la pioggia o sul relitto | 1.2 | tela_cerata, 1024 | 0 (già contate) |
+| `tela_cerata` | veleria: vela stesa e teli | 1.2 | tela_cerata, 2048 | 10.7 |
+| `tela_cerata_bagnata` | teli sotto la pioggia o sul relitto | 1.2 | tela_cerata, 2048 | 0 (già contate) |
 | `granito` | basamenti di veleria e locanda | 1.5 | granito, 2048 | 10.7 |
 | `blocchi_pilone` | ponte di corda: piloni | 1.5 | blocchi_pilone, 2048 | 10.7 |
 | `assi_calpestate` | ponte: assi dove si passa | 1 | assi_calpestate, 2048 | 10.7 |
@@ -30,7 +30,7 @@ si cambiano in un nuovo `.tres`, senza immagini nuove.
 | `fasciame_nudo` | relitto: legno senza vernice, con marea | 1 | assi_mare, 2048 | 0 (già contate) |
 | `legno_marcio` | relitto: interno, chiglia, coste rotte | 0.8 | legno_marcio, 2048 | 10.7 |
 | `ferro_forgiato` | staffe, fasce, catene, chiodi | 0.5 | ferro_forgiato, 1024 | 2.7 |
-| `ferro_arrugginito` | chiodi e ferri del relitto | 0.5 | ferro_forgiato, 1024 | 0 (già contate) |
+| `ferro_arrugginito` | chiodi e ferri del relitto | 0.5 | ferro_rugginoso, 1024 | 2.7 |
 | `larice_marea` | pontile della spiaggia | 1 | assi_mare, 2048 | 0 (già contate) |
 | `quercia_catrame` | cancello dello scivolo | 1.2 | trave_vecchia, 2048 | 0 (già contate) |
 | `scafo_miele` | panca con vista | 1 | assi_calpestate, 2048 | 0 (già contate) |
@@ -42,4 +42,4 @@ si cambiano in un nuovo `.tres`, senza immagini nuove.
 
 Denti di cane (strato sopra pietra e legno, sotto la marea): 2.7 MB. Comuni a tutti (tre trame, licheni e muschio, scaglie): 14.7 MB.
 
-**Totale con tutto in memoria: 127 MB per 29 materiali** (BC7 con mipmap, calcolato). Un materiale del porto di prima ne pesa circa 48.
+**Totale con tutto in memoria: 137 MB per 29 materiali** (BC7 con mipmap, calcolato). Un materiale del porto di prima ne pesa circa 48.

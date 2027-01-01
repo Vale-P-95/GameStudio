@@ -1,4 +1,4 @@
-"""Le superfici nuove del porto: quindici materiali, due immagini ciascuno, più le trame e le maschere comuni.
+"""Le superfici nuove del porto: sedici materiali, due immagini ciascuno, più le trame e le maschere comuni.
 
     python3 superfici.py SCANSIONI RILIEVI MASCHERE USCITA [nome ...]
 
@@ -421,33 +421,56 @@ def ferro_forgiato():
         dy, dx = (y - cy * l + l / 2) % l - l / 2, (x - cx * l + l / 2) % l - l / 2
         martello = np.minimum(martello, (dx * dx + dy * dy) / (42 + 40 * r) ** 2 + su * 0.5)
     martello = G(np.minimum(martello, 1.5), 2)
-    squame = rumore(112, 34, l, 1.9) * 0.7 + rumore(113, 150, l, 1.6) * 0.3
-    ruggine = S(squame + (martello - 0.6) * -0.15, 0.47, 0.66)
+    creste = S(martello, 0.55, 1.15)  # fra un colpo e l'altro resta l'acqua: lì comincia la ruggine
+    chiazze, squame = rumore(112, 3, l, 2.0), rumore(113, 60, l, 1.7)
+    ruggine = S(chiazze * 0.80 + creste * 0.16 + (squame - 0.5) * 0.22, 0.50, 0.95) * 0.85
     g = lum(a[..., :3])
     g = g / G(g, 40) - 1
-    grana = rumore(114, 240, l, 1.5) - 0.5
-    nudo = tavolozza(0.5 + grana * 0.5 + g * 0.5, (0, (0.085, 0.08, 0.078)), (0.5, (0.185, 0.175, 0.17)), (1, (0.34, 0.325, 0.31)))
-    rosso = tavolozza(0.5 + g * 1.2 + grana * 0.5 + (rumore(115, 12, l) - 0.5) * 0.5, (0, (0.12, 0.065, 0.042)), (0.5, (0.29, 0.165, 0.10)), (1, (0.47, 0.30, 0.18)))
+    grana, striscio = rumore(114, 240, l, 1.5) - 0.5, rumore(116, 150, l, 1.6, (1, 9)) - 0.5
+    nudo = tavolozza(0.55 - creste * 0.28 + grana * 0.10 + striscio * 0.22 + (rumore(117, 7, l) - 0.5) * 0.5, (0, (0.15, 0.148, 0.15)), (0.5, (0.275, 0.272, 0.275)), (1, (0.44, 0.435, 0.43)))
+    rosso = tavolozza(0.5 + g * 0.7 + grana * 0.2 + (rumore(115, 12, l) - 0.5) * 0.7, (0, (0.125, 0.085, 0.065)), (0.5, (0.225, 0.145, 0.100)), (1, (0.335, 0.215, 0.140)))
     c = nudo * (1 - ruggine[..., None]) + rosso * ruggine[..., None]
-    px, py = pendenza(martello * 13 + G(ruggine, 1) * 3 + ruggine * grana * 5)
-    salva("ferro_forgiato", c, 1 - ruggine, a[..., 3] * 0.8 * ruggine + px, a[..., 4] * 0.8 * ruggine + py, 0.48 + 0.42 * ruggine + grana * 0.12, cavo(martello * 6, 5, 14), l)
+    px, py = pendenza(G(martello, 3.5) * 9 + G(ruggine, 2) * 1.6 + ruggine * G(squame, 1) * 2)
+    px, py = px + a[..., 3] * 0.35 * ruggine, py + a[..., 4] * 0.35 * ruggine
+    salva("ferro_forgiato", c, 1 - ruggine, px, py, 0.46 + 0.14 * creste + 0.36 * ruggine + striscio * 0.10, cavo(martello * 6, 5, 14), l)
+
+
+def ferro_rugginoso():
+    """Ferro lasciato al mare: croste che si alzano a strati, bruno scuro dove sono cadute, arancio dove la ruggine è fresca. 0,5 m, 1024."""
+    l = 1024
+    larghe, medie, fini = rumore(141, 4, l, 3.0), rumore(142, 12, l, 2.8), rumore(143, 90, l, 1.6)
+    spesso = larghe * 0.62 + medie * 0.34 + fini * 0.04
+    strati = sum(S(spesso, t, t + 0.018) for t in (0.36, 0.46, 0.55, 0.64)) / 4  # ogni crosta finisce con un gradino netto
+    orlo = np.clip(strati - G(strati, 5), 0, 1) * 4
+    bolle = S(rumore(144, 42, l, 2.2), 0.78, 0.95)
+    fresca, colata = rumore(145, 5, l, 2.8), rumore(146, 30, l, 1.7, (9, 1))
+    t = 0.18 + strati * 0.34 + (fresca - 0.5) * 0.55 + (colata - 0.5) * 0.25 + (fini - 0.5) * 0.10 + orlo * 0.10
+    c = tavolozza(t, (0, (0.125, 0.100, 0.088)), (0.35, (0.215, 0.145, 0.108)), (0.65, (0.305, 0.190, 0.125)), (1, (0.410, 0.265, 0.160)))
+    px, py = pendenza(strati * 9 + bolle * 2.2 + G(medie, 2) * 7 + fini * 2.2)
+    salva("ferro_rugginoso", c, 0.2 + strati * 0.6, px, py, 0.93 - 0.10 * (1 - strati), cavo(strati * 7, 3, 9), l)
 
 
 def tela_cerata():
-    """Tela di vela cerata ocra: grinze, cera che si accumula nelle pieghe, pioggia vecchia. 1,2 m, 1024. La trama è grana_tela."""
-    l = 1024
-    def grinza(seme, scala, largo):
-        n = rumore(seme, scala, l, 3.2)
-        return np.exp(-(((n - 0.5) / largo) ** 2)) * S(rumore(seme + 40, 4, l, 2.4), 0.35, 0.85)
-
-    pieghe = grinza(121, 2.2, 0.05) * 0.6 + grinza(123, 4, 0.07) * 0.20 + grinza(125, 9, 0.10) * 0.06
-    onda = rumore(126, 3, l, 2.8)
-    cera, scolo = rumore(127, 6, l), rumore(128, 26, l, 1.8, (7, 1))
-    c = tavolozza(0.5 + (cera - 0.5) * 0.30 + (scolo - 0.5) * 0.20 + pieghe * 0.22, (0, (0.335, 0.245, 0.135)), (0.5, (0.53, 0.41, 0.235)), (1, (0.70, 0.58, 0.385)))
-    macchia = S(rumore(129, 6, l), 0.82, 0.97)
-    c *= (1 - 0.25 * macchia)[..., None]
-    px, py = pendenza(G(pieghe, 3) * 16 + onda * 40)
-    salva("tela_cerata", c, 0.35 + pieghe * 0.5, px, py, 0.62 + 0.22 * S(cera, 0.3, 0.8) - 0.10 * macchia, cavo(pieghe * 5, 4, 14), l)
+    """Tela di vela cerata ocra: ferzi da 60 cm cuciti a due file di punti, fili grossi, cera opaca. 1,2 m. La trama è grana_tela."""
+    l = 2048
+    y, x = np.mgrid[0:l, 0:l].astype(np.float32) * 1200 / l  # millimetri
+    # il filo di canapa non è mai uguale: righe fini nei due versi, che da lontano dicono tessuto
+    fili = (rumore(121, 260, l, 1.2, (60, 1)) + rumore(122, 260, l, 1.2, (1, 60)) - 1) * 0.5
+    grossi = S(rumore(123, 300, l, 1.3, (70, 1)), 0.80, 0.95) + S(rumore(124, 300, l, 1.3, (1, 70)), 0.80, 0.95)
+    d = (x + 300) % 600 - 300  # distanza dalla cucitura più vicina
+    sormonto = S(d, -19, -17) * (1 - S(d, 17, 19))  # i due teli si sovrappongono per 3,6 cm
+    punti = np.zeros((l, l), np.float32)
+    for lato in (-13, 13):
+        t = (y + lato * 0.2) % (1200 / 133) - 4.5
+        punti = np.maximum(punti, (1 - S(abs(d - lato - t * 0.25), 0.7, 1.5)) * (1 - S(abs(t), 2.6, 3.5)))
+    tira = np.exp(-((abs(d) - 22) / 9) ** 2) * rumore(125, 40, l, 1.6, (1, 3))  # la cucitura arriccia la tela
+    onda, cera = rumore(126, 4, l, 2.8), rumore(127, 7, l)
+    piega = np.exp(-(((rumore(128, 3, l, 3.0) - 0.5) / 0.03) ** 2)) * S(rumore(129, 5, l), 0.45, 0.8)  # righe di piegatura, cera rotta
+    c = tavolozza(0.5 + (cera - 0.5) * 0.35 + fili * 0.55 + grossi * 0.08 + piega * 0.16 + sormonto * 0.05, (0, (0.285, 0.225, 0.145)), (0.5, (0.455, 0.370, 0.240)), (1, (0.625, 0.535, 0.385)))
+    c *= (1 - 0.22 * np.exp(-((abs(d) - 20) / 3) ** 2) - 0.12 * tira)[..., None]
+    c = mix(c, (0.60, 0.54, 0.43), punti * 0.8)
+    px, py = pendenza(onda * 26 + G(piega, 2) * 2.2 + sormonto * 2.2 + tira * 5 + G(punti, 1) * 2.4 + fili * 1.6 + grossi * 0.9)
+    salva("tela_cerata", c, 0.45 + fili * 0.4 + sormonto * 0.1, px, py, 0.84 + 0.10 * (cera - 0.5) - 0.06 * piega, cavo(sormonto * 2 + tira * 4, 4, 14))
 
 
 def canapa_grossa():
@@ -522,7 +545,7 @@ def comuni():
 
 
 TUTTI = [assi_mare, assi_calpestate, trave_vecchia, legno_marcio, corteccia_vite, muro_rosa, granito, blocchi_pilone, ardesia_vecchia,
-         ferro_forgiato, tela_cerata, canapa_grossa, denti_di_cane, fango, roccia_viva, comuni]
+         ferro_forgiato, ferro_rugginoso, tela_cerata, canapa_grossa, denti_di_cane, fango, roccia_viva, comuni]
 
 if __name__ == "__main__":
     DA, RIL, MAS, A = sys.argv[1:5]
