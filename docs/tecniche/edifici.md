@@ -238,7 +238,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Pontile, cancello dello scivolo e panca: incastri veri e due ante disuguali
 - **Che cosa fa:** sostituisce tre pezzi grigi con costruzioni in cui si vede che cosa regge che cosa, e fa aprire davvero il cancello.
-- **Stato:** nel porto di prova dal 1/1/2027, nodi `Pontile`, `Cancello` e `Panca`; da approvare sulle immagini.
+- **Stato:** nel porto di prova dal 1/1/2027, nodi `Pontile`, `Cancello` e `Panca`; approvati da Valerio l'1/1/2027.
 - **Dove sta:** [pontile_cancello_panca.py](../../tools/blender/narrows_porto/zone/pontile_cancello_panca.py), [zone_gate.gd](../../src/levels/narrows_porto/zone/zone_gate.gd), voce `ante_aperte` in [zone.py](../../tools/blender/narrows_porto/zone/zone.py); prova `test_gate_of_the_slide_opens_its_two_leaves_out_of_the_way`.
 - **Come funziona:** traverse incassate nei pali e chiuse da un perno, travi lunghe sopra, assi che finiscono sul filo dei pali. Il cancello ha un'anta da 1,6 m che gira verso il piazzale e una da 3,4 m che gira verso la cava, perché due ante uguali urterebbero lo scivolo. I gangheri stanno nella fessura fra montante e anta, così l'anta ruota senza entrare nel legno. Chiuso e aperto sono la stessa costruzione, girata attorno al perno; aperto, la sbarra torna nei due ganci dell'anta larga. Le ante aperte fermano Wren con due scatole scritte nella pianta.
 - **Costo:** da vicino pontile 70 mila triangoli in 3 pezzi, cancello 41 mila in 2, panca 5 mila; da lontano 2.700 in tutto. Nessuna texture nuova: usa quelle delle superfici del porto. Millisecondi e memoria sul PC non misurati.

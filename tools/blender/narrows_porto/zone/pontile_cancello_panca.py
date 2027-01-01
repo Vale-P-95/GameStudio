@@ -119,7 +119,7 @@ def assi(c):
         y0, y1 = ((Y0 + MEZZO + 0.012, Y1 - MEZZO - 0.012) if al_palo else (Y0 - c.a_caso(0, 0.04), Y1 + c.a_caso(0, 0.04)))
         giu, storta, fuga = c.a_caso(0, 0.006), c.a_caso(-0.006, 0.006), c.a_caso(0.008, 0.015)
         nuova = i in nuove
-        tono = np.array([0.72, 0.60, 0.47]) * c.a_caso(0.92, 1.05) if nuova else LARICE * c.a_caso(0.70, 1.10) * (1, c.a_caso(0.96, 1.0), c.a_caso(0.90, 1.0))
+        tono = np.array([0.60, 0.67, 0.80]) * c.a_caso(0.92, 1.05) if nuova else LARICE * c.a_caso(0.70, 1.10) * (1, c.a_caso(0.96, 1.0), c.a_caso(0.90, 1.0))
 
         def posa(p, a=a, y0=y0, lungo=y1 - y0, giu=giu, storta=storta, larga=b - a):
             v = p[:, 1] / lungo - 0.5
