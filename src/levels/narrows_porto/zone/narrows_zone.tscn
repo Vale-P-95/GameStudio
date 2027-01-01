@@ -48,6 +48,7 @@
 [ext_resource type="PackedScene" path="res://src/levels/narrows_porto/zone/locanda_fuori.tscn" id="49_inn"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/riempimenti.glb" id="46_fills"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/raccordi.glb" id="46_joins"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/forca.glb" id="48_fork"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/pontile.glb" id="46_jetty"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/cancello.glb" id="47_gate"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/panca.glb" id="48_bench"]
@@ -376,6 +377,13 @@ far_from = Dictionary[String, float]({
 "Vasca": 21.0
 })
 far_shadows = true
+
+[node name="Forca" type="Node3D" parent="."]
+script = ExtResource("4_corner")
+model = ExtResource("48_fork")
+far_from = Dictionary[String, float]({
+"Forca": 15.0
+})
 
 [node name="OrtiTerra" type="Node3D" parent="."]
 script = ExtResource("13_shore")

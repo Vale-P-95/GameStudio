@@ -13,6 +13,7 @@ import numpy as np
 from mathutils import Vector
 
 import foglie_orto
+import mucchio_alghe
 import pianta_viva
 from pianta_viva import SU, Pianta, curva, esporta
 
@@ -167,38 +168,10 @@ def fave(nome, seme):
     P.finisci()
 
 
-def mucchio(nome, seme):
-    """Le alghe portate su dalla spiaggia: nastri di laminaria e ciuffi di fuco a strati, i vecchi secchi e i nuovi lucidi."""
-    r, P = np.random.default_rng(seme), Pianta(nome, "foglie_orto")
-    for i in range(330):
-        a, d = r.uniform(0, 6.28), r.random() ** 0.6
-        p = Vector((math.cos(a) * d * 0.72, math.sin(a) * d * 0.57, 0.50 * (1 - d ** 2.2) + 0.02))
-        n = Vector((math.cos(a) * d * 1.0, math.sin(a) * d * 1.0, 0.9)).normalized()
-        g = r.uniform(0, 6.28)
-        d0 = (Vector((math.cos(g), math.sin(g), 0)) - n * Vector((math.cos(g), math.sin(g), 0)).dot(n)).normalized()
-        nastro, s = r.random() < 0.55, int(r.integers(1 << 30))
-        lungo, wide = (r.uniform(0.30, 0.55), r.uniform(0.045, 0.085)) if nastro else (r.uniform(0.18, 0.30),) * 2
-        for k in range(3):
-            if (k == 1 and i % 2) or (k == 2 and i % 5):
-                continue
-            q, dir_, caso, assi = p.copy(), d0.copy(), np.random.default_rng(s), []
-            passi = (6, 3, 2)[k]
-            for j in range(passi + 1):  # segue la cupola, a onde, e all'orlo si adagia per terra
-                R = math.hypot(q.x / 0.72, q.y / 0.57)
-                q.z = max(0.50 * (1 - min(R, 1) ** 2.2), 0) + 0.022 + 0.030 * abs(math.sin(j * 1.7 + i))
-                nn = Vector((q.x * 1.3, q.y * 1.6, 0.8)).normalized()
-                assi.append((q.copy(), nn, dir_.cross(nn).normalized()))
-                dir_ = (dir_ + Vector((caso.normal(0, 0.35), caso.normal(0, 0.35), 0))).normalized()
-                q = q + dir_ * lungo / passi
-            P.foglia(k, assi, wide * (1, 1.6, 3.2)[k], "laminaria" if nastro else "fuco", r.uniform(0.7, 1.5), r.uniform(0.3, 0.8) if r.random() < 0.35 else 0.0,
-                     (0, 0), (0.55 + 0.3 * (1 - d), 1.0), 2 if k == 0 and nastro else 1, 0.12 if nastro else 0)
-    P.finisci()
-
-
 if __name__ == "__main__":
     bpy.ops.wm.read_factory_settings(use_empty=True)
     for nome, fai in (("cavoli", cavoli), ("marino", cavolo_marino), ("porri", porri), ("cipolle", cipolle), ("fave", fave)):
         for i, lettera in enumerate("abc"):
             fai(f"{nome}_{lettera}", 60 + i * 7)
-    mucchio("mucchio_a", 5)
+    mucchio_alghe.mucchio("mucchio_a", 5)
     esporta(sys.argv[1])

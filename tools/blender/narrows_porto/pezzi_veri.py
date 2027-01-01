@@ -465,7 +465,7 @@ def filo(can, punti, raggio, materiale="corda", colore=(0.62, 0.50, 0.33), k=5):
     q = (p[:, None] + raggio * (np.cos(b)[None, :, None] * u[:, None] + np.sin(b)[None, :, None] * v[:, None])).reshape(-1, 3)
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
     f, uv = [], []
-    giro = 2 * math.pi * raggio
+    giro = 2 * math.pi * float(np.max(raggio))  # `raggio` puo' cambiare lungo il cavo: (punti, 1, 1)
     for i in range(len(p) - 1):
         for j in range(k):
             f.append([i * k + j, i * k + (j + 1) % k, (i + 1) * k + (j + 1) % k, (i + 1) * k + j])  # la faccia guarda fuori

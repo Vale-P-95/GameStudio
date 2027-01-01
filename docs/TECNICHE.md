@@ -326,7 +326,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Luce e ombre](#luce-e-ombre) | 40 | 8 | 20 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 7 | 4 | 1 |
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 35 | 9 | 12 |
-| [Piante](#piante) | 19 | 8 | 4 |
+| [Piante](#piante) | 20 | 8 | 5 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 33 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
@@ -519,6 +519,7 @@ Schede complete: [tecniche/piante.md](tecniche/piante.md)
 | <a id="radure-morbide-nella-semina"></a>[Radure morbide nella semina](tecniche/piante.md#radure-morbide-nella-semina) | in gioco | Apre una radura attorno a un luogo senza cancellare gli alberi vicini. |
 | <a id="piante-del-porto-muri-rupe-e-pini"></a>[Piante del porto: muri, rupe e pini](tecniche/piante.md#piante-del-porto-muri-rupe-e-pini) | nel porto di prova | Fa crescere dalle fughe del muro armeria, finocchio marino, felce e muschio, e in cima alle rupi festuca, ginestrone, erica e pini quasi dritti. |
 | <a id="piante-sempre-a-terra-nel-porto"></a>[Piante sempre a terra nel porto](tecniche/piante.md#piante-sempre-a-terra-nel-porto) | in gioco | Trova nel gioco ogni pianta staccata da terra o a sbalzo e la riporta sul terreno, spostandola il meno possibile. |
+| <a id="mucchio-dalghe-degli-orti"></a>[Mucchio d'alghe degli orti](tecniche/piante.md#mucchio-dalghe-degli-orti) | nel porto di prova | Un cumulo di alghe di spiaggia che si riconosce come concime: nastri di laminaria, ciuffi di fuco, lattuga di mare, una forca piantata dentro. |
 | <a id="alberi-pieni-del-porto-chiome-a-palchi-senza-trasparenza"></a>[Alberi pieni del porto: chiome a palchi senza trasparenza](tecniche/piante.md#alberi-pieni-del-porto-chiome-a-palchi-senza-trasparenza) | in gioco | Dà al porto alberi dalla chioma piena (corbezzolo, leccio, Hawserwood) che sfarfallano meno dei pini. |
 | <a id="aggiungere-un-luogo-senza-spostare-il-bosco"></a>[Aggiungere un luogo senza spostare il bosco](tecniche/piante.md#aggiungere-un-luogo-senza-spostare-il-bosco) | in gioco | Aggiunge un sentiero o un oggetto senza rimescolare il bosco già approvato. |
 | <a id="erba-meno-lavoro-per-ciò-che-non-si-vede"></a>[Erba: meno lavoro per ciò che non si vede](tecniche/piante.md#erba-meno-lavoro-per-ciò-che-non-si-vede) | in gioco | Non disegna i ciuffi d'erba che nessuno può vedere. |
