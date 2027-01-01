@@ -25,10 +25,11 @@ import pianta as P  # noqa: E402
 import protezioni as pr  # noqa: E402
 from corderia import ARGENTO, CENERE, ORO, trave  # noqa: E402
 from gru_ruota import FERRO, borchia  # noqa: E402
-from ponte import corda  # noqa: E402
+from ponte import corda, vesti  # noqa: E402
 
 # i materiali si cambiano qui: il resto dello script non li nomina
-MURO, ASSI, TRAVI, TETTO, TELA = "scisto", "quercia_argento", "quercia_argento", "ardesia", "tela"
+MURO, ASSI, OMBRA, TRAVI, TETTO, VELO, TELA = "granito", "assi_mare", "assi_mare_umide", "trave_al_sole", "ardesia_licheni", "tela_cerata", "tela"
+TINTE = {MURO: 1.0, ASSI: 1.5, OMBRA: 1.6, TRAVI: 1.9, VELO: 1.0, "ardesia_lontana": 1.3}  # come in ponte.py
 X0, X1, Y0, Y1, Q, _, _, _ = P.EDIFICI["Veleria"]
 LARGA, FONDA, MEZZO = X1 - X0, Y1 - Y0, (Y0 + Y1) / 2
 GRONDA, COLMO = np.array([Y0 - 0.45, Q + 3.43]), np.array([MEZZO, Q + 5.64])
@@ -42,7 +43,8 @@ PORTA = (38.4 - Y0, 39.6 - Y0, 2.2)
 GRIGIO = ARGENTO * (0.80, 0.80, 0.82)
 BUIO = np.array([0.055, 0.050, 0.045])
 
-VELA_TINTA = pr.TELA * (0.86, 0.55, 0.30)  # la corteccia di quercia e l'ocra: l'arancio bruno della tavola
+VELA_TINTA = np.array([0.92, 0.90, 0.88])  # l'ocra sta nella tela cerata: qui solo luce e ombra
+STINTA = np.array([1.0, 1.0, 1.0])
 
 
 def giri(c, dove, asse, raggio, grosso, quanti, colore=ORO):
@@ -262,7 +264,7 @@ def dentro(c):
         asse_lunga(c, posa, (u - 0.1, fondo - 0.10, 0.6), (u - 0.1, fondo - 0.10, 3.3), 0.16, 0.16, GRIGIO * 0.6, spacchi=0)
     ocra, grezza = VELA_TINTA * scuro, pr.TELA * scuro
 
-    def rotolo(a, b, v, h, r, tinta):
+    def rotolo(a, b, v, h, r, tinta, telo=TELA):
         """Una vela arrotolata sul banco: le spire si vedono in testa, tre legacci la stringono."""
         n = 4 if orti.LONTANO else 20
         u = np.linspace(a, b, n)
@@ -273,16 +275,16 @@ def dentro(c):
         R = r * stretto * (1 + 0.035 * np.sin(T * 3 + U * 4) + 0.02 * np.sin(T * 7 + U * 9))
         p = np.stack([U, v + np.cos(T) * R, h + np.sin(T) * R * 0.94], -1)
         uv = np.stack([T * r, U], -1)
-        co.griglia(c, TELA, posa(p.reshape(-1, 3)).reshape(p.shape)[:, ::-1], uv[:, ::-1], np.asarray(tinta))
+        co.griglia(c, telo, posa(p.reshape(-1, 3)).reshape(p.shape)[:, ::-1], uv[:, ::-1], np.asarray(tinta))
         for uu, s in ((a, -1), (b, 1)):
             t = np.linspace(0, 2 * math.pi * 3.5, 10 if orti.LONTANO else 60)
             g = r * (0.14 + 0.80 * t / t[-1])
             i = np.arange(len(t))
             disco = np.r_[[(uu, v, h)], np.stack([0 * t + uu, v + np.cos(t[:] / 3.5) * r * 0.93, h + np.sin(t / 3.5) * r * 0.88], 1)]
             f = np.array([(0, j, j + 1) if s > 0 else (0, j + 1, j) for j in i[1:]])
-            c.aggiungi(TELA, posa(disco), f, disco[f][:, :, 1:], np.asarray(tinta) * 0.62, False)
+            c.aggiungi(telo, posa(disco), f, disco[f][:, :, 1:], np.asarray(tinta) * 0.62, False)
             if not orti.LONTANO:
-                pv.filo(c, posa(np.stack([0 * t + uu + s * 0.004, v + np.cos(t) * g, h + np.sin(t) * g * 0.94], 1)), 0.008, TELA, np.asarray(tinta) * 1.05, 4)
+                pv.filo(c, posa(np.stack([0 * t + uu + s * 0.004, v + np.cos(t) * g, h + np.sin(t) * g * 0.94], 1)), 0.008, telo, np.asarray(tinta) * 1.05, 4)
         for q in (1 / 6, 0.5, 5 / 6):
             giri(c, punti(posa, (a + (b - a) * q, v, h))[0], (1, 0, 0), r * 0.91, 0.010, 2, CENERE * 0.8)
 
@@ -298,13 +300,13 @@ def dentro(c):
     pv.botte(c, messo(u[0] + 0.45, 0.62, z), 0.27, 0.72)
     matassa(u[0] + 1.10, 0.52, z, 0.20, 5)
     matassa(u[0] + 1.68, 0.60, z, 0.23, 3)
-    rotolo(u[1] + 0.10, u[1] + 2.15, 0.62, z + 0.24, 0.25, ocra)
+    rotolo(u[1] + 0.10, u[1] + 2.15, 0.62, z + 0.24, 0.25, ocra, VELO)
     rotolo(u[1] + 0.22, u[1] + 2.05, 1.14, z + 0.21, 0.21, grezza * 0.8)
     for du, dv, r in ((0.42, 0.50, 0.24), (1.72, 0.56, 0.27)):
         pv.cesta_lontana(c, messo(u[2] + du, dv, z), r, 0.36, colore=np.array([0.55, 0.46, 0.34]) * 0.8)
     matassa(u[2] + 1.08, 0.55, z, 0.19, 4)
     rotolo(u[4] + 0.20, u[4] + 2.0, 0.58, z + 0.22, 0.22, grezza)
-    rotolo(u[4] + 0.30, u[4] + 1.9, 1.05, z + 0.20, 0.20, ocra * 0.8)
+    rotolo(u[4] + 0.30, u[4] + 1.9, 1.05, z + 0.20, 0.20, ocra * 0.8, VELO)
 
 
 # ---------------------------------------------------------------- le altre tre pareti
@@ -500,7 +502,7 @@ def vela(c, y):
         k = 1 - 0.14 * (ferzo > 0.47) + 0.10 * pv.onda(p, 5, 0.9) + 0.06 * pv.onda(p, 6, 0.22)
         k = k - 0.30 * np.exp(-(1 - v) / 0.07) - 0.10 * np.exp(-v / 0.05)
         stinta = np.clip(pv.onda(p * (1, 1, 0.35), 9, 1.1) * 0.5 + 0.25, 0, 1)[:, None] * 0.45
-        return (VELA_TINTA * (1 - stinta) + pr.TELA * (0.90, 0.70, 0.46) * stinta) * k[:, None]
+        return (VELA_TINTA * (1 - stinta) + STINTA * stinta) * k[:, None]
 
     def pezza(u0, u1, v0, v1, n, m, stacca, colore=None):
         U, V = np.meshgrid(np.linspace(u0, u1, n + 1), np.linspace(v0, v1, m + 1), indexing="ij")
@@ -512,7 +514,7 @@ def vela(c, y):
         col = tinta(U, V, p) if colore is None else np.asarray(colore) * (1 + 0.1 * pv.onda(p, 8, 0.3))[:, None]
         for verso in (1, -1):
             q = p - (0, verso * (0.002 + stacca), 0)
-            c.aggiungi(TELA, q, f if verso > 0 else f[:, ::-1], uv if verso > 0 else uv[:, ::-1], col * (1 if verso > 0 else 0.9))
+            c.aggiungi(VELO if colore is None else TELA, q, f if verso > 0 else f[:, ::-1], uv if verso > 0 else uv[:, ::-1], col * (1 if verso > 0 else 0.9))
 
     pezza(0, 1, 0, 1, nu, nv, 0)
     for u0, u1, v0, v1, k in ((0.56, 0.68, 0.52, 0.68, 0.80), (0.24, 0.32, 0.24, 0.33, 0.95), (0.84, 0.93, 0.74, 0.84, 0.70)):
@@ -550,5 +552,7 @@ def vela(c, y):
 
 if __name__ == "__main__":
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    co.costruisci({"VeleriaFronte": fronte, "VeleriaDentro": dentro, "VeleriaRetro": retro, "VeleriaTestate": testate, "VeleriaTetto": tetto, "VeleriaVela": pennone_e_vela}, 2500)
+    lavori = {"VeleriaFronte": fronte, "VeleriaDentro": dentro, "VeleriaRetro": retro, "VeleriaTestate": testate, "VeleriaTetto": tetto, "VeleriaVela": pennone_e_vela}
+    vecchi = {"quercia_argento": TRAVI, "ardesia": TETTO}
+    co.costruisci({nome: vesti(fai, TINTE, vecchi | ({ASSI: OMBRA} if nome == "VeleriaRetro" else {})) for nome, fai in lavori.items()}, 2500)
     bpy.ops.export_scene.gltf(filepath=sys.argv[1], **orti.FILE)

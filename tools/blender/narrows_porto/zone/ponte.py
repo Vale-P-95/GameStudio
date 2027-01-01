@@ -23,10 +23,12 @@ import pezzi_veri as pv  # noqa: E402
 import pianta as P  # noqa: E402
 from corderia import ARGENTO, CENERE, ORO, giri, trave  # noqa: E402
 from gru_ruota import FERRO, borchia  # noqa: E402
-from pezzi_interni import ritorta  # noqa: E402
+from pezzi_interni import CORDA, ritorta  # noqa: E402
 
 # i materiali si cambiano qui: il resto dello script non li nomina
-PIETRA, LASTRE, ASSI, TRAVI = "pietra_licheni", "arenaria", "quercia_argento", "quercia_argento"
+PIETRA, LASTRE, ASSI, TRAVI, GOMENA = "blocchi_pilone", "arenaria", "assi_calpestate", "trave_al_sole", "canapa_grossa"
+# quanto la tinta dei pezzi pesa su ogni materiale: quelli nuovi hanno gia' il loro colore, le tinte erano scelte per i vecchi
+TINTE = {PIETRA: 1.15, ASSI: 1.5, TRAVI: 1.9, GOMENA: 1.35}
 X0, X1, Y0, Y1, Q = P.PONTE
 MEZZO = (Y0 + Y1) / 2
 TERRA = -11.94  # il prato del promontorio finisce qui: prima le assi sarebbero sotto terra
@@ -58,11 +60,28 @@ PORTANTI = (Y0 + 0.09, MEZZO - 0.33, MEZZO + 0.33, Y1 - 0.09)
 
 
 def corda(c, punti, raggio, colore=ORO, k=5):
-    """Tre trefoli veri; da lontano un filo solo."""
+    """Tre trefoli veri; da lontano un filo solo. Le funi grosse hanno la trama della gomena, che corre lungo U."""
+    prima = len(c.parti["corda"])
     if orti.LONTANO:
         pv.filo(c, np.asarray(punti, float), raggio, colore=np.asarray(colore) * 0.92, k=4)
     else:
         ritorta(c, punti, raggio, colore, raggio * 1.55, 3, k)
+    if raggio > 0.02:
+        for p, f, uv, tinta, liscio in c.parti["corda"][prima:]:
+            c.parti[GOMENA].append((p, f, uv[:, :, ::-1] * pv.LATI["corda"] / pv.LATI[GOMENA], tinta / CORDA, liscio))
+        del c.parti["corda"][prima:]
+
+
+def vesti(fai, tinte, cambia):
+    """Il pezzo finito, con i materiali nuovi anche sulle parti fatte dagli attrezzi comuni. `cambia`: da quale materiale a quale."""
+    def lavoro(c):
+        fai(c)
+        for da, a in cambia.items():
+            c.parti[a] += [(p, f, uv * pv.LATI[da] / pv.LATI[a], t, liscio) for p, f, uv, t, liscio in c.parti[da]]
+            c.parti[da] = []
+        for m, quanto in tinte.items():
+            c.parti[m] = [(p, f, uv, np.minimum(t * quanto, 1), liscio) for p, f, uv, t, liscio in c.parti[m]]
+    return lavoro
 
 
 # ---------------------------------------------------------------- il tavolato
@@ -329,5 +348,6 @@ def lastre(c, x0, x1):
 
 if __name__ == "__main__":
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    co.costruisci({"PonteTavolato": tavolato, "PonteFuni": funi, "PiloniPonente": lambda c: piloni(c, "Ponente"), "PiloniLevante": lambda c: piloni(c, "Levante"), "PonteTeste": teste}, 2300)
+    lavori = {"PonteTavolato": tavolato, "PonteFuni": funi, "PiloniPonente": lambda c: piloni(c, "Ponente"), "PiloniLevante": lambda c: piloni(c, "Levante"), "PonteTeste": teste}
+    co.costruisci({nome: vesti(fai, TINTE, {"quercia_argento": TRAVI}) for nome, fai in lavori.items()}, 2300)
     bpy.ops.export_scene.gltf(filepath=sys.argv[1], **orti.FILE)
