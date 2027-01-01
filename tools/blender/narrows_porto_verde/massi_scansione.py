@@ -13,6 +13,7 @@ from scipy.ndimage import gaussian_filter
 
 DA, A = Path(sys.argv[1]), Path(sys.argv[2])
 PIETRE = {"masso_a": ("namaqualand_boulder_04", 2048), "masso_b": ("namaqualand_boulder_05", 2048), "masso_c": ("namaqualand_boulder_06", 2048),
+          "masso_d": ("namaqualand_boulder_03", 2048), "masso_e": ("namaqualand_boulder_02", 2048), "masso_f": ("boulder_01", 2048),
           "affiora": ("coast_rocks_05", 2048)}
 
 
@@ -37,6 +38,7 @@ for m, (nome, lato) in PIETRE.items():
     arm = apri(nome, "_arm_", lato) if any("_arm_" in f.name for f in (DA / nome / "textures").iterdir()) else None
     ruvido = arm[..., 1] if arm is not None else apri(nome, "_rough_", lato)[..., 0]
     ao = arm[..., 0] if arm is not None else np.ones_like(ruvido)
+    ao = np.maximum(ao, 0.65)  # sotto la pietra la scansione e' nera: girata, pareva un buco
     ao = np.minimum(ao, np.clip(0.55 + 0.45 * l / (gaussian_filter(l, 12) + 1e-3), 0, 1))
     for che, dati, q in (("colore", fuori, 92), ("normali", np.dstack([n[..., :2], ao]), 95)):
         Image.fromarray((np.clip(dati, 0, 1) * 255 + 0.5).astype(np.uint8)).save(A / f"{m}_{che}.webp", quality=q, method=4)

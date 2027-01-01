@@ -261,13 +261,25 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Errori da non rifare:** E-290.
 
 ### Massi in fondo alla spiaggia: rocce della riva adattate all'impronta del grigio
-- **Che cosa fa:** I 16 massi grigi che chiudono la spiaggia sono 43 rocce finite, con gli stessi ingombri e gli stessi passaggi.
-- **Stato:** nel porto di prova dal 30/12, solo nella scena con le zone nuove (nodo `HarbourShore/BeachEnd`), da far vedere a Valerio.
-- **Dove sta:** [massi_spiaggia.py](../../tools/blender/narrows_porto/zone/massi_spiaggia.py) scrive [massi_spiaggia.tres](../../src/levels/narrows_porto/zone/massi_spiaggia.tres); prove `test_finished_rocks_close_the_beach` e `test_every_new_route_there`.
-- **Come funziona:** per ogni masso cerca posa e misura di una, due o tre rocce della libreria che riempiono il volume grigio sporgendo il meno possibile (vuoti 7-15%, sporgenze 3-7%). La collisione è quella delle rocce finite.
-- **Costo:** nessun modello né texture nuovi: le rocce sono quelle già caricate per la riva.
-- **Fonte:** nostra.
-- **Errori da non rifare:** nessuno finora.
+- **Che cosa fa:** i 16 massi grigi che chiudono la spiaggia sono 57 rocce finite di sei forme, con 80 sassi caduti ai piedi; due grandi uguali non stanno mai vicine con la stessa faccia in su.
+- **Stato:** nel porto di prova dal 30/12; rifatti il 1/1/2027 dopo gli screen di Valerio (fila di massi uguali, massi cavi); approvati da Valerio lo stesso giorno.
+- **Dove sta:** [massi_spiaggia.py](../../tools/blender/narrows_porto/zone/massi_spiaggia.py) scrive `massi_spiaggia.tres` e `schegge_spiaggia.tres` in `src/levels/narrows_porto/zone/` (nodi `HarbourShore/BeachEnd` e `BeachChips`); [massi_interi.py](../../tools/blender/narrows_porto_verde/massi_interi.py) costruisce le rocce; prova `test_beach_boulders.gd`.
+- **Come funziona:** ogni gruppo ha una roccia grande scelta a mano (forma e faccia in su), poi rocce di forma diversa che riempiono il volume grigio sporgendo il meno possibile (sporgenze 0-8%, vuoti 9-30%: la fila ora non è più pari). Si usano solo le facce con il piede largo. La collisione è quella delle rocce finite.
+- **Costo:** tre forme nuove da scansioni CC0, livelli da 9000, 2600 e 700 triangoli; fogli da 2K, circa 32 MB stimati in BC7. Nelle viste della spiaggia da 50 a 160 mila triangoli in più. Millisecondi sul PC non misurati.
+- **Fonte:** nostra, su scansioni di Poly Haven.
+- **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/massi-stoviglie-cirri-2027-01-01.jpg)
+- **Errori da non rifare:** E-321, E-322.
+
+### Stoviglie diverse sulle mensole
+- **Che cosa fa:** sulle mensole della casa dei pescatori e della locanda ci sono scodelle impilate, piatti ritti, boccali, caraffe, fiaschi e vasi chiusi, al posto di 38 brocche quasi uguali.
+- **Stato:** nel porto di prova dal 1/1/2027, approvate da Valerio.
+- **Dove sta:** [stoviglie.py](../../tools/blender/narrows_porto/stoviglie.py), da lanciare sui modelli che hanno ancora le brocche vecchie.
+- **Come funziona:** toglie le brocche dal modello finito e dalla sagoma delle ombre e mette i pezzi nuovi. La luce della stanza è già cotta: per ogni punto si fa la media di quella intorno che guarda dalla stessa parte e si usa il texel che le somiglia di più.
+- **Costo:** casa da 213 a 224 mila triangoli, locanda da 108 a 153 mila; nessuna texture nuova. Millisecondi sul PC non misurati.
+- **Fonte:** nostra, nessun credito.
+- **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/massi-stoviglie-cirri-2027-01-01.jpg)
+- **Limiti:** sul muro restano le ombre morbide delle brocche vecchie, finché la luce della stanza non si ricuoce.
+- **Errori da non rifare:** E-323.
 
 ### Corno d'allarme: uno squillo di sintesi con la risposta delle scogliere
 - **Che cosa fa:** Dal tetto della vedetta Wren suona il corno: uno squillo di tre secondi e quattro echi sempre più sordi.
