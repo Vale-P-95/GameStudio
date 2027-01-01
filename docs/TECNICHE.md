@@ -59,7 +59,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Edifici e oggetti](#edifici-e-oggetti) | 9 | 5 | 4 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 14 |  |  |
 | [Suono e musica](#suono-e-musica) | 7 | 3 |  |
-| [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 20 |  |  |
+| [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 21 |  |  |
 
 ### Pioggia e bagnato
 
@@ -422,6 +422,7 @@ Schede complete: [tecniche/strumenti.md](tecniche/strumenti.md)
 | <a id="film-di-godot-con-prova-di-un-secondo"></a>[Film di Godot con prova di un secondo](tecniche/strumenti.md#film-di-godot-con-prova-di-un-secondo) | strumento in uso | Gira un filmato con Godot e prima controlla con un secondo di prova che tutto funzioni. |
 | <a id="collaudatore-nel-cloud-con-opengl"></a>[Collaudatore nel cloud con OpenGL](tecniche/strumenti.md#collaudatore-nel-cloud-con-opengl) | strumento in uso | Fa girare il controllo automatico delle terre nel cloud usando meno memoria. |
 | <a id="oggetti-sospesi-cercati-nella-scena"></a>[Oggetti sospesi cercati nella scena](tecniche/strumenti.md#oggetti-sospesi-cercati-nella-scena) | scartata | Cercava nella terra intera gli oggetti che non toccano nulla. |
+| <a id="misura-di-luce-e-colori-fra-tavola-e-gioco"></a>[Misura di luce e colori fra tavola e gioco](tecniche/strumenti.md#misura-di-luce-e-colori-fra-tavola-e-gioco) | strumento in uso | Dice quanto un'immagine è chiara, contrastata e satura, per confrontare una tavola approvata con il gioco. |
 
 ## Scartate
 

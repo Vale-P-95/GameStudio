@@ -124,7 +124,7 @@ Prima di scrivere, apri le fonti e copia i dati, senza andare a memoria:
 
 1. Concept approvati in `assets/art/concept/`, passati come `image_references` con un ruolo per ciascuno.
 2. Direzione artistica in `design/art/` e schede del progetto in `docs/stato/`.
-3. Meccaniche generali del gioco (`design/mechanics/`, solo quelle attuali) e livelli (`design/levels/`).
+3. Meccaniche di oggi ([PROGETTO.md](../../docs/PROGETTO.md) §5) e livelli (`design/levels/`).
 4. Per Wren: [REGOLE](../../docs/REGOLE.md) §3.7 e [docs/stato/wren.md](../../docs/stato/wren.md).
 
 Trama, bestiario e bibbie visive della fase fantasy iniziale non si usano.

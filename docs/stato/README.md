@@ -1,25 +1,34 @@
 # Stato del progetto in pagine brevi
 
-Serve a ripartire in un thread nuovo senza rileggere conversazioni lunghe: **leggi solo la pagina che ti serve**. Non sostituisce i documenti di `design/` e `docs/`, che vincono in caso di differenze. Chi finisce un lavoro aggiorna la sua pagina nella stessa PR.
+Ogni pagina dice **a che punto è** un argomento e qual è il prossimo passo. Si legge solo quella che serve. In caso di differenze vincono decisioni e regole ([COORDINATION](../COORDINATION.md) §3).
 
-Per sapere come è fatta una cosa (pioggia, acqua, vento, luce, fisica…) c'è l'[indice delle tecniche](../TECNICHE.md). Traguardo di prestazioni: 60 fps stabili a 2560 × 1440 sulla GTX 1660 Super (D-086).
+> **Ramo del gioco.** Il gioco attuale è in `claude/project-thread-so3ybj`; `main` contiene ancora quello precedente. Le pagine qui sotto descrivono il ramo del gioco.
 
-| Pagina | Cosa contiene |
+## Pagine attive
+
+| Pagina | Contenuto |
 | --- | --- |
-| [priorita-valerio.md](priorita-valerio.md) | Lista di Valerio del 24/12, cose rimandate |
-| [stillmere.md](stillmere.md) | Stillmere, kelpie, Sentina |
-| [cedar-deep.md](cedar-deep.md) | Cedar Deep |
-| [hollow-plains.md](hollow-plains.md) | Hollow Plains |
-| [eight-vales.md](eight-vales.md) | Eight Vales |
-| [narrows.md](narrows.md) | Narrows |
-| [floe.md](floe.md) | Floe |
-| [scrivenhold.md](scrivenhold.md) | Scrivenhold, castello |
-| [wren.md](wren.md) | Modello, animazioni, armi |
-| [creature.md](creature.md) | Creature, bestiario, licenze 3D |
-| [combattimento.md](combattimento.md) | Combattimento: fatto, punti aperti, in pausa |
-| [grafica-prestazioni.md](grafica-prestazioni.md) | Tecniche, millisecondi, memoria video, bug |
-| [interfaccia-audio-gioco.md](interfaccia-audio-gioco.md) | Menu, audio, inventario, viaggi, interni |
-| [narrativa-concept.md](narrativa-concept.md) | Trama, tavole, Higgsfield |
-| [spazio-github.md](spazio-github.md) | Spazio e costi di GitHub, pulizia rimandata, copie di sicurezza |
+| [narrows.md](narrows.md) | Il porto: zone, che cosa è finito, che cosa è grigio |
+| [wren.md](wren.md) | Modello, mosse, difetti aperti |
+| [grafica-prestazioni.md](grafica-prestazioni.md) | Fluidità misurata, interventi, prossimi passi |
+| [interfaccia-audio-gioco.md](interfaccia-audio-gioco.md) | Menu, mappa, suoni, sosta |
+| [combattimento.md](combattimento.md) | Che cosa esiste con la spada, che cosa manca |
+| [spazio-github.md](spazio-github.md) | File pesanti e copie di sicurezza |
 
-File grandi che esistono **solo** nella cartella condivisa del progetto (resta anche se un thread si chiude): `sorgenti-creature/` (0,9 GB), `lfs-cache/`, `notes/`, `ambienti/`, `lavoro/`, `ambienti/scrigni-modelli/strumenti/`. Non cancellarli. I sorgenti dei materiali (`materiali-sorgenti/`) hanno anche una copia su OneDrive: vedi [spazio-github.md](spazio-github.md).
+Come è fatta una cosa (acqua, luce, pioggia, animazioni) sta nelle [schede delle tecniche](../TECNICHE.md).
+
+## Pagine archiviate
+
+Fase iniziale superata (D-099): si conservano, non fanno testo, non si aggiornano. [stillmere](stillmere.md), [cedar-deep](cedar-deep.md), [hollow-plains](hollow-plains.md), [eight-vales](eight-vales.md), [floe](floe.md), [scrivenhold](scrivenhold.md), [creature](creature.md), [narrativa-concept](narrativa-concept.md), [priorita-valerio](priorita-valerio.md).
+
+## Come si scrive una pagina
+
+1. **In testa** data, ramo e versione a cui si riferisce.
+2. **Tabella dello stato:** ogni voce è *finita*, *in gioco, da vedere*, *grigia* o *manca*. "Approvata" si usa solo per ciò che Valerio ha visto.
+3. **Problemi aperti e prossimo passo**, in ordine.
+4. **Link** a decisioni, tecniche e prove, senza ripeterne il contenuto.
+5. **Si corregge la riga che c'è**, non se ne aggiunge una sopra. La storia resta in Git. Se la pagina supera due schermate, il dettaglio va in una scheda.
+
+Chi finisce un lavoro aggiorna la sua pagina nella stessa pull request.
+
+**File che esistono solo nella cartella condivisa del progetto** e non vanno cancellati: `sorgenti-creature/`, `lfs-cache/`, `notes/`, `ambienti/`, `lavoro/`, `materiali-sorgenti/`, `wren/`, `porto-narrows/`.

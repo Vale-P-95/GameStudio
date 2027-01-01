@@ -1,5 +1,7 @@
 # Effetti sonori e firme sonore: Stillmere, Cedar Deep e le mosse di Wren
 
+> **Archiviato il 30/12/2026 (D-099).** Descrive la fase iniziale superata e non fa testo. Oggi vale la [guida ai suoni](guida-prompt-suoni.md).
+
 21 dicembre 2026 · **Proposta, non canone** della sessione Ispirazioni, coerente con `design/audio/direzione-audio.md` (principi, bus, motivi dei tre mostri dello slice, elenco asset M/A/S/C/P/V). Questo file lo estende: dettaglia le firme delle creature di Stillmere e di Cedar Deep, gli effetti per le mosse di Wren (`design/mechanics/meccaniche-di-gioco.md` §3), e dice dove trovare suoni liberi e cosa generare. Nessun suono è stato scaricato o generato.
 Skill usate: `audio-design` (bus, varietà con `AudioStreamRandomizer`, loudness), `verifica-fonti` (licenze lette sulle pagine ufficiali), `asset-gen` (descrizione di cosa genera in locale e a che costo), `design-fictional-creature` (come una creatura "suona" dal suo mito).
 

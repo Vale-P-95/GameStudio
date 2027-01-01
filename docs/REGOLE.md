@@ -25,7 +25,7 @@ Se due regole si contraddicono, valgono la gerarchia di [COORDINATION.md](COORDI
 3. **Coerenza.** I documenti in `design/` e `docs/` sono la fonte comune. Leggili prima di lavorare e aggiornali con una pull request. Se il tuo lavoro è in conflitto con quello di un'altra sessione, segnalalo invece di modificarlo ([COORDINATION.md](COORDINATION.md) §1, §3, §4).
 4. **Lingua.** Con Valerio si comunica in italiano.
 5. **Risposte di Valerio.** Un 👍 a una domanda sì/no vale come sì. A una domanda con più opzioni non basta: chiedi quale.
-6. **Lavoro continuo, anche quando Valerio non c'è** (D-048, aggiornata il 30/12/2026). Il progetto non si ferma: finito un compito, il coordinatore assegna il successivo.
+6. **Lavoro continuo, anche quando Valerio non c'è** (D-098, che aggiorna D-048). Il progetto non si ferma: finito un compito, il coordinatore assegna il successivo.
 
    | Da soli | Solo se programmato prima con Valerio |
    |---|---|
@@ -92,7 +92,7 @@ Se due regole si contraddicono, valgono la gerarchia di [COORDINATION.md](COORDI
 
    **Prima di scrivere**
    - Rispondi alle domande sulla funzione (§1.9) e a quelle di spirito critico (§2.8).
-   - Raccogli i dati dalle fonti, senza andare a memoria: concept approvati, direzione artistica (`design/art/`), meccaniche generali del gioco (`design/mechanics/`, solo quelle attuali), livelli (`design/levels/`).
+   - Raccogli i dati dalle fonti, senza andare a memoria: concept approvati, direzione artistica (`design/art/`), meccaniche di oggi ([PROGETTO.md](PROGETTO.md) §5), livelli (`design/levels/`).
    - Stabilisci come si giudica il risultato: che cosa deve esserci per forza.
 
    **Valido per ogni prompt**
@@ -125,7 +125,7 @@ Se due regole si contraddicono, valgono la gerarchia di [COORDINATION.md](COORDI
 2. **Prima di generare** vale quanto dicono le istruzioni del progetto (Higgsfield). Registra poi ogni asset con il prompt completo in `assets/ai-generated/AI_ASSET_LOG.md` ([COORDINATION.md](COORDINATION.md) §9).
 3. **Niente immagini superflue:** più viste e dettagli in una sola tavola. Modelli (D-085): `gpt_image_2_6` per le tavole del porto e di Wren, `muse_image_2_0` (0,25 crediti) per le prove economiche; per altri soggetti e luoghi si concorda con Valerio. Non c'è una riserva di crediti. I video si generano solo con il sì di Valerio. Struttura del prompt e modelli per tipo: [guida-prompt-higgsfield.md](../design/art/guida-prompt-higgsfield.md).
 4. **Niente doppioni.** Prima di generare controlla `assets/art/concept/` e il registro.
-5. **Crediti** ([PIANO-CONSUMI.md](PIANO-CONSUMI.md)). Lavora in ordine di priorità, avvisa solo le sessioni interessate e non fare giri a vuoto. Nessuna nuova base 3D finché più di 2 aspettano Blender. Avvisa Valerio quando i crediti stanno per finire: li ricarica lui.
+5. **Crediti.** Lavora in ordine di priorità, avvisa solo le sessioni interessate e non fare giri a vuoto. Nessuna nuova base 3D finché più di 2 aspettano Blender. Avvisa Valerio quando i crediti stanno per finire: li ricarica lui.
 6. **File su GitHub:** vale il §4.11.
 7. **Standard dei suoni.** Si scrive come un sound designer di videogiochi: il suono deve dire al giocatore che cosa succede, anche a occhi chiusi.
 
@@ -320,7 +320,7 @@ Se due regole si contraddicono, valgono la gerarchia di [COORDINATION.md](COORDI
     - **Su `main` solo i file finali:** GLB con texture incorporate (LOD1 e LOD2 a 2K e 1K), README, script, `.toml` ed evidenze JPEG. `.blend`, PNG separati e intermedi restano sul PC, su OneDrive o in `/mnt/project-files` (lì le immagini vanno in un archivio tar, perché il servizio può modificarle).
     - **Git LFS:** ogni caricamento occupa spazio per sempre, anche su un ramo poi eliminato. Il limite gratuito di 10 GiB è sulla media del mese, e ci sono 10 GiB al mese di download.
     - **Prima di scaricare** usa la copia condivisa: nel clone con `GIT_LFS_SKIP_SMUDGE=1` esegui `python3 tools/pipelines/lfs_cache.py prendi [percorsi]`, poi `git lfs pull` solo per ciò che manca, `lfs_cache.py aggiungi` e `git lfs checkout`.
-    - **Soglie:** la qualità non si riduce per lo spazio; se serve, Valerio alza il budget (oggi 5 $ al mese). Oltre 1 GiB al giorno, o 150 MB per un solo modello, controlla che non ci siano doppioni o versioni intermedie. Se ci si avvicina al limite (`git lfs ls-files -s`) avvisa il coordinatore. Dettagli: `docs/stato/spazio-github.md`.
+    - **Soglie:** la qualità non si riduce per lo spazio; se serve, Valerio alza il budget. Oltre 1 GiB al giorno, o 150 MB per un solo modello, controlla che non ci siano doppioni o versioni intermedie. Se ci si avvicina al limite (`git lfs ls-files -s`) avvisa il coordinatore. Dettagli: `docs/stato/spazio-github.md`.
 12. **Blender e Godot a confronto.** Prima di unire, ogni modello 3D passa da `tools/godot/model_lab/model_lab.py`; le foto di Godot si fanno solo in Forward+ e le texture si completano con `tools/blender/pad_textures.py` (E-42). Cause e rimedi: README di `tools/godot/model_lab/`.
 13. **Tecniche.** Chi prova, adotta, spegne o scarta una tecnica o uno strumento aggiorna la sua scheda in [tecniche/](tecniche/) nella stessa pull request, con il motivo, e lancia `python3 tools/tecniche/tecniche.py genera`, che rifà [TECNICHE.md](TECNICHE.md).
 

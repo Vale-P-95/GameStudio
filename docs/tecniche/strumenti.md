@@ -251,3 +251,13 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** inventata.
 - **Come funziona:** Oggetti sospesi cercati nella scena (scatole che non arrivano a terra né a un appoggio).
 - **Esito:** Quasi tutti falsi allarmi: sfondi, ghiaccio sull'acqua, cose appese a muri più grandi di 25 m.
+
+### Misura di luce e colori fra tavola e gioco
+- **Che cosa fa:** Dice quanto un'immagine è chiara, contrastata e satura, per confrontare una tavola approvata con il gioco.
+- **Stato:** strumento in uso.
+- **Dove sta:** `tools/art/misura_luce.py`; valori delle sei luci in [direzione artistica](../../design/art/art-direction.md).
+- **Costo:** nessuno nel gioco: è uno strumento.
+- **Fonte:** nostra.
+- **Come funziona:** riduce l'immagine a 320 × 180 e legge luminosità mediana, ombre, luci, neri chiusi, bianchi bruciati, saturazione e sette colori principali.
+- **Come si usa:** `python3 tools/art/misura_luce.py tavola.png gioco.png --taglio x0,y0,x1,y1`, con la stessa inquadratura.
+- **Limiti:** due luci diverse possono dare gli stessi numeri: il confronto a occhio resta necessario. Provato sulle tavole, non ancora su una foto del gioco.
