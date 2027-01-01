@@ -406,7 +406,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Pieghe del corpo da carne simulata
 - **Che cosa fa:** Fa piegare gomiti, polsi, spalle, ginocchia e anche senza che si schiaccino o si assottiglino.
-- **Stato:** in prova. Pieghe approvate da Valerio in Blender (D-115); provata in Godot, il corpo completo aspetta il suo parere.
+- **Stato:** in prova. Pieghe approvate da Valerio in Blender (D-115); provata in Godot, il corpo completo e corretto approvato da Valerio l'1/1/2027.
 - **Dove sta:** [script](../../tools/blender/wren/corpo-nuovo/README.md), da `03b_rilievo.py` a `08_blender.py`; nel gioco `src/gameplay/player/limb_correctives.gd`, dopo `limb_helpers.gd`.
 - **Costo:** quattro ossa al massimo per punto. Memoria delle 50 forme: 54,9 MiB in un pezzo solo, 28,7 MiB con il corpo diviso in pezzi che portano solo le forme che li muovono. Millisecondi sul PC non misurati.
 - **Fonte:** adattata.
