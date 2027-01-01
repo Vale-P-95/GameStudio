@@ -234,7 +234,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Lastre del selciato e assi del pontile da scansioni, a confronto con le foto
 - **Che cosa fa:** Dà al selciato del porto e al pontile una superficie propria, diversa da quella dei muri e delle travi.
-- **Stato:** nel porto di prova. Lastre e fughe sui modelli della banchina; il pontile è pronto ma non montato.
+- **Stato:** nel porto di prova. Lastre e fughe sui modelli della banchina; il pontile è stato rifatto l'1/1/2027 ([scheda](edifici.md#pontile-cancello-dello-scivolo-e-panca-incastri-veri-e-due-ante-disuguali)).
 - **Dove sta:** `tools/blender/narrows_porto/materiali_esterni.py`, `pontile.py`, `lastricato` in `pezzi_veri.py`; scatti con `tools/godot/harbour_floor_shots.tscn`.
 - **Costo:** calcolato in BC7 con mipmap: lastre 48 MB, assi 48 MB, fughe 3 MB. Millisecondi non misurati.
 - **Fonte:** adattata. Scansioni CC0 di Poly Haven, toni presi dalla tavola dei materiali e da foto vere.

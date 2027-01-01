@@ -1113,3 +1113,7 @@ PHYSICS: real weight and friction, planted feet never slide, constant limb lengt
 
 CONSTRAINTS: no costume, cloak, weapon, props, scenery, other people, text, logos or music.
 ```
+
+## Tavole di pontile, cancello dello scivolo e panca (1/1/2027)
+
+Due tavole di costruzione, `gpt_image_2_6`, 16:9, 4K, 3,25 crediti l'una (6,5 in tutto): `0187f868-6cd1-4b42-a57f-e50a97c84267` (pontile), `3eba364d-ea68-4833-a8b4-b2ec17c5b442` (cancello e panca). Approvate da Valerio l'1/1/2027. I modelli sono nostri, fatti in Blender. Prompt: [scheda](prompts/pontile-cancello-panca-2027-01-01.md).

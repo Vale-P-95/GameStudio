@@ -6,8 +6,9 @@
 - `porta_porto.glb`, `scala_porta.glb`, `rimessa_barche.glb`, `case_terrazza.glb`: gli altri edifici, ognuno dallo script con lo
   stesso nome in `tools/blender/narrows_porto/`. Dopo una modifica a `pianta.py`: `esporta.py`, poi i cinque script.
   Anteprima in 30 secondi senza Godot: `anteprima.py`.
-- `pontile.glb`: il pontile della spiaggia (assi, travi, pali, chiodi), da `pontile.py`, già nelle misure della pianta delle zone.
-  Non è ancora montato nel porto.
+- `pontile.glb`, `cancello.glb`, `panca.glb`: pontile della spiaggia, cancello dello scivolo (chiuso e aperto) e panca con vista, da
+  `zone/pontile_cancello_panca.py CARTELLA [pontile] [cancello] [panca]`, nelle misure della pianta delle zone. Superfici nuove: le
+  anteprime si fanno in Godot, `anteprima.py` non le conosce.
 - `lanterne.glb`: le cinque lanterne, da `lanterne.py`, che stampa anche i punti delle fiamme da mettere nella scena.
 - `cengia.glb`: da `zone/cengia.py`, che scrive anche le piante `src/levels/narrows_porto/zone/ledge_plants.tres`. `rupe.tres` è la roccia della riva, con le stesse texture.
 - `scale_alte.glb` e `protezioni.glb`: da `zone/scale_alte.py` e `zone/protezioni.py`, che scrive anche le piante `src/levels/narrows_porto/zone/fence_plants.tres`.
