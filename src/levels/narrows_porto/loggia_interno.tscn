@@ -50,7 +50,10 @@ roughness = 0.32
 
 [sub_resource type="Resource" id="Look_sale"]
 script = ExtResource("5_look")
-roughness = 0.75
+texture = "interni/sale_grosso"
+repeats = 2.86
+gain = Vector3(1.8, 2.0, 2.45)
+roughness = 1.0
 
 [sub_resource type="Resource" id="Look_acqua"]
 script = ExtResource("5_look")
