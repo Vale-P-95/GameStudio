@@ -324,3 +324,6 @@ assets/**/*_T_*.webp
 assets/**/*_T_*.webp.import
 assets/**/*_T_*.jpg
 assets/**/*_T_*.jpg.import
+
+# Indice del registro errori, generato da tools/errori/errori.py
+/docs/errori/INDICE.md

@@ -24,7 +24,7 @@ Solo la parte che serve, cercando i titoli (`grep -n '^##'`) invece di aprire il
 | [docs/stato/](docs/stato/README.md) | a inizio compito | solo la pagina dell'argomento; la aggiorni tu quando finisci |
 | [docs/SKILLS.md](docs/SKILLS.md) | a inizio compito | solo la tua disciplina; le skill si **eseguono** e il riepilogo le elenca |
 | [docs/TECNICHE.md](docs/TECNICHE.md) | prima di provare o cambiare una tecnica | indice e scheda; dopo la modifica `python3 tools/tecniche/tecniche.py genera` |
-| [docs/ERRORI.md](docs/ERRORI.md) | quando qualcosa non va | cercare per parola; ogni errore nuovo si scrive |
+| [docs/ERRORI.md](docs/ERRORI.md) | quando qualcosa non va | `grep -ril "parola" docs/errori/`; errore nuovo con `python3 tools/errori/errori.py nuovo "titolo"` |
 | [docs/IDEAS.md](docs/IDEAS.md) | se prendi spunto da un altro gioco | ispirazione, mai copia |
 | [design/art/guida-prompt-higgsfield.md](design/art/guida-prompt-higgsfield.md) | prima di un prompt Higgsfield | con `docs/REGOLE.md` §2 |
 | [design/art/guida-riferimenti-reali.md](design/art/guida-riferimenti-reali.md) | prima di riprodurre qualcosa di vero | foto e video di riferimento, licenze, scheda dei tratti |

@@ -5,7 +5,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 **Come si legge.** Cerca per parola o per numero (`grep -n "acqua" docs/DECISIONS.md`), non leggere il file intero.
 **Come si scrive.** Chi applica una decisione di Valerio aggiunge la riga nella stessa PR, sotto il suo gruppo. Una decisione non si cancella: se cambia idea si aggiunge una riga e la vecchia diventa *Sostituita*. Prima di prendere un numero controlla `main` e le PR aperte. Stato: *Approvata*, *Provvisoria*, *Sostituita*.
 
-**Prossimo numero libero: D-127.**
+**Prossimo numero libero: D-128.**
 
 ## Progetto e processo
 
@@ -91,6 +91,8 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 | D-113 | 01/01/2027 | Il corpo di Wren **si rifà da zero senza vestiti**: viste con GPT Image 2.6 (braccia aperte e braccia a 90 gradi), 3D con Tripo, poi Blender con la maglia di MakeHuman. Testa e mano già approvate si tengono. Prima si provano le pieghe a corpo nudo: se non convincono non si va avanti. I vestiti vengono dopo, come pezzi separati | Valerio, conversazione sul corpo di Wren, 01/01/2027: «creiamo un modello senza vestiti di wren» e «ok» a ogni punto del piano | Approvata |
 | D-115 | 01/01/2027 | Le pieghe del corpo nudo di Wren **convincono: si va avanti**. Poi: prova in Godot con il peso delle forme correttive, testa e mano già approvate; i vestiti dopo | Valerio, scheda di scelta nella conversazione «Provare le pieghe del corpo di Wren», 01/01/2027: «Sì, si va avanti»; [tavole](../production/qa/evidence/wren-corpo-nuovo/pieghe-1-gomiti.jpg) | Approvata |
 | D-122 | 01/01/2027 | Il **corpo completo e corretto** di Wren (testa, mani, pelle più dorata su corpo e collo) convince: si passa ai vestiti, come pezzi separati | Valerio, scheda di scelta nella conversazione «Rifinire il corpo di Wren e vestirlo», 01/01/2027: «Sì, passa ai vestiti»; [tavole](../production/qa/evidence/wren-corpo-nuovo/corretto-1-in-piedi.jpg) | Approvata |
+| D-123 | 01/01/2027 | La **camicia di lino** di Wren è **attillata, vicina al corpo**, perché nei movimenti non faccia sembrare il corpo deforme. Lo stesso criterio si segue per calzoni e farsetto | Valerio, 01/01/2027: «no farei la camicia di lino attillata, per evitare difficoltà poi nei movimenti che possano far risultare il corpo deforme», confermato con la scheda «Attillata, vicina al corpo»; precisato lo stesso giorno: a braccia aperte, sotto l'ascella, «dovrebbe seguire invece le curve del corpo e dei dorsali in modo piu attillato»; [tavole](../production/qa/evidence/wren-vestiti/1-in-piedi.jpg) | Approvata per la camicia; l'estensione a calzoni e farsetto è una nostra lettura. I tre capi sono approvati in D-127 |
+| D-127 | 01/01/2027 | **Camicia, calzoni e farsetto** del corpo nuovo di Wren vanno bene, con tre correzioni: colletto diritto e cucitura centrale del farsetto, bordo sulla spalla, fessura della camicia da accosciato. Poi si passa alla giacca di cuoio | Valerio, 01/01/2027, dopo avere visto le tavole e l'elenco delle correzioni: «Si continua così con le correzioni che hai detto e poi vai avanti»; [correzioni](../production/qa/evidence/wren-vestiti/7-correzioni-farsetto.jpg) | Approvata; correzioni fatte |
 
 ## Proposte aperte
 
