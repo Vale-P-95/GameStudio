@@ -320,7 +320,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Argomento | Schede | In gioco | Nel porto di prova |
 |---|---|---|---|
 | [Pioggia e bagnato](#pioggia-e-bagnato) | 6 | 3 | 1 |
-| [Acqua e riva](#acqua-e-riva) | 18 | 8 | 7 |
+| [Acqua e riva](#acqua-e-riva) | 19 | 8 | 8 |
 | [Vento e vita nell'aria](#vento-e-vita-nellaria) | 4 | 4 |  |
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 12 | 8 | 3 |
 | [Luce e ombre](#luce-e-ombre) | 40 | 8 | 20 |
@@ -374,6 +374,7 @@ Schede complete: [tecniche/acqua.md](tecniche/acqua.md)
 | <a id="acqua-a-strati-dipinti"></a>[Acqua a strati dipinti](tecniche/acqua.md#acqua-a-strati-dipinti) | scartata | Acqua dipinta a pochi strati di schiuma, come nei disegni animati. |
 | <a id="velo-bagnato-solo-dove-serve"></a>[Velo bagnato solo dove serve](tecniche/acqua.md#velo-bagnato-solo-dove-serve) | nel porto di prova | Il velo d'acqua sopra pietra e legno rinuncia subito ai punti asciutti, senza calcolarne le luci. |
 | <a id="schiuma-e-bagnato-senza-calcoli-che-si-buttano"></a>[Schiuma e bagnato senza calcoli che si buttano](tecniche/acqua.md#schiuma-e-bagnato-senza-calcoli-che-si-buttano) | nel porto di prova | La schiuma e il bagnato lasciati dal mare (pietra, sabbia, grigio) saltano i conti che non arrivano nell'immagine. |
+| <a id="getti-e-veli-dacqua-che-cade"></a>[Getti e veli d'acqua che cade](tecniche/acqua.md#getti-e-veli-dacqua-che-cade) | nel porto di prova | Fa cadere l'acqua da scoli, gronde e sorgenti come una corda trasparente che si assottiglia e si spezza, e la fa scorrere aderente alla pietra dove trabocca. |
 
 ### Vento e vita nell'aria
 

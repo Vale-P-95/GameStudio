@@ -603,7 +603,7 @@ def maglia(nome, v, f, materiale, colori=None, uv=None):
 
 
 def acqua():
-    """Lo specchio nella vasca, il filo che cade dalla gronda, il velo nella tacca e nella canaletta."""
+    """Lo specchio nella vasca e il velo nella canaletta. Quello che cade sta in acqua_cadente.py."""
     x0, x1, y0, _, _, alto = VASCA
     livello = alto - 0.075
     a, b, cx, cy = (x1 - x0) / 2 - 0.16, (MURO_Y - y0) / 2 - 0.16, (x0 + x1) / 2, (y0 + MURO_Y) / 2
@@ -617,21 +617,6 @@ def acqua():
     fianco = np.stack([-d[:, 1], d[:, 0]], 1) * 0.105
     v = np.stack([np.c_[via + fianco, np.full(len(via), Q - 0.022)], np.c_[via - fianco, np.full(len(via), Q - 0.022)]], 1).reshape(-1, 3)
     maglia("acqua_canaletta", v, [(2 * i + 1, 2 * i, 2 * i + 2, 2 * i + 3) for i in range(len(via) - 1)][::1], "pozza")
-
-    def filo(nome, asse, larghi, gira):
-        n = len(asse)
-        lato = np.array([math.cos(gira), math.sin(gira), 0])
-        v = np.stack([asse - lato * larghi[:, None] / 2, asse + lato * larghi[:, None] / 2], 1).reshape(-1, 3)
-        uv = np.stack([np.tile([0, 1], n), np.repeat(np.linspace(0, 1, n), 2)], 1)
-        maglia(nome, v, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(n - 1)], "filo_acqua", uv=uv)
-
-    s = np.linspace(0, 1, 16)
-    salto = Q + 1.835 - livello
-    cade = np.stack([FILO_X + 0 * s, MURO_Y - 0.36 - 0.115 * s, livello + salto * (1 - s ** 2)], 1)
-    for i, g in enumerate((0.0, 1.15)):
-        filo(f"filo_gronda_{i}", cade, 0.105 - 0.022 * s + 0.012 * np.sin(s * 9), g)
-    s = np.linspace(0, 1, 8)
-    filo("filo_tacca", np.stack([TACCA + 0 * s, y0 + 0.02 - 0.055 * np.minimum(s * 4, 1), livello + 0.004 - (livello - Q + 0.02) * s ** 1.5], 1), 0.13 + 0.05 * s, 0.0)
 
 
 # ---------------------------------------------------------------- che cosa cresce
