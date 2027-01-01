@@ -1,4 +1,4 @@
-"""Ascella alta: python3 80_ascella.py wren_intero.glb uscita.glb
+"""Ascella alta: python3 80_ascella.py wren_intero.glb uscita.glb [metri]
 
 Il punto in cui la manica si unisce al fianco della giacca stava 15 cm sotto la spalla: appena il braccio si scostava la stoffa faceva
 l'ala di pipistrello. Qui quel punto sale di ALZA; il fianco si allunga dietro di lui, la parte bassa della manica lo segue e fuori da
@@ -35,7 +35,7 @@ def distendi(pos, facce, gemelli, forza):
     return np.where((forza > 0)[:, None], p[gemelli], pos)
 
 
-def main(entra, esce):
+def main(entra, esce, alza_di=ALZA):
     g, p78 = importlib.import_module("72_collo"), importlib.import_module("78_polsino_aderente")
     sfuma = p78.sfuma
     j, dati = g.apri(entra)
@@ -58,7 +58,7 @@ def main(entra, esce):
 
         fetta = intera[(abs(intera[:, 2] - spalla[2]) < 0.02) & (interno(intera) > 0.03) & (intera[:, 0] * verso < 0) & (intera[:, 1] < spalla[1] - 0.09) & (abs(intera[:, 0] - spalla[0]) < 0.05)]
         ascella = fetta[fetta[:, 1].argmax()]
-        print(f"ascella {lato}: {(spalla[1] - ascella[1]) * 1000:.0f} mm sotto la spalla, sale di {ALZA * 1000:.0f}")
+        print(f"ascella {lato}: {(spalla[1] - ascella[1]) * 1000:.0f} mm sotto la spalla, sale di {alza_di * 1000:.0f}")
         campi.append((ascella, verso, interno))
 
     def alza(q, c, verso, interno):
@@ -71,7 +71,7 @@ def main(entra, esce):
     def sposta(q):
         out = q.copy()
         for c, verso, interno in campi:
-            out[:, 1] += ALZA * alza(q, c, verso, interno)
+            out[:, 1] += alza_di * alza(q, c, verso, interno)
         return out
 
     for nome, p in pezzi:
@@ -95,4 +95,4 @@ def main(entra, esce):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], *map(float, sys.argv[3:4]))
