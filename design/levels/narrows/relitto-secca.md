@@ -15,7 +15,7 @@ Script: `relitto_nave.py` (scafo) e `relitto_poppa.py` (poppa e cio' che sporge)
 | Porta segata | 1,75 x 2,7 m | 1,3 x 2,7 m | - |
 
 Cabina e stiva restano piu' alte del vero per la telecamera. **Ogni pezzo ha un motivo:** le cinte legano lo scafo; la mensola allarga le sartie e i suoi ferri scaricano sulla seconda cinta; l'albero pende verso il porto, quindi le sartie di ponente sono tese e quelle di levante pendono; gli sportelli danno aria e luce alla stiva; il timone e' girato verso il mare e libera la porta; le tavole dello specchio sono oblique come nelle poppe quadre; l'ariete dello stemma e' quello della polena. Niente cannoni, niente fasce dipinte.
-**Colori:** pece su fianchi e cinte, rovere ingrigito su murate e cabina, legno nudo negli intagli, ruggine solo sotto i ferri.
+**Colori:** pece su fianchi e cinte, pece consumata con il rovere che affiora sui fianchi della cabina, spigoli delle cinte piu' chiari perche' si leggano in ombra, legno nudo negli intagli, ruggine solo sotto i ferri.
 **Foto di riferimento** (Flickr, CC BY 2.0): HMS Surprise, tiarescott e Port of San Diego; Mayflower II, Jeff Egnaczyk; USS Constitution, Abi Skipp; Vasa, Derek Morrison.
 **Mancano:** prua, ponte, argano, albero (seconda tappa); stiva e cabina (terza).
 

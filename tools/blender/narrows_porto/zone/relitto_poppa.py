@@ -121,10 +121,12 @@ def colatura(c, pos, a, lunga, larga, tinta):
     """Una sbavatura che scende da `a`: un foglio con la trasparenza nella trama. pos(di lato, in giu', in fuori)."""
     if orti.LONTANO:
         return
-    g = np.array([[pos(a + (x - 0.5) * larga, y * lunga, 0.012) for x in (0, 1)] for y in np.linspace(0, 1, 5)]).reshape(-1, 3)
+    a = a + c.a_caso(-0.05, 0.05)
+    storta, tinta = c.a_caso(-0.03, 0.03), np.asarray(tinta) * c.a_caso(0.55, 1.1)
+    g = np.array([[pos(a + (x - 0.5) * larga * 1.25 + storta * y, y * lunga, 0.012) for x in (0, 1)] for y in np.linspace(0, 1, 5)]).reshape(-1, 3)
     f = np.array([[2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1] for i in range(4)])
-    fetta = int(c.caso.integers(4)) / 4
-    uv = np.array([[[fetta + 0.01, 1 - i / 4], [fetta + 0.01, 1 - (i + 1) / 4], [fetta + 0.24, 1 - (i + 1) / 4], [fetta + 0.24, 1 - i / 4]] for i in range(4)])
+    fetta = int(c.caso.integers(8)) / 8
+    uv = np.array([[[fetta + 0.005, 1 - i / 4], [fetta + 0.005, 1 - (i + 1) / 4], [fetta + 0.12, 1 - (i + 1) / 4], [fetta + 0.12, 1 - i / 4]] for i in range(4)])
     c.aggiungi(M("cola"), g, f, uv, np.asarray(tinta, float))
 
 
@@ -165,7 +167,7 @@ def specchio(c):
 
         def canto(a, v, d, lato=lato):  # il cantonale che chiude lo spigolo fra specchio e fianco
             return N.P(R.p, R.SPECCHIO - 0.12 + v * 0.36, lato * (largo(a) + 0.09 - d), a)
-        N.striscia(c, M("nero"), N.passi(-0.3, PIEDE + 0.1, 0.4), canto, 0.30, NERO, smusso=0.14)
+        N.striscia(c, M("nero"), N.passi(-0.3, PIEDE + 0.1, 0.4), canto, 0.30, NERO, smusso=0.14, orlo=1.15)
     N.teste(c, chiodi, versi)
     n = np.subtract(R.p(1, 0), R.p(0, 0))
     n /= np.linalg.norm(n)
@@ -237,7 +239,7 @@ def sbalzo(c):
                     # sotto, il bordo segue la gola della volta
                     fine = R.SPECCHIO - R.SBALZO * np.sin(np.clip((q - PIEDE - 0.08) / 0.62, 0.0, 1) ** (1 / 1.7) * math.pi / 2) - 0.10 * np.maximum(q - 5.1, 0) + 0.30
                     return N.P(R.p, -6.45 + t * (fine + 6.45), lato * (largo(q) + 0.03 * (1 - v) - d), q)
-                N.striscia(c, M("pece") if z < SILL - 0.2 else M("nudo"), np.linspace(a, b, 4), pos, N.ASSE, NERO, dietro=M("marcio"))
+                N.striscia(c, M("pece") if z < SILL - 0.2 else M("alto"), np.linspace(a, b, 4), pos, N.ASSE, NERO, dietro=M("marcio"))
 
         def canto(a, v, d, lato=lato):
             return N.P(R.p, R.SPECCHIO - R.SBALZO - 0.10 * (a - 5.1) + 0.22 + v * 0.20, lato * (largo(a) + 0.05 - d), a)
@@ -456,7 +458,7 @@ def timone(c):
         def pos(z, v, d, a0=a0, a1=a1):
             a = (a0 + (a1 - a0) * v) * larga(z)
             return q(a + 0.004 * v, 0.14 * (1 - 0.35 * a / 1.02) - d * 0.28 * (1 - 0.35 * a / 1.02), z)
-        N.striscia(c, M("nero"), N.passi(-0.3 if i < 2 else -0.05, alta, 0.3), pos, 1.0, NERO, smusso=0.06)
+        N.striscia(c, M("nero"), N.passi(-0.3 if i < 2 else -0.05, alta, 0.3), pos, 1.0, NERO * 1.1, smusso=0.06, orlo=1.25)
     chiodi, versi = [], []
     for z in (0.55, 1.55, 2.5, 3.5):
         for lato in (-1, 1):
@@ -556,13 +558,13 @@ def cinte(c, lato):
     for giu, alta, grossa in CINTE:
         capi = [-6.5, c.a_caso(-2.6, -1.9), c.a_caso(2.0, 3.0), 6.1 - c.a_caso(0, 0.5)]
         for a, b in zip(capi, capi[1:]):  # tre pezzi, giuntati di testa
-            N.striscia(c, M("nero"), N.passi(a + 0.006, b - 0.006, 0.6), lambda u, v, d, giu=giu, alta=alta, grossa=grossa: f(u, giu + alta * (0.5 - v), grossa - d), grossa + 0.03, NERO, smusso=0.10)
+            N.striscia(c, M("nero"), N.passi(a + 0.006, b - 0.006, 0.6), lambda u, v, d, giu=giu, alta=alta, grossa=grossa: f(u, giu + alta * (0.5 - v), grossa - d), grossa + 0.03, NERO * 1.1, smusso=0.10, orlo=1.25)
         for u in N.COSTE[:-1]:
             for k in (-0.06, 0.06):
                 p = f(u + k * 0.6, giu + k, grossa + 0.002)
                 punte.append(p), versi.append(p - f(u + k * 0.6, giu + k, grossa - 0.1))
-            if c.caso.random() < 0.55:
-                colatura(c, lambda x, y, o, giu=giu, alta=alta: f(x, giu + alta / 2 + y, o + 0.035), u, c.a_caso(0.25, 0.8), c.a_caso(0.06, 0.2), RUGGINE if c.caso.random() < 0.6 else SALE)
+            if c.caso.random() < 0.38:
+                colatura(c, lambda x, y, o, giu=giu, alta=alta: f(x, giu + alta / 2 + y, o + 0.035), u, 0.15 + 0.95 * c.caso.random() ** 2, c.a_caso(0.08, 0.32), RUGGINE if c.caso.random() < 0.6 else SALE)
     N.teste(c, punte, versi, 0.034)
 
 
@@ -659,7 +661,7 @@ def sartie(lato):
             for a, b in ((sotto - su * 0.15, gomito), (gomito, piede)):
                 N.trave(c, a, b, 0.055, 0.022, N.RUGGINE, fuori, M("ferro"))
             tubo(c, [piede - fuori * 0.01, piede + fuori * 0.045], 0.05, M("ferro"), N.RUGGINE, 8)
-            colatura(c, lambda x, y, o: f(x, 1.60 + y, o + 0.035), u * 0.96, c.a_caso(0.5, 1.1), c.a_caso(0.12, 0.22), RUGGINE)
+            colatura(c, lambda x, y, o: f(x, 1.60 + y, o + 0.035), u * 0.96, c.a_caso(0.2, 1.2), c.a_caso(0.12, 0.34), RUGGINE)
             bigotta(c, sotto, fuori, su)
             if lato < 0:
                 verso = albero - sotto

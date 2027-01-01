@@ -25,10 +25,10 @@ from corderia import costruisci, trave as trave_fine  # noqa: E402
 from pezzi_interni import assi_di  # noqa: E402
 from pezzi_veri import onda  # noqa: E402
 
-pv.LATI.update(fasciame_nero=1.0, cinta_nera=1.2, legno_scolpito=0.8, vetro_nave=1.0, colatura=1.0)
+pv.LATI.update(fasciame_nero=1.0, fasciame_consumato=1.0, cinta_nera=1.2, legno_scolpito=0.8, vetro_nave=1.0, colatura=1.0)
 TORNITO = pv.tornito  # quello vero: da lontano alla_buona() toglie i torniti piccoli, qui i ciottoli
 # superfici in assets/art/environments/narrows_porto/superfici/README.md: qui solo quale va dove
-MATERIE = dict(nudo="fasciame_nudo", pece="fasciame_nero", ponte="assi_calpestate", trave="trave_relitto", sole="legno_nave",
+MATERIE = dict(nudo="fasciame_nudo", pece="fasciame_nero", alto="fasciame_consumato", ponte="assi_calpestate", trave="trave_relitto", sole="legno_nave",
                marcio="stiva_legno", cabina="stiva_legno", fascia="trave_relitto", intaglio="legno_scolpito", nero="cinta_nera", vetro="vetro_nave", cola="colatura", fune="corda", ferro="ferro_nave", piombo="piombo", sasso="pietra_licheni")
 S = R.SCALA
 # tinte sopra i materiali: 1 e' il colore del materiale
@@ -75,13 +75,15 @@ def largo_prua(u, z):
 
 # ---------------------------------------------------------------- un'asse che segue una superficie
 
-def striscia(c, m, s, pos, spesso, colore, tappi=(True, True), dietro=None, smusso=0.05):
+def striscia(c, m, s, pos, spesso, colore, tappi=(True, True), dietro=None, smusso=0.05, orlo=None):
     """Asse chiusa. `pos(s, v, d)` da' i punti: s lungo l'asse, v di traverso da 0 a 1, d di quanto si entra (unita' della nave).
 
     Sei lati: la faccia, due smussi scuri che disegnano la giunta, i due fianchi, il retro (`dietro`: il suo materiale, se e' diverso)."""
     s = np.asarray(s, float)
     giro = [(0, 0), (1, 0), (1, 1), (0, 1)] if orti.LONTANO else [(smusso, 0), (1 - smusso, 0), (1, 0.3), (1, 1), (0, 1), (0, 0.3)]
     buio = np.array([1, 1, 0.8, 0.8] if orti.LONTANO else [1, 1, 0.30, 0.55, 0.55, 0.30])
+    if orlo and not orti.LONTANO:  # spigolo consumato, piu' chiaro della faccia: un pezzo che sporge si legge anche in ombra
+        buio[[2, 5]] = orlo
     v, d = np.array(giro, float).T
     k, n = len(giro), len(s)
     ss, vv, dd = np.repeat(s, k), np.tile(v, n), np.tile(d, n)
@@ -266,8 +268,8 @@ COSTE = np.array([-6.1, -5.5, -4.9, -4.3, -3.7, -3.05, -2.4, -1.8, -1.2, -0.6, 0
 
 
 def mano_poppa(k):
-    """La pece arriva fin sopra il ponte; le murate e la cabina restano di rovere ingrigito."""
-    return "pece" if k >= -1 else "nudo"
+    """La pece arriva fin sopra il ponte; le murate e la cabina hanno la pece consumata dal sole, con il rovere che affiora."""
+    return "pece" if k >= -1 else "alto"
 
 
 def poppa_fianco(lato):

@@ -26,6 +26,7 @@ si cambiano in un nuovo `.tres`, senza immagini nuove.
 | `assi_calpestate` | ponte: assi dove si passa | 1 | assi_calpestate, 2048 | 10.7 |
 | `canapa_grossa` | ponte: gomene portanti e corrimano | 0.16 | canapa_grossa, 1024 | 2.7 |
 | `fasciame_nero`, `cinta_nera` | nave nera: fasciame e cinte di pece | 1 e 1.2 | assi_mare e trave_vecchia, 2048 | 0 (già contate) |
+| `fasciame_consumato` | nave nera: fianchi della cabina, pece mangiata dal sole | 1 | assi_mare, 2048 | 0 (già contate) |
 | `legno_scolpito` | nave nera: cornici e stemma | 0.8 | come `legno_nave` | 0 (già contate) |
 | `vetro_nave` | nave nera: finestre e lanterna | - | nessuna | 0 |
 | `colatura` | ruggine e sale sotto i ferri, colore dai vertici | - | colatura_ca, 512 | 0.3 |
