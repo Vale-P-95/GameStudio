@@ -35,7 +35,7 @@ func take(level: Node3D, spots: PackedVector3Array = []) -> void:
 	_body.collision_mask = 0
 	level.add_child(_body)
 	for drawn: MeshInstance3D in level.find_children("*", "MeshInstance3D", true, false):
-		if not _is_ground(drawn, level):
+		if not is_ground(drawn, level):
 			continue
 		if not spots.is_empty() and not _is_met(drawn, spots):
 			continue
@@ -142,7 +142,7 @@ static func _is_met(drawn: MeshInstance3D, spots: PackedVector3Array) -> bool:
 	return false
 
 
-static func _is_ground(drawn: MeshInstance3D, level: Node3D) -> bool:
+static func is_ground(drawn: MeshInstance3D, level: Node3D) -> bool:
 	if drawn.mesh == null or not drawn.is_visible_in_tree() or drawn.visibility_range_begin > 0.0:
 		return false
 	if drawn.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:

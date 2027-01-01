@@ -74,6 +74,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Aperte: 716 (sentieri delle terrazze).
 
 ## Problemi aperti
+- **Vuoti del terreno nel porto (1/1/2027), non ancora corretti:** prati, muri e rupi sono fogli separati senza roccia dietro, e fra l'uno e l'altro si vede il mare. Ricerca automatica fatta; la roccia di fondo (`tools/blender/narrows_porto/zone/sottofondo.py`) è in prova e non è nella scena: lascia ancora fori e schegge.
 - Viste sul PC e non corrette: lampione con fiamma fuori, scogli a facce piatte, lastre rossicce squadrate, ciuffi neri alla base del palo.
 - Vista terrazze in QHD 17,88 ms, sopra il limite.
 - Un pino davanti alla porta di una casa barca e uno scrigno dentro il banco del pesce (PR 696).
