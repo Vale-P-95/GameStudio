@@ -69,6 +69,15 @@ func test_dodge_window_never_outlasts_the_dodge() -> void:
 	_player.lock_on.set_target(_hodag)
 	_player.input.dodge_pressed = true
 	await PhysicsTicks.run(self, 2)
+	var assisted := _player.stats.dodge_iframes * 2.0
+	var expected := minf(assisted, _player.stats.dodge_time)
+	assert_float(_player._dodge_iframes).is_equal_approx(expected, 0.001)
+	# Her roll is long enough that the largest assist stays inside it: a scale past the slider
+	# shows the limit itself.
+	await PhysicsTicks.run(self, ceili(_player.stats.dodge_time * 60.0) + 20)
+	GameSession.accessibility.dodge_window_scale = 10.0
+	_player.input.dodge_pressed = true
+	await PhysicsTicks.run(self, 2)
 	assert_float(_player._dodge_iframes).is_equal_approx(_player.stats.dodge_time, 0.001)
 
 

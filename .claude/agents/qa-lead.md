@@ -4,7 +4,7 @@ description: "Test strategy and process — test plan creation, bug severity ass
 tools: Read, Glob, Grep, Write, Edit, Bash
 model: inherit
 maxTurns: 20
-skills: [bug-report, release-checklist]
+skills: [bug-report]
 memory: project
 ---
 
