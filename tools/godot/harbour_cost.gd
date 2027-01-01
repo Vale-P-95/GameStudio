@@ -9,6 +9,7 @@
 ## With `definitivo` the definitive Wren takes the place of today's in one more picture.
 ## With `insieme` every view is measured whole and never taken apart; with `punti=`
 ## it stands in the places of an earlier run: a second size of the picture takes two minutes.
+## With `prova` it draws a few frames only, to prove that it runs: the figures are worth nothing.
 ## With `riva` it stands where rocks and plants fill the view, and looks for no other point.
 ## It takes the whole screen. It writes costi.json, costi.md and the pictures into <folder>, after
 ## every view, so that a run cut short still leaves what it measured. It stops with an error, and
@@ -146,7 +147,7 @@ func _ready() -> void:
 		var sides := args[1].split("x")
 		size = Vector2i(int(sides[0]), int(sides[1]))
 	DirAccess.make_dir_recursive_absolute(_folder)
-	_software = RenderingServer.get_video_adapter_name().contains("llvmpipe")
+	_software = _only_a_try(args)
 	if not await _fill_screen(size):
 		get_tree().quit(1)
 		return
@@ -192,6 +193,11 @@ func _ready() -> void:
 	_write()
 	print("HARBOUR|END|%.0f s" % _spent())
 	get_tree().quit(0 if _faults.is_empty() else 1)
+
+
+## Without a graphics card, or when asked with `prova`, a few frames only prove that it all runs.
+static func _only_a_try(args: PackedStringArray) -> bool:
+	return args.has("prova") or RenderingServer.get_video_adapter_name().contains("llvmpipe")
 
 
 ## The places to look from along `routes`: x and z, the height to look for the ground from, and the

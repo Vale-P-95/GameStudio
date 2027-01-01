@@ -364,6 +364,10 @@ def main():
     voci = json.loads(dati.elenco.read_text(encoding="utf-8"))
     if dati.solo:
         voci = [voce for voce in voci if voce["nome"] in dati.solo.split(",")]
+    # "HEAD": la versione su cui sta già la copia, quella che si gioca. Nessun cambio di versione.
+    for voce in voci:
+        if voce["commit"] == "HEAD":
+            voce["commit"] = git(dati.copia, "rev-parse", "HEAD").strip()
     uscita = dati.uscita.resolve()
     if uscita.is_relative_to(dati.copia.resolve()):
         legge.error("--uscita deve stare fuori dalla copia")
