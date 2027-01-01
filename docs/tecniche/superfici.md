@@ -56,6 +56,20 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Limiti:** I piani della locanda e della veleria hanno erba e terra provvisorie, finché non si pavimentano.
 - **Provato e scartato:** prato steso intero sotto locanda e veleria (nella locanda copriva il pavimento vero di pochi millimetri, e si camminava sull'erba: ora si apre sulla pianta dei muri, col taglio nascosto sotto di essi e la soglia chiusa), muro della banchina nuovo sopra quello vecchio della loggia (due facce nello stesso punto: la vecchia usciva a macchie chiare dagli orli netti, e sembrava un difetto della fascia di marea; ora il vecchio non si costruisce più, 47.000 triangoli in meno), file di pezzi una sopra l'altra a piombo (sotto restava un vuoto scuro: ora ogni fila arretra e parte più in basso); arco tutto coperto di pezzi scansionati (un mucchio di massi: ora solo ai piedi); rupe di fondo con lo scoglio basso della riva (liscia e marrone: ora una parete fessurata); prato steso fino all'orlo del rettangolo (lembi d'erba sospesi: ora finisce dove finisce la roccia); orlo frastagliato delle scansioni prolungato com'è (il fianco diventava una tenda a strisce: ora l'orlo si distende a ogni passo e ha lo spigolo vivo, e gli spigoli della rupe portano pezzi messi in diagonale); spiaggia con la sola sabbia scansionata (liscia e uguale da lontano: ora increspature del vento a chiazze, gusci sparsi e sabbia asciutta più chiara).
 
+### Raccordi fra i fogli del terreno
+- **Che cosa fa:** Chiude le fessure fra prati, muri e rupi da cui si vedeva il mare.
+- **Stato:** nel porto di prova. Messa il 1/1/2027.
+- **Dove sta:** `tools/blender/narrows_porto/zone/{vuoti,raccordi}.py`, `tools/godot/harbour_surfaces.tscn`, nodo `Raccordi` in `narrows_zone.tscn`.
+- **Costo:** 16.384 triangoli, 1,4 MB, nessuna texture nuova; triangoli per fotogramma fra +0,1 e +0,9% in dieci viste. Millisecondi sul PC non misurati.
+- **Fonte:** inventata.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/vuoti-terreno-2027-01-01.jpg)
+- **Problema:** ogni terreno è un foglio tagliato sulla sua forma grigia, senza niente dietro: dove due fogli non si toccano si vede il mare.
+- **Come funziona:** `harbour_surfaces` scrive ciò che il gioco disegna. Da lì tre tipi di pezzi: l'orlo basso vero di rupi e fronti continua in giù; il prato si allarga fin sotto il muro o la rupe accanto; dietro una crepa stretta si mette la pelle della forma grigia, sempre più indietro dei fogli visibili. I materiali si stendono sul mondo, quindi il disegno continua senza stacco.
+- **Come si usa:** [come si rifà](../../assets/art/environments/narrows_porto/README.md). `vuoti.py` elenca i posti sospetti visti dagli occhi di Wren: è un elenco da guardare, non il conto dei difetti, perché una rupe guardata di striscio dà lo stesso segnale.
+- **Controlli:** `test_no_gap_in_the_ground_shows_the_sea` guarda sette punti dagli screen di Valerio.
+- **Limiti:** si rilancia quando cambia un terreno. Se in un posto nuovo due fogli non si toccano, va aggiunto un pezzo a mano in `raccordi.py`.
+- **Provato e scartato:** roccia di fondo sotto tutto il porto (117.734 triangoli, 10,9 MB, 5-14% di triangoli in più a fotogramma nella prima prova, e restavano fori e schegge).
+
 ### Suoli cuciti dalle tavole approvate
 - **Che cosa fa:** Ricava i terreni che si ripetono dalle tavole approvate, senza giunte visibili.
 - **Stato:** in gioco. Nelle sette terre.
@@ -234,7 +248,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Lastre del selciato e assi del pontile da scansioni, a confronto con le foto
 - **Che cosa fa:** Dà al selciato del porto e al pontile una superficie propria, diversa da quella dei muri e delle travi.
-- **Stato:** nel porto di prova. Lastre e fughe sui modelli della banchina; il pontile è pronto ma non montato.
+- **Stato:** nel porto di prova. Lastre e fughe sui modelli della banchina; il pontile è stato rifatto l'1/1/2027 ([scheda](edifici.md#pontile-cancello-dello-scivolo-e-panca-incastri-veri-e-due-ante-disuguali)).
 - **Dove sta:** `tools/blender/narrows_porto/materiali_esterni.py`, `pontile.py`, `lastricato` in `pezzi_veri.py`; scatti con `tools/godot/harbour_floor_shots.tscn`.
 - **Costo:** calcolato in BC7 con mipmap: lastre 48 MB, assi 48 MB, fughe 3 MB. Millisecondi non misurati.
 - **Fonte:** adattata. Scansioni CC0 di Poly Haven, toni presi dalla tavola dei materiali e da foto vere.

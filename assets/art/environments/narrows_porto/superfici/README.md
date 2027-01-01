@@ -33,9 +33,12 @@ si cambiano in un nuovo `.tres`, senza immagini nuove.
 | `ferro_forgiato` | staffe, fasce, catene, chiodi | 0.5 | ferro_forgiato, 1024 | 2.7 |
 | `ferro_carico` | montacarichi: catene, ganci, fasce lucidate dall'uso | 0.5 | ferro_forgiato, 1024 | 0 (già contate) |
 | `ferro_arrugginito` | chiodi e ferri del relitto | 0.5 | ferro_rugginoso, 1024 | 2.7 |
-| `larice_marea` | pontile della spiaggia | 1 | assi_mare, 2048 | 0 (già contate) |
-| `quercia_catrame` | cancello dello scivolo | 1.2 | trave_vecchia, 2048 | 0 (già contate) |
+| `larice_marea` | pontile della spiaggia: assi e travi | 1 | assi_mare, 2048 | 0 (già contate) |
+| `larice_palo` | pontile della spiaggia: pali, con il piede bagnato | 1 | assi_mare, 2048 | 0 (già contate) |
+| `quercia_catrame` | cancello dello scivolo | 1 | assi_calpestate, 2048 | 0 (già contate) |
+| `ferro_cancello` | bandelle, chiodi e ganci del cancello: ferro consumato, si stacca dal legno scuro | 0.5 | ferro_forgiato, 1024 | 0 (già contate) |
 | `scafo_miele` | panca con vista | 1 | assi_calpestate, 2048 | 0 (già contate) |
+| `scafo_seduta` | panca con vista: dove ci si siede; assi cambiate del pontile | 1 | assi_calpestate, 2048 | 0 (già contate) |
 | `roccia_viva` | scogli e rupe della secca | 1.8 | roccia_viva, 2048 | 10.7 |
 | `muschio_fitto` | pietra coperta, gocciolatoi, lato nord | 1.5 | granito, 2048 | 0 (già contate) |
 | `fango` | secca e piede dei pali | 1.5 | fango, 1024 | 2.7 |
@@ -44,4 +47,4 @@ si cambiano in un nuovo `.tres`, senza immagini nuove.
 
 Denti di cane (strato sopra pietra e legno, sotto la marea): 2.7 MB. Comuni a tutti (tre trame, licheni e muschio, scaglie): 14.7 MB.
 
-**Totale con tutto in memoria: 137 MB per 31 materiali** (BC7 con mipmap, calcolato). Un materiale del porto di prima ne pesa circa 48.
+**Totale con tutto in memoria: 137 MB per 34 materiali** (BC7 con mipmap, calcolato). Un materiale del porto di prima ne pesa circa 48.

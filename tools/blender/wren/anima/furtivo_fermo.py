@@ -27,7 +27,10 @@ import tocca_corpo  # noqa: E402
 FERMI = slice(0, 7)  # fotogrammi del video in cui l'attore sta fermo
 PASSO = slice(36, 84)  # il ciclo del passo: la posa ferma si misura rispetto alla sua media
 CICLO = 8.0  # secondi: due respiri
-PIATTO = {"L": -17.0, "R": -24.0}  # beccheggio letto dalla presa a piede piatto
+# l'attore tiene il piede dietro sulla punta. Wren lo posa tutto: il piede viene avanti e il bacino sale, se no la caviglia
+# si piegherebbe oltre il naturale
+AVANTI_DIETRO = 0.22  # metri
+SU_BACINO = 0.02  # metri
 SCENDE, SALE = 0.6, 0.6  # secondi
 ALZA = 0.055  # metri: quanto si alza il piede che fa il passo
 LATI = (("L", "Left"), ("R", "Right"))
@@ -53,17 +56,16 @@ def posa_ferma(percorso, gamba):
         s["clavicola" + q] = np.array([1.0 if q == "L" else -1.0, 0, 0])
         ca, gi = C.verso(p("Foot") - p("UpLeg")), p("Leg") - p("UpLeg")
         s["ginocchio" + q] = C.verso((gi - (gi * ca).sum(1)[:, None] * ca).mean(0))
-        punta = (p("ToeBase") - p("Foot")).mean(0)
-        alzato = PIATTO[q] - np.degrees(np.arctan2(punta[2], -punta[1]))
-        s["tallone" + q] = float(alzato) if alzato > 8 else 0.0
         s["pianta" + q] = (p("ToeBase") - d[:, 0]).mean(0)
+    s["piantaR"][1] -= AVANTI_DIETRO
+    s["quota"] += SU_BACINO
     return s
 
 
-def piede_a(forma, q, perno, giro, tallone, alto=0.0):
-    """Caviglia con l'avampiede fermo in `perno` (x, y) e il tallone alzato di `tallone` gradi."""
+def piede_a(forma, q, perno, giro):
+    """Caviglia con la pianta a terra e l'avampiede fermo in `perno` (x, y)."""
     cav, pia = (np.array(forma[q][k], float) for k in ("caviglia", "pianta"))
-    return np.array([*perno, pia[2] + alto]) + C.giro("Z", giro) @ C.giro("X", tallone) @ (cav - pia)
+    return np.array([*perno, pia[2]]) + C.giro("Z", giro) @ (cav - pia)
 
 
 def piedi_fermi(s, forma):
@@ -72,7 +74,7 @@ def piedi_fermi(s, forma):
     cav, pia = (np.array(forma["R"][k], float) for k in ("caviglia", "pianta"))
     destro = np.array([x, y]) + (C.giro("Z", giro) @ (pia - cav))[:2]
     bacino = destro - s["piantaR"][:2]
-    return {"R": (destro, giro, s["talloneR"]), "L": (bacino + s["piantaL"][:2], 5.0, s["talloneL"])}, bacino
+    return {"R": (destro, giro), "L": (bacino + s["piantaL"][:2], 5.0)}, bacino
 
 
 def vivo(ob, s, forma):
@@ -95,9 +97,9 @@ def vivo(ob, s, forma):
     regole = F.REGOLE | {"quota": F.REGOLE["quota"] + s["quota"], "bacino_verticale": 1.0}
 
     def piede(q, _c, _forma, _regole):
-        perno, giro, tallone = fermi[q]
+        perno, giro = fermi[q]
         uno = np.ones(n)
-        return np.outer(uno, piede_a(forma, q, perno, giro, tallone)), -tallone * uno, 0 * t, giro, uno > 0, {"tallone": 0}
+        return np.outer(uno, piede_a(forma, q, perno, giro)), 0 * t, 0 * t, giro, uno > 0, {"tallone": 0}
 
     c["vivo"] = {q: [V.dita_vive(x * 2, q) for x in t] for q in "LR"}
     C.piede = piede
@@ -128,7 +130,7 @@ def ferma(presa, rig, uscita):
     appoggia_giacca.appoggia(ob, c["n"] + 1, True)
     appoggia_cintura.appoggia(ob, c["n"], True)
     bpy.context.scene.frame_end = c["n"]
-    print("posa ferma:", {k: np.round(x, 2).tolist() for k, x in s.items() if k.startswith(("quota", "tallone", "pianta"))}, "bacino", round(misure["quota"], 3))
+    print("posa ferma:", {k: np.round(x, 2).tolist() for k, x in s.items() if k.startswith(("quota", "pianta"))}, "bacino", round(misure["quota"], 3))
     bpy.ops.wm.save_as_mainfile(filepath=uscita, compress=True)
 
 
@@ -181,8 +183,8 @@ def passaggio(rig, da, a, uscita, nome, durata, scende):
             (p0, g0), (p1, g1) = prima[q], dopo[q]
             perno = p0 + (p1 - p0) * w + np.array([0, 0, ALZA * np.sin(np.pi * passo) ** 2 if q == "L" else 0.0])
             r = unisci(da[0][f"DEF-foot.{q}"], a[0][f"DEF-foot.{q}"], w)
-            if q == "L":  # il tallone si stacca per primo, la punta tocca per prima
-                r = r @ C.giro("X", 16.0 * np.sin(np.pi * passo))
+            if q == "L":  # il tallone si stacca per primo, poi il piede torna pari e si posa intero
+                r = r @ C.giro("X", 24.0 * np.sin(np.pi * passo) * (1 - passo))
             cav = perno + r @ (P.testa[f"DEF-foot.{q}"] - np.array(forma[q]["pianta"], float))
             an, verso_g = P.posto(f"DEF-thigh.{q}"), C.verso(g0 * (1 - w) + g1 * w)
             g, cav, _ = C.due_ossa(an, cav, *lunga[q], verso_g, 0.998)

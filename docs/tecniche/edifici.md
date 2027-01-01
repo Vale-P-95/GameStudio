@@ -240,6 +240,16 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Immagine:** [resa in Godot](../../production/qa/evidence/narrows-porto/casotto-cava-spiaggia-2026-12-30.jpg)
 - **Errori da non rifare:** E-291, E-307. I blocchi con la texture dello scisto sembravano granito arrugginito: ora sono la pietra grigia del porto virata al blu.
 
+### Pontile, cancello dello scivolo e panca: incastri veri e due ante disuguali
+- **Che cosa fa:** sostituisce tre pezzi grigi con costruzioni in cui si vede che cosa regge che cosa, e fa aprire davvero il cancello.
+- **Stato:** nel porto di prova dal 1/1/2027, nodi `Pontile`, `Cancello` e `Panca`; approvati da Valerio l'1/1/2027.
+- **Dove sta:** [pontile_cancello_panca.py](../../tools/blender/narrows_porto/zone/pontile_cancello_panca.py), [zone_gate.gd](../../src/levels/narrows_porto/zone/zone_gate.gd), voce `ante_aperte` in [zone.py](../../tools/blender/narrows_porto/zone/zone.py); prova `test_gate_of_the_slide_opens_its_two_leaves_out_of_the_way`.
+- **Come funziona:** traverse incassate nei pali e chiuse da un perno, travi lunghe sopra, assi che finiscono sul filo dei pali. Il cancello ha un'anta da 1,6 m che gira verso il piazzale e una da 3,4 m che gira verso la cava, perché due ante uguali urterebbero lo scivolo. I gangheri stanno nella fessura fra montante e anta, così l'anta ruota senza entrare nel legno. Chiuso e aperto sono la stessa costruzione, girata attorno al perno; aperto, la sbarra torna nei due ganci dell'anta larga. Le ante aperte fermano Wren con due scatole scritte nella pianta.
+- **Costo:** da vicino pontile 70 mila triangoli in 3 pezzi, cancello 41 mila in 2, panca 5 mila; da lontano 2.700 in tutto. Nessuna texture nuova: usa quelle delle superfici del porto. Millisecondi e memoria sul PC non misurati.
+- **Fonte:** nostra, sulle tavole approvate da Valerio l'1/1/2027; perni, colate di ruggine e piede scuro dei pali confrontati con foto vere di pontili.
+- **Immagine:** [tavola, grigio e modello](../../production/qa/evidence/narrows-porto/pontile-cancello-panca-2027-01-01.jpg)
+- **Errori da non rifare:** nell'anteprima di Blender nascondere i pezzi `Lontano_*`, altrimenti si sovrappongono e sembrano macchie sul legno. Il verso di un'anta aperta si controlla sul pezzo disegnato, non solo sulla scatola che ferma Wren: la stretta era disegnata dalla parte opposta e la prova passava lo stesso; ora la prova legge anche il disegno. Su un cancello grande `trave_vecchia` (tagliata d'ascia) sembra pietra ondulata: per le assi serve il legno segato di `assi_calpestate`. Il ferro nuovo su legno scuro sparisce: `ferro_cancello` è più chiaro e meno metallico. Il colore dei vertici moltiplica: per sbiancare un legno caldo serve un tono freddo, e una tinta del materiale più alta. Ogni lato si guarda anche al sole: dalla cava il cancello lo prende alle 11, a mezzogiorno è in ombra.
+
 ### Discesa agli scogli e scaletta del montacarichi: gradini di tre pietre, rupe a terrazze, botola che si apre da sotto
 - **Che cosa fa:** Le tre rampe che dal ciglio della vedetta scendono alla secca, e le tre scale a pioli dietro il montacarichi, dalla cantina al cortile della locanda.
 - **Stato:** nel porto di prova dal 29/12, solo nella scena con le zone nuove (nodi `Discesa`, `DiscesaTerra`, `DiscesaPiante`, `Scaletta`, `ScalettaTerra`).
@@ -312,6 +322,16 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** nostra, nessun credito.
 - **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/oggetti-agganciati-2027-01-01.jpg)
 - **Errori da non rifare:** E-311, E-312.
+
+### Vuoti nei muri finiti: un modello solo di riempimenti, trovati con i raggi
+- **Che cosa fa:** chiude i punti dei muri, delle scale e degli archi del porto da cui si vedeva il cielo o il buio, senza rifare i modelli già approvati.
+- **Stato:** nel porto di prova dal 1/1/2027, nodo `Riempimenti` della scena a zone; da far vedere a Valerio.
+- **Dove sta:** [riempimenti.py](../../tools/blender/narrows_porto/zone/riempimenti.py) scrive `riempimenti.glb`; prova `test_the_walls_have_no_holes_to_look_through`.
+- **Come funziona:** dalle viste degli screen si lanciano raggi contro tutti i modelli del porto: dove passano c'è il vuoto. Ogni vuoto prende quello che avrebbe un muro vero, con gli stessi aiutanti degli edifici (stessa pietra, stessi giunti): letto di malta sotto i gradini, cuore dietro lo spigolo e sopra l'arco, corsi interi sotto un parapetto. Nei muretti a secco un raggio ogni centimetro trova i buchi neri larghi più di 5 cm, e una scaglia della stessa misura li chiude.
+- **Costo:** 135 mila triangoli in otto pezzi sparsi nel porto, 78 mila negli orti (LOD automatici di Godot); nessuna texture nuova; cinque pezzi fanno ombra. Ms sul PC non misurati.
+- **Fonte:** nostra, nessun credito.
+- **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/muri-senza-vuoti-2027-01-01.jpg)
+- **Errori da non rifare:** E-335, E-336. Se si rifà un edificio si rilancia anche `riempimenti.py`, che ne legge le misure.
 
 ### Piante da raccogliere negli orti
 - **Che cosa fa:** quattro piante curative con sagoma e colore diversi, riconoscibili da lontano, da raccogliere o masticare per un effetto a tempo.

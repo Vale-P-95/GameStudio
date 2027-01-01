@@ -6,18 +6,23 @@
 - `porta_porto.glb`, `scala_porta.glb`, `rimessa_barche.glb`, `case_terrazza.glb`: gli altri edifici, ognuno dallo script con lo
   stesso nome in `tools/blender/narrows_porto/`. Dopo una modifica a `pianta.py`: `esporta.py`, poi i cinque script.
   Anteprima in 30 secondi senza Godot: `anteprima.py`.
-- `pontile.glb`: il pontile della spiaggia (assi, travi, pali, chiodi), da `pontile.py`, già nelle misure della pianta delle zone.
-  Non è ancora montato nel porto.
+- `pontile.glb`, `cancello.glb`, `panca.glb`: pontile della spiaggia, cancello dello scivolo (chiuso e aperto) e panca con vista, da
+  `zone/pontile_cancello_panca.py CARTELLA [pontile] [cancello] [panca]`, nelle misure della pianta delle zone. Superfici nuove: le
+  anteprime si fanno in Godot, `anteprima.py` non le conosce.
 - `lanterne.glb`: le cinque lanterne, da `lanterne.py`, che stampa anche i punti delle fiamme da mettere nella scena.
 - `cengia.glb`: da `zone/cengia.py`, che scrive anche le piante `src/levels/narrows_porto/zone/ledge_plants.tres`. `rupe.tres` è la roccia della riva, con le stesse texture.
 - `scale_alte.glb` e `protezioni.glb`: da `zone/scale_alte.py` e `zone/protezioni.py`, che scrive anche le piante `src/levels/narrows_porto/zone/fence_plants.tres`.
 - `orti.glb` e `orti_terra.glb`: da `python zone/orti.py assets/art/environments/narrows_porto src/levels/narrows_porto/zone`, che scrive anche
   `orti_plants.tres` e `orti_erba.tres` e stampa le distanze di `far_from`. Si rilancia se cambia `zone_grigio.json`, `riva_porto.glb` o `ortaggi.glb`.
+- `riempimenti.glb`: malta e sassi che chiudono i vuoti degli altri modelli, da `zone/riempimenti.py CARTELLA` (7 secondi). Legge `orti.glb` e le misure degli
+  altri script: si rilancia dopo di loro.
 - `corderia.glb`, `corderia_terra.glb`, `vedetta.glb`, `vedetta_terra.glb`: da `zone/corderia.py` e `zone/vedetta.py`, stessi argomenti degli orti; scrivono anche
   `corderia_erba.tres` e `vedetta_erba.tres` e stampano `far_from`. Si rilanciano se cambia `zone_grigio.json` o `riva_porto.glb`.
 - `locanda_fuori.glb`: la locanda da fuori con pergola, tavoli e botti, da `zone/locanda_fuori.py assets/art/environments/narrows_porto`, che stampa anche `far_from`.
   `intonaco_locanda`, `trave_locanda`, `trave_pergola`, `ceppo_vite`, `ardesia_locanda`: varianti di `intonaco_rosa`, `trave_vecchia`, `trave_al_sole`, `corteccia_vite`, `ardesia_licheni`, stesse immagini. `vetro_soffiato`: i vetri, senza immagini.
   `foglia_vite_*.webp`: le foglie della pergola, da `zone/foglia_vite.py`. La scena è `src/levels/narrows_porto/zone/locanda_fuori.tscn`.
+- `raccordi.glb`: i pezzi che uniscono prati, rupi e muri. Prima `godot --headless --path . res://tools/godot/harbour_surfaces.tscn -- CARTELLA`, poi
+  `python3 tools/blender/narrows_porto/zone/raccordi.py CARTELLA` (20 secondi, senza Blender). Si rilancia se cambia uno dei terreni vicini.
 - `gru_ruota.glb`, `torre_luce.glb`: da `gru_ruota.py` e `torre.py`, con dentro anche le versioni lontane (`Lontano_*`). I pezzi
   della gru nascono attorno al loro perno; se cambia un perno, `gru_ruota.py --perni` dà i numeri per il nodo `Gru`.
 - `riva_scivolo.glb`: scala sull'acqua, scivolo, spalle e parapetti, da `riva.py`, che stampa anche le distanze di `far_from`.
