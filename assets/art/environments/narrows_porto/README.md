@@ -25,6 +25,7 @@
   `foglia_vite_*.webp`: le foglie della pergola, da `zone/foglia_vite.py`. La scena è `src/levels/narrows_porto/zone/locanda_fuori.tscn`.
 - `raccordi.glb`: i pezzi che uniscono prati, rupi e muri. Prima `godot --headless --path . res://tools/godot/harbour_surfaces.tscn -- CARTELLA`, poi
   `python3 tools/blender/narrows_porto/zone/raccordi.py CARTELLA` (20 secondi, senza Blender). Si rilancia se cambia uno dei terreni vicini.
+- `forca.glb`: la forca piantata nel mucchio d'alghe degli orti, da `zone/forca.py CARTELLA` (1.050 triangoli, 132 da lontano).
 - `gru_ruota.glb`, `torre_luce.glb`: da `gru_ruota.py` e `torre.py`, con dentro anche le versioni lontane (`Lontano_*`). I pezzi
   della gru nascono attorno al loro perno; se cambia un perno, `gru_ruota.py --perni` dà i numeri per il nodo `Gru`.
 - `riva_scivolo.glb`: scala sull'acqua, scivolo, spalle e parapetti, da `riva.py`, che stampa anche le distanze di `far_from`.
@@ -51,6 +52,7 @@
 | scisto | 1,6 m, 4K (orm 2K) | [tiger_rock](https://polyhaven.com/a/tiger_rock), con `zone/materiali_corderia.py` | 48 MB |
 | arenaria | 1,7 m, 4K (orm 2K) | [rock_2](https://polyhaven.com/a/rock_2), con `zone/materiali_corderia.py` | 48 MB |
 | legno_barca | 0,8 m, 2K | [wood_peeling_paint_weathered](https://polyhaven.com/a/wood_peeling_paint_weathered), con `zone/materiali_corderia.py` | 16 MB |
+| fasciame_*, stiva_legno, trave_relitto, legno_nave, cabina_*, ferro_nave (relitto) | 1 m (ferro 0,5) | nessuna texture sua: vedi [superfici](superfici/README.md) | 0 MB |
 | tela_sacco | 0,8 m, 2K | [rough_linen](https://polyhaven.com/a/rough_linen), con `zone/materiali_corderia.py` | 16 MB |
 | corno_bue | un corno, 1K | nessuna, fatto da `zone/materiali_corderia.py` | 4 MB |
 | corda (cime, rete, vimini) | 0,12 m, 512 | nessuna, fatta dallo script | 0,7 MB |

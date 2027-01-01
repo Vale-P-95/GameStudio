@@ -17,8 +17,9 @@ LATI.update({"quercia_carico": 1.2, "ferro_carico": 0.5})
 LATI.update({
     "intonaco_rosa": 2, "intonaco_rosa_riparo": 2, "intonaco_rosa_rovinato": 2, "ardesia_licheni": 1.5, "trave_vecchia": 1.2, "trave_al_sole": 1.2,
     "corteccia_vite": 0.5, "assi_mare": 1, "assi_mare_umide": 1, "tela_cerata": 1.2, "tela_cerata_bagnata": 1.2, "granito": 1.5,
-    "blocchi_pilone": 1.5, "blocchi_al_sole": 1.5, "tela_ocra": 1.2, "assi_calpestate": 1, "canapa_grossa": 0.16, "fasciame_rosso": 1, "fasciame_ocra": 1, "fasciame_nudo": 1,
-    "legno_marcio": 0.8, "ferro_forgiato": 0.5, "ferro_arrugginito": 0.5, "larice_marea": 1, "larice_palo": 1, "ferro_cancello": 0.5, "quercia_catrame": 1, "scafo_miele": 1, "scafo_seduta": 1,
+    "blocchi_pilone": 1.5, "assi_calpestate": 1, "canapa_grossa": 0.16, "fasciame_rosso": 1, "fasciame_ocra": 1, "fasciame_nudo": 1, "fasciame_pece": 1, "cabina_rossa": 1, "cabina_ocra": 1, "stiva_legno": 1,
+    "ferro_nave": 0.5, "legno_nave": 1, "trave_relitto": 1, "legno_marcio": 0.8, "ferro_forgiato": 0.5, "ferro_arrugginito": 0.5, "larice_marea": 1, "quercia_catrame": 1, "scafo_miele": 1, "blocchi_al_sole": 1.5,
+    "tela_ocra": 1.2, "larice_palo": 1, "ferro_cancello": 0.5, "scafo_seduta": 1,
     "roccia_viva": 1.8, "muschio_fitto": 1.5, "fango": 1.5, "bronzo_verde": 0.5, "piombo": 0.5,
 })
 # il colore dei vertici arriva lineare al gioco: qui si scrive come lo si vede
@@ -201,11 +202,12 @@ def corsi(can, alto, da=0.22, a=0.36):
 
 
 def muro(can, largo, alto, posa, spesso=0.18, pezzo=(0.28, 0.62), corso=(0.22, 0.36), giunta=0.012, sporge=0.018,
-         fondo=None, chiara=1.0, passo=0.16, sporco=0.35, tono=None, tondo=0.03, storto=0.012, muschio=None):
+         fondo=None, chiara=1.0, passo=0.16, sporco=0.35, tono=None, tondo=0.03, storto=0.012, muschio=None, malta_fitta=False):
     """Muro di pietre squadrate a corsi irregolari, davanti a un piano di malta.
 
     Locale: x lungo il muro, y dentro il muro (0 = faccia), z in alto. `fondo(x)`: sotto quella quota il muro non c'è,
     così le pietre si tagliano sopra gli archi. `sporco`: quanto si scurisce il primo mezzo metro.
+    `malta_fitta`: la malta ha un punto ogni palmo, per le stanze dove la luce calcolata sta sui punti.
     `tono(z)`: tinta in più secondo l'altezza. `storto`: quanto le pietre escono di squadra. `muschio(z)`: da 0 a 1.
     """
     fondo = fondo or (lambda x: np.zeros_like(x))
@@ -239,7 +241,7 @@ def muro(can, largo, alto, posa, spesso=0.18, pezzo=(0.28, 0.62), corso=(0.22, 0
             verde = muschio((z0 + z1) / 2) * can.a_caso(0, 1) if muschio else 0
             blocco(can, "pietra", (b - a - giunta, spesso, h), porta, tondo * can.a_caso(0.7, 1.5), passo, 0.005, storto, c,
                    senza=((1, 1),), dentro=0.35, muschio=verde)
-        xs = np.linspace(0, largo, max(2, int(largo / 0.12)) if fondo(np.array([0.0, largo / 2, largo])).any() else 2)
+        xs = np.linspace(0, largo, max(2, int(largo / 0.12)) if malta_fitta or fondo(np.array([0.0, largo / 2, largo])).any() else 2)
         giu = np.minimum(np.maximum(z0, fondo(xs)), z1)
         q = np.stack([np.r_[xs, xs], np.full(len(xs) * 2, 0.035), np.r_[giu, np.full(len(xs), z1)]], 1)
         n = len(xs)
@@ -463,7 +465,7 @@ def filo(can, punti, raggio, materiale="corda", colore=(0.62, 0.50, 0.33), k=5):
     q = (p[:, None] + raggio * (np.cos(b)[None, :, None] * u[:, None] + np.sin(b)[None, :, None] * v[:, None])).reshape(-1, 3)
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
     f, uv = [], []
-    giro = 2 * math.pi * raggio
+    giro = 2 * math.pi * float(np.max(raggio))  # `raggio` puo' cambiare lungo il cavo: (punti, 1, 1)
     for i in range(len(p) - 1):
         for j in range(k):
             f.append([i * k + j, i * k + (j + 1) % k, (i + 1) * k + (j + 1) % k, (i + 1) * k + j])  # la faccia guarda fuori

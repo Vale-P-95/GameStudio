@@ -21,6 +21,7 @@ import numpy as np
 
 QUI = Path(__file__).parent
 sys.path[:0] = [str(QUI), str(QUI.parent), str(QUI.parent.parent / "narrows_porto_verde")]
+import cengia  # noqa: E402
 import danni  # noqa: E402
 import orti  # noqa: E402
 import pezzi_veri as pv  # noqa: E402
@@ -278,6 +279,43 @@ def muro_vedetta(c):
     V.muratura(c, lungo, alto, verso("ovest", V.PIEDE, V.X1 + 0.035, V.Q - V.SOTTO), cima=cima, muschio=lambda z: 0.12 + 0.5 * math.exp(-z / 0.35))
 
 
+# ---------------------------------------------------------------- bocca della cantina
+
+def bocca_cantina():
+    """La roccia attorno alla bocca della cantina: la soglia fra la cengia e la sala, le due spalle e l'architrave. Prima c'erano falde
+    della rupe disegnata per il porto senza cantina, tagliate e sospese (le toglie cantina_rupe.py), e sotto si vedeva il mare.
+    Stessi strati della cengia, nello stesso posto del mondo; dove si passa la roccia si ritira e non sporge dal grigio."""
+    bm = cengia.bmesh.new()
+    for q in ((0.85, 5.05, 48.95, 52.4, -3.2, 0.485), (1.15, 2.72, 52.02, 54.12, -3.2, 5.75), (4.83, 5.7, 48.75, 50.38, 0.2, 5.75), (1.15, 5.7, 49.05, 50.3, 5.28, 6.3),
+              (1.15, 2.72, 50.0, 54.12, 5.28, 6.3)):
+        cengia.cubo(bm, *q)
+    me = cengia.pelle(bm, 0.085)
+    p, n = cengia.st.leggi(me)
+    x, z, y = p[:, 0], p[:, 1], -p[:, 2]
+    forma, fuori, _ = cengia.st.rilievo(p, n, cengia.rumore, cengia.frattale)
+    lato = cengia.sfuma(1 - np.abs(n[:, 1]), 0.35, 0.8)
+    piatta = n * (1, 0, 1)
+    piatta /= np.maximum(np.linalg.norm(piatta, axis=1), 0.2)[:, None]
+    mare = cengia.sfuma(-n[:, 0], 0.15, 0.7) * (x < 3)  # solo verso l'acqua puo' sporgere, e non si ritira oltre l'orlo della grotta (x 1,3)
+    spinta = np.clip(0.6 * fuori + 0.35 * forma + 0.18 * mare, -0.22 + 0.10 * mare, mare * (0.16 + 0.30 * cengia.sfuma(z, 0.9, 1.8)))
+    q = p + piatta * (spinta * lato)[:, None]
+    sotto = n[:, 1] < -0.5
+    q[:, 1] += np.where(sotto, 0.10 * np.abs(cengia.rumore(p, 0.9, 35)), 0)
+    me.vertices.foreach_set("co", cengia.blender(q).ravel())
+    cengia.st.togli(me, lambda c: c[:, 1] < -2.9)
+    me = cengia.st.riduci(me, 9000)
+    p, n = cengia.st.leggi(me)
+    cengia.colora(me, p, cengia.crepe(p, n), 0.95)
+    me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+    me.set_sharp_from_angle(angle=math.radians(38))
+    me.uv_layers.new(name="UVMap")
+    me.materials.clear()
+    me.materials.append(bpy.data.materials.new("rupe"))
+    o = bpy.data.objects.new("RiempieCantina", me)
+    bpy.context.scene.collection.objects.link(o)
+    print(o.name, sum(len(f.vertices) - 2 for f in me.polygons), "triangoli ['rupe']")
+
+
 LAVORI = {"RiempieTorre": lambda c: (scala_torre(c), angolo_ripiano(c)), "RiempieArchi": lambda c: (archi_loggia(c), sopra_la_porta(c)), "RiempieRimessa": spigolo_rimessa,
           "RiempieCase": lambda c: (camino(c), fra_le_case(c)), "RiempieVeleria": sotto_la_veleria, "RiempieScale": angolo_scale, "RiempieOrti": scaglie, "RiempieVedetta": muro_vedetta}
 
@@ -289,6 +327,7 @@ def costruisci(uscita):
         fai(c)
         o = c.finisci(nome)
         print(nome, sum(len(p.vertices) - 2 for p in o.data.polygons), "triangoli", [m.name for m in o.data.materials])
+    bocca_cantina()
     bpy.ops.export_scene.gltf(filepath=str(Path(uscita) / "riempimenti.glb"), **orti.FILE)
 
 

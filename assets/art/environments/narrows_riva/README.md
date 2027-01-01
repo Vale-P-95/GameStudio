@@ -7,7 +7,7 @@
 - `piante_rupe.glb`: festuca, ginestrone ed erica in tre forme, pino marittimo quasi dritto in quattro (da 5 a 9,6 m), tre livelli.
   I pini vanno in un `ShorePlants` a parte, con distanze 9, 60 e 600 m; le piante basse con 8, 26 e 140.
 - `alberi_porto.glb`: corbezzolo (5 m), leccio (7 m) e Hawserwood (8 m), tre livelli. Stanno accanto ai pini in `harbour_shore.tscn`; posti in `harbour_trial_trees.tres`, suolo sotto ogni piede in `harbour_trial_feet.tres`, erba in `harbour_trial_tufts.tres`: li scrive `semina_alberi.py`, da rilanciare se un albero si sposta. Foglie in `chiome_alberi_*`, shader `chioma_*.gdshader` (contenuto comune `chiome_alberi.gdshaderinc`; quelli `_l` sono da lontano).
-- `ortaggi.glb`: cavoli, cavolo marino, porri, cipolle, fave e alghe del mucchio, tre forme e tre livelli, da `ortaggi.py`; foglie in `foglie_orto_*` (11 MB), da `foglie_orto.py`.
+- `ortaggi.glb`: cavoli, cavolo marino, porri, cipolle, fave, tre forme e tre livelli, e il mucchio d'alghe (`mucchio_alghe.py`), da `ortaggi.py`; foglie in `foglie_orto_*` (11 MB), da `foglie_orto.py`.
 - `foglie_porto.gdshader` per le piante basse e `chiome_porto.gdshader` per i pini: stesso contenuto (`foglie_porto.gdshaderinc`), bordi diversi.
 - `rocce_rupe.glb`: un lastrone che esce dalla sabbia, due letti di ciottoli e due di pietrame, tre livelli. Li mette in scena sempre `shore_plants.gd`, con le sue distanze.
 - `riva_porto.glb`: spiaggia, prati in cima alle rupi, promontorio con il sentiero, rupi (una parete unica
@@ -54,6 +54,7 @@ Le scansioni sono tutte di Poly Haven, licenza CC0. Nessun credito e nessuna imm
 | massi d, e, f | 2K | [namaqualand_boulder_03](https://polyhaven.com/a/namaqualand_boulder_03), [02](https://polyhaven.com/a/namaqualand_boulder_02), [boulder_01](https://polyhaven.com/a/boulder_01) | 32 MB |
 | sabbia, ghiaia, scoglio | 2K | [damp_beach_sand](https://polyhaven.com/a/damp_beach_sand), [low_tide_rocks](https://polyhaven.com/a/low_tide_rocks), [seaside_rock](https://polyhaven.com/a/seaside_rock) | 32 MB |
 | alghe (fuco, ulva, alga rossa) | 4096 × 2048 | disegnate da `superfici_marea.py` guardando foto vere | 21 MB |
+| laminaria | 1024 × 1024 | disegnata da `mucchio_alghe.py CARTELLA` guardando [foto](https://www.inaturalist.org/observations/337434764) [vere](https://www.inaturalist.org/observations/59993664) (CC0, [altre](https://www.inaturalist.org/observations/196366508) CC BY); nessuna foto è nel gioco | 2,7 MB |
 | balani, licheni | 2K | disegnati da `superfici_marea.py` guardando foto vere | 21 MB |
 | lastrone nella sabbia | 2K | [coast_rocks_05](https://polyhaven.com/a/coast_rocks_05) | 11 MB |
 | rupe | 2K | [cliff_side](https://polyhaven.com/a/cliff_side), portata al grigio della pietra del porto | 11 MB |

@@ -1119,3 +1119,147 @@ CONSTRAINTS: no costume, cloak, weapon, props, scenery, other people, text, logo
 ## Tavole di pontile, cancello dello scivolo e panca (1/1/2027)
 
 Due tavole di costruzione, `gpt_image_2_6`, 16:9, 4K, 3,25 crediti l'una (6,5 in tutto): `0187f868-6cd1-4b42-a57f-e50a97c84267` (pontile), `3eba364d-ea68-4833-a8b4-b2ec17c5b442` (cancello e panca). Approvate da Valerio l'1/1/2027. I modelli sono nostri, fatti in Blender. Prompt: [scheda](prompts/pontile-cancello-panca-2027-01-01.md).
+
+## Passo basso di tre quarti: pose con l'attore 2 (1/1/2027, D-119)
+
+Solo riferimento di movimento, non entrano nel gioco. Richiesta di Valerio: postura più di tre quarti, passi più corti, gambe un po' più larghe; personaggio giocabile, non un ladro; il movimento serve per non farsi notare e per passare sotto gli ostacoli. Higgsfield `gpt_image_2_6`, 2K, 16:9. Spesi 9,75 crediti. File in `/mnt/project-files/animazioni/passo-furtivo-tre-quarti/`. Pose approvate da Valerio.
+
+**Tavola 1, appoggio** (job `55c8edcd-7150-4b6e-8c03-df3a0c76d5ca`, high, 2 crediti, riferimento: attore 2 `09d4eecd-62fd-4481-8a78-adc6341c9176`). Busto e mani giusti; piedi distanti circa 65 cm invece di 35, sembra un affondo.
+
+```text
+KEY-POSE SHEET FOR A VIDEO GAME CHARACTER ANIMATION: CROUCHED WALK CYCLE, STEP CONTACT POSE.
+
+PURPOSE: animation reference for the PLAYABLE HERO of a third-person action-adventure video game set in a grounded medieval fantasy world. The player holds one button and the hero moves low and slowly, for two reasons: to cross a place without drawing attention, and to pass under low obstacles such as beams and platforms. It is a core locomotion state the player will watch for hours from behind and from the side, so the silhouette must be clear, athletic and characterful. He is a capable young adventurer who is fully in control of his body, like a fencer or a climber moving low. He is not a thief, burglar or sneaking cartoon character: no tiptoe, no hunched shoulders, no raised claw-like hands, no guilty or sly look. The game world is context only and is not visible.
+
+PERFORMER: the man in the reference image: same face, hair, body proportions, suit and colours. His anatomical RIGHT arm and leg are orange, his anatomical LEFT arm and leg are blue. One addition: a plain matt dark grey practice sword in a straight plain scabbard, 95 cm long in total, hanging from a simple thin dark belt at his LEFT hip.
+
+LAYOUT: one photorealistic 16:9 plate with the SAME man in the SAME frozen pose seen from three cameras, three large full-body figures in one row, same scale, same floor line, wide empty space between them, nothing cropped or overlapping:
+- LEFT FIGURE, side camera: he travels towards the right edge of the image; his orange right side is nearest to the camera.
+- CENTRE FIGURE, front three-quarter camera: he travels towards the right edge and partly towards the camera.
+- RIGHT FIGURE, front camera: he travels straight towards the camera; orange side on the image left, blue side on the image right.
+
+THE POSE, identical in the three figures:
+- Three-quarter stance: pelvis and chest are turned about 30 degrees to his own right, away from the direction of travel, so the BLUE left shoulder and left hip lead and the orange right shoulder stays back. In the side camera the chest therefore opens visibly towards the viewer. The head is turned back to look exactly where he is going, chin level, calm and attentive.
+- Legs: the BLUE left foot has just landed in front, one short step ahead, about 55 cm from heel to heel; its toes point in the direction of travel. The ORANGE right foot is behind, toes turned out about 35 degrees. BOTH SOLES ARE FULLY FLAT on the floor, heels down, never on the toes.
+- Width: the feet stand on two separate tracks about 35 cm apart sideways, wider than the hips. In the front camera there is a clear open gap between the legs. Each knee points over its own toes.
+- Height: athletic crouch, top of the head at about 1.30 m, three quarters of his standing height. Knees bent about 75 degrees, hips low, weight shared between both legs and starting to move onto the front one. Back long, torso leaning forward about 30 degrees.
+- Arms: the BLUE left hand rests on the top of the scabbard at the left hip and presses it down and back so it stays close to the body and clear of the floor. The ORANGE right arm hangs low and slightly bent beside the right thigh, hand open, relaxed and ready.
+
+BALANCE: a real trained person could hold this pose; effort is visible in the thighs, shoulders are loose and low.
+
+CAMERA AND LIGHT: long lens at waist height, no perspective distortion. Plain seamless light grey studio #B4B4B4, matte floor, soft even light, soft contact shadows under the soles. Sharp from hair to shoes.
+
+CONSTRAINTS: two arms, two legs, five fingers on each bare hand, one sword per figure, still in its scabbard. Same pose in all three views. No text, numbers, arrows, logos, hood, cloak, mask, costume, scenery or other people.
+```
+
+**Piedi più vicini** (job `d99badfa-3c70-4b42-860b-caa4bab82720`, high, 2 crediti, riferimento: la tavola precedente). Gambe giuste, circa 23 cm fra i piedi. Il fodero resta con la punta in avanti.
+
+```text
+Correct one thing in this key-pose sheet: THE STANCE IS TOO WIDE. It is an animation reference for the crouched walk cycle of the playable hero of a third-person action-adventure video game, used to move slowly without drawing attention and to pass under low obstacles. At the moment he looks planted in a wide lunge; he must look like a man WALKING low, caught in the middle of a short step.
+
+CHANGE ONLY THE LEGS, in all three figures, keeping them three views of one single pose:
+- RIGHT FIGURE, front camera: bring the feet much closer together sideways. The gap between the inner edges of the two shoes is only about 20 cm, a little less than the length of one shoe; the feet stand just outside the hips, slightly wider than an ordinary walk. The blue left foot is nearer to the camera, one short step ahead, so it appears lower in the image and slightly larger; its toes point straight at the camera. The orange right foot is behind, appears higher in the image, toes turned out a little. Shins close to vertical seen from the front, each knee above its own toes.
+- LEFT FIGURE, side camera: the blue left foot is ahead and the orange right foot behind, about 55 cm from heel to heel, two shoe lengths.
+- CENTRE FIGURE, front three-quarter camera: the same short, moderately narrow step seen from that angle.
+- Keep the same low head height by bending both knees more, about 75 degrees, with the hips lower. Both soles stay completely flat on the floor, heels down.
+
+KEEP EXACTLY: the man, face, hair, suit, left and right colours, chest turned about 30 degrees with the blue left shoulder leading, head looking where he goes, blue left hand holding the scabbard at the left hip, orange right arm low and relaxed, scale, positions of the three figures, camera, light, plain grey studio. No text, arrows, extra props or people.
+```
+
+**Fodero all'indietro, tavola valida** (job `e433ac9c-4e80-4a5b-88b5-432434b85c11`, medium, 1,75 crediti, riferimento: la tavola precedente; `tavola-1-contatto.png`). Descrivere che cosa si vede del fodero in ogni vista funziona; dire solo "all'indietro" no.
+
+```text
+Correct ONLY THE SWORD in this key-pose sheet for the crouched walk of the playable hero of a third-person action-adventure video game. The sheathed sword points the wrong way: its tip goes forward, in front of the thigh, where it would hit the leg at every step.
+
+CHANGE: the sheathed sword hangs at the outer side of the blue left hip like a real one worn by a walking swordsman. The hilt is at the front, just ahead of the hip bone, tilted up and forward; the scabbard runs BACKWARDS along the outside of the blue thigh and its tip is BEHIND his body, about 40 cm above the floor. Total length 95 cm: hilt 20 cm with a small plain crossguard, scabbard 75 cm. Plain matt dark grey.
+- LEFT FIGURE, side camera, he faces the right edge: the hilt shows beside the blue hand in front of the belly; the rest passes behind his hips, and the scabbard tip comes out behind him, on the image left, beyond the orange thigh.
+- CENTRE FIGURE: the hilt shows at the blue hand; the scabbard goes back behind the blue thigh and is mostly hidden, no part of it in front of the leg.
+- RIGHT FIGURE, front camera: only the hilt and crossguard are seen at the left hip, pointing at the viewer, strongly foreshortened; the scabbard disappears behind the hip.
+- The blue left hand stays where it is, now closed around the mouth of the scabbard just below the crossguard, pressing it against the hip.
+
+KEEP EXACTLY everything else: man, face, hair, suit, colours, body pose, legs, flat feet, orange right arm, scale, positions, camera, light, plain grey studio. No text, arrows or other objects.
+```
+
+**Tavola 2, passaggio del peso** (job `f0bed97b-ccb9-4e56-9cb8-a41e2875f44a`, high, 2 crediti, riferimenti: `d99badfa` e attore 2; `tavola-2-peso.png`). Difetti: fodero in avanti, piede alzato di circa 8 cm invece di 5, bacino non del tutto sul piede d'appoggio.
+
+```text
+KEY-POSE SHEET FOR A VIDEO GAME CHARACTER ANIMATION: CROUCHED WALK CYCLE, WEIGHT TRANSFER (PASSING) POSE.
+
+PURPOSE: this is the next moment of the same walk cycle shown in the first image, for the PLAYABLE HERO of a third-person action-adventure video game set in a grounded medieval fantasy world. The player uses this walk to move slowly without drawing attention and to pass under low obstacles. He is a capable adventurer in full control of his body, like a fencer moving low; not a thief, no tiptoe, no caricature. The game world is not visible.
+
+REFERENCES: the first image defines the posture, style, layout, scale, cameras, sword and light. The second image defines the man and his suit.
+
+LAYOUT: same as the first image, three large full-body figures of the same man in one row, one single frozen pose seen from the side camera (left), front three-quarter camera (centre) and front camera (right). Same floor line, wide empty space between figures, nothing cropped.
+
+KEEP FROM THE FIRST IMAGE: low head height, chest and pelvis turned about 30 degrees to his right with the blue left shoulder leading, head looking in the direction of travel, blue left hand holding the scabbard at the left hip, orange right arm low, slightly bent and relaxed, now swung a little forward beside the thigh.
+
+CHANGE THE LEGS, identical in the three figures:
+- The BLUE left leg is the only support: its foot is completely flat on the floor, heel down, toes pointing in the direction of travel, knee bent about 80 degrees above the toes. The hips have moved sideways and forward until they are directly above the blue foot, and they are no higher than before.
+- The ORANGE right foot is in the air, in the middle of its forward swing, just beside the blue ankle: the two feet are level with each other along the direction of travel, and about 15 cm apart sideways. The orange sole is parallel to the floor and only 5 cm above it, touching nothing, with a small separate shadow below. The orange knee is bent and points forward and slightly outward.
+- In the side camera the orange leg is in front of the blue one and partly covers it. In the front camera the whole weight is visibly over the blue leg, on the image right.
+
+BALANCE: the centre of mass is exactly above the blue foot; a real trained person could hold this pose. Visible effort in the blue thigh, loose low shoulders.
+
+CONSTRAINTS: photorealistic, sharp from hair to shoes, plain seamless light grey studio. Two arms, two legs, five fingers on each bare hand, one sheathed sword per figure. No text, numbers, arrows, logos, costume, scenery or other people.
+```
+
+**Tavola 3, sotto un ostacolo** (job `977060e4-009a-4dfc-8f98-38b731c31720`, high, 2 crediti, riferimenti: `d99badfa` e attore 2; `tavola-3-sotto-ostacolo.png`). Difetto: fodero in avanti.
+
+```text
+KEY-POSE SHEET FOR A VIDEO GAME CHARACTER ANIMATION: CROUCHED WALK CYCLE, LOWER VERSION FOR PASSING UNDER AN OBSTACLE.
+
+PURPOSE: the same crouched walk shown in the first image, for the PLAYABLE HERO of a third-person action-adventure video game set in a grounded medieval fantasy world. Here the player guides him under a low beam without stopping. He is a capable adventurer in full control of his body; not a thief, no tiptoe, no crawling, no caricature. The game world is not visible.
+
+REFERENCES: the first image defines the posture, style, layout, scale, cameras, sword and light. The second image defines the man and his suit.
+
+LAYOUT: same as the first image, three large full-body figures of the same man in one row, one single frozen pose seen from the side camera (left), front three-quarter camera (centre) and front camera (right). Same scale and floor line as the first image, wide empty space between figures, nothing cropped.
+
+THE OBSTACLE: above each figure, one plain matt light grey square wooden beam, 15 cm thick, crossing his path at a right angle, held up by nothing visible. Its underside is 1.35 m above the floor, three quarters of his standing height. In the side camera only its square end is seen, directly above his upper back. In the front camera it is a horizontal bar passing above his head. It never touches or hides him: there is a clear gap of about 15 cm between the beam and the highest point of his body.
+
+THE POSE, identical in the three figures:
+- Lower than in the first image: top of the head and upper back at about 1.15 to 1.20 m. He gets lower by bending the knees more, to about 95 degrees, and by leaning the long straight torso forward to about 50 degrees from the hips. Head and back are almost at the same level. He is not shrunk: limb lengths and head size stay the same.
+- Same three-quarter stance: chest and pelvis turned about 30 degrees to his right, blue left shoulder leading, neck lifted, eyes looking ahead past the beam.
+- The BLUE left foot is one short step ahead, toes forward; the ORANGE right foot is behind, toes turned out a little. BOTH SOLES completely flat, heels down. Feet slightly wider than the hips, with the same sideways gap as in the first image.
+- The blue left hand keeps the scabbard pressed close at the left hip, almost horizontal and pointing backwards, so its tip stays clear of the floor and below the beam. The orange right arm is bent, hand open and relaxed in front of the right knee, not touching the floor.
+
+BALANCE: a real trained person could walk like this; centre of mass between the two feet, visible effort in the thighs.
+
+CONSTRAINTS: photorealistic, sharp from hair to shoes, plain seamless light grey studio. Two arms, two legs, five fingers on each bare hand, one sheathed sword per figure. No text, numbers, arrows, logos, costume, other scenery or other people.
+```
+
+## Video del passo basso di tre quarti (1/1/2027, D-119)
+
+Solo riferimento di movimento, non entrano nel gioco. Higgsfield `seedance_2_0_mini`, 5 s, 720p, 16:9, senza audio, 5 crediti l'uno, partono dalla tavola 1. File in `/mnt/project-files/animazioni/passo-furtivo-tre-quarti/`. Scelto da Valerio il video 1, letto con GEM-X e portato su Wren (`wren_furtivo.glb`); il video 2 non è usato.
+
+**Video 1: camminata bassa**
+```text
+PERFORMANCE CAPTURE REFERENCE FOR A VIDEO GAME: CROUCHED WALK CYCLE OF THE PLAYABLE HERO, SIDE VIEW. Photorealistic, one continuous take, 5 seconds, real-time speed. Start exactly on the first image. Same performer, suit, sheathed sword and left/right colours throughout.
+
+GAME DESIGN INTENT: third-person action-adventure video game in a grounded medieval fantasy world. The player presses one button and the hero walks low and slowly, for two reasons: to cross a place without drawing attention, and to pass under low obstacles. This is a core locomotion loop, watched for hours from behind and from the side: steady rhythm, clear foot contacts, readable silhouette, no flourish. He is a capable adventurer in full control of his body, athletic and calm, like a fencer moving low. He is not a thief: no tiptoe, no exaggerated caution, no raised hands, no looking around. The game world is never visible.
+
+CAMERA: locked on a tripod at waist height, long lens, exact side view. No pan, tilt, zoom, tracking, cut, shake or slow motion. Whole body and both feet stay inside the frame at constant scale. He crosses the frame from left to right.
+
+ACTION: he walks at once with short, even steps, one every 0.7 seconds, each about 60 cm, about two shoe lengths. Orange right foot first, then blue, alternating. He keeps the same rhythm to the last frame and does not stop or pose.
+
+THREE-QUARTER BODY: for the whole walk pelvis and chest stay turned about 30 degrees towards the camera, blue left shoulder leading, orange right shoulder back; they never square up to the direction of travel. The head looks where he is going.
+
+FEET: each foot lands almost flat, the whole sole settles quietly, and the heel lifts only at the end to push. Never on the toes. The feet follow two separate tracks slightly wider than a normal walk; the orange foot is turned out a little.
+
+WEIGHT: the hips glide sideways over the supporting foot before the other foot leaves the floor. Knees stay bent about 75 degrees; the head stays at the same low height as in the first image, with only 2-3 cm of natural rise and fall.
+
+ARMS: the blue left hand keeps holding the scabbard against the left hip, tip behind him, so the sword does not swing. The orange right arm hangs low and relaxed and swings slightly against the legs.
+
+PHYSICS: real weight and friction. A planted foot never slides. Left and right legs never swap or merge. Limb lengths stay constant. Two arms, two legs, five fingers on each bare hand.
+
+STAGE: empty light grey studio, matte floor, soft even light, soft contact shadows. No scenery, costume, other people, text, logos or music.
+```
+
+**Video 2: passaggio sotto un ostacolo**
+Uguale al video 1, tranne l'azione e una trave grigia ferma a 1,35 m da terra, di traverso:
+```text
+ACTION: he walks with the same short, even steps, one every 0.7 seconds. Two steps before the beam he sinks smoothly by bending his knees and leaning his long back forward, without stopping or changing rhythm. He passes under the beam with a clear gap above his head and back, two steps at the lowest height, top of the head about 1.15 m. After it he rises smoothly back to the height of the first image and keeps walking. He never touches the beam, the floor with his hands, or kneels.
+```
+
+- Video 1: job bb7978fa-720a-4146-bfb3-41dc0673f67d, camminata-1.mp4. Testo come sopra, più "seven steps in total" e "is still inside it at the end".
+- Video 2: job 75dd5119-96ea-4cc3-bda5-0e6be39bdfff, ostacolo-1.mp4. Testo del video 1 con l'azione del video 2 e questo blocco: "OBSTACLE: the grey square seen in the air is the end of a horizontal wooden beam that runs away from the camera, across his path, 1.35 m above the floor. It is fixed and never moves, changes or falls."
+- Fotogrammi iniziali: video-inizio-1.png e video-inizio-2.png (1080p, figura della tavola 1, 357 pixel al metro, pavimento a y 900).
