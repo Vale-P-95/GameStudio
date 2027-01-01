@@ -41,6 +41,9 @@
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/cava_piante.tres" id="39_grass"]
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/pineta_alberi.tres" id="40_pines"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/anelli.glb" id="45_rings"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/pontile.glb" id="46_jetty"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/cancello.glb" id="47_gate"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/panca.glb" id="48_bench"]
 
 [node name="NarrowsZone" instance=ExtResource("1_harbour")]
 script = ExtResource("2_zone")
@@ -460,6 +463,38 @@ far_unshaded_under = 0.7
 [node name="Corno" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.1, 27, -51.15)
 script = ExtResource("30_horn")
+
+[node name="Pontile" type="Node3D" parent="."]
+script = ExtResource("4_corner")
+model = ExtResource("46_jetty")
+replaces = PackedStringArray("pontile della spiaggia", "palo del pontile")
+far_from = Dictionary[String, float]({
+"Assi": 18.0,
+"Cima": 15.0,
+"Sostegni": 18.0
+})
+far_shadows = true
+
+[node name="Cancello" type="Node3D" parent="."]
+script = ExtResource("4_corner")
+model = ExtResource("47_gate")
+far_from = Dictionary[String, float]({
+"AnteAperte": 17.0,
+"AnteChiuse": 17.0,
+"Montanti": 17.0
+})
+far_shadows = true
+solids = PackedVector4Array(40.12, 3.5, -4.55, 0.17, 40.12, 3.5, -9.85, 0.17)
+solid_height = 2.7
+
+[node name="Panca" type="Node3D" parent="."]
+script = ExtResource("4_corner")
+model = ExtResource("48_bench")
+replaces = PackedStringArray("Panca con vista")
+far_from = Dictionary[String, float]({
+"Panca": 16.0
+})
+far_shadows = true
 
 [node name="Sea" parent="." index="13"]
 map_path = "res://src/levels/narrows_porto/data/zone_mare.bin"

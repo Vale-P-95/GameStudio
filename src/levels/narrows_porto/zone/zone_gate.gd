@@ -16,11 +16,14 @@ var is_open := false
 
 var _shut: Array[Node3D] = []
 var _ajar: Array[Node3D] = []
+## Boxes of the open leaves, two corners each: they stop her like the shut ones did.
+var _leaves: Array = []
 
 
 ## Raises it from an entry of "cancelli" in the layout, painted with `material`. Call once.
 func build(spec: Dictionary, material: Material) -> void:
 	name = spec["nome"]
+	_leaves = spec.get("ante_aperte", [])
 	collision_layer = LAYER_WORLD
 	var size: Vector3
 	var from: Vector3
@@ -35,11 +38,7 @@ func build(spec: Dictionary, material: Material) -> void:
 		position = NarrowsPorto.point_of(spec["centro"])
 		rotation.y = deg_to_rad(spec["gradi"])
 		from = NarrowsPorto.point_of(spec["apre"])
-	var box := BoxShape3D.new()
-	box.size = size
-	var shape := CollisionShape3D.new()
-	shape.shape = box
-	add_child(shape)
+	_stop(size, Vector3.ZERO)
 	var grate: bool = spec.get("grata", false)
 	if grate:
 		for i in BARS:
@@ -67,6 +66,10 @@ func open() -> void:
 	is_open = true
 	for child in get_children():
 		child.queue_free()
+	for leaf: Array in _leaves:
+		var low := NarrowsPorto.point_of(leaf.slice(0, 3))
+		var size := NarrowsPorto.point_of(leaf.slice(3, 6)) - low
+		_stop(size.abs(), transform.affine_inverse() * (low + size * 0.5))
 	for piece in _shut:
 		piece.visible = false
 	for piece in _ajar:
@@ -82,6 +85,19 @@ func wear(shut: Array[Node3D], ajar: Array[Node3D]) -> void:
 		piece.visible = false
 	for planks: MeshInstance3D in find_children("*", "MeshInstance3D", false, false):
 		planks.queue_free()
+
+
+func _stop(size: Vector3, at: Vector3) -> void:
+	var box := BoxShape3D.new()
+	box.size = size
+	var shape := CollisionShape3D.new()
+	shape.shape = box
+	shape.position = at
+	# It may open from inside a physics callback.
+	if is_open:
+		add_child.call_deferred(shape)
+	else:
+		add_child(shape)
 
 
 func _draw(size: Vector3, at: Vector3, material: Material) -> void:
