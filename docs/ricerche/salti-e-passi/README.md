@@ -57,9 +57,9 @@ Chiesto da Valerio: LAAS, Mixkit, CMU e altri archivi pubblici. **Lista rifiutat
 ## Piano Higgsfield (1/1/2027)
 Chiesto da Valerio dopo la lista. [Piano completo](https://claude.ai/artifact/BDkUctJnEsLVccVRRiVAob): 11 mosse, spada compresa. **Nulla generato; spesa e deroga a D-094 non ancora approvate.**
 
-- Modelli: `nano_banana_3` 2K (0,75 crediti anche con riferimento, proposto da Valerio) per attore e pose, `gpt_image_2_6` (1,75) di riserva se la somiglianza non regge, `seedance_2_0_mini` 720p 5 s (5) per i video, `kling_4_5_preview` (12,5) di riserva, GEM-X per il 3D.
-- Prima prova: passo furtivo, 16,5 crediti, massimo 29. Totale previsto 178, da 72 a 297; saldo 261 con 60 di riserva.
-- Attore con tuta aderente opaca (idea di Valerio), senza palline: lati di due colori, fasce sulle articolazioni, mani nude. GEM-X avverte che abiti insoliti possono dare errori: l'immagine si controlla nel riconoscimento, a 0 crediti, prima dei video.
+- Modelli: proposti da Valerio `muse_image_2_0` 2K (0,25 crediti, 4 varianti 1) per l'attore e `nano_banana_3` 2K (0,75) per le pose di Wren, `gpt_image_2_6` (1,75) di riserva se la somiglianza non regge, `seedance_2_0_mini` 720p 5 s (5) per i video, `muse_video_2_0` (5, senza immagine iniziale o finale) e `kling_4_5_preview` (12,5) di riserva, GEM-X per il 3D.
+- Prima prova: passo furtivo, 16,75 crediti, massimo 29,25. Totale previsto 178, da 73 a 297; saldo 261 con 60 di riserva.
+- Attore con tuta aderente opaca (idea di Valerio), senza palline: lati di due colori, fasce sulle articolazioni, mani nude. GEM-X avverte che abiti insoliti possono dare errori: l'immagine si controlla a 0 crediti prima dei video (destra e sinistra giuste, riconoscimento buono).
 - Genjutsu e Motion Control non servono: da un video vero il movimento si ricava direttamente.
 - Hunyuan Motion escluso: la licenza pubblica non vale nell'Unione Europea.
 
