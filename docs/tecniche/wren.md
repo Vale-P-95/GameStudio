@@ -421,7 +421,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Testa e mani cucite al corpo
 - **Che cosa fa:** Unisce la testa e le mani già approvate al corpo nuovo in una sola pelle, senza riga al collo e ai polsi.
-- **Stato:** in prova. Aspetta il parere di Valerio.
+- **Stato:** in prova. Aspetto approvato da Valerio (D-116); non è ancora nel gioco.
 - **Dove sta:** [script](../../tools/blender/wren/corpo-nuovo/README.md), da `11_cuoci.py` a `16_gioco.py`.
 - **Costo:** 109 mila triangoli di pelle e pantaloncini, senza occhi e capelli; vertici e forme di tutto il personaggio 65-82 MiB nelle prove, compresa la memoria delle viste. Millisecondi sul PC non misurati.
 - **Fonte:** nostra.
