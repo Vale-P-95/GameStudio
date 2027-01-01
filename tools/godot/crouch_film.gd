@@ -3,7 +3,9 @@
 ##
 ## Usage (trim what comes before the frame printed as INIZIO):
 ##   godot --path . --write-movie out.avi --fixed-fps 30 --resolution 1280x720 \
-##     res://tools/godot/crouch_film.tscn -- [porto|prova] [gioco|lato|piedi] [spada]
+##     res://tools/godot/crouch_film.tscn -- [porto|prova] [gioco|lato|tre|piedi] [destra] [spada]
+## `tre` is three quarters from the front, on the side her chest is turned to.
+## `destra` films `lato` and `piedi` from her right, as the reference takes are.
 ## `piedi` is the side view close to the feet, over a grid of 25 cm that shows any slip.
 extends Node3D
 
@@ -41,6 +43,7 @@ void fragment() {
 var _player: Player
 var _side: Camera3D
 var _framing := WHOLE
+var _three_quarters := false
 var _time := -SETTLE
 var _act := -1
 var _yaw := 0.0
@@ -77,7 +80,8 @@ func _ready() -> void:
 	if args.has("piedi"):
 		_framing = FEET
 		_lay_grid()
-	if args.has("lato") or args.has("piedi"):
+	_three_quarters = args.has("tre")
+	if args.has("lato") or args.has("piedi") or _three_quarters:
 		_side = Camera3D.new()
 		_side.fov = 38.0
 		_side.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
@@ -108,6 +112,10 @@ func _process(_delta: float) -> void:
 	var at := _player.get_global_transform_interpolated().origin
 	# Her left side: on the quay it is the one toward the sea.
 	var out := Vector3.LEFT.rotated(Vector3.UP, _yaw)
+	if OS.get_cmdline_user_args().has("destra"):
+		out = -out
+	if _three_quarters:
+		out = Vector3(1.0, 0.0, -1.3).normalized().rotated(Vector3.UP, _yaw)
 	_side.global_position = at + out * _framing.x + Vector3.UP * _framing.y
 	_side.look_at(at + Vector3.UP * _framing.z)
 

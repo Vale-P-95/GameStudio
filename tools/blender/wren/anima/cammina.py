@@ -61,6 +61,13 @@ REGOLE = {
     "dentro_braccia": 1.0,  # quanto resta del movimento degli avambracci verso il mezzo del corpo
     "pareggia": 0.4,  # 1 = passo destro e sinistro identici
     "lembi": 1.0,  # quanto l'aria e il passo muovono la giacca
+    # di tre quarti: gradi di bacino, petto e testa attorno alla verticale; negativi = petto verso la sua destra, sinistra avanti
+    "volta_bacino": 0.0,
+    "volta_petto": 0.0,
+    "volta_testa": 0.0,
+    "piega_bacino": 0.0,  # gradi di lato, verso la sua destra se negativi
+    "piega_petto": 0.0,
+    "bacino_fianco": 0.0,  # metri: il bacino sta verso la sua sinistra e il busto pende a destra, cosi' il peso resta sui piedi
 }
 # Corsa: appoggio breve, tutti e due i piedi in aria, il bacino segue la cattura.
 CORSA = REGOLE | {
@@ -202,7 +209,7 @@ def segnali(j, dt, rot, pos, gamba, regole):
         ca = verso(p("Foot") - p("UpLeg"))
         fuori = verso(gi - (gi * ca).sum(1)[:, None] * ca)
         c["ginocchio" + lato] = verso(campiona(periodico(fuori, 3), n))
-    pareggia(c, regole["pareggia"])
+    pareggia(c, regole["pareggia"], regole.get("braccia_uguali", True))
     return c
 
 
@@ -214,10 +221,13 @@ def mezzo_ciclo(x):
     return np.fft.irfft(f, n, axis=0)
 
 
-def pareggia(c, quanto):
-    """Avvicina passo destro e sinistro: l'attore zoppica un poco, e in un ciclo che si ripete si nota."""
+def pareggia(c, quanto, braccia=True):
+    """Avvicina passo destro e sinistro: l'attore zoppica un poco, e in un ciclo che si ripete si nota.
+
+    Con braccia=False le braccia restano come sono: di tre quarti fanno due cose diverse.
+    """
     specchio = np.array([-1.0, 1, 1])
-    for k in ("braccio", "avambraccio", "clavicola", "caviglia", "ginocchio", "beccheggio"):
+    for k in (("braccio", "avambraccio", "clavicola") if braccia else ()) + ("caviglia", "ginocchio", "beccheggio"):
         a, b = c[k + "L"], c[k + "R"]
         g = specchio if a.ndim > 1 else 1.0
         c[k + "L"], c[k + "R"] = (x + (0.5 * quanto) * (mezzo_ciclo(y) * g - x) for x, y in ((a, b), (b, a)))
@@ -312,7 +322,7 @@ def piede(lato, c, forma, regole):
     piatti = range(piano, alzata) if corsa else range(piano + 3, alzata - 2)
     y0 = np.mean([src[i % n, 1] - vel * dt * i for i in piatti])
     x0 = segno * regole["larghezza_passo"]
-    fuori = (regole["punta_fuori"] - 5.0) * segno  # a riposo il piede e' gia' aperto di 5 gradi
+    fuori = (regole.get("punta_fuori_" + lato, regole["punta_fuori"]) - 5.0) * segno  # a riposo il piede e' gia' aperto di 5 gradi
     ruota_z = giro("Z", fuori)
     pos = np.zeros((n, 3))
     ang_punta = np.zeros(n)
@@ -496,12 +506,12 @@ def anima(ob, c, regole, forma, scosta=None):
     a = np.linalg.norm(P.coda["DEF-thigh.L"] - P.testa["DEF-thigh.L"])
     b = np.linalg.norm(P.coda["DEF-shin.L"] - P.testa["DEF-shin.L"])
     fattori = np.array([regole["bacino_laterale"], regole["bacino_avanti"], regole["bacino_verticale"]])
-    oscilla = c["bacino"] * fattori
+    oscilla = c["bacino"] * fattori + np.array([regole["bacino_fianco"], 0.0, 0.0])
     doppio = piedi["L"][5]["tallone"] + 0.055 * n  # meta' del doppio appoggio
     oscilla[:, 2] -= regole["bacino_arco"] * np.cos(4 * np.pi * (np.arange(n) - doppio) / n)
     piu_giro = np.array([1, 1, regole["bacino_giro"]])
-    r_bac = [giro("X", regole["inclina_bacino"]) @ da_vettore(w * piu_giro) for w in c["r_bacino"]]
-    r_pet = [giro("X", regole["inclina_petto"]) @ da_vettore(w * [1, 1, regole["petto_giro"]]) for w in c["r_petto"]]
+    r_bac = [giro("Y", regole["piega_bacino"]) @ giro("X", regole["inclina_bacino"]) @ giro("Z", regole["volta_bacino"]) @ da_vettore(w * piu_giro) for w in c["r_bacino"]]
+    r_pet = [giro("Y", regole["piega_petto"]) @ giro("X", regole["inclina_petto"]) @ giro("Z", regole["volta_petto"]) @ da_vettore(w * [1, 1, regole["petto_giro"]]) for w in c["r_petto"]]
     r_tes = [da_vettore(w * regole["testa"]) for w in c["r_testa"]]
     bac0 = P.testa["DEF-hips"]
 
@@ -534,7 +544,7 @@ def anima(ob, c, regole, forma, scosta=None):
         qb, qp = Matrix(r_bac[k]).to_quaternion(), Matrix(r_pet[k]).to_quaternion()
         for i, nome in enumerate(("DEF-spine.001", "DEF-spine.002", "DEF-spine.003"), 1):
             P.metti(nome, np.array(qb.slerp(qp, (0.3, 0.65, 1.0)[i - 1]).to_matrix()))
-        qt = Matrix(giro("X", regole.get("inclina_testa", 0.0)) @ r_tes[k]).to_quaternion()
+        qt = Matrix(giro("X", regole.get("inclina_testa", 0.0)) @ giro("Z", regole["volta_testa"]) @ r_tes[k]).to_quaternion()
         P.metti("DEF-neck", np.array(qp.slerp(qt, 0.5).to_matrix()))
         P.metti("DEF-head", np.array(qt.to_matrix()))
         for q in "LR":

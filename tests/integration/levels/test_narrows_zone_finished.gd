@@ -41,7 +41,8 @@ const FILLS: Dictionary[String, Vector3] = {
 	"RiempieTorre": Vector3(0.75, 6.1, 0.1),
 	"RiempieArchi": Vector3(14.84, 6.62, -10.5),
 	"RiempieVeleria": Vector3(6.9, 15.0, -33.0),
-	"RiempieRimessa": Vector3(39.0, 4.9, -10.2)
+	"RiempieRimessa": Vector3(39.0, 4.9, -10.2),
+	"RiempieCantina": Vector3(2.9, 0.4, -49.3)
 }
 const TURNS := 16
 ## The radius of the hole in the roof of the tower (m): FORO in torre.py.
@@ -55,6 +56,10 @@ const GAPS: Dictionary[String, Array] = {
 	"edge of the gardens over the stairs": [Vector3(28.2, 19.0, -40.5), Vector3(30.7, 18.9, -38.5)],
 	"beside the landing of the slide": [Vector3(40.5, 6.5, -6.0), Vector3(43.5, 3.3, -6.0)],
 	"foot of the cliff in the sea": [Vector3(82.0, -2.4, -4.0), Vector3(82.0, -2.8, -12.0)],
+	"cliff at the head of the quarry": [Vector3(61.0, 25.4, -67.2), Vector3(40.0, 25.5, -62.0)],
+	"corner at the head of the quarry": [Vector3(62.5, 26.0, -64.0), Vector3(59.3, 25.0, -68.9)],
+	"top of the slide, by the sled": [Vector3(53.33, 16.9, -25.47), Vector3(53.56, 14.0, -29.3)],
+	"under the cliff behind the inn": [Vector3(-11.0, 24.1, -52.0), Vector3(2.2, 20.9, -68.4)],
 }
 
 var _level: NarrowsZone
@@ -257,6 +262,40 @@ func test_open_leaves_and_tall_gorse_stop_her_body() -> void:
 			. override_failure_message("%s non ferma" % shape.get_path())
 			. is_not_empty()
 		)
+
+
+## The old cliff was cut to let her into the cellar: no slab of it is left hanging in the mouth.
+func test_no_old_rock_hangs_in_the_mouth_of_the_cellar() -> void:
+	var drawn := _faces_of(_level.get_node(^"CantinaRupe"))
+	for across in 8:
+		for height: float in [0.7, 1.2, 1.8, 2.6, 3.4]:
+			var eye := Vector3(1.2 + across * 0.5, height, -48.4)
+			var hit := drawn.intersect_segment(eye, eye + Vector3.FORWARD * 3.6)
+			assert_bool(hit.is_empty()).override_failure_message("roccia da %s" % eye).is_true()
+
+
+## The gable and the chimney built outside stay out of the hall: nothing of them under its boards.
+func test_the_gable_and_the_chimney_of_the_inn_stay_out_of_its_hall() -> void:
+	for title: String in ["Frontone", "Camino"]:
+		var part := _level.find_child(title, true, false) as MeshInstance3D
+		assert_object(part).override_failure_message(title).is_not_null()
+		var drawn := part.mesh.generate_triangle_mesh()
+		var back := part.global_transform.affine_inverse()
+		for along in 12:
+			for deep: float in [-56.0, -56.5, -57.0, -57.5, -58.0, -60.6, -61.0]:
+				var eye := back * Vector3(18.5 + along * 0.53, 28.6, deep)
+				var top := back * Vector3(18.5 + along * 0.53, _boards_at(deep), deep)
+				var hit := drawn.intersect_segment(eye, top)
+				(
+					assert_bool(hit.is_empty())
+					. override_failure_message("%s %s" % [title, eye])
+					. is_true()
+				)
+
+
+## The height of the boards under the roof of the inn, at `deep` (tetto_a in locanda_interno.py).
+func _boards_at(deep: float) -> float:
+	return 32.5 - absf(deep + 59.5) * 0.816 - 0.055
 
 
 ## The benches under the pergola and the chimney breast are not in the plan: they stop her too, and
