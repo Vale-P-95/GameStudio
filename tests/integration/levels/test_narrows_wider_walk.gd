@@ -15,6 +15,8 @@ const ROPE_TOP := Vector3(33.2, 34.0, -57.5)
 const ROPE_FOOT := Vector3(33.2, 23.0, -54.4)
 const BERTH := Vector2(14.0, 43.0)
 const SHIP_DRAUGHT := 3.5
+## Half the width of the largest ship that comes in (m).
+const SHIP_SIDE := 2.5
 ## The camera may come this near to her in the narrowest turn (m).
 const CAMERA_NEAR := 1.2
 const EYE := 0.05
@@ -252,3 +254,30 @@ func test_the_berth_has_deep_water() -> void:
 		PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * 9.0)
 	)
 	assert_float(hit.position.y).is_less(sea.level - SHIP_DRAUGHT)
+
+
+## And they get there: around the point of the mole the way in is deep and wide enough.
+func test_ships_can_go_around_the_point_of_the_mole() -> void:
+	var sea: HarbourSea = _level.get_node("Sea")
+	var way := PackedVector2Array()
+	for at: Array in _level.data["rotta"]:
+		way.append(Vector2(at[0], at[1]))
+	way.append(BERTH)
+	await PhysicsTicks.run(self, 3)
+	var hull := SphereShape3D.new()
+	hull.radius = SHIP_SIDE
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = hull
+	for i in way.size() - 1:
+		for step in 11:
+			var at := way[i].lerp(way[i + 1], step / 10.0)
+			(
+				assert_float(sea.level - sea.bed_at(at))
+				. override_failure_message("poca acqua in %s" % at)
+				. is_greater(SHIP_DRAUGHT)
+			)
+			if at.distance_to(BERTH) < 1.0:
+				continue  # alongside, against the fenders
+			query.transform.origin = Vector3(at.x, sea.level - 1.0, at.y)
+			var hits := _level.get_world_3d().direct_space_state.intersect_shape(query, 1)
+			assert_array(hits).override_failure_message("la nave urta in %s" % at).is_empty()
