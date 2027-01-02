@@ -54,6 +54,7 @@ func _ready() -> void:
 	if args.has("conta"):
 		await _count(args[0])
 		return
+	_upscaler = GraphicsSettings.Upscaler.TEMPORAL
 	super()
 
 
