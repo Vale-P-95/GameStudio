@@ -82,7 +82,9 @@ void fragment() {
 	firm *= 1.0 - shells;
 
 	// Dry sand that was moved is loose: it has the grain of the trodden one.
-	walked = max(walked, smoothstep(0.1, 0.7, mark.dry));
+	if (mark.dry > 0.1) {
+		walked = max(walked, smoothstep(0.1, 0.7, mark.dry));
+	}
 	vec2 uv = (at + mark.shift) / TILE;
 	vec2 other = vec2(uv.x * 0.788 + uv.y * 0.616, -uv.x * 0.616 + uv.y * 0.788) * 0.83 + 0.37;
 	float turned = 0.0;
@@ -126,28 +128,31 @@ void fragment() {
 	// Weight on wet sand opens its grains and the water sinks in: it pales round the foot, then
 	// darkens again.
 	float pale = 0.0;
-	for (int i = 0; i < 2; i++) {
-		if (squeezed[i].z > 0.0) {
-			pale = max(pale, squeezed[i].z * (1.0 - smoothstep(0.10, 0.24, length(at - squeezed[i].xy))));
+	if (left.x > 0.0 && squeezed[0].z + squeezed[1].z > 0.0) {
+		for (int i = 0; i < 2; i++) {
+			if (squeezed[i].z > 0.0) {
+				pale = max(pale, squeezed[i].z * (1.0 - smoothstep(0.10, 0.24, length(at - squeezed[i].xy))));
+			}
 		}
+		pale *= left.x;
+		film *= 1.0 - pale;
+		colour *= 1.0 + 0.30 * pale;
 	}
-	pale *= left.x;
-	film *= 1.0 - pale;
-	colour *= 1.0 + 0.30 * pale;
-	// Under the dry crust the sand is damp, and less sky gets down there.
-	float deep = clamp(-mark.height / 0.05, 0.0, 1.0);
-	colour *= mix(vec3(1.0), vec3(0.80, 0.76, 0.72), mark.dry * deep);
-	colour *= 1.0 - mark.wet * (0.10 + 0.20 * clamp(-mark.height / 0.010, 0.0, 1.0)) * (1.0 - pale);
-	// What a shadow takes away is the sun alone: much at noon, little when it is low over the sea.
-	float sunny = near_sun.y / (near_sun.y + 0.28);
-	// A wall that turns away from it and one that another wall hides are the same shadow, once.
-	vec3 pressed = normalize(vec3(-mark.slope.x, 1.0, -mark.slope.y));
-	float away = clamp(1.0 - dot(pressed, near_sun) / max(near_sun.y, 0.05), 0.0, 1.0);
-	float hidden = max(mark.shade, near_sun.y > 0.02 ? away : 0.0);
-	colour *= mix(vec3(1.0), vec3(0.10, 0.12, 0.16), hidden * sunny);
-
 	vec2 lean = vec2(tilt.x, -tilt.y) * (1.0 - 0.55 * film);
-	lean -= mark.slope * (1.0 - hidden * sunny);
+	if (mark.dry + mark.wet + abs(mark.height) + abs(mark.slope.x) + abs(mark.slope.y) > 0.0) {
+		// Under the dry crust the sand is damp, and less sky gets down there.
+		float deep = clamp(-mark.height / 0.05, 0.0, 1.0);
+		colour *= mix(vec3(1.0), vec3(0.80, 0.76, 0.72), mark.dry * deep);
+		colour *= 1.0 - mark.wet * (0.10 + 0.20 * clamp(-mark.height / 0.010, 0.0, 1.0)) * (1.0 - pale);
+		// What a shadow takes away is the sun alone: much at noon, little when it is low over the sea.
+		float sunny = near_sun.y / (near_sun.y + 0.28);
+		// A wall that turns away from it and one that another wall hides are the same shadow, once.
+		vec3 pressed = normalize(vec3(-mark.slope.x, 1.0, -mark.slope.y));
+		float away = clamp(1.0 - dot(pressed, near_sun) / max(near_sun.y, 0.05), 0.0, 1.0);
+		float hidden = max(mark.shade, near_sun.y > 0.02 ? away : 0.0);
+		colour *= mix(vec3(1.0), vec3(0.10, 0.12, 0.16), hidden * sunny);
+		lean -= mark.slope * (1.0 - hidden * sunny);
+	}
 	vec3 face = normalize(world_normal + vec3(lean.x, 0.0, lean.y));
 	float shine = mix(mix(0.93, 0.6, left.x), 0.1, film);
 	// The water standing in a print is not a mirror: it would read as a white sticker.

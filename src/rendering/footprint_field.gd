@@ -89,6 +89,10 @@ var _drawn_at: Dictionary[Vector2i, float] = {}
 var _next_slot := 0
 ## The window whose squares have all been drawn.
 var _arrived := Rect2i()
+## The squares of the map with a print in them, a bit each, and for which window they were found.
+var _trodden := Vector2i.ZERO
+var _trodden_in := Rect2i()
+var _trodden_old := true
 var _drawn_texels := 0
 var _sun: DirectionalLight3D
 var _picture := Texture2DRD.new()
@@ -304,6 +308,7 @@ func _process(delta: float) -> void:
 	var corner := Vector2i((middle / metres).round()) - Vector2i.ONE * (tiles / 2)
 	var window := Rect2i(corner, Vector2i.ONE * tiles)
 	_publish(middle, (span - metres) * 0.5)
+	_mark_trodden(window)
 
 	var sent := PackedByteArray()
 	var orders: Array[PackedInt32Array] = []
@@ -354,6 +359,7 @@ func _walk() -> void:
 
 func _keep(one: Print) -> void:
 	for cell in cells_around(one.at, one.reach, _tile_metres()):
+		_trodden_old = _trodden_old or not _cells.has(cell)
 		var here: Array = _cells.get_or_add(cell, [])
 		if here.size() >= most_in_a_tile:
 			var passing := here.find_custom(func(old: Print) -> bool: return old.life > 0.0)
@@ -376,6 +382,7 @@ func _drop(one: Print) -> void:
 			_cells[cell].erase(one)
 			if _cells[cell].is_empty():
 				_cells.erase(cell)
+				_trodden_old = true
 
 
 ## Squares of ground that have just come into the map.
@@ -449,6 +456,7 @@ func _draw_cell(cell: Vector2i, orders: Array[PackedInt32Array], sent: PackedByt
 	_drawn_at[cell] = _clock
 	if alive.is_empty():
 		_cells.erase(cell)
+		_trodden_old = true
 		_drawn_at.erase(cell)
 	elif alive.size() < here.size():
 		_cells[cell] = alive
@@ -471,6 +479,33 @@ func _send(
 	for mip in MIPS:
 		_drawn_texels += (place.size.x >> mip) * (place.size.y >> mip)
 	return true
+
+
+## Tells the grounds which squares have prints, so that the others cost them nothing to draw.
+func _mark_trodden(window: Rect2i) -> void:
+	if not _trodden_old and window == _trodden_in:
+		return
+	_trodden_old = false
+	_trodden_in = window
+	var now := bits_of(_cells.keys(), window)
+	if now == _trodden:
+		return
+	_trodden = now
+	for ground in _grounds:
+		_tell(ground, named + "_trodden", now)
+
+
+## One bit for each square of a map of at most 8 x 8, set where `cells` fall inside the window.
+static func bits_of(cells: Array, window: Rect2i) -> Vector2i:
+	var words: Array[int] = [0, 0]
+	for cell: Vector2i in cells:
+		if window.has_point(cell):
+			var slot := slot_of(cell, window.size.x)
+			var bit := slot.y * window.size.x + slot.x
+			if bit < 64:
+				words[bit / 32] |= 1 << (bit % 32)
+	# The shader reads 32 bits without a sign.
+	return Vector2i(words[0], words[1])
 
 
 func _tile_metres() -> float:

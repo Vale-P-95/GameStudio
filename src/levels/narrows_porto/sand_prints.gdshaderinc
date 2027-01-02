@@ -2,7 +2,7 @@
 // wide one that carries the trail away. They never move a vertex: the hole is a search along the
 // look for its bottom, its shadow a search towards the sun.
 //
-// Reads for each pixel: 1 where nobody walked; inside a print near the eye up to
+// Reads for each pixel: none in a square of the maps without prints; 1 near one; inside a print near the eye up to
 // 2 + PRINT_DIG_STEPS + PRINT_SHADE_STEPS, far from it 1.
 
 const int PRINT_DIG_STEPS = 6;
@@ -18,6 +18,11 @@ uniform sampler2D wide_map : filter_linear_mipmap_anisotropic, repeat_enable, hi
 // xy = middle, z = metres from it where the prints end (0 = none), w = 1 / width of the map.
 uniform vec4 near_window = vec4(0.0);
 uniform vec4 wide_window = vec4(0.0);
+// The squares of each map that hold a print, a bit each, and how many squares on a side.
+uniform uvec2 near_trodden = uvec2(0u);
+uniform uvec2 wide_trodden = uvec2(0u);
+const int NEAR_SQUARES = 8;
+const int WIDE_SQUARES = 6;
 // Towards the sun, in world space; zero when there is none.
 uniform vec3 near_sun = vec3(0.0);
 
@@ -39,6 +44,13 @@ float print_inside(vec2 spot, vec4 window) {
 	return 1.0 - smoothstep(window.z * 0.85, window.z, max(away.x, away.y));
 }
 
+bool print_square(vec2 uv, uvec2 trodden, int squares) {
+	ivec2 slot = min(ivec2(fract(uv) * float(squares)), ivec2(squares - 1));
+	int bit = slot.y * squares + slot.x;
+	uint word = bit < 32 ? trodden.x : trodden.y;
+	return ((word >> uint(bit & 31)) & 1u) != 0u;
+}
+
 // What is pressed in the sand at `spot` (world xz), seen along `look` (eye to spot, world).
 SandPrint print_at(vec2 spot, vec3 look) {
 	SandPrint found = SandPrint(0.0, vec2(0.0), 0.0, 0.0, 0.0, vec2(0.0));
@@ -46,11 +58,13 @@ SandPrint print_at(vec2 spot, vec3 look) {
 	vec2 step_y = dFdy(spot);
 	float near = near_window.z > 0.0 ? print_inside(spot, near_window) : 0.0;
 	float wide = near < 1.0 && wide_window.z > 0.0 ? print_inside(spot, wide_window) : 0.0;
-	if (near + wide <= 0.0) {
+	bool in_near = near > 0.0 && print_square(spot * near_window.w, near_trodden, NEAR_SQUARES);
+	bool in_wide = wide > 0.0 && print_square(spot * wide_window.w, wide_trodden, WIDE_SQUARES);
+	if (!in_near && !in_wide) {
 		return found;
 	}
 	vec4 kept = vec4(0.0);
-	if (near > 0.0) {
+	if (in_near) {
 		float scale = near_window.w;
 		vec2 along_x = step_x * scale;
 		vec2 along_y = step_y * scale;
@@ -97,7 +111,7 @@ SandPrint print_at(vec2 spot, vec3 look) {
 		}
 		kept *= near;
 	}
-	if (wide > 0.0) {
+	if (in_wide) {
 		kept += print_read(wide_map, spot * wide_window.w, step_x * wide_window.w, step_y * wide_window.w)
 				* wide * (1.0 - near);
 	}
