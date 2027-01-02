@@ -124,6 +124,7 @@ func _ready() -> void:
 	_build()
 	_fill_sea()
 	_light()
+	LanternShade.settle(self)
 	_share_shadow_map()
 	_stand_ladders()
 	_hide_what_walls_cover()
