@@ -103,18 +103,37 @@ def scala(nome, materiale, a, b, largo, y0, y1, piede, zona):
 
 
 # ---------- 1. molo vecchio ----------
-ASSE = [(46.0, 13.0), (46.0, 24.0), (38.0, 38.0), (22.0, 47.0), (7.0, 49.0)]
+# braccio, testa e gancio stanno 12 m piu' al largo di come erano nati: cosi' entra una cocca di 23 m (D-146)
+ASSE = [(46.0, 13.0), (46.0, 36.0), (38.0, 50.0), (22.0, 59.0), (7.0, 61.0)]
 CIMA = 2.6
 # il gancio: la punta sta 16 m a nord del centro della testa, contro l'onda di ponente (D-136)
-GANCIO = [(1.5, 46.5), (1.5, 33.3)]
-CANALE = [(-16.0, 42.0), (-8.0, 31.5), (1.5, 28.5), (9.0, 31.5), (14.0, 41.0)]  # la rotta delle navi attorno alla punta: qui si draga
+GANCIO = [(1.5, 58.5), (1.5, 45.3)]
+TESTA = (3.0, 61.3)
+SEGNALE = (0.2, 46.5)
+BITTE_GANCIO = [(2.85, 54.5), (2.85, 49.5)]  # da qui si tira dentro la nave a forza di cavi, girata la punta
+ROTTO = [(22 + 16 * t, 59 - 9 * t) for t in (0.42, 0.32)]  # il tratto crollato: 1,8 m, di qua e di la'
+CANALE = [(-16.0, 46.0), (-8.0, 37.0), (1.5, 33.5), (12.0, 37.0), (16.0, 47.0)]  # la rotta delle navi attorno alla punta: qui si draga
+ACCOSTO = [(14.0, 54.2), (21.0, 53.4)]  # dove la nave sta ferma: con la bassa viva (-1,47) deve restarle sotto acqua (D-141)
+# misure che servono anche a molo.py, che ne fa il modello finito
+GRADINI = ((46, 8.5), (46, 13), 4.4, 0.1, CIMA)
+SCALA_ATTRACCO = ((13.0, 57.35), (5.4, 58.2), 1.3, -1.7, CIMA)  # dal gradino piu' basso, sott'acqua anche con la bassa, al piano
+BITTE = [(x, 59 + (22 - x) / 15 * 2 - 1.75) for x in (20.0, 16.0, 12.0, 8.5)]
+PARABORDI = [(x, 59 + (22 - x) / 15 * 2 - 2.37) for x in (21.0, 18.0, 14.6)]  # dove accosta la nave, non davanti alla scala
+RIPARO = [(36.3, 51.1), (33.4, 52.7)]
+BLOCCO = [(42.86, 41.5), (42.46, 42.2)]
+PARAPETTO_TESTA = (0.35, 3.65)
+GALLEGGIANTI = ((32.0, 48.8), (35.2, 47.0))  # oltre il varco, contro la radice: davanti all'attracco toglievano il posto alla nave
+ANELLI = [((30.6, 51.54), (-0.49, -0.87)), ((33.6, 49.89), (-0.49, -0.87))]
+LAVORO = (23.3, 59.1)
+CARRIOLA = (10.6, 61.2, 0.35)
+ARDESIE = [(17.2 + 1.1 * i, 60.0) for i in range(3)]
+SALE_SOTTO_TELA = (12.6, 15.0, 60.5, 61.7)
 
 
 def molo():
     z = "molo"
-    scala("gradini del molo", "piano", (46, 8.5), (46, 13), 4.4, 0.1, CIMA, -2, z)
-    a = (22 + (38 - 22) * 0.42, 47 - 9 * 0.42)  # il tratto crollato: 1,8 m
-    b = (22 + (38 - 22) * 0.32, 47 - 9 * 0.32)
+    scala("gradini del molo", "piano", *GRADINI, -2, z)
+    a, b = ROTTO
     for nome, asse in (("molo, radice", ASSE[:3] + [a]), ("molo, braccio", [b] + ASSE[3:])):
         prisma(nome, "piano", fascia(asse, -2.3, 2.3), FONDO, CIMA, z)
         prisma(nome + " parapetto", "muro", fascia(asse, -3.5, -2.3), FONDO, CIMA + 1.35, z)
@@ -122,44 +141,39 @@ def molo():
     # verso il largo restano i massi, in mezzo il varco e' sott'acqua: chi ci cade torna all'asciutto
     prisma("tratto crollato", "roccia", fascia([a, b], -3.4, -2.3), FONDO, 0.4, z)
     prisma("tratto crollato", "roccia", fascia([a, b], -2.3, 2.0), FONDO, -2.0, z)
-    # massi appesi alle botti, sul lato calmo del varco: un metro di pietra, quattro botti da 500 litri
-    for cx, cz in ((24.4, 40.4), (20.6, 41.9)):
-        prisma("masso appeso", "roccia", [(cx + 0.5 * math.cos(k), cz + 0.5 * math.sin(k)) for k in range(6)], -1.75, -0.75, z)
-        for dx, dz in ((-.95, -.5), (-.95, .5), (.95, -.5), (.95, .5)):
-            trave("botte galleggiante", "legno", (cx + dx - .45, -.3, cz + dz), (cx + dx + .45, -.3, cz + dz), 0.8, z)
-        for dz in (-.5, .5):
-            trave("trave delle botti", "legno", (cx - 1.5, .16, cz + dz), (cx + 1.5, .16, cz + dz), 0.14, z)
-        trave("fune del masso", "corda", (cx, .2, cz - .6), (cx, .2, cz + .6), 0.1, z)
-    tronco("testa del molo", "piano", 3.0, 49.3, 5.2, 4.9, FONDO, CIMA + 0.02, z)
-    prisma("parapetto della testa", "muro", [(3 + r * math.cos(t), 49.3 + r * math.sin(t)) for r, rng in ((4.9, range(0, 11)), (3.8, range(10, -1, -1))) for t in [0.35 + 3.3 * i / 10 for i in rng]], CIMA, CIMA + 1.35, z)
+    # i massi appesi alle botti, sul lato calmo del varco, seguono il mare: sono nel modello finito (molo.py, old_mole.gd)
+    tronco("testa del molo", "piano", *TESTA, 5.2, 4.9, FONDO, CIMA + 0.02, z)
+    prisma("parapetto della testa", "muro", [(TESTA[0] + r * math.cos(t), TESTA[1] + r * math.sin(t)) for r, rng in ((4.9, range(0, 11)), (3.8, range(10, -1, -1))) for t in [PARAPETTO_TESTA[0] + 3.3 * i / 10 for i in rng]], CIMA, CIMA + 1.35, z)
     prisma("gancio", "piano", fascia(GANCIO, -2.3, 1.9), FONDO, CIMA, z)
     prisma("gancio parapetto", "muro", fascia(GANCIO, -3.5, -2.3), FONDO, CIMA + 1.35, z)
     prisma("gancio scogliera", "roccia", fascia(GANCIO, -6.2, -3.5), FONDO, 0.9, z)
-    for zc in (42.5, 37.5):  # da qui si tira dentro la nave a forza di cavi, girata la punta
-        tronco("bitta di pietra", "muro", 2.85, zc, 0.24, 0.3, CIMA, CIMA + 0.6, z, 8)
-    # il segnale sta sulla punta, dove si entra: palo con cesto di ferro su un dado di pietra
-    scatola("dado del segnale", "muro", -0.5, CIMA, 33.8, 0.9, CIMA + 0.9, 35.2, z)
-    trave("palo del segnale", "legno", (0.2, CIMA + 0.9, 34.5), (0.2, CIMA + 4.6, 34.5), 0.28, z)
-    tronco("cesto del fuoco", "ferro", 0.2, 34.5, 0.28, 0.42, CIMA + 4.6, CIMA + 5.15, z, 8)
-    for i in range(6):
-        trave("piolo del segnale", "legno", (-0.1, CIMA + 1.3 + 0.5 * i, 34.5), (0.5, CIMA + 1.3 + 0.5 * i, 34.5), 0.06, z)
-    # masso da scavalcare, a tutta larghezza
-    prisma("blocco caduto", "roccia", fascia([(42.86, 29.5), (42.46, 30.2)], -2.3, 2.3), CIMA, CIMA + 0.9, z)
-    # attracco sul lato del porto: bitte, scala nell'acqua, parabordi
-    for x in (20.0, 16.0, 12.0, 8.5):
-        zc = 47 + (22 - x) / 15 * 2 - 1.75
+    for x, zc in BITTE_GANCIO:
         tronco("bitta di pietra", "muro", x, zc, 0.24, 0.3, CIMA, CIMA + 0.6, z, 8)
-        trave("parabordo", "legno", (x - 1.0, -1.2, zc - 0.62), (x - 1.0, CIMA, zc - 0.62), 0.26, z)
-    scala("scala d'attracco", "piano", (10.9, 45.6), (5.4, 46.2), 1.3, -0.5, CIMA, FONDO, z)
+    # il segnale sta sulla punta, dove si entra: palo con cesto di ferro su un dado di pietra
+    sx, sz = SEGNALE
+    scatola("dado del segnale", "muro", sx - 0.7, CIMA, sz - 0.7, sx + 0.7, CIMA + 0.9, sz + 0.7, z)
+    trave("palo del segnale", "legno", (sx, CIMA + 0.9, sz), (sx, CIMA + 4.6, sz), 0.28, z)
+    tronco("cesto del fuoco", "ferro", sx, sz, 0.28, 0.42, CIMA + 4.6, CIMA + 5.15, z, 8)
+    for i in range(6):
+        trave("piolo del segnale", "legno", (sx - 0.3, CIMA + 1.3 + 0.5 * i, sz), (sx + 0.3, CIMA + 1.3 + 0.5 * i, sz), 0.06, z)
+    # masso da scavalcare, a tutta larghezza
+    prisma("blocco caduto", "roccia", fascia(BLOCCO, -2.3, 2.3), CIMA, CIMA + 0.9, z)
+    # attracco sul lato del porto: bitte, scala nell'acqua, parabordi
+    for x, zc in BITTE:
+        tronco("bitta di pietra", "muro", x, zc, 0.24, 0.3, CIMA, CIMA + 0.6, z, 8)
+    for x, zc in PARABORDI:
+        trave("parabordo", "legno", (x, -2.3, zc), (x, CIMA, zc), 0.26, z)
+    scala("scala d'attracco", "piano", *SCALA_ATTRACCO, FONDO, z)
     # merci in attesa: ardesia in piedi, sacchi di sale su bancale sotto tela
-    for i in range(3):
-        scatola("lastre d'ardesia", "tetto", 17.2 + 1.1 * i, CIMA, 48.0, 18.1 + 1.1 * i, CIMA + 0.75, 48.9, z)
-    scatola("sacchi di sale sotto tela", "vela", 12.6, CIMA, 48.5, 15.0, CIMA + 1.0, 49.7, z)
+    for x, zc in ARDESIE:
+        scatola("lastre d'ardesia", "tetto", x, CIMA, zc, x + 0.9, CIMA + 0.75, zc + 0.9, z)
+    x0, x1, z0, z1 = SALE_SOTTO_TELA
+    scatola("sacchi di sale sotto tela", "vela", x0, CIMA, z0, x1, CIMA + 1.0, z1, z)
     # riparo nel parapetto
-    c = fascia([(36.3, 39.1), (33.4, 40.7)], -3.9, -1.3)
+    c = fascia(RIPARO, -3.9, -1.3)
     prisma("riparo del guardiano", "muro", c, CIMA, CIMA + 2.1, z)
-    prisma("riparo del guardiano tetto", "tetto", fascia([(36.6, 38.9), (33.1, 40.9)], -4.1, -1.0), CIMA + 2.1, CIMA + 2.3, z)
-    prisma("porta del riparo", "buio", fascia([(35.4, 39.6), (34.4, 40.15)], -1.35, -1.25), CIMA, CIMA + 1.9, z)
+    prisma("riparo del guardiano tetto", "tetto", fascia([(36.6, 50.9), (33.1, 52.9)], -4.1, -1.0), CIMA + 2.1, CIMA + 2.3, z)
+    prisma("porta del riparo", "buio", fascia([(35.4, 51.6), (34.4, 52.15)], -1.35, -1.25), CIMA, CIMA + 1.9, z)
 
 
 # ---------- 2. saline ----------
@@ -331,17 +345,17 @@ PERCORSI = {
 }
 # con il tasto del salto, lo scavalco, la presa sulla parete, la corda: si va anche al contrario solo dove ha senso
 PROVE = {
-    "Molo: dalla spiaggia alla punta": [(38, 0, 7), (46, 0, 7.6), (46, 2.6, 14), (46, 2.6, 24), (43.6, 2.6, 28.2), (40.5, 2.6, 33.6), (38, 2.6, 38), (30.5, 2.6, 42.2), "salta", (24, 2.6, 45.8), (16, 2.6, 47.6), (8.5, 2.6, 48.5), (5, 2.6, 47), (2.3, 2.6, 44), (2.3, 2.6, 36)],
-    "Molo: dalla punta alla spiaggia": [(2.3, 2.6, 36), (2.3, 2.6, 44), (5, 2.6, 47), (8.5, 2.6, 48.5), (16, 2.6, 47.6), (24, 2.6, 45.8), "salta", (30.5, 2.6, 42.2), (38, 2.6, 38), (40.5, 2.6, 33.6), (43.6, 2.6, 28.2), (46, 2.6, 24), (46, 2.6, 14), (46, 0, 7.6), (38, 0, 7)],
+    "Molo: dalla spiaggia alla punta": [(38, 0, 7), (46, 0, 7.6), (46, 2.6, 14), (46, 2.6, 36), (43.6, 2.6, 40.2), (40.5, 2.6, 45.6), (38, 2.6, 50), (30.5, 2.6, 54.2), "salta", (24, 2.6, 57.8), (16, 2.6, 59.6), (8.5, 2.6, 60.5), (5, 2.6, 59), (2.3, 2.6, 56), (2.3, 2.6, 48)],
+    "Molo: dalla punta alla spiaggia": [(2.3, 2.6, 48), (2.3, 2.6, 56), (5, 2.6, 59), (8.5, 2.6, 60.5), (16, 2.6, 59.6), (24, 2.6, 57.8), "salta", (30.5, 2.6, 54.2), (38, 2.6, 50), (40.5, 2.6, 45.6), (43.6, 2.6, 40.2), (46, 2.6, 36), (46, 2.6, 14), (46, 0, 7.6), (38, 0, 7)],
     "Ciglio: la parete con la sosta": [(64.2, 23, -63), (61.2, SOSTA, -63), (58.6, ALTO, -63)],
 }
 LUOGHI = {  # punto e verso che guarda (dx, dz)
-    "Radice del molo": ((46, CIMA, 15), (0, 1)), "Varco del molo": ((31.3, CIMA, 41.8), (-.87, .49)), "Attracco": ((14, CIMA, 46.9), (.2, -1)), "Testa del molo": ((5, CIMA, 47), (.3, -1)), "Punta del molo": ((2.3, CIMA, 35.5), (.1, -1)),
+    "Radice del molo": ((46, CIMA, 15), (0, 1)), "Varco del molo": ((31.3, CIMA, 53.8), (-.87, .49)), "Attracco": ((14, CIMA, 58.9), (.2, -1)), "Testa del molo": ((5, CIMA, 59), (.3, -1)), "Punta del molo": ((2.3, CIMA, 47.5), (.1, -1)),
     "Portone delle saline": ((96, 24, -60), (1, 0.3)), "Primo ripiano delle saline": ((102.2, 16.5, -42.6), (0.1, 1)), "Vasche": ((105, SALE, -32), (0, 1)), "Aia del sale": ((99, SALE + .05, -2), (-1, -.3)), "Casa della salamoia": ((89, SALE, -5.1), (-1, 0)),
     "Piede della parete": ((64.6, 23, -62.4), (-1, 0)), "Brughiera": ((84, ALTO, -75.5), (-1, .2)), "Muro delle api": ((72, ALTO, -78), (0, -1)), "Mulino": ((60.5, ALTO, -71.5), (-.8, .5)), "Paranco": ((35, ALTO, -59.5), (-.3, 1)),
 }
 DATI_DI_GIOCO = {
-    "rotta": [list(p) for p in CANALE],  # la nave gira la punta e accosta
+    "rotta": [list(p) for p in CANALE],  # il canale dragato; le pose della nave sono in rotta_navi.json (spazio_barche.py)
     # pezzi e barriere delle zone che qui lasciano il passo: nome e un punto (x, z) che sta nell'ingombro
     "toglie": [["fine del mondo a levante", 91, -60], ["portone", 90.4, -58], ["portone", 90.4, -62], ["portone", 90.4, -60], ["portone", 90.4, -60],
                ["fine del mondo a sud", 45.4, 10.2], ["fine del mondo a sud", 46.6, 5.6], ["masso della spiaggia", 45, 12.5], ["masso della spiaggia", 46, 8]],
@@ -414,7 +428,9 @@ SPIAGGIA = (46.5, 20.0)  # fin dove resta la sabbia di oggi: x massima, z massim
 
 
 PENDIO = 0.2
-DRAGATO, MEZZO_CANALE, SPONDA = -4.5, 2.5, 1.0
+DRAGATO, MEZZO_CANALE, SPONDA = -4.5, 7.0, 1.0
+MEZZO_ACCOSTO = 3.5
+ATTRACCO = -5.2  # 3,73 m con la bassa viva: la cocca ne pesca circa 2,3
 
 
 def mare():
@@ -439,7 +455,8 @@ def mare():
     def scavato(x, z):
         d = np.hypot(np.maximum(x - SPIAGGIA[0], 0), np.maximum(z - SPIAGGIA[1], 0))
         canale = DRAGATO + np.maximum(distance(points(x, z), LineString(CANALE)) - MEZZO_CANALE, 0) * SPONDA
-        return np.minimum(fondale(x, z), np.where(d > 0, np.minimum(np.maximum(-PENDIO * d, FONDO + 0.5), canale), 99))
+        accosto = ATTRACCO + np.maximum(distance(points(x, z), LineString(ACCOSTO)) - MEZZO_ACCOSTO, 0) * SPONDA
+        return np.minimum(fondale(x, z), np.where(d > 0, np.minimum(np.minimum(np.maximum(-PENDIO * d, FONDO + 0.5), canale), accosto), 99))
 
     def con_il_molo(pianta, livello, x, z):
         pieno = muri(pianta, livello, x, z)
@@ -466,7 +483,7 @@ def mare():
     for n, dati in dopo.items():
         (DATI / n.replace("zone_", "ampliamento_")).write_bytes(dati)
     a, b = (np.frombuffer(v["zone_mare.bin"], "<f2").reshape(Z.M.LATO, Z.M.LATO, 4) for v in (prima, dopo))
-    for nome, x, z in (("attracco", 14, 43), ("fuori dal molo", 14, 58), ("varco, lato calmo", 24, 40), ("spiaggia, riva", 10, 21), ("zattera", -11, 6)):
+    for nome, x, z in (("attracco", 14, 55), ("fuori dal molo", 14, 70), ("varco, lato calmo", 24, 52), ("spiaggia, riva", 10, 21), ("zattera", -11, 6)):
         q = (int(z + 150), int(x + 150))
         print(f"{nome}: onda {a[q][1]:.2f} -> {b[q][1]:.2f}, fondale {a[q][3]:.2f} -> {b[q][3]:.2f}")
 
@@ -478,7 +495,7 @@ def _copre(p, x, z):
 
 
 VISTE = {  # occhio, bersaglio, obiettivo (mm), posizione della sagoma di 1,75 m
-    "molo": [((-1.2, 5.3, 53.4), (22, 7.5, 2), 20, (1.6, 2.6, 48.2)), ((40, 26, 84), (18, 0, 20), 26, None), ((23.5, 5.0, 45.4), (6, 2.6, 48.6), 22, (18.6, 2.6, 46.9)), ((24.3, 5.0, 46.9), (40, 3.0, 36.6), 24, (27.2, 2.6, 44.6))],
+    "molo": [((-1.2, 5.3, 65.4), (22, 7.5, 2), 20, (1.6, 2.6, 60.2)), ((40, 26, 96), (18, 0, 32), 26, None), ((23.5, 5.0, 57.4), (6, 2.6, 60.6), 22, (18.6, 2.6, 58.9)), ((24.3, 5.0, 58.9), (40, 3.0, 48.6), 24, (27.2, 2.6, 56.6))],
     "saline": [((102.6, 19.0, -43.6), (104, 1, -11), 24, None), ((140, 32, 22), (98, 3, -20), 30, None), ((107.5, 3.4, 5.5), (88, 3.0, -9), 22, (101.5, 1.25, -.5)), ((111.5, 3.3, -6.6), (113, 2.4, -22), 22, (113.8, 1.2, -11.2))],
     "ciglio": [((75.5, 37.4, -79.0), (52, 39.0, -65), 20, (69.3, 34, -75.6)), ((18, 66, -22), (62, 30, -72), 28, None), ((42.5, 36.4, -63.5), (31.5, 33.5, -56), 20, (37.6, 34, -61.2)), ((75.5, 36.4, -72.5), (71, 34.8, -81), 22, (74, 34, -76.3))],
 }

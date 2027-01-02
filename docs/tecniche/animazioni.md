@@ -258,6 +258,20 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Controllo:** `tests/unit/player/test_wren_moves.gd` e `tests/integration/player/test_traversal.gd`. [Fotogrammi in Godot](../../production/qa/evidence/wren-definitivo/mosse-nel-gioco-godot.jpg).
 - **Limite:** la scala a pioli usa ancora le clip vecchie. Di lato in parete si ripete la salita. Accovacciato sul bordo l'asta della lancia sfiora la testa. Le mani si agganciano al muro, non alle singole pietre.
 
+### Presa della spada nel gioco
+- **Che cosa fa:** tiene le mani di Wren chiuse sull'impugnatura come mani vere, a una mano e a due, con i polsi entro gli angoli di una persona.
+- **Stato:** in gioco, approvata da Valerio (D-155). La prima versione (PR 1128) era stata respinta: pollice allungato e polsi innaturali.
+- **Dove sta:** `src/gameplay/player/sword_grip.gd`, con i dati `wren_impugnatura.json` calcolati da `impugna.py`; braccia delle clip da `polsi.py`; misure con `presa.py` e `misura_presa.py`, foto con `tools/godot/sword_grip.gd` ([gioco](../../tools/blender/wren/gioco/README.md)).
+- **Costo:** 15 ossa girate e una lettura della posa a fotogramma, nessuna texture, nessun osso nuovo. Millisecondi sul PC non misurati.
+- **Fonte:** nostra; il riferimento è la tavola approvata della presa a una mano.
+- **Immagine:** [riferimento, prima e dopo](../../production/qa/evidence/wren-impugnatura/0-riferimento-prima-dopo.jpg), [mano destra](../../production/qa/evidence/wren-impugnatura/1-mano-destra.jpg), [due mani](../../production/qa/evidence/wren-impugnatura/2-due-mani.jpg), [figura intera](../../production/qa/evidence/wren-impugnatura/3-figura.jpg), [con e senza scheletro dedicato](../../production/qa/evidence/wren-impugnatura/4-scheletro-dedicato.jpg)
+- **Problema:** la spada stava di traverso alla mano (89 gradi) e lontana dal palmo. Per arrivarci il pollice si piegava di lato, girato alla base di 61-89 gradi, e la pelle si tirava fino a 2,75 volte; i polsi compensavano.
+- **Come funziona:** il manico attraversa il palmo in diagonale (57 gradi), il pollice si piega solo come un pollice vero e si chiude sull'indice. La sinistra è la stessa presa allo specchio, 13 cm più in basso e girata di 120 gradi attorno al manico. Nei colpi la spada resta dov'era, fotogramma per fotogramma: si ricalcolano spalla, gomito, avambraccio e polso, scegliendo la strada che costa meno entro i limiti umani. Nelle altre mosse il polso gira di circa 15 gradi per tenere bassa la punta.
+- **Misurato (2/1/2027, cloud, nel gioco, un fotogramma ogni 3):** piega massima del polso destro: colpo leggero da 54 a 41 gradi, pesante da 69 a 37; sinistro nel pesante da 69 a 29 circa. Da fermo da 24 a 13, in cammino da 35 a 25, in corsa da 28 a 19. Pelle del pollice: massimo da 2,75 a 1,78. Pelle dentro il manico al massimo 4,8 mm a destra e 6,4 a sinistra, guardia mai toccata. Fra le due mani restano 5 mm.
+- **Scheletro dedicato, provato e scartato:** su una copia, 8 mezze ossa in più (polso e tre giunture del pollice per lato) con pesi rifatti. Stessa immagine, pelle del pollice 1,77 invece di 1,78. L'avambraccio ha già tre ossa di torsione per lato. Memoria: 0,5 kB in più; 8 ossa in più da calcolare a fotogramma.
+- **Trappole:** una sola posa giusta non basta, perché il polso sbaglia negli altri fotogrammi: si misura tutta la mossa. La sinistra specchiata senza girarla attorno al manico porta il polso a 62 gradi. Le pose lette fuori dal segnale `skeleton_updated` non hanno i modificatori. La spada nel fodero va letta allo stesso istante della mano.
+- **Limiti:** in estrazione il polso arriva a 94 gradi (era 84) e nel rinfodero a 76 (era 86): dipende dalla strada della spada. Nel colpo leggero la sinistra libera passa fino a 15 cm più in là di prima: così non attraversa più spada e mano destra (prima fino a 14 mm dentro).
+
 ### Estrazione e rinfodero della spada
 - **Che cosa fa:** Wren tira fuori la spada dal fodero e ce la rimette, anche mentre cammina o corre.
 - **Stato:** in prova. Montata il 30/12; aspetta il parere di Valerio con il gioco in mano.
@@ -313,7 +327,8 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Problema:** un personaggio fermo e immobile sembra un manichino.
 - **Come funziona:** il ciclo dura 16 s, con quattro respiri e un cambio di gamba non simmetrico. Ogni gesto (si guarda intorno, si sistema la giacca, scioglie la spalla) è lo stesso ciclo dal secondo zero con un movimento sopra: alla fine il ciclo riprende dallo stesso secondo. Prima si muovono gli occhi, poi la testa, poi il busto. Occhi e palpebre stanno in un file a parte, un valore per fotogramma.
 - **Come si accende (deciso con Valerio):** un gesto dopo 6-8 s senza comandi, mai due volte lo stesso di fila; qualsiasi tasto lo interrompe subito; niente gesti in combattimento; la telecamera non si muove da sola.
-- **Misurato:** mani nei vestiti al massimo 3 mm; 17 mm per i fotogrammi in cui le dita prendono e lasciano la giacca.
+- **Misurato:** mani nei vestiti al massimo 3 mm.
+- **Senza giacca (D-153):** nel gioco il gesto della giacca non parte più; restano guardarsi intorno e sciogliere la spalla.
 
 ### Salti, capriole e colpi da movimento catturato
 - **Che cosa fa:** Salti, capriole e colpi di spada ricavati da movimenti catturati.

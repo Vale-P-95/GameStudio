@@ -138,7 +138,10 @@ Le tavole approvate mostrano il molo senza gancio: per la forma della testa valg
 
 ## Nota di ripresa
 
-- **Prossimo passo:** i modelli del molo vecchio, gancio compreso, entro 50 MB.
+- **Il molo è stato poi spostato 12 m più al largo (D-146):** coordinate, misure e prova con la nave in [barche-e-molo.md](barche-e-molo.md). Le quote qui sotto valgono ancora.
+- **Molo vecchio modellato (2/1/2027), approvato da Valerio:** [tavola, grigio e modello](../../../production/qa/evidence/narrows-porto/molo-vecchio-2027-01-02.jpg), [come è fatto](../../../docs/tecniche/edifici.md#molo-vecchio-conci-a-secco-fasce-della-marea-e-cose-che-galleggiano). Il fondale all'attracco ora è a -5,2 m, così con la bassa marea restano 3,7 m. La scala guarda il porto e scende a -1,70. Spostati due parabordi che stavano davanti ai gradini. Rifare: `python3 tools/blender/narrows_porto/zone/molo.py assets/art/environments/narrows_porto src/levels/narrows_porto/zone`.
+- **Manca al molo:** fps e memoria sul PC; i triangoli superano i tetti di questa pagina; i fiori nelle fessure (armeria e finocchio marino della tavola).
+- **Prossimo passo:** misura del molo sul PC, poi le saline.
 - **Rifare i dati:** `python3 tools/blender/narrows_porto/zone/ampliamento.py`, poi `... ampliamento.py mare` (rifà prima il mare di oggi e controlla che sia identico). Serve `scipy` e `shapely`.
 - **Prove:** `tests/integration/levels/test_narrows_wider_walk.gd`. **Immagini:** `tools/godot/narrows_wider_shots.tscn`.
 - **Manca:** il caricamento da vicino (il grigio non pesa: si fa con i primi modelli, riusando `NearTextures` della PR 1077); le foto vere di moli, saline e mulini, perché Wikimedia rifiuta le richieste (429) e Geograph e Flickr non sono fra i siti permessi; la mappa di gioco non mostra le zone nuove; il mare a levante di x 106 usa i valori del bordo della griglia.

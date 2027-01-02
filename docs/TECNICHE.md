@@ -329,11 +329,11 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 37 | 12 | 10 |
 | [Piante](#piante) | 24 | 11 | 6 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 42 | 4 | 2 |
-| [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
+| [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 31 | 8 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 47 | 18 | 14 |
 | [Telecamera](#telecamera) | 6 | 2 | 3 |
-| [Edifici e oggetti](#edifici-e-oggetti) | 32 | 5 | 26 |
+| [Edifici e oggetti](#edifici-e-oggetti) | 33 | 5 | 27 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
 | [Suono e musica](#suono-e-musica) | 10 | 3 | 3 |
 | [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 23 |  | 1 |
@@ -622,6 +622,7 @@ Schede complete: [tecniche/animazioni.md](tecniche/animazioni.md)
 | <a id="arrampicata-su-parete"></a>[Arrampicata su parete](tecniche/animazioni.md#arrampicata-su-parete) | in prova | Fa salire Wren su una parete con gli appigli: mano destra, mano sinistra, piede sinistro, piede destro. |
 | <a id="appiglio-e-risalita-sul-bordo"></a>[Appiglio e risalita sul bordo](tecniche/animazioni.md#appiglio-e-risalita-sul-bordo) | in prova | Porta Wren da appeso al bordo a in piedi sopra, già in cammino. |
 | <a id="mosse-nuove-nel-gioco-di-oggi"></a>[Mosse nuove nel gioco di oggi](tecniche/animazioni.md#mosse-nuove-nel-gioco-di-oggi) | in prova | Porta scavalco, arrampicata e risalita sul bordo nel gioco, prima che ci sia il nuovo Wren. |
+| <a id="presa-della-spada-nel-gioco"></a>[Presa della spada nel gioco](tecniche/animazioni.md#presa-della-spada-nel-gioco) | in gioco | tiene le mani di Wren chiuse sull'impugnatura come mani vere, a una mano e a due, con i polsi entro gli angoli di una persona. |
 | <a id="estrazione-e-rinfodero-della-spada"></a>[Estrazione e rinfodero della spada](tecniche/animazioni.md#estrazione-e-rinfodero-della-spada) | in prova | Wren tira fuori la spada dal fodero e ce la rimette, anche mentre cammina o corre. |
 | <a id="borsa-e-linguette-appoggiate-alla-coscia"></a>[Borsa e linguette appoggiate alla coscia](tecniche/animazioni.md#borsa-e-linguette-appoggiate-alla-coscia) | in prova | Tiene la borsa e le linguette della cintura sopra i pantaloni quando la coscia si alza. |
 | <a id="presa-di-oggetti-e-raccolta"></a>[Presa di oggetti e raccolta](tecniche/animazioni.md#presa-di-oggetti-e-raccolta) | in prova | Wren si accovaccia o allunga il braccio e prende davvero l'oggetto: a terra o a mezza altezza, con la spada in mano o nel fodero. |
@@ -755,6 +756,7 @@ Schede complete: [tecniche/edifici.md](tecniche/edifici.md)
 | <a id="vuoti-nei-muri-finiti-un-modello-solo-di-riempimenti-trovati-con-i-raggi"></a>[Vuoti nei muri finiti: un modello solo di riempimenti, trovati con i raggi](tecniche/edifici.md#vuoti-nei-muri-finiti-un-modello-solo-di-riempimenti-trovati-con-i-raggi) | nel porto di prova | chiude i punti dei muri, delle scale e degli archi del porto da cui si vedeva il cielo o il buio, senza rifare i modelli già approvati. |
 | <a id="piante-da-raccogliere-negli-orti"></a>[Piante da raccogliere negli orti](tecniche/edifici.md#piante-da-raccogliere-negli-orti) | nel porto di prova | quattro piante curative con sagoma e colore diversi, riconoscibili da lontano, da raccogliere o masticare per un effetto a tempo. |
 | <a id="locanda-da-fuori-intonaco-che-cade-sulla-pietra-vite-a-foglie-vere-tavole-intagliate"></a>[Locanda da fuori: intonaco che cade sulla pietra, vite a foglie vere, tavole intagliate](tecniche/edifici.md#locanda-da-fuori-intonaco-che-cade-sulla-pietra-vite-a-foglie-vere-tavole-intagliate) | nel porto di prova | L'esterno della locanda con frontone, camino, scuri, portale, pergola con la vite, due tavoli con le panche e due botti, al posto dei blocchi grigi. |
+| <a id="molo-vecchio-conci-a-secco-fasce-della-marea-e-cose-che-galleggiano"></a>[Molo vecchio: conci a secco, fasce della marea e cose che galleggiano](tecniche/edifici.md#molo-vecchio-conci-a-secco-fasce-della-marea-e-cose-che-galleggiano) | nel porto di prova | il molo con il gancio (D-132, D-136), 12 m più al largo (D-146), al posto dei blocchi grigi: muro e parapetto di granito, lastricato, scala d'attracco, riparo del guardiano, segnale di fuoco, merci, breccia, massi appesi alle botti, alga che di notte si accende. |
 
 ### Modelli, Blender e tavole
 

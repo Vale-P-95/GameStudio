@@ -12,6 +12,8 @@ Questo è il registro vivo degli spunti che il gioco può trarre da giochi già 
 - **Limite**: le schede sui giochi vengono dalla conoscenza del modello, non da fonti consultate online. Prima di citare un dato (numero, data, brevetto) in un documento pubblico va verificato.
 - **Conflitti**: se un'idea contraddice un documento approvato in `design/` o `docs/`, vince il documento; segnala il conflitto nella riga, non cambiare il documento.
 
+> **Controllo del 2/1/2027.** Le idee legate a bestiario, pagine, creature, trama e terre della fase iniziale (gran parte di I-01…I-164) sono **superate** (D-099): le righe restano per la storia e il loro stato non autorizza nessun lavoro. Quelle generali (movimento, telecamera, accessibilità, prestazioni) si riprendono solo se compatibili con il gioco di oggi ([PROGETTO.md](PROGETTO.md)). Anche i «pilastri» citati sotto sono della fase iniziale.
+
 ## Registro delle idee
 
 | ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
@@ -341,18 +343,18 @@ Richiesta di Valerio. Dettagli, fonti e prove piccole in [altre tecniche degli s
 | ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
 | --- | --- | --- | --- | --- | --- | --- |
 | I-165 | A memoria piena restano sulla scheda le immagini di lavoro dello schermo, non le texture | Libreria di memoria di AMD; ARK: Survival Ascended | Prima si prova Direct3D 12 con la zavorra; poi si decide se cambiare driver o modificare Godot | Prestazioni | Alta | proposta |
-| I-166 | Niente vento sulle piante lontane | Fortnite, Horizon Zero Dawn | Materiale fermo per il terzo livello delle piante basse, come negli alberi nuovi | Prestazioni, Piante | Alta | proposta |
-| I-167 | Pini con ritaglio netto quando c'è FSR 2 | Lettura del codice di Godot | I bordi sfumati servivano all'MSAA, che con FSR 2 è spento | Prestazioni, Piante | Media | proposta |
-| I-168 | Le ombre delle lanterne restano ferme: niente piante col vento, Wren solo dalla più vicina | Cyberpunk 2077 | Strati separati per chi fa ombra a ogni lanterna | Prestazioni, Luci | Media | proposta |
+| I-166 | Niente vento sulle piante lontane | Fortnite, Horizon Zero Dawn | Materiale fermo per il terzo livello delle piante basse, come negli alberi nuovi | Prestazioni, Piante | Alta | accettata: nel porto (PR 1069) |
+| I-167 | Pini con ritaglio netto quando c'è FSR 2 | Lettura del codice di Godot | I bordi sfumati servivano all'MSAA, che con FSR 2 è spento | Prestazioni, Piante | Media | accettata: nel porto (PR 1069) |
+| I-168 | Le ombre delle lanterne restano ferme: niente piante col vento, Wren solo dalla più vicina | Cyberpunk 2077 | Strati separati per chi fa ombra a ogni lanterna | Prestazioni, Luci | Media | in parte: ombra ferma delle piante vicino alle lanterne (D-133); Wren da una sola lanterna non deciso |
 | I-169 | Una lettura di texture a caso al posto di molte, mediata nel tempo | NVIDIA, 2024 | Un solo materiale di prova con FSR 2 | Prestazioni | Bassa | proposta |
-| I-170 | Ombre con metà letture e bordo largo uguale | Call of Duty: Advanced Warfare, citato da Bevy | Otto letture invece di sedici e sfumatura allargata di 1,5 volte, con FSR 2. [Secondo giro](ricerche/alleggerimento/tecniche-nuove-giro-2-2027-01-02.md) | Prestazioni | Alta | proposta |
-| I-171 | Vento delle foglie calcolato nel mondo | Lettura del codice di Godot | Toglie a ogni vertice un conto che si annulla. [Secondo giro](ricerche/alleggerimento/tecniche-nuove-giro-2-2027-01-02.md) | Prestazioni | Alta | proposta |
+| I-170 | Ombre con metà letture e bordo largo uguale | Call of Duty: Advanced Warfare, citato da Bevy | Otto letture invece di sedici e sfumatura allargata di 1,5 volte, con FSR 2. [Secondo giro](ricerche/alleggerimento/tecniche-nuove-giro-2-2027-01-02.md) | Prestazioni | Alta | in prova: PR 1107, da misurare |
+| I-171 | Vento delle foglie calcolato nel mondo | Lettura del codice di Godot | Toglie a ogni vertice un conto che si annulla. [Secondo giro](ricerche/alleggerimento/tecniche-nuove-giro-2-2027-01-02.md) | Prestazioni | Alta | accettata: nel gioco (PR 1121) |
 | I-172 | Ombra del cielo aperto tenuta ferma | Unity HDRP, ombre in memoria | Un faretto lontano al posto della seconda luce direzionale; prima si misura quanto vale. [Secondo giro](ricerche/alleggerimento/tecniche-nuove-giro-2-2027-01-02.md) | Prestazioni | Media | proposta |
-| I-173 | Immagini di servizio dei materiali in DXT1 | Unreal, impostazione "Masks" | Metà memoria a pari risoluzione, ferro e vernice esclusi. [Secondo giro](ricerche/alleggerimento/tecniche-nuove-giro-2-2027-01-02.md) | Prestazioni | Media | proposta |
+| I-173 | Immagini di servizio dei materiali in DXT1 | Unreal, impostazione "Masks" | Metà memoria a pari risoluzione, ferro e vernice esclusi. [Secondo giro](ricerche/alleggerimento/tecniche-nuove-giro-2-2027-01-02.md) | Prestazioni | Media | accettata: nel gioco (PR 1110) |
 | I-175 | Costole di una bestia di mare come travi del mercato | Case artiche con ossa di balena | Punto di riferimento della piazza. [Cittadina](../design/levels/narrows/cittadina-levante.md) | Level design, Arte | Media | accettata (D-142) |
 | I-176 | Lume d'alga che fa luce solo se lo si muove | *Swell wrack* del molo | Chi corre si vede, chi striscia resta al buio. [Cittadina](../design/levels/narrows/cittadina-levante.md) | Meccaniche, Arte | Media | accettata (D-142) |
 | I-177 | Canne che suonano quando sale la marea | Organo di mare di Blackpool | Avvisa che il guado si chiude, senza scritte. [Cittadina](../design/levels/narrows/cittadina-levante.md) | Level design, Audio | Media | accettata (D-142) |
-| I-174 | Stanze finte dietro le finestre, al posto di quelle vere quando si è lontani | Marvel's Spider-Man (PS5), proposta di Valerio, 02/01/2027 | Fotografie delle nostre stanze vere stese sulla sagoma delle ombre, con la luce dell'ora; da vicino entra la stanza vera ([scheda](TECNICHE.md#stanza-finta-dietro-le-finestre)) | Prestazioni | Alta | in prova su casa dei pescatori e locanda |
+| I-174 | Stanze finte dietro le finestre, al posto di quelle vere quando si è lontani | Marvel's Spider-Man (PS5), proposta di Valerio, 02/01/2027 | Fotografie delle nostre stanze vere stese sulla sagoma delle ombre, con la luce dell'ora; da vicino entra la stanza vera ([scheda](TECNICHE.md#stanza-finta-dietro-le-finestre)) | Prestazioni | Alta | accettata: nel gioco (D-139) |
 
 ## Schede per gioco di riferimento
 

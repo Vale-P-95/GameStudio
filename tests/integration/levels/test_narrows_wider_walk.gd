@@ -5,18 +5,20 @@ extends GdUnitTestSuite
 
 const LEVEL := preload("res://src/levels/narrows_porto/zone/narrows_wider.tscn")
 const PLAYER := preload("res://src/gameplay/player/player.tscn")
+const CogHull := preload("res://tests/integration/levels/cog_hull.gd")
 const Walks := preload("res://tests/integration/levels/test_narrows_zone_walk.gd")
 const HEIGHT_SLACK := 0.4
 ## Middle of the gap in the mole, and where she jumps at it from.
-const GAP := Vector3(28.0, 2.6, 43.6)
-const GAP_EDGE := Vector3(30.5, 2.6, 42.2)
+const GAP := Vector3(28.0, 2.6, 55.6)
+const GAP_EDGE := Vector3(30.5, 2.6, 54.2)
 ## The rope of the hoist, from the heath to the road of the inn.
 const ROPE_TOP := Vector3(33.2, 34.0, -57.5)
 const ROPE_FOOT := Vector3(33.2, 23.0, -54.4)
-const BERTH := Vector2(14.0, 43.0)
-const SHIP_DRAUGHT := 3.5
-## Half the width of the largest ship that comes in (m).
-const SHIP_SIDE := 2.5
+const BERTH := Vector2(14.0, 55.0)
+## Low and high water on a spring tide (D-141), and the poses tried between two of a ship's way.
+const LOW := -1.47
+const HIGH := 0.67
+const SAIL_STEPS := 5
 ## The camera may come this near to her in the narrowest turn (m).
 const CAMERA_NEAR := 1.2
 const EYE := 0.05
@@ -247,37 +249,68 @@ func test_every_new_place_has_ground_and_room() -> void:
 ## Ships come alongside the mole: under its berth there is no more beach.
 func test_the_berth_has_deep_water() -> void:
 	var sea: HarbourSea = _level.get_node("Sea")
-	assert_float(sea.level - sea.bed_at(BERTH)).is_greater(SHIP_DRAUGHT)
+	assert_float(LOW - sea.bed_at(BERTH)).is_greater(CogHull.DRAUGHT)
 	var space := _level.get_world_3d().direct_space_state
 	var from := Vector3(BERTH.x, 1.0, BERTH.y)
 	var hit := space.intersect_ray(
 		PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * 9.0)
 	)
-	assert_float(hit.position.y).is_less(sea.level - SHIP_DRAUGHT)
+	assert_float(hit.position.y).is_less(LOW - CogHull.DRAUGHT)
 
 
-## And they get there: around the point of the mole the way in is deep and wide enough.
-func test_ships_can_go_around_the_point_of_the_mole() -> void:
+## And they get there. With the lowest tide a cog goes around the point and alongside; to leave she
+## is hauled back the way she came, stern first, through the same places.
+func test_a_cog_comes_alongside_at_low_water() -> void:
+	assert_str(await _sail([_ways()["entrata"]], LOW)).is_empty()
+
+
+## With high water she also turns right round inside the mole, and leaves bow first.
+func test_a_cog_turns_and_leaves_at_high_water() -> void:
+	var ways := _ways()
+	var spot: Array = ways["giro"]
+	var turn: Array = []
+	for angle in range(0, 361, 15):
+		turn.append([spot[0], spot[1], angle])
+	var legs: Array = [ways["entrata"], ways["al_giro"], turn, ways["uscita"]]
+	assert_str(await _sail(legs, HIGH)).is_empty()
+
+
+## The check itself: laid across the mole, or over the beach, she is stopped.
+func test_a_cog_cannot_go_through_the_mole() -> void:
+	assert_str(await _sail([[[12.0, 60.0, 90.0]]], HIGH)).contains("urta")
+	assert_str(await _sail([[[20.0, 24.0, 0.0]]], LOW)).contains("tocca il fondo")
+
+
+static func _ways() -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string(CogHull.WAYS))
+
+
+## Takes the whole hull through every pose (x, z, degrees), and through those in between. The first
+## fault, or nothing.
+func _sail(legs: Array, tide: float) -> String:
 	var sea: HarbourSea = _level.get_node("Sea")
-	var way := PackedVector2Array()
-	for at: Array in _level.data["rotta"]:
-		way.append(Vector2(at[0], at[1]))
-	way.append(BERTH)
+	var still := sea.level
+	sea.level = tide
 	await PhysicsTicks.run(self, 3)
-	var hull := SphereShape3D.new()
-	hull.radius = SHIP_SIDE
+	var fault := ""
+	for leg: Array in legs:
+		for i in leg.size():
+			var from: Array = leg[maxi(i - 1, 0)]
+			for step in range(1, SAIL_STEPS + 1):
+				var pose := CogHull.between(from, leg[i], float(step) / SAIL_STEPS, tide)
+				if fault == "":
+					fault = _hull_fault(sea, pose, tide)
+	sea.level = still
+	return fault
+
+
+func _hull_fault(sea: HarbourSea, pose: Transform3D, tide: float) -> String:
+	for spot in CogHull.keel_spots():
+		var at := pose * spot
+		if tide - sea.bed_at(Vector2(at.x, at.z)) < CogHull.DRAUGHT:
+			return "la nave tocca il fondo in %s" % at
 	var query := PhysicsShapeQueryParameters3D.new()
-	query.shape = hull
-	for i in way.size() - 1:
-		for step in 11:
-			var at := way[i].lerp(way[i + 1], step / 10.0)
-			(
-				assert_float(sea.level - sea.bed_at(at))
-				. override_failure_message("poca acqua in %s" % at)
-				. is_greater(SHIP_DRAUGHT)
-			)
-			if at.distance_to(BERTH) < 1.0:
-				continue  # alongside, against the fenders
-			query.transform.origin = Vector3(at.x, sea.level - 1.0, at.y)
-			var hits := _level.get_world_3d().direct_space_state.intersect_shape(query, 1)
-			assert_array(hits).override_failure_message("la nave urta in %s" % at).is_empty()
+	query.shape = CogHull.solid()
+	query.transform = pose
+	var hits := _level.get_world_3d().direct_space_state.intersect_shape(query, 1)
+	return "" if hits.is_empty() else "la nave urta in %s" % pose.origin
