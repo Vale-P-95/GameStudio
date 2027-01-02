@@ -13,7 +13,15 @@ Dati verificati il 20/12/2026: vedi [Fonti](#fonti). Le regole Steam cambiano: r
 
 ---
 
-## Stato al 28/12/2026
+## Stato al 2/1/2027
+
+- **Siamo in un solo scenario:** il porto di The Narrows con le tre zone (Cantina del mare, Cava e pineta, Secca del relitto), Wren e le sue animazioni. Il gioco si prova dal ramo `claude/project-thread-so3ybj`, non ancora unito a `main`.
+- **In lavorazione:** il mare, punto centrale e valore aggiunto del gioco (obiettivo, D-141, D-148); l'ampliamento con molo vecchio, saline, mulino e cittadina di levante (D-132, D-142); animazioni e presa della spada; materiali; fluidità (60 fps a 2560 × 1440, D-086).
+- **Non ancora decisi:** mondo aperto o zone (D-100), titolo (D-101), trama, personaggi e creature.
+- **Fasi sotto:** sono il piano iniziale. Bestiario, trama e vertical slice con creature della fase 1 e 2 sono archiviati.
+- Dettagli: [PROGETTO.md](PROGETTO.md) e [stato per argomento](stato/README.md).
+
+## Stato al 28/12/2026 (storico)
 
 - **Si lavora solo su The Narrows, Wren e le sue animazioni.** Trama, creature e altre terre sono in pausa per scelta di Valerio (27/12).
 - **Obiettivo fissato (D-079):** la mappa definitiva è il porto più Cantina del mare, Cava e pineta, Secca del relitto, approvata sulla carta. Ordine: grigio delle tre zone (in corso), porto a livello finale con i tre attacchi, poi le zone una alla volta.
