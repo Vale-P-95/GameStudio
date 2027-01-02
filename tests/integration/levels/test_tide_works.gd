@@ -220,15 +220,24 @@ func test_the_boat_rides_the_waves_and_rougher_seas_move_it_more() -> void:
 	assert_float(Vector2(off.x, off.z).length()).is_less(1.5)
 
 
+## How much it leans on the whole: the short waves rock it without the swell too.
+func _mean_lean() -> float:
+	var sum := 0.0
+	for tick in 480:
+		await get_tree().physics_frame
+		sum += _works.hull.place.basis.z.y
+	return sum / 480.0
+
+
 func test_she_stays_aboard_and_the_boat_leans_under_her() -> void:
 	_level.show_light(DUSK)
 	_sea().swell = 0.0
 	_works._start()
 	await PhysicsTicks.run(self, 240)
-	var before := _works.hull.place.basis.z.y
+	var before := await _mean_lean()
 	_level._put(Vector3(8.3, 1.0, 3.75), 0.0)
-	await PhysicsTicks.run(self, 360)
-	var leans := before - _works.hull.place.basis.z.y
+	await PhysicsTicks.run(self, 120)
+	var leans := before - await _mean_lean()
 	assert_float(leans).is_between(0.01, 0.2)
 	_sea().swell = 0.44
 	await PhysicsTicks.run(self, 600)
