@@ -52,18 +52,20 @@ func soaked_density() -> float:
 func points() -> PackedVector3Array:
 	var out := PackedVector3Array()
 	if form == Form.CASK:
+		# Round: however it rolls, its middle line stands for all of it.
 		for x: float in [-0.33, 0.0, 0.33]:
-			for turn in 4:
-				var angle := (turn + 0.5) * TAU / 4.0
-				out.append(
-					Vector3(x * size.x, cos(angle) * size.y * 0.27, sin(angle) * size.z * 0.27)
-				)
+			out.append(Vector3(x * size.x, 0.0, 0.0))
 		return out
 	for x: float in [-0.29, 0.29]:
 		for y: float in [-0.25, 0.25]:
 			for z: float in [-0.29, 0.29]:
 				out.append(Vector3(x, y, z) * size)
 	return out
+
+
+## Half the height that one of those points stands for (m).
+func half_height() -> float:
+	return size.y * 0.5 if form == Form.CASK else size[size.min_axis_index()] * 0.25
 
 
 func shape() -> Shape3D:

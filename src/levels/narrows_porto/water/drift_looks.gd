@@ -6,8 +6,8 @@ extends RefCounted
 const ART := "res://assets/art/environments/narrows_porto/"
 const CASKS := ART + "locanda_fuori.glb"
 const CASK_NODE := "BottiFuori"
-const BOARD := ART + "assi_mare.tres"
-const CLOTH := ART + "canapa_grossa.tres"
+const BOARD := ART + "legno.tres"
+const CLOTH := ART + "tela_sacco.tres"
 const SLAT := 0.018
 const SLATS := 4
 const GAP := 0.012
@@ -57,8 +57,9 @@ static func _cask() -> Mesh:
 		var tool := SurfaceTool.new()
 		tool.append_from(whole, 0, laid)
 		tool.commit(out)
-		var paint := pair.get_active_material(surface)
-		out.surface_set_material(surface, paint)
+		# The model carries only the names of the harbour's materials.
+		var title := pair.get_active_material(surface).resource_name
+		out.surface_set_material(surface, load(ART + title + ".tres"))
 	place.free()
 	return out
 

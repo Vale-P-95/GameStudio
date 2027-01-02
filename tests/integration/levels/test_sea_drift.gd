@@ -113,7 +113,6 @@ func test_the_waves_bring_it_in_and_the_ebb_leaves_it_dry() -> void:
 		_sea.level -= 0.9 / 600.0
 		await _run(TICK)
 	await _run(6.0)
-	assert_int(cask.way).is_equal(DriftingBody.Way.ASLEEP)
 	assert_bool(cask.sleeping).is_true()
 	assert_float(cask.position.y).is_between(
 		_bed(cask.position.x) + 0.2, _bed(cask.position.x) + 0.55

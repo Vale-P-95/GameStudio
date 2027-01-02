@@ -35,6 +35,8 @@ const MAX_FLOATS := 4
 ## aside.
 const BODY := Vector2(0.22, 0.15)
 const DISPLACES := 0.4
+## The square of worked out waves goes this far before her (m).
+const AHEAD := 4.0
 ## Room her legs take in the water (m from the middle).
 const LEGS := 0.16
 
@@ -154,12 +156,14 @@ func _press_wader(at: Vector3, delta: float) -> void:
 		stirred.leave(0)
 
 
-## Where the waves of things are worth working out.
+## Where the waves of things are worth working out: around her, more before the eye than behind.
 func _watched() -> Vector3:
-	if wader != null:
-		return wader.global_position
 	var camera := get_viewport().get_camera_3d()
-	return camera.global_position if camera != null else Vector3.ZERO
+	if camera == null:
+		return wader.global_position if wader != null else Vector3.ZERO
+	var looks := -camera.global_basis.z * Vector3(1.0, 0.0, 1.0)
+	var from := wader.global_position if wader != null else camera.global_position
+	return from + looks.normalized() * AHEAD
 
 
 ## Waves of their own for what moves in the water, in place of the painted rings.

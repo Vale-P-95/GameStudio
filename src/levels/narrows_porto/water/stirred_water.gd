@@ -96,7 +96,7 @@ func press(
 		maxf(half_size.y, CELL * 1.6),
 		deep,
 		was_deep,
-		smoothstep(0.7, 2.2, speed) * smoothstep(0.1, 0.4, deep),
+		0.65 * smoothstep(0.7, 2.6, speed) * smoothstep(0.1, 0.4, deep),
 		0.0,
 		0.0,
 		0.0,

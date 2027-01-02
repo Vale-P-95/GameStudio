@@ -196,7 +196,7 @@ func _step() -> void:
 	wren.input.move = Vector2(0.0, -_shot["pace"][_next - 1] if _shot.has("pace") else -1.0)
 	_held = 0 if way.length() < _nearest - 0.02 else _held + 1
 	_nearest = minf(_nearest, way.length())
-	wren.input.jump_pressed = _held > HELD and _held % PRESS_EVERY == 0
+	wren.input.jump_pressed = not _shot.has("pace") and _held > HELD and _held % PRESS_EVERY == 0
 
 
 func _sea() -> HarbourSea:

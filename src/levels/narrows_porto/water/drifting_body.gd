@@ -41,6 +41,10 @@ var _points: PackedVector3Array
 var _half := 0.1
 var _here := Color()
 var _wind := Vector2.RIGHT
+## The water around it now (height, slope along x and z), as last read, and what a step adds.
+var _surface := Vector3.ZERO
+var _last := Vector3.INF
+var _goes := Vector3.ZERO
 var _ticks := 0
 var _still := 0.0
 ## Riding: how its middle stands over the water (m), and how it is turned on it.
@@ -54,7 +58,8 @@ func set_up(of: DriftStuff, in_sea: HarbourSea, with: SeaStream) -> void:
 	sea = in_sea
 	stream = with
 	_points = of.points()
-	_half = of.size[of.size.min_axis_index()] * 0.25
+	_half = of.half_height()
+	_ticks = get_instance_id() % READS
 	mass = of.mass
 	custom_integrator = true
 	can_sleep = true
@@ -101,7 +106,15 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	var at := state.transform * center_of_mass
 	if _ticks % READS == 0:
 		look(at)
-	var plane := _plane(at)
+	# The waves are read every other step, and go on alike in between.
+	if _ticks % 2 == 0 or not _last.is_finite():
+		var read := _plane(at)
+		_goes = (read - _last) * 0.5 if _last.is_finite() else Vector3.ZERO
+		_last = read
+		_surface = read
+	else:
+		_surface += _goes
+	var plane := _surface
 	var basis := state.transform.basis
 	# Each point holds up its share of the volume.
 	var deep := maxf(plane.x - _here.a, 0.0)
@@ -213,6 +226,7 @@ func wake() -> void:
 		linear_velocity = flow
 		_before = flow
 	way = Way.FREE
+	_last = Vector3.INF
 	_still = 0.0
 	sleeping = false
 
