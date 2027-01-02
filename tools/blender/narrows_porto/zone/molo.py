@@ -794,7 +794,7 @@ DIVISI = {"RadiceMuriA": 24.5, "RadicePiano": 36.0, "RadiceParapetto": 36.0}
 
 def errore(nome, punti):
     """Di quanto puo' spostarsi la superficie togliendo un punto (m): i muri si guardano da oltre l'acqua, il resto ci si cammina accanto."""
-    return np.where(punti[:, 1] < BASSO, 0.03, 0.012 if "Muri" in nome or nome in ("Breccia", "Testa") else 0.006).astype(np.float32)
+    return np.full(len(punti), 0.012 if "Muri" in nome or nome in ("Breccia", "Testa") else 0.006, np.float32)
 
 
 def parti_di(nome, c):
@@ -981,7 +981,7 @@ if __name__ == "__main__":
     bpy.ops.wm.read_factory_settings(use_empty=True)
     costruisci()
     bpy.ops.export_scene.gltf(filepath=str(Path(sys.argv[1]) / "molo.glb"), **orti.FILE)
-    conti = sfoltisci.sfoltisci(str(Path(sys.argv[1]) / "molo.glb"), errore, lambda nome, materiale: nome.startswith("Lontano_") or materiale in DUE_FACCE)
+    conti = sfoltisci.sfoltisci(str(Path(sys.argv[1]) / "molo.glb"), errore, lambda nome, materiale: nome.startswith("Lontano_") or materiale in (*DUE_FACCE, "ardesia"))  # le ardesie sono spesse un dito
     conti = {n: q for n, q in conti.items() if not n.startswith("Lontano_")}
     print("sfoltiti:", sum(q[0] for q in conti.values()), "->", sum(q[1] for q in conti.values()), {n: q[1] for n, q in conti.items()})
     scogliera(sys.argv[2])

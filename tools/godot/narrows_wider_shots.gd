@@ -142,13 +142,16 @@ func _ready() -> void:
 	)
 	DirAccess.make_dir_recursive_absolute(args[0])
 	var level: NarrowsWider = LEVEL.instantiate()
+	# Without Wren only the views that have an eye of their own.
+	level.with_player = not args.has("senza_wren")
 	# Without a graphics card the whole harbour does not fit in memory: what no view shows stays out.
 	if args.has("leggero"):
 		get_node("/root/PipelineWarmup").set_process(false)
 		for room in level.find_children("*", "LitRoom", true, false):
 			room.free()
+		var solid: Array[ShorePlants] = (level.get_node("HarbourShore") as HarbourShore).solid_rocks
 		for plants: ShorePlants in level.find_children("*", "ShorePlants", true, false):
-			if not SHOWN.has(String(plants.name)):
+			if not SHOWN.has(String(plants.name)) and not solid.has(plants):
 				plants.free()
 		for path in UNSEEN:
 			level.get_node(path).free()
@@ -158,7 +161,8 @@ func _ready() -> void:
 		_moor_a_cog(level)
 	for title in names:
 		var view := VIEWS[title]
-		level._put(view[0], MovementMath.yaw_of(view[1]))
+		if level.with_player:
+			level._put(view[0], MovementMath.yaw_of(view[1]))
 		var eye: Camera3D = null
 		if view.size() > 2:
 			eye = Camera3D.new()
@@ -181,7 +185,7 @@ func _ready() -> void:
 	get_tree().quit()
 
 
-## Only her shape, where the way she comes in ends: it says how big a ship is, not what she looks like.
+## Only her shape, where the way she comes in ends: it says how big a ship is, not how she looks.
 func _moor_a_cog(level: NarrowsWider) -> void:
 	var ways: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(CogHull.WAYS))
 	var at: Array = ways["entrata"][-1]

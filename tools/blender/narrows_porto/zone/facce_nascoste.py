@@ -1,7 +1,9 @@
 """Toglie da un modello le facce che non si vedono da nessun punto: dentro i giunti, dietro i conci, sotto il lastrico.
 
 Da piu' punti di ogni faccia partono raggi verso fuori: se nessuno esce all'aperto, da fuori nessuno puo' vedere la faccia. Non cambia la
-forma, e le normali restano quelle di prima, quindi nemmeno la luce. Le facce di `due_facce` (alghe, tele) restano e non coprono le altre.
+forma, e le normali restano quelle di prima, quindi nemmeno la luce. Le facce grandi restano sempre: il fondo di malta dietro i conci e' un
+rettangolo lungo un muro, si vede solo dai giunti e pochi raggi non li trovano. I raggi partono dai triangoli, non dai quadrilateri: una
+faccia ondulata di tre centimetri farebbe ombra a se stessa, e nella pietra restava un buco. Le facce di `due_facce` (alghe, tele) restano e non coprono le altre.
 """
 import math
 import multiprocessing
@@ -15,6 +17,7 @@ from mathutils.bvhtree import BVHTree
 LONTANO = 40.0  # un raggio che arriva qui senza toccare niente e' uscito (m)
 RAGGI = 20
 STACCO = 0.004
+GRANDE = 0.45  # una faccia con un lato cosi' lungo resta (m)
 _albero, _facce = None, None
 
 
@@ -29,17 +32,25 @@ def _emisfero(n):
 VERSI = _emisfero(RAGGI)
 
 
-def _viste(quali):
-    fuori = []
-    for i in quali:
-        q, n = _facce[i]
+def _vista(q):
+    for tri in q[[(0, k, k + 1) for k in range(1, len(q) - 1)]]:
+        n = np.cross(tri[1] - tri[0], tri[2] - tri[0])
+        lungo = np.linalg.norm(n)
+        if lungo < 1e-9:
+            continue
+        n /= lungo
         t = np.cross(n, (1, 0, 0) if abs(n[0]) < 0.8 else (0, 1, 0))
         t /= np.linalg.norm(t)
         versi = [Vector(v) for v in VERSI @ np.stack([t, np.cross(n, t), n])]
-        centro = q.mean(0)
-        punti = [Vector(p) for p in np.r_[[centro], centro + (q - centro) * 0.88] + n * STACCO]
-        fuori.append(any(_albero.ray_cast(p, v, LONTANO)[0] is None for v in versi for p in punti))
-    return fuori
+        centro = tri.mean(0)
+        punti = [Vector(p) for p in np.r_[[centro], centro + (tri - centro) * 0.85] + n * STACCO]
+        if any(_albero.ray_cast(p, v, LONTANO)[0] is None for v in versi for p in punti):
+            return True
+    return False
+
+
+def _viste(quali):
+    return [_vista(_facce[i]) for i in quali]
 
 
 def togli(oggetti, due_facce=(), altri=()):
@@ -56,9 +67,10 @@ def togli(oggetti, due_facce=(), altri=()):
             if doppia[p.material_index]:
                 continue
             giro = list(p.vertices)
-            giri.append([base + k for k in giro])
-            if o in oggetti:
-                _facce.append((v[giro], np.array(p.normal)))
+            giri += [[base + giro[0], base + giro[k], base + giro[k + 1]] for k in range(1, len(giro) - 1)]
+            q = v[giro]
+            if o in oggetti and np.linalg.norm(q - np.roll(q, 1, 0), axis=1).max() < GRANDE:
+                _facce.append(q)
                 di_chi.append((o.name, p.index))
         punti.append(v)
         base += len(v)
