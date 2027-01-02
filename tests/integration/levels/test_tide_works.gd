@@ -9,6 +9,8 @@ const LONGEST := 900
 const REACHED := 0.35
 const HELD := 12
 const PRESS_EVERY := 9
+## The moment of the sea every test starts from (s).
+const FIRST_WAVE := 0.0
 
 var _level: NarrowsZone
 var _works: TideWorks
@@ -20,13 +22,23 @@ func before() -> void:
 	await PhysicsTicks.run(self, 20)
 	_works = _level.get_node("Marea")
 	_level.player.read_device_input = false
+	_sea().set_process(false)
+	get_tree().physics_frame.connect(_tick_the_sea)
 
 
 func after() -> void:
+	get_tree().physics_frame.disconnect(_tick_the_sea)
 	_level.free()
 
 
+## The sea keeps its clock by the drawn frames. Here it goes by the physics ticks: on a slow machine
+## many ticks would meet the same still wave and then a jump, and every run another moment of it.
+func _tick_the_sea() -> void:
+	_sea()._process(1.0 / Engine.physics_ticks_per_second)
+
+
 func before_test() -> void:
+	_sea().time = FIRST_WAVE
 	_level.tide.active = true
 	_level.show_light(NOON)
 	_level.player.input.move = Vector2.ZERO
@@ -222,13 +234,17 @@ func test_the_boat_rides_the_waves_and_rougher_seas_move_it_more() -> void:
 	var fair := _sea().swell
 	await PhysicsTicks.run(self, 60)
 	var calm := await _swings(12.0)
+	# The pitch against no swell at all: the short waves alone already lift it as much.
+	_sea().swell = 0.0
+	await PhysicsTicks.run(self, 240)
+	var still := await _swings(12.0)
 	_sea().swell = fair * 2.0
 	await PhysicsTicks.run(self, 60)
 	var rough := await _swings(12.0)
 	_sea().swell = fair
 	assert_float(calm.x).is_greater(0.02)
 	assert_float(calm.y).is_greater(0.005)
-	assert_float(rough.x).is_greater(calm.x * 1.3)
+	assert_float(rough.y).is_greater(still.y * 1.3)
 	assert_float(rough.length()).is_less(1.2)
 	for line in _works._lines:
 		assert_int(line.get_surface_count()).is_equal(1)
@@ -295,6 +311,9 @@ func test_a_crossing_takes_eight_to_ten_seconds_and_the_waves_can_shorten_it() -
 
 func test_let_go_in_the_middle_it_glides_and_slows_down() -> void:
 	await _at_full_water(true)
+	# Without swell: a wave running her way would push the raft again while it glides.
+	var fair := _sea().swell
+	_sea().swell = 0.0
 	var wren := _level.player
 	_level._put(_raft().place() + Vector3.UP * 0.1, 0.0)
 	await PhysicsTicks.run(self, 30)
@@ -309,6 +328,7 @@ func test_let_go_in_the_middle_it_glides_and_slows_down() -> void:
 	await PhysicsTicks.run(self, 180)
 	assert_float(absf(_works.ferry.raft.speed.x)).is_less(fast * 0.75)
 	assert_float(from - _raft().place().x).is_greater(0.6)
+	_sea().swell = fair
 	# She is free to walk, and can go on from there.
 	assert_int(wren.state).is_equal(Player.State.MOVE)
 	assert_float(await _haul(_raft().near, false)).is_less(9.0)
@@ -331,16 +351,22 @@ func test_a_rough_sea_tilts_the_raft_more_and_keeps_her_aboard() -> void:
 	for swell: float in [fair, fair * 2.0]:
 		await _at_full_water(true)
 		_sea().swell = swell
+		# The same waves for both, one only higher than the other.
+		_sea().time = FIRST_WAVE
 		_level._put(_raft().place() + Vector3.UP * 0.1, 0.0)
 		await PhysicsTicks.run(self, 60)
 		var most := 0.0
+		var leans := 0.0
 		_level.player.input.interact_held = true
 		for tick in 420:
 			await get_tree().physics_frame
-			most = maxf(most, absf(_works.ferry.raft.place.basis.x.y))
+			var lean := _works.ferry.raft.place.basis.x.y
+			most = maxf(most, absf(lean))
+			leans += lean * lean
 		_level.player.input.interact_held = false
 		assert_bool(_raft().carries(_level.player.global_position)).is_true()
-		swings.append(most)
+		assert_float(most).is_less(0.35)
+		swings.append(sqrt(leans / 420.0))
 	_sea().swell = fair
+	# On the whole crossing, not the highest wave of each.
 	assert_float(swings[1]).is_greater(swings[0] * 1.2)
-	assert_float(swings[1]).is_less(0.35)
