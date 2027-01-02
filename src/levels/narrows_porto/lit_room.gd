@@ -119,6 +119,8 @@ var _materials: Array[ShaderMaterial] = []
 ## What throws the shadows of the room, and the room it takes in the world.
 var _shapes: Array[MeshInstance3D] = []
 var _boxes: Array[AABB] = []
+## The place of each shape among the things `shade` knows one by one.
+var _places: PackedInt32Array = []
 ## For which eye and which shade their layers were chosen last.
 var _chosen := Vector2i.ONE * -1
 ## In full only with the eye near: four rooms of them took 350 MB of video memory all the time.
@@ -254,8 +256,11 @@ func _show_shape() -> void:
 	if choice == _chosen:
 		return
 	_chosen = choice
+	if shade != null and _places.is_empty():
+		for i in _shapes.size():
+			_places.append(shade.place_of(_shapes[i], _boxes[i]))
 	for i in _shapes.size():
-		var shaded := shade != null and shade.is_shaded(_boxes[i])
+		var shaded := shade != null and (shade.is_hidden(_places[i]) or shade.is_shaded(_boxes[i]))
 		_shapes[i].layers = layers_in_shade(layers_here) if shaded else layers_here
 	for drawn in _drawn:
 		drawn.lod_bias = 1.0 if layers_here & SUN_LAYER else FAR_DETAIL

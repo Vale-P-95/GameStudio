@@ -71,15 +71,17 @@ static func _environment_of(camera: Camera3D) -> Environment:
 	return camera.get_world_3d().environment
 
 
-## One drawable of each effect. `world` is searched for the combat particle pools and for the
-## creature meshes that can take a sling stain. Only looks are built: nothing here joins a
-## gameplay group or listens to events.
+## One drawable of each effect. `world` is searched for the combat particle pools, for the creature
+## meshes that can take a sling stain and for who carries a snare. Only looks are built: nothing
+## here joins a gameplay group or listens to events.
 static func build_samples(world: Node) -> Node3D:
 	var holder := Node3D.new()
 	holder.name = "WarmupSamples"
 	_add_fire(holder)
 	_add_ambient(holder)
 	_add_clouds(holder)
+	if snare_carried(world):
+		_add_snare(holder)
 	_add_ground_marks(holder)
 	_add_weather(holder)
 	_add_interior(holder)
@@ -123,17 +125,32 @@ static func _add_clouds(holder: Node3D) -> void:
 	smoke_tool.radius = 0.5
 	_take_looks(holder, SmokeCloud.create(smoke_tool), "Smoke")
 	_take_looks(holder, FeverCloud.create(0.5, 1.0, 0.0), "Fever")
+	var ripple := (load(WaterRipple.SCENE_PATH) as PackedScene).instantiate()
+	ripple.set_script(null)
+	ripple.name = "Ripple"
+	holder.add_child(ripple)
+
+
+## True if a player in `world` has a snare in the belt. Its look wears the village kit of the Hollow
+## Plains, 26 MB of video memory for as long as the game runs: not for who cannot lay one.
+static func snare_carried(world: Node) -> bool:
+	for wren: Player in world.find_children("*", "Player", true, false):
+		for tool in wren.stats.quick_tools:
+			if tool.kind == QuickToolData.Kind.SNARE:
+				return true
+	return false
+
+
+static func _add_snare(holder: Node3D) -> void:
+	var rope := QuickToolData.new()
+	rope.radius = 0.5
 	# The snare's look is a kit piece: it builds its meshes when it enters the tree.
-	var snare := Snare.create(smoke_tool)
+	var snare := Snare.create(rope)
 	var loop := snare.get_child(0)
 	snare.remove_child(loop)
 	loop.name = "Snare1"
 	holder.add_child(loop)
 	snare.free()
-	var ripple := (load(WaterRipple.SCENE_PATH) as PackedScene).instantiate()
-	ripple.set_script(null)
-	ripple.name = "Ripple"
-	holder.add_child(ripple)
 
 
 static func _add_ground_marks(holder: Node3D) -> void:

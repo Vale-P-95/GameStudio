@@ -4,6 +4,9 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 
 ## Stato
 - **Superfici delle stanze solo da vicino (2/1/2027, PR 1077, non unita):** misurata sul PC in QHD: 168 MB in meno solo alla rupe A, massimo della scheda e fps medi invariati, 1% peggiore in loggia da 63 a 55. Nessun doppio caricamento trovato ([scheda](../TECNICHE.md#texture-intere-solo-da-vicino)). Da decidere se tenerla con le stanze finte (PR 1090).
+- **Lavori del 2/1/2027 ancora aperti (non sono nel gioco):** occlusione ambientale leggera (PR 1093) e ombra ferma delle piante vicino alle lanterne (PR 1095), approvate da Valerio; piante basse della riva (PR 1089), che aspettano la sua scelta; passaggi morbidi fra i modelli (PR 1099), da alleggerire in pineta; finte stanze (PR 1102); sfumatura del terreno (PR 1100); immagini di 13 materiali ridotte (PR 1103). I numeri sono nelle rispettive PR; prima di riprendere controlla il loro stato.
+- **Memoria video del porto, passi 2 e 5 (2/1/2027, PR 1065):** misurata sul PC (371588ab6 → 6a7468642, FSR 2 al 67%): fps invariati in 15 viste in QHD e Full HD; memoria del gioco 148 MB in meno (QHD da 3751 a 3603 MB, Full HD da 3570 a 3422). Il conto di immagini e modelli sta a 2756 MB su un tetto di 3300 ([come funziona](../tech/memoria-texture.md)).
+- **Fiori della scogliera (PR 1073) e passaggi fra i terreni (PR 1082):** misure sul PC in [Narrows](narrows.md).
 - **Promontorio e pineta alleggeriti (2/1/2027, PR 1069):** ombre dell'erba con la forma del livello lontano, stanze oltre 25 m fuori dall'ombra del sole, pini a bordo netto con FSR 2, vento spento sul livello più lontano. Misurato sul PC (3728e6d001, QHD, FSR 2 al 67%, mediana di tre giri, fps medi e 1% peggiore):
 
   | Vista | Prima | Dopo |
@@ -37,7 +40,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
   | Memoria video del gioco | 4,7-4,8 GB | 4,5-4,6 GB |
 
   Il traguardo dei 60 fps (D-086) non è raggiunto in QHD. La scheda arriva a 5,8 GB su 6: la memoria video è la causa più probabile, non ancora dimostrata. Nella camminata il registro ripete migliaia di volte `Parameter "uniform_set" is null`, da indagare. Dettagli nel [registro delle misure](../misure/REGISTRO.md).
-- **Ombre al tramonto (2/1/2027, passo 4 del [piano](../ricerche/alleggerimento/piano-2027-01-01.md)):** alla porta il peso era l'ombra del sole, basso dietro la rupe, più che le lanterne. Ora il sole non ridisegna ciò che è già al buio, le sagome delle stanze sono divise in parti e Wren fa ombra leggera anche fuori: 22,5 → 12,7 milioni di triangoli d'ombra, stessa immagine ([scheda](../TECNICHE.md#il-sole-basso-non-ridisegna-ciò-che-è-già-al-buio)). Sul PC (GTX 1660 Super, FSR 2 al 67%) la porta al tramonto passa da 47 a 54 fps in QHD e da 64 a 78 in Full HD, le altre viste da 1 a 4 in più. Resta; la mappa, corretta dopo la misura, va riprovata.
+- **Ombre al tramonto (2/1/2027, passo 4 del [piano](../ricerche/alleggerimento/piano-2027-01-01.md)):** alla porta il peso era l'ombra del sole, basso dietro la rupe, più che le lanterne. Ora il sole non ridisegna ciò che è già al buio, le sagome delle stanze sono divise in parti e Wren fa ombra leggera anche fuori: 22,5 → 12,7 milioni di triangoli d'ombra, stessa immagine ([scheda](../TECNICHE.md#il-sole-basso-non-ridisegna-ciò-che-è-già-al-buio)). Sul PC (GTX 1660 Super, FSR 2 al 67%) la porta al tramonto passa da 46 a 53 fps in QHD e da 62 a 75 in Full HD, la banchina da 56 a 60 e da 77 a 85; la rupe resta uguale. Immagine uguale in 72 punti. Unita con la PR 1068; in QHD la porta al tramonto resta sotto i 60. Secondo passo: un elenco oggetto per oggetto toglie dall'ombra del sole altri 2,3 milioni di triangoli su 6,2, con la stessa immagine in 72 punti (PR 1098). Sul PC la porta al tramonto passa da 54 a 56 fps in QHD (1% peggiore da 47 a 51) e da 76 a 80 in Full HD; banchina, rupe e mezzogiorno restano quasi uguali. In QHD mancano ancora 4 fps ai 60. **Ombre fuori dalla vista: calcolate e non fatte** (2/1/2027). Alla porta valgono circa 1 fps in QHD (al massimo 2), alla rupe A meno di 1: lì il sole disegna in tutto 1,4 milioni di triangoli e il peso sta altrove ([conti](../TECNICHE.md#il-sole-basso-non-ridisegna-ciò-che-è-già-al-buio)). **Prossimo passo:** per la rupe A piante basse (PR 1089) e occlusione (PR 1093), poi rimisurare rupe A e porta al tramonto.
 - **Porto di The Narrows, misure del 29/12** (GTX 1660 Super, porto intero, quattro viste di giorno e al tramonto; scene in parte diverse, confronto indicativo):
 
   | Giro | QHD | Full HD |
@@ -61,6 +64,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Tavolozza per terra, luce d'ombra dal cielo e sfumature senza bande: accese in cinque terre, costo in QHD da misurare (si confronta con `--no-land-grade`).
 - Chiome e foglie più piene e dettagliate da vicino: 53 piante e 6 pezzi dei villaggi nelle sette terre; +5,6 MB di texture ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
 - Ombre del sole morbide e ferme: il sole gira a ogni fotogramma con la griglia delle ombre agganciata (`SteadySun`), la penombra sfuma tra i due toni finiti. Accese in tutte le terre, costo in QHD sul PC nullo (27/12, Stillmere vista peggiore, 6 giri alternati: 18,40 → 18,30 ms, scheda video 17,92 → 17,84, memoria video uguale a 4284 MB) ([tecnica](../TECNICHE.md#ombre-morbide-che-non-tremano)).
+- **Terzo giro in cerca di sprechi (2/1/2027):** il porto non prepara più il laccio delle Hollow Plains (circa 26 MB) e la luce del lampo è accesa solo durante il lampo; tutto ciò che è stato guardato è nella [pagina del giro](../ricerche/alleggerimento/setaccio-terzo-giro-2027-01-02.md). Da misurare sul PC.
 
 ## Decisioni e perché
 - **Traguardo di progetto (Valerio, 28/12/2026, D-086):** 60 fotogrammi al secondo stabili a 2560 × 1440, cioè 16,7 ms anche nei punti peggiori, sulla GTX 1660 Super con la grafica voluta; memoria video sotto il tetto con Wren e armi in scena.
@@ -79,10 +83,9 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Difetti di posizionamento ancora aperti (ambienti/oggetti-sospesi nella cartella condivisa).
 
 ## Prossimo passo
-- **Memoria del porto (passi 2 e 5):** luci e modelli delle quattro stanze alleggeriti di 138 MB a parità di immagine; immagini e modelli contati sono 2756 MB insieme alla PR 1064, tetto automatico 3300 ([come funziona](../tech/memoria-texture.md)). Da misurare sul PC in QHD.
 - **Porto, 1/1/2027:** in QHD gli fps sono crollati (27-36 camminando), quasi certamente per la memoria video piena. Passi da 1 a 5 approvati (D-128), si parte dal vecchio Wren: [piano del 1/1/2027](../ricerche/alleggerimento/piano-2027-01-01.md).
 
-- **Da provare, 2/1/2027:** sette tecniche nuove in ordine, nessuna ancora misurata: [altre tecniche degli studi](../ricerche/alleggerimento/tecniche-nuove-2027-01-02.md).
+- **Sette tecniche nuove, esito al 2/1/2027:** la 2 (niente vento oltre 26 m) e la 3 (pini a ritaglio netto con FSR 2) sono nel gioco con la PR 1069; la 4 (lanterna e piante) è approvata e aspetta l'unione (PR 1095); la 1 (Direct3D 12) è in coda sul PC; la 5, la 6 e la 7 non sono provate: [altre tecniche degli studi](../ricerche/alleggerimento/tecniche-nuove-2027-01-02.md).
 
 Un giro unico di misure sul PC, poi decidere quali tecniche accendere.
 

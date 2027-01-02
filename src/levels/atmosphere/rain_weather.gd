@@ -66,6 +66,8 @@ func _init() -> void:
 	_bolt.name = "Lightning"
 	_bolt.light_color = Color(0.82, 0.86, 1.0)
 	_bolt.light_energy = 0.0
+	# A second sun is worked out on every pixel, even with no energy: only the flash needs it.
+	_bolt.visible = false
 	_bolt.rotation_degrees = Vector3(-55.0, 30.0, 0.0)
 	_bolt.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 	add_child(_bolt)
@@ -186,10 +188,12 @@ func _strike() -> void:
 	if not is_inside_tree():
 		return
 	if not GameSession.accessibility.reduce_flashing:
+		_bolt.visible = true
 		var flash := create_tween()
 		for peak: float in [1.0, 0.6]:
 			flash.tween_property(_bolt, "light_energy", BOLT_ENERGY * peak, 0.04)
 			flash.tween_property(_bolt, "light_energy", 0.0, 0.14)
+		flash.tween_callback(_bolt.hide)
 	var close := randf() < NEAR_CHANCE
 	var delay := 0.15 if close else randf_range(BOLT_DELAY.x, BOLT_DELAY.y)
 	await get_tree().create_timer(delay).timeout
