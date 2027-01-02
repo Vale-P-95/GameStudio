@@ -32,7 +32,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** Porta armeria, finocchio marino, felce e muschio in tutto il porto, ciascuno dove nascerebbe davvero, al posto di una parte dei ciuffi d'erba ripetuti.
 - **Stato:** in gioco dal 2/1/2027, dopo la domanda di Valerio sui fiori tutti uguali.
 - **Dove sta:** `tools/blender/narrows_porto_verde/{piante_scogliera,semina_scogliera}.py`, `tools/godot/ground_faces.gd`, nodi `CliffPlants` e `CrackPlants` in `harbour_shore.tscn`, liste `scogliera_terra.tres` e `scogliera_fughe.tres`.
-- **Costo:** nessuna texture nuova, 2,7 MB di forme in memoria video. Su dieci viste i triangoli vanno da −11% (vedetta) a +1,6% (muro degli orti); le chiamate di disegno salgono in tutte, da 17 a 185 (cava da 286 a 418, torre da 2.295 a 2.480). Fps sul PC non misurati.
+- **Costo:** nessuna texture nuova, 2,7 MB di forme in memoria video. Su dieci viste i triangoli vanno da −11% (vedetta) a +1,6% (muro degli orti); le chiamate di disegno salgono in tutte, da 17 a 185 (cava da 286 a 418, torre da 2.295 a 2.480). Sul PC (a87eca8ee → 39e58098d, QHD, 2/1/2027): di giorno nessuna differenza di fps; al tramonto banchina da 59 a 56 e porta da 47 a 45, per le felci vicine alle lanterne; memoria +2 MB.
 - **Fonte:** inventata, guardando foto vere di ogni specie.
 - **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/fiori-scogliera-2027-01-02.jpg)
 - **Esito in breve:** circa 1.170 piante di quattro specie al posto di 1.228 ciuffi
