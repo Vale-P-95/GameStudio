@@ -12,6 +12,8 @@
 
 **Soluzione:** Confrontare solo prima e dopo nello stesso ambiente, con Wren vicina alle lanterne, che le fa ridisegnare comunque.
 
-**Regola nata:** Il costo delle lanterne a gioco fermo si misura sul PC, non in cloud.
+**Aggiornamento 02/01/2027:** spegnendo e riaccendendo le lampade una per una, con l'orologio di sistema rallentato 60 volte, il conto in cloud si assesta. `harbour_shadow_census` lo fa da sé (`_settle_lamps`); l'orologio lento è `slow.c` in `/mnt/project-files/ombre-tramonto/strumenti`.
+
+**Regola nata:** In cloud le lanterne si contano solo a mappe assestate.
 
 **Stato:** Aggirato

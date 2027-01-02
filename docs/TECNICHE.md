@@ -330,7 +330,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 37 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
-| [Fluidità e memoria](#fluidità-e-memoria) | 37 | 16 | 10 |
+| [Fluidità e memoria](#fluidità-e-memoria) | 38 | 16 | 11 |
 | [Telecamera](#telecamera) | 6 | 2 | 3 |
 | [Edifici e oggetti](#edifici-e-oggetti) | 32 | 5 | 26 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
@@ -672,6 +672,7 @@ Schede complete: [tecniche/fluidita.md](tecniche/fluidita.md)
 | <a id="muri-che-nascondono-nel-porto"></a>[Muri che nascondono nel porto](tecniche/fluidita.md#muri-che-nascondono-nel-porto) | nel porto di prova | Quello che sta dietro muri, tetti e rocce non viene disegnato (occlusion culling). |
 | <a id="ombre-leggere-delle-piante-basse"></a>[Ombre leggere delle piante basse](tecniche/fluidita.md#ombre-leggere-delle-piante-basse) | nel porto di prova | I ciuffi d'erba gettano l'ombra con la forma più semplice, e quelli lontani non ne gettano. |
 | <a id="ombra-del-ciuffo-lontano-sui-ciuffi-a-mezza-distanza"></a>[Ombra del ciuffo lontano sui ciuffi a mezza distanza](tecniche/fluidita.md#ombra-del-ciuffo-lontano-sui-ciuffi-a-mezza-distanza) | nel porto di prova | L'erba fra 8 e 26 m getta l'ombra con la forma del livello lontano. |
+| <a id="piante-ferme-nellombra-delle-lanterne"></a>[Piante ferme nell'ombra delle lanterne](tecniche/fluidita.md#piante-ferme-nellombra-delle-lanterne) | nel porto di prova | Le piante vicine a una lanterna le prestano una sola sagoma ferma: la lanterna disegna le ombre una volta e le tiene, invece di rifarle a ogni fotogramma. |
 | <a id="stanze-lontane-fuori-dallombra-del-sole"></a>[Stanze lontane fuori dall'ombra del sole](tecniche/fluidita.md#stanze-lontane-fuori-dallombra-del-sole) | nel porto di prova | Oltre 25 m la sagoma di una stanza non entra più nell'ombra del sole e i suoi arredi passano prima ai livelli leggeri. |
 | <a id="livelli-di-dettaglio-per-rocce-con-le-uv-spezzate"></a>[Livelli di dettaglio per rocce con le UV spezzate](tecniche/fluidita.md#livelli-di-dettaglio-per-rocce-con-le-uv-spezzate) | scartata | Dà alle rupi e alla secca i livelli lontani che Godot non riusciva a fare. |
 | <a id="vento-spento-sulle-foglie-lontane"></a>[Vento spento sulle foglie lontane](tecniche/fluidita.md#vento-spento-sulle-foglie-lontane) | nel porto di prova | Il livello più lontano di piante basse e pini sta fermo: da lì il vento sposta circa un punto. |
@@ -853,6 +854,7 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 | [Muri che nascondono nel porto](tecniche/fluidita.md#muri-che-nascondono-nel-porto) | nel porto di prova | Buona |
 | [Ombre leggere delle piante basse](tecniche/fluidita.md#ombre-leggere-delle-piante-basse) | nel porto di prova | Buona, guadagno piccolo, immagine da guardare |
 | [Ombra del ciuffo lontano sui ciuffi a mezza distanza](tecniche/fluidita.md#ombra-del-ciuffo-lontano-sui-ciuffi-a-mezza-distanza) | nel porto di prova | Buona |
+| [Piante ferme nell'ombra delle lanterne](tecniche/fluidita.md#piante-ferme-nellombra-delle-lanterne) | nel porto di prova | Guadagno piccolo ma misurato |
 | [Stanze lontane fuori dall'ombra del sole](tecniche/fluidita.md#stanze-lontane-fuori-dallombra-del-sole) | nel porto di prova | Buona |
 | [Livelli di dettaglio per rocce con le UV spezzate](tecniche/fluidita.md#livelli-di-dettaglio-per-rocce-con-le-uv-spezzate) | scartata | Non buona |
 | [Vento spento sulle foglie lontane](tecniche/fluidita.md#vento-spento-sulle-foglie-lontane) | nel porto di prova | Buona, ma piccola |
@@ -909,6 +911,7 @@ Non rifarle senza un motivo nuovo: il perché è nella scheda.
 - **Accordo di fase dei piedi** al ritorno al passo e **tetto alla velocità di rotazione delle ossa** (`LimitAngularVelocityModifier3D`): [animazioni](ricerche/animazioni/README.md).
 - **Cottura da alto a basso e normali pesate con forza delle facce:** [modellazione](ricerche/modellazione-blender/README.md).
 - **Vento spento da lontano, pini netti con FSR 2, lanterne ferme, memoria con priorità, texture a campione:** [altre tecniche degli studi, 2/1/2027](ricerche/alleggerimento/tecniche-nuove-2027-01-02.md).
+- **Ombre del porto con metà letture e stesso bordo, vento delle foglie calcolato nel mondo, ombra del cielo aperto tenuta ferma, immagini di servizio in DXT1, foglie lette meno fini:** [secondo giro, 2/1/2027](ricerche/alleggerimento/tecniche-nuove-giro-2-2027-01-02.md).
 - **Confronto alla cieca delle scale di disegno in QHD:** [alleggerimento](ricerche/alleggerimento/README.md).
 Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 
