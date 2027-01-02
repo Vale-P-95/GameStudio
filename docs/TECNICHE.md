@@ -325,13 +325,8 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 13 | 8 | 4 |
 | [Luce e ombre](#luce-e-ombre) | 40 | 8 | 20 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 7 | 4 | 1 |
-<<<<<<< HEAD
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 36 | 9 | 12 |
-| [Piante](#piante) | 20 | 8 | 5 |
-=======
-| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 35 | 9 | 12 |
 | [Piante](#piante) | 21 | 9 | 5 |
->>>>>>> origin/claude/project-thread-so3ybj
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 37 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
