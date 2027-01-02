@@ -5,7 +5,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 **Come si legge.** Cerca per parola o per numero (`grep -n "acqua" docs/DECISIONS.md`), non leggere il file intero.
 **Come si scrive.** Chi applica una decisione di Valerio aggiunge la riga nella stessa PR, sotto il suo gruppo. Una decisione non si cancella: se cambia idea si aggiunge una riga e la vecchia diventa *Sostituita*. Prima di prendere un numero controlla `main` e le PR aperte. Stato: *Approvata*, *Provvisoria*, *Sostituita*.
 
-**Prossimo numero libero: D-139.**
+**Prossimo numero libero: D-143** (D-140, D-141 e D-142 sono nelle PR 1109, 1111 e 1112).
 
 ## Progetto e processo
 
@@ -104,6 +104,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 | D-135 | 02/01/2027 | **Immagini di 13 materiali del porto ridotte** per liberare circa 280 MB di memoria video: a 2048 quercia argentata, scisto, arenaria, terra dell'orto e pietra con licheni; a 1024 foglie dell'orto, le quattro cortecce, tela di sacco, legno di barca e legno. A un metro non si nota, a mezzo metro alcune sono un po' più morbide. Gli originali restano a piena misura | Valerio, scheda di scelta, 02/01/2027, 11:14 UTC: «Tutte, circa 280 MB»; [confronto](../production/qa/evidence/narrows-porto/immagini-materiali-ridotte-2027-01-02.jpg) | Approvata |
 | D-136 | 02/01/2027 | Il **molo vecchio** ha in testa un **gancio di 16 m verso nord**, contro l'onda di ponente: all'attracco l'onda si dimezza. Cambia la forma delle tavole approvate con D-132 | Valerio, 02/01/2027, 11:14 UTC, scheda di scelta nella conversazione «Costruire molo, saline e mulino»: «Aggiungi un gancio di 16 m in testa»; [viste dal gioco](../production/qa/evidence/narrows-porto/molo-gancio-2027-01-02.jpg) | Approvata |
 | D-138 | 02/01/2027 | **Wren senza giacca di cuoio:** resta con la camicia di lino attillata; farsetto, cintura, bracciale, calzoni e stivali non cambiano. La giacca (D-130) si conserva nei file e non si monta. Supera D-076 per la parte della giacca | Valerio, chat del progetto, 02/01/2027, 11:24 UTC: «tutte quelle piaghe della giacca non aiutano molto la modellazione. Facciamo così, togliamola e lasciamolo con la camicia di lino attillata, che secondo me è anche più adatta per il contesto dell'isola»; che restino farsetto e accessori è la lettura seguita, scritta a Valerio |
+| D-139 | 02/01/2027 | **Wren da fermo tiene le braccia distese:** il gomito piega come nel corpo di prima (19 e 24 gradi) nella posa da fermo e nei tre gesti da fermo. Le altre mosse non cambiano | Valerio, scheda nel thread «Rifinire il vestito di Wren», 02/01/2027, 12:59 UTC: «Sì, usa le braccia distese»; [oggi, prima e dopo](../production/qa/evidence/wren-vestiti/19-braccia-distese.jpg) |
 
 ## Proposte aperte
 
