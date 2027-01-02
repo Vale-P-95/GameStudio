@@ -1,6 +1,6 @@
 # Cittadina di levante: piano di ampliamento
 
-2/1/2027. Chiesta da Valerio (chat del progetto, 11:56 UTC): che cosa manca rispetto alle vecchie tavole, quali zone aggiungere e perché, una piccola cittadina con il mercato, qualche elemento fantasy, mappa dall'alto. **Stato: piano approvato, un passo alla volta (D-142, 2/1/2027). Il passo 1 in grigio è nel gioco, in una scena a parte** (`narrows_town.tscn`; il gioco apre ancora quella di prima): Wren percorre ponte, guado, molo e mercato. **Mancano** il giudizio di Valerio e gli fps sul PC.
+2/1/2027. Chiesta da Valerio (chat del progetto, 11:56 UTC): che cosa manca rispetto alle vecchie tavole, quali zone aggiungere e perché, una piccola cittadina con il mercato, qualche elemento fantasy, mappa dall'alto. **Stato: piano approvato, un passo alla volta (D-142, 2/1/2027). Il passo 1 in grigio è nel gioco, in una scena a parte** (`narrows_town.tscn`; il gioco apre ancora quella di prima): Wren percorre ponte, guado, molo e mercato. Allargato e approvato da Valerio (D-147). **Mancano** gli fps sul PC.
 
 **In breve:** una cittadina di 17 edifici a levante delle saline, su quattro livelli, costruita in quattro passi. Chiude il giro fra saline e mulino. Dalle strade e dalle case del porto di oggi non si vede; dalla spiaggia, dalla torre, dalla zattera e dal ponte del relitto se ne vede la sagoma oltre il mare.
 
@@ -202,7 +202,7 @@ Totale 350 MB, circa 3.015 con il porto. Restano fuori le persone, che non sono 
 - **Cambiato provando:** piedi della scala del guado e della porta alta più larghi, via dei carri in piano due metri e mezzo prima, perché lì la telecamera le finiva addosso.
 - **Mare a levante:** la mappa delle onde finisce a x = 106. Più in là il mare usa i valori del bordo: onde e guado in quella zona sono approssimati.
 - **Manca:** fps sul PC, con e senza la cittadina: `godot --path . --disable-vsync res://tools/godot/town_cost.tscn -- <cartella> 2560x1440 insieme`, e lo stesso con `prima` in fondo. Cinque posti del porto devono costare uguale; cinque sono nella cittadina, compresi piazza e porta alta.
-- **Poi:** il giudizio di Valerio, prima di cominciare il passo 2.
+- **Giudizio di Valerio:** sì, 2/1/2027 (D-147). Il passo 2 comincia dopo la misura.
 
 ## Che cosa va deciso prima di riempirla
 
