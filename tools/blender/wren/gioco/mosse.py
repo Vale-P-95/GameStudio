@@ -198,4 +198,5 @@ def main():
     json.dump(presa, open(f"{a}/wren_presa.json", "w"))
 
 
-main()
+if __name__ == "__main__":
+    main()

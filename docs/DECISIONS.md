@@ -5,7 +5,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 **Come si legge.** Cerca per parola o per numero (`grep -n "acqua" docs/DECISIONS.md`), non leggere il file intero.
 **Come si scrive.** Chi applica una decisione di Valerio aggiunge la riga nella stessa PR, sotto il suo gruppo. Una decisione non si cancella: se cambia idea si aggiunge una riga e la vecchia diventa *Sostituita*. Prima di prendere un numero controlla `main` e le PR aperte. Stato: *Approvata*, *Provvisoria*, *Sostituita*.
 
-**Prossimo numero libero: D-159** (da D-151 a D-156 nelle PR aperte).
+**Prossimo numero libero: D-159** (D-151, D-152 e D-156 nelle PR aperte).
 
 ## Progetto e processo
 
@@ -29,6 +29,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 | D-103 | 30/12/2026 | Ciclo giorno e notte: utile in sviluppo per controllare la resa con esposizioni diverse; se resterà nel gioco finale non è deciso | Valerio, chat del progetto del 30/12/2026 | Provvisoria |
 | D-104 | 30/12/2026 | Il Wren precedente è archiviato. In tutto (gioco, prove, tavole, animazioni e documenti) si usa solo il Wren nuovo. Le PR 563 e 580, sul corpo precedente, sono chiuse senza unirle | Valerio, chat del progetto del 30/12/2026; [stato](stato/wren.md) | Approvata |
 | D-126 | 01/01/2027 | **Ciò che si modella deve essere funzionale e funzionare anche nella realtà**, nei limiti del possibile | Valerio, chat del progetto, 01/01/2027; [REGOLE §3.17](REGOLE.md#3-3d-e-aspetto) | Approvata |
+| D-154 | 02/01/2027 | GitHub blocca l'unione in `main` e nel ramo del gioco se le prove sono fallite o interrotte | [COORDINATION](COORDINATION.md) §10, regola «Prove obbligatorie» | Approvata |
 | D-157 | 02/01/2027 | **ChatGPT (Codex) come secondo sviluppatore, per un mese di prova:** addon per Blender e Godot e navigazione in barca; Claude assegna, prova e unisce. Regole in [COORDINATION](COORDINATION.md) §11, compiti in [docs/gpt](gpt/README.md) | Proposta di Valerio, chat del progetto, 02/01/2027 | Proposta, non ancora avviata |
 
 ## Stile, mondo e costruzione
@@ -117,6 +118,8 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 | D-148 | 02/01/2027 | **Altezze della marea nel porto:** secca a mezzogiorno (-1,47 m) e piena al tramonto (+0,67 m), come nelle immagini del passo 2. Il sì riguarda le altezze: accenderla nel gioco si chiede a Valerio quando barche, schiuma e bagnato sono a posto | Valerio, chat del progetto, 02/01/2027, 14:28 UTC: «Ok per le altezze delle maree»; [immagini](../production/qa/evidence/narrows-porto/marea-nel-gioco-2027-01-02.jpg) | Approvate le altezze; la marea resta spenta |
 | D-158 | 02/01/2027 | **Saline, prima parte, approvate nell'aspetto:** roccia, sentiero rialzato sopra l'alta marea, quattro vasche con 3 m di passaggio, pozzo che si riempie con la marea, uova di terracotta che dicono quale vasca è pronta. Seguono casa del sale, aia e piante, poi scala e rupe | Valerio, 02/01/2027, scheda «Sì, unisci e continua», PR 1143; [saline](tecniche/edifici.md#saline-vasche-nella-roccia-pozzo-che-si-riempie-con-la-marea-uova-che-dicono-quanto-è-salata-lacqua) | Approvata |
 | D-150 | 02/01/2027 | **Foglie del porto un po' meno nitide con FSR 2:** si leggono alla finezza che decide il motore. Gli aghi perdono circa il 4% di nitidezza; in pineta da 58,6 a 60,1 fps di giorno e da 53,8 a 55,2 al tramonto. Senza FSR 2 le foglie restano come prima | Valerio, 02/01/2027, scheda di scelta nella conversazione «Alleggerire il disegno delle foglie»: «Sì, tienile meno nitide»; PR 1121; [prima e dopo](../production/qa/evidence/narrows-porto/foglie-lettura-pc-2027-01-02.jpg) | Approvata |
+| D-153 | 02/01/2027 | **Il gesto della giacca esce dal gioco:** Wren non la porta più (D-138), quindi da fermo restano gli altri gesti. La clip rimane nel file | Valerio, 02/01/2027, «Ok invece per rimuovere l'animazione della giacca» | Approvata |
+| D-155 | 02/01/2027 | **Presa della spada di Wren approvata, a una mano e a due:** manico in diagonale nel palmo, pollice sull'indice, polsi e gomiti dei due colpi rifatti attorno alla presa | Valerio, 02/01/2027, scelta «Sì, mettila nel gioco» | Approvata |
 
 ## Proposte aperte
 
