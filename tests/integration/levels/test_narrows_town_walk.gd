@@ -19,6 +19,9 @@ const CROSSING := 1500
 ## Most triangles of the town drawn from afar, and of its cliffs, which are always there.
 const MASSES_MOST := 9000
 const SKYLINE_MOST := 1200
+## How far to the side (m) a street is measured, and by what steps.
+const WIDEST := 20.0
+const STRIDE := 0.05
 
 var _level: NarrowsTown
 var _steps_per_frame := 0
@@ -229,6 +232,40 @@ func test_every_new_place_has_ground_and_room() -> void:
 			. override_failure_message(title + ": non ci sta")
 			. is_true()
 		)
+
+
+## The widths of the plan (D-147), from wall to wall and from wall to drop, in the game itself.
+func test_the_streets_have_room_for_people_and_carts() -> void:
+	var space := _level.get_world_3d().direct_space_state
+	var plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(NarrowsTown.TOWN))
+	assert_int(plan["larghezze"].size()).is_greater(0)
+	for place: Dictionary in plan["larghezze"]:
+		var turn := deg_to_rad(place["gradi"])
+		var aside := Vector3(-sin(turn), 0.0, cos(turn))
+		var wide := 0.0
+		for side: float in [-1.0, 1.0]:
+			wide += _room_towards(space, NarrowsPorto.point_of(place["punto"]), aside * side)
+		var words := "%s: largo %.1f, minimo %.1f" % [place["nome"], wide, place["minimo"]]
+		assert_float(wide).override_failure_message(words).is_greater_equal(place["minimo"] - 0.1)
+
+
+## How far (m) from `at` there is ground and nothing in the way, up to WIDEST.
+func _room_towards(space: PhysicsDirectSpaceState3D, at: Vector3, way: Vector3) -> float:
+	var ground := at.y
+	var gone := 0.0
+	while gone < WIDEST:
+		var next := at + way * (gone + STRIDE)
+		next.y = ground
+		var ray := PhysicsRayQueryParameters3D.create(
+			next + Vector3.UP * 1.8, next + Vector3.DOWN * 0.6, NarrowsPorto.WORLD_LAYER
+		)
+		ray.hit_from_inside = true
+		var hit := space.intersect_ray(ray)
+		if hit.is_empty() or hit["position"].y > ground + 0.45:
+			break
+		ground = hit["position"].y
+		gone += STRIDE
+	return gone
 
 
 ## From no place of the harbour of today is the whole town up, and what can be seen of it is drawn.

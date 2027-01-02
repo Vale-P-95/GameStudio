@@ -5,8 +5,8 @@
 [node name="LevanteTown" type="Node3D"]
 script = ExtResource("1_town")
 whole_from = Array[AABB]([AABB(94, -20, -130, 160, 100, 170), AABB(78, 28, -130, 30, 70, 66)])
-masses_from = Array[AABB]([AABB(56, -20, -130, 60, 100, 170), AABB(-70, -20, -10, 130, 100, 100), AABB(40, 20, -130, 60, 60, 90)])
-ground = AABB(106.5, -20, -130, 120, 100, 150)
+masses_from = Array[AABB]([AABB(56, -20, -130, 60, 100, 170), AABB(-70, -20, -10, 130, 100, 100), AABB(40, 20, -130, 60, 60, 90), AABB(-52, -20, -30, 20, 40, 20)])
+ground = AABB(106.5, -20, -130, 120, 100, 165)
 tints = Dictionary[String, Color]({
 "acqua": Color(0.16, 0.34, 0.36, 1),
 "aiuola": Color(0.3, 0.38, 0.18, 1),

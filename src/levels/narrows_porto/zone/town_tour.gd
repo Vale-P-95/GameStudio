@@ -2,13 +2,17 @@
 ## options, in the scene of the town.
 ##
 ##   godot --path . res://src/levels/narrows_porto/zone/town_tour.tscn -- [film=DIR] part=bridge
-##     [tide=oggi] [light=narrows_noon] [views=FILE] [bench=FILE] [grey=1]
+##     [tide=oggi] [light=narrows_noon] [views=FILE] [bench=FILE] [grey=1] [folk=1]
 ## part, one or more with a comma between: bridge (salt pans, bridge, quay, square), market (under
 ## the ribs), ford, ford_low and ford_high (the same with the low and the high water), climb (market
-## to the high gate), ridge (high gate to the mill). tide: one of HarbourTide.levels.
+## to the high gate), ridge (high gate to the mill), cart (the way of a cart into the square).
+## tide: one of HarbourTide.levels. folk: grey figures and a cart, to see the size of things, or a
+## file of them.
 extends "res://src/levels/narrows_porto/zone/zone_tour.gd"
 
 const TOWN_LEVEL := preload("res://src/levels/narrows_porto/zone/narrows_town.tscn")
+const ScaleFolk := preload("res://src/levels/narrows_porto/zone/scale_folk.gd")
+const FOLK := "res://src/levels/narrows_porto/data/cittadina_sagome.json"
 const TOWN_PARTS: Dictionary[String, String] = {
 	"bridge": "Arrivo dal ponte: saline, molo, piazza",
 	"market": "Mercato: sotto le costole",
@@ -17,6 +21,7 @@ const TOWN_PARTS: Dictionary[String, String] = {
 	"ford_high": "Guado e scala del torrente",
 	"climb": "Salita: piazza, scala lunga, scala alta, porta",
 	"ridge": "Cresta: porta alta, brughiera, mulino",
+	"cart": "Giro del carretto",
 }
 
 const TIDES: Dictionary[String, String] = {"ford_low": "bassa media", "ford_high": "alta media"}
@@ -25,6 +30,10 @@ const TIDES: Dictionary[String, String] = {"ford_low": "bassa media", "ford_high
 func _make_level() -> NarrowsZone:
 	var level: NarrowsTown = TOWN_LEVEL.instantiate()
 	level.tide = _options.get("tide", level.tide)
+	if _options.has("folk"):
+		var folk := ScaleFolk.new()
+		folk.plan = FOLK if _options["folk"] == "1" else _options["folk"]
+		level.add_child(folk)
 	return level
 
 

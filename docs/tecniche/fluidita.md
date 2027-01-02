@@ -391,7 +391,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** La cittadina di levante compare intera solo quando Wren ci arriva; da lontano se ne disegna la sagoma.
 - **Stato:** nel porto di prova, scena a parte (`narrows_town.tscn`).
 - **Dove sta:** `src/levels/narrows_porto/zone/levante_town.gd`, `levante_town.tscn` (le stanze da cui si vede e da cui si carica).
-- **Costo:** dal porto di oggi 828 triangoli, oppure 8.252 dove il mare è aperto; nella cittadina 17.384. Fps da misurare sul PC.
+- **Costo:** dal porto di oggi 856 triangoli, oppure 8.333 dove il mare è aperto; nella cittadina 17.861. Fps da misurare sul PC.
 - **Fonte:** pratica comune (caricare il mondo a zone); scritta da noi.
 - **Esito in breve:** nel cloud il terreno è pronto prima che Wren arrivi; manca la misura sul PC
 - **Problema:** una zona in più, sempre in memoria, peserebbe anche sul porto da cui non si vede.
