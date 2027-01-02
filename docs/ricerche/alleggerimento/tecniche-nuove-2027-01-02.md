@@ -6,6 +6,8 @@ Non ripete le [ricerche precedenti](README.md), le [candidate del 28/12](tecnich
 
 **Come leggere i guadagni.** "Letto nel codice" vuol dire che il fatto è scritto nel sorgente di Godot 4.7.2 (etichetta `4.7.2-stable`) o nel nostro. Quanti fps valga lo dice solo la misura sul PC: dove non c'è un numero, non lo conosciamo.
 
+**Esito delle sette e cinque proposte nuove:** [secondo giro](tecniche-nuove-giro-2-2027-01-02.md).
+
 ## In breve
 
 1. **Le tre prove più utili non vengono da una tecnica nuova, ma da lavoro inutile trovato nel codice**: vento calcolato dove non si vede, pini ancora trattati come trasparenti, una lanterna che forse ridisegna la sua ombra di continuo.
