@@ -68,7 +68,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Costo:** 0,034 ms per passo nel cloud; sul PC **non misurato**.
 - **Fonte:** adattata: spinta sulle parti immerse ([Kerner](https://gamedeveloper.com/programming/water-interaction-model-for-boats-in-video-games)); colonne al posto dei triangoli.
 - **Problema:** la barca andava solo su e giù e le cime erano disegno.
-- **Come funziona:** dieci colonne, due per fetta, messe a 1/√3 della mezza larghezza: così rollano come lo scafo intero. Ognuna spinge quanto l'acqua che sposta; la pendenza dell'onda e l'acqua che va e viene la portano; le cime tirano solo da tese; i piedi toccano la sabbia. La mappa del mare sotto le colonne si rilegge una per volta.
+- **Come funziona:** dieci colonne, due per fetta, messe a 1/√3 della mezza larghezza: così rollano come lo scafo intero. Ognuna spinge quanto l'acqua che sposta; la pendenza dell'onda e l'acqua che va e viene la portano; le cime tirano solo da tese; i piedi toccano la sabbia. Vela, remi e timone spingono con `push`, quante forze si vuole, ognuna nel suo punto. La mappa del mare sotto le colonne si rilegge una per volta.
 - **Limiti:** scafi piccoli ormeggiati; non imbarca acqua e non affonda; nessun urto con i muri, la tengono le cime.
 - **Imparato:** la spinta va applicata a metà dell'acqua spostata, non sul fondo della colonna: sul fondo la barca si rovesciava con Wren a bordo. Con due cime dallo stesso lato le onde la portano sempre verso quel lato. Le forze orizzontali si calcolano sugli assi orizzontali, non su quelli inclinati dello scafo.
 

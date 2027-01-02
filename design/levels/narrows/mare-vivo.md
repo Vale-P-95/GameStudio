@@ -122,6 +122,7 @@ Premere di continuo senza guardare l'onda sta nel mezzo (8,3-10,1 secondi in ott
 - **Onde:** la pendenza la spinge avanti e indietro; l'acqua la trascina di traverso più che di punta.
 - **Cime:** quattro, non più due: con due sole verso la banchina la risacca la portava contro il muro. Tirano solo da tese.
 - **Fondo:** chiglia e due gambe toccano la sabbia. In secca si corica da sola di circa 6 gradi verso il mare.
+- **Forze che durano** (vela, remi, timone): `push(at, force)`, con il punto nel mondo e la forza in newton. Vale per un solo passo, quindi chi spinge la richiama prima di ogni `step`; più spinte si sommano, ognuna nel suo punto. Come `haul`, mette in moto anche l'acqua trascinata (di lato l'80% del peso); `strike` resta per i colpi secchi. Oggi nel gioco non la usa ancora nessuno.
 - **Wren:** 62 kg dove sta in piedi. Sul fianco la barca si inclina di circa 2 gradi; se salta dentro, riceve il colpo.
 - **Risparmio:** in secca e ferma non calcola niente; oltre 110 m dalla telecamera sta dove la metterebbe il mare fermo.
 - **Misurato nel porto con la piena** (40 secondi simulati nel cloud, onde di [maree.md](maree.md) passo 4):

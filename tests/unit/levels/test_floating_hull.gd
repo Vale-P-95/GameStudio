@@ -118,3 +118,73 @@ func test_out_of_the_water_it_stands_on_its_feet() -> void:
 	assert_float(_roll(hull)).is_between(4.5, 7.5)
 	assert_float(hull.place.origin.y).is_equal_approx(-0.6, 0.04)
 	assert_float(hull.speed.length()).is_less(0.01)
+
+
+## One step from rest in calm water, with these forces: what comes of them is all there is to see.
+func _after(forces: Callable) -> FloatingHull:
+	var hull := _hull()
+	var still := _hull()
+	still.step(TICK)
+	forces.call(hull)
+	hull.step(TICK)
+	hull.speed -= still.speed
+	hull.turning -= still.turning
+	return hull
+
+
+func test_a_push_does_what_the_same_haul_does() -> void:
+	var at := Vector3(2.0, 0.1, 0.5)
+	var force := Vector3(60.0, 0.0, 100.0)
+	var pushed := _after(func(hull: FloatingHull) -> void: hull.push(at, force))
+	var hauled := _after(
+		func(hull: FloatingHull) -> void:
+			hull.haul = force
+			hull.haul_at = at
+	)
+	assert_vector(pushed.speed).is_equal_approx(hauled.speed, Vector3.ONE * 1e-6)
+	assert_vector(pushed.turning).is_equal_approx(hauled.turning, Vector3.ONE * 1e-6)
+	assert_float(pushed.speed.length()).is_greater(0.0005)
+
+
+func test_a_push_sideways_moves_the_water_along_too() -> void:
+	var force := 100.0
+	var hull := _after(
+		func(it: FloatingHull) -> void: it.push(it.place * it.weight_at, Vector3(0.0, 0.0, force))
+	)
+	var heavy := hull.mass * (1.0 + FloatingHull.DRAGGED.z * hull.wetted)
+	assert_float(hull.speed.z).is_equal_approx(force / heavy * TICK, 1e-6)
+
+
+func test_opposite_pushes_at_bow_and_stern_only_turn_it() -> void:
+	var hull := _after(
+		func(it: FloatingHull) -> void:
+			var middle := it.place * it.weight_at
+			it.push(middle + Vector3(2.0, 0.0, 0.0), Vector3(0.0, 0.0, 100.0))
+			it.push(middle + Vector3(-2.0, 0.0, 0.0), Vector3(0.0, 0.0, -100.0))
+	)
+	assert_float(Vector2(hull.speed.x, hull.speed.z).length()).is_less(1e-6)
+	assert_float(absf(hull.turning.y)).is_greater(0.0005)
+
+
+func test_pushes_at_one_spot_add_up() -> void:
+	var at := Vector3(1.0, 0.1, 0.4)
+	var two := _after(
+		func(hull: FloatingHull) -> void:
+			hull.push(at, Vector3(80.0, 0.0, 0.0))
+			hull.push(at, Vector3(0.0, 0.0, 50.0))
+	)
+	var one := _after(func(hull: FloatingHull) -> void: hull.push(at, Vector3(80.0, 0.0, 50.0)))
+	assert_vector(two.speed).is_equal_approx(one.speed, Vector3.ONE * 1e-6)
+	assert_vector(two.turning).is_equal_approx(one.turning, Vector3.ONE * 1e-6)
+
+
+func test_a_push_lasts_one_step() -> void:
+	var hull := _hull()
+	hull.step(TICK)
+	hull.push(hull.place * hull.weight_at, Vector3(0.0, 0.0, 500.0))
+	hull.step(TICK)
+	var after_push := hull.speed.z
+	hull.step(TICK)
+	# Only the water acts on it now, and the water slows it.
+	assert_float(after_push).is_greater(0.0)
+	assert_float(hull.speed.z).is_between(0.0, after_push)
