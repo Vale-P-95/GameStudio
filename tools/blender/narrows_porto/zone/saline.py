@@ -175,7 +175,7 @@ def pietra(c, p0, misure, gira=0.0, tondo=0.045, passo=0.30, chiara=0.95, senza=
     M.su_granito(c, lambda k: pv.blocco(k, "pietra", misure, lambda p: p @ base + G(*p0), tondo, passo, 0.006, grosso, pv.tinta_pietra(k, chiara), senza=senza, dentro=0.2))
 
 
-def filare(c, a, b, largo, y0, y1, pezzo=(0.5, 0.95), salta=()):
+def filare(c, a, b, largo, y0, y1, pezzo=(0.5, 0.95), salta=(), senza=((2, 0),)):
     """Una fila di conci da a a b (x, z), larga `largo` a sinistra di chi va da a a b visto dall'alto (con z in giu')."""
     lungo = math.dist(a, b)
     gira = math.atan2(-(b[1] - a[1]), b[0] - a[0])
@@ -186,7 +186,7 @@ def filare(c, a, b, largo, y0, y1, pezzo=(0.5, 0.95), salta=()):
             w = lungo - s
         if not any(q0 < s + w / 2 < q1 for q0, q1 in salta):
             x, z = a[0] + math.cos(gira) * (s + 0.006), a[1] - math.sin(gira) * (s + 0.006)
-            pietra(c, (x, z, y0), (w - 0.012, largo + c.a_caso(-0.01, 0.045), y1 - y0 + c.a_caso(-0.022, 0.018)), gira)
+            pietra(c, (x, z, y0), (w - 0.012, largo + c.a_caso(-0.01, 0.045), y1 - y0 + c.a_caso(-0.022, 0.018)), gira, senza=senza)
         s += w
 
 
@@ -449,7 +449,7 @@ def acque():
 MOSSI = {**{n: uovo(k) for n, k in UOVA}, "Cavo": cavo}
 NUOVI = {"granito_molo": "granito_saline"}
 
-LARGHI = {"CasaMuri": 0.010, "CasaCamino": 0.010, "Fascine": 0.008}  # quanto si puo' scostare la maglia sfoltita (m): il pietrame e' ruvido
+LARGHI = {"CasaMuri": 0.014, "CasaCamino": 0.014, "Fascine": 0.009, "CasaTetto": 0.008, "Focolare": 0.008}  # quanto si puo' scostare la maglia sfoltita (m): il pietrame e' ruvido
 
 
 def errore(nome, punti):
@@ -483,7 +483,10 @@ def costruisci():
         if not prefisso:
             fermi = [o for n, o in vicini.items() if n not in MOSSI]
             prima = sum(M.triangoli(o) for o in fermi)
-            facce_nascoste.togli(fermi, ("sale_grosso",))
+            casa = [o for o in fermi if o.name in casa_sale.STANZA]
+            resto = [o for o in fermi if o not in casa]
+            facce_nascoste.togli(resto, ("sale_grosso",), casa)
+            facce_nascoste.togli(casa, ("sale_grosso",), resto, casa_sale.FESSURA)
             print("facce nascoste tolte:", prima, "->", sum(M.triangoli(o) for o in fermi))
     gr.alla_buona(vero=True)
     orti.LONTANO = False

@@ -34,6 +34,8 @@ const FADE_LENGTH := 8.0
 @export var noise_seed := 3
 ## Whether the room around it throws shadows: a fire in the open air has no room.
 @export var casts_shadows := true
+## The render layers that stop its light: a house that is not a LitRoom adds its own.
+@export_flags_3d_render var stopped_by := LitRoom.SHAPE_LAYER | LitRoom.GUEST_LAYER
 ## Whether two pictures are enough for its shadows, instead of six. Not in a large room: far from
 ## the hearth their points are so wide that they draw stripes on the walls.
 @export var short_shadows := true
@@ -93,7 +95,7 @@ func _ready() -> void:
 	_light.light_size = 0.07
 	_light.shadow_enabled = casts_shadows
 	# Its walls stop it: of the harbour outside, drawn again at every flicker, nothing would be seen.
-	_light.shadow_caster_mask = LitRoom.SHAPE_LAYER | LitRoom.GUEST_LAYER
+	_light.shadow_caster_mask = stopped_by
 	if short_shadows:
 		_light.omni_shadow_mode = OmniLight3D.SHADOW_DUAL_PARABOLOID
 	else:

@@ -26,10 +26,11 @@ PY0, PY1 = -A.PORTA_CASA[1], -A.PORTA_CASA[0]
 PALTA = A.PORTA_CASA[2]
 PENDE = (A.COLMO_CASA - A.GRONDA_CASA) / (MEZZO - Y0 + 0.4)
 LUCERNA = (84.5, 88.1, 0.52)  # dove il tetto e' aperto al vapore: da x, a x, mezza larghezza
-FULIGGINE = np.array([0.40, 0.36, 0.33])
+CANTONI = 0.72  # squadrati, prendono piu' luce del pietrame: con la tinta del muro sembravano di gesso
+FULIGGINE = np.array([0.25, 0.235, 0.225])
 FERRO = M.FERRO * 1.7
 FX0, FZ0, FX1, FZ1, FALTO = A.FOCOLARE
-RAMO = np.array([0.50, 0.38, 0.27])
+RAMO = np.array([0.80, 0.62, 0.45])
 
 
 def sotto_tetto(y):
@@ -49,13 +50,34 @@ def sporco(p):
 def nero(p):
     """Dentro la fuliggine si posa dall'alto, e piu' forte vicino al fuoco."""
     k = np.clip((p[:, 2] - SALE) / 3.2, 0, 1) * 0.45 + 0.35 * np.exp(-np.hypot(p[:, 0] - FX0, p[:, 1] - MEZZO) / 2.2)
-    return (0.62 * (1 - np.clip(k, 0, 0.8)))[:, None] * np.array([1.02, 0.98, 0.93])
+    return (0.50 * (1 - np.clip(k, 0, 0.8)))[:, None] * np.array([1.02, 0.98, 0.93])
 
 
 def sassi(tinta, grandi=1.0):
     """Come nasce il pietrame: da lontano pochi pezzi grandi, la trama la fa il materiale."""
-    g = 4.0 if orti.LONTANO else grandi
+    g = 2.5 if orti.LONTANO else grandi
     return dict(scelta=granito, tinta=tinta, pezzo=(0.32 * g, 0.72 * g), corso=(0.19 * g, 0.33 * g), passo=0.6, tondo=0.03)
+
+
+def sotto(posa, cima):
+    """Nessun sasso sopra la linea del tetto: quelli tagliati di sbieco ci lasciavano una punta, che bucava le ardesie."""
+    def porta_(p):
+        q = np.array(p, float)
+        q[:, 2] = np.minimum(q[:, 2], cima(q[:, 0]))
+        return posa(q)
+    return porta_
+
+
+def timpano(c, largo, alto, posa, *buchi, cima, **come):
+    vedetta.muratura(c, largo, alto, sotto(posa, cima), *buchi, cima=cima, **come)
+
+
+def annerito(c, fai, quanto=nero):
+    """Costruisce con `fai` e ci posa sopra la fuliggine."""
+    k = pv.Cantiere(int(c.caso.integers(1 << 30)))
+    fai(k)
+    for m, pezzi in k.parti.items():
+        c.parti[m] += [(p, f, uv, np.asarray(col) * quanto(np.asarray(p)), liscio) for p, f, uv, col, liscio in pezzi]
 
 
 def muri(c):
@@ -63,34 +85,44 @@ def muri(c):
     lungo, fondo, alto = X1 - X0, Y1 - Y0, A.COLMO_CASA
     k = sassi(sporco)
     d = sassi(nero, 1.5)
-    cima = lambda da, s: lambda x: sotto_tetto(da + s * np.asarray(x, float)) - SALE - 0.04
-    lati = float(sotto_tetto(Y0)) - SALE - 0.02
-    luce = [(PY0 - Y0, PY1 - Y0, 0, PALTA), (PY0 - Y0 - 0.32, PY1 - Y0 + 0.32, PALTA, PALTA + 0.27)]
+    cima = lambda da, s: lambda x: sotto_tetto(da + s * np.asarray(x, float)) - SALE
+    lati = float(sotto_tetto(Y0)) - SALE + 0.02  # entra nel tavolato: dalla fessura si vedeva il cielo
+    luce = [(PY0 - Y0 - 0.05, PY1 - Y0 + 0.05, 0, PALTA), (PY0 - Y0 - 0.32, PY1 - Y0 + 0.32, PALTA, PALTA + 0.27)]
     vedetta.muratura(c, lungo, lati, vedetta.verso("sud", X0, Y0, SALE), **k)
     vedetta.muratura(c, lungo, lati, vedetta.verso("nord", X1, Y1, SALE), **k)
-    vedetta.muratura(c, fondo, alto, vedetta.verso("est", Y0, X1, SALE), luce, cima=cima(Y0, 1), **k)
-    vedetta.muratura(c, fondo, alto, vedetta.verso("ovest", Y1, X0, SALE), cima=cima(Y1, -1), **k)
+    timpano(c, fondo, alto, vedetta.verso("est", Y0, X1, SALE), luce, cima=cima(Y0, 1), **k)
+    timpano(c, fondo, alto, vedetta.verso("ovest", Y1, X0, SALE), cima=cima(Y1, -1), **k)
     if orti.LONTANO:  # da lontano dentro e' solo buio
         q = lambda y, z: (X1 - SP, y, SALE + z)
         c.aggiungi("granito_molo", [q(PY0 - 0.1, 0), q(PY1 + 0.1, 0), q(PY1 + 0.1, PALTA + 0.1), q(PY0 - 0.1, PALTA + 0.1)], [[0, 1, 2, 3]], np.array([[(0, 0), (1, 0), (1, 1), (0, 1)]]), (0.05, 0.045, 0.04), False)
     else:
-        dentro = float(sotto_tetto(Y0 + SP)) - SALE
+        dentro = float(sotto_tetto(Y0 + SP)) - SALE + 0.03
         vedetta.muratura(c, lungo - 2 * SP, dentro, vedetta.verso("nord", X1 - SP, Y0 + SP, SALE), **d)
         vedetta.muratura(c, lungo - 2 * SP, dentro, vedetta.verso("sud", X0 + SP, Y1 - SP, SALE), **d)
-        vedetta.muratura(c, fondo - 2 * SP, alto, vedetta.verso("est", Y0 + SP, X0 + SP, SALE), cima=cima(Y0 + SP, 1), **d)
+        timpano(c, fondo - 2 * SP, alto, vedetta.verso("est", Y0 + SP, X0 + SP, SALE), cima=cima(Y0 + SP, 1), **d)
         sposta = lambda b: (Y1 - SP - (Y0 + b[1]), Y1 - SP - (Y0 + b[0]), b[2], b[3])
-        vedetta.muratura(c, fondo - 2 * SP, alto, vedetta.verso("ovest", Y1 - SP, X1 - SP, SALE), [sposta(b) for b in luce], cima=cima(Y1 - SP, -1), **d)
+        timpano(c, fondo - 2 * SP, alto, vedetta.verso("ovest", Y1 - SP, X1 - SP, SALE), [sposta(b) for b in luce], cima=cima(Y1 - SP, -1), **d)
+        for x, sx in ((X0 + SP, 1), (X1 - SP, -1)):  # malta negli angoli, dove i fondi delle due pareti non si toccano
+            for y, sy in ((Y0 + SP, 1), (Y1 - SP, -1)):
+                p, q = (x - sx * 0.06, y + sy * 0.03), (x + sx * 0.03, y - sy * 0.06)
+                v = np.array([(*p, SALE), (*q, SALE), (*q, SALE + dentro), (*p, SALE + dentro)])
+                c.aggiungi("pietra", v, [[0, 1, 2, 3] if sx * sy < 0 else [3, 2, 1, 0]], np.array([[(0, 0), (0.1, 0), (0.1, 2), (0, 2)]]), np.array([0.10, 0.088, 0.077]), False)
     for x, sx in ((X0, 1), (X1, -1)):
         for y, sy in ((Y0, 1), (Y1, -1)):
-            vedetta.conci(c, x, y, sx, sy, SALE, SALE + lati, 0.52, 0.30, 0.03, "granito_molo", 0.98)
+            vedetta.conci(c, x, y, sx, sy, SALE - 0.07, SALE + lati, 0.52, 0.30, 0.03, "granito_molo", CANTONI)
+    piede = [(X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1), (X0, Y0)]  # sotto il primo corso: la roccia non e' piana
+    for (ax, ay), (bx, by) in zip(piede[:-1], piede[1:]):
+        c.aggiungi("granito_molo", [(ax, ay, SALE - 0.15), (bx, by, SALE - 0.15), (bx, by, SALE + 0.03), (ax, ay, SALE + 0.03)], [[0, 1, 2, 3]], np.array([[(0, 0), (5, 0), (5, 0.18), (0, 0.18)]]), (0.30, 0.28, 0.25), False)
     for y, s in ((PY0, -1), (PY1, 1)):  # gli stipiti
+        f = [(X1 - 0.03, y + s * 0.04, SALE), (X1 - SP + 0.03, y + s * 0.04, SALE), (X1 - SP + 0.03, y + s * 0.04, SALE + PALTA), (X1 - 0.03, y + s * 0.04, SALE + PALTA)]
+        c.aggiungi("granito_molo", f, [[3, 2, 1, 0] if s > 0 else [0, 1, 2, 3]], np.array([[(0, 0), (0.5, 0), (0.5, 2.3), (0, 2.3)]]), (0.13, 0.115, 0.10), False)  # la malta dietro
         z = 0.0
         for i, h in enumerate((0.44, 0.38, 0.42, 0.36, 0.42, 0.33)):
             l = 0.42 if i % 2 else 0.30
-            pietra(c, (X1 - SP - 0.02, -(y if s > 0 else y - l), SALE + z), (SP + 0.05, l, h - 0.012), 0, 0.03, 0.3)
+            pietra(c, (X1 - SP - 0.02, -(y if s > 0 else y - l), SALE + z), (SP + 0.05, l, h - 0.012), 0, 0.03, 0.3, 0.80, senza=())
             z += h
     for x in (X1 - 0.13, X1 - SP + 0.14):  # due travi affiancate: una sola cosi' larga non si trovava
-        trave(c, (x, PY0 - 0.30, SALE + PALTA + 0.13), (x, PY1 + 0.30, SALE + PALTA + 0.13), 0.265, 0.25, (0.60, 0.52, 0.43), tondo=0.02)
+        trave(c, (x, PY0 - 0.30, SALE + PALTA + 0.137), (x, PY1 + 0.30, SALE + PALTA + 0.137), 0.272, 0.25, (0.60, 0.52, 0.43), tondo=0.02)
     pietra(c, (X1 - SP - 0.02, -PY0, SALE - 0.10), (SP + 0.20, PY1 - PY0, 0.165), 0, 0.04, 0.3)
 
 
@@ -99,7 +131,7 @@ def pavimento(c):
     lastre(c, box(X0 + SP, Z0 + SP, X1 - SP, Z1 - SP), SALE + 0.045, (0.7, 1.15), (0.8, 1.6), 0.72)
 
 
-def lastre(c, dove, quota, fila, pezzo, chiara=1.0, passo=0.5, fuga=(0.46, 0.44, 0.40)):
+def lastre(c, dove, quota, fila, pezzo, chiara=1.0, passo=0.5, fuga=(0.30, 0.28, 0.25), fredda=(1, 1, 1)):
     """File di lastroni tagliati a occhio, con qualcuno spaccato. Nelle fughe resta il sale."""
     x0, z0, x1, z1 = dove.bounds
     tagli = z0 + np.array(pv.corsi(c, z1 - z0, *fila))
@@ -117,7 +149,7 @@ def lastre(c, dove, quota, fila, pezzo, chiara=1.0, passo=0.5, fuga=(0.46, 0.44,
                 e, d = np.array([math.cos(g), math.sin(g)]) * 5, np.array([-math.sin(g), math.cos(g)]) * 5
                 meta = Polygon([m - e, m + e, m + e + d, m - e + d])
                 pezzi = [giro.intersection(meta).buffer(0.006), giro.difference(meta).buffer(0.006)]
-            tinta = pv.tinta_pietra(c, 0.90) * c.a_caso(0.80, 1.06) * M.CALDO * chiara
+            tinta = pv.tinta_pietra(c, 0.90) * c.a_caso(0.80, 1.06) * M.CALDO * chiara * np.array(fredda)
             for q in pezzi:
                 q = q.intersection(dove)
                 for g in getattr(q, "geoms", [q]):
@@ -125,10 +157,10 @@ def lastre(c, dove, quota, fila, pezzo, chiara=1.0, passo=0.5, fuga=(0.46, 0.44,
             x, sghembo = x + w, poi
     giro = list(dove.exterior.coords)[:-1]
     t = np.array(A.triangoli(list(range(len(giro))), [(x, 0, z) for x, z in giro]))
-    p = np.array([G(x, z, quota - 0.024) for x, z in giro])
+    p = np.array([G(x, z, quota - (0.008 if orti.LONTANO else 0.024)) for x, z in giro])
     su = np.cross(p[t[:, 1]] - p[t[:, 0]], p[t[:, 2]] - p[t[:, 0]])[:, 2]
     t[su < 0] = t[su < 0][:, ::-1]
-    c.aggiungi("sale_grosso", p, t, p[t][:, :, :2], np.array(fuga), False)
+    c.aggiungi("granito_molo", p, t, p[t][:, :, :2], np.array(fuga), False)
 
 
 def aia(c):
@@ -138,7 +170,7 @@ def aia(c):
     m = np.array([(x0 + x1) / 2, (z0 + z1) / 2])
     dentro = (m - giro) / np.linalg.norm(m - giro, axis=1, keepdims=True)
     giro = giro + dentro * (0.16 + 0.15 * rumore(giro, 77, 1.5))[:, None]
-    lastre(c, Polygon(giro), A.SALE + 0.05, (0.95, 1.55), (1.1, 2.3), 1.05, fuga=(0.60, 0.58, 0.54))
+    lastre(c, Polygon(giro), A.SALE + 0.05, (0.95, 1.55), (1.1, 2.3), 1.05, fuga=(1.30, 1.28, 1.22), fredda=(0.86, 0.88, 0.93))
 
 
 def porta(c):
@@ -178,7 +210,7 @@ def tetto(c):
     for y in (MEZZO - mezza, MEZZO + mezza):  # le correnti che reggono la lucerna, da puntone a puntone
         trave(c, (l0 - 0.15, y, su(y, -0.04)), (l1 + 0.15, y, su(y, -0.04)), 0.12, 0.16, FULIGGINE, tondo=0.014)
     fine = Y0 - 0.4
-    tratti = ((X0 - 0.30, l0, 0.0), (l0, l1, mezza), (l1, X1 + 0.30, 0.0))
+    tratti = ((X0 - 0.32, l0, 0.0), (l0, l1, mezza), (l1, X1 + 0.32, 0.0))
     for a, b, vuoto in tratti:
         for s in (-1, 1):  # il tavolato: da sotto si vedono le tavole nere, da sopra lo coprono le ardesie
             y0, y1 = MEZZO + s * vuoto, MEZZO + s * (MEZZO - fine)
@@ -187,10 +219,14 @@ def tetto(c):
                 p, q = y0 + (y1 - y0) * i / n, y0 + (y1 - y0) * (i + 1) / n
                 v = np.array([(a, p, su(p)), (b, p, su(p)), (b, q, su(q)), (a, q, su(q))])
                 v[:2, 1] += s * 0.008
-                c.aggiungi("quercia_argento", v, [[0, 1, 2, 3] if s > 0 else [3, 2, 1, 0]], np.array([[(a, p), (b, p), (b, q), (a, q)]]), FULIGGINE * c.a_caso(0.7, 1.05), False)
+                c.aggiungi("quercia_argento", v, [[3, 2, 1, 0] if s > 0 else [0, 1, 2, 3]], np.array([[(a, p), (b, p), (b, q), (a, q)]]), FULIGGINE * c.a_caso(0.7, 1.05), False)
+            v = np.array([(a, y0, su(y0, 0.012)), (b, y0, su(y0, 0.012)), (b, y1, su(y1, 0.012)), (a, y1, su(y1, 0.012))])  # il dorso: fra un'ardesia e l'altra si vede legno, non il cielo
+            for giro in ([0, 1, 2, 3], [3, 2, 1, 0]):
+                c.aggiungi("quercia_argento", v, [giro], np.array([[(a, y0), (b, y0), (b, y1), (a, y1)]]), FULIGGINE * 0.5, False)
         ard = dict(esposta=0.33, pezzo=(0.34, 0.62))
         g, k = (fine, su(fine, 0.03)), (MEZZO - vuoto, su(MEZZO - vuoto, 0.03))
-        ardesie(c, a, b, g, k, **ard)
+        sotto_gronda(c, a, b, g)
+        ardesie(c, max(a, X0 - 0.30), min(b, X1 + 0.30), g, k, **ard)
     for a, b in ((X0 - 0.30, l0), (l1, X1 + 0.30)):
         colmo(c, a, b, su(MEZZO, 0.085))
     # bordi di testa: una tavola chiude il tetto sulle due facciate
@@ -199,6 +235,23 @@ def tetto(c):
             b = MEZZO + s * (MEZZO - fine - 0.02)
             trave(c, (x, MEZZO, su(MEZZO, -0.03)), (x, b, su(b, -0.03)), 0.035, 0.17, np.array(GRIGIO) * 0.85, tondo=0.006)
     lucerna(c, su)
+    c.parti["ardesia"] = [(p, f, uv, np.asarray(col) * licheni(p), liscio) for p, f, uv, col, liscio in c.parti["ardesia"]]
+
+
+def licheni(p):
+    """Il licene giallo tiene le ardesie a chiazze, di piu' verso la gronda, dove resta l'umido; sotto il fumo del camino meno."""
+    giu = np.clip((np.abs(p[:, 1] - MEZZO) - 0.5) / (MEZZO - Y0), 0, 1)
+    k = np.clip((rumore(p, 83, 0.9) * 0.6 + rumore(p, 84, 0.28) * 0.45 + 0.30 * giu - 0.28) / 0.30, 0, 1)[:, None]
+    return np.array([1.04, 1.0, 0.90]) * (1 - k) + np.array([1.75, 1.42, 0.62]) * k
+
+
+def sotto_gronda(c, a, b, g):
+    """La faccia di sotto della prima fila, che sporge oltre le tavole: e' cio' che vede chi sta contro il muro."""
+    for s in (1, -1):
+        y = lambda v: v if s > 0 else 2 * MEZZO - v
+        v = np.array([(a, y(g[0] + 0.03), g[1] + 0.005 + 0.03 * PENDE), (b, y(g[0] + 0.03), g[1] + 0.005 + 0.03 * PENDE), (b, y(g[0] - 0.035), g[1] + 0.005 - 0.035 * PENDE), (a, y(g[0] - 0.035), g[1] + 0.005 - 0.035 * PENDE)])
+        for giro in ([0, 1, 2, 3], [3, 2, 1, 0]):
+            c.aggiungi("ardesia", v, [giro], np.array([[(a, 0), (b, 0), (b, 0.1), (a, 0.1)]]), (0.4, 0.4, 0.4), False)
 
 
 def ardesie(c, a, b, g, k, **ard):
@@ -244,7 +297,7 @@ def lucerna(c, su):
                 n_ = np.array([0, s * 0.045, 0.055]) * 0.13
                 v = np.concatenate([q + n_, q - n_])
                 f = [[0, 1, 2, 3], [7, 6, 5, 4], [3, 2, 6, 7]]
-                f = f if s < 0 else [r[::-1] for r in f]
+                f = f if s > 0 else [r[::-1] for r in f]
                 uv = np.array([[(0, 0), (b - a, 0), (b - a, 0.14), (0, 0.14)]] * 3)
                 c.aggiungi("quercia_argento", v, f, uv, grigio * c.a_caso(0.68, 1.0), False)
     alto = mezza + 0.22
@@ -259,10 +312,12 @@ def lucerna(c, su):
     for s in (-1, 1):
         y = MEZZO + s * alto
         v = np.array([(a, MEZZO, cima - 0.02), (b, MEZZO, cima - 0.02), (b, y, cima - 0.02 - alto * PENDE), (a, y, cima - 0.02 - alto * PENDE)])
-        c.aggiungi("quercia_argento", v, [[0, 1, 2, 3] if s > 0 else [3, 2, 1, 0]], np.array([[(a, 0), (b, 0), (b, 0.9), (a, 0.9)]]), FULIGGINE, False)
+        c.aggiungi("quercia_argento", v, [[3, 2, 1, 0] if s > 0 else [0, 1, 2, 3]], np.array([[(a, 0), (b, 0), (b, 0.9), (a, 0.9)]]), FULIGGINE, False)
+        c.aggiungi("quercia_argento", v + (0, 0, 0.012), [[0, 1, 2, 3] if s > 0 else [3, 2, 1, 0]], np.array([[(a, 0), (b, 0), (b, 0.9), (a, 0.9)]]), FULIGGINE * 0.5, False)
     ard = dict(esposta=0.30, pezzo=(0.34, 0.58), sbalzo=0.03)
     g, k = (MEZZO - alto, cima - alto * PENDE), (MEZZO, cima)
-    ardesie(c, a, b, g, k, **ard)
+    sotto_gronda(c, a, b, g)
+    ardesie(c, a + 0.02, b - 0.02, g, k, **ard)
     colmo(c, a, b, cima + 0.055)
 
 
@@ -280,14 +335,20 @@ def camino(c):
     vedetta.muratura(c, y1 - y0, tetto_ - 0.9, vedetta.verso("est", y0, x1, SALE), **sassi(nero))
     for x, sx in ((x0, 1), (x1, -1)):
         for y, sy in ((y0, 1), (y1, -1)):
-            vedetta.conci(c, x, y, sx, sy, SALE, SALE + h, 0.44, 0.27, 0.025, "granito_molo", 0.98)
+            giro = lambda k, a, b: vedetta.conci(k, x, y, sx, sy, SALE + a, SALE + b, 0.44, 0.27, 0.025, "granito_molo", CANTONI)
+            if sx > 0 or orti.LONTANO:
+                giro(c, 0, h)
+            else:  # questi stanno nella stanza fino al tetto
+                fin_qui = float(sotto_tetto(y)) - SALE - 0.05
+                annerito(c, lambda k: giro(k, 0, fin_qui))
+                giro(c, fin_qui, h)
     s, f = 0.10, 0.34  # la cornice sporge, perche' la pioggia non coli sulla canna
     for a, b in (((x0 - s, z0 + f), (x1 + s, z0 + f)), ((x0 - s, z1 + s), (x1 + s, z1 + s))):
         for t in (0.0, 0.5):
             w = (b[0] - a[0]) / 2
-            pietra(c, (a[0] + t * 2 * w, a[1], SALE + h), (w - 0.01, f + s, 0.18), 0, 0.04, 0.3)
+            pietra(c, (a[0] + t * 2 * w, a[1], SALE + h - 0.02), (w - 0.01, f + s, 0.20), 0, 0.04, 0.3, 0.80, senza=())
     for x in (x0 - s, x1 - f):
-        pietra(c, (x, z1 - f, SALE + h), (f + s, z1 - z0 - 2 * f, 0.18), 0, 0.04, 0.3)
+        pietra(c, (x, z1 - f, SALE + h - 0.02), (f + s, z1 - z0 - 2 * f, 0.20), 0, 0.04, 0.3, 0.80, senza=())
     q = [G(x0 + 0.2, z1 - 0.2, SALE + h + 0.03), G(x1 - 0.2, z1 - 0.2, SALE + h + 0.03), G(x1 - 0.2, z0 + 0.2, SALE + h + 0.03), G(x0 + 0.2, z0 + 0.2, SALE + h + 0.03)]
     c.aggiungi("granito_molo", q, [[0, 1, 2, 3]], np.array([[(0, 0), (1, 0), (1, 1), (0, 1)]]), (0.03, 0.028, 0.025), False)
 
@@ -295,33 +356,51 @@ def camino(c):
 PADELLA = (85.15, A.FUOCO_CASA[2], 1.12)  # x, z, raggio
 
 
+def brucia(p):
+    """La pietra del focolare: nera alla bocca e sull'orlo, dove la fiamma lecca; grigia di cenere sui fianchi."""
+    bocca = np.exp(-np.hypot(p[:, 0] - FX1, (p[:, 1] + A.FUOCO_CASA[2]) * 0.8) / 0.45)
+    alto = np.clip((p[:, 2] - SALE) / FALTO, 0, 1)
+    return (0.66 * (1 - 0.72 * bocca) * (1 - 0.22 * alto) * (0.92 + 0.14 * rumore(p, 73, 0.5)))[:, None] * np.array([1.03, 0.98, 0.91])
+
+
 def focolare(c):
+    annerito(c, pietre_focolare, brucia)
+    fuoco_e_padella(c)
+
+
+def pietre_focolare(c):
     """Un ferro di cavallo di pietra, con la bocca verso la porta. La padella di lamiera ribattuta posa sull'orlo."""
     k, bocca = 0.42, 0.42
     zm = (FZ0 + FZ1) / 2
     h = FALTO / 2
     for g in range(2):
         y0, y1 = SALE + h * g, SALE + h * (g + 1)
-        filare(c, (FX0, FZ1), (FX1, FZ1), k, y0, y1, (0.45, 0.85))
-        filare(c, (FX1, FZ0), (FX0, FZ0), k, y0, y1, (0.45, 0.85))
+        filare(c, (FX0, FZ1), (FX1, FZ1), k, y0, y1, (0.45, 0.85), senza=())
+        filare(c, (FX1, FZ0), (FX0, FZ0), k, y0, y1, (0.45, 0.85), senza=())
         for a, b in ((FZ1 - k, zm + bocca), (zm - bocca, FZ0 + k)):
-            filare(c, (FX1, a), (FX1, b), k, y0, y1, (0.3, 0.6))
+            filare(c, (FX1, a), (FX1, b), k, y0, y1, (0.3, 0.6), senza=())
     for g in (-1, 1):  # le lastre di sopra, a filo; quella sulla bocca fa da architrave
         for a, b in ((FX0, FX0 + 1.1), (FX0 + 1.1, FX0 + 2.3), (FX0 + 2.3, FX1 + 0.03)):
             z = sorted((zm, zm + g * (FZ1 - zm + 0.03)))
             M.lastra(c, box(a, z[0], b, z[1]), SALE + FALTO + 0.10, 0.10, 0.03, pv.tinta_pietra(c, 0.8) * (0.75, 0.68, 0.6), 0.4)
+
+
+def fuoco_e_padella(c):
+    k, bocca = 0.42, 0.42
+    zm = (FZ0 + FZ1) / 2
     nero_ = (0.05, 0.042, 0.036)
     a, b, u, v = FX1 - 1.5, FX1 - k + 0.02, zm - bocca - 0.3, zm + bocca + 0.3
     q = lambda *p: [G(*r) for r in p]
     for f in (q((a, v, SALE), (a, u, SALE), (a, u, SALE + FALTO), (a, v, SALE + FALTO)),  # il fondo della camera e i suoi fianchi, neri
+              q((a, v, SALE + FALTO - 0.01), (a, u, SALE + FALTO - 0.01), (b + 0.4, u, SALE + FALTO - 0.01), (b + 0.4, v, SALE + FALTO - 0.01)),
               q((b, v, SALE), (a, v, SALE), (a, v, SALE + FALTO), (b, v, SALE + FALTO)), q((a, u, SALE), (b, u, SALE), (b, u, SALE + FALTO), (a, u, SALE + FALTO))):
-        c.aggiungi("granito_molo", f, [[3, 2, 1, 0]], np.array([[(0, 0), (1, 0), (1, 1), (0, 1)]]), nero_, False)
+        c.aggiungi("granito_molo", f, [[0, 1, 2, 3]], np.array([[(0, 0), (1, 0), (1, 1), (0, 1)]]), nero_, False)
     x, z, r = PADELLA
     sotto = np.array(G(x, z, SALE + FALTO + 0.10))
     fette = 12 if orti.LONTANO else 44
     pv.tornito(c, [(0.001, 0.0), (r * 0.91, 0.0), (r * 0.985, 0.30), (r + 0.022, 0.315), (r + 0.022, 0.34), (r - 0.010, 0.34), (r * 0.965, 0.30), (r * 0.895, 0.015)], lambda p: p + sotto, "ferro_forgiato", FERRO, fette)
     pv.tornito(c, [(r * 0.93, 0.185), (r * 0.955, 0.285), (r * 0.935, 0.262), (r * 0.87, 0.228)], lambda p: p + sotto, "sale_grosso", np.array([0.92, 0.90, 0.87]), fette, fibra=False)  # la corona di sale sul bordo
-    pv.tornito(c, [(r * 0.945, 0.232), (0.001, 0.232)][::-1], lambda p: p + sotto, "salamoia", np.array([0.95, 0.20, 0.0]), fette, fibra=False)
+    pv.tornito(c, [(r * 0.945, 0.232), (0.001, 0.232)], lambda p: p + sotto, "salamoia", np.array([0.95, 0.20, 0.0]), fette, fibra=False)
     if not orti.LONTANO:
         for i in range(30):
             g = 2 * math.pi * i / 30
@@ -331,7 +410,7 @@ def focolare(c):
         g = c.a_caso(-0.5, 0.5)
         p = G(A.FUOCO_CASA[0] + c.a_caso(-0.25, 0.12), z + c.a_caso(-0.2, 0.2), SALE + 0.03 + 0.012 * i)
         d = np.array([math.cos(g), math.sin(g), 0.04]) * c.a_caso(0.26, 0.42)
-        pv.filo(c, np.array([p - d, p + d]), c.a_caso(0.012, 0.024), "quercia_argento", RAMO * 0.35, 5)
+        ramo(c, np.array([p - d, p + d]), c.a_caso(0.012, 0.024), RAMO * 0.35, 5)
 
 
 def scolatoio(c):
@@ -370,6 +449,18 @@ def mastello(c, o, r, h):
         pv.tornito(c, [(w, q - 0.02), (w + 0.007, q - 0.018), (w + 0.009, q + 0.018), (w, q + 0.02)], lambda p: p + o, "ferro_forgiato", FERRO, 10 if orti.LONTANO else 22)
 
 
+def ramo(c, punti, raggio, colore, k):
+    """Un ramo tagliato, con le due teste chiuse: senza, da vicino ci si guardava dentro."""
+    p = np.asarray(punti, float)
+    pv.filo(c, p, raggio, "quercia_argento", colore, k)
+    if orti.LONTANO:
+        return
+    q, _f, uv, col, liscio = c.parti["quercia_argento"][-1]
+    n, m = len(q), np.stack([np.cos(np.arange(k) * 2 * math.pi / k), np.sin(np.arange(k) * 2 * math.pi / k)], 1) * raggio
+    f = [[0, i + 1, i] for i in range(1, k - 1)] + [[k, k + i, k + i + 1] for i in range(1, k - 1)]
+    c.aggiungi("quercia_argento", np.concatenate([q[:k], q[n - k:]]), f, np.concatenate([m, m])[np.array(f)], np.asarray(colore) * 1.25, False)
+
+
 def fascina(c, centro, lunga, raggio, gira=0.0):
     """Rami di ginestrone stretti da due ritorte, con le cime spinose tutte da una parte."""
     asse = np.array([math.cos(gira), math.sin(gira), 0.0])
@@ -378,7 +469,7 @@ def fascina(c, centro, lunga, raggio, gira=0.0):
     metti = lambda t, a, r: o + t * asse + r * np.cos(a) * lato + r * np.sin(a) * SU
     lontano = orti.LONTANO
     cuore = np.array([metti(t, 0, 0) for t in (-lunga * 0.42, lunga * 0.38)])
-    pv.filo(c, cuore, raggio * 0.86, "quercia_argento", RAMO * (0.8 if lontano else 0.32), 7)
+    ramo(c, cuore, raggio * 0.86, RAMO * (0.8 if lontano else 0.32), 7)
     if lontano:
         return
     for i in range(25):
@@ -388,7 +479,7 @@ def fascina(c, centro, lunga, raggio, gira=0.0):
         t = np.array([da, -lunga * 0.2, lunga * 0.16, al])
         larghi = r * np.array([1.08, 0.94, 0.94, 1.12])
         giro = a + np.array([0, 0.12, 0.2, 0.3]) * c.a_caso(-1, 1)
-        pv.filo(c, np.array([metti(u, g, q) for u, g, q in zip(t, giro, larghi)]), c.a_caso(0.013, 0.027), "quercia_argento", RAMO * c.a_caso(0.7, 1.25), 4)
+        ramo(c, np.array([metti(u, g, q) for u, g, q in zip(t, giro, larghi)]), c.a_caso(0.013, 0.027), RAMO * c.a_caso(0.7, 1.25), 4)
     for i in range(26):  # le cime: rametti fini e secchi
         a, r = c.a_caso(0, 2 * math.pi), raggio * c.a_caso(0.3, 1.0)
         t = lunga / 2 - c.a_caso(0.1, 0.35)
@@ -413,4 +504,6 @@ def fascine(c):
 
 LAVORI = {"CasaMuri": muri, "CasaTetto": tetto, "CasaCamino": camino, "CasaPorta": porta, "CasaPavimento": pavimento, "Focolare": focolare, "Scolatoio": scolatoio, "Aia": aia, "Fascine": fascine}
 MURI = ("CasaMuri", "CasaCamino")  # questi portano la fascia di sale che sale dal piede
+STANZA = ("CasaMuri", "CasaTetto", "CasaCamino", "CasaPorta", "CasaPavimento", "Focolare", "Scolatoio")  # si guardano anche da dentro
+FESSURA = 0.60  # quanto vuoto davanti basta perche' una faccia si veda (m)
 DENTRO = ("CasaPavimento", "Focolare", "Scolatoio")  # da lontano non si vedono: nessuna versione leggera

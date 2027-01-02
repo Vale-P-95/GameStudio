@@ -25,5 +25,5 @@ shader_parameter/quota_muro = 0.72
 shader_parameter/quota_massi = 0.72
 shader_parameter/licheni_quanti = 0.3
 shader_parameter/stesa = 0.0
-shader_parameter/chiaro = 1.0
-shader_parameter/risale = Vector2(1.2, 1.3)
+shader_parameter/chiaro = 1.4
+shader_parameter/risale = Vector2(1.2, 1.5)

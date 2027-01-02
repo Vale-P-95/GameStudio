@@ -213,6 +213,7 @@ PORTA_CASA = (-6.1, -4.1, 2.35)  # sulla testata di levante: da z a z, alta
 CAMINO = (81.5, -5.8, 82.9, -4.2, 7.2)
 FOCOLARE = (82.9, -6.2, 86.4, -3.8, 0.55)  # la padella arriva a un metro
 FUOCO_CASA = (85.75, 0.06, -5.0)
+LUCERNA_CASA = (86.3, 6.6, -5.0)  # da dove esce il vapore della padella
 SCOLATOIO = (89.1, -3.35)
 AIA = (93.5, -8.5, 106, 3.5)
 FASCINE = [(83.2 + 2.1 * i, -11.2, 85.0 + 2.1 * i, -9.9) for i in range(3)]
@@ -301,7 +302,7 @@ def saline():
     for a, b, c, d in FASCINE:
         scatola("fascine di ginestrone", "legno", a, SALE, b, c, SALE + 1.25, d, z)
     a, b, c, d, alto = FOCOLARE
-    scatola("focolare", "muro", a, SALE, b, c, SALE + alto + 0.1, d, z)
+    scatola("focolare della salamoia", "muro", a, SALE, b, c, SALE + alto + 0.1, d, z)
     tronco("padella del sale", "ferro", 85.15, FUOCO_CASA[2], 1.05, 1.14, SALE + alto + 0.1, SALE + alto + 0.44, z)
     scatola("scolatoio", "legno", SCOLATOIO[0] - 0.48, SALE, SCOLATOIO[1] - 0.42, SCOLATOIO[0] + 0.48, SALE + 1.4, SCOLATOIO[1] + 0.42, z)
     # sentiero a mare verso la spiaggia
@@ -496,7 +497,9 @@ def esporta(p):
 def dati_saline():
     """Cio' che il gioco deve sapere per muovere acqua e uova (salt_pans.gd). Misure del gioco."""
     vasche = [{"nome": n, "lati": v["lati"], "pelo": v["pelo"], "densita": v["densita"], "pozzetto": pozzetto(v), "fondo": FONDO_POZZETTO} for n, v in VASCHE.items()]
-    return {"generato_da": "tools/blender/narrows_porto/zone/ampliamento.py", "vasche": vasche, "uova": UOVA, "pozzo": {"lati": POZZO, "soglia": SOGLIA, "fondo": FONDO_POZZO}}
+    x0, z0, x1, z1, alto = CAMINO
+    casa = {"fuoco": [FUOCO_CASA[0], round(SALE + FUOCO_CASA[1], 3), FUOCO_CASA[2]], "camino": [(x0 + x1) / 2, round(SALE + alto, 3), (z0 + z1) / 2], "lucerna": list(LUCERNA_CASA)}
+    return {"generato_da": "tools/blender/narrows_porto/zone/ampliamento.py", "casa": casa, "vasche": vasche, "uova": UOVA, "pozzo": {"lati": POZZO, "soglia": SOGLIA, "fondo": FONDO_POZZO}}
 
 
 def scrivi():

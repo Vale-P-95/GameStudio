@@ -116,7 +116,8 @@ void fragment() {
 	float fessura = max(cavo, crepa) * smoothstep(4.0, 0.5, d);
 	float quanto = (attorno + orlo_conca * (0.16 + 0.22 * smoothstep(0.38, 0.62, larga.g)) + fessura * 0.34) * sale_quanto * smoothstep(alta + 0.08, alta + 0.32, posto.y);
 	if (risale.y > 0.0) {
-		quanto += 0.62 * smoothstep(risale.y, risale.y * 0.15, posto.y - risale.x + (larga.g - 0.5) * 0.9) * (1.0 - smoothstep(0.6, 0.9, fw.y)) * sale_quanto;
+		float umido = smoothstep(risale.y, 0.0, posto.y - risale.x + (larga.g - 0.5) * 1.2 + (m.b - 0.5) * 0.4);
+		quanto += (0.38 * umido * umido + 0.10 * umido * cavo) * (1.0 - smoothstep(0.6, 0.9, fw.y)) * sale_quanto;
 	}
 	quanto *= 1.0 - smoothstep(-0.10, -0.30, d); // sul fondo, sott'acqua, il sale si scioglie
 	float trama = m2.g * 0.45 + fine * 0.30 + m.r * 0.40;

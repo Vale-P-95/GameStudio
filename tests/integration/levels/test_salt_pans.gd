@@ -1,6 +1,7 @@
-## The salt pans finished (D-132), first part: every grey piece they replace exists, the well takes
+## The salt pans finished (D-132): every grey piece they replace exists, the well takes
 ## the high water and keeps some of it, the clay eggs say how salty each pan is, and the way there
-## stays above the highest tide (D-141, D-147).
+## stays above the highest tide (D-141, D-147). In the salt house the fire burns inside its hearth,
+## and who walks in has room around it.
 extends GdUnitTestSuite
 
 const LEVEL := "res://src/levels/narrows_porto/zone/narrows_wider.tscn"
@@ -14,6 +15,10 @@ const ROOM := 3.0
 ## Time for an egg to come up from the bottom, 0.5 m at 0.12 m/s, and then some (s).
 const RISING := 6.0
 const SALT := 3
+## The room the salter needs to go around the hearth (m).
+const AISLE := 0.9
+## How much the finished house may stand out of the grey one that stops Wren (m).
+const PROUD := 0.25
 
 var _level: NarrowsWider
 var _pans: SaltPans
@@ -104,3 +109,54 @@ func test_two_can_pass_between_the_pans() -> void:
 			var b: Array = _pans.pans[j]["lati"]
 			var across := maxf(maxf(b[0] - a[2], a[0] - b[2]), maxf(b[1] - a[3], a[1] - b[3]))
 			assert_float(across - 2.0 * kerb).is_greater_equal(ROOM - 0.001)
+
+
+func _box(title: String) -> AABB:
+	var points := PackedVector3Array()
+	for piece: Dictionary in _pieces(title):
+		var at: Array = piece["vertici"]
+		for i in range(0, at.size(), 3):
+			points.append(Vector3(at[i], at[i + 1], at[i + 2]))
+	var box := AABB(points[0], Vector3.ZERO)
+	for point in points:
+		box = box.expand(point)
+	return box
+
+
+func test_the_fire_burns_inside_the_hearth_and_under_the_pan() -> void:
+	var hearth := _box("focolare della salamoia")
+	var flames := _pans.fire.position + Vector3.UP * SaltPans.FLAMES.y * 0.5
+	assert_bool(hearth.has_point(flames)).is_true()
+	assert_float(_pans.fire.position.y + SaltPans.FLAMES.y).is_less(
+		_box("padella del sale").position.y
+	)
+
+
+func test_the_smoke_leaves_by_the_chimney_and_the_steam_above_the_roof() -> void:
+	var chimney := _box("camino")
+	var smoke: SmokeColumn = _pans.get_node("Smoke")
+	assert_float(smoke.position.y).is_equal_approx(chimney.end.y, 0.05)
+	assert_bool(chimney.grow(0.1).has_point(smoke.position)).is_true()
+	assert_float((_pans.get_node("Steam") as SmokeColumn).position.y).is_greater(
+		_box("casa della salamoia tetto").end.y - 0.1
+	)
+
+
+func test_there_is_room_to_walk_around_the_hearth() -> void:
+	var house := _box("casa della salamoia")
+	var hearth := _box("focolare della salamoia")
+	var wall := 0.55
+	assert_float(hearth.position.z - house.position.z - wall).is_greater(AISLE)
+	assert_float(house.end.z - wall - hearth.end.z).is_greater(AISLE)
+	assert_float(house.end.x - wall - hearth.end.x).is_greater(AISLE)
+
+
+## What is seen and what stops her are two models: they have to agree.
+func test_the_finished_house_stands_where_the_grey_one_does() -> void:
+	var grey := _box("casa della salamoia")
+	var walls: MeshInstance3D = _pans.find_child("CasaMuri", true, false)
+	var seen := walls.global_transform * walls.get_aabb()
+	assert_float(absf(seen.position.x - grey.position.x)).is_less(PROUD)
+	assert_float(absf(seen.end.x - grey.end.x)).is_less(PROUD)
+	assert_float(absf(seen.position.z - grey.position.z)).is_less(PROUD)
+	assert_float(absf(seen.end.z - grey.end.z)).is_less(PROUD)
