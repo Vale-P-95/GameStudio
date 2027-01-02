@@ -39,6 +39,9 @@ const PHOTO := preload("res://src/levels/narrows_porto/room_photo.gdshader")
 ## Surfaces of the real room that get their material in one frame, when it takes the place of its
 ## pictures.
 const DRESSED_AT_ONCE := 4
+## After a jump the screen stays covered until the room is real, if Wren lands nearer than this (m):
+## then the camera behind her is always near enough for RoomSwap to read it.
+const LANDS_NEAR := 12.0
 ## Hour of each layer of the sun, the same as ORE_SOLE of cuoci_luce.py.
 const SUN_HOURS: Array[float] = [9.8, 10.9, 12.0, 13.0, 14.1, 15.2]
 ## The first and last hours the sun looks into the openings, which face south.
@@ -155,6 +158,7 @@ func _ready() -> void:
 		_swap.came.connect(_bring)
 		_swap.left.connect(_let_go)
 		_swap.hurried.connect(_finish)
+		add_to_group(PaintWarmup.COMING)
 		add_child(_swap)
 	_textures.box = global_transform * inside
 	add_child(_textures)
@@ -464,6 +468,14 @@ func _tell_openings(material: ShaderMaterial) -> void:
 ## Whether the real room is the one that is drawn.
 func is_real() -> bool:
 	return _built != null and _built.is_inside_tree()
+
+
+## Whether Wren is so near that the pictures must not be seen, and the real room is not there yet.
+func is_missing() -> bool:
+	if _swap == null or is_real() or not _swap.can_process() or not _swap.is_processing():
+		return false
+	var wren := get_tree().get_first_node_in_group(&"player") as Node3D
+	return wren != null and NearTextures.distance_to(_swap.box, wren.global_position) < LANDS_NEAR
 
 
 ## The real room is read: it gets dressed a few surfaces at a time, out of sight.

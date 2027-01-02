@@ -1,6 +1,6 @@
 ## Says when the eye is near enough to a room to need the real one instead of its pictures
 ## (RoomPhoto), and reads its model and its light from the disk meanwhile, without stopping the
-## game: an eye that jumps next to the room sees the pictures for the few frames the disk takes.
+## game: who makes the eye jump next to the room covers the screen meanwhile (PaintWarmup.over).
 ## Away from it neither is in memory.
 class_name RoomSwap
 extends Node

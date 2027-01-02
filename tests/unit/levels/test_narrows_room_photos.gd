@@ -91,6 +91,22 @@ func test_an_eye_that_jumps_inside_does_not_stop_the_game() -> void:
 	await _wait_for(room, true)
 
 
+func test_a_jump_of_wren_next_to_the_room_is_covered_until_it_is_real() -> void:
+	var wren: Node3D = auto_free(Node3D.new())
+	wren.add_to_group(&"player")
+	add_child(wren)
+	wren.position = FAR
+	var room := _built(HOUSE)
+	add_child(room)
+	await _wait(2)
+	assert_bool(PaintWarmup.is_missing_something(get_tree())).is_false()
+	wren.position = INSIDE
+	_eye.position = INSIDE
+	assert_bool(PaintWarmup.is_missing_something(get_tree())).is_true()
+	await PaintWarmup.over(self)
+	assert_bool(room.is_real()).is_true()
+
+
 func test_turning_back_while_it_is_read_leaves_the_pictures() -> void:
 	var room := _built(HOUSE)
 	add_child(room)
