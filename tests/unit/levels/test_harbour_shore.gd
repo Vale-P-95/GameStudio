@@ -121,6 +121,40 @@ func test_the_light_shadows_of_the_low_plants_can_be_made_whole_again() -> void:
 	assert_int(_casting(plants)).is_greater(light)
 	plants.lightened = true
 	assert_int(_casting(plants)).is_equal(light)
+	plants.middle_lightened = false
+	assert_int(_casting(plants)).is_greater(light)
+	plants.middle_lightened = true
+	assert_int(_casting(plants)).is_equal(light)
+
+
+func test_the_needles_of_the_pines_are_cut_sharp_only_with_fsr_2() -> void:
+	var shore := (load(SCENE) as PackedScene).instantiate()
+	var pines := shore.get_node("Pines") as ShorePlants
+	shore.remove_child(pines)
+	shore.free()
+	var screen := get_viewport()
+	var before := screen.scaling_3d_mode
+	screen.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+	add_child(auto_free(pines))
+	await get_tree().process_frame
+	assert_array(_shaders(pines)).contains([ShorePlants.FADED_NEEDLES])
+	assert_array(_shaders(pines)).not_contains([ShorePlants.SHARP_NEEDLES])
+	screen.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2
+	await get_tree().process_frame
+	assert_array(_shaders(pines)).contains([ShorePlants.SHARP_NEEDLES, ShorePlants.STILL_NEEDLES])
+	assert_array(_shaders(pines)).not_contains([ShorePlants.FADED_NEEDLES])
+	screen.scaling_3d_mode = before
+	await get_tree().process_frame
+
+
+func _shaders(plants: ShorePlants) -> Array:
+	var worn := []
+	for drawn: MeshInstance3D in plants.find_children("*", "MeshInstance3D", false, false):
+		for i in drawn.mesh.get_surface_count():
+			var material := drawn.mesh.surface_get_material(i) as ShaderMaterial
+			if material != null and material.shader not in worn:
+				worn.append(material.shader)
+	return worn
 
 
 ## The plants that both show and throw their own shadow.
