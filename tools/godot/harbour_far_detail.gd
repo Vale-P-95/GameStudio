@@ -20,12 +20,13 @@ const Weigh := preload("res://tools/godot/harbour_weigh.gd")
 const BEFORE := "dettaglio sui punti dello schermo (com'era prima, soglia 1)"
 const MIDDLE := "PROVA soglia 1,25"
 const HALFWAY := 1.25
-## The floor of the quarry from its two ends, the slates at the foot of the slide, then those of
+## The floor of the quarry from its two ends, the foot of the slide, the slate yard, then those of
 ## harbour_weigh: x, z, the height to look for the ground from and the heading in w.
 const QUARRY: Array[Vector4] = [
 	Vector4(74.0, 14.0, -34.5, PI / 2.0),
 	Vector4(59.0, 14.0, -31.5, -PI / 2.0),
 	Vector4(41.7, 3.5, -7.2, PI / 2.0),
+	Vector4(66.0, 14.0, -34.0, PI / 2.0),
 ]
 const OTHERS: Array[String] = ["porta", "promontorio"]
 const LAPS := 3
