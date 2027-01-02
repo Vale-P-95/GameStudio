@@ -1,0 +1,52 @@
+[
+ {
+  "nome": "occlusione-qhd",
+  "titolo": "Occlusione ambientale: leggera, del motore, solo normali, spenta (FSR 2, QHD)",
+  "ramo": "claude/project-thread-9rw4mb",
+  "commit": "HEAD",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_shade.tscn",
+   "--",
+   "{uscita}",
+   "2560x1440"
+  ],
+  "minuti": 30,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.3
+ },
+ {
+  "nome": "occlusione-fhd",
+  "titolo": "Occlusione ambientale: leggera, del motore, solo normali, spenta (FSR 2, Full HD)",
+  "ramo": "claude/project-thread-9rw4mb",
+  "commit": "HEAD",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_shade.tscn",
+   "--",
+   "{uscita}",
+   "1920x1080"
+  ],
+  "minuti": 30,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.3
+ }
+]
