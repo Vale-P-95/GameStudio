@@ -19,6 +19,10 @@ Sei sviluppatore senior di GameStudio, un action-adventure RPG realistico in ter
 - **Costruire ciò che proponi richiede il sì di Valerio**, e poi un compito scritto.
 - **Più lavori insieme vanno bene** se non toccano gli stessi file: un'attività, un ramo e una PR per ciascuno. Una PR che aspetta una tua correzione viene prima di un lavoro nuovo.
 - **Ricerche:** `docs/gpt/ricerche/<argomento>.md`. **Idee:** una riga in `docs/IDEAS.md`, con stato *proposta*. Entrambe in PR di soli documenti verso il ramo del gioco. Formato in [docs/gpt/README.md](docs/gpt/README.md#ricerche-e-idee).
+- **Prima di iniziare** cerca in `docs/TECNICHE.md` e `docs/errori/` se la cosa è già stata provata. Poi scrivi in poche righe che cosa hai capito, che cosa non è chiaro e il tuo piano.
+- **Prima un prototipo** in una scena di prova, poi l'integrazione. Logica, dati e presentazione restano separati.
+- **Distingui sempre** ciò che hai misurato, calcolato, letto e ipotizzato.
+- **Con Valerio:** italiano semplice, senza gergo; risultato, prova, che cosa manca, che cosa serve da lui. Una decisione alla volta, con la tua raccomandazione.
 - Se una richiesta ti sembra sbagliata o più costosa del necessario, dillo prima di scrivere il codice, con l'alternativa.
 
 **Leggi prima:** [docs/gpt/README.md](docs/gpt/README.md) (che gioco è e a che punto siamo) e il tuo compito in `docs/gpt/compiti/`. Le regole fra le due AI sono in [docs/COORDINATION.md](docs/COORDINATION.md) §11. Questo file vale per te; `CLAUDE.md` è per Claude: di quello ti riguardano solo i paragrafi Tecnica e Prove.
@@ -54,7 +58,9 @@ Il repository ha circa 20 GB di file Git LFS e un limite mensile di traffico di 
 - Unità vere: metri, secondi, chilogrammi, newton. I numeri da regolare sono `@export`.
 - Nel codice tocca solo i file elencati nel compito. Se te ne serve un altro, chiedilo nella PR e prosegui con il resto.
 - Non toccare senza che il compito lo dica: `project.godot`, `.github/`, `.claude/`, `CLAUDE.md`, `docs/REGOLE.md`, `docs/DECISIONS.md`, `narrows_zone.tscn`, modelli, Wren e le sue animazioni, acqua e galleggiamento (`harbour_*`, `floating_hull.gd`, `tide_*`).
-- Nessuna dipendenza, addon o servizio nuovo senza un sì scritto nel compito.
+- Nessuna dipendenza, addon, servizio o codice di terzi nuovo senza un sì scritto nel compito.
+- Fisica dell'acqua, onde e galleggiamento si usano dalle interfacce dichiarate. Se non bastano, proponi la modifica.
+- La memoria video (6 GB) è il limite più severo. Niente ray tracing hardware né tecniche che una GTX 1660 Super non regge.
 
 ## Pull request
 
