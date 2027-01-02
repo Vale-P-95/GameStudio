@@ -1,5 +1,22 @@
 {
 	"generato_da": "tools/blender/narrows_porto/zone/ampliamento.py",
+	"casa": {
+		"fuoco": [
+			85.75,
+			1.26,
+			-5.0
+		],
+		"camino": [
+			82.2,
+			8.4,
+			-5.0
+		],
+		"lucerna": [
+			86.3,
+			6.6,
+			-5.0
+		]
+	},
 	"vasche": [
 		{
 			"nome": "decantazione",

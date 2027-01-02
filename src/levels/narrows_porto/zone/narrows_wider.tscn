@@ -76,16 +76,23 @@ library = ExtResource("6_boulders")
 planting = ExtResource("7_armour")
 until = PackedFloat32Array(7, 22, 260)
 
-[node name="Saline" type="Node3D" parent="." node_paths=PackedStringArray("sea")]
+[node name="Saline" type="Node3D" parent="." node_paths=PackedStringArray("sea", "sun")]
 script = ExtResource("8_pans")
 sea = NodePath("../Sea")
+sun = NodePath("../Sun")
 model = ExtResource("9_pans")
-casters = PackedStringArray("RocciaNord", "RocciaSud", "RocciaSentiero")
-replaces = PackedStringArray("piattaforma delle saline", "piano delle saline", "sentiero a mare", "fondo della vasca", "cordolo della vasca", "chiusa", "bocca del pozzo di mare", "forca del bilanciere", "pertica del bilanciere", "contrappeso", "corda del secchio", "canale di legno", "mucchio di sale", "uovo della salamoia")
+casters = PackedStringArray("RocciaNord", "RocciaSud", "RocciaSentiero", "Focolare")
+replaces = PackedStringArray("piattaforma delle saline", "piano delle saline", "sentiero a mare", "fondo della vasca", "cordolo della vasca", "chiusa", "bocca del pozzo di mare", "forca del bilanciere", "pertica del bilanciere", "contrappeso", "corda del secchio", "canale di legno", "mucchio di sale", "uovo della salamoia", "aia del sale", "casa della salamoia", "casa della salamoia tetto", "timpano", "camino", "fascine di ginestrone", "focolare della salamoia", "padella del sale", "scolatoio")
 far_from = Dictionary[String, float]({
+"Aia": 21.0,
 "Bilanciere": 18.0,
 "Canale": 16.0,
+"CasaCamino": 24.0,
+"CasaMuri": 24.0,
+"CasaPorta": 22.0,
+"CasaTetto": 24.0,
 "Chiuse": 20.0,
+"Fascine": 18.0,
 "Mucchi": 18.0,
 "Pozzo": 16.0,
 "Vasca0": 19.0,

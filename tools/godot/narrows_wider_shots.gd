@@ -140,6 +140,46 @@ const VIEWS: Dictionary[String, Array] = {
 		Vector3(110.5, 1.3, -20),
 		68.0
 	],
+	"saline_tavola3":
+	[
+		Vector3(103, 1.25, 1),
+		Vector3(-0.8, 0, -0.5),
+		Vector3(105.5, 2.7, 1.6),
+		Vector3(91.5, 3.7, -6.2),
+		50.0
+	],
+	"saline_casa_porta":
+	[
+		Vector3(92.2, 1.2, -3.2),
+		Vector3(-1, 0, -0.3),
+		Vector3(96.6, 2.7, -3.0),
+		Vector3(88, 2.1, -5.4),
+		60.0
+	],
+	"saline_casa_dentro":
+	[
+		Vector3(88.6, 1.2, -6.6),
+		Vector3(-1, 0, 0.4),
+		Vector3(89.6, 2.9, -6.9),
+		Vector3(84.6, 1.9, -4.7),
+		72.0
+	],
+	"saline_casa_scolatoio":
+	[
+		Vector3(88.0, 1.2, -6.6),
+		Vector3(0.4, 0, 1),
+		Vector3(86.9, 2.7, -7.0),
+		Vector3(89.6, 1.9, -3.0),
+		65.0
+	],
+	"saline_fascine":
+	[
+		Vector3(92, 1.2, -10.5),
+		Vector3(-1, 0, 0),
+		Vector3(95.5, 3.0, -13.0),
+		Vector3(87, 2.2, -8.5),
+		60.0
+	],
 	"saline_uova":
 	[
 		Vector3(105, 1.2, -21.3),

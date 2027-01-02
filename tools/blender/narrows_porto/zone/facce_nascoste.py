@@ -18,7 +18,7 @@ LONTANO = 40.0  # un raggio che arriva qui senza toccare niente e' uscito (m)
 RAGGI = 20
 STACCO = 0.004
 GRANDE = 0.45  # una faccia con un lato cosi' lungo resta (m)
-_albero, _facce = None, None
+_albero, _facce, _fuori = None, None, LONTANO
 
 
 def _emisfero(n):
@@ -44,7 +44,7 @@ def _vista(q):
         versi = [Vector(v) for v in VERSI @ np.stack([t, np.cross(n, t), n])]
         centro = tri.mean(0)
         punti = [Vector(p) for p in np.r_[[centro], centro + (tri - centro) * 0.85] + n * STACCO]
-        if any(_albero.ray_cast(p, v, LONTANO)[0] is None for v in versi for p in punti):
+        if any(_albero.ray_cast(p, v, _fuori)[0] is None for v in versi for p in punti):
             return True
     return False
 
@@ -53,9 +53,13 @@ def _viste(quali):
     return [_vista(_facce[i]) for i in quali]
 
 
-def togli(oggetti, due_facce=(), altri=()):
-    """Accorcia ogni maglia alle facce che si vedono; `altri` coprono e basta. Ritorna quante facce aveva e quante ne restano, per nome."""
-    global _albero, _facce
+def togli(oggetti, due_facce=(), altri=(), fuori=LONTANO):
+    """Accorcia ogni maglia alle facce che si vedono; `altri` coprono e basta. Ritorna quante facce aveva e quante ne restano, per nome.
+
+    `fuori`: quanta strada libera deve trovare un raggio (m). In una stanza nessun raggio esce all'aperto: li' va messa poco piu' di una fessura,
+    altrimenti sparisce tutto quello che si vede da dentro."""
+    global _albero, _facce, _fuori
+    _fuori = fuori
     punti, giri, base, _facce, di_chi, conti = [], [], 0, [], [], {}
     for o in [*oggetti, *altri]:
         m = o.data

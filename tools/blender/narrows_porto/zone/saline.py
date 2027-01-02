@@ -1,4 +1,5 @@
-"""Le saline finite, parte 1: la roccia e il sentiero, le quattro vasche, le chiuse, il pozzo di mare col bilanciere, le uova.
+"""Le saline finite: la roccia e il sentiero, le quattro vasche, le chiuse, il pozzo di mare col bilanciere, le uova (parte 1); con
+`casa_sale.py` la casa del sale, l'aia e le fascine (parte 2). Mancano la scala e la rupe.
 
     python3 saline.py CARTELLA_GLB        (bpy e meshoptimizer da PyPI; circa 20 secondi)
 
@@ -34,7 +35,7 @@ import sfoltisci  # noqa: E402
 G, SU, SALE, orti, pv, gr = M.G, M.SU, A.SALE, M.orti, M.pv, M.gr
 pv.LATI.update(sale_grosso=1.0, uovo_saline=1.0, quercia_argento=pv.LATI.get("quercia_argento", 1.0))
 VASCHE = list(A.VASCHE.values())
-TETTO_VICINO, TETTO_LONTANO = 110_000, 8_000  # triangoli di questa parte; tutte le saline: 180 e 12 mila
+TETTO_VICINO, TETTO_LONTANO = 145_000, 16_000  # triangoli di questa parte; tutte le saline: 180 e 12 mila
 CROSTA = np.array([1.10, 1.08, 1.02])
 GRIGIO = (0.74, 0.67, 0.57)  # il legno che ha preso sole e sale
 VISIBILE = -1.9  # sotto la bassa viva (-1,47) la roccia e' una falda sola
@@ -174,7 +175,7 @@ def pietra(c, p0, misure, gira=0.0, tondo=0.045, passo=0.30, chiara=0.95, senza=
     M.su_granito(c, lambda k: pv.blocco(k, "pietra", misure, lambda p: p @ base + G(*p0), tondo, passo, 0.006, grosso, pv.tinta_pietra(k, chiara), senza=senza, dentro=0.2))
 
 
-def filare(c, a, b, largo, y0, y1, pezzo=(0.5, 0.95), salta=()):
+def filare(c, a, b, largo, y0, y1, pezzo=(0.5, 0.95), salta=(), senza=((2, 0),)):
     """Una fila di conci da a a b (x, z), larga `largo` a sinistra di chi va da a a b visto dall'alto (con z in giu')."""
     lungo = math.dist(a, b)
     gira = math.atan2(-(b[1] - a[1]), b[0] - a[0])
@@ -185,7 +186,7 @@ def filare(c, a, b, largo, y0, y1, pezzo=(0.5, 0.95), salta=()):
             w = lungo - s
         if not any(q0 < s + w / 2 < q1 for q0, q1 in salta):
             x, z = a[0] + math.cos(gira) * (s + 0.006), a[1] - math.sin(gira) * (s + 0.006)
-            pietra(c, (x, z, y0), (w - 0.012, largo + c.a_caso(-0.01, 0.045), y1 - y0 + c.a_caso(-0.022, 0.018)), gira)
+            pietra(c, (x, z, y0), (w - 0.012, largo + c.a_caso(-0.01, 0.045), y1 - y0 + c.a_caso(-0.022, 0.018)), gira, senza=senza)
         s += w
 
 
@@ -448,15 +449,19 @@ def acque():
 MOSSI = {**{n: uovo(k) for n, k in UOVA}, "Cavo": cavo}
 NUOVI = {"granito_molo": "granito_saline"}
 
+LARGHI = {"CasaMuri": 0.014, "CasaCamino": 0.014, "Fascine": 0.009, "CasaTetto": 0.008, "Focolare": 0.008}  # quanto si puo' scostare la maglia sfoltita (m): il pietrame e' ruvido
+
 
 def errore(nome, punti):
-    return np.full(len(punti), 0.003 if nome in MOSSI else 0.006, np.float32)
+    return np.full(len(punti), 0.003 if nome in MOSSI else LARGHI.get(nome, 0.006), np.float32)
 
 
 def costruisci():
+    import casa_sale  # qui, perche' usa i pezzi di questo file
+    SOLO_VICINO = ("Rastrello", *casa_sale.DENTRO)
     roccia()
     acque()
-    lavori = {f"Vasca{i}": vasca(i) for i in range(4)} | {"Chiuse": chiuse, "Pozzo": pozzo, "Bilanciere": bilanciere, "Canale": canale, "Mucchi": mucchi, "Rastrello": rastrello} | MOSSI
+    lavori = {f"Vasca{i}": vasca(i) for i in range(4)} | {"Chiuse": chiuse, "Pozzo": pozzo, "Bilanciere": bilanciere, "Canale": canale, "Mucchi": mucchi, "Rastrello": rastrello} | casa_sale.LAVORI | MOSSI
     far, vicini = {}, {}
     for prefisso in ("", "Lontano_"):
         orti.LONTANO = bool(prefisso)
@@ -464,7 +469,7 @@ def costruisci():
             gr.alla_buona()
             pv.blocco = orti.cassa_da_ritoccare
         for i, (nome, fai) in enumerate(lavori.items()):
-            if prefisso and nome in MOSSI or prefisso and nome == "Rastrello":
+            if prefisso and nome in MOSSI or prefisso and nome in SOLO_VICINO:
                 continue
             c = pv.Cantiere(8100 + i)
             fai(c)
@@ -478,16 +483,21 @@ def costruisci():
         if not prefisso:
             fermi = [o for n, o in vicini.items() if n not in MOSSI]
             prima = sum(M.triangoli(o) for o in fermi)
-            facce_nascoste.togli(fermi, ("sale_grosso",))
+            casa = [o for o in fermi if o.name in casa_sale.STANZA]
+            resto = [o for o in fermi if o not in casa]
+            facce_nascoste.togli(resto, ("sale_grosso",), casa)
+            facce_nascoste.togli(casa, ("sale_grosso",), resto, casa_sale.FESSURA)
             print("facce nascoste tolte:", prima, "->", sum(M.triangoli(o) for o in fermi))
     gr.alla_buona(vero=True)
     orti.LONTANO = False
     for o in bpy.data.objects:
         for s in o.material_slots:
             nuovo = NUOVI.get(s.material.name)
+            if nuovo and o.name.removeprefix("Lontano_") in casa_sale.MURI:
+                nuovo = "muro_saline"
             if nuovo:
                 s.material = bpy.data.materials.get(nuovo) or bpy.data.materials.new(nuovo)
-    return {n: d for n, d in far.items() if n not in MOSSI and n != "Rastrello"}
+    return {n: d for n, d in far.items() if n not in MOSSI and n not in SOLO_VICINO}
 
 
 if __name__ == "__main__":

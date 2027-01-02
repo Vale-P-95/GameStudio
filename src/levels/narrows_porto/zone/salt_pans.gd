@@ -1,8 +1,11 @@
-## The salt pans in their finished look, first part (D-132): rock, four pans, sluices, the sea well
+## The salt pans in their finished look (D-132): rock, four pans, sluices, the sea well
 ## with its sweep, and what the water moves. High tide comes into the well over a sill, which keeps
 ## some of it when the sea goes down; from there the brine runs from pan to pan, stronger each time.
 ## In every pan three clay eggs of different weight hang in a small pit: the more salt there is, the
 ## more of them float. When all three do, the salt is ready to be raked.
+##
+## In the salt house the last brine boils in an iron pan. Its fire never goes out while there is
+## brine: smoke leaves by the chimney, steam by the louvres in the top of the roof.
 ##
 ## The model comes from tools/blender/narrows_porto/zone/saline.py, the numbers from ampliamento.py.
 class_name SaltPans
@@ -12,7 +15,7 @@ const DATA := "res://src/levels/narrows_porto/data/saline.json"
 const EGGS: Array[String] = ["UovoBianco", "UovoOcra", "UovoRosso"]
 const CORD := "Cavo"
 const WELL := "AcquaPozzo"
-const STONES: Array[String] = ["roccia_saline", "granito_saline"]
+const STONES: Array[String] = ["roccia_saline", "granito_saline", "muro_saline"]
 ## Half the height of an egg, and where its loop is above its middle (m).
 const EGG := 0.127
 const LOOP := 0.17
@@ -29,10 +32,24 @@ const BOB := 0.008
 ## From farther than this eggs and cords are not drawn (m).
 const EGGS_SEEN := 28.0
 
+## The flames under the iron pan (m), their strength at one metre and how far they reach (m).
+const FLAMES := Vector3(0.50, 0.36, 0.50)
+const FIRE_ENERGY := 2.2
+const FIRE_RANGE := 7.0
+## How far the eye is open, by day and by night, for who looks in from the yard (`RoomFire.eye`).
+const EYE_BY_DAY := 0.55
+const EYE_BY_NIGHT := 1.35
+## The mouth of the chimney and the ridge louvres, as hoods of this radius (m).
+const FLUE := 0.42
+const LOUVRES := 0.62
+## The middle of the boiling brine, and how high its steam climbs under the roof (m, in w).
+const BOIL := Vector4(85.15, 2.1, -5.0, 3.6)
+
 ## The sea that fills the well.
 @export var sea: HarbourSea
 
 var pans: Array[Dictionary] = []
+var fire: RoomFire
 
 var _egg_weights: PackedFloat32Array = []
 var _eggs: Array[Node3D] = []
@@ -51,6 +68,7 @@ func _ready() -> void:
 	_sill = plan["pozzo"]["soglia"]
 	_well = find_child(WELL, true, false)
 	_tell_stones()
+	_light_the_house(plan["casa"])
 	for pan in pans:
 		_hang_eggs(pan)
 	for title: String in EGGS + [CORD]:
@@ -61,6 +79,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if sun != null:
 		super(delta)
+		fire.eye = lerpf(EYE_BY_DAY, EYE_BY_NIGHT, dusk(DayNightCycle.sun_height(sun)))
 	_clock += delta
 	if sea != null:
 		_well.position.y = well_level(sea.level, _sill)
@@ -151,6 +170,58 @@ func _move_egg(i: int, delta: float) -> void:
 	egg.position.y = still + sway * BOB
 	egg.rotation = Vector3(sway * 0.05, i * 1.3, deg_to_rad(LYING) * lying)
 	_cords[i].transform = OldMole.hawser_pose(_stakes[i], egg.transform * (Vector3.UP * LOOP))
+
+
+func _light_the_house(house: Dictionary) -> void:
+	fire = RoomFire.new()
+	fire.name = "Fire"
+	fire.position = _spot(house["fuoco"])
+	fire.size = FLAMES
+	fire.light_energy = FIRE_ENERGY
+	fire.light_range = FIRE_RANGE
+	fire.heart_height = 0.22
+	fire.stopped_by |= 1
+	add_child(fire)
+	add_child(_plume("Smoke", _spot(house["camino"]), FLUE))
+	# Steam is whiter and thinner than the smoke, and is lost sooner.
+	var steam := _plume("Steam", _spot(house["lucerna"]), LOUVRES)
+	steam.smoke_color = Color("#DDE2E6")
+	steam.density = 1.3
+	steam.vanishes = Vector2(0.1, 0.55)
+	add_child(steam)
+	# What says from the door that the pan is boiling.
+	var boil := SmokeColumn.over_fire(BOIL.w)
+	boil.name = "Boil"
+	boil.position = Vector3(BOIL.x, BOIL.y, BOIL.z)
+	boil.density = 0.5
+	boil.smoke_color = Color("#DDE2E6")
+	boil.climb = 0.9
+	boil.wind_carry = 0.05
+	boil.curl = 0.12
+	boil.open_sky = 0.35
+	boil.appears = Vector2(0.02, 0.25)
+	boil.vanishes = Vector2(0.55, 1.0)
+	boil.seen_from = 40.0
+	add_child(boil)
+
+
+static func _spot(at: Array) -> Vector3:
+	return Vector3(at[0], at[1], at[2])
+
+
+func _plume(title: String, at: Vector3, radius: float) -> SmokeColumn:
+	var smoke := SmokeColumn.from_hood(radius)
+	smoke.name = title
+	smoke.position = at
+	smoke.in_front = 0.0
+	smoke.density = 6.0
+	smoke.smoke_color = Color("#C2C5C8")
+	smoke.climb = 1.4
+	smoke.appears = Vector2(0.0, 0.05)
+	smoke.vanishes = Vector2(0.25, 1.0)
+	smoke.curl = 0.35
+	smoke.seen_from = 300.0
+	return smoke
 
 
 ## The salt crust gathers around the pans: the stone is told where they are.
