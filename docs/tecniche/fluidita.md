@@ -427,6 +427,22 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Provato e scartato:** togliere tutte le piante basse: 0,74 ms in meno sulla rupe, ma cambiano 10.284 punti.
 - **Verdetto:** **Buona, guadagno piccolo:** al tramonto sulla rupe A 0,46 ms in meno in QHD e 0,35 in Full HD (media delle viste 0,07 e 0,06), immagine identica.
 
+### Luci delle stanze a metà memoria e tetto per il porto
+- **Che cosa fa:** Le quattro stanze occupano meno memoria con la stessa immagine, e GitHub avvisa quando il porto cresce troppo.
+- **Stato:** in gioco. Nelle quattro stanze; il controllo gira su ogni PR.
+- **Dove sta:** [tech/memoria-texture.md](../tech/memoria-texture.md), `tools/ci/scene_memory.py`, `tools/ci/scene_memory.gd`.
+- **Costo:** fa risparmiare 138 MB (66 di luci, 71 di copie per le ombre), calcolati nel cloud. Fps da misurare sul PC.
+- **Fonte:** inventata.
+- **Immagine:** [prima e dopo](../../production/qa/evidence/narrows-porto/memoria/luci-stanze-prima-dopo-2027-01-01.jpg)
+- **Esito in breve:** 138 MB in meno, stessa immagine
+- **Problema:** le luci cotte delle stanze stavano in memoria a 8 byte per punto, e Godot faceva una seconda copia dei modelli per ombre che le stanze non proiettano.
+- **Come funziona:** le luci sono in RGBE, 4 byte per punto. I modelli delle stanze non fanno ombra e le loro sagome sono già leggere: la copia in più è spenta nell'importazione. Il controllo somma i pesi di ciò che la scena carica e li confronta con l'elenco salvato.
+- **Come si usa:** istruzioni, tetto e che cosa fare quando si supera in [tech/memoria-texture.md](../tech/memoria-texture.md).
+- **Misurato:** cloud, 51 coppie di foto a 1280 × 720 in quattro stanze e tre ore: differenza massima 1 su 255, tranne un solo pixel a 5. Una stanza per volta, senza Wren, texture ridotte in entrambe le versioni.
+- **Provato e scartato:** compressione BC6H delle luci, errore medio del 6-10%.
+- **Limiti:** il conteggio viene dai file, non dalla scheda.
+- **Verdetto:** **Buona per la memoria, da confermare in fps.** Cloud: 138 MB in meno e immagine uguale. Manca la misura sul PC prima e dopo.
+
 ### Modelli letti dal disco solo quando si vedono
 - **Che cosa fa:** Le armi, gli oggetti rapidi e i vestiti tengono nei loro dati solo il nome del modello: le immagini entrano in memoria quando qualcosa li mostra ed escono quando nessuno li usa più.
 - **Stato:** in gioco.

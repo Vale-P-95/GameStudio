@@ -78,6 +78,7 @@ var nodes_walked := 0
 
 var _rd := RenderingServer.get_rendering_device()
 var _formats: Dictionary[int, String] = {}
+var _computed := {}
 var _children: Dictionary[int, Array] = {}
 var _closures: Dictionary[int, Dictionary] = {}
 var _held_seen: Dictionary[int, bool] = {}
@@ -388,7 +389,10 @@ func _children_of(thing: Object) -> Array:
 	elif thing is Script:
 		list.append_array(_script_children(thing as Script))
 	elif not _is_closed(thing):
+		var computed := _computed_by(thing.get_script())
 		for property in thing.get_property_list():
+			if computed.has(property.name):
+				continue
 			if int(property.type) in [TYPE_OBJECT, TYPE_ARRAY, TYPE_DICTIONARY]:
 				var slot: String = property.name
 				list.append_array(_resources_in(thing.get(slot), slot))
@@ -412,6 +416,21 @@ func _shader_children(material: ShaderMaterial) -> Array:
 			value = material.shader.get_default_texture_parameter(slot)
 		list.append_array(_resources_in(value, slot))
 	return list
+
+
+## The variables a script works out when asked. Asking would load what nobody is showing
+## (LazyScene), and the lens would count memory that only the lens takes.
+func _computed_by(script: Script) -> Dictionary:
+	if script == null:
+		return {}
+	if not _computed.has(script):
+		var names := {}
+		for method in script.get_script_method_list():
+			var of: String = method.name
+			if of.begins_with("@") and of.ends_with("_getter"):
+				names[of.trim_prefix("@").trim_suffix("_getter")] = true
+		_computed[script] = names
+	return _computed[script]
 
 
 ## What a script keeps for itself: its constants (preloads) and its static variables.

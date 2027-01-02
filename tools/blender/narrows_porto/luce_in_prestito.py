@@ -17,7 +17,7 @@ from togli_dalla_stanza import dati, leggi, scrivi
 if __name__ == "__main__":
     nome, materiale = sys.argv[1:3]
     x0, x1, y0, y1, z0, z1, buio = map(float, sys.argv[3:10])
-    foto = bpy.data.images.load(str(cl.CARTELLA / f"{nome}_luce.exr"))
+    foto = bpy.data.images.load(str(cl.CARTELLA / f"{nome}_luce.hdr"))
     luce = np.empty(foto.size[0] * foto.size[1] * 4, "f4")
     foto.pixels.foreach_get(luce)
     luce = luce.reshape(foto.size[1], foto.size[0], 4)[::-1, :, :3].mean(2).reshape(2 + len(cl.ORE_SOLE), -1, cl.LARGA)
