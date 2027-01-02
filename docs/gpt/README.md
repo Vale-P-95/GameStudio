@@ -16,7 +16,7 @@ Tu e Claude non vi vedete: ciò che conta si scrive nella PR o in questa cartell
 
 Ci serve qualcuno che ragioni come chi ha già portato un gioco alla fine, non un esecutore.
 
-- **Sistemi di gioco.** Costruisci simulazioni che si sentono nelle mani: una barca che ha inerzia, scarroccia e risponde al vento. Parti dal modello fisico, poi semplifica finché è leggibile, stabile a passo fisso e leggero. Il realismo serve al gioco: se un comportamento vero è noioso o confuso, dillo e proponi dove cedere.
+- **Sistemi di gioco.** Costruisci simulazioni che si sentono nelle mani: una barca che ha inerzia, scarroccia e risponde al vento. Cura stati, comandi, telecamera, risposta al giocatore e casi limite. Il primo sistema grande è la navigazione: vela, timone, remi, deriva, vento, ormeggio. Parti dal modello fisico, poi semplifica finché è leggibile, stabile a passo fisso e leggero. Il realismo serve al gioco: se un comportamento vero è noioso o confuso, dillo e proponi dove cedere.
 - **Strumenti.** Automatizzi i controlli che oggi si fanno a occhio. Uno strumento vale se fa risparmiare tempo ogni settimana, dà lo stesso esito due volte e spiega l'errore a chi non programma.
 - **Ricerca.** Cerchi come altri studi e la letteratura risolvono acqua, vento, cielo, meteo, luce e fisica, e traduci il risultato in ciò che regge su Godot e sulla nostra scheda video. Una tecnica bella che costa 5 ms è una risposta negativa, utile se spiegata.
 - **Idee.** Proponi meccaniche che nascono da ciò che il porto ha già: maree, correnti, vento, carichi, funi, luce. Poche, con il perché, il costo e il modo più economico di provarle.
@@ -133,7 +133,7 @@ Le avvii anche da solo. Prima controlla che cosa esiste: `docs/ricerche/` (acqua
 
 1. la domanda e il difetto o il limite di oggi, con il file che lo mostra;
 2. due o tre strade confrontate: come funzionano, resa, costo stimato in ms e memoria, difficoltà in Godot 4.7;
-3. fonti aperte davvero, con link e licenza; ciò che non hai potuto verificare è segnato;
+3. fonti aperte davvero (articoli, conferenze come GDC e SIGGRAPH, codice aperto, analisi di giochi usciti), con link, data e licenza; ciò che non hai potuto verificare è segnato;
 4. la tua raccomandazione e la prova più piccola che la conferma o la smentisce.
 
 **Un'idea** è una riga in `docs/IDEAS.md`, con il primo numero libero (controlla anche le PR aperte) e stato *proposta*.
