@@ -17,6 +17,10 @@ uniform float oscilla = 0.014;
 uniform float lucida = 0.32;
 // quanto il ritaglio si allarga da lontano: poco per aghi e spine, che altrimenti diventano una paletta piena
 uniform float infittisce = 0.10;
+#ifdef OROLOGIO
+// l'orologio dell'acqua, che HarbourSea porta avanti
+global uniform float water_time;
+#endif
 #ifdef AGHI
 // Fra gli opachi la luce diffusa del cielo sugli aghi passa anche per l'occlusione calcolata sullo schermo, che conta ogni
 // fessura della chioma e la scurisce di quasi meta'. Queste due la riportano al tono che aveva fra i trasparenti, misurato
@@ -34,6 +38,10 @@ void vertex() {
 #ifdef FERME
 	// Pendono come col vento fermo a un istante: senza TIME il motore le disegna una volta sola, e da qui lo scarto e' un punto.
 	const float ora = 0.0;
+#elif defined(OROLOGIO)
+	// Con TIME il motore calcola due volte ogni vertice, per dire a FSR 2 di quanto si e' mosso: qui e' meno di un quinto di
+	// punto a fotogramma, e non si vede.
+	float ora = water_time;
 #else
 	float ora = TIME;
 #endif

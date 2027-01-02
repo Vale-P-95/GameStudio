@@ -33,6 +33,9 @@ const VIEWS: Dictionary[String, Array] = {
 		55.0
 	],
 	"molo_testa": [Vector3(5, 2.6, 47), Vector3(0.35, 0, -1)],
+	"molo_entrata":
+	[Vector3(2.3, 2.6, 37), Vector3(0, 0, -1), Vector3(-34, 20, 16), Vector3(8, 0, 40), 50.0],
+	"molo_gancio": [Vector3(2.3, 2.6, 42.5), Vector3(0, 0, -1)],
 	"molo_blocco": [Vector3(44.4, 2.6, 26.8), Vector3(-0.5, 0, 0.87)],
 	"saline_alto":
 	[Vector3(99, 1.25, -2), Vector3(0, 0, -1), Vector3(128, 27, 20), Vector3(98, 3, -22), 50.0],

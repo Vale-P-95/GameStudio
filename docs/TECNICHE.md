@@ -80,6 +80,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 
 | Tecnica | Origine | Stato | Perché, in breve | Dettagli |
 |---|---|---|---|---|
+| Texture intere solo da vicino | inventata | in prova | circa 295 MB in meno lontano dalle stanze, stima | [scheda](#texture-intere-solo-da-vicino) |
 | Compressione BC7 delle texture | trovata | in uso | evita il crash di memoria, sulle copie dove è stata lanciata | [scheda](#compressione-bc7-delle-texture-dei-modelli) |
 | Ombra del sole con metà letture | adattata | in uso | 0,6-1,4 ms in meno sul PC | [scheda](#ombra-del-sole-con-metà-letture) |
 | Dissolvenza in lontananza | adattata | in uso | niente più comparse a blocchi | [scheda](#dissolvenza-in-lontananza) |
@@ -320,17 +321,17 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Argomento | Schede | In gioco | Nel porto di prova |
 |---|---|---|---|
 | [Pioggia e bagnato](#pioggia-e-bagnato) | 6 | 3 | 1 |
-| [Acqua e riva](#acqua-e-riva) | 19 | 8 | 8 |
+| [Acqua e riva](#acqua-e-riva) | 20 | 8 | 8 |
 | [Vento e vita nell'aria](#vento-e-vita-nellaria) | 4 | 4 |  |
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 13 | 8 | 4 |
-| [Luce e ombre](#luce-e-ombre) | 40 | 8 | 20 |
+| [Luce e ombre](#luce-e-ombre) | 41 | 8 | 21 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 7 | 4 | 1 |
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 36 | 11 | 10 |
 | [Piante](#piante) | 23 | 9 | 6 |
-| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 37 | 1 |  |
+| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 40 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
-| [Fluidità e memoria](#fluidità-e-memoria) | 39 | 17 | 11 |
+| [Fluidità e memoria](#fluidità-e-memoria) | 43 | 18 | 13 |
 | [Telecamera](#telecamera) | 6 | 2 | 3 |
 | [Edifici e oggetti](#edifici-e-oggetti) | 32 | 5 | 26 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
@@ -359,6 +360,7 @@ Schede complete: [tecniche/acqua.md](tecniche/acqua.md)
 | <a id="onde-del-lago-legate-al-vento"></a>[Onde del lago legate al vento](tecniche/acqua.md#onde-del-lago-legate-al-vento) | in gioco | Muove laghi e mari con tre onde che seguono il vento, e fa salire e scendere le barche ormeggiate. |
 | <a id="cerchi-nellacqua-sotto-i-passi"></a>[Cerchi nell'acqua sotto i passi](tecniche/acqua.md#cerchi-nellacqua-sotto-i-passi) | in gioco | Wren e le creature lasciano cerchi che si allargano dove camminano nell'acqua. |
 | <a id="cascate-arcobaleno-e-gorgo"></a>[Cascate, arcobaleno e gorgo](tecniche/acqua.md#cascate-arcobaleno-e-gorgo) | in gioco | Fa scendere le cascate in fili che accelerano, con schiuma e arcobaleno, e gira il gorgo dello stretto. |
+| <a id="marea-da-due-onde-vere"></a>[Marea da due onde vere](tecniche/acqua.md#marea-da-due-onde-vere) | in prova | Fa salire e scendere il mare del porto con le ore, con maree vive e morte. |
 | <a id="distesa-scoperta-dalla-bassa-marea"></a>[Distesa scoperta dalla bassa marea](tecniche/acqua.md#distesa-scoperta-dalla-bassa-marea) | in gioco | Mostra sabbia bagnata, pozze e rivoli dove il mare si è ritirato. |
 | <a id="riva-ferma-e-acqua-limpida"></a>[Riva ferma e acqua limpida](tecniche/acqua.md#riva-ferma-e-acqua-limpida) | in gioco | Tiene ferma la linea della riva, rende l'acqua bassa trasparente e scioglie il bordo sulla terra. |
 | <a id="acqua-senza-copia-dello-schermo"></a>[Acqua senza copia dello schermo](tecniche/acqua.md#acqua-senza-copia-dello-schermo) | in gioco | Fiumi e sorgenti senza specchio usano un'acqua più leggera, che non copia lo schermo. |
@@ -440,6 +442,7 @@ Schede complete: [tecniche/luce.md](tecniche/luce.md)
 | <a id="trapianto-della-luce-cotta"></a>[Trapianto della luce cotta](tecniche/luce.md#trapianto-della-luce-cotta) | nel porto di prova | Dopo un ritocco piccolo riusa la luce già calcolata. |
 | <a id="ombre-di-contatto"></a>[Ombre di contatto](tecniche/luce.md#ombre-di-contatto) | spenta | Aggiunge l'ombra sottile dove un oggetto tocca terra. |
 | <a id="luce-del-cielo-che-sa-che-cosa-la-copre"></a>[Luce del cielo che sa che cosa la copre](tecniche/luce.md#luce-del-cielo-che-sa-che-cosa-la-copre) | spenta | Scurisce la luce del cielo sotto chiome, tetti e pareti. |
+| <a id="occlusione-letta-dalla-profondità"></a>[Occlusione letta dalla profondità](tecniche/luce.md#occlusione-letta-dalla-profondità) | nel porto di prova | Tiene il buio sotto gronde, ai piedi dei muri e fra le piante, senza far disegnare due volte i materiali. |
 | <a id="ombre-dorizzonte"></a>[Ombre d'orizzonte](tecniche/luce.md#ombre-dorizzonte) | spenta | Dà alle cose lontane l'ombra di colline e case senza ridisegnarle tutte. |
 | <a id="luce-che-attraversa-i-materiali"></a>[Luce che attraversa i materiali](tecniche/luce.md#luce-che-attraversa-i-materiali) | spenta | Fa passare la luce attraverso foglie, erba e altri materiali sottili. |
 | <a id="luce-di-cycles-nei-vertici-per-i-modelli-grigi"></a>[Luce di Cycles nei vertici per i modelli grigi](tecniche/luce.md#luce-di-cycles-nei-vertici-per-i-modelli-grigi) | strumento in uso | Calcola la luce una volta negli angoli delle superfici, per girare video di prova del porto grigio. |
@@ -581,6 +584,9 @@ Schede complete: [tecniche/wren.md](tecniche/wren.md)
 | <a id="pieghe-del-corpo-da-carne-simulata"></a>[Pieghe del corpo da carne simulata](tecniche/wren.md#pieghe-del-corpo-da-carne-simulata) | in prova | Fa piegare gomiti, polsi, spalle, ginocchia e anche senza che si schiaccino o si assottiglino. |
 | <a id="testa-e-mani-cucite-al-corpo"></a>[Testa e mani cucite al corpo](tecniche/wren.md#testa-e-mani-cucite-al-corpo) | in prova | Unisce la testa e le mani già approvate al corpo nuovo in una sola pelle, senza riga al collo e ai polsi. |
 | <a id="stivali-cintura-e-bracciale"></a>[Stivali, cintura e bracciale](tecniche/wren.md#stivali-cintura-e-bracciale) | in prova | Mette addosso al corpo nuovo stivali con risvolto, cintura con fibbia, borsa e pendenti, e bracciale allacciato, costruiti come oggetti veri. |
+| <a id="mosse-portate-su-uno-scheletro-di-misure-diverse"></a>[Mosse portate su uno scheletro di misure diverse](tecniche/wren.md#mosse-portate-su-uno-scheletro-di-misure-diverse) | in prova | fa fare al Wren vestito tutte le mosse già approvate, senza rianimarle. |
+| <a id="materiali-di-un-capo-portati-su-un-capo-nuovo"></a>[Materiali di un capo portati su un capo nuovo](tecniche/wren.md#materiali-di-un-capo-portati-su-un-capo-nuovo) | in prova | dà a giacca, calzoni e stivali nuovi il cuoio e la lana del Wren di prima, con pieghe, cuciture e usura al loro posto. |
+| <a id="camicia-e-farsetto-in-vista-suola-e-fibbia"></a>[Camicia e farsetto in vista, suola e fibbia](tecniche/wren.md#camicia-e-farsetto-in-vista-suola-e-fibbia) | in prova | toglie la giacca e mostra camicia e farsetto interi senza buchi al giro manica; dà a stivali e cintura una suola cucita e una fibbia forgiata. |
 | <a id="farsetto-accorciato-senza-risimularlo"></a>[Farsetto accorciato senza risimularlo](tecniche/wren.md#farsetto-accorciato-senza-risimularlo) | in prova | alza l'orlo di un capo già approvato senza cambiarne forma, pieghe e trapunta. |
 | <a id="giacca-di-cuoio-sopra-il-farsetto"></a>[Giacca di cuoio sopra il farsetto](tecniche/wren.md#giacca-di-cuoio-sopra-il-farsetto) | in prova | veste il corpo nuovo con la giacca di cuoio aperta, maniche arrotolate e fodera di lino, che segue il busto anche a braccia aperte. |
 | <a id="camicia-e-calzoni-da-stoffa-simulata"></a>[Camicia e calzoni da stoffa simulata](tecniche/wren.md#camicia-e-calzoni-da-stoffa-simulata) | in prova | Veste il corpo nuovo con camicia, calzoni e farsetto separati che cadono con pieghe proprie e seguono ogni posa senza far uscire la pelle. |
@@ -677,11 +683,15 @@ Schede complete: [tecniche/fluidita.md](tecniche/fluidita.md)
 | <a id="stanze-lontane-fuori-dallombra-del-sole"></a>[Stanze lontane fuori dall'ombra del sole](tecniche/fluidita.md#stanze-lontane-fuori-dallombra-del-sole) | nel porto di prova | Oltre 25 m la sagoma di una stanza non entra più nell'ombra del sole e i suoi arredi passano prima ai livelli leggeri. |
 | <a id="livelli-di-dettaglio-per-rocce-con-le-uv-spezzate"></a>[Livelli di dettaglio per rocce con le UV spezzate](tecniche/fluidita.md#livelli-di-dettaglio-per-rocce-con-le-uv-spezzate) | scartata | Dà alle rupi e alla secca i livelli lontani che Godot non riusciva a fare. |
 | <a id="vento-spento-sulle-foglie-lontane"></a>[Vento spento sulle foglie lontane](tecniche/fluidita.md#vento-spento-sulle-foglie-lontane) | nel porto di prova | Il livello più lontano di piante basse e pini sta fermo: da lì il vento sposta circa un punto. |
+| <a id="vento-delle-piante-con-lorologio-del-mare"></a>[Vento delle piante con l'orologio del mare](tecniche/fluidita.md#vento-delle-piante-con-lorologio-del-mare) | nel porto di prova | Le piante basse si muovono come prima, ma il tempo del vento lo dà il gioco e non il motore. |
+| <a id="fili-derba-con-meno-tratti"></a>[Fili d'erba con meno tratti](tecniche/fluidita.md#fili-derba-con-meno-tratti) | nel porto di prova | I ciuffi di festuca hanno fili fatti di meno pezzi. |
 | <a id="regolarità-misurata-camminando"></a>[Regolarità misurata camminando](tecniche/fluidita.md#regolarità-misurata-camminando) | strumento in uso | Misura la durata di ogni fotogramma lungo i percorsi del porto, per trovare gli scatti che le medie nascondono. |
 | <a id="fsr-2-al-67-e-scheda-prestazioni"></a>[FSR 2 al 67% e scheda Prestazioni](tecniche/fluidita.md#fsr-2-al-67-e-scheda-prestazioni) | in gioco | Disegna il 3D più piccolo e lo ricostruisce alla grandezza dello schermo; chi gioca sceglie quanto dal menu Prestazioni. |
 | <a id="limite-a-30-fotogrammi-al-secondo"></a>[Limite a 30 fotogrammi al secondo](tecniche/fluidita.md#limite-a-30-fotogrammi-al-secondo) | in gioco | Tiene il gioco a 30 fotogrammi regolari, per chi preferisce un ritmo costante. |
 | <a id="piante-piccole-fuori-dallombra-del-cielo-aperto"></a>[Piante piccole fuori dall'ombra del cielo aperto](tecniche/fluidita.md#piante-piccole-fuori-dallombra-del-cielo-aperto) | nel porto di prova | Le piante sotto i 70 cm non entrano nell'ombra della luce del cielo, dove non lasciavano traccia. |
 | <a id="luci-delle-stanze-a-metà-memoria-e-tetto-per-il-porto"></a>[Luci delle stanze a metà memoria e tetto per il porto](tecniche/fluidita.md#luci-delle-stanze-a-metà-memoria-e-tetto-per-il-porto) | in gioco | Le quattro stanze occupano meno memoria con la stessa immagine, e GitHub avvisa quando il porto cresce troppo. |
+| <a id="texture-intere-solo-da-vicino"></a>[Texture intere solo da vicino](tecniche/fluidita.md#texture-intere-solo-da-vicino) | in prova | Un luogo tiene sempre in memoria una copia piccola delle sue texture (512 pixel); quelle intere si leggono dal disco quando la telecamera si avvicina ed escono quando se ne va. Non manca mai niente: se il disco è in ritardo, per un momento un muro è meno nitido. |
+| <a id="stanza-finta-dietro-le-finestre"></a>[Stanza finta dietro le finestre](tecniche/fluidita.md#stanza-finta-dietro-le-finestre) | in gioco | Da lontano una stanza non è in memoria: al suo posto si vedono le sue fotografie, stese sulla sagoma che già serve per le ombre. Hanno la profondità giusta mentre si cammina e la luce dell'ora e del fuoco. La stanza vera entra a 20 m ed esce a 26. |
 | <a id="modelli-letti-dal-disco-solo-quando-si-vedono"></a>[Modelli letti dal disco solo quando si vedono](tecniche/fluidita.md#modelli-letti-dal-disco-solo-quando-si-vedono) | in gioco | Le armi, gli oggetti rapidi e i vestiti tengono nei loro dati solo il nome del modello: le immagini entrano in memoria quando qualcosa li mostra ed escono quando nessuno li usa più. |
 
 ### Telecamera
@@ -860,10 +870,14 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 | [Stanze lontane fuori dall'ombra del sole](tecniche/fluidita.md#stanze-lontane-fuori-dallombra-del-sole) | nel porto di prova | Buona |
 | [Livelli di dettaglio per rocce con le UV spezzate](tecniche/fluidita.md#livelli-di-dettaglio-per-rocce-con-le-uv-spezzate) | scartata | Non buona |
 | [Vento spento sulle foglie lontane](tecniche/fluidita.md#vento-spento-sulle-foglie-lontane) | nel porto di prova | Buona, ma piccola |
+| [Vento delle piante con l'orologio del mare](tecniche/fluidita.md#vento-delle-piante-con-lorologio-del-mare) | nel porto di prova | Buona |
+| [Fili d'erba con meno tratti](tecniche/fluidita.md#fili-derba-con-meno-tratti) | nel porto di prova | Buona |
 | [FSR 2 al 67% e scheda Prestazioni](tecniche/fluidita.md#fsr-2-al-67-e-scheda-prestazioni) | in gioco | Buona, adottata |
 | [Limite a 30 fotogrammi al secondo](tecniche/fluidita.md#limite-a-30-fotogrammi-al-secondo) | in gioco | Buona per chi vuole un ritmo costante |
 | [Piante piccole fuori dall'ombra del cielo aperto](tecniche/fluidita.md#piante-piccole-fuori-dallombra-del-cielo-aperto) | nel porto di prova | Buona, guadagno piccolo |
 | [Luci delle stanze a metà memoria e tetto per il porto](tecniche/fluidita.md#luci-delle-stanze-a-metà-memoria-e-tetto-per-il-porto) | in gioco | Buona per la memoria, da confermare in fps |
+| [Texture intere solo da vicino](tecniche/fluidita.md#texture-intere-solo-da-vicino) | in prova | Da rivedere |
+| [Stanza finta dietro le finestre](tecniche/fluidita.md#stanza-finta-dietro-le-finestre) | in gioco | Da tenere |
 | [Modelli letti dal disco solo quando si vedono](tecniche/fluidita.md#modelli-letti-dal-disco-solo-quando-si-vedono) | in gioco | Buona |
 | [Ardesie e ceste semplificate da lontano](tecniche/edifici.md#ardesie-e-ceste-semplificate-da-lontano) | nel porto di prova | Buona contro il tremolio; effetto sulla fluidità non misurato |
 | [Un solo lettore audio per tutte le tende](tecniche/suono.md#un-solo-lettore-audio-per-tutte-le-tende) | in gioco | Non ancora giudicabile |
@@ -914,6 +928,7 @@ Non rifarle senza un motivo nuovo: il perché è nella scheda.
 - **Cottura da alto a basso e normali pesate con forza delle facce:** [modellazione](ricerche/modellazione-blender/README.md).
 - **Vento spento da lontano, pini netti con FSR 2, lanterne ferme, memoria con priorità, texture a campione:** [altre tecniche degli studi, 2/1/2027](ricerche/alleggerimento/tecniche-nuove-2027-01-02.md).
 - **Ombre del porto con metà letture e stesso bordo, vento delle foglie calcolato nel mondo, ombra del cielo aperto tenuta ferma, immagini di servizio in DXT1, foglie lette meno fini:** [secondo giro, 2/1/2027](ricerche/alleggerimento/tecniche-nuove-giro-2-2027-01-02.md).
+- **Dettaglio dei modelli scelto sui punti disegnati con FSR 2, materiali condivisi, sagome che nascondono e folla a tre livelli per la cittadina, programmi grafici preparati prima delle zone:** [terzo giro, 2/1/2027](ricerche/alleggerimento/tecniche-nuove-giro-3-2027-01-02.md). Ordine delle prove di tutti i giri: [scaletta](ricerche/alleggerimento/scaletta-prove.md).
 - **Confronto alla cieca delle scale di disegno in QHD:** [alleggerimento](ricerche/alleggerimento/README.md).
 Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 
