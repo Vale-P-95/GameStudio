@@ -457,6 +457,19 @@ func test_soil_lies_where_two_grounds_meet() -> void:
 			)
 
 
+## The soil over the seams writes its depth first: if it threw a shadow, every strip would be drawn
+## again for the sun.
+func test_the_soil_over_the_seams_throws_no_shadow() -> void:
+	var strips := _level.get_node(^"Raccordi").find_children(
+		"lembo_passaggio_*", "MeshInstance3D", true, false
+	)
+	assert_int(strips.size()).is_greater(0)
+	for strip: MeshInstance3D in strips:
+		assert_int(strip.cast_shadow).override_failure_message(strip.name).is_equal(
+			GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		)
+
+
 ## The earth of the roads hides the rock it lies on.
 func test_no_rock_comes_through_the_roads_of_the_quarry() -> void:
 	var earth := _faces_of(_level.get_node(^"CavaTerra"), "prato_*")
