@@ -22,6 +22,8 @@ const DRAW_DATA := preload("res://assets/art/3d/characters/wren/definitivo/wren_
 const PICK_DATA := preload("res://assets/art/3d/characters/wren/definitivo/wren_presa.json")
 ## Keeping low: the step, the wait, going down and getting up (`furtivo.py`, `furtivo_fermo.py`).
 const LOW_DATA := preload("res://assets/art/3d/characters/wren/definitivo/wren_furtivo.json")
+## Which shape of cloth and flesh goes with which bend (`16_gioco.py`).
+const CORRECTIVES := preload("res://assets/art/3d/characters/wren/definitivo/wren_correttive.json")
 const LOW_STEP := &"Furtivo"
 const LOW_STILL := &"Furtivo_Fermo"
 const LOW_DOWN := &"Furtivo_Scende"
@@ -604,6 +606,9 @@ func _add_modifiers() -> void:
 	_hands.player = player
 	_hands.fit(clip_data(CRANK)["prese"])
 	skeleton.add_child(_hands)
+	# Last: they round the joints of whatever pose the others have left.
+	LimbHelpers.attach(skeleton)
+	LimbCorrectives.attach(skeleton, CORRECTIVES.data)
 	var clips := model.get_node("Clips") as AnimationPlayer
 	_hands.right_fist = _fist(clips.get_animation(&"real/Colpo_Leggero"), 0.0, ".R")
 	_hands.left_fist = _fist(clips.get_animation(&"sword/Rinfodera"), 0.8, ".L")

@@ -435,7 +435,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Stivali, cintura e bracciale
 - **Che cosa fa:** Mette addosso al corpo nuovo stivali con risvolto, cintura con fibbia, borsa e pendenti, e bracciale allacciato, costruiti come oggetti veri.
-- **Stato:** in prova. Approvati da Valerio (D-129); non sono nel gioco.
+- **Stato:** in prova. Approvati da Valerio (D-129); montati nel gioco in attesa del suo sì.
 - **Dove sta:** [script](../../tools/blender/wren/accessori/README.md).
 - **Costo:** 27.978 triangoli (stivali 15.006, bracciale 3.764, cintura e borsa 6.776, ferri 2.432), due fogli di texture da 2048. Tolti i piedi e i calzoni dentro lo stivale, il personaggio ne perde circa 23 mila. Millisecondi sul PC non misurati.
 - **Fonte:** nostra.
@@ -445,6 +445,18 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Colore:** mediana in Godot contro tavola indossata, differenza ΔE00: risvolto 0,5, gambale 2,0, borsa 2,4, bracciale 1,8, cintura 2,6.
 - **Limiti:** il contatto fra pelle, panno e cuoio è stata controllato solo a occhio nelle pose di prova, non misurato. La borsa contro farsetto e calzoni, calcolata con il farsetto corto: 4 mm al massimo da accosciato, 12 mm in un punto con la coscia a 90° (prima circa 25). La suola porta il terreno 10 mm sotto il piede nudo. Nessuna versione per la distanza.
 - **Provato e scartato:** pendenti rigidi su un cardine (E-270101-pendenti-cintura-wren-rigidi-coscia); stringere i calzoni solo sotto il ginocchio: restava uno scalino (E-270101-scalino-calzoni-wren-ginocchio).
+
+### Mosse portate su uno scheletro di misure diverse
+- **Che cosa fa:** fa fare al Wren vestito tutte le mosse già approvate, senza rianimarle.
+- **Stato:** in prova. Montato nel gioco in attesa del sì di Valerio.
+- **Dove sta:** `mosse.py`, `corpo.py` e `orecchio.py` in [gioco](../../tools/blender/wren/gioco/README.md); foto con `tools/godot/wren_pose.gd`.
+- **Costo:** nessuno durante il gioco. Modello: 275.619 triangoli da vicino contro 302 mila di prima, 30.152 da lontano. Texture in BC7 da 297 a 263 MiB (calcolate dalle misure dei fogli), buffer da 111 a 117 MiB (letti in Godot). Millisecondi sul PC non misurati.
+- **Fonte:** nostra.
+- **Immagine:** [mosse prima e dopo](../../production/qa/evidence/wren-vestiti/15-nel-gioco-mosse.jpg), [riferimento, prima e dopo](../../production/qa/evidence/wren-vestiti/15-nel-gioco.jpg)
+- **Problema:** il corpo nuovo ha spalle, braccia e bacino di misure diverse: con le mosse di prima mani e piedi finirebbero fuori posto.
+- **Come funziona:** tronco e testa girano quanto giravano; caviglie e dita arrivano nello stesso punto e con la stessa direzione di prima; gomiti e ginocchia si ricalcolano con la lunghezza vera delle ossa, piegando dalla stessa parte. Elsa e manovella si spostano con le dita. Torsione e forme correttive le calcola il gioco (`LimbHelpers`, `LimbCorrectives`), per ultime. I fogli di texture tengono solo i rettangoli ancora visibili, alla stessa risoluzione: il corpo passa da 4096 a 1536.
+- **Misurato:** 28 mosse; l'unico arto che non arriva è nella risalita sul bordo, di 1 mm.
+- **Limiti:** ogni mossa nuova fatta sullo scheletro di prima va passata da `mosse.py`. Impugnatura della spada uguale a prima: le dita chiudono, ma la mano resta addosso alla guardia.
 
 ### Farsetto accorciato senza risimularlo
 - **Che cosa fa:** alza l'orlo di un capo già approvato senza cambiarne forma, pieghe e trapunta.
