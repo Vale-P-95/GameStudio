@@ -272,6 +272,20 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Trappole:** una sola posa giusta non basta, perché il polso sbaglia negli altri fotogrammi: si misura tutta la mossa. La sinistra specchiata senza girarla attorno al manico porta il polso a 62 gradi. Le pose lette fuori dal segnale `skeleton_updated` non hanno i modificatori. La spada nel fodero va letta allo stesso istante della mano.
 - **Limiti:** in estrazione il polso arriva a 94 gradi (era 84) e nel rinfodero a 76 (era 86): dipende dalla strada della spada. Nel colpo leggero la sinistra libera passa fino a 15 cm più in là di prima: così non attraversa più spada e mano destra (prima fino a 14 mm dentro).
 
+### Due pose da fermo con la spada
+- **Che cosa fa:** con la spada in mano Wren sta calmo, con la sinistra sul fodero, oppure in allerta, con le ginocchia piegate; passa da una posa all'altra con un passo.
+- **Stato:** in prova. Pose approvate come tavole (D-156); aspetta il parere di Valerio sul video.
+- **Dove sta:** clip da [`attesa.py`](../../tools/blender/wren/gioco/attesa.py); scelta in `src/gameplay/player/sword_stance.gd` (il comando per i nemici è `player.real_wren.stance.alert = true`), piedi in `src/gameplay/player/stance_steps.gd`; foto, film e misure con `tools/godot/wren_stance.gd`.
+- **Costo:** 1,9 MB di clip; nessuna texture, nessun osso nuovo. Il calcolo dei due passi lavora solo per circa un secondo quando si ferma. Millisecondi sul PC non misurati.
+- **Fonte:** nostra; il riferimento sono le due tavole approvate.
+- **Immagine:** [tavola, prima e dopo](../../production/qa/evidence/wren-posa-spada/1-nel-gioco.jpg)
+- **Problema:** da fermo la spada era un'aggiunta alla posa di sempre: braccia lungo i fianchi e nessuna differenza fra quiete e pericolo.
+- **Come funziona:** si decide dove stanno bacino, busto, testa, piedi e spada, poi gomiti e ginocchia si ricavano cercando il polso più comodo. Respiro (15 al minuto da calmo, 25 in allerta), peso e sguardo sono onde che tornano al punto di partenza. Il piede sinistro è nello stesso punto in tutte le pose, quindi fra una e l'altra basta un passo del destro. Dopo un colpo, una camminata o una corsa i piedi sono altrove: `StanceSteps` li tiene dove sono e li porta al posto uno alla volta.
+- **Quando:** allerta se `stance.alert` è acceso, se una creatura ha Wren come bersaglio, o per 4 s dopo un colpo (`sword_guard_time`); poi calmo. I 3 s del rinfodero (`sword_sheathe_time`) partono quando è arrivato nella posa calma: dall'ultimo colpo al rinfodero passano circa 8 s invece di 3. Estratta con il suo tasto, la spada resta fuori.
+- **Misurato (2/1/2027, cloud, nel gioco, ogni fotogramma):** piedi che scivolano entrando in posa: al massimo 11 mm, contro 262 della posa di prima. Polso destro 27 gradi da calmo e 15 in allerta, 35 nel passaggio; sinistro 21 e 35. Punta ad almeno 25 cm da terra.
+- **Trappole:** coscia e stinco girati di mezzo giro sembrano quasi giusti nelle foto da ferme, ma nei passaggi i piedi volano: confrontare le ossa con una clip buona. Un passaggio che finisce dove comincia il ciclo non vuole un'altra fusione, che farebbe scattare la mano mentre estrae. In allerta la coscia alzata entra nel fodero: lì pende 17 gradi più in fuori.
+- **Limiti:** estrazione e rinfodero sono quelli di prima, si rifanno a parte. Camminata e corsa con la spada non cambiano. Da accovacciato le due pose non ci sono.
+
 ### Estrazione e rinfodero della spada
 - **Che cosa fa:** Wren tira fuori la spada dal fodero e ce la rimette, anche mentre cammina o corre.
 - **Stato:** in prova. Montata il 30/12; aspetta il parere di Valerio con il gioco in mano.
