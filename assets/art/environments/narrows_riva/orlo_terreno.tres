@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/art/environments/narrows_riva/orlo_terreno.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/macchie.webp" id="2_macchie"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/prato_colore.webp" id="7_sabbia_colore"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/prato_normali.webp" id="8_sabbia_normali"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/sentiero_colore.webp" id="9_ghiaia_colore"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/sentiero_normali.webp" id="10_ghiaia_normali"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/sentiero_colore = ExtResource("9_ghiaia_colore")
+shader_parameter/sentiero_normali = ExtResource("10_ghiaia_normali")
+shader_parameter/macchie = ExtResource("2_macchie")
+shader_parameter/prato_colore = ExtResource("7_sabbia_colore")
+shader_parameter/prato_normali = ExtResource("8_sabbia_normali")

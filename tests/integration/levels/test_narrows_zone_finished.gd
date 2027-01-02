@@ -68,6 +68,25 @@ const GAPS: Dictionary[String, Array] = {
 	"corner at the head of the quarry": [Vector3(62.5, 26.0, -64.0), Vector3(59.3, 25.0, -68.9)],
 	"top of the slide, by the sled": [Vector3(53.33, 16.9, -25.47), Vector3(53.56, 14.0, -29.3)],
 	"under the cliff behind the inn": [Vector3(-11.0, 24.1, -52.0), Vector3(2.2, 20.9, -68.4)],
+	"under the garden wall over the stairs":
+	[Vector3(28.6, 18.0, -28.0), Vector3(30.3, 18.9, -27.0)],
+	"under the wall of the pinewood": [Vector3(67.6, 23.4, -50.0), Vector3(67.6, 23.5, -52.6)],
+	"head of the wall over the quarry ramp":
+	[Vector3(66.6, 23.6, -49.5), Vector3(66.6, 23.0, -52.5)],
+	"ditch between the quarry road and the cliff":
+	[Vector3(54.0, 24.7, -54.2), Vector3(54.0, 22.9, -56.4)],
+	"ditch between the pinewood and the cliff":
+	[Vector3(62.0, 24.7, -62.0), Vector3(59.6, 23.0, -62.0)],
+	"under the grass over the landing of the stairs":
+	[Vector3(28.3, 18.9, -38.8), Vector3(30.2, 18.7, -39.8)],
+}
+
+## Where two grounds meet and were cut straight, on the plan (x, z), and the height of the ground:
+## the soil that passes from one to the other lies there.
+const SOFT_EDGES: Dictionary[String, Vector3] = {
+	"grass and gravel, start of the quarry road": Vector3(48.5, 23.0, -54.0),
+	"meadow and cliff, behind the inn": Vector3(6.0, 23.0, -64.5),
+	"gravel and ledge, ramp of the quarry": Vector3(72.0, 20.9, -52.0),
 }
 
 ## Ways over the reef of the wreck, on the plan (x, z): the landing, the field between the halves,
@@ -411,6 +430,20 @@ func test_no_gap_in_the_ground_shows_the_sea() -> void:
 			var facing: Vector3 = hit["normal"]
 			assert_float(facing.dot(way)).override_failure_message("di spalle: " + title).is_less(
 				0.0
+			)
+
+
+## No ground ends in a straight cut: soil lies over the seam, a hand above it at most.
+func test_soil_lies_where_two_grounds_meet() -> void:
+	var drawn := _faces_of(_level.get_node(^"Raccordi"))
+	for title in SOFT_EDGES:
+		var seam := SOFT_EDGES[title]
+		var hit := drawn.intersect_ray(seam + Vector3.UP * 0.35, Vector3.DOWN)
+		assert_bool(hit.is_empty()).override_failure_message("netto: " + title).is_false()
+		if not hit.is_empty():
+			var ground: Vector3 = hit["position"]
+			assert_float(ground.y).override_failure_message(title).is_between(
+				seam.y - 0.1, seam.y + 0.3
 			)
 
 

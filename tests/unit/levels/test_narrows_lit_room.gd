@@ -69,6 +69,11 @@ func test_the_sun_draws_the_shapes_of_a_room_only_from_near() -> void:
 	assert_int(farther & LitRoom.SUN_LAYER).is_not_equal(0)
 	# The fire of the room goes on throwing them from anywhere.
 	assert_int(far).is_equal(LitRoom.SHAPE_LAYER)
+	# In the shade of the cliff the sun leaves them out, and the open sky from near does not.
+	assert_int(LitRoom.layers_in_shade(farther)).is_equal(LitRoom.SHAPE_LAYER)
+	assert_int(LitRoom.layers_in_shade(near)).is_equal(
+		LitRoom.SHAPE_LAYER | LitRoom.NEAR_IN_SHADE_LAYER
+	)
 
 
 func test_the_room_takes_the_place_of_pieces_that_exist() -> void:

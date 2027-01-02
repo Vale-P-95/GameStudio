@@ -14,4 +14,4 @@
 
 **Regola nata:** una forma d'ombra nuova o cambiata si controlla con lo strumento prima di unirla; prima di confrontare immagini si nascondono menu e scritte.
 
-**Stato:** Corretto in cloud, da riprovare sul PC
+**Stato:** Risolto, riprovato sul PC (circa 720 viste a mezzogiorno, al massimo 5 punti diversi su 518.400; barca da 424 a 0). Ombre al tramonto non confrontate.
