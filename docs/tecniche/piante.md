@@ -260,7 +260,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Dove sta:** `assets/art/environments/narrows_riva/{aghi_netti,aghi_netti_fermi}.gdshader`, `foglie_porto.gdshaderinc`; li sceglie `ShorePlants.sharp_needles` in `shore_plants.gd`.
 - **Costo:** nessuno. Millisecondi sul PC non misurati.
 - **Fonte:** inventata, dopo aver letto il codice di Godot 4.7.2.
-- **Esito in breve:** nel cloud un pino con FSR 2 costa come un leccio, non dieci volte tanto
+- **Esito in breve:** nel cloud un pino con FSR 2 costa quasi come un leccio; sul PC da misurare
 - **Problema:** i bordi sfumati servono all'antialias MSAA. Con FSR 2 il gioco lo spegne, ma i pini restavano fra i trasparenti: si coloravano più volte, FSR 2 non conosceva il loro movimento e la chioma usciva seghettata.
 - **Come funziona:** `ShorePlants` guarda come si ricostruisce l'immagine e cambia lo shader del materiale. Senza FSR 2 tornano i bordi sfumati.
 - **Il tono:** fra gli opachi la chioma riceve anche l'occlusione calcolata sullo schermo, che la scuriva quasi della metà. Lo shader scrive la luce da sé e schiarisce cielo (`cielo`) e sole (`sole`) fino al tono di prima, misurato sulle immagini della pineta. Se cambia l'occlusione del porto, i due numeri si rifanno.
