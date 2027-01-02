@@ -39,6 +39,8 @@ var _camera: Camera3D
 
 
 func _initialize() -> void:
+	# The old body and its weapons: with the realistic Wren they are not loaded at all.
+	ProjectSettings.set_setting(RealWren.SETTING, false)
 	for arg in OS.get_cmdline_user_args():
 		var pair := arg.split("=")
 		if pair[0] == "weapon":

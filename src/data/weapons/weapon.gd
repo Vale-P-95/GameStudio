@@ -16,14 +16,14 @@ const MAX_GRAFTS := 3
 ## Whole-weapon model made from the Higgsfield concept (grip at the origin, head
 ## on +Y; WeaponVisual turns it to point along -Z). When set it is shown instead
 ## of the parts; stats still come from the parts.
-@export var hero_scene: PackedScene
+@export_file("*.glb", "*.tscn") var hero_scene_path := ""
 ## Model shown while the weapon is in use in the hand, already placed for the
 ## grip, when it differs from the one carried (a sling hangs loose from the
 ## fist but is coiled on the hip). Null shows the carried model.
-@export var hand_scene: PackedScene
+@export_file("*.glb", "*.tscn") var hand_scene_path := ""
 ## Model of the second of two twin tools, when the halves differ (the dividers parted at the
 ## hinge). Null shows `hero_scene` in both hands.
-@export var off_hand_scene: PackedScene
+@export_file("*.glb", "*.tscn") var off_hand_scene_path := ""
 ## Stock parts of the hero model. The hero model shows only while the weapon
 ## still has exactly these parts and no grafts; once a part changes at the
 ## bench it is built from its parts again. Leave all three empty to always
@@ -43,10 +43,32 @@ const MAX_GRAFTS := 3
 ## Extra turn about its own length on the back, so that a hook or a blade lies flat on the coat.
 @export_range(-180.0, 180.0, 1.0) var stow_roll_degrees := 0.0
 ## Strap that holds the stowed weapon (axis +Y, wearer on -Z). Null: none.
-@export var stow_holder: PackedScene
+@export_file("*.glb", "*.tscn") var stow_holder_path := ""
 ## Where the strap goes along the weapon, in metres from the grip, and how many times wider
 ## than its model the haft is there.
 @export var stow_holder_fit := Vector2(0.0, 1.0)
+
+## The models, read from disk only when something shows them (see LazyScene).
+var hero_scene: PackedScene:
+	get:
+		return LazyScene.fetch(hero_scene_path)
+	set(value):
+		hero_scene_path = LazyScene.path_of(value)
+var hand_scene: PackedScene:
+	get:
+		return LazyScene.fetch(hand_scene_path)
+	set(value):
+		hand_scene_path = LazyScene.path_of(value)
+var off_hand_scene: PackedScene:
+	get:
+		return LazyScene.fetch(off_hand_scene_path)
+	set(value):
+		off_hand_scene_path = LazyScene.path_of(value)
+var stow_holder: PackedScene:
+	get:
+		return LazyScene.fetch(stow_holder_path)
+	set(value):
+		stow_holder_path = LazyScene.path_of(value)
 
 
 ## Start and end of the swing trail along the weapon, in metres from the grip.
@@ -58,7 +80,7 @@ func get_trail_span() -> Vector2:
 
 ## True when the whole-weapon model stands in for the parts.
 func shows_hero() -> bool:
-	if hero_scene == null:
+	if hero_scene_path.is_empty():
 		return false
 	if hero_head == null and hero_haft == null and hero_binding == null:
 		return true

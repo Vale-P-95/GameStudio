@@ -39,6 +39,8 @@ var _none: Array[Weapon] = []
 
 
 func _ready() -> void:
+	# The old body and its weapons: with the realistic Wren they are not loaded at all.
+	ProjectSettings.set_setting(RealWren.SETTING, false)
 	var args := OS.get_cmdline_user_args()
 	var out := args[0] if args.size() > 0 else "user://grip.png"
 	var families: Array = Array(args[1].split(",")) if args.size() > 1 else POSES.keys()

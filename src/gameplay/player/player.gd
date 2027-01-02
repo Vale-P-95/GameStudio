@@ -55,6 +55,10 @@ enum State {
 }
 enum Queued { NONE, LIGHT, HEAVY, GUARD }
 
+## Body, hands and clips from before the realistic Wren. Read from disk only without her: a
+## preload here, or a link in player.tscn, would keep it all in video memory unseen.
+const OLD_BODY := "res://src/gameplay/player/old_body.tscn"
+
 @export var stats: PlayerStats
 @export var read_device_input := true
 
@@ -165,6 +169,12 @@ var _stand_height := 1.8
 @onready var trail: WeaponTrail = get_node_or_null("WeaponTrail")
 
 
+func _notification(what: int) -> void:
+	# As soon as the scene is made: the nodes that use the body look for it in their _ready.
+	if what == NOTIFICATION_SCENE_INSTANTIATED:
+		_choose_body()
+
+
 func _ready() -> void:
 	if RealWren.enabled():
 		stats = RealWren.fit_stats(stats)
@@ -194,6 +204,28 @@ func _ready() -> void:
 	if RealWren.enabled() and body != null:
 		real_wren = RealWren.new(self)
 		add_child(real_wren)
+
+
+## Visual/Body3D is an empty node that carries the lean and the squash. The old body takes
+## its place when she is the Wren in play; the realistic one is added by RealWren.
+func _choose_body() -> void:
+	var place := get_node_or_null("Visual/Body3D") as Node3D
+	var animator := get_node_or_null("PlayerAnimator") as PlayerAnimator
+	if place == null or animator == null:
+		return
+	if RealWren.enabled():
+		animator.free()
+		return
+	var old := (load(OLD_BODY) as PackedScene).instantiate() as Node3D
+	old.transform = place.transform
+	place.replace_by(old)
+	place.free()
+	old.name = "Body3D"
+	animator.animation_player = old.get_node("AnimationPlayer")
+	var rig := $EquipmentRig as EquipmentRig
+	rig.skeleton = old.get_node("Rig/Skeleton3D")
+	rig.hand_mount = $Visual/WeaponPivot
+	rig.placeholder = $Visual/WeaponPivot/PoleMesh
 
 
 func _physics_process(delta: float) -> void:

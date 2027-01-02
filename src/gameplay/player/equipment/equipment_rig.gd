@@ -38,6 +38,8 @@ const OUTFIT_BODY := "OutfitBody"
 
 ## Player whose weapon_changed drives the weapon models. Optional in tests.
 @export var player: Player
+## The old body's bones. Null with the realistic Wren, who wears and carries her own things:
+## then this rig shows nothing, loads nothing, and only gives the weapon its sounds.
 @export var skeleton: Skeleton3D
 ## Node that holds the active weapon (grip at origin, forward -Z).
 @export var hand_mount: Node3D
@@ -109,9 +111,12 @@ var _swap_serial := 0
 var _sling_serial := 0
 ## Angle of the current weapon on the back, for the draw and stow gestures.
 var _seat := Quaternion.IDENTITY
+## Models shown only for a moment, kept so that their first use does not wait for the disk.
+var _at_hand: Array[PackedScene] = []
 
 
 func _ready() -> void:
+	_keep_at_hand()
 	if player != null:
 		player.weapon_changed.connect(_on_weapon_changed)
 		player.weapon_drawn_changed.connect(_on_weapon_drawn_changed)
@@ -121,6 +126,18 @@ func _ready() -> void:
 		apply_outfit(outfit)
 	else:
 		_refresh_body_material()
+
+
+func _keep_at_hand() -> void:
+	if skeleton == null or player == null or player.stats == null:
+		return
+	for tool in player.stats.quick_tools:
+		_at_hand.append(tool.hand_model)
+	if player.stats.ranged_weapon != null:
+		_at_hand.append(player.stats.ranged_weapon.hand_scene)
+	for weapon in player.stats.melee_weapons:
+		for shot in weapon.family.ammo:
+			_at_hand.append(shot.scene)
 
 
 ## Turns a stowed hero model about its haft from the hand's roll to the back's.
@@ -228,7 +245,7 @@ func is_two_handed(weapon: Weapon) -> bool:
 ## Applies `look`: body colours and accessories. Null restores the default.
 func apply_outfit(look: Outfit) -> void:
 	outfit = look
-	_apply_body_scene(look.body_scene if look != null else null)
+	_apply_body_scene(look.body_scene if look != null and skeleton != null else null)
 	_refresh_body_material()
 	_seat_stowed()
 	for node in _accessories():

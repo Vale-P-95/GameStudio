@@ -15,7 +15,6 @@
 [ext_resource type="Script" path="res://src/gameplay/combat/hurtbox.gd" id="12_hurtbox"]
 [ext_resource type="Script" path="res://src/gameplay/bestiary/passage_caster.gd" id="13_passage"]
 [ext_resource type="Script" path="res://src/gameplay/player/active_skills.gd" id="30_skills"]
-[ext_resource type="PackedScene" path="res://assets/art/3d/characters/wren/char_wren_v01.glb" id="14_body"]
 [ext_resource type="Script" path="res://src/gameplay/player/player_animator.gd" id="15_anim"]
 [ext_resource type="Script" path="res://src/gameplay/player/equipment/equipment_rig.gd" id="16_equip"]
 [ext_resource type="Resource" path="res://src/resources/equipment/outfits/outfit_default.tres" id="17_outfit"]
@@ -97,14 +96,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, -0.35)
 visible = false
 mesh = SubResource("BoxMesh_nose")
 
-[node name="Body3D" parent="Visual" instance=ExtResource("14_body")]
+[node name="Body3D" type="Node3D" parent="Visual"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
-
-[node name="HandR" type="BoneAttachment3D" parent="Visual/Body3D/Rig/Skeleton3D"]
-bone_name = "DEF-hand.R"
-
-[node name="PoleSocket" type="Node3D" parent="Visual/Body3D/Rig/Skeleton3D/HandR"]
-transform = Transform3D(-1, 0, 0, 0, 0.8829, -0.4695, 0, -0.4695, -0.8829, -0.028, 0.042, 0)
 
 [node name="WeaponPivot" type="Node3D" parent="Visual"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.1, 0)
@@ -143,17 +136,13 @@ script = ExtResource("9_health")
 [node name="FlowComponent" type="Node" parent="."]
 script = ExtResource("10_flow")
 
-[node name="PlayerAnimator" type="Node" parent="." node_paths=PackedStringArray("player", "animation_player")]
+[node name="PlayerAnimator" type="Node" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("15_anim")
 player = NodePath("..")
-animation_player = NodePath("../Visual/Body3D/AnimationPlayer")
 
-[node name="EquipmentRig" type="Node" parent="." node_paths=PackedStringArray("player", "skeleton", "hand_mount", "placeholder")]
+[node name="EquipmentRig" type="Node" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("16_equip")
 player = NodePath("..")
-skeleton = NodePath("../Visual/Body3D/Rig/Skeleton3D")
-hand_mount = NodePath("../Visual/WeaponPivot")
-placeholder = NodePath("../Visual/WeaponPivot/PoleMesh")
 outfit = ExtResource("17_outfit")
 
 [node name="ActiveSkills" type="Node" parent="."]

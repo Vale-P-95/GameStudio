@@ -23,6 +23,8 @@ var _rig: EquipmentRig
 
 
 func _ready() -> void:
+	# The old body and its weapons: with the realistic Wren they are not loaded at all.
+	ProjectSettings.set_setting(RealWren.SETTING, false)
 	var args := OS.get_cmdline_user_args()
 	if args.size() < 3:
 		printerr("usage: -- out.png clip:time,... outfit,... [yaw]")
