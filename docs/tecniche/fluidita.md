@@ -336,6 +336,21 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Provato e scartato:** togliere l'occlusione ambientale dentro le stanze cambia un poco i colori di Wren; due facce sole nella locanda disegnano righe sulle pareti lontane.
 - **Verdetto:** **Buona sui triangoli, da confermare in fps.** Cloud: rimessa di sera da 13,8 a 6,3 milioni, casa di sera da 8,1 a 4,8, locanda da 9,3 a 6,7, stessa immagine. Manca la misura sul PC prima e dopo.
 
+### Copie per le ombre che nessuno legge
+- **Che cosa fa:** Toglie dalla memoria video la seconda copia dei modelli quando il motore non può usarla.
+- **Stato:** nel porto di prova.
+- **Dove sta:** [shadow_twins.gd](../../src/levels/narrows_porto/shadow_twins.gd), chiamato alla fine della costruzione da [narrows_zone.gd](../../src/levels/narrows_porto/zone/narrows_zone.gd); test `tests/unit/levels/test_shadow_twins.gd`.
+- **Costo:** nessuno a schermo; un controllo solo al caricamento (0,22 s in cloud).
+- **Fonte:** adattata. Regola `uses_shared_shadow_material()` di Godot 4.7.2.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/copie-per-ombre-prima-dopo-2027-01-02.jpg)
+- **Esito in breve:** 33 MB di memoria video in meno, stessa immagine
+- **Problema:** l'importazione aggiunge a ogni modello una copia della forma per ombre e profondità. Nel porto sono 1.203 copie, 190 MB. Con foglie che si muovono, stoffe a due facce e bordi ritagliati il motore disegna sempre il modello intero, e la copia resta inutile.
+- **Come funziona:** a porto costruito guarda i materiali di chi mostra ogni modello. Se nessuno può leggere la copia, la toglie. Basta un solo uso possibile per tenerla.
+- **Come si usa:** chi cambia la regola del motore (nuova versione di Godot) ricontrolla `uses_shared_shadow_material()` in `scene_shader_forward_clustered.h`.
+- **Misurato:** cloud, porto con le PR 1064, 1065 e 1068: buffer da 887,8 a 855,0 MB, 383 modelli. Su 375 di quei modelli, disegnati insieme con il sole e le ombre, zero pixel diversi; spegnendo le ombre ne cambiano molti, quindi la prova le vede.
+- **Limiti:** altri modelli hanno superfici miste: la loro copia serve in parte e resta. Una vernice che diventa piena dopo il caricamento farebbe ombra dal modello intero: stessa immagine, ombra un poco più lenta.
+- **Verdetto:** **Buona**, guadagno piccolo e invisibile. PC: 30 MB in meno di memoria del gioco con tutta la PR 1074.
+
 ### Muri che nascondono nel porto
 - **Che cosa fa:** Quello che sta dietro muri, tetti e rocce non viene disegnato (occlusion culling).
 - **Stato:** nel porto di prova.
@@ -347,6 +362,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** le forme grigie, le forme d'ombra di case e stanze e le rocce lontane, rese semplici, fanno da schermo.
 - **Come si usa:** agisce da sola nel porto. `tools/godot/harbour_trials.tscn` la spegne per confronto.
 - **Misurato:** PC, QHD, 29/12: 0,5-1,4 ms in meno vicino ai muri; acceso contro spento su tutte le viste, media 0,53 ms e massimo 1,18 ([registro](../misure/REGISTRO.md), giro 2).
+- **Ritrovata spenta, 2/1/2027:** la mappa intera (`narrows_zone.gd`) costruisce il porto per conto suo e non la chiamava, quindi nel gioco non agiva. Ora la chiama. La prima versione cancellava cose in vista in due punti ([errore](../errori/E-270102-i-muri-che-nascondono-cancellavano.md)): 23 sagome troppo grandi sono ora escluse. Cloud, 666 viste lungo tutti i percorsi, in sei direzioni: zero diverse, in media circa 3.000 oggetti disegnati invece di 3.680. PC, QHD, FSR 2 al 67%, con le 23 sagome escluse (43aaddcdd e 69be13e25), fps medi e 1% peggiore: a mezzogiorno banchina da 69 (61) a 72 (64), porta da 72 (64) a 75 (66), fondo della cava da 58 (50) a 59 (56), prima rupe da 54 (47) a 55 (49); al tramonto banchina da 55 (52) a 57 (54), porta da 46 (43) a 47 (44), fondo della cava da 53 (49) a 54 (51). Nelle altre viste nessun cambiamento. Immagine sul PC a mezzogiorno, circa 720 viste: al massimo 5 punti diversi su 518.400, oggetti disegnati 17% in meno. Ombre al tramonto non confrontate. Con tutte le sagome, nelle viste aperte il processore lavorava 0,1-0,4 ms in più. Stessa dimenticanza per la ripartizione della mappa d'ombra delle lampade: al tramonto fino a mezzo milione di triangoli d'ombra in meno.
 - **Limiti:** controllata con immagini ferme: in movimento va guardata. Nelle Pianure non dava guadagno (E-74). Non nasconde le ombre.
 - **Verdetto:** **Buona:** 0,5-1,4 ms di scheda video in meno vicino ai muri (QHD), nulla sulla rupe, immagine identica in 16 viste ferme. Nel giro per interventi la media è 0,53 ms. Manca il controllo in movimento e la misura in Full HD.
 

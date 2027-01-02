@@ -93,6 +93,11 @@ func before() -> void:
 
 ## The finished ledge: it stands for pieces the plan still has, wears its materials, and the walls
 ## of the harbour open where its stairs and its rope ladder arrive.
+func test_what_walls_hide_is_not_drawn_on_the_whole_map() -> void:
+	assert_int(_level.occluded.get("occlusori", 0)).is_greater(20)
+	assert_bool(_level.get_viewport().use_occlusion_culling).is_true()
+
+
 func test_the_finished_pieces_take_their_place() -> void:
 	var names := {}
 	for piece: Dictionary in _level.data["pezzi"]:
