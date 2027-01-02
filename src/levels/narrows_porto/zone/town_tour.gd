@@ -54,6 +54,8 @@ const BASKET_AT := Vector3(131.0, 20.0, -66.0)
 
 ## Where she stands to strike, how many blows, and how long she waits after each (s).
 const BLOW_FROM := Vector3(-1.5, 0.05, 0.0)
+## How far the camera stands to one side, to see the post bend (rad).
+const BLOW_SIDE := 0.7
 const BLOW_COUNT := 3
 const BLOW_EVERY := 1.4
 
@@ -101,10 +103,13 @@ func _strike_the_straw() -> void:
 	_wren.global_position = post + BLOW_FROM
 	_wren.camera_rig.yaw = _yaw_to(Vector2(post.x, post.z))
 	_wren.visual.rotation.y = _wren.camera_rig.yaw
+	_wren.camera_rig.yaw += BLOW_SIDE
 	_wren.camera_rig.pitch = PITCH
 	_wren.camera_rig.snap()
 	await _wait(SETTLE, false)
 	for i in BLOW_COUNT:
+		# The button goes down between two steps, or it is up again before she reads it.
+		await get_tree().physics_frame
 		_wren.input.attack_light_pressed = true
 		await get_tree().physics_frame
 		_wren.input.attack_light_pressed = false

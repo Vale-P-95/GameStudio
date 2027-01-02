@@ -308,7 +308,7 @@ Le tre zone stanno a +13, +21 e +34 m: nessuna marea le bagna.
 
 1. **La murata finta** nel cortile: una cassa da scavalcare e un ponte alto 2,9 m da prendere con salto e appiglio. Le guardie ci provano l'abbordaggio; il giocatore ci prova le mosse che servono sulla scala dei giganti.
 2. **Il pozzo con il galleggiante** e la tavola nella casa della marea.
-3. **Il cesto sull'albero**, visibile dalla riva del guado.
+3. **Il cesto sull'albero**, largo 2 m, visibile dalla riva del guado: a quella distanza resta comunque piccolo nell'immagine.
 4. **Muro, corte e casetta del portinaio** alla porta alta. Nel piano la porta era un arco isolato, e le si girava attorno.
 5. **La porta guarda a ponente**, verso il mulino, in asse con l'ultima rampa; prima guardava a nord.
 

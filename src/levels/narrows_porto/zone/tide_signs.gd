@@ -8,7 +8,7 @@ extends Node3D
 const FLOAT_PACE := 1.0
 const HAUL_PACE := 2.5
 const MARK := Vector3(0.5, 0.07, 0.07)
-const BASKET := 0.75
+const BASKET := 1.0
 const ROPE := 0.05
 
 var _level: Callable

@@ -740,8 +740,8 @@ def porta_alta(y):
     a, b, s, alto = zc - largo / 2, zc + largo / 2, .35, y + MURO_ALTO
     for x0, z0, x1, z1 in ((x - s, -105.8, x + s, a), (x - s, b, x + s, -87.3), (x - s, -105.8, 158.4, -105.1), (157.7, -105.8, 158.4, -99.2), (157.7, -99.9, 171.4, -99.2), (170.7, -99.9, 171.4, -87.3)):
         blocco("muro della porta alta", "muro", x0, y - 1, z0, x1, alto, z1)
-    for x0, z0, x1, z1 in ((x - 2.4, a, x + s, b), (x + s, -105.1, 145.6, -88.6), (145.6, -105.1, 151.5, -98.8), (145.6, -98.8, 147.5, -93.8)):
-        A.scatola("lastrico della corte", "piano", x0, y - .1, z0, x1, y + .03, z1, Z)
+    lastrico = [(x - 2.4, a), (x + s, a), (x + s, -105.1), (151.5, -105.1), (151.5, -98.8), (147.5, -98.8), (147.5, -93.8), (145.6, -93.8), (145.6, -88.6), (x + s, -88.6), (x + s, b), (x - 2.4, b)]
+    A.prisma("lastrico della corte", "piano", lastrico, y - .1, y + .03, Z)  # un pezzo solo: fra pezzi accostati la curva apre una fessura
     primo = len(A.pezzi)
     for z0, z1 in ((a - 1.1, a), (b, b + 1.1)):
         blocco("porta alta", "muro", x - .7, y - .5, z0, x + .7, y + 5, z1)
