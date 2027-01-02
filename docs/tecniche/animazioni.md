@@ -301,7 +301,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Estrazione e rinfodero della spada
 - **Che cosa fa:** Wren tira fuori la spada dal fodero e ce la rimette, anche mentre cammina o corre; arriva nella posa calma, o in allerta se c'è un pericolo.
-- **Stato:** in gioco. Rifatta a mano il 2/1/2027, approvata da Valerio (D-162).
+- **Stato:** in gioco. Rifatta a mano il 2/1/2027, approvata da Valerio (D-163).
 - **Dove sta:** [`estrazione.py`](../../tools/blender/wren/gioco/estrazione.py) con le curve in `estrazione_curve.npz`; clip `Estrae`, `Estrae_Allerta` e `Rinfodera` e dati in `assets/art/3d/characters/wren/definitivo/wren_spada.glb` e `.json`; nel gioco `src/gameplay/player/real_wren.gd`. La versione di prima è `tools/blender/wren/anima/estrae.py`.
 - **Costo:** una clip in più (1,2 s), nessuna texture. Millisecondi e memoria non misurati.
 - **Fonte:** inventata, da un [video vero](../ricerche/estrazione-spada/README.md)
