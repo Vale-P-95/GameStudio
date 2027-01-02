@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cc0tu6syeab73"
-path.bptc="res://.godot/imported/quercia_argento_orm.webp-1bbe2a6e956739e0151362f8cebb6cb7.bptc.ctex"
+path.s3tc="res://.godot/imported/quercia_argento_orm.webp-1bbe2a6e956739e0151362f8cebb6cb7.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,12 +12,12 @@ metadata={
 [deps]
 
 source_file="res://assets/art/environments/narrows_porto/quercia_argento_orm.webp"
-dest_files=["res://.godot/imported/quercia_argento_orm.webp-1bbe2a6e956739e0151362f8cebb6cb7.bptc.ctex"]
+dest_files=["res://.godot/imported/quercia_argento_orm.webp-1bbe2a6e956739e0151362f8cebb6cb7.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

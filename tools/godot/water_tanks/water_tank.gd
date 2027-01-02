@@ -246,11 +246,11 @@ func _fill(spec: Dictionary) -> void:
 	paint.set_shader_parameter(&"edge_corner", MAP_CORNER)
 	paint.set_shader_parameter(&"edge_side", float(MAP_SIDE))
 	paint.set_shader_parameter(&"rain", 0.7 if title == "Pioggia" else 0.0)
+	RenderingServer.global_shader_parameter_set(&"sea_level", LEVEL)
 	for each: ShaderMaterial in _greys + [paint]:
 		each.set_shader_parameter(&"sea_map", _chart)
 		each.set_shader_parameter(&"map_corner", MAP_CORNER)
 		each.set_shader_parameter(&"map_side", float(MAP_SIDE))
-		each.set_shader_parameter(&"sea_level", LEVEL)
 		each.set_shader_parameter(&"swell", SWELL)
 	var sheet := PlaneMesh.new()
 	sheet.size = POOL.size
