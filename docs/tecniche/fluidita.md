@@ -413,6 +413,21 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Misurato:** cloud, mezzogiorno, triangoli d'ombra: promontorio 7,21 → 5,56 milioni, pineta 6,01 → 5,45. Cambia più di 8 livelli su 255 lo 0,09% dei punti (controllo 0).
 - **Verdetto:** **Buona:** PC, QHD, FSR 2 al 67%, 2/1/2027: promontorio +0,7 di giorno e +1,1 al tramonto; pineta +0,3 e +0,5, che è nel rumore.
 
+### Piante ferme nell'ombra delle lanterne
+- **Che cosa fa:** Le piante vicine a una lanterna le prestano una sola sagoma ferma: la lanterna disegna le ombre una volta e le tiene, invece di rifarle a ogni fotogramma.
+- **Stato:** nel porto di prova.
+- **Dove sta:** `src/levels/narrows_porto/lantern_shade.gd`, chiamata da `NarrowsZone` e `NarrowsPorto`; test `tests/integration/levels/test_narrows_lantern_shade.gd`.
+- **Costo:** un oggetto in più, solo ombra, per ogni pianta vicina a una lanterna.
+- **Fonte:** inventata, dal codice di Godot 4.7.2 (`renderer_scene_cull.cpp`, `material_is_animated`).
+- **Esito in breve:** da 1 a 4 fps in più al tramonto, 1,6-2,1 milioni di triangoli in meno
+- **Problema:** Godot tiene l'ombra di una lampada finché lì dentro non si muove niente, ma un materiale con `TIME` per lui si muove sempre. Bastava una felce nel raggio e la lanterna ridisegnava muri, tetti e stanze a ogni fotogramma, sei volte. In più le lampade ignorano la distanza di visibilità: tutti i livelli di ogni pianta finivano nell'ombra insieme.
+- **Come funziona:** la pianta vera passa su uno strato che le lanterne saltano e il sole no; una copia che fa solo ombra, con le foglie senza vento, sta su uno strato che solo lanterne e fuochi disegnano.
+- **Come si usa:** niente da fare per le piante di `ShorePlants`. Un oggetto con `TIME` nel materiale vicino a una lanterna va escluso dalla sua ombra o reso fermo. Si conta con `tools/godot/harbour_shadow_census.tscn`.
+- **Misurato sul PC** (f08e8324 → e2dbcb55, GTX 1660 Super, FSR 2 al 67%, tre giri alternati, mediana; fps medi e 1% peggiore): in QHD porta al tramonto 53 (49) → 55 (50), banchina al tramonto 63 (57) → 64 (58), banchina di giorno 72 uguale; in Full HD 76 (66) → 78 (69), 90 (78) → 94 (81), di giorno 106 → 107. Triangoli in QHD al tramonto: porta 16,5 → 14,9 milioni, banchina 11,2 → 9,3. Processore 0,4-0,6 ms in meno, memoria uguale.
+- **Contato in cloud:** triangoli, tramonto, vista più ombre, con la PR 1068: porta 15,8 → 12,3 milioni, banchina 11,1 → 8,5. Senza la 1068: porta 23,8 → 17,9, banchina 14,2 → 9,7. Di giorno le lanterne sono spente e non cambia nulla. [Immagine](../../production/qa/evidence/narrows-porto/lanterne-ferme/felci-prima-dopo.jpg) con texture ridotte.
+- **Limiti:** l'ombra fatta dalla lanterna non oscilla più con la pianta. Se Wren è vicina la lanterna ridisegna comunque, perché si muove lei: nel conto in cloud era ferma, e per questo sul PC si guadagna meno. Con una sagoma che si muove al suo posto tornano 1,9 milioni alla porta (tre lanterne e il fuoco della rimessa) e 0,4 alla banchina.
+- **Verdetto:** **Guadagno piccolo ma misurato.** Valerio ha approvato l'ombra ferma (D-133).
+
 ### Stanze lontane fuori dall'ombra del sole
 - **Che cosa fa:** Oltre 25 m la sagoma di una stanza non entra più nell'ombra del sole e i suoi arredi passano prima ai livelli leggeri.
 - **Stato:** nel porto di prova. Nelle quattro stanze.
@@ -461,7 +476,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** la formula del vento è la stessa. FSR 2 vede le foglie come ferme: in un fotogramma si spostano di meno di un quinto di punto, e non lasciano scie.
 - **Come si usa:** solo per movimenti così piccoli, e solo dove c'è `HarbourSea`: senza, le foglie stanno ferme. Gli aghi dei pini usano ancora `TIME`.
 - **Misurato:** cloud, scena ridotta con FSR 2 al 67% e camera ferma: nessuna scia ingrandendo; i punti che cambiano fra i due orologi (5,2%) sono quanti ne cambiano fra due riprese con `TIME` (4,9%), nitidezza 25,5 e 25,4. PC: nel gioco già alleggerito 1,1-1,9 fps, quanto togliere del tutto il vento; con l'erba di prima erano 2,0-3,8.
-- **Limiti:** non provato a 30 fotogrammi al secondo né con la camera in movimento.
+- **Limiti:** non provato a 30 fotogrammi al secondo né con la camera in movimento. Il motore non sa più che le foglie si muovono: nelle lampade che tengono la loro ombra le foglie restano ferme, come già deciso per le lanterne (D-133).
 - **Verdetto:** **Buona:** PC, QHD, FSR 2 al 67%, 2/1/2027: 1,1-1,9 fps da solo nel gioco alleggerito, senza differenze visibili da fermi.
 
 ### Fili d'erba con meno tratti
