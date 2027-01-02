@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://doy5k3ag0e37j"
+path="res://.godot/imported/near_shade.glsl-0b971108b6db7172389650736e2e4cf3.res"
+
+[deps]
+
+source_file="res://src/rendering/near_shade.glsl"
+dest_files=["res://.godot/imported/near_shade.glsl-0b971108b6db7172389650736e2e4cf3.res"]
+
+[params]
+

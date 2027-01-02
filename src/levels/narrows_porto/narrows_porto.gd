@@ -458,6 +458,7 @@ func _light() -> void:
 	_open_sky.visibility_changed.connect(_filter_shadows)
 	environment = ($WorldEnvironment as WorldEnvironment).environment
 	environment.sky = StorybookAtmosphere.make_sky()
+	NearShade.take_over($WorldEnvironment as WorldEnvironment)
 	lighting = StillmereLighting.load_file(lighting_path)
 
 

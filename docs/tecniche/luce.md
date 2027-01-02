@@ -321,6 +321,19 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Misurato:** cloud: camminando nel prato non sfarfalla più di oggi (6,8 su 255 con e senza; borgo non misurato), prato più scuro del 4% (rosso da 165 a 156 su 255 dopo la regolazione, prima 149). Di notte le ombre si approfondiscono senza perdere le finestre. Versione leggera, `SkyShade.new(1)`: a occhio uguale. Millisecondi **non misurati**, stima 1,4 ms in QHD; la mappa dei costi ha le righe "con luce del cielo coperta, giri 2" (piena) e "giri 1" (leggera).
 - **Limiti:** vede solo ciò che è sullo schermo; il prato perde un poco d'oro; negli interni si fa da parte, perché le stanze hanno già la loro luce e la loro occlusione; provata in Hollow Plains, e in Cedar Deep senza le texture del suolo; non provata con il disegno su filo separato.
 
+### Occlusione letta dalla profondità
+- **Che cosa fa:** Tiene il buio sotto gronde, ai piedi dei muri e fra le piante, senza far disegnare due volte i materiali.
+- **Stato:** in prova. Nel porto sul ramo della PR; resta solo se la misura sul PC mostra il guadagno e le immagini non perdono niente.
+- **Dove sta:** `src/rendering/near_shade.gd` e `.glsl`; banco `tools/godot/harbour_shade.tscn`, elenco `tools/misure/misure_occlusione.json`.
+- **Costo:** Millisecondi **non misurati**. Prima misura sul PC (QHD, FSR 2 67%): togliere del tutto l'occlusione del motore vale da 5,6 a 9,1 fps fra promontorio e pineta; è il massimo che questa tecnica può avvicinare.
+- **Fonte:** adattata.
+- **Esito in breve:** ombra quasi uguale a quella del motore; aspetta la misura
+- **Problema:** con l'occlusione del motore accesa il primo passaggio scrive anche le normali: ogni foglia e roccia esegue due volte il suo materiale intero. L'effetto in sé, a qualità media, legge solo 10 punti a metà risoluzione.
+- **Come funziona:** lo stesso calcolo del motore (ASSAO, qualità media, metà risoluzione, due sfocature), ma la pendenza di ogni punto si ricava dalla profondità. Il risultato va al motore al posto del suo, come fa [SkyShade](#luce-del-cielo-che-sa-che-cosa-la-copre).
+- **Come si usa:** `NearShade.take_over(world_environment)` prende raggio, forza e sfumature dall'ambiente e spegne quella del motore; `give_back` rimette tutto com'era. Non insieme a SkyShade.
+- **Misurato:** cloud, scena di prova con FSR 2: differenza media 0,6 su 255 dall'occlusione del motore. Toglie la riga scura che quella del motore lascia sul bordo basso dell'immagine.
+- **Limiti:** non vede il rilievo finto delle texture né le normali piegate delle chiome. A risoluzione piena con MSAA nel cloud non si vede nessuna delle due occlusioni: da guardare sul PC. Nelle stanze con un ambiente proprio si fa da parte.
+
 ### Ombre d'orizzonte
 - **Che cosa fa:** Dà alle cose lontane l'ombra di colline e case senza ridisegnarle tutte.
 - **Stato:** spenta. Solo Hollow Plains. Si accende se la misura sul PC la conferma.
