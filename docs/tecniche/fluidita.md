@@ -85,7 +85,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Esito in breve:** evita lo scatto al primo effetto; non misurato
 - **Problema:** la prima volta che compare un effetto la scheda deve preparare il suo programma, e il gioco fa uno scatto.
 - **Come funziona:** appena c'è una camera 3D, ogni effetto viene disegnato una volta dietro uno schermo nero.
-- **Come si usa:** automatico. Un effetto creato a gioco avviato va aggiunto qui; il test elenca quelli attesi.
+- **Come si usa:** automatico. Un effetto creato a gioco avviato va aggiunto qui; il test elenca quelli attesi. Il laccio si prepara solo se Wren lo ha alla cintura: nel porto teneva in memoria circa 26 MB di texture delle Hollow Plains.
 - **Misurato:** non misurato. Manca la durata del fotogramma al primo effetto, con e senza la preparazione, sul PC.
 - **Limiti:** copre solo gli effetti dell'elenco.
 - **Verdetto:** **Non ancora giudicabile:** nessuna prova registrata.
