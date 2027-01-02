@@ -5,6 +5,8 @@
 ##
 ##   godot --path . --disable-vsync res://tools/godot/harbour_grass.tscn -- <folder> [WxH]
 ##   [narrows_noon] [narrows_dusk] [prova]
+## Each view is also saved as a picture, with the world stopped: as it is (`dopo`), with the tufts
+## as they were (`prima`, twice: what changes between the two is noise) and with the simpler light.
 extends "res://tools/godot/harbour_lighter.gd"
 
 const LOW_VIEWS: Array[String] = ["promontorio", "rupe_a", "pineta"]
@@ -13,6 +15,7 @@ const LIBRARY := "res://assets/art/environments/narrows_riva/piante_rupe.glb"
 ## How much light goes through the leaves and the blades on the sheet, in the mean.
 const THROUGH := "vec3(0.5, 0.5, UV.x < 0.0236 ? 0.39 : 0.61)"
 const FESCUE := "festuca"
+const SIMPLER := "PROVA luce semplice dal secondo livello"
 
 var _plants: ShorePlants
 ## The drawn plants by level, and what only throws a shadow.
@@ -20,6 +23,9 @@ var _levels: Array[Array] = [[], [], []]
 var _shades: Array[MeshInstance3D] = []
 var _ready_made := false
 var _kind_of: Dictionary[Mesh, String] = {}
+## The tufts as they were, whatever moves the wind.
+var _old_tufts: Array = []
+var _photographed: Dictionary[String, bool] = {}
 
 
 func _find_voices() -> void:
@@ -89,6 +95,7 @@ func _say_before() -> void:
 	_say("COM'ERA ciuffi vicini fino a 8 m", near)
 	_say("COM'ERA fili con tutti i tratti", blades)
 	_say("COM'ERA tutto", wind + near + blades)
+	_old_tufts = near + blades
 
 
 ## Lighter light on the leaves: its look is still to be judged.
@@ -98,7 +105,7 @@ func _say_trials() -> void:
 	# The sheet of the reliefs is not read: its blue, how much light goes through, is its mean.
 	var flat := [["texture(normali, UV, -0.4).xyz", THROUGH]]
 	var far: Array = _light_by(clock + flat, still + flat, ", specular_disabled, diffuse_lambert")
-	_say("PROVA luce semplice dal secondo livello", far)
+	_say(SIMPLER, far)
 	var near: Array[MeshInstance3D] = []
 	near.assign(_levels[0])
 	var simple := _rewritten(clock + flat, ", specular_disabled, diffuse_lambert")
@@ -213,4 +220,33 @@ func _round(light: String, spot: Vector4) -> void:
 			await _frames(1 if _software else WARM_UP)
 			for i in before.size():
 				_voices[title][i][0].set(_voices[title][i][1], before[i])
+	var title := "%s_%s" % [light, spot_name(spot)]
+	if not _photographed.has(title):
+		_photographed[title] = true
+		await _photograph(title)
 	await super(light, spot)
+
+
+func _photograph(title: String) -> void:
+	await _frames(1 if _software else WARM_UP)
+	var pace := Engine.time_scale
+	Engine.time_scale = 0.0
+	await _shoot(title + "_prima", _old_tufts)
+	await _shoot(title + "_prima2", _old_tufts)
+	await _shoot(title + "_dopo", [])
+	await _shoot(title + "_luce_semplice", _voices[SIMPLER])
+	Engine.time_scale = pace
+
+
+## A picture with `changes` on, which are then taken back.
+func _shoot(title: String, changes: Array) -> void:
+	var before: Array = []
+	for change: Array in changes:
+		before.append(change[0].get(change[1]))
+		change[0].set(change[1], change[2])
+	await _frames(1 if _software else WARM_UP)
+	if not _software:
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(_folder.path_join(title + ".png"))
+	for i in before.size():
+		changes[i][0].set(changes[i][1], before[i])
