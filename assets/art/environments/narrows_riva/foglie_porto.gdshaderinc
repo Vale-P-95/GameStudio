@@ -8,6 +8,8 @@ uniform float oscilla = 0.014;
 uniform float lucida = 0.32;
 // quanto il ritaglio si allarga da lontano: poco per aghi e spine, che altrimenti diventano una paletta piena
 uniform float infittisce = 0.10;
+// Con FSR 2 il motore legge gia' da solo le immagini piu' fini: li' vale 0, altrimenti 1 (ShorePlants).
+global uniform float leaf_sharpness;
 #ifdef OROLOGIO
 // l'orologio dell'acqua, che HarbourSea porta avanti
 global uniform float water_time;
@@ -21,8 +23,9 @@ uniform float sole = 1.0;
 varying float riparo;
 #endif
 
+// Chi include questo file chiede world_vertex_coords: i vertici arrivano gia' nel mondo, e la spinta del vento si somma senza
+// riportarla nel modello con una matrice inversa per ogni vertice.
 void vertex() {
-	vec3 mondo = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 #ifdef FERME
 	// Pendono come col vento fermo a un istante: senza TIME il motore le disegna una volta sola, e da qui lo scarto e' un punto.
 	const float ora = 0.0;
@@ -33,18 +36,24 @@ void vertex() {
 #else
 	float ora = TIME;
 #endif
-	vec3 spinta = wind_offset(NODE_POSITION_WORLD, mondo, COLOR.g, oscilla, ora);
-	VERTEX += (inverse(MODEL_MATRIX) * vec4(spinta, 0.0)).xyz;
+	VERTEX += wind_offset(NODE_POSITION_WORLD, VERTEX, COLOR.g, oscilla, ora);
 }
 
 void fragment() {
-	vec4 c = texture(colore, UV, -0.7);
-	vec3 t = texture(normali, UV, -0.4).xyz;
-	vec2 n = t.xy * 2.0 - 1.0;
-	NORMAL = normalize(TANGENT * n.x + BINORMAL * n.y + NORMAL);
+	float nitida = -0.7 * leaf_sharpness;
+	vec4 c = texture(colore, UV, nitida);
 	// da lontano il ritaglio si assottiglia: si compensa con il livello di mipmap
 	vec2 px = UV * vec2(textureSize(colore, 0));
-	float liv = max(-0.7 + 0.5 * log2(max(dot(dFdx(px), dFdx(px)), dot(dFdy(px), dFdy(px)))), 0.0);
+	float liv = max(nitida + 0.5 * log2(max(dot(dFdx(px), dFdx(px)), dot(dFdy(px), dFdy(px)))), 0.0);
+#ifdef LISCE
+	// Dal secondo livello il rilievo della foglia e' piu' piccolo di un punto: resta la luce che l'attraversa, letta sgranata.
+	float passa = textureLod(normali, UV, max(liv, 4.0)).z;
+#else
+	vec3 t = texture(normali, UV, -0.4 * leaf_sharpness).xyz;
+	vec2 n = t.xy * 2.0 - 1.0;
+	NORMAL = normalize(TANGENT * n.x + BINORMAL * n.y + NORMAL);
+	float passa = t.z;
+#endif
 	ALPHA_SCISSOR_THRESHOLD = 0.5;
 #ifdef BORDI_SFUMATI
 	// i bordi prendono i campioni parziali dell'antialias: gli aghi contro il cielo sfumano invece di scalettare
@@ -64,7 +73,7 @@ void fragment() {
 	float petalo = smoothstep(1.4, 2.0, c.r / max(c.g, 0.001)) * step(0.1, c.r);
 	ROUGHNESS = mix(ROUGHNESS, 0.95, petalo);
 	SPECULAR = lucida * fondo * (1.0 - 0.9 * petalo);
-	BACKLIGHT = tinta * t.z * 0.70 * (1.0 - 0.6 * COLOR.b);
+	BACKLIGHT = tinta * passa * 0.70 * (1.0 - 0.6 * COLOR.b);
 	AO = fondo;
 #ifdef AGHI
 	ALBEDO *= cielo;

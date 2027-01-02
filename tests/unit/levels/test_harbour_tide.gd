@@ -1,0 +1,99 @@
+extends GdUnitTestSuite
+## The tide of the harbour: its heights hour by hour, where the sea stands for each light, and the
+## one level that all the waters read.
+
+const SHADERS := "res://assets/art/shaders/"
+const LOW := -1.467
+const HIGH := 0.667
+const TODAY := -0.3
+const NEAR := 0.002
+
+
+func test_the_springs_ebb_at_noon_and_are_full_at_dusk() -> void:
+	assert_float(HarbourTide.level(18.75)).is_equal_approx(HIGH, NEAR)
+	var lowest := INF
+	var when := 0.0
+	for tenth in range(80, 180):
+		var now := HarbourTide.level(tenth * 0.1)
+		if now < lowest:
+			lowest = now
+			when = tenth * 0.1
+	assert_float(lowest).is_equal_approx(LOW, 0.01)
+	assert_float(when).is_between(12.0, 13.2)
+	assert_bool(HarbourTide.rising(15.0)).is_true()
+	assert_bool(HarbourTide.rising(21.0)).is_false()
+
+
+func test_the_neaps_move_the_sea_less_and_nothing_goes_past_the_springs() -> void:
+	var spring := Vector2(INF, -INF)
+	var neap := Vector2(INF, -INF)
+	for tenth in 250:
+		var now := HarbourTide.level(tenth * 0.1)
+		spring = Vector2(minf(spring.x, now), maxf(spring.y, now))
+		now = HarbourTide.level(7.0 * 24.0 + tenth * 0.1)
+		neap = Vector2(minf(neap.x, now), maxf(neap.y, now))
+	assert_float(spring.y - spring.x).is_between(2.0, 2.2)
+	assert_float(neap.y - neap.x).is_between(1.1, 1.3)
+	for hour in 24 * 15:
+		assert_float(HarbourTide.level(hour)).is_between(LOW - NEAR, HIGH + NEAR)
+
+
+func test_each_light_has_its_water() -> void:
+	assert_float(HarbourTide.level_for("narrows_noon")).is_equal_approx(LOW, NEAR)
+	assert_float(HarbourTide.level_for("narrows_dusk")).is_equal_approx(HIGH, NEAR)
+	assert_float(HarbourTide.level_for("narrows_night")).is_equal_approx(TODAY, NEAR)
+
+
+func test_the_sea_moves_only_while_the_tide_is_on() -> void:
+	var sea := _sea()
+	var told: Array[float] = []
+	sea.level_changed.connect(func(height: float) -> void: told.append(height))
+	var tide: TideKeeper = auto_free(TideKeeper.new())
+	tide.set_up(sea, "narrows_noon")
+	tide.follow("narrows_dusk")
+	assert_float(sea.level).is_equal_approx(TODAY, NEAR)
+	assert_bool(sea.has_moved()).is_false()
+	assert_array(told).is_empty()
+	tide.active = true
+	assert_float(sea.level).is_equal_approx(HIGH, NEAR)
+	assert_float(sea.water.position.y).is_equal_approx(HIGH, NEAR)
+	tide.follow("narrows_noon")
+	assert_float(sea.water.position.y).is_equal_approx(LOW, NEAR)
+	tide.active = false
+	assert_float(sea.water.position.y).is_equal_approx(TODAY, NEAR)
+	assert_int(told.size()).is_equal(3)
+
+
+## A shader with a level of its own would stay behind when the tide moves the sea.
+func test_every_shader_reads_the_one_level() -> void:
+	var found := 0
+	for file in DirAccess.get_files_at(SHADERS):
+		if not file.ends_with(".gdshader") and not file.ends_with(".gdshaderinc"):
+			continue
+		for line in FileAccess.get_file_as_string(SHADERS + file).split("\n"):
+			if line.contains("uniform") and line.contains(" sea_level"):
+				found += 1
+				assert_str(line).override_failure_message(file).starts_with("global uniform")
+	assert_int(found).is_equal(3)
+	assert_bool(ProjectSettings.has_setting("shader_globals/sea_level")).is_true()
+
+
+func test_the_shore_goes_out_with_the_ebb() -> void:
+	var sea := _sea()
+	var beach := Vector2(-3.0, 14.0)
+	var depths := HarbourAudio.WATERLINE
+	var today := sea.shore_near(beach, 20.0, depths)
+	sea.level = LOW
+	var ebb := sea.shore_near(beach, 20.0, depths)
+	assert_bool(today.is_finite() and ebb.is_finite()).is_true()
+	assert_float(ebb.x).is_less(today.x - 5.0)
+	# Full water comes up to the walls: no sand is left for the waves to run on.
+	sea.level = HIGH
+	assert_bool(sea.shore_near(beach, 20.0, depths).is_finite()).is_false()
+
+
+func _sea() -> HarbourSea:
+	var sea: HarbourSea = auto_free(HarbourSea.new())
+	add_child(sea)
+	sea.build(ShaderMaterial.new(), 1)
+	return sea
