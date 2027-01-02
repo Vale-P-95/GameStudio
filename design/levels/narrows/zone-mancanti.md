@@ -138,6 +138,7 @@ Le tavole approvate mostrano il molo senza gancio: per la forma della testa valg
 
 ## Nota di ripresa
 
+- **Il molo è stato poi spostato 12 m più al largo (D-146):** coordinate, misure e prova con la nave in [barche-e-molo.md](barche-e-molo.md). Le quote qui sotto valgono ancora.
 - **Molo vecchio modellato (2/1/2027), da far approvare a Valerio:** [tavola, grigio e modello](../../../production/qa/evidence/narrows-porto/molo-vecchio-2027-01-02.jpg), [come è fatto](../../../docs/tecniche/edifici.md#molo-vecchio-conci-a-secco-fasce-della-marea-e-cose-che-galleggiano). Il fondale all'attracco ora è a -5,2 m, così con la bassa marea restano 3,7 m. La scala guarda il porto e scende a -1,70. Spostati due parabordi che stavano davanti ai gradini. Rifare: `python3 tools/blender/narrows_porto/zone/molo.py assets/art/environments/narrows_porto src/levels/narrows_porto/zone`.
 - **Manca al molo:** fps e memoria sul PC; i triangoli superano i tetti di questa pagina; i fiori nelle fessure (armeria e finocchio marino della tavola).
 - **Prossimo passo:** misura del molo sul PC, poi le saline.

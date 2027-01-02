@@ -8,9 +8,9 @@ const LOW := -1.47
 const HIGH := 0.67
 ## What the swell may add inside the mole (m).
 const SWELL := 0.7
-## The bed in front of the landing stairs takes the largest hull at low water.
-const BERTH := Vector2(14.0, 43.0)
-const DRAUGHT := 3.5
+## The float may not lie where ships do: in front of the landing stairs, this far (m).
+const BERTH := Vector2(14.0, 55.0)
+const CLEAR := 15.0
 
 var _level: NarrowsWider
 var _mole: OldMole
@@ -62,5 +62,7 @@ func test_the_hawser_runs_from_the_ring_to_the_cleat() -> void:
 	assert_vector(pose * Vector3.BACK).is_equal_approx(cleat, Vector3.ONE * 0.001)
 
 
-func test_a_ship_lies_at_the_stairs_at_low_water() -> void:
-	assert_float(LOW - _mole.sea.bed_at(BERTH)).is_greater(DRAUGHT)
+func test_the_boulders_leave_the_berth_free() -> void:
+	for afloat in _mole.floats():
+		var at := Vector2(afloat.global_position.x, afloat.global_position.z)
+		assert_float(at.distance_to(BERTH)).is_greater(CLEAR)

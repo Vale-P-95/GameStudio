@@ -1,6 +1,6 @@
 """Il molo vecchio finito, gancio compreso: pietra, scala d'attracco, riparo, segnale, merci, breccia.
 
-    SENZA_DANNI=1 python3 molo.py CARTELLA_GLB CARTELLA_TRES
+    SENZA_DANNI=1 python3 molo.py CARTELLA_GLB CARTELLA_TRES        (serve anche meshoptimizer; circa 30 secondi)
 
 Scrive molo.glb e molo_scogliera.tres. Forma e quote vengono da `ampliamento.py`, i cui pezzi grigi restano a fermare Wren: qui c'e' solo quello
 che si vede. Tavole approvate (D-132): assets/art/concept/environments/env_narrows_molo_*_01.jpg; il gancio e' di D-136.
@@ -25,6 +25,8 @@ from shapely.ops import unary_union
 QUI = Path(__file__).parent
 sys.path[:0] = [str(QUI), str(QUI.parent)]
 import ampliamento as A  # noqa: E402
+import facce_nascoste  # noqa: E402
+import sfoltisci  # noqa: E402
 import gru_ruota as gr  # noqa: E402
 import orti  # noqa: E402
 import pezzi_veri as pv  # noqa: E402
@@ -37,7 +39,7 @@ BASSO = -1.75  # fin qui le pietre si vedono con la bassa viva
 FERRO = np.array([0.30, 0.22, 0.17])
 RADICE = A.ASSE[:3] + [A.ROTTO[0]]
 BRACCIO = [A.ROTTO[1]] + A.ASSE[3:]
-TESTA, RAGGIO = (3.0, 49.3), 4.95
+TESTA, RAGGIO = A.TESTA, 4.95
 CALDO = np.array([1.08, 1.03, 0.95])
 
 
@@ -460,9 +462,9 @@ def parabordo(c, x, z, dentro):
 
 def segnale(c):
     """Il fuoco che si guarda entrando: palo di quercia in un dado di pietra, pioli per salire a portare la legna, cesto di ferro."""
-    x, z = 0.2, 34.5
+    x, z = A.SEGNALE
     base = CIMA + 0.9
-    for q0, q1, z0, z1 in ((-0.5, 0.18, 33.8, 35.2), (0.18, 0.9, 33.8, 35.2)):  # due pezzi stretti attorno al piede del palo
+    for q0, q1, z0, z1 in ((x - 0.7, x - 0.02, z - 0.7, z + 0.7), (x - 0.02, x + 0.7, z - 0.7, z + 0.7)):  # due pezzi stretti attorno al piede del palo
         for h0, h1 in ((0, 0.44), (0.44, 0.9)):
             su_granito(c, lambda k: pv.blocco(k, "pietra", (q1 - q0 - 0.01, z1 - z0, h1 - h0 - 0.008), lambda p: p + G(q0 + 0.005, z1, CIMA + h0), 0.06, 0.22, 0.008, 0.02, pv.tinta_pietra(k, 1.04), senza=((2, 0),), dentro=0.2))
     trave(c, G(x, z, base - 0.1), G(x, z, CIMA + 4.62), 0.30, 0.30, (0.80, 0.70, 0.60), tondo=0.03, passo=0.3, storta=0.014)
@@ -545,7 +547,7 @@ def sacco(c, dove, gira, lungo=0.78, largo=0.46, alto=0.24):
 
 def sale_sotto_tela(c):
     """Sacchi di sale sollevati da terra e coperti: l'umido li scioglie."""
-    x0, x1, z0, z1 = 12.6, 15.0, 48.5, 49.7
+    x0, x1, z0, z1 = A.SALE_SOTTO_TELA
     bancale(c, x0 + 0.1, x1 - 0.1, z0 + 0.05, z1 - 0.05)
     for fila in range(3):
         for i in range(3 - (fila == 2)):
@@ -786,6 +788,44 @@ def gradini_di_terra(c):
                 c.parti["granito_molo"].append((np.c_[p_[:, :2], np.minimum(p_[:, 2], alto)], f[giu], uv[giu], col, liscio))
 
 
+# pezzi lunghi divisi in due, di qua e di la' di questa z: ognuno passa alla versione lontana per conto suo
+DIVISI = {"RadiceMuriA": 24.5, "RadicePiano": 36.0, "RadiceParapetto": 36.0}
+
+
+def errore(nome, punti):
+    """Di quanto puo' spostarsi la superficie togliendo un punto (m): i muri si guardano da oltre l'acqua, il resto ci si cammina accanto."""
+    return np.where(punti[:, 1] < BASSO, 0.03, 0.012 if "Muri" in nome or nome in ("Breccia", "Testa") else 0.006).astype(np.float32)
+
+
+def parti_di(nome, c):
+    """Il pezzo intero, o le sue due meta'."""
+    if nome not in DIVISI:
+        return [(nome, c)]
+    fuori = []
+    for suffisso, verso in (("", -1), ("2", 1)):
+        k = pv.Cantiere(1)
+        for m, v in c.parti.items():
+            for p, f, uv, col, liscio in v:
+                z = -p[:, 1] - DIVISI[nome]
+                if min(z.max(), -z.min()) > 3.0:  # il fondo sotto le lastre sta a cavallo: si divide per facce
+                    di_qua = z[f].mean(1) * verso >= 0
+                    usati, giri = np.unique(f[di_qua], return_inverse=True)
+                    p, f, uv, col = p[usati], giri.reshape(-1, f.shape[1]), uv[di_qua], np.broadcast_to(col, (len(p), 3))[usati]
+                elif z.mean() * verso < 0:
+                    continue
+                k.parti[m].append((p, f, uv, col, liscio))
+        fuori.append((nome + suffisso, k))
+    return fuori
+
+
+DUE_FACCE = ("alga_risacca", "tela_ocra")
+A_GALLA = ("Galleggiante", "Gomena")
+
+
+def triangoli(o):
+    return sum(len(p.vertices) - 2 for p in o.data.polygons)
+
+
 def costruisci():
     gancio, braccio, testa = forme()
 
@@ -816,7 +856,7 @@ def costruisci():
             anello_ormeggio(c, x, z, n)
 
     def para_braccio(c):
-        asse = BRACCIO[:2] + [(8.0, 48.87)]
+        asse = BRACCIO[:2] + [(8.0, 60.87)]
         parapetto(c, asse)
 
     def testata(c):
@@ -845,8 +885,8 @@ def costruisci():
     def gancio_sopra(c):
         lastrico(c, A.GANCIO, -2.3, 1.9, gancio)
         parapetto(c, A.GANCIO)
-        for z in (42.5, 37.5):
-            bitta(c, 2.85, z)
+        for x, z in A.BITTE_GANCIO:
+            bitta(c, x, z)
 
     def attracco(c):
         scala_attracco(c)
@@ -856,8 +896,8 @@ def costruisci():
             parabordo(c, x, z, (0.13, 1.0))
 
     def merci(c):
-        for i in range(3):
-            ardesie(c, 17.2 + 1.1 * i, 48.0, i)
+        for i, (x, z) in enumerate(A.ARDESIE):
+            ardesie(c, x, z, i)
         sale_sotto_tela(c)
         carriola(c, *A.CARRIOLA)
 
@@ -865,7 +905,7 @@ def costruisci():
               "BraccioMuri": lambda c: muri(c, BRACCIO), "BraccioPiano": lambda c: lastrico(c, BRACCIO, -2.3, 2.3, braccio), "BraccioParapetto": para_braccio,
               "Testa": lambda c: alleggerisci(c, testata, 1.2), "GancioMuri": gancio_muri, "Gancio": gancio_sopra, "Segnale": lambda c: alleggerisci(c, segnale, 1.5), "Attracco": attracco, "Merci": lambda c: alleggerisci(c, merci, 1.7), "Alghe": alghe,
               "Galleggiante0": lambda c: alleggerisci(c, lambda k: galleggiante(k, 31), 2.5), "Galleggiante1": lambda c: alleggerisci(c, lambda k: galleggiante(k, 32), 2.5), "Gomena": gomena}
-    conti, far = {}, {}
+    conti, far, vicini = {}, {}, {}
     for prefisso in ("", "Lontano_"):
         orti.LONTANO = bool(prefisso)
         if prefisso:
@@ -877,12 +917,21 @@ def costruisci():
             senza_nulle(c)
             if prefisso:  # le facce delle casse restano piane
                 c.parti = {m: [(*q[:4], q[4] and len(q[0]) > 20) for q in v] for m, v in c.parti.items()}
-            o = c.finisci(prefisso + nome)
-            if nome == "Alghe":  # i colori dell'alga sono numeri per lo shader, non tinte
-                o.data.materials[0].name = "alga_risacca"
-            conti[o.name] = sum(len(p.vertices) - 2 for p in o.data.polygons)
-            if not prefisso:
-                far[nome] = float(math.ceil(14 + max(o.dimensions) / 2))
+            for titolo, parte in parti_di(nome, c):
+                o = parte.finisci(prefisso + titolo)
+                if nome == "Alghe":  # i colori dell'alga sono numeri per lo shader, non tinte
+                    o.data.materials[0].name = "alga_risacca"
+                conti[o.name] = triangoli(o)
+                if not prefisso:
+                    vicini[titolo] = o
+                    far[titolo] = float(math.ceil(14 + max(o.dimensions) / 2))
+        if not prefisso:
+            # cio' che galleggia si muove: si guarda da solo, e non copre il molo
+            for gruppo in [[o for n, o in vicini.items() if not n.startswith(A_GALLA)]] + [[o] for n, o in vicini.items() if n.startswith(A_GALLA)]:
+                facce_nascoste.togli(gruppo, DUE_FACCE)
+            prima = dict(conti)
+            conti.update({n: triangoli(o) for n, o in vicini.items()})
+            print("facce nascoste tolte:", sum(prima.values()), "->", sum(conti.values()), "triangoli")
     gr.alla_buona(vero=True)
     orti.LONTANO = False
     print("vicino", sum(v for k, v in conti.items() if not k.startswith("L")), "lontano", sum(v for k, v in conti.items() if k.startswith("L")))
@@ -932,4 +981,7 @@ if __name__ == "__main__":
     bpy.ops.wm.read_factory_settings(use_empty=True)
     costruisci()
     bpy.ops.export_scene.gltf(filepath=str(Path(sys.argv[1]) / "molo.glb"), **orti.FILE)
+    conti = sfoltisci.sfoltisci(str(Path(sys.argv[1]) / "molo.glb"), errore, lambda nome, materiale: nome.startswith("Lontano_") or materiale in DUE_FACCE)
+    conti = {n: q for n, q in conti.items() if not n.startswith("Lontano_")}
+    print("sfoltiti:", sum(q[0] for q in conti.values()), "->", sum(q[1] for q in conti.values()), {n: q[1] for n, q in conti.items()})
     scogliera(sys.argv[2])

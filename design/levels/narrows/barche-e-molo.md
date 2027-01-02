@@ -1,12 +1,12 @@
 # Barche e molo vecchio: quanto spazio c'è
 
-2/1/2027. Valerio, 13:59 UTC: lo spazio interno al molo è dove entrano le barche? Sembra poco. **Stato: scelta la C, molo 12 m più al largo (Valerio, 14:12 UTC, D-146). I modelli non sono ancora cambiati.**
+2/1/2027. Valerio, 13:59 UTC: lo spazio interno al molo è dove entrano le barche? Sembra poco. **Stato: scelta la C, molo 12 m più al largo (Valerio, 14:12 UTC, D-146). Molo spostato e modello rigenerato lo stesso giorno, da approvare.**
 
-**In breve:** sì, si entra lì, ed è stretto davvero. Com'è modellato oggi ci passano solo barche fino a 14 m. Il molo si sposta 12 m più al largo (C).
+**In breve:** sì, si entra lì. Il primo modello faceva passare solo barche fino a 14 m; con il molo 12 m più al largo (C) entra anche una cocca di 23 m.
 
-[Tavola con le quattro piante](../../../production/qa/evidence/narrows-porto/spazio-barche-molo-2027-01-02.jpg). Si rifà con `python3 tools/blender/narrows_porto/zone/spazio_barche.py CARTELLA`, poi `... CARTELLA tavola FOTO.jpg`. Non tocca i dati del gioco.
+[Tavola con le quattro piante](../../../production/qa/evidence/narrows-porto/spazio-barche-molo-2027-01-02.jpg). È del confronto fra le proposte: il codice che la disegnava è nella storia di `spazio_barche.py` (commit 3e5fde4d). Le misure di adesso si rifanno con `python3 tools/blender/narrows_porto/zone/spazio_barche.py CARTELLA`.
 
-## Misure di oggi
+## Misure prima dello spostamento
 
 | Che cosa | Misura |
 | --- | --- |
@@ -56,12 +56,24 @@ Provate e scartate: senza gancio (onda 0,73 all'attracco); 8 m più al largo (la
 
 **Quanto è solido il risultato per la cocca**, il cui pescaggio è una stima: con 1,5 m d'aria per lato e 2,7 m di pescaggio insieme, in C attracca ancora sempre, in B solo con l'acqua alta.
 
-## Lavoro da fare (C)
+## Com'è adesso
 
-1. `ampliamento.py`, +12 a ogni z del molo oltre la radice: `ASSE` (46,13) (46,36) (38,50) (22,59) (7,61); `GANCIO` (1,5; 58,5) (1,5; 45,3); anche `ACCOSTO`, scala, bitte, parabordi, riparo, blocco, anelli, testa, segnale, merci, `PROVE` e `LUOGHI`. `CANALE` = (-16,46) (-8,37) (1,5,33,5) (12,37) (16,47), `MEZZO_CANALE` 7. `GALLEGGIANTI` = (32,0, 48,8) (35,2, 47,0). Poi dati e mare: l'onda deve tornare 0,33 all'attracco.
-2. `molo.py` legge quasi tutto da lì. A mano: testa, segnale, bitte del gancio, merci, distanze dei modelli lontani, ormeggi e anelli nella scena.
-3. Luoghi, percorsi e prove di cammino; prova di entrata con lo scafo.
-4. Foto dalle stesse viste, poi fps e memoria sul PC. In C il muro in più pesa: va misurato.
+La radice è più lunga di 12 m; braccio, testa e gancio sono gli stessi. I due massi appesi alle botti stanno oltre il varco, contro la radice. Misure rifatte sui dati nuovi:
+
+| Che cosa | Misura |
+| --- | --- |
+| Imbocco | 23,7 m |
+| Onda all'attracco, per ogni metro al largo | 0,33, come prima |
+| Onda al varco, lato calmo | 0,53 (era 0,40) |
+| Cocca all'attracco | sempre, anche con la bassa viva |
+| Cocca che si gira dentro | con l'alta morta (+0,18) e oltre; con meno acqua esce di poppa, tirata dai cavi |
+| Dalla spiaggia alla punta | 101 m, 17 s di corsa, circa 2 in più |
+
+**La prova in gioco ora usa lo scafo.** `spazio_barche.py CARTELLA rotta` scrive in `rotta_navi.json` le pose della cocca: entrata con la bassa viva, giro e uscita di prua con l'alta viva. `test_narrows_wider_walk.gd` porta per quelle pose lo scafo intero (`cog_hull.gd`, 23,3 x 7,6 m, pesca 2,3) e guarda urti e fondo. Una prova a parte controlla che lo scafo messo di traverso sul molo o sulla spiaggia venga fermato.
+
+Se cambia `ampliamento.py`: dati, `mare`, `molo.py`, `spazio_barche.py CARTELLA` e poi `... CARTELLA rotta`.
+
+**Manca:** fps e memoria sul PC; le due barche da pesca contro la radice, per cui lo spazio c'è ma che non sono nel gioco.
 
 ## Verifica delle fonti (2/1/2027)
 
