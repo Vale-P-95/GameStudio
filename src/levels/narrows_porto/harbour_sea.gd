@@ -4,6 +4,9 @@
 class_name HarbourSea
 extends Node3D
 
+## The still sea stands now at `height` (m).
+signal level_changed(height: float)
+
 const SEA := preload("res://assets/art/shaders/harbour_sea.gdshader")
 const WET_COAT := preload("res://assets/art/shaders/harbour_wet_coat.gdshader")
 ## Cells on a side of the map, one metre each, and its first corner (x, z).
@@ -33,8 +36,16 @@ const LEGS := 0.16
 
 @export_file("*.bin") var map_path := "res://src/levels/narrows_porto/data/porto_mare.bin"
 @export_file("*.bin") var edges_path := "res://src/levels/narrows_porto/data/porto_sponde.bin"
-## Height of the still sea (m).
-@export var level := -0.3
+## Height of the still sea (m). Everything reads it from here, and the shaders from the global
+## `sea_level`, that only this writes. Only the tide changes it (TideKeeper).
+@export var level := -0.3:
+	set(value):
+		if value == level:
+			return
+		level = value
+		if water != null:
+			_tell_level()
+			level_changed.emit(level)
 ## Half the height of the swell out at sea (m): 0.22 on a fair day.
 @export var swell := 0.22
 ## Half side of the sheet of water that follows the camera (m), and its cells on a side.
@@ -58,6 +69,8 @@ var feet: WadingFeet
 ## Who the water holds back.
 var wader: Player
 
+## The level it was built at: the one of the maps of waves and edges, and of the wet coat.
+var _built_at := -0.3
 var _paint: ShaderMaterial
 var _afloat: Array[Node3D] = []
 var _afloat_size: PackedVector2Array = []
@@ -190,6 +203,7 @@ func sea_at(at: Vector2) -> Color:
 
 ## Lays the bed, painted with `sand`, and the water over it.
 func build(sand: ShaderMaterial, layer: int) -> void:
+	_built_at = level
 	map = read_map(map_path)
 	chart = ImageTexture.create_from_image(map)
 	lace = lace_texture(512)
@@ -201,7 +215,7 @@ func build(sand: ShaderMaterial, layer: int) -> void:
 	water.custom_aabb = AABB(
 		Vector3(-half_size, -3.0, -half_size), Vector3(half_size * 2.0, 6.0, half_size * 2.0)
 	)
-	water.position.y = level
+	_tell_level()
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var paint := ShaderMaterial.new()
 	paint.shader = SEA
@@ -230,12 +244,38 @@ func build(sand: ShaderMaterial, layer: int) -> void:
 	wet.call_deferred(get_parent())
 
 
+func _tell_level() -> void:
+	water.position.y = level
+	RenderingServer.global_shader_parameter_set(&"sea_level", level)
+
+
+## Whether the tide has moved the sea from where it was built.
+func has_moved() -> bool:
+	return not is_equal_approx(level, _built_at)
+
+
+## The spot nearest to `near`, within `reach` (m), with still water between `depths` (m) deep: where
+## the shore is now. Vector2.INF when there is none.
+func shore_near(near: Vector2, reach: float, depths: Vector2) -> Vector2:
+	var best := Vector2.INF
+	var steps := ceili(reach)
+	for i in range(-steps, steps + 1):
+		for j in range(-steps, steps + 1):
+			var at := near + Vector2(i, j)
+			var far := at.distance_to(near)
+			if far > reach or (best.is_finite() and far >= best.distance_to(near)):
+				continue
+			var depth := level - sea_at(at).a
+			if depth >= depths.x and depth <= depths.y:
+				best = at
+	return best
+
+
 ## Gives a material that includes harbour_waves.gdshaderinc what it has to know of this sea.
 func tell(paint: ShaderMaterial) -> void:
 	paint.set_shader_parameter(&"sea_map", chart)
 	paint.set_shader_parameter(&"map_corner", CORNER)
 	paint.set_shader_parameter(&"map_side", float(SIDE))
-	paint.set_shader_parameter(&"sea_level", level)
 	paint.set_shader_parameter(&"swell", swell)
 
 
@@ -255,7 +295,7 @@ func wet(root: Node) -> int:
 		if drawn.material_overlay != null or drawn.material_override is ShaderMaterial:
 			continue
 		var room := drawn.global_transform * drawn.get_aabb()
-		if room.position.y > level + NEVER_WET or room.end.y < level - 0.3:
+		if room.position.y > _built_at + NEVER_WET or room.end.y < _built_at - 0.3:
 			continue
 		if not _by_the_water(room):
 			continue
@@ -272,7 +312,7 @@ func _by_the_water(room: AABB) -> bool:
 	to = (to + Vector2i.ONE).clamp(Vector2i.ZERO, Vector2i.ONE * (SIDE - 1))
 	for j in range(from.y, to.y + 1):
 		for i in range(from.x, to.x + 1):
-			if map.get_pixel(i, j)[BED] < level:
+			if map.get_pixel(i, j)[BED] < _built_at:
 				return true
 	return false
 

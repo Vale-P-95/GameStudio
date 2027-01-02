@@ -26,15 +26,29 @@ const LEAVES := preload("res://assets/art/environments/narrows_riva/foglie_porto
 const STILL_LEAVES := preload(
 	"res://assets/art/environments/narrows_riva/foglie_porto_ferme.gdshader"
 )
+## From the second level on: the relief of a leaf is smaller than a dot of the screen there.
+const FLAT_LEAVES := preload(
+	"res://assets/art/environments/narrows_riva/foglie_porto_lisce.gdshader"
+)
+const STILL_FLAT_LEAVES := preload(
+	"res://assets/art/environments/narrows_riva/foglie_porto_ferme_lisce.gdshader"
+)
 const SHARP_NEEDLES := preload("res://assets/art/environments/narrows_riva/aghi_netti.gdshader")
 const STILL_NEEDLES := preload(
 	"res://assets/art/environments/narrows_riva/aghi_netti_fermi.gdshader"
 )
 const FADED_NEEDLES := preload("res://assets/art/environments/narrows_riva/chiome_porto.gdshader")
+## The leaves without the wind; the needles have their own ways.
+const WITHOUT_WIND: Dictionary[Shader, Shader] = {
+	LEAVES: STILL_LEAVES, FLAT_LEAVES: STILL_FLAT_LEAVES, FADED_NEEDLES: FADED_NEEDLES
+}
+## How much finer than the screen asks the pictures of the leaves are read. FSR 2 has the engine
+## read every picture finer already: more than that only shimmers.
+const SHARPNESS := &"leaf_sharpness"
 
 ## Low plants wear these, and pass from a level to the next by themselves: there are tens of
 ## thousands of them, too many for LevelBlend to follow one by one.
-const SELF_BLENDING: Array[Shader] = [LEAVES, STILL_LEAVES]
+const SELF_BLENDING: Array[Shader] = [LEAVES, STILL_LEAVES, FLAT_LEAVES, STILL_FLAT_LEAVES]
 ## Metres over which one level gives way to the next. Both are drawn there, so it is no wider than
 ## the eye needs: a quarter of a second at her walk, near or far.
 const BAND := 1.2
@@ -53,6 +67,8 @@ const ENDS := &"level_ends"
 static var _still: Dictionary[Material, Material] = {}
 ## The leaves of each level with their distances written in, the same for all the plantings.
 static var _banded: Dictionary[Array, Material] = {}
+## The same without the relief of the leaves, for the middle level.
+static var _flat: Dictionary[Material, Material] = {}
 
 ## All the plants, one mesh for each shape and level: armeria_a_l0, armeria_a_l1 and so on.
 @export var library: PackedScene
@@ -159,9 +175,15 @@ func _edge_needles() -> void:
 	if not is_inside_tree():
 		return
 	_edged_for = get_viewport().scaling_3d_mode
-	var sharp := sharp_needles and _edged_for == Viewport.SCALING_3D_MODE_FSR2
+	var rebuilt := _edged_for == Viewport.SCALING_3D_MODE_FSR2
+	RenderingServer.global_shader_parameter_set(SHARPNESS, sharpness_for(_edged_for))
 	for needles in _needles:
-		needles.shader = _needles[needles] if sharp else FADED_NEEDLES
+		needles.shader = _needles[needles] if sharp_needles and rebuilt else FADED_NEEDLES
+
+
+## The value of SHARPNESS for a way of rebuilding the picture (Viewport.Scaling3DMode).
+static func sharpness_for(mode: int) -> float:
+	return 0.0 if mode == Viewport.SCALING_3D_MODE_FSR2 else 1.0
 
 
 ## The materials of leaves that stand still because they are far, needles aside.
@@ -322,17 +344,20 @@ func _read_library() -> void:
 		return
 	var built := library.instantiate()
 	for found: MeshInstance3D in built.find_children("*", "MeshInstance3D", true, false):
-		_dress(found.mesh, String(found.name).ends_with("_l%d" % (LEVELS - 1)))
+		_dress(found.mesh, String(found.name).right(1).to_int())
 		_meshes[String(found.name)] = found.mesh
 	built.free()
 
 
-func _dress(mesh: Mesh, far: bool) -> void:
+func _dress(mesh: Mesh, level: int) -> void:
+	var far := level == LEVELS - 1
 	for i in mesh.get_surface_count():
 		var worn := mesh.surface_get_material(i)
 		# A mesh already dressed has a material without a name of its own.
 		if not worn.resource_name.is_empty():
 			worn = load(TideCorner.MATERIALS % worn.resource_name) as Material
+			if level > 0:
+				worn = flat_of(worn)
 			if far:
 				worn = still_of(worn)
 			mesh.surface_set_material(i, worn)
@@ -345,11 +370,23 @@ func _dress(mesh: Mesh, far: bool) -> void:
 ## What `worn` becomes where the wind is too small to be seen, or itself if it is not of leaves.
 static func still_of(worn: Material) -> Material:
 	var leaves := worn as ShaderMaterial
-	if leaves == null or leaves.shader not in [LEAVES, FADED_NEEDLES]:
+	if leaves == null or not WITHOUT_WIND.has(leaves.shader):
 		return worn
 	if not _still.has(worn):
 		var still := leaves.duplicate() as ShaderMaterial
-		if still.shader == LEAVES:
-			still.shader = STILL_LEAVES
+		still.shader = WITHOUT_WIND[leaves.shader]
 		_still[worn] = still
 	return _still[worn]
+
+
+## What `worn` becomes where the relief of a leaf is too small to be seen, or itself if it is not
+## of leaves. The needles keep theirs.
+static func flat_of(worn: Material) -> Material:
+	var leaves := worn as ShaderMaterial
+	if leaves == null or leaves.shader != LEAVES:
+		return worn
+	if not _flat.has(worn):
+		var flat := leaves.duplicate() as ShaderMaterial
+		flat.shader = FLAT_LEAVES
+		_flat[worn] = flat
+	return _flat[worn]
