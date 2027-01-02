@@ -31,22 +31,54 @@ const LEAN := 0.105
 ## Boards of the hold and highest of the rim, from under the keel (m).
 const BOARDS := 0.203
 const RIM := 1.64
-## How much of a wave it takes: it is longer than most of them.
-const TAKES := 0.5
+## Middle of the weight of the boat with its load, from under the keel: a hair toward the sea, so it
+## always settles on the leg of that side (m).
+const WEIGHT := Vector3(0.0, 0.62, 0.006)
+## Half widths at the waterline, from bow to stern, over the half length (m).
+const BEAMS := [0.42, 0.8, 0.93, 0.8, 0.42]
+const BEAMS_HALF := 2.75
+## How much higher the bottom lies at the side than at the keel (share of the half width).
+const RISES := 0.5
+## The ends of the keel and the feet of the two legs, which touch the sand (m).
+const KEEL_ENDS := 2.3
+const LEGS_OUT := 1.155
+## Farther than this from the camera nobody sees it move (m).
+const SEEN := 110.0
+## Wren with what she carries (kg).
+const WREN := 62.0
+## Slower than this (m/s and rad/s) on dry sand it is still.
+const STILL := 0.004
+## The sea that changes by more than this in one step has not risen: another hour was chosen (m).
+const ANOTHER_HOUR := 0.1
 ## Half the inside of the hull at the height of LID, every half metre from the bow (m): no water
 ## is drawn inside it.
 const INSIDE := [0.14, 0.37, 0.58, 0.74, 0.84, 0.89, 0.89, 0.84, 0.74, 0.58, 0.37, 0.14]
 const INSIDE_HALF := 2.75
 const LID := 0.52
-## The bitts its two lines go from, and where they are made fast: the lowest ring in the wall of
-## the quay and a stake in the sand.
-const BITTS: Array[Vector3] = [Vector3(-1.98, 1.49, -0.69), Vector3(1.73, 1.45, -0.77)]
-const FAST: Array[Vector3] = [Vector3(2.86, 1.2, 0.17), Vector3(13.28, 0.92, 2.05)]
+## Where its four lines leave it, two toward the quay and two toward the sea, and where they are
+## made fast: the lowest ring in the wall of the quay and three stakes in the sand. Two alone would
+## let the swell carry it against the wall.
+const BITTS: Array[Vector3] = [
+	Vector3(-1.98, 1.49, -0.69),
+	Vector3(1.73, 1.45, -0.77),
+	Vector3(-1.9, 1.42, 0.7),
+	Vector3(1.8, 1.4, 0.78),
+]
+const FAST: Array[Vector3] = [
+	Vector3(2.86, 1.2, 0.17),
+	Vector3(13.28, 0.92, 2.05),
+	Vector3(3.0, 0.3, 6.6),
+	Vector3(13.0, 0.3, 6.6),
+]
 const STAKE := Vector3(13.2, 0.0, 2.0)
+## The stakes toward the sea are driven in deeper (m).
+const SEA_STAKES := -0.62
 ## Rope left over in them when they are stretched the most (share of it), and its half thickness.
 const SLACK := 0.02
 const LINE_RADIUS := 0.013
 const LINE_PIECES := 14
+## Rope left over at the highest tide for the boat to move in (m).
+const PLAY := 0.12
 
 ## The deck of the raft over the water, and its casks under the deck (m).
 const RAFT_DECK := 0.6
@@ -66,6 +98,9 @@ const DECK_THICK := 0.2
 const TREAD := 0.28
 const RISE := 0.2
 
+## The boat as the water moves it.
+var hull: FloatingHull
+
 var _level: NarrowsPorto
 var _sea: HarbourSea
 var _crane: HarbourCrane
@@ -74,6 +109,15 @@ var _raft_works: RaftWorks
 var _wheels: TideWheels
 var _stones: Array[Node3D] = []
 var _boat: AnimatableBody3D
+## The map of the sea under each part of the bottom, and the next one to read again: it hardly
+## changes where a moored boat goes.
+var _under: Array[Color] = []
+var _reads := 0
+var _wind := Vector2.ZERO
+var _way := Vector2.ZERO
+var _fell := 0.0
+var _resting_at := INF
+var _level_before := INF
 var _lines: Array[ArrayMesh] = []
 var _lengths := PackedFloat32Array()
 var _drawn_at := Transform3D(Basis.IDENTITY, Vector3.INF)
@@ -96,6 +140,7 @@ func serve(level: NarrowsPorto) -> void:
 	_raft_before = Vector2(_raft.near.y, _raft.far.y)
 	_build_boat()
 	_build_lines()
+	_make_hull()
 	_build_wheels()
 	_build_landings()
 	for title in LANDINGS:
@@ -117,7 +162,11 @@ func _switch(on: bool) -> void:
 		shape.set_deferred(&"disabled", on)
 	_raft_works.run_over(_wheels if on else null)
 	set_physics_process(on)
+	# Without lamps a finished corner rests: the lines and the stones would never be drawn.
+	set_process(on)
+	_sea.pushers.clear()
 	if on:
+		_start()
 		_settle()
 		return
 	_crane.boat_lies(_crane_before[0], _crane_before[1], _crane_before[2])
@@ -126,7 +175,8 @@ func _switch(on: bool) -> void:
 	_raft_works.guard_at(_raft_before.x)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	_sail(delta)
 	_settle()
 
 
@@ -138,8 +188,9 @@ func _process(delta: float) -> void:
 	_stones[0].position = _wheels.stone_near
 	_stones[1].position = _wheels.stone_far
 	var at := _boat.get_global_transform_interpolated()
-	var moved := at.origin.distance_to(_drawn_at.origin)
-	if moved > RaftWorks.MOVED or absf(at.basis.y.z - _drawn_at.basis.y.z) > RaftWorks.MOVED:
+	var moved := (at * BITTS[0]).distance_to(_drawn_at * BITTS[0])
+	moved = maxf(moved, (at * BITTS[3]).distance_to(_drawn_at * BITTS[3]))
+	if not is_finite(moved) or moved > RaftWorks.MOVED:
 		_drawn_at = at
 		for i in _lines.size():
 			RaftWorks.lay(_lines[i], line_of(at * BITTS[i], FAST[i], _lengths[i]), LINE_RADIUS)
@@ -147,17 +198,141 @@ func _process(delta: float) -> void:
 
 ## Everything where the sea of this moment puts it.
 func _settle() -> void:
-	var pose := boat_pose(_sea.level)
+	var at := hull.place
+	var leans := absf(at.basis.z.y)
+	var middle := Vector2(at.origin.x, at.origin.z)
 	_crane.boat_lies(
-		Rect2(BOAT - BOAT_HALF, BOAT_HALF * 2.0).grow(RIM * sin(pose.y)),
-		pose.x + BOARDS + sin(pose.y) * HarbourCrane.BASKET,
-		pose.x + RIM + sin(pose.y) * BOAT_HALF.y
+		Rect2(middle - BOAT_HALF, BOAT_HALF * 2.0).grow(RIM * leans),
+		at.origin.y + BOARDS + leans * HarbourCrane.BASKET,
+		at.origin.y + RIM + leans * BOAT_HALF.y
 	)
-	_boat.transform = _boat_at(pose, _wave(BOAT) * TAKES * afloat(_sea.level))
+	_boat.transform = at
 	_raft.aground = _sea.level < RAFT_SAILS
 	var bob := _wave(Vector2(_raft.place().x, _raft.place().z)) * RAFT_TAKES
 	_raft.float_at(_raft_deck(_raft.near, bob), _raft_deck(_raft.far, bob))
 	_raft_works.guard_at(_raft.height())
+
+
+## The boat where the still sea of now leaves it, before the waves begin to move it.
+func _start() -> void:
+	var pose := boat_pose(_sea.level)
+	hull.place = _boat_at(pose, 0.0)
+	hull.speed = Vector3.ZERO
+	hull.turning = Vector3.ZERO
+	_resting_at = INF
+	_level_before = _sea.level
+	_look_under(true)
+
+
+## One step of the boat on the water.
+func _sail(delta: float) -> void:
+	if absf(_sea.level - _level_before) > ANOTHER_HOUR:
+		_start()
+	var camera := get_viewport().get_camera_3d()
+	if camera != null and camera.global_position.distance_to(hull.place.origin) > SEEN:
+		# Too far to be seen moving: where the still sea would have it.
+		if _resting_at != _sea.level:
+			_start()
+			_resting_at = _sea.level
+		_sea.pushers.clear()
+		return
+	_level_before = _sea.level
+	var aboard := _weigh_wren()
+	# Dry and still, with the sea where it was: nothing to work out.
+	if _resting_at == _sea.level and not aboard:
+		return
+	_resting_at = INF
+	_look_under(false)
+	hull.step(delta)
+	_sea.pushers.clear()
+	if hull.wetted > 0.0:
+		var push := HarbourSwell.push_of(hull.slap)
+		for to: float in [-1.0, 1.0]:
+			var end := hull.place * Vector3(to * 1.3, 0.0, 0.0)
+			_sea.pushers.append(Vector4(end.x, end.z, 0.85, push * hull.wetted))
+	elif hull.speed.length() < STILL and hull.turning.length() < STILL:
+		_resting_at = _sea.level
+
+
+## Her weight where she stands, and the blow when she jumps in. True if she is aboard.
+func _weigh_wren() -> bool:
+	var wren := _level.player
+	hull.load_mass = 0.0
+	if wren == null:
+		return false
+	var at := hull.place.affine_inverse() * wren.global_position
+	var aboard := absf(at.x) < BOAT_HALF.x and absf(at.z) < BOAT_HALF.y and at.y > 0.0
+	aboard = aboard and at.y < RIM + 1.2
+	if not aboard or not wren.is_on_floor():
+		_fell = minf(wren.velocity.y, 0.0) if aboard else 0.0
+		return aboard
+	hull.load_at = wren.global_position
+	hull.load_mass = WREN
+	if _fell < -0.5:
+		hull.strike(wren.global_position, Vector3.UP * WREN * _fell)
+	_fell = 0.0
+	return true
+
+
+## Reads the map of the sea again: under one column a tick, or under `all` of them.
+func _look_under(all: bool) -> void:
+	var count := hull.columns.size()
+	if all:
+		_under.resize(count + 1)
+	_wind = _sea.blows()
+	for i in count + 1 if all else 1:
+		var which := i if all else _reads
+		if which < count:
+			var at := hull.place * hull.columns[which]
+			_under[which] = _sea.sea_at(Vector2(at.x, at.z))
+		else:
+			_look_along()
+	_reads = (_reads + 1) % (count + 1)
+
+
+## The middle of the boat, and the way the swell takes there: where it comes later.
+func _look_along() -> void:
+	var at := Vector2(hull.place.origin.x, hull.place.origin.z)
+	_under[-1] = _sea.sea_at(at)
+	var late := Vector2(
+		_sea.sea_at(at + Vector2.RIGHT).r - _sea.sea_at(at + Vector2.LEFT).r,
+		_sea.sea_at(at + Vector2.DOWN).r - _sea.sea_at(at + Vector2.UP).r
+	)
+	_way = late.normalized()
+
+
+func _water_over(column: int, at: Vector2) -> float:
+	return _sea.level + _sea.waves_over(at, _under[column], _sea.time, _wind)
+
+
+## How the water moves with the swell where the boat is (m/s): in the shallows it all goes to and
+## fro, as fast as the wave is high.
+func _water_goes(at: Vector2) -> Vector3:
+	var here := _under[-1]
+	var now := HarbourSwell.height(at, here, _sea.time, _sea.level, _sea.swell)
+	var then := HarbourSwell.height(at, here, _sea.time + 0.05, _sea.level, _sea.swell)
+	var deep := maxf(_sea.level - here.a, 0.3)
+	var goes := _way * clampf(now, -deep, deep) * sqrt(FloatingHull.GRAVITY / deep)
+	return Vector3(goes.x, (then - now) / 0.05, goes.y)
+
+
+func _make_hull() -> void:
+	hull = FloatingHull.new()
+	hull.shape(PackedFloat32Array(BEAMS), BEAMS_HALF, RISES, RIM)
+	hull.weight_at = WEIGHT
+	hull.gyration = Vector3(0.93, 1.9, 1.9)
+	hull.side = Vector2(0.5, 2.0)
+	for to: float in [-1.0, 1.0]:
+		hull.feet.append(Vector3(to * KEEL_ENDS, 0.0, 0.0))
+		hull.feet.append(Vector3(0.0, tan(LEAN) * LEGS_OUT, to * LEGS_OUT))
+	hull.bitts = PackedVector3Array(BITTS)
+	hull.moorings = PackedVector3Array(FAST)
+	hull.lengths = _lengths
+	hull.float_at(DRAUGHT)
+	# The sand gives a little under its weight.
+	hull.bed = SAND + hull.mass * FloatingHull.GRAVITY / (FloatingHull.SAND_STIFF * 3.0)
+	hull.surface = _water_over
+	hull.stream = _water_goes
 
 
 func _wave(at: Vector2) -> float:
@@ -273,7 +448,7 @@ func _lid() -> MeshInstance3D:
 	return drawn
 
 
-## Two lines hold the boat when it floats: each is as long as its farthest pose asks.
+## Four lines hold the boat when it floats: each is as long as its farthest pose asks.
 func _build_lines() -> void:
 	var worn: StandardMaterial3D = load(ROPE).duplicate()
 	worn.albedo_color = RaftWorks.HEMP
@@ -282,7 +457,7 @@ func _build_lines() -> void:
 		for name_of: String in HarbourTide.levels:
 			var at := _boat_at(boat_pose(HarbourTide.levels[name_of]), 0.0)
 			longest = maxf(longest, (at * BITTS[i]).distance_to(FAST[i]))
-		_lengths.append(longest * (1.0 + SLACK))
+		_lengths.append(longest * (1.0 + SLACK) + PLAY)
 		var drawn := MeshInstance3D.new()
 		drawn.name = "Line%d" % i
 		_lines.append(ArrayMesh.new())
@@ -291,7 +466,12 @@ func _build_lines() -> void:
 		drawn.visibility_range_end = _raft_works.rope_until
 		drawn.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		add_child(drawn)
-	(find_child("Piolo", true, false) as Node3D).position = STAKE
+	var stake := find_child("Piolo", true, false) as Node3D
+	stake.position = STAKE
+	for i: int in [2, 3]:
+		var other := stake.duplicate() as Node3D
+		stake.get_parent().add_child(other)
+		other.position = Vector3(FAST[i].x, SEA_STAKES, FAST[i].z)
 
 
 func _build_wheels() -> void:

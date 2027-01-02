@@ -106,8 +106,8 @@ func test_the_basket_comes_down_on_the_boards_of_the_hold() -> void:
 		_level.show_light(light)
 		await PhysicsTicks.run(self, 5)
 		crane._wind(-100.0)
-		var pose := TideWorks.boat_pose(_sea().level)
-		assert_float(crane._bottom()).is_between(pose.x + 0.15, pose.x + 0.3)
+		var keel := _works.hull.place.origin.y
+		assert_float(crane._bottom()).is_between(keel + 0.15, keel + 0.35)
 
 
 func test_she_goes_in_and_out_of_the_hold_dry_and_afloat() -> void:
@@ -184,4 +184,65 @@ func test_deck_and_wren_stay_over_the_water() -> void:
 	await PhysicsTicks.run(self, 5)
 	assert_float(_raft().height()).is_greater(_sea().level + 0.5)
 	assert_float(TideWorks.DECK).is_greater(_sea().level + 0.25)
-	assert_float(_works._boat.position.y).is_greater(0.2)
+	assert_float(_works._boat.position.y).is_greater(0.1)
+
+
+## How far the boat swings in `seconds`: up and down (m), pitch and roll (rad).
+func _swings(seconds: float) -> Vector3:
+	var low := Vector3.INF
+	var high := -Vector3.INF
+	for tick in int(seconds * 60.0):
+		await get_tree().physics_frame
+		var at := _works.hull.place
+		var now := Vector3(at.origin.y, at.basis.x.y, at.basis.z.y)
+		low = low.min(now)
+		high = high.max(now)
+	return high - low
+
+
+func test_the_boat_rides_the_waves_and_rougher_seas_move_it_more() -> void:
+	_level.show_light(DUSK)
+	_level._put(Vector3(8.3, 0.1, 7.5), 0.0)
+	var fair := _sea().swell
+	await PhysicsTicks.run(self, 60)
+	var calm := await _swings(12.0)
+	_sea().swell = fair * 2.0
+	await PhysicsTicks.run(self, 60)
+	var rough := await _swings(12.0)
+	_sea().swell = fair
+	assert_float(calm.x).is_greater(0.02)
+	assert_float(calm.y).is_greater(0.005)
+	assert_float(rough.x).is_greater(calm.x * 1.3)
+	assert_float(rough.length()).is_less(1.2)
+	for line in _works._lines:
+		assert_int(line.get_surface_count()).is_equal(1)
+	var off := _works.hull.place.origin - Vector3(TideWorks.BOAT.x, 0.0, TideWorks.BOAT.y)
+	assert_float(Vector2(off.x, off.z).length()).is_less(1.5)
+
+
+## How much it leans on the whole: the short waves rock it without the swell too.
+func _mean_lean() -> float:
+	var sum := 0.0
+	for tick in 480:
+		await get_tree().physics_frame
+		sum += _works.hull.place.basis.z.y
+	return sum / 480.0
+
+
+func test_she_stays_aboard_and_the_boat_leans_under_her() -> void:
+	_level.show_light(DUSK)
+	_sea().swell = 0.0
+	_works._start()
+	await PhysicsTicks.run(self, 240)
+	var before := await _mean_lean()
+	_level._put(Vector3(8.3, 1.0, 3.75), 0.0)
+	await PhysicsTicks.run(self, 120)
+	var leans := before - await _mean_lean()
+	assert_float(leans).is_between(0.01, 0.2)
+	_sea().swell = 0.44
+	await PhysicsTicks.run(self, 600)
+	_sea().swell = 0.22
+	var at := _works.hull.place.affine_inverse() * _level.player.global_position
+	assert_float(absf(at.x)).is_less(TideWorks.BOAT_HALF.x)
+	assert_float(absf(at.z)).is_less(TideWorks.BOAT_HALF.y)
+	assert_float(at.y).is_between(0.0, 1.0)

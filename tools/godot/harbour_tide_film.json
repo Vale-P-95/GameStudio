@@ -2,4 +2,9 @@
 "barca_secca": {"light": "narrows_noon", "eye": [1.8, 1.7, 7.6], "at": [8.2, 0.9, 3.0], "fov": 55, "seconds": 5, "sea": [-1.467, -1.467]},
 "zattera_piena": {"light": "narrows_dusk", "eye": [-5.0, 3.6, 15.5], "at": [-10.0, 0.9, 5.5], "fov": 58, "seconds": 16, "sea": [0.667, 0.667], "far": true, "wren": [[1.5, 6.5], [-3.5, 6.3], [-7.6, 6.0], [-10.9, 5.9], [-25.3, 5.9], [-29.0, 6.0]], "ride": 3},
 "zattera_bassa": {"light": "narrows_noon", "eye": [-5.0, 3.0, 15.5], "at": [-10.0, 0.3, 5.5], "fov": 58, "seconds": 11, "from": 1.5, "sea": [-0.44, -0.44], "far": true, "wren": [[1.5, 6.5], [-3.5, 6.3], [-7.6, 6.0], [-10.9, 5.9], [-25.3, 5.9], [-29.0, 6.0]], "ride": 3},
-"fune": {"light": "narrows_noon", "eye": [-29.5, 2.7, 11.5], "at": [-22.5, 0.7, 5.0], "fov": 55, "seconds": 8, "sea": [-0.9, 0.667]}}
+"fune": {"light": "narrows_noon", "eye": [-29.5, 2.7, 11.5], "at": [-22.5, 0.7, 5.0], "fov": 55, "seconds": 8, "sea": [-0.9, 0.667]},
+"onde_prima": {"light": "narrows_noon", "eye": [13.2, 2.3, 9.4], "at": [8.0, 1.2, 3.2], "fov": 50, "seconds": 11, "sea": [0.667, 0.667], "stiff": true},
+"onde_calmo": {"light": "narrows_noon", "eye": [13.2, 2.3, 9.4], "at": [8.0, 1.2, 3.2], "fov": 50, "seconds": 11, "sea": [0.667, 0.667]},
+"onde_mosso": {"light": "narrows_noon", "eye": [13.2, 2.3, 9.4], "at": [8.0, 1.2, 3.2], "fov": 50, "seconds": 11, "sea": [0.667, 0.667], "swell": 0.45},
+"onde_wren": {"light": "narrows_noon", "eye": [13.2, 2.6, 8.6], "at": [8.0, 1.3, 3.4], "fov": 50, "seconds": 9, "sea": [0.667, 0.667], "wren": [[8.3, 6.0], [8.3, 3.7]]}
+}

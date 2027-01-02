@@ -61,6 +61,17 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** `tools/art/sheet_light/bake_sheets.py`, con una ricetta per pezzo.
 - **Limiti:** i controlli non vedono una piega brutta: ogni pezzo va guardato da due lati. La tela non urta sé stessa.
 
+### Scafo che galleggia per colonne
+- **Che cosa fa:** Una barca sale, rolla, beccheggia e si sposta secondo le onde, il suo peso, le cime, il fondo e chi sale a bordo.
+- **Stato:** spenta. Barca sotto la gru del porto, con la marea (Y).
+- **Dove sta:** `src/levels/narrows_porto/zone/floating_hull.gd`, `src/levels/narrows_porto/zone/tide_works.gd`, [mare vivo](../../design/levels/narrows/mare-vivo.md).
+- **Costo:** 0,034 ms per passo nel cloud; sul PC **non misurato**.
+- **Fonte:** adattata: spinta sulle parti immerse ([Kerner](https://gamedeveloper.com/programming/water-interaction-model-for-boats-in-video-games)); colonne al posto dei triangoli.
+- **Problema:** la barca andava solo su e giù e le cime erano disegno.
+- **Come funziona:** dieci colonne, due per fetta, messe a 1/√3 della mezza larghezza: così rollano come lo scafo intero. Ognuna spinge quanto l'acqua che sposta; la pendenza dell'onda e l'acqua che va e viene la portano; le cime tirano solo da tese; i piedi toccano la sabbia. La mappa del mare sotto le colonne si rilegge una per volta.
+- **Limiti:** scafi piccoli ormeggiati; non imbarca acqua e non affonda; nessun urto con i muri, la tengono le cime.
+- **Imparato:** la spinta va applicata a metà dell'acqua spostata, non sul fondo della colonna: sul fondo la barca si rovesciava con Wren a bordo. Con due cime dallo stesso lato le onde la portano sempre verso quel lato. Le forze orizzontali si calcolano sugli assi orizzontali, non su quelli inclinati dello scafo.
+
 ### Galleggiamento degli oggetti
 - **Che cosa fa:** Fa galleggiare casse, barche e tronchi secondo il loro peso, seguendo le onde.
 - **Stato:** spenta. Scritta e coperta da un test, ma nessuna terra la usa.
