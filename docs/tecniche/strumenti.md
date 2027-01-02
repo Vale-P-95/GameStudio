@@ -217,6 +217,18 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Misurato:** cloud, primo giro su Stillmere: 30 km, 52.891 oggetti controllati, 64 difetti.
 - **Limiti:** fluidità e lampi richiedono il PC; non guarda creature, dialoghi e interni; non giudica la bellezza. Sul PC gira da solo solo per una notte di prova, approvata una volta.
 
+### Copia leggera per provare il codice senza file pesanti
+- **Che cosa fa:** prova gli script dove i file Git LFS sono solo puntatori, come nel cloud di Codex.
+- **Stato:** strumento in uso. (2/1/2027).
+- **Dove sta:** `tools/ci/progetto_leggero.sh`.
+- **Costo:** nessuno nel gioco: è uno strumento.
+- **Fonte:** inventata.
+- **Problema:** senza i file veri l'importazione dell'intero progetto non finisce (ferma al 9% dopo 9 minuti).
+- **Come funziona:** copia a parte solo script, shader, scene e dati di testo (circa 60 MB), importa quelli e lancia i test indicati.
+- **Come si usa:** `GODOT=/percorso/godot tools/ci/progetto_leggero.sh /tmp/leggero tests/unit/…/test_x.gd`.
+- **Misurato:** circa 20 secondi, importazione compresa.
+- **Limiti:** non partono i test che chiedono modelli, immagini, LimboAI o Terrain3D, anche solo attraverso un'altra classe (per esempio `TideWorks`). Quelli li prova la CI.
+
 ### Import riusato e test in parallelo nella CI
 - **Che cosa fa:** Evita di reimportare i modelli non cambiati e divide i test in gruppi.
 - **Stato:** strumento in uso. (25/12/2026).

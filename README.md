@@ -15,16 +15,17 @@ The current focus is **a single location, brought to a professional level**: the
 - **The harbour and three surrounding areas:** a sea cellar under the inn, a quarry with a pine wood, and a reef with a wrecked ship, reached on a rope-drawn raft
 - **Wren:** walking, sneaking, running, jumping, rolling, vaulting, ledge climbing, and drawing and swinging a sword (there are no enemies yet)
 - **Things to do:** picking up objects and herbs, working the crank crane and the hoist, blowing the lookout horn, checking the map
-- **Atmosphere:** several times of day, a storm, water, wind and weather
+- **Atmosphere:** several times of day, a storm, water, wind and weather, flowers, and lanterns lit at night
+- **Sand** that digs, slides and gets wet under Wren's boots
 
 Several animations and features are placeholders or still being refined.
 
 ### In progress
 
 - **The sea**, which is meant to become the heart of the game and what sets it apart: tides that change the shore, waves and wet sand that follow them, boats and rafts that move with the water. The tide system is partly built and still switched off
-- **A larger map:** an old pier, salt pans, a mill, and a market town east of the harbour, currently in grey-box form
+- **A larger map**, still in separate test scenes: an old pier (already modelled), salt pans, a mill, and a market town east of the harbour (in grey-box form)
 - **Wren's animations and sword handling**
-- **Materials and surfaces**, such as sand that reacts to footsteps
+- **Materials and surfaces**
 - **Performance**
 
 ### Visual direction

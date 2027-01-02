@@ -336,7 +336,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Edifici e oggetti](#edifici-e-oggetti) | 34 | 5 | 28 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
 | [Suono e musica](#suono-e-musica) | 10 | 3 | 3 |
-| [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 23 |  | 1 |
+| [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 24 |  | 1 |
 
 ### Pioggia e bagnato
 
@@ -819,6 +819,7 @@ Schede complete: [tecniche/strumenti.md](tecniche/strumenti.md)
 | <a id="camminata-anti-pop-in-popin_walk"></a>[Camminata anti pop-in (`popin_walk`)](tecniche/strumenti.md#camminata-anti-pop-in-popin_walk) | strumento in uso | Fa camminare Wren e segna ogni scatto e ogni comparsa improvvisa. |
 | <a id="collaudatore-della-telecamera"></a>[Collaudatore della telecamera](tecniche/strumenti.md#collaudatore-della-telecamera) | strumento in uso | Misura quando la telecamera entra nei muri, sott'acqua o dentro Wren. |
 | <a id="collaudatore-automatico"></a>[Collaudatore automatico](tecniche/strumenti.md#collaudatore-automatico) | strumento in uso | Gira da solo per una terra e segnala buchi, incastri e oggetti fuori posto. |
+| <a id="copia-leggera-per-provare-il-codice-senza-file-pesanti"></a>[Copia leggera per provare il codice senza file pesanti](tecniche/strumenti.md#copia-leggera-per-provare-il-codice-senza-file-pesanti) | strumento in uso | prova gli script dove i file Git LFS sono solo puntatori, come nel cloud di Codex. |
 | <a id="import-riusato-e-test-in-parallelo-nella-ci"></a>[Import riusato e test in parallelo nella CI](tecniche/strumenti.md#import-riusato-e-test-in-parallelo-nella-ci) | strumento in uso | Evita di reimportare i modelli non cambiati e divide i test in gruppi. |
 | <a id="laboratorio-della-luce"></a>[Laboratorio della luce](tecniche/strumenti.md#laboratorio-della-luce) | strumento in uso | Prova luce e colori di una terra senza ricaricarla ogni volta. |
 | <a id="film-di-godot-con-prova-di-un-secondo"></a>[Film di Godot con prova di un secondo](tecniche/strumenti.md#film-di-godot-con-prova-di-un-secondo) | strumento in uso | Gira un filmato con Godot e prima controlla con un secondo di prova che tutto funzioni. |
