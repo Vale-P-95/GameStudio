@@ -1,4 +1,4 @@
-"""Che cosa c'e' nel porto a zone e dove puo' nascere una pianta: parti comuni a semina_scogliera.py e semina_fiori.py.
+"""Che cosa c'e' nel porto a zone e dove puo' nascere una pianta: parti comuni a semina_scogliera.py e semina_composta.py.
 
 Il primo argomento dello script che la usa e' la cartella con suolo.json, suolo.bin (ground_faces.tscn) e piante.json (harbour_plants.tscn).
 """
