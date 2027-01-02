@@ -43,14 +43,9 @@ func _enter_tree() -> void:
 ## What the zones have, and the new places with it, before anything is built.
 func _build() -> void:
 	var wider: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(WIDER))
-	data["pezzi"] = data["pezzi"].filter(
-		func(piece: Dictionary) -> bool: return not _gives_way(piece, wider["toglie"])
-	)
-	for kind in LISTS:
-		data[kind].append_array(wider[kind])
-	for kind in TABLES:
-		data[kind].merge(wider[kind])
+	_join(wider)
 	data["rotta"] = wider["rotta"]
+	_extend()
 	tints.merge(new_tints)
 	for path in hides:
 		var hidden := get_node_or_null(path) as Node3D
@@ -58,6 +53,22 @@ func _build() -> void:
 			hidden.visible = false
 	_cut_the_beach()
 	super()
+
+
+## For a scene that adds a plan of its own to this one.
+func _extend() -> void:
+	pass
+
+
+## Puts the pieces, ways and places of another plan in this one, after what gives way to them.
+func _join(plan: Dictionary) -> void:
+	data["pezzi"] = data["pezzi"].filter(
+		func(piece: Dictionary) -> bool: return not _gives_way(piece, plan["toglie"])
+	)
+	for kind in LISTS:
+		data[kind].append_array(plan.get(kind, []))
+	for kind in TABLES:
+		data[kind].merge(plan[kind])
 
 
 ## A rope is drawn by the plan: of the ladder it only has the climb.

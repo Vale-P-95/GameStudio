@@ -3,8 +3,9 @@
 ##
 ##   godot --path . res://src/levels/narrows_porto/zone/zone_tour.tscn -- [film=DIR] [part=all]
 ##     [light=narrows_noon] [views=FILE] [bench=FILE] [grey=1] [after=0]
-## part: all, quarry, cellar, reef; wreck goes round the ship alone. review shows every climb and
-## jump of zone/revisione.py, one after the other; ways=2,5 only those, by number from 0.
+## part: all, or some of quarry, cellar, reef with a comma between; wreck goes round the ship
+## alone. review shows every climb and jump of zone/revisione.py, one after the other; ways=2,5
+## only those, by number from 0.
 ## film: writes a JPEG per frame (add --fixed-fps 30). bench:
 ## writes the times of the frames and the video memory. views: draws only the still views of the
 ## JSON file into film, {"name": {"eye": [x, y, z], "at": [x, y, z], "fov": 55, "light": "..."}}, or
@@ -105,6 +106,8 @@ const PITCH_DOWN := -0.3
 ## Seconds of drawing before the first frame that counts, and longest wait for a step forward.
 const SETTLE := 0.8
 const PATIENCE := 20.0
+## A part that begins farther than this (m) from where she is begins with a cut.
+const NEXT_DOOR := 4.0
 
 var _level: NarrowsZone
 var _wren: Player
@@ -122,7 +125,7 @@ var _ticks := 0
 func _ready() -> void:
 	for word in OS.get_cmdline_user_args():
 		_options[word.get_slice("=", 0)] = word.get_slice("=", 1)
-	_level = LEVEL.instantiate()
+	_level = _make_level()
 	if _options.has("grey"):
 		_strip()
 	add_child(_level)
@@ -146,7 +149,7 @@ func _ready() -> void:
 			await _show_review()
 			get_tree().quit()
 			return
-		for title: String in PARTS if part == "all" else [part]:
+		for title: String in PARTS if part == "all" else part.split(","):
 			if not await _go_round(title):
 				break
 	if _options.has("bench"):
@@ -154,8 +157,20 @@ func _ready() -> void:
 	get_tree().quit()
 
 
+## The place to go round, for a tour of another scene of the harbour.
+func _make_level() -> NarrowsZone:
+	return LEVEL.instantiate()
+
+
+## The corners of a part, x and z.
+func _way_of(title: String) -> Array:
+	return PARTS.get(title, [])
+
+
 ## Takes away what is finished, before the harbour is raised: its grey volumes come back.
 func _strip() -> void:
+	# Bare volumes have nothing to compile ahead, and without a video card it takes minutes.
+	get_node("/root/PipelineWarmup").set_process(false)
 	for child in _level.get_children():
 		if child is FinishedCorner or child is LitRoom:
 			_level.remove_child(child)
@@ -202,11 +217,14 @@ func _physics_process(_delta: float) -> void:
 
 
 func _go_round(title: String) -> bool:
-	var way: Array = PARTS.get(title, [])
+	var way := _way_of(title)
 	if title == WRECK:
 		for corner: Array in _level.data["giro_del_relitto"]:
 			way.append(Vector2(corner[0], corner[2]))
-	if _clock == 0.0:
+	if _clock == 0.0 or _flat().distance_to(way[0]) > NEXT_DOOR:
+		var start := _clock
+		_goal = Vector2.INF
+		_wren.input.move = Vector2.ZERO
 		var spot := _on_ground(way[0])
 		_wren.global_position = spot
 		_wren.velocity = Vector3.ZERO
@@ -214,7 +232,7 @@ func _go_round(title: String) -> bool:
 		_wren.visual.rotation.y = _wren.camera_rig.yaw
 		_wren.camera_rig.pitch = PITCH
 		_wren.camera_rig.snap()
-		while _clock < SETTLE:
+		while _clock - start < SETTLE:
 			await get_tree().process_frame
 			_clock += get_process_delta_time()
 	var from := _clock
