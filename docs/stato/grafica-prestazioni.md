@@ -85,6 +85,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 ## Prossimo passo
 - **Porto, 1/1/2027:** in QHD gli fps sono crollati (27-36 camminando), quasi certamente per la memoria video piena. Passi da 1 a 5 approvati (D-128), si parte dal vecchio Wren: [piano del 1/1/2027](../ricerche/alleggerimento/piano-2027-01-01.md).
 
+- **Da provare, 2/1/2027:** cinque tecniche nuove in ordine, nessuna ancora misurata, con l'esito delle sette di prima: [secondo giro](../ricerche/alleggerimento/tecniche-nuove-giro-2-2027-01-02.md). Prima: ombre con metà letture e stesso bordo.
 - **Sette tecniche nuove, esito al 2/1/2027:** la 2 (niente vento oltre 26 m) e la 3 (pini a ritaglio netto con FSR 2) sono nel gioco con la PR 1069; la 4 (lanterna e piante) è approvata e aspetta l'unione (PR 1095); la 1 (Direct3D 12) è in coda sul PC; la 5, la 6 e la 7 non sono provate: [altre tecniche degli studi](../ricerche/alleggerimento/tecniche-nuove-2027-01-02.md).
 
 Un giro unico di misure sul PC, poi decidere quali tecniche accendere.
