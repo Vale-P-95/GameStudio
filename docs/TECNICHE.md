@@ -911,6 +911,7 @@ Non rifarle senza un motivo nuovo: il perché è nella scheda.
 - **Accordo di fase dei piedi** al ritorno al passo e **tetto alla velocità di rotazione delle ossa** (`LimitAngularVelocityModifier3D`): [animazioni](ricerche/animazioni/README.md).
 - **Cottura da alto a basso e normali pesate con forza delle facce:** [modellazione](ricerche/modellazione-blender/README.md).
 - **Vento spento da lontano, pini netti con FSR 2, lanterne ferme, memoria con priorità, texture a campione:** [altre tecniche degli studi, 2/1/2027](ricerche/alleggerimento/tecniche-nuove-2027-01-02.md).
+- **Ombre del porto con metà letture e stesso bordo, vento delle foglie calcolato nel mondo, ombra del cielo aperto tenuta ferma, immagini di servizio in DXT1, foglie lette meno fini:** [secondo giro, 2/1/2027](ricerche/alleggerimento/tecniche-nuove-giro-2-2027-01-02.md).
 - **Confronto alla cieca delle scale di disegno in QHD:** [alleggerimento](ricerche/alleggerimento/README.md).
 Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 
