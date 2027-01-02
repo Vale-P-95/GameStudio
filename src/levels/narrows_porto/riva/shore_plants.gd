@@ -20,6 +20,10 @@ const LEAST_HEART := 0.2
 ## A middle level with fewer triangles than this is not worth a shadow of its own.
 const MIDDLE_ABOVE := 250
 const NEEDLES := &"needles"
+## The blades of a tuft are so thin that its nearest level is wasted from here on (m). Bushes keep
+## theirs as far as `until` says.
+const TUFT := "festuca"
+const TUFT_NEAR := 5.0
 ## Leaves as they are drawn near, those of the farthest level without the wind, and the needles of
 ## the pines with their edges faded by the antialiasing.
 const LEAVES := preload("res://assets/art/environments/narrows_riva/foglie_porto.gdshader")
@@ -103,7 +107,7 @@ func _ready() -> void:
 			drawn.transform = planting.places[i]
 			if drawn.mesh.get_aabb().size.y * drawn.basis.get_scale().y < LOW:
 				drawn.layers = LOW_LAYER
-			var reach := TideCorner.level_range(level, until)
+			var reach := TideCorner.level_range(level, until_of(planting.kinds[i]))
 			drawn.visibility_range_begin = reach.x
 			drawn.visibility_range_end = reach.y
 			if level == LEVELS - 1:
@@ -147,6 +151,14 @@ func _edge_needles() -> void:
 ## The materials of leaves that stand still because they are far, needles aside.
 static func still_leaves() -> Array[Material]:
 	return _still.values().filter(func(worn: Material) -> bool: return not worn.has_meta(NEEDLES))
+
+
+## Where each level of `kind` gives way to the next (m).
+func until_of(kind: String) -> PackedFloat32Array:
+	var ends := until.duplicate()
+	if kind.begins_with(TUFT):
+		ends[0] = minf(ends[0], TUFT_NEAR)
+	return ends
 
 
 ## True if nothing is planted at `at` any more.
