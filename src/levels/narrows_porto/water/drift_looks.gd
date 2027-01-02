@@ -9,11 +9,16 @@ const CASK_NODE := "BottiFuori"
 const BOARD := ART + "legno.tres"
 const SACKS := ART + "corderia.glb"
 const SACK_NODE := "Sacco0"
+## Timber that has been long in the sea, and its colour over that of the material.
+const WORN := ART + "larice_marea.tres"
+const WORN_TINT := Color(0.74, 0.7, 0.66)
 ## Colour of old boards, one a little unlike the next.
 const WOOD := Color(0.33, 0.215, 0.13)
 const SLAT := 0.018
 const SLATS := 4
 const GAP := 0.012
+## The head of a cask 1 m long is past this (m from its middle).
+const HEAD := 0.42
 
 static var _made: Dictionary[String, Mesh] = {}
 
@@ -22,24 +27,61 @@ static var _made: Dictionary[String, Mesh] = {}
 static func of(kind: String, stuff: DriftStuff) -> MeshInstance3D:
 	if not _made.has(kind):
 		if stuff.form == DriftStuff.Form.CASK:
-			_made[kind] = _cask()
+			_made[kind] = _cask(stuff.size.x, stuff.leaks == 0.0)
 		elif kind.begins_with("cassa"):
 			_made[kind] = _crate(stuff.size)
+		elif kind.ends_with("del relitto"):
+			_made[kind] = _driftwood(stuff.size)
 		elif kind.begins_with("sacco"):
 			_made[kind] = _sack(stuff.size)
 		else:
 			_made[kind] = _boards([AABB(-stuff.size * 0.5, stuff.size)])
+		# The cask by the inn leaves the points of its neighbour in the mesh: they are not drawn.
+		(_made[kind] as ArrayMesh).custom_aabb = AABB(-stuff.size * 0.5, stuff.size).grow(0.05)
 	var drawn := MeshInstance3D.new()
 	drawn.mesh = _made[kind]
 	return drawn
 
 
-## One of the two casks by the inn, laid along x.
-static func _cask() -> Mesh:
+## One of the two casks by the inn, laid along x; a shorter one is a keg of the same make. By the
+## inn they stand on the end that has no head: a `whole` one gets it here.
+static func _cask(long: float, whole: bool) -> Mesh:
 	var pair := _piece(CASKS, CASK_NODE)
 	var room := pair.get_aabb()
 	var one := AABB(room.position, Vector3(room.size.z, room.size.y, room.size.z))
-	return _lay(pair, one, room.size * Vector3(0.0, 1.0, 1.0) + Vector3(room.size.z, 0.0, 0.0))
+	var cask := _lay(pair, one, Vector3(room.size.z, room.size.y, room.size.z) * long)
+	return _close(cask, HEAD * long) if whole else cask
+
+
+## The cask with the head it has past `from` (m from its middle) at its other end too.
+static func _close(cask: Mesh, from: float) -> Mesh:
+	var out := ArrayMesh.new()
+	for surface in cask.get_surface_count():
+		var tool := SurfaceTool.new()
+		tool.append_from(cask, surface, Transform3D.IDENTITY)
+		if surface == 0:
+			tool.append_from(
+				_head_of(cask, from), 0, Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO)
+			)
+		tool.commit(out)
+		out.surface_set_material(surface, cask.surface_get_material(surface))
+	return out
+
+
+static func _head_of(cask: Mesh, from: float) -> Mesh:
+	var arrays := cask.surface_get_arrays(0)
+	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var faces: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	var corners: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var kept := PackedInt32Array()
+	for i in range(0, corners.size(), 3):
+		var at := corners[i]
+		if points[at].x > from and faces[at].x > 0.8:
+			kept.append_array(corners.slice(i, i + 3))
+	arrays[Mesh.ARRAY_INDEX] = kept
+	var head := ArrayMesh.new()
+	head.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return head
 
 
 ## The sack that hangs in the rope walk, without its rope, lying down and full.
@@ -110,6 +152,52 @@ static func _crate(size: Vector3) -> Mesh:
 			var over := to * (half.y - SLAT * 0.5) - SLAT * 0.5
 			parts.append(AABB(Vector3(-half.x + 0.002, over, -half.z + i * wide), lid))
 	return _boards(parts)
+
+
+## A timber broken off the wreck and rolled by the sea: no edge left sharp, its ends splintered.
+static func _driftwood(size: Vector3) -> Mesh:
+	const RINGS := 30
+	const SIDES := 20
+	var noise := FastNoiseLite.new()
+	noise.seed = 17 + int(size.y * 100.0)
+	noise.frequency = 1.6
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in RINGS + 1:
+		var part := float(i) / RINGS
+		# Closer together where the ends break up.
+		var x := (smoothstep(0.0, 1.0, part) * 0.4 + part * 0.6 - 0.5) * size.x
+		var tip := clampf((size.x * 0.5 - absf(x)) / 0.22, 0.0, 1.0)
+		for k in SIDES + 1:
+			var turn := TAU * (k % SIDES) / SIDES
+			var out := Vector2(cos(turn), sin(turn))
+			# A rounded rectangle.
+			var flat := pow(pow(absf(out.x), 7.0) + pow(absf(out.y), 7.0), -1.0 / 7.0)
+			var at := Vector2(out.x * size.y, out.y * size.z) * 0.5 * flat
+			var rough := noise.get_noise_3d(x * 1.5, out.x * 2.0, out.y * 2.0)
+			var split := noise.get_noise_2d(out.x * 9.0 + 40.0, out.y * 9.0)
+			at *= 1.0 + rough * 0.14
+			at *= lerpf(0.62 + split * 0.5, 1.0, sqrt(tip))
+			var long := x - signf(x) * (1.0 - tip) * (0.06 + 0.2 * absf(split))
+			var shade := clampf(1.0 + rough * 0.5 - (1.0 - tip) * 0.25, 0.5, 1.3)
+			tool.set_color(Color(WORN_TINT * shade, 1.0))
+			tool.set_uv(Vector2(float(k) / SIDES * (size.y + size.z) * 2.0, x + 0.3 * size.y))
+			tool.add_vertex(Vector3(long, at.x, at.y))
+	var row := SIDES + 1
+	for i in RINGS:
+		for k in SIDES:
+			var a := i * row + k
+			for corner: int in [a, a + row, a + 1, a + 1, a + row, a + row + 1]:
+				tool.add_index(corner)
+	for k in range(1, SIDES - 1):
+		for corner: int in [0, k, k + 1]:
+			tool.add_index(corner)
+		for corner: int in [0, k + 1, k]:
+			tool.add_index(RINGS * row + corner)
+	tool.generate_normals()
+	tool.generate_tangents()
+	tool.set_material(load(WORN))
+	return tool.commit()
 
 
 ## Boxes of wood, with the grain along their longest side.

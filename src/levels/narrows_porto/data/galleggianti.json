@@ -5,7 +5,10 @@
 	"botte di pesce salato": {"forma": "botte", "misure": [1.0, 0.7, 0.7], "peso": 318.0, "volume": 0.29, "presa": 0.55},
 	"cassa vuota": {"misure": [0.8, 0.5, 0.55], "peso": 19.0, "volume": 0.22, "vuoto": 0.184, "filtra": 0.04, "presa": 0.6},
 	"cassa di chiodi": {"misure": [0.8, 0.5, 0.55], "peso": 140.0, "volume": 0.22, "vuoto": 0.166, "filtra": 0.08, "presa": 0.6, "basso": 0.08},
+	"gavitello": {"forma": "botte", "misure": [0.5, 0.35, 0.35], "peso": 7.5, "volume": 0.036, "vuoto": 0.026, "presa": 0.55, "rimbalzo": 0.1},
 	"asse": {"misure": [2.4, 0.05, 0.24], "peso": 15.5, "volume": 0.0288, "presa": 0.6},
 	"trave": {"misure": [2.6, 0.2, 0.2], "peso": 78.0, "volume": 0.104, "presa": 0.6},
+	"asse del relitto": {"misure": [2.4, 0.05, 0.24], "peso": 15.5, "volume": 0.0288, "presa": 0.6},
+	"trave del relitto": {"misure": [2.6, 0.2, 0.2], "peso": 78.0, "volume": 0.104, "presa": 0.6},
 	"sacco di sale": {"misure": [0.7, 0.28, 0.45], "peso": 75.0, "volume": 0.062, "presa": 0.75, "rimbalzo": 0.0}
 }

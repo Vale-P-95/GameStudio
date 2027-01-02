@@ -1,0 +1,22 @@
+{
+	"about": "What floats in the harbour while its water is alive (harbour_afloat.gd); why each is there: design/levels/narrows/mare-vivo.md. cose: tipo is a kind of galleggianti.json, posto is x and z (m), gradi its turn, cime the ropes that hold it (x, z, height where it is made fast or null for the bed, length). reti: on pali (x, z) the tide covers, or from an anello (x, y, z) to a gavitello; lunga and alta in m, tesa the share of alta it is stretched to. sgombri: places to keep clear (x from, z from, x to, z to)",
+	"cose": [
+		{"nome": "BotteZattera", "tipo": "botte vuota", "posto": [-4.6, 8.7], "gradi": 35, "cime": [[-5.5, 7.12, 0.55, 1.9]]},
+		{"nome": "BotteSfondata", "tipo": "botte sfondata", "posto": [-2.3, 9.0], "gradi": 100, "cime": [[-2.4, 7.12, 0.55, 2.2]]},
+		{"nome": "GavitelloRete", "tipo": "gavitello", "posto": [-5.3, -19.6], "gradi": 0, "cime": [[-8.5, -19.9, null, 5.9]]},
+		{"nome": "GavitelloNassa", "tipo": "gavitello", "posto": [-14.6, 12.7], "gradi": 60, "cime": [[-15.0, 12.5, null, 2.2]]},
+		{"nome": "CassaVivaio", "tipo": "cassa vuota", "posto": [-1.3, -13.6], "gradi": 20, "cime": [[-1.4, -14.0, null, 3.9]]},
+		{"nome": "AsseRelitto", "tipo": "asse del relitto", "posto": [39.4, 8.6], "gradi": 65},
+		{"nome": "TraveRelitto", "tipo": "trave del relitto", "posto": [40.2, 11.4], "gradi": 20}
+	],
+	"reti": [
+		{"nome": "ReteAPali", "pali": [[-9.5, 10.0], [-9.7, 12.3], [-9.5, 14.6]], "lunga": 5.1, "alta": 1.3, "tesa": 0.88},
+		{"nome": "ReteCalata", "anello": [0.95, 0.66, -19.4], "gavitello": "GavitelloRete", "lunga": 6.6, "alta": 1.5}
+	],
+	"sgombri": {
+		"zattera e pontile": [-24.0, 4.4, 0.5, 7.3],
+		"barca sotto la gru": [3.8, 0.8, 12.2, 5.6],
+		"scala": [25.8, -1.0, 29.8, 6.0],
+		"scivolo": [30.6, -3.0, 36.8, 9.6]
+	}
+}

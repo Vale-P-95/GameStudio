@@ -69,7 +69,7 @@ Costi **stimati** in millisecondi di processore sul PC, salvo dove scritto; la s
 | 1. **Scritto, spento** | Barca sotto la gru: galleggiamento, cime, fondo, peso di Wren | vedi sotto |
 | 2. In un lavoro a parte | Zattera tirata a mano in 8-10 secondi, che beccheggia e sente le onde | 0,05 |
 | 3. **Scritto, spento** | Wren in acqua: le onde la spingono e la trattengono | nel cloud 0,003 |
-| 4. **Scritto, spento; mancano le reti** | Oggetti che galleggiano o affondano: al massimo 8 svegli insieme | nel cloud circa 0,08 per 8, senza gli urti |
+| 4. **Scritto, spento** | Oggetti che galleggiano o affondano: al massimo 8 svegli insieme | nel cloud circa 0,08 per 8, senza gli urti |
 | 5. **Scritto, spento** | L'acqua risponde: scia e onde di barche e oggetti su una griglia vicino a Wren | scheda video, da misurare sul PC |
 | 6 | Nuotare, aggrapparsi, risalire a bordo | animazioni, non calcolo |
 | 7 | Prima meccanica scelta fra le idee | da stimare |
@@ -124,8 +124,31 @@ Pesi calcolati da misure e materiali, da rivedere con gli oggetti veri del porto
 
 **Corrente:** va e viene con l'onda, porta verso riva dove l'onda rompe, corre lungo la spiaggia se l'onda arriva di traverso, entra ed esce con la marea.
 
-**Non fatto:** reti; oggetti messi davvero nel porto (quali e dove: da scegliere); vento sugli oggetti; movimento di nuoto; misura sul PC.
+**Non fatto:** vento sugli oggetti; movimento di nuoto; misura sul PC.
 
 **Per accenderla nelle prove:** parola `acqua_viva` dopo `--` nell'avvio, come per la marea.
 
 **Prove:** `tests/unit/levels/test_wader_forces.gd`, `tests/integration/levels/test_sea_drift.gd`. **Filmati:** `tools/godot/harbour_tide_film.tscn` con `harbour_water_film.json`.
+
+## Che cosa galleggia nel porto e perché
+
+**Stato: proposta da far vedere a Valerio, spenta.** Si accende con l'acqua viva (`HarbourSea.alive`, oppure `acqua_viva` dopo `--`). Dati: `src/levels/narrows_porto/data/cose_in_mare.json`; codice: `water/harbour_afloat.gd`, `water/sea_net.gd`.
+
+| Cosa | Dove (x, z) | Perché sta lì | Che cosa la tiene |
+| --- | --- | --- | --- |
+| Botte vuota | Pontile, lato spiaggia (-4,6; 8,7) | Scorta per la zattera, che sta a galla su botti come questa | Cima di 1,9 m a un palo del pontile |
+| Botte sfondata | Accanto (-2,3; 9,0) | Tolta dalla zattera, aspetta una riparazione | Cima di 2,2 m al palo vicino |
+| Rete a pali, 5 m | Bagnasciuga (-9,5; da 10 a 14,6) | I pescatori la lasciano coprire dalla piena e raccolgono il pesce in secca | Tre pali |
+| Gavitello della nassa | Davanti alla rete (-15; 12,5) | Segna una nassa sul fondo | Cima di 2,2 m al fondo |
+| Rete calata, 6,6 m | Sotto la cengia (da 0,95 a circa -5,5; -19,4) | Si cala e si ritira dalla cengia, dove sono ceste e attrezzi | Un piolo nella roccia e un gavitello ancorato |
+| Cassa vivaio | Acqua fonda ai piedi della cengia (-1,3; -13,6) | I listelli lasciano passare l'acqua: il pescato resta vivo | Cima di 3,9 m al fondo |
+| Asse e trave | Angolo fra scivolo e massi (39-40; 9-11) | Legname del relitto portato dal mare | Niente: si muovono con l'alta |
+
+**Non ci sono** sacchi di sale, botti di pesce e casse di chiodi: nessuno li lascerebbe dove arriva il mare.
+
+- **Passaggi liberi:** zattera e pontile, barca sotto la gru, scala e scivolo sono zone da tenere sgombre. L'acqua ne allontana gli oggetti a 0,45 m/s: è un aiuto nostro, non una corrente vera. Fra pontile e rete restano circa 3 m per il guado.
+- **Reti:** 55 nodi calcolati 30 volte al secondo; le maglie le disegna la scheda video. Sugheri in alto, piombi in basso, spinta di onde e corrente, Wren le sposta con il corpo. La rete a pali la ferma, quella calata no.
+- **Quando la marea salta** da un'ora all'altra tutto torna al suo posto.
+- **Prove:** `tests/integration/levels/test_harbour_afloat.gd` fa scendere e risalire la marea (da +0,67 a -1,47 m, più in fretta che nel gioco), vista da vicino e da lontano: niente sotto la sabbia, scagliato, sospeso o nei passaggi. `test_sea_net.gd` prova le reti da sole.
+- **Filmati:** `tools/godot/harbour_tide_film.tscn` con `harbour_afloat_film.json`.
+- **Limiti:** la rete non frena Wren e non si impiglia. La tensione della rete sul gavitello è quella di una cima. La nassa sul fondo non è disegnata. Fps sul PC **non misurati**.

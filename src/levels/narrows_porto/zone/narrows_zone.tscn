@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://src/levels/narrows_porto/water/harbour_afloat.gd" id="57_afloat"]
 [ext_resource type="Script" path="res://src/levels/narrows_porto/zone/alarm_horn.gd" id="30_horn"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/discesa.glb" id="27_descent"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/discesa_terra.glb" id="28_turf"]
@@ -236,6 +237,9 @@ far_from = Dictionary[String, float]({
 "RuotaSpiaggia": 16.0
 })
 far_shadows = true
+
+[node name="CoseInMare" type="Node3D" parent="."]
+script = ExtResource("57_afloat")
 
 [node name="ZatteraBotti" type="Node3D" parent="."]
 script = ExtResource("52_raft")

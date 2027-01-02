@@ -21,9 +21,16 @@ const SINKS := 0.13
 ## Slower than this (m/s, rad/s) for this long (s) it is still.
 const STILL := 0.025
 const STILL_FOR := 0.8
+## Spring of a rope that holds it (1/s²), how soon it stops shaking (1/s) and the hardest it pulls
+## (m/s²).
+const ROPE_STIFF := 70.0
+const ROPE_CALMS := 7.0
+const ROPE_MOST := 40.0
 ## Ticks between two readings of the map of the sea.
 const READS := 6
 const HITS := 0.7
+## As it rides it looks this far ahead for what is solid (m).
+const AHEAD := 0.25
 
 var stuff: DriftStuff
 var sea: HarbourSea
@@ -35,6 +42,13 @@ var flooded := 0.0
 ## Someone stands on it: where (in the world) and how heavy (kg). Read at each step, then gone.
 var load_at := Vector3.ZERO
 var load_mass := 0.0
+
+## The ropes that hold it: where each is made fast (x, y, z) and how long it is (w), and where on it
+## they are tied (from its middle).
+var ties: Array[Vector4] = []
+var tied_at := Vector3.ZERO
+## Speed (m/s) at which the water here turns it away from where it would be in the way.
+var steered := Vector3.ZERO
 
 var _points: PackedVector3Array
 ## Half the height one point stands for (m).
@@ -51,6 +65,8 @@ var _still := 0.0
 var _over := 0.0
 var _turned := Basis.IDENTITY
 var _before := Vector3.ZERO
+## Something solid is in its way as it rides.
+var _stopped := false
 
 
 func set_up(of: DriftStuff, in_sea: HarbourSea, with: SeaStream) -> void:
@@ -149,6 +165,11 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		torque += (load_at - at).cross(weighs)
 		heavy += load_mass
 		load_mass = 0.0
+	if not ties.is_empty():
+		var arm := basis * (tied_at - center_of_mass)
+		var pull := _held(at + arm, state.linear_velocity + state.angular_velocity.cross(arm))
+		push += pull * heavy
+		torque += arm.cross(pull * heavy)
 	var came := state.linear_velocity
 	var turned := state.angular_velocity
 	var speed := came + push / heavy * delta
@@ -157,7 +178,7 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	turning += state.inverse_inertia_tensor * torque * (mass / heavy) * delta
 	if wet > 0.0:
 		var flow := stream.at(Vector2(at.x, at.z), _here, 1.0 if at.y > plane.x - 0.6 else 0.0)
-		var against := flow - speed
+		var against := flow + steered - speed
 		var side := pow(stuff.volume, 2.0 / 3.0) * wet
 		var held := 0.5 * FloatingHull.WATER * DRAG * side * against.length() / heavy + SLOW * wet
 		speed += against * (1.0 - exp(-held * delta))
@@ -182,6 +203,20 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		_still = 0.0
 		way = Way.ASLEEP
 		set_deferred(&"sleeping", true)
+
+
+## What its ropes do to it (m/s²) at a point of it that goes at `speed`: nothing while slack.
+func _held(from: Vector3, speed: Vector3) -> Vector3:
+	var pull := Vector3.ZERO
+	for tie in ties:
+		var way := Vector3(tie.x, tie.y, tie.z) - from
+		var far := way.length()
+		if far <= tie.w:
+			continue
+		way /= far
+		var hard := (far - tie.w) * ROPE_STIFF - speed.dot(way) * ROPE_CALMS
+		pull += way * clampf(hard, 0.0, ROPE_MOST)
+	return pull
 
 
 ## Tells who listens of the blows worth hearing or seeing.
@@ -221,6 +256,7 @@ func _holds(share: float) -> float:
 
 func wake() -> void:
 	if way == Way.RIDING:
+		_stand_clear()
 		freeze = false
 		var flow := stream.at(Vector2(global_position.x, global_position.z), _here)
 		linear_velocity = flow
@@ -229,6 +265,18 @@ func wake() -> void:
 	_last = Vector3.INF
 	_still = 0.0
 	sleeping = false
+
+
+## Over the ground that is really there: the map of the bed it rode on knows no stones.
+func _stand_clear() -> void:
+	var at := global_position
+	var from := at + Vector3.UP * _tall()
+	var asks := PhysicsRayQueryParameters3D.create(
+		from, at + Vector3.DOWN * _tall() * 0.5, NarrowsPorto.WORLD_LAYER
+	)
+	var hit := get_world_3d().direct_space_state.intersect_ray(asks)
+	if not hit.is_empty():
+		global_position.y = maxf(at.y, hit["position"].y + _tall() * 0.5)
 
 
 ## From now on it only follows the waves.
@@ -248,7 +296,20 @@ func ride(delta: float) -> void:
 		look(at)
 	var plane := _plane(at)
 	var goes := stream.steady(_here, stream.lie(Vector2(at.x, at.z)))
-	at += Vector3(goes.x, 0.0, goes.y) * delta
+	var goes_on := Vector3(goes.x, 0.0, goes.y) + steered
+	if _ticks % READS == 0:
+		# Left dry it lies where it is, and nothing solid lets it through.
+		_stopped = plane.x < _here.a + HarbourSea.FILM
+		_stopped = _stopped or test_move(global_transform, goes_on.normalized() * AHEAD)
+	if not _stopped:
+		at += goes_on * delta
+	for tie in ties:
+		var fast := Vector2(tie.x, tie.z)
+		var flat := Vector2(at.x, at.z) - fast
+		# As far as the rope lets it go, with the depth it has to reach.
+		var room := sqrt(maxf(tie.w * tie.w - (at.y - tie.y) * (at.y - tie.y), 0.01))
+		flat = fast + flat.limit_length(room)
+		at = Vector3(flat.x, at.y, flat.y)
 	# On the sand as soon as there is no water for it.
 	at.y = maxf(plane.x + _over, _here.a + _tall() * 0.5)
 	global_transform = Transform3D(_tilt(plane) * _turned, at)
@@ -282,4 +343,7 @@ func _tilt(plane: Vector3) -> Basis:
 ## How high it stands as it lies now (m).
 func _tall() -> float:
 	var b := global_basis
+	if stuff.form == DriftStuff.Form.CASK:
+		# Round: however it has rolled, it stands as high.
+		return absf(b.x.y) * stuff.size.x + sqrt(maxf(1.0 - b.x.y * b.x.y, 0.0)) * stuff.size.y
 	return absf(b.x.y) * stuff.size.x + absf(b.y.y) * stuff.size.y + absf(b.z.y) * stuff.size.z

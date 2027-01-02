@@ -74,13 +74,24 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Oggetti presi dal mare
 - **Che cosa fa:** Botti, casse, assi, travi e sacchi galleggiano o affondano secondo peso e materiale, si urtano, vanno con onde e corrente e restano in secca.
-- **Stato:** spenta. Si prova solo nei filmati e nei test: nel porto non c'è ancora nessun oggetto.
+- **Stato:** spenta. Nel porto sette oggetti, messi da `harbour_afloat.gd` ([dove e perché](../../design/levels/narrows/mare-vivo.md#che-cosa-galleggia-nel-porto-e-perché)).
 - **Dove sta:** `src/levels/narrows_porto/water/` (`drifting_body.gd`, `sea_drift.gd`, `sea_stream.gd`), pesi in `data/galleggianti.json`, prove in `tests/integration/levels/test_sea_drift.gd`.
 - **Costo:** circa 0,009 ms per oggetto sveglio a ogni passo nel cloud, senza gli urti; sul PC **non misurato**.
 - **Fonte:** scritta da noi: spinta di Archimede a punti; corrente lungo la spiaggia da Longuet-Higgins (1970), a memoria.
 - **Come funziona:** gli urti sono di Jolt, acqua e peso si calcolano a ogni passo. Una cassa a listelli si riempie e si abbassa. Al massimo 8 oggetti per volta, entro 22 m, hanno il calcolo intero; gli altri seguono solo le onde; ciò che è fermo dorme finché l'acqua non basta a muoverlo.
-- **Limiti:** le reti mancano. Le onde di scia non spingono gli oggetti: le calcola la scheda video e il gioco non le rilegge. Il vento non li sposta.
-- **Imparato:** la velocità per capire se un oggetto è fermo va letta prima di aggiungere il peso, o non dorme mai. Jolt addormenta anche da solo: va controllato `sleeping`, non solo il nostro stato. L'orologio del mare deve avanzare con la fisica e l'acqua va disegnata in ritardo come i corpi, o gli oggetti sembrano staccati dall'acqua. Su una spiaggia in pendenza una botte rotola per sempre senza l'attrito della sabbia.
+- **Cime e passaggi:** una cima tira solo da tesa, come una molla smorzata; nelle zone da tenere sgombre l'acqua allontana gli oggetti.
+- **Limiti:** le onde di scia non spingono gli oggetti: le calcola la scheda video e il gioco non le rilegge. Il vento non li sposta.
+- **Imparato:** la velocità per capire se un oggetto è fermo va letta prima di aggiungere il peso, o non dorme mai. Jolt addormenta anche da solo: va controllato `sleeping`, non solo il nostro stato. L'orologio del mare deve avanzare con la fisica e l'acqua va disegnata in ritardo come i corpi, o gli oggetti sembrano staccati dall'acqua. Su una spiaggia in pendenza una botte rotola per sempre senza l'attrito della sabbia. Chi segue solo le onde non urta niente: deve guardare avanti e restare fermo in secca, o attraversa pali e massi.
+
+### Reti da pesca mosse dall'acqua
+- **Che cosa fa:** Una rete a mollo o appesa ai pali si gonfia con le onde, segue la marea e si sposta quando Wren la tocca.
+- **Stato:** spenta (`HarbourSea.alive`). Due reti nel porto: una a pali sulla spiaggia, una calata dalla cengia.
+- **Dove sta:** `src/levels/narrows_porto/water/sea_net.gd`, `assets/art/shaders/harbour_net*.gdshader`, prove in `tests/integration/levels/test_sea_net.gd`.
+- **Costo:** COSTO_RETE; sul PC **non misurato**.
+- **Fonte:** scritta da noi con un metodo noto: punti con memoria della posizione precedente (Verlet) e lunghezze corrette a ogni passo.
+- **Come funziona:** 55 nodi calcolati 30 volte al secondo; lo shader fa passare una curva per i nodi e disegna maglie, cime, sugheri e piombi. Da lontano i fili coprono una parte del pixel invece di sparire. In secca e ferma, oppure oltre circa 35 m, non calcola niente.
+- **Limiti:** non si impiglia, non si strappa e non urta gli oggetti. FSR 2 non conosce il movimento dei nodi: possibile scia leggera, da guardare sul PC.
+- **Imparato:** i colori di sugheri e piombi vanno tenuti scuri: al sole del porto quelli scelti a occhio uscivano quasi bianchi.
 
 ### Acqua che spinge e sostiene Wren
 - **Che cosa fa:** Più l'acqua è alta, più Wren va piano; le onde la spingono, la corrente la porta e dove non tocca galleggia.
