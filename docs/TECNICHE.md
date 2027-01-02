@@ -331,7 +331,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 42 | 4 | 2 |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
-| [Fluidità e memoria](#fluidità-e-memoria) | 43 | 18 | 13 |
+| [Fluidità e memoria](#fluidità-e-memoria) | 46 | 18 | 13 |
 | [Telecamera](#telecamera) | 6 | 2 | 3 |
 | [Edifici e oggetti](#edifici-e-oggetti) | 32 | 5 | 26 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
@@ -360,7 +360,7 @@ Schede complete: [tecniche/acqua.md](tecniche/acqua.md)
 | <a id="onde-del-lago-legate-al-vento"></a>[Onde del lago legate al vento](tecniche/acqua.md#onde-del-lago-legate-al-vento) | in gioco | Muove laghi e mari con tre onde che seguono il vento, e fa salire e scendere le barche ormeggiate. |
 | <a id="cerchi-nellacqua-sotto-i-passi"></a>[Cerchi nell'acqua sotto i passi](tecniche/acqua.md#cerchi-nellacqua-sotto-i-passi) | in gioco | Wren e le creature lasciano cerchi che si allargano dove camminano nell'acqua. |
 | <a id="cascate-arcobaleno-e-gorgo"></a>[Cascate, arcobaleno e gorgo](tecniche/acqua.md#cascate-arcobaleno-e-gorgo) | in gioco | Fa scendere le cascate in fili che accelerano, con schiuma e arcobaleno, e gira il gorgo dello stretto. |
-| <a id="marea-da-due-onde-vere"></a>[Marea da due onde vere](tecniche/acqua.md#marea-da-due-onde-vere) | in prova | Fa salire e scendere il mare del porto con le ore, con maree vive e morte. |
+| <a id="marea-da-due-onde-vere"></a>[Marea da due onde vere](tecniche/acqua.md#marea-da-due-onde-vere) | spenta | Fa salire e scendere il mare del porto con le ore, con maree vive e morte. |
 | <a id="distesa-scoperta-dalla-bassa-marea"></a>[Distesa scoperta dalla bassa marea](tecniche/acqua.md#distesa-scoperta-dalla-bassa-marea) | in gioco | Mostra sabbia bagnata, pozze e rivoli dove il mare si è ritirato. |
 | <a id="riva-ferma-e-acqua-limpida"></a>[Riva ferma e acqua limpida](tecniche/acqua.md#riva-ferma-e-acqua-limpida) | in gioco | Tiene ferma la linea della riva, rende l'acqua bassa trasparente e scioglie il bordo sulla terra. |
 | <a id="acqua-senza-copia-dello-schermo"></a>[Acqua senza copia dello schermo](tecniche/acqua.md#acqua-senza-copia-dello-schermo) | in gioco | Fiumi e sorgenti senza specchio usano un'acqua più leggera, che non copia lo schermo. |
@@ -687,6 +687,9 @@ Schede complete: [tecniche/fluidita.md](tecniche/fluidita.md)
 | <a id="livelli-di-dettaglio-per-rocce-con-le-uv-spezzate"></a>[Livelli di dettaglio per rocce con le UV spezzate](tecniche/fluidita.md#livelli-di-dettaglio-per-rocce-con-le-uv-spezzate) | scartata | Dà alle rupi e alla secca i livelli lontani che Godot non riusciva a fare. |
 | <a id="vento-spento-sulle-foglie-lontane"></a>[Vento spento sulle foglie lontane](tecniche/fluidita.md#vento-spento-sulle-foglie-lontane) | nel porto di prova | Il livello più lontano di piante basse e pini sta fermo: da lì il vento sposta circa un punto. |
 | <a id="vento-delle-piante-con-lorologio-del-mare"></a>[Vento delle piante con l'orologio del mare](tecniche/fluidita.md#vento-delle-piante-con-lorologio-del-mare) | nel porto di prova | Le piante basse si muovono come prima, ma il tempo del vento lo dà il gioco e non il motore. |
+| <a id="vento-delle-foglie-calcolato-nel-mondo"></a>[Vento delle foglie calcolato nel mondo](tecniche/fluidita.md#vento-delle-foglie-calcolato-nel-mondo) | in prova | La spinta del vento si somma alla foglia già al suo posto nel mondo, senza riportarla prima nel modello. |
+| <a id="foglie-lette-meno-fini-con-fsr-2"></a>[Foglie lette meno fini con FSR 2](tecniche/fluidita.md#foglie-lette-meno-fini-con-fsr-2) | in prova | Con FSR 2 le immagini delle foglie si leggono alla finezza che decide il motore, senza la nitidezza in più chiesta dal nostro shader. |
+| <a id="foglie-senza-rilievo-dal-secondo-livello"></a>[Foglie senza rilievo dal secondo livello](tecniche/fluidita.md#foglie-senza-rilievo-dal-secondo-livello) | in prova | Le piante basse oltre i primi metri (5-8 secondo la pianta) non leggono più il rilievo della singola foglia. |
 | <a id="fili-derba-con-meno-tratti"></a>[Fili d'erba con meno tratti](tecniche/fluidita.md#fili-derba-con-meno-tratti) | nel porto di prova | I ciuffi di festuca hanno fili fatti di meno pezzi. |
 | <a id="regolarità-misurata-camminando"></a>[Regolarità misurata camminando](tecniche/fluidita.md#regolarità-misurata-camminando) | strumento in uso | Misura la durata di ogni fotogramma lungo i percorsi del porto, per trovare gli scatti che le medie nascondono. |
 | <a id="fsr-2-al-67-e-scheda-prestazioni"></a>[FSR 2 al 67% e scheda Prestazioni](tecniche/fluidita.md#fsr-2-al-67-e-scheda-prestazioni) | in gioco | Disegna il 3D più piccolo e lo ricostruisce alla grandezza dello schermo; chi gioca sceglie quanto dal menu Prestazioni. |

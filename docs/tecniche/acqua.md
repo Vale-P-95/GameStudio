@@ -29,13 +29,13 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Marea da due onde vere
 - **Che cosa fa:** Fa salire e scendere il mare del porto con le ore, con maree vive e morte.
-- **Stato:** in prova. Solo in una scena grigia a parte; ampiezza scelta da Valerio (D-141).
-- **Dove sta:** `prototypes/maree/`, `tools/blender/narrows_porto/zone/marea.py`.
+- **Stato:** spenta. È nel porto, ferma per ogni luce; si accende con Y o con `tide=1` finché Valerio non approva (D-141).
+- **Dove sta:** `src/levels/narrows_porto/harbour_tide.gd` (quote e formula), `tide_keeper.gd` (chi muove il mare), `harbour_sea.gd` (`level`); prova grigia in `prototypes/maree/`.
 - **Costo:** non misurato. Il livello è una formula; pesano onde e bagnato, che oggi valgono per un solo livello.
 - **Fonte:** adattata: ampiezze di luna e sole del mareografo di Lymington ([tavole](https://coastalmonitoring.org/realtimedata/TidePredictions2026.pdf)).
-- **Immagine:** [alta e bassa](../../production/qa/evidence/narrows-porto/marea-video-2027-01-02.jpg)
-- **Come funziona:** due coseni, uno di 12,42 ore e uno di 12, sommati sull'ora assoluta: niente da salvare. [Progetto e piano](../../design/levels/narrows/maree.md).
-- **Limiti:** nella prova il mare è piatto, senza onde né sabbia che asciuga.
+- **Immagine:** [secca e piena nel porto](../../production/qa/evidence/narrows-porto/marea-nel-gioco-2027-01-02.jpg)
+- **Come funziona:** due coseni, uno di 12,42 ore e uno di 12, sommati sull'ora assoluta: niente da salvare. Il livello è un solo valore globale degli shader, `sea_level`, scritto solo da `HarbourSea`: acqua, sabbia, bagnato e pioggia lo leggono tutti da lì. [Progetto e piano](../../design/levels/narrows/maree.md).
+- **Limiti:** onde e velo bagnato sono ancora calcolati per il mare a -0,30: con la piena la spiaggia ha troppe righe di schiuma, con la secca la sabbia scoperta è subito asciutta.
 
 ### Distesa scoperta dalla bassa marea
 - **Che cosa fa:** Mostra sabbia bagnata, pozze e rivoli dove il mare si è ritirato.
