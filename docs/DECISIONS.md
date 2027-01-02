@@ -5,7 +5,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 **Come si legge.** Cerca per parola o per numero (`grep -n "acqua" docs/DECISIONS.md`), non leggere il file intero.
 **Come si scrive.** Chi applica una decisione di Valerio aggiunge la riga nella stessa PR, sotto il suo gruppo. Una decisione non si cancella: se cambia idea si aggiunge una riga e la vecchia diventa *Sostituita*. Prima di prendere un numero controlla `main` e le PR aperte. Stato: *Approvata*, *Provvisoria*, *Sostituita*.
 
-**Prossimo numero libero: D-139.**
+**Prossimo numero libero: D-145.**
 
 ## Progetto e processo
 
@@ -108,6 +108,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 | D-140 | 02/01/2027 | **Immagini di spada e fodero di Wren dimezzate**, da 4096 a 2048, per liberare circa 100 MB di memoria video (da 134 a 34). A distanza di gioco non si nota; a mezzo metro cuoio, cuciture e lama sono un po' meno nitidi. Gli originali restano a piena misura | Valerio, scheda di scelta, 02/01/2027, 12:12 UTC: «Sì, dimezzale»; [da vicino](../production/qa/evidence/narrows-porto/spada-fodero-dimezzate-vicino-2027-01-02.jpg), [a distanza di gioco](../production/qa/evidence/narrows-porto/spada-fodero-dimezzate-gioco-2027-01-02.jpg) | Approvata |
 | D-141 | 02/01/2027 | **Marea del porto media, 2,1 m** nei giorni di marea viva e 1,2 m in quelli di marea morta, misurata sullo stretto di Wight (da -1,47 a +0,67 m). Sostituisce «marea ferma» di D-079. Nel gioco entra a passi e **spenta finché Valerio non approva la prova**. Restano da scegliere: quanto dura il giorno e se le ore scorrono (D-103) | Valerio, scheda di scelta, 02/01/2027, 12:42 UTC: «Media, 2,1 m (stretto di Wight)»; [misure e piano](../design/levels/narrows/maree.md) | Approvata l'ampiezza; il resto del piano è proposta |
 | D-142 | 02/01/2027 | **Cittadina di levante:** va avanti tutto il piano, un passo alla volta: 12 zone e i quattro elementi fantasy (costole del mercato, lumi d'alga, canne della marea, scala dei giganti). Si parte dal grigio nel gioco di ponte, guado, molo e mercato, con Wren che ci cammina. Persone, commercio, guardie e mondo aperto o a zone restano da decidere; tavole a colori solo dopo averne concordato numero e costo | Valerio, scheda di scelta, 02/01/2027, 12:24 UTC: «Tutto il piano, un passo alla volta»; [piano](../design/levels/narrows/cittadina-levante.md), PR 1112 | Approvata |
+| D-144 | 02/01/2027 | **Wren da fermo tiene le braccia distese:** il gomito piega come nel corpo di prima (19 e 24 gradi) nella posa da fermo e nei tre gesti da fermo. Le altre mosse non cambiano | Valerio, scheda nel thread «Rifinire il vestito di Wren», 02/01/2027, 12:59 UTC: «Sì, usa le braccia distese»; [oggi, prima e dopo](../production/qa/evidence/wren-vestiti/19-braccia-distese.jpg) |
 
 ## Proposte aperte
 
