@@ -359,6 +359,7 @@ def scrivi(fila, uscita):
     In memoria occupa metà di un EXR (4 byte a texel invece di 8) con un errore massimo dello 0,4% del canale più forte.
     La compressione a blocchi qui non si può usare: ogni texel è la luce di un punto, e quelli vicini non si somigliano.
     """
+    fila = np.maximum(fila, 0)  # RGBE non ha il segno: un valore sotto zero diventerebbe luce piena
     massimo = fila.max(2)
     esponente = np.frexp(massimo)[1]
     esponente += np.rint(np.ldexp(massimo, 8 - esponente)) > 255  # l'arrotondamento può sfondare il byte
