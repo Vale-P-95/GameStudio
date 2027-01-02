@@ -330,7 +330,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Piante](#piante) | 24 | 11 | 6 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 42 | 4 | 2 |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
-| [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 10 | 4 | 2 |
+| [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 11 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 47 | 18 | 14 |
 | [Telecamera](#telecamera) | 6 | 2 | 3 |
 | [Edifici e oggetti](#edifici-e-oggetti) | 32 | 5 | 26 |
@@ -647,6 +647,7 @@ Schede complete: [tecniche/fisica.md](tecniche/fisica.md)
 | <a id="scale-lisce-per-il-corpo-e-gradini-veri-per-i-piedi"></a>[Scale lisce per il corpo e gradini veri per i piedi](tecniche/fisica.md#scale-lisce-per-il-corpo-e-gradini-veri-per-i-piedi) | nel porto di prova | Il corpo sale su un piano invisibile e i piedi si posano sui gradini. |
 | <a id="luce-nelle-stoffe"></a>[Luce nelle stoffe](tecniche/fisica.md#luce-nelle-stoffe) | in prova | Fa passare la luce attraverso tende, vele e panni. |
 | <a id="scafo-che-galleggia-per-colonne"></a>[Scafo che galleggia per colonne](tecniche/fisica.md#scafo-che-galleggia-per-colonne) | spenta | Una barca sale, rolla, beccheggia e si sposta secondo le onde, il suo peso, le cime, il fondo e chi sale a bordo. |
+| <a id="zattera-tirata-a-mano-con-peso-e-inerzia"></a>[Zattera tirata a mano con peso e inerzia](tecniche/fisica.md#zattera-tirata-a-mano-con-peso-e-inerzia) | spenta | Wren tira la fune una bracciata dopo l'altra; la zattera parte piano, scivola, beccheggia con le onde e frena all'arrivo. |
 | <a id="galleggiamento-degli-oggetti"></a>[Galleggiamento degli oggetti](tecniche/fisica.md#galleggiamento-degli-oggetti) | spenta | Fa galleggiare casse, barche e tronchi secondo il loro peso, seguendo le onde. |
 | <a id="corda-a-punti"></a>[Corda a punti](tecniche/fisica.md#corda-a-punti) | solo studiata | Farebbe muovere una corda tesa fra due pali con il vento e con chi la tocca. |
 | <a id="gru-a-ruota-mossa-da-una-manovella"></a>[Gru a ruota mossa da una manovella](tecniche/fisica.md#gru-a-ruota-mossa-da-una-manovella) | nel porto di prova | Wren, in piedi accanto alla ruota, gira la manovella a due mani e alza o cala il carico; spinge il timone e gira tutta la gru dalla riva alla banchina. |

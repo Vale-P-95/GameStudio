@@ -76,7 +76,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** Wren tira la fune una bracciata dopo l'altra; la zattera parte piano, scivola, beccheggia con le onde e frena all'arrivo.
 - **Stato:** spenta. Con la marea (Y); senza marea la zattera va ancora da sola.
 - **Dove sta:** `src/levels/narrows_porto/zone/raft_ferry.gd`, [scheda](../../design/levels/narrows/mare-vivo.md#passo-2-la-zattera-tirata-a-mano).
-- **Costo:** @@COSTO@@ per passo nel cloud; sul PC **non misurato**.
+- **Costo:** 0,035 ms per passo nel cloud; sul PC **non misurato**.
 - **Fonte:** nostra, con lo [scafo a colonne](#scafo-che-galleggia-per-colonne); traghetti a fune tirati a mano.
 - **Problema:** la zattera partiva da sola e andava a 2 m/s in piano.
 - **Come funziona:** sei colonne, una per botte. La forza delle braccia è la media di una bracciata di 0,9 secondi; il tasto ripremuto quando l'acqua va verso la riva d'arrivo ne fa partire subito una più forte. La fune toglie solo lo spostamento di lato e la rotazione; un gancio a molla tiene all'approdo.

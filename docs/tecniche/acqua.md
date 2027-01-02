@@ -40,7 +40,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 ### Barche e zattera che salgono con la marea
 - **Che cosa fa:** La barca galleggia o si corica sulla sabbia, la zattera sale con la sua fune sempre tesa.
 - **Stato:** spenta. Si accende con la marea, finché Valerio non approva (D-141).
-- **Dove sta:** `src/levels/narrows_porto/zone/tide_works.gd`, `tide_wheels.gd`; modelli da `tools/blender/narrows_porto/zone/marea_pezzi.py`.
+- **Dove sta:** `src/levels/narrows_porto/zone/tide_works.gd`, `tide_wheels.gd`; la barca e la zattera si muovono con [scafo a colonne](fisica.md#scafo-che-galleggia-per-colonne) e [tiro a mano](fisica.md#zattera-tirata-a-mano-con-peso-e-inerzia); modelli da `tools/blender/narrows_porto/zone/marea_pezzi.py`.
 - **Costo:** non misurato sul PC.
 - **Fonte:** nostra; gambe da secca e contrappesi come nei porti veri con la marea.
 - **Immagine:** [secca e piena](../../production/qa/evidence/narrows-porto/marea-barche-2027-01-02.jpg)

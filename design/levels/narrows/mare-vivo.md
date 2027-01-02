@@ -65,7 +65,7 @@ Costi **stimati** in millisecondi di processore sul PC, salvo dove scritto; la s
 | Passo | Che cosa | Costo |
 | --- | --- | --- |
 | 1. **Scritto, spento** | Barca sotto la gru: galleggiamento, cime, fondo, peso di Wren | vedi sotto |
-| 2. **Scritto, spento** | Zattera tirata a mano in 8-10 secondi, che beccheggia e sente le onde | @@COSTO@@ |
+| 2. **Scritto, spento** | Zattera tirata a mano in 8-10 secondi, che beccheggia e sente le onde | 0,035 nel cloud; sul PC non misurato |
 | 3 | Wren in acqua: le onde la spingono e la trattengono | 0,02 |
 | 4 | Oggetti che galleggiano o affondano (botti, casse, remi): al massimo 8 svegli insieme | 0,2 |
 | 5 | L'acqua risponde: scia e onde di barche e oggetti su una griglia vicino a Wren | 0,3-0,5 di scheda video: il più caro, prima una prova |
@@ -96,7 +96,18 @@ Scritta e **spenta con la marea**: senza marea la zattera si muove ancora come p
 
 **Quanto è vero.** La stima precedente (34 kg per 9 secondi) contava solo la velocità media, non lo sforzo per mettere in moto 850 kg. Per stare in 8-10 secondi servono circa 48 kg di media: il tiro di una persona molto forte con i piedi puntati, credibile per dieci secondi e non per un minuto (stima, nessuna misura di tiro trovata o cercata). Con 30 kg la traversata dura circa 12 secondi.
 
-@@TABELLA@@
+**Tempi misurati** nel porto con la piena (nel cloud, otto traversate per riga, metà per verso, in momenti diversi dell'onda; secondi dalla presa della fune all'arrivo):
+
+| Mare | Che cosa fa chi gioca | Più veloce | Media | Più lenta |
+| --- | --- | --- | --- | --- |
+| Di oggi (onda di 22 cm al largo) | Tiene premuto | 9,2 | **9,6** | 10,0 |
+| Di oggi | A tempo con l'onda | 7,8 | **8,8** | 9,5 |
+| Di oggi | Richiamo dalla riva, tiene premuto | 8,9 | 9,6 | 10,0 |
+| Mosso (45 cm) | Tiene premuto | 7,4 | 9,3 | 10,6 |
+| Mosso | A tempo con l'onda | 6,8 | 8,8 | 9,4 |
+| Mosso | Richiamo dalla riva, tiene premuto | 8,0 | 9,3 | 10,8 |
+
+Premere di continuo senza guardare l'onda sta nel mezzo (8,3-10,1 secondi in otto traversate con valori quasi uguali): le bracciate contro valgono meno. **Il richiamo dura quanto una traversata:** chi trova la zattera dall'altra parte tira due volte.
 
 **Segnaposto:** il corpo di Wren usa il movimento della manovella della gru, con le mani portate sulla fune. Le braccia che si alternano sulla fune chiedono un video vero (costo e sì a parte).
 
