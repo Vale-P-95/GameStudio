@@ -323,6 +323,24 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Trappole:** una scansione di 1 m ripetuta si nota; scegliere da 2 m quando c'è. La forma vista di profilo (trefoli,
   intreccio, placche) va modellata: la superficie porta solo la grana.
 
+### Terra che sfuma sui confini e cuori dei muretti
+- **Che cosa fa:** toglie i tagli netti fra un terreno e l'altro e chiude le fessure dei muretti, su tutta la mappa.
+- **Stato:** in prova. Nel porto, da far vedere a Valerio.
+- **Dove sta:** `tools/blender/narrows_porto/zone/{fossi,passaggi,cuori,fondazioni,ciuffi_bordi,spiana_lama}.py`, `assets/art/environments/narrows_riva/orlo_terreno.gdshader` e `prato.gdshaderinc`, pezzi `lembo_passaggio_*`, `lembo_cuore_*`, `fondazione_*`, `lembo_mensola_*`, `lembo_spigolo_*` e `prato_fosso_*` in `raccordi.glb`; ciuffi e sassi in `cava_piante.tres` e `schegge_spiaggia.tres`.
+- **Costo:** 115 mila triangoli su tutta la mappa (49.803 le fasce, 24.492 i cuori, 22.952 i conci di fondazione, 15.426 la roccia sotto, 2.558 fossi e spigolo) in riquadri da 16 e 32 m, file da 7 MB, nessuna texture nuova, nessuna ombra. Le fasce sono trasparenti: millisecondi **non misurati** sul PC.
+- **Fonte:** nostra
+- **Immagine:** [schermo, prima e dopo](../../production/qa/evidence/narrows-porto/passaggi-terreno-2027-01-02.jpg)
+- **Esito in breve:** confini sfumati su circa 2.470 m, fessure degli screen chiuse, parapetti che poggiano, sguardi sospetti da 1.434 a 382
+- **Problema:** ogni terreno è un foglio a sé e finisce con un taglio dritto; fra le pietre dei muretti e sotto il primo corso si vedeva il cielo.
+- **Come funziona:** una griglia di raggi dall'alto ogni 25 cm trova i confini. Sopra ci si stende una fascia di terra con lo stesso materiale del prato: dove è piena coincide col foglio sotto, ai lati sparisce a macchie. Ai piedi dei muri sale di pochi centimetri; sulla roccia più bassa avanza di un passo in più. Dentro ogni parapetto una lastra di pietra, nascosta dietro i conci, scende fino alla roccia.
+- **Fondazioni:** dove sotto un parapetto la rupe rientra, un corso di conci (gli stessi del parapetto degli orti) poggia su una mensola di roccia che torna nella parete; dove davanti c'è terra, i conci scendono fino a terra. Sulla rampa della cava il muretto è diventato un muro che regge il terrapieno.
+- **Fossi:** fra la strada della cava e la rupe c'era un taglio largo un metro e fondo venti. Lo colma una falda di terra che sale ai piedi della parete; una pelle di roccia copre lo spigolo a schegge.
+- **Varchi:** dove una strada passa da un foglio all'altro (`VARCHI`) la ghiaia continua e l'erba resta ai lati, a lingue.
+- **Come si usa:** dopo `raccordi.py`: `fossi.py CARTELLA`, di nuovo `harbour_surfaces.tscn`, poi `passaggi.py`, `cuori.py` e `fondazioni.py` con la stessa cartella, infine `ciuffi_bordi.py`. Chi cambia una rupe lancia anche la prova delle piante a terra: spianare la piega al pozzo ne aveva lasciate tre in aria. `passaggi.py CARTELLA conta` dice quanti metri di confine ci sono. `spiana_lama.py` si rilancia dopo `cantina_rupe.py`.
+- **Misurato:** 20 m di suolo contro suolo, 812 m contro muri e rupi, 1.636 m contro roccia in piano. Buchi da 846 punti di vista, 1,3 milioni di sguardi: sospetti da 1.434 a 382. I rimasti guardati sono tettoie aperte, cancelli e punti dove Wren non arriva. Fessure sottili: da 235 a 203 su 3,3 milioni, quasi tutte sotto i tetti.
+- **Prove:** `test_soil_lies_where_two_grounds_meet` e `test_no_gap_in_the_ground_shows_the_sea` in `tests/integration/levels/test_narrows_zone_finished.gd`.
+- **Limiti:** la sabbia contro i muri e le aiuole non sono trattate. Dove la roccia sotto il bordo scende di oltre 20 cm il taglio si vede ancora.
+
 ### Geometria che si infittisce da vicino
 - **Che cosa fa:** Aggiunge forma vera a suolo e scaglie solo quando si è vicini.
 - **Stato:** in prova. Cinque prototipi, nessuno acceso nel gioco. Due vanno avanti (minuteria e scaglie), uno resta per pochi oggetti tondi (suddivisione), due sono fermi.
