@@ -8,7 +8,8 @@
 ## "sea": [from, to], "wren": [[x,z],...], "ride": 2, "far": true, "from": 3}. "ride": after that
 ## corner of hers she waits for the raft to take her over; "far": the raft begins at the beach;
 ## "from" begins that many seconds in. Frames land in <folder>/<shot>/0000.jpg, FPS a second;
-## with "still" only the first and the last.
+## with "still" only the first and the last. Frames already there are kept: after a stop for lack of
+## memory, the same command goes on from where it was.
 extends Node3D
 
 const LEVEL := preload("res://src/levels/narrows_porto/zone/narrows_zone.tscn")
@@ -100,11 +101,15 @@ func _film(folder: String, still: bool) -> void:
 			_step()
 		await get_tree().physics_frame
 		var kept := tick in [0, last] if still else tick >= begins and tick % every == 0
-		if kept:
-			await _draw()
-			get_viewport().get_texture().get_image().save_jpg("%s/%04d.jpg" % [folder, saved], 0.93)
-			saved += 1
-			print(folder.get_file(), " ", saved, " at ", Time.get_ticks_msec() / 1000, " s")
+		if not kept:
+			continue
+		var file := "%s/%04d.jpg" % [folder, saved]
+		saved += 1
+		if FileAccess.file_exists(file):
+			continue
+		await _draw()
+		get_viewport().get_texture().get_image().save_jpg(file, 0.93)
+		print(file.get_basename().right(20), " at ", Time.get_ticks_msec() / 1000, " s")
 
 
 func _draw() -> void:
