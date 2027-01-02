@@ -2,6 +2,7 @@
 
 Tronco e testa girano quanto giravano. Piedi e dita arrivano nello stesso punto di prima e con la stessa direzione: caviglie, gomiti e ginocchia
 si ricalcolano con la lunghezza vera delle ossa, piegando dalla stessa parte. Cosi' appigli, passi, oggetti presi ed elsa restano dove erano.
+Da fermo (DISTESE) le mani non toccano nulla: li' il gomito piega quanto piegava e la mano scende con la spalla.
 Le ossa di giacca, borsa e pendenti non ci sono piu'; quelle di torsione le muove LimbHelpers nel gioco.
 
 python mosse.py <wren_intero.glb di prima> <wren_intero.glb nuovo> <cartella con le mosse di prima> <uscita>"""
@@ -14,6 +15,7 @@ import glb
 
 FILE = ("wren_mosse", "wren_spada", "wren_presa", "wren_furtivo")
 ARTI = [(a + s, b + s, c + s) for a, b, c in (("DEF-thigh", "DEF-shin", "DEF-foot"), ("DEF-upper_arm", "DEF-forearm", "DEF-hand")) for s in (".L", ".R")]
+DISTESE = ("Fermo", "Guarda", "Giacca", "Spalle")  # le mosse da fermo: cominciano e finiscono nella stessa posa
 AIUTI = (".tw", "elbow", "knee", "deltoid", "glute")
 
 
@@ -94,7 +96,7 @@ def scarto_dita(V, N, lato):
     return N.loc["DEF-f_middle.01" + lato][:3, 3] - V.loc["DEF-f_middle.01" + lato][:3, 3]
 
 
-def porta(V, N, L):
+def porta(V, N, L, distese=False):
     G = V.mondo(L)
     k = len(next(iter(L.values())))
     O, corto = {}, 0.0
@@ -115,6 +117,14 @@ def porta(V, N, L):
                 m = np.eye(4)
                 m[:3, 3] = -scarto_dita(V, N, C[-2:])
                 fine = G[C] @ m
+            if distese and "hand" in C:
+                # lungo il fianco si tiene l'angolo del gomito; quando la mano sale a toccare qualcosa torna il punto di prima
+                a1, a2 = G[B][:, :3, 3] - G[A][:, :3, 3], G[C][:, :3, 3] - G[B][:, :3, 3]
+                coseno = np.clip((u(a1) * u(a2)).sum(1), -1, 1)
+                w = np.clip((np.degrees(np.arccos(coseno)) - 30) / 30, 0, 1)
+                w = 1 - w * w * (3 - 2 * w)
+                disteso = radice + u(a1 + a2) * np.sqrt(l1 * l1 + l2 * l2 + 2 * l1 * l2 * coseno)[:, None]
+                fine[:, :3, 3] += (disteso - fine[:, :3, 3]) * w[:, None]
             v = fine[:, :3, 3] - radice
             d = np.linalg.norm(v, axis=1)
             massimo = (l1 + l2) * 0.9995
@@ -159,7 +169,7 @@ def main():
         W.j["animations"] = []
         for q in j["animations"]:
             t, L = leggi(j, d, q, V)
-            X, corto = porta(V, N, L)
+            X, corto = porta(V, N, L, q["name"] in DISTESE)
             an = dict(name=q["name"], channels=[], samplers=[])
             tempo = W.acc(t.astype("f")[:, None], "SCALAR")
             W.j["accessors"][tempo].update(min=[float(t[0])], max=[float(t[-1])])

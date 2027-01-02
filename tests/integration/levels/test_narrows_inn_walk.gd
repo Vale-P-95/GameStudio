@@ -29,6 +29,8 @@ func _wren_at(at: Vector3) -> Player:
 ## Up the stairs of the inn to the beds and down again: she gets there, and none of the timbers of
 ## the roof stands in the way of her body (Valerio hit a slanting brace at the top of the stairs).
 func test_no_timber_stands_in_her_way_to_the_beds_of_the_inn() -> void:
+	# From afar the inn is only its pictures: here the real room is needed.
+	get_tree().call_group(NearTextures.GROUP, &"fetch_now")
 	var beams := _level.find_child("LocandaTetto*", true, false) as MeshInstance3D
 	assert_object(beams).is_not_null()
 	var timber := beams.mesh.generate_triangle_mesh()
