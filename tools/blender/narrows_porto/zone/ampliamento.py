@@ -207,6 +207,15 @@ SOGLIA, FONDO_POZZO = 0.40, -0.90
 BOCCA = (118.3, -16.1)
 FORCA, PERNO = (115.9, -12.6), SALE + 2.72
 PERTICA = ((116.2, SALE + 4.2, -16.1), (115.75, SALE + 1.2, -10.4))
+# la casa del sale, l'aia e le fascine: servono anche a casa_sale.py. Contorni x0, z0, x1, z1; le altezze partono dal piano delle saline
+CASA, MURO_CASA, GRONDA_CASA, COLMO_CASA = (82, -8, 90.5, -2), 0.55, 2.75, 5.0
+PORTA_CASA = (-6.1, -4.1, 2.35)  # sulla testata di levante: da z a z, alta
+CAMINO = (81.5, -5.8, 82.9, -4.2, 7.2)
+FOCOLARE = (82.9, -6.2, 86.4, -3.8, 0.55)  # la padella arriva a un metro
+FUOCO_CASA = (85.75, 0.06, -5.0)
+SCOLATOIO = (89.1, -3.35)
+AIA = (93.5, -8.5, 106, 3.5)
+FASCINE = [(83.2 + 2.1 * i, -11.2, 85.0 + 2.1 * i, -9.9) for i in range(3)]
 
 
 def quota_sentiero(x, _z=0):
@@ -273,11 +282,11 @@ def saline():
     trave("corda del secchio", "corda", PERTICA[0], (116.2, SALE + 0.9, -16.1), 0.05, z)
     trave("canale di legno", "legno", (115.1, SALE + 0.5, -16.1), (112.9, SALE + 0.3, -16.1), 0.3, z)
     # aia di lavoro e mucchi di sale a scolare
-    scatola("aia del sale", "piano", 93.5, SALE, -8.5, 106, SALE + 0.05, 3.5, z)
+    scatola("aia del sale", "piano", AIA[0], SALE, AIA[1], AIA[2], SALE + 0.05, AIA[3], z)
     for x in (95.3, 97.9, 100.5):
         tronco("mucchio di sale", "sale", x, -10.6, 0.95, 0.05, SALE, SALE + 1.0, z)
     # casa della salamoia: pentola di ferro, focolare, camino
-    x0, z0, x1, z1 = 82, -8, 90.5, -2
+    x0, z0, x1, z1 = CASA
     for s in ((x0, z0, x1, z0 + .55), (x0, z1 - .55, x1, z1), (x0, z0 + .55, x0 + .55, z1 - .55), (x1 - .55, z0 + .55, x1, -6.1), (x1 - .55, -4.1, x1, z1 - .55)):
         scatola("casa della salamoia", "muro", s[0], SALE, s[1], s[2], SALE + 2.9, s[3], z)
     scatola("casa della salamoia", "muro", x1 - .55, SALE + 2.35, -6.1, x1, SALE + 2.9, -4.1, z)
@@ -289,8 +298,12 @@ def saline():
     for x in (x0 + 0.05, x1 - 0.48):
         pezzi.append({"nome": "timpano", "materiale": "muro", "zona": z, "v": [(x + d, y, q) for d in (0, .45) for y, q in ((SALE + 2.9, z0), (SALE + 2.9, z1), (SALE + 5.0, m))], "f": [[0, 1, 2], [5, 4, 3], [0, 3, 4, 1], [1, 4, 5, 2], [2, 5, 3, 0]]})
     scatola("camino", "muro", x0 - .5, SALE, m - .8, x0 + .9, SALE + 7.2, m + .8, z)
-    for i in range(3):
-        scatola("fascine di ginestrone", "legno", 83.2 + 2.1 * i, SALE, -11.2, 85.0 + 2.1 * i, SALE + 1.25, -9.9, z)
+    for a, b, c, d in FASCINE:
+        scatola("fascine di ginestrone", "legno", a, SALE, b, c, SALE + 1.25, d, z)
+    a, b, c, d, alto = FOCOLARE
+    scatola("focolare", "muro", a, SALE, b, c, SALE + alto + 0.1, d, z)
+    tronco("padella del sale", "ferro", 85.15, FUOCO_CASA[2], 1.05, 1.14, SALE + alto + 0.1, SALE + alto + 0.44, z)
+    scatola("scolatoio", "legno", SCOLATOIO[0] - 0.48, SALE, SCOLATOIO[1] - 0.42, SCOLATOIO[0] + 0.48, SALE + 1.4, SCOLATOIO[1] + 0.42, z)
     # sentiero a mare verso la spiaggia
     bordo = fascia(SENTIERO, -MEZZO_SENTIERO, MEZZO_SENTIERO)
     for k in range(len(SENTIERO) - 1):  # un tratto per volta: in un pezzo solo i triangoli lunghi taglierebbero la salita
@@ -410,7 +423,7 @@ def ciglio():
 
 PERCORSI = {
     "Saline: dal portone alla spiaggia": [(88, 24, -60), (99, 24, -60), (99, 16.5, -42.6), (102.2, 16.5, -42.6), (102.2, 9, -59.4), (105.6, 9, -59.4), (105.6, 1.2, -42.5), (105, 1.2, -11), (99, 1.25, -3), (92.5, 1.2, 1), (77, 1.2, 2), (66, 1.07, 4.5), (56, .95, 7.5), (53, .92, 8.1), (46, .1, 8), (38, 0, 7)],
-    "Casa della salamoia": [(99, 1.25, -3), (93, 1.2, -5.1), (86.5, 1.2, -5.1)],
+    "Casa della salamoia": [(99, 1.25, -3), (93, 1.2, -5.1), (87.3, 1.2, -5.1)],
     "Ciglio: dalla pineta al mulino e al paranco": [(64, 23, -60), (64.6, 23, -66.9), (67, 23.4, -66.9), (93.7, 34, -66.9), (93.7, 34, -71), (90, 34, -73.5), (80, 34, -77), (68, 34, -75), (61, 34, -71.5), (57, 34, -61), (47.5, 34, -61), (36, 34, -60)],
 }
 # con il tasto del salto, lo scavalco, la presa sulla parete, la corda: si va anche al contrario solo dove ha senso

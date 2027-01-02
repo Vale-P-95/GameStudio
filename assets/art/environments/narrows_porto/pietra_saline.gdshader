@@ -17,6 +17,8 @@ uniform float calpestio = 0.85;
 uniform vec4 vasche[4];
 uniform float sale_quanto : hint_range(0.0, 1.5) = 1.0;
 // Quanto la pietra tende al grigio: la roccia viva del porto e' piu' bruna di quella lavata dal mare.
+// Il sale che l'umido porta su per i muri: da quale quota (m) e fin dove (m). Con 0 non sale.
+uniform vec2 risale = vec2(0.0);
 uniform float grigia : hint_range(0.0, 1.0) = 0.0;
 uniform float crepe : hint_range(0.0, 1.0) = 0.0;
 const vec3 VERDE = vec3(0.058, 0.076, 0.020);
@@ -113,6 +115,9 @@ void fragment() {
 	float orlo_conca = smoothstep(0.10, 0.38, conca) * smoothstep(0.85, 0.50, conca);
 	float fessura = max(cavo, crepa) * smoothstep(4.0, 0.5, d);
 	float quanto = (attorno + orlo_conca * (0.16 + 0.22 * smoothstep(0.38, 0.62, larga.g)) + fessura * 0.34) * sale_quanto * smoothstep(alta + 0.08, alta + 0.32, posto.y);
+	if (risale.y > 0.0) {
+		quanto += 0.62 * smoothstep(risale.y, risale.y * 0.15, posto.y - risale.x + (larga.g - 0.5) * 0.9) * (1.0 - smoothstep(0.6, 0.9, fw.y)) * sale_quanto;
+	}
 	quanto *= 1.0 - smoothstep(-0.10, -0.30, d); // sul fondo, sott'acqua, il sale si scioglie
 	float trama = m2.g * 0.45 + fine * 0.30 + m.r * 0.40;
 	float crosta = smoothstep(0.90 - quanto, 1.02 - quanto, trama);

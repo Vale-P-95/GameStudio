@@ -1,4 +1,5 @@
-"""Le saline finite, parte 1: la roccia e il sentiero, le quattro vasche, le chiuse, il pozzo di mare col bilanciere, le uova.
+"""Le saline finite: la roccia e il sentiero, le quattro vasche, le chiuse, il pozzo di mare col bilanciere, le uova (parte 1); con
+`casa_sale.py` la casa del sale, l'aia e le fascine (parte 2). Mancano la scala e la rupe.
 
     python3 saline.py CARTELLA_GLB        (bpy e meshoptimizer da PyPI; circa 20 secondi)
 
@@ -34,7 +35,7 @@ import sfoltisci  # noqa: E402
 G, SU, SALE, orti, pv, gr = M.G, M.SU, A.SALE, M.orti, M.pv, M.gr
 pv.LATI.update(sale_grosso=1.0, uovo_saline=1.0, quercia_argento=pv.LATI.get("quercia_argento", 1.0))
 VASCHE = list(A.VASCHE.values())
-TETTO_VICINO, TETTO_LONTANO = 110_000, 8_000  # triangoli di questa parte; tutte le saline: 180 e 12 mila
+TETTO_VICINO, TETTO_LONTANO = 145_000, 16_000  # triangoli di questa parte; tutte le saline: 180 e 12 mila
 CROSTA = np.array([1.10, 1.08, 1.02])
 GRIGIO = (0.74, 0.67, 0.57)  # il legno che ha preso sole e sale
 VISIBILE = -1.9  # sotto la bassa viva (-1,47) la roccia e' una falda sola
@@ -448,15 +449,19 @@ def acque():
 MOSSI = {**{n: uovo(k) for n, k in UOVA}, "Cavo": cavo}
 NUOVI = {"granito_molo": "granito_saline"}
 
+LARGHI = {"CasaMuri": 0.010, "CasaCamino": 0.010, "Fascine": 0.008}  # quanto si puo' scostare la maglia sfoltita (m): il pietrame e' ruvido
+
 
 def errore(nome, punti):
-    return np.full(len(punti), 0.003 if nome in MOSSI else 0.006, np.float32)
+    return np.full(len(punti), 0.003 if nome in MOSSI else LARGHI.get(nome, 0.006), np.float32)
 
 
 def costruisci():
+    import casa_sale  # qui, perche' usa i pezzi di questo file
+    SOLO_VICINO = ("Rastrello", *casa_sale.DENTRO)
     roccia()
     acque()
-    lavori = {f"Vasca{i}": vasca(i) for i in range(4)} | {"Chiuse": chiuse, "Pozzo": pozzo, "Bilanciere": bilanciere, "Canale": canale, "Mucchi": mucchi, "Rastrello": rastrello} | MOSSI
+    lavori = {f"Vasca{i}": vasca(i) for i in range(4)} | {"Chiuse": chiuse, "Pozzo": pozzo, "Bilanciere": bilanciere, "Canale": canale, "Mucchi": mucchi, "Rastrello": rastrello} | casa_sale.LAVORI | MOSSI
     far, vicini = {}, {}
     for prefisso in ("", "Lontano_"):
         orti.LONTANO = bool(prefisso)
@@ -464,7 +469,7 @@ def costruisci():
             gr.alla_buona()
             pv.blocco = orti.cassa_da_ritoccare
         for i, (nome, fai) in enumerate(lavori.items()):
-            if prefisso and nome in MOSSI or prefisso and nome == "Rastrello":
+            if prefisso and nome in MOSSI or prefisso and nome in SOLO_VICINO:
                 continue
             c = pv.Cantiere(8100 + i)
             fai(c)
@@ -485,9 +490,11 @@ def costruisci():
     for o in bpy.data.objects:
         for s in o.material_slots:
             nuovo = NUOVI.get(s.material.name)
+            if nuovo and o.name.removeprefix("Lontano_") in casa_sale.MURI:
+                nuovo = "muro_saline"
             if nuovo:
                 s.material = bpy.data.materials.get(nuovo) or bpy.data.materials.new(nuovo)
-    return {n: d for n, d in far.items() if n not in MOSSI and n != "Rastrello"}
+    return {n: d for n, d in far.items() if n not in MOSSI and n not in SOLO_VICINO}
 
 
 if __name__ == "__main__":
