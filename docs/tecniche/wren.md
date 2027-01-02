@@ -448,19 +448,19 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Mosse portate su uno scheletro di misure diverse
 - **Che cosa fa:** fa fare al Wren vestito tutte le mosse già approvate, senza rianimarle.
-- **Stato:** in prova. Montato nel gioco in attesa del sì di Valerio.
+- **Stato:** in gioco, approvata da Valerio il 2/1/2027 (PR 1087).
 - **Dove sta:** `mosse.py`, `corpo.py` e `orecchio.py` in [gioco](../../tools/blender/wren/gioco/README.md); foto con `tools/godot/wren_pose.gd`.
 - **Costo:** nessuno durante il gioco. Modello: 275.619 triangoli da vicino contro 302 mila di prima, 30.152 da lontano. Texture in BC7 da 297 a 263 MiB (calcolate dalle misure dei fogli), buffer da 111 a 117 MiB (letti in Godot). Millisecondi sul PC non misurati.
 - **Fonte:** nostra.
 - **Immagine:** [mosse prima e dopo](../../production/qa/evidence/wren-vestiti/15-nel-gioco-mosse.jpg), [riferimento, prima e dopo](../../production/qa/evidence/wren-vestiti/15-nel-gioco.jpg)
 - **Problema:** il corpo nuovo ha spalle, braccia e bacino di misure diverse: con le mosse di prima mani e piedi finirebbero fuori posto.
-- **Come funziona:** tronco e testa girano quanto giravano; caviglie e dita arrivano nello stesso punto e con la stessa direzione di prima; gomiti e ginocchia si ricalcolano con la lunghezza vera delle ossa, piegando dalla stessa parte. Elsa e manovella si spostano con le dita. Torsione e forme correttive le calcola il gioco (`LimbHelpers`, `LimbCorrectives`), per ultime. I fogli di texture tengono solo i rettangoli ancora visibili, alla stessa risoluzione: il corpo passa da 4096 a 1536.
+- **Come funziona:** tronco e testa girano quanto giravano; caviglie e dita arrivano nello stesso punto e con la stessa direzione di prima; gomiti e ginocchia si ricalcolano con la lunghezza vera delle ossa, piegando dalla stessa parte. Elsa e manovella si spostano con le dita. Da fermo (`Fermo`, `Guarda`, `Giacca`, `Spalle`) le mani non toccano nulla: lì il gomito tiene l'angolo di prima e la mano scende con la spalla; quando sale a toccare qualcosa torna al punto di prima. Torsione e forme correttive le calcola il gioco (`LimbHelpers`, `LimbCorrectives`), per ultime. I fogli di texture tengono solo i rettangoli ancora visibili, alla stessa risoluzione: il corpo passa da 4096 a 1536.
 - **Misurato:** 28 mosse; l'unico arto che non arriva è nella risalita sul bordo, di 1 mm.
 - **Limiti:** ogni mossa nuova fatta sullo scheletro di prima va passata da `mosse.py`. Impugnatura della spada uguale a prima: le dita chiudono, ma la mano resta addosso alla guardia.
 
 ### Materiali di un capo portati su un capo nuovo
 - **Che cosa fa:** dà a giacca, calzoni e stivali nuovi il cuoio e la lana del Wren di prima, con pieghe, cuciture e usura al loro posto.
-- **Stato:** in prova. Montato nel gioco in attesa del sì di Valerio.
+- **Stato:** in gioco, approvata da Valerio il 2/1/2027 (PR 1087).
 - **Dove sta:** `riporta.py`, `cintura.py` e `ossa.gd` in [gioco](../../tools/blender/wren/gioco/README.md).
 - **Costo:** nessun foglio in più. Ombre cotte a metà misura: texture da 263 a circa 246 MiB (calcolate dalle misure dei fogli). Modello da 275.619 a 273.446 triangoli. Millisecondi sul PC non misurati.
 - **Fonte:** nostra; colori e rilievi sono quelli ricavati dalla tavola 3 per il Wren del 28/12.
@@ -473,14 +473,14 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Camicia e farsetto in vista, suola e fibbia
 - **Che cosa fa:** toglie la giacca e mostra camicia e farsetto interi senza buchi al giro manica; dà a stivali e cintura una suola cucita e una fibbia forgiata.
-- **Stato:** in prova. Montato nel gioco in attesa del sì di Valerio.
+- **Stato:** in gioco, approvata da Valerio il 2/1/2027 (PR 1087).
 - **Dove sta:** `giro_manica` in `corpo.py` e `dettagli.py` in [gioco](../../tools/blender/wren/gioco/README.md); `GIACCA=1` rimonta la giacca.
 - **Costo:** modello da 273.446 a 276.406 triangoli; da lontano da 29.984 a 30.311. I fogli della giacca non si caricano più. Millisecondi sul PC non misurati.
 - **Fonte:** nostra; forme da tavola 3 e dal Wren del 28/12.
 - **Immagine:** [tavola, oggi e nuovo](../../production/qa/evidence/wren-vestiti/18-fermo.jpg), [da vicino](../../production/qa/evidence/wren-vestiti/18-vicino.jpg), [mosse](../../production/qa/evidence/wren-vestiti/18-mosse.jpg)
 - **Problema:** la camicia coperta dal farsetto era tolta fino al bordo, e senza giacca dal giro manica si vedeva il vuoto; alzando le spalle la camicia bucava il farsetto.
 - **Come funziona:** tornano 35 mm di camicia sotto il farsetto. Lì pesi e forme correttive sono quelli del farsetto, e in 2 cm fuori dal giro tornano quelli della camicia: i due strati si muovono insieme. Suola e tacco sono fasce costruite sul contorno della suola di prima, con costa, solco, guardolo e taglio del tacco; colore e rilievo sono disegnati negli stessi rettangoli del foglio. La fibbia usa l'anello di prima, ingrossato e battuto, che passa davanti alla cintura; il capo di cuoio gli gira attorno.
-- **Misurato:** da fermo il gomito piega di 40 gradi, nel Wren di oggi 19-24: le spalle nuove sono 2,4 cm più basse e 2 cm più larghe e le mani sono allo stesso posto. A braccio nudo, nella stessa posa, la forma è naturale ([prova](../../production/qa/evidence/wren-vestiti/17-causa-braccia.jpg)). Dopo la correzione nessuna stoffa buca in cinque mosse riviste da vicino (arrampicata, appiglio, spalle, salto lungo, discesa), nel volteggio alto e in corsa, accovacciato, colpo e fermo; le altre mosse non sono state riguardate dopo.
+- **Misurato:** con le mani al posto di prima, da fermo il gomito piegava di 40 gradi invece di 19-24 (poi corretto in `mosse.py`): le spalle nuove sono 2,4 cm più basse e 2 cm più larghe e le mani sono allo stesso posto. A braccio nudo, nella stessa posa, la forma è naturale ([prova](../../production/qa/evidence/wren-vestiti/17-causa-braccia.jpg)). Dopo la correzione nessuna stoffa buca in cinque mosse riviste da vicino (arrampicata, appiglio, spalle, salto lungo, discesa), nel volteggio alto e in corsa, accovacciato, colpo e fermo; le altre mosse non sono state riguardate dopo.
 - **Limiti:** la tavola 3 ha la giacca, quindi per camicia e spalle del farsetto non c'è un riferimento diretto.
 
 ### Farsetto accorciato senza risimularlo
