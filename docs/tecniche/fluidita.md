@@ -56,8 +56,8 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Problema:** il porto ha circa 30.000 cambi di ciuffi. Seguiti uno a uno da `LevelBlend` costavano fino a 30 ms in un fotogramma camminando sul promontorio, con 696 cambi insieme.
 - **Come funziona:** il materiale di ogni livello conosce la fascia di metri in cui arriva e quella in cui se ne va (il 15% della distanza, fra 1,2 e 8 m). Nella fascia i due livelli si disegnano insieme e ogni punto dello schermo ne mostra uno solo. La fascia sta prima del vecchio confine, quindi il modello ricco non si disegna mai più lontano di prima.
 - **Come si usa:** agisce da sola per ogni pianta di `ShorePlants` fatta solo di `foglie_porto.gdshader`. Le altre (pini, rocce, mucchi di alghe) restano a `LevelBlend`.
-- **Misurato:** stesso giro prima e dopo: `LevelBlend` segue 1.262 cambi invece di 32.989.
-- **Limiti:** chi si ferma dentro la fascia vede i due modelli mescolati finché non si sposta.
+- **Misurato:** stesso giro prima e dopo: `LevelBlend` segue 1.262 cambi invece di 32.989. Punti dello schermo che cambiano nel fotogramma peggiore (cloud, 640 × 360, senza ombre, al passo): pineta da 11,1 a 1,1 per mille a mezzogiorno e da 8,3 a 1,0 al tramonto; promontorio da 4,4 a 2,1; scaletta da 0,5 a 0,1. Pineta camminando (960 × 540, FSR 2): triangoli +9%, oggetti disegnati +13%, memoria uguale ([immagine](../../production/qa/evidence/narrows-porto/passaggi-morbidi-2027-01-02.jpg)).
+- **Limiti:** chi si ferma dentro la fascia vede i due modelli mescolati finché non si sposta. I pini vicini sono più scuri di quelli lontani: la dissolvenza addolcisce il cambio, non toglie la differenza.
 - **Attenzioni:** la distanza si misura sempre dalla telecamera del gioco (`MAIN_CAM_INV_VIEW_MATRIX`), altrimenti nel disegno delle ombre conterebbe quella dalla luce (E-170). Il `discard` qui è ammesso perché queste foglie sono già ritagliate.
 - **Verdetto:** **Buona per l'immagine e per il processore.** Manca la misura degli fps sul PC, in QHD e Full HD.
 

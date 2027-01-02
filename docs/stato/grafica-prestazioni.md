@@ -3,6 +3,9 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Passaggi morbidi nel porto (2/1/2027, PR 1083):** edifici, rocce, pini, alghe e ciuffi sfumano fra modello vicino e
+  lontano invece di cambiare di colpo ([scheda](../tecniche/fluidita.md)). Gli scatti nella pineta scendono di dieci volte.
+  Costo sul PC **da misurare prima di unire**; le distanze di pini, erba e rocce lontane si rivedono dopo le PR 1068 e 1069.
 - **Memoria del porto, passo 1 del piano degli fps (1/1/2027, D-128):** con il Wren realistico non si caricano più il vecchio corpo, le armi vecchie e gli oggetti rapidi, circa 1 GB secondo la lente ([scheda](../TECNICHE.md#modelli-letti-dal-disco-solo-quando-si-vedono)). Immagine e suoni restano gli stessi. Misurato sul PC (29e5b2c68 e 87f3a5c3e, mezzogiorno, FSR 2 al 67%, 3 giri alternati, valore centrale). Fps medi e, fra parentesi, 1% peggiore:
 
   | Scheda e memoria | Rupe A | Rupe B | Porta | Banchina |

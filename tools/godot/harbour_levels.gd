@@ -14,7 +14,7 @@
 ## `spoglio` and without FSR: what changes between two frames is the swap of the levels alone.
 ## `spoglio` leaves out shadows, mist and ambient occlusion: without a video card a frame takes a
 ## tenth of the time. Wind, water and hours
-## stand still, so what differs from `fermo` are the levels alone (tools/misure/salti_livelli.py).
+## stand still. The jumps are counted by tools/misure/salti_livelli.py.
 extends Node
 
 const LEVEL := "res://src/levels/narrows_porto/zone/narrows_zone.tscn"
@@ -51,7 +51,11 @@ class Shift:
 			var ends := Vector2(node.visibility_range_begin, node.visibility_range_end)
 			if not _soft:
 				ends = node.get_meta(ShorePlants.ENDS, ends)
-			_range(node, maxf(ends.x - _far, 0.01) if ends.x > 0.0 else 0.0, ends.y - _far)
+			_range(
+				node,
+				maxf(ends.x - _far, 0.01) if ends.x > 0.0 else 0.0,
+				maxf(ends.y - _far, 0.01) if ends.y > 0.0 else 0.0
+			)
 		for switch in _blend._movers if _soft else []:
 			switch.distance -= metres
 		for key: Array in ShorePlants.banded() if _soft else {}:
@@ -70,7 +74,7 @@ class Shift:
 		RenderingServer.instance_geometry_set_visibility_range(
 			node.get_instance(),
 			begin,
-			maxf(end, 0.0),
+			end,
 			0.0,
 			0.0,
 			RenderingServer.VISIBILITY_RANGE_FADE_DISABLED
@@ -268,9 +272,13 @@ func _jumps(folder: String) -> void:
 			var into := folder.path_join(told[0]).path_join(mode)
 			DirAccess.make_dir_recursive_absolute(into)
 			_choose(mode)
-			_stand(at)
+			# Away and back: after a cut each thing takes its level at once, with the borders moved.
+			_stand(at + Vector4(0.0, 500.0, 0.0, 0.0))
+			await get_tree().process_frame
+			await get_tree().process_frame
 			var shift := Shift.new(_level, _blend, mode == "dissolve")
 			shift.by(-step * 4.0)
+			_stand(at)
 			for i in WARM:
 				await get_tree().process_frame
 			var before := _blend.changes
