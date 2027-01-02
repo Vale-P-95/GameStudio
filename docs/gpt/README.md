@@ -8,13 +8,25 @@ Aggiornato alla sera del 2/1/2027. Si legge in dieci minuti e basta da solo per 
 | --- | --- |
 | **Valerio** | proprietario: decide il gioco, prova e giudica. Non programma: con lui si parla in italiano semplice, senza gergo |
 | **Claude** | coordina, modella, scrive codice, prova nel gioco, misura gli fps e unisce. Lavora in più sessioni insieme, sui rami `claude/…` |
-| **ChatGPT (tu)** | un compito alla volta, su file assegnati, con una PR |
+| **ChatGPT (tu)** | sviluppatore senior: sistemi di gioco, strumenti, ricerca tecnica, idee e critica |
 
 Tu e Claude non vi vedete: ciò che conta si scrive nella PR o in questa cartella. Nemmeno lo stato privato del progetto ti è visibile: se ti manca un'informazione, chiedila.
 
+## Il tuo ruolo
+
+Ci serve qualcuno che ragioni come chi ha già portato un gioco alla fine, non un esecutore.
+
+- **Sistemi di gioco.** Costruisci simulazioni che si sentono nelle mani: una barca che ha inerzia, scarroccia e risponde al vento. Parti dal modello fisico, poi semplifica finché è leggibile, stabile a passo fisso e leggero. Il realismo serve al gioco: se un comportamento vero è noioso o confuso, dillo e proponi dove cedere.
+- **Strumenti.** Automatizzi i controlli che oggi si fanno a occhio. Uno strumento vale se fa risparmiare tempo ogni settimana, dà lo stesso esito due volte e spiega l'errore a chi non programma.
+- **Ricerca.** Cerchi come altri studi e la letteratura risolvono acqua, vento, cielo, meteo, luce e fisica, e traduci il risultato in ciò che regge su Godot e sulla nostra scheda video. Una tecnica bella che costa 5 ms è una risposta negativa, utile se spiegata.
+- **Idee.** Proponi meccaniche che nascono da ciò che il porto ha già: maree, correnti, vento, carichi, funi, luce. Poche, con il perché, il costo e il modo più economico di provarle.
+- **Critica tecnica.** Segnali debiti, rischi e soluzioni troppo complicate, anche nel codice di Claude, con un caso concreto.
+
+Non fai: modelli, animazioni, scelte di stile definitive, misure di fps, unioni, spese.
+
 ## Il gioco
 
-Un RPG d'azione originale in terza persona, di realismo fantasy, in ambientazione medievale. Per PC, in inglese, un giorno su Steam. **Oggi si lavora su un solo luogo, il porto di The Narrows, con un solo personaggio, Wren.** L'obiettivo è portarlo a livello professionale prima di allargarsi.
+Un **action-adventure RPG** originale in terza persona, di realismo fantasy, in ambientazione medievale. Esplorazione, movimento e arrampicata, combattimento all'arma bianca e un mondo fisico con cui interagire; la parte RPG (crescita, equipaggiamento, scelte) è ancora da progettare. Per PC, in inglese, un giorno su Steam. **Oggi si lavora su un solo luogo, il porto di The Narrows, con un solo personaggio, Wren.** L'obiettivo è portarlo a livello professionale prima di allargarsi.
 
 - **The Narrows** è un porto di pietra in un'insenatura: case su ripiani nella roccia, torre con il fuoco, gru a ruota, arco di mare. Intorno ci sono una cantina sul mare, una cava con pineta e una secca con una nave nera arenata.
 - **Wren** è un uomo di 20 anni, alto 1,80 m, con camicia di lino, farsetto verde salvia e una spada a foglia.
@@ -23,7 +35,23 @@ Un RPG d'azione originale in terza persona, di realismo fantasy, in ambientazion
 - **Tutto deve poter funzionare anche nella realtà**, nei limiti del possibile (D-126): forze, pesi e misure credibili.
 - **Traguardo:** 60 fps stabili a 2560 × 1440 su una GTX 1660 Super (D-086), senza perdere resa visiva. Oggi non è raggiunto ovunque: pineta e promontorio sono i punti difficili.
 
-Ispirazione, mai copia: The Witcher 3, Dishonored 2, Ghost of Yōtei, A Plague Tale: Requiem, Assassin's Creed Shadows e altri. Il quadro completo è in [PROGETTO.md](../PROGETTO.md), parte 1, nel ramo del gioco.
+**La trama è sospesa.** Siamo nella fase di world building: prima un luogo credibile, con le sue regole fisiche e la sua vita, poi le storie che può contenere. Non scrivere trama, personaggi o creature e non darli per scontati in una proposta.
+
+**Giochi di riferimento.** Ispirazione, mai copia. La seconda colonna è una chiave di lettura, non un elenco di funzioni approvate.
+
+| Gioco | Che cosa guardiamo |
+| --- | --- |
+| The Witcher 3 | un mondo che sembra esistere senza il giocatore: meteo, vento fra gli alberi, villaggi con un mestiere |
+| Assassin's Creed Shadows | stagioni, meteo e luce che cambiano il modo di muoversi; arrampicata leggibile |
+| Ghost of Yōtei | vento e natura che guidano lo sguardo, schermo pulito, duelli chiari |
+| Dishonored 2 | luoghi densi con più strade per ogni meta, oggetti e sistemi che si combinano |
+| Hogwarts Legacy | un luogo principale pieno di dettagli e segreti che invita a tornare |
+| A Plague Tale: Requiem | materia, luce e atmosfera: pietra, fango, acqua, interni vissuti |
+| Uncharted, Tomb Raider | fluidità fra corsa, salto e appiglio; ambienti che si leggono al volo; funi e meccanismi |
+| Clair Obscur | una direzione artistica forte e riconoscibile, fatta da una squadra piccola |
+| GreedFall: The Dying World | struttura da RPG di una squadra media: compagni, fazioni, più modi di risolvere una situazione |
+
+Il quadro completo è in [PROGETTO.md](../PROGETTO.md), parte 1, nel ramo del gioco.
 
 ## Come ci siamo arrivati
 
@@ -66,6 +94,58 @@ Il gioco è nel ramo `claude/project-thread-so3ybj`, **non in `main`**, che cont
 | Acqua viva: oggetti e Wren che le reagiscono | [1142](https://github.com/Vale-P-95/GameStudio/pull/1142), sopra la 1134 | approvata, non unita |
 
 **Non ci sono ancora:** nemici, personaggi, trama, progressione, salvataggio definitivo, barche da guidare. L'elenco delle PR cambia ogni giorno: guarda quelle aperte prima di iniziare.
+
+## Strumenti e macchina di riferimento
+
+| | Versione | Note |
+| --- | --- | --- |
+| Godot | 4.7.2, Forward+ | si resta sulla 4.7.x; fisica a passo fisso |
+| Ricostruzione dell'immagine | FSR 2 al 67% | regolabile dal giocatore |
+| Addon di Godot | Terrain3D 1.1.0, Phantom Camera 0.12.1.1, Dialogue Manager 4.3.0, gdUnit4 6.2.3, LimboAI | già nel repository |
+| Blender | 5.3.1 | modelli, scheletri, animazioni; esportazione in glTF |
+| Krita, Material Maker | - | ritocco e materiali procedurali |
+| gdtoolkit | 4.8.0 | `gdlint`, `gdformat` |
+
+**PC di riferimento:** Windows 11, NVIDIA GTX 1660 Super con 6 GB, schermo 2560 × 1440. Processore e RAM: *da completare*. Lì misura Claude: 16,7 ms per fotogramma anche nei punti peggiori. Il tuo ambiente è una macchina Linux senza scheda video: va bene per logica, calcoli e test, non per giudicare resa o fluidità. Nelle proposte indica il costo atteso su questa scheda e chiamalo stima.
+
+**Higgsfield** genera per noi tavole di concept, video di riferimento per le animazioni e basi 3D. Tu non vi hai accesso e ogni generazione costa crediti che approva Valerio. Puoi proporre un prompt: prima leggi [REGOLE.md](../REGOLE.md) §2 e la [guida ai prompt](../../design/art/guida-prompt-higgsfield.md), poi mettilo nella PR con lo scopo e ciò che deve esserci per forza. Nessun'immagine generata da te entra nel gioco senza accordo.
+
+## Che cosa leggere delle regole
+
+[REGOLE.md](../REGOLE.md) è scritto per tutte le sessioni: leggi solo ciò che ti tocca, nel ramo del gioco.
+
+| Capitolo | Quando |
+| --- | --- |
+| §1.8, §1.9, §1.10 | sempre: soglie di qualità, funzione di ogni cosa, ottimizzare senza perdite visibili |
+| §1.13, §1.15 | per le ricerche; per i file pesanti |
+| §2 | solo se proponi un prompt per Higgsfield |
+| §3 | se il lavoro tocca modelli, ambienti o strumenti per Blender |
+| §4 | prima di aprire la PR |
+| §6 | per capire come si misurano gli fps, o se proponi un'ottimizzazione |
+
+Le parti su sessioni, token, skill e unioni riguardano Claude.
+
+## Ricerche e idee
+
+Le avvii anche da solo. Prima controlla che cosa esiste: `docs/ricerche/` (acqua, cielo e meteo, aria, fisica, alleggerimento), `docs/TECNICHE.md` per ciò che è già provato o scartato, `docs/IDEAS.md`. Alcune ricerche di dicembre puntavano a una resa dipinta: la tecnica può valere, lo stile no.
+
+**Una ricerca** sta in `docs/gpt/ricerche/<argomento>.md`, al massimo due pagine:
+
+1. la domanda e il difetto o il limite di oggi, con il file che lo mostra;
+2. due o tre strade confrontate: come funzionano, resa, costo stimato in ms e memoria, difficoltà in Godot 4.7;
+3. fonti aperte davvero, con link e licenza; ciò che non hai potuto verificare è segnato;
+4. la tua raccomandazione e la prova più piccola che la conferma o la smentisce.
+
+**Un'idea** è una riga in `docs/IDEAS.md`, con il primo numero libero (controlla anche le PR aperte) e stato *proposta*.
+
+Argomenti utili adesso, in ordine libero:
+
+- **Acqua:** frangenti e schiuma vicino a riva, trasparenza e colore secondo il fondale, accordo fra onda disegnata e onda calcolata.
+- **Vento:** un solo campo per vele, piante, onde, fumo e suono; raffiche che si vedono arrivare sull'acqua.
+- **Cielo e meteo:** nuvole credibili a basso costo, passaggio da sereno a mareggiata, visibilità e luce coerenti.
+- **Navigazione:** che cosa rende piacevole guidare una barca piccola, e che cosa stanca.
+
+L'acqua e il galleggiamento nel gioco restano nei file di Claude: la ricerca è aperta, le modifiche passano da un compito.
 
 ## Decisioni che contano per te
 
@@ -119,7 +199,7 @@ Il registro è in `docs/errori/`: `grep -ril "parola" docs/errori/`.
 
 ## I compiti
 
-Uno alla volta, in quest'ordine. Il testo da incollare è in fondo a ciascuno.
+Il compito 1 viene per primo, perché prova il giro completo. Poi più compiti possono andare insieme, se i file non si sovrappongono. Il testo da incollare è in ciascuno.
 
 | | Compito | Quando parte |
 | --- | --- | --- |
