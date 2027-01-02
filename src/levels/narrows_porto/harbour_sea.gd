@@ -68,6 +68,8 @@ var splash: WaterSplash
 var feet: WadingFeet
 ## Who the water holds back.
 var wader: Player
+## What floats by itself and pushes the water: (x, z, radius, how hard), written by who moves it.
+var pushers: Array[Vector4] = []
 
 ## The level it was built at: the one of the maps of waves and edges, and of the wet coat.
 var _built_at := -0.3
@@ -147,6 +149,9 @@ func _rock() -> void:
 		thing.basis = Basis(Quaternion(Vector3.UP, up))
 		var push := HarbourSwell.push_of((waves_at(at, time + 0.1) - middle) / 0.1)
 		said.append(Vector4(at.x, at.y, _afloat_size[i].x, push))
+	for pusher in pushers:
+		if said.size() < MAX_FLOATS - 1:
+			said.append(pusher)
 	# Her legs push the water before them for as long as she goes, between one ring and the next.
 	if wader != null and said.size() < MAX_FLOATS and not is_nan(wader.water_surface_y):
 		var going := Vector2(wader.velocity.x, wader.velocity.z).length()
@@ -169,12 +174,20 @@ static func legs_push(depth: float, speed: float) -> float:
 
 ## Height of the waves over the still sea at a moment (m), long and short.
 func waves_at(at: Vector2, moment: float) -> float:
-	var here := sea_at(at)
+	return waves_over(at, sea_at(at), moment, blows())
+
+
+## Which way the wind drives the short waves.
+func blows() -> Vector2:
 	var wind := get_node_or_null("../WindField") as WindField
-	var blows := wind.direction() if wind != null else HarbourSwell.WAY
+	return wind.direction() if wind != null else HarbourSwell.WAY
+
+
+## The same as waves_at for who already has the map `here` and the `wind`: it costs a third.
+func waves_over(at: Vector2, here: Color, moment: float, wind: Vector2) -> float:
 	return (
 		HarbourSwell.height(at, here, moment, level, swell)
-		+ HarbourSwell.chop(at, here, moment, level, blows)
+		+ HarbourSwell.chop(at, here, moment, level, wind)
 	)
 
 
