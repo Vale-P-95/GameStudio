@@ -11,6 +11,8 @@ var bar := Transform3D()
 var apart := 0.1
 ## How far round a crank has gone (rad), 0 with the handle on top: her body follows it.
 var angle := 0.0
+## How much lower she is drawn (m): the movement of the crank has her feet on a step.
+var step_down := 0.0
 ## False until the machine has said where the bar is.
 var is_held := false
 
@@ -25,6 +27,7 @@ func start() -> bool:
 		return false
 	p.weapon_drawn = false
 	is_held = false
+	step_down = 0.0
 	p._set_state(Player.State.WORK)
 	return true
 

@@ -56,6 +56,8 @@ const ARMFUL := 0.36
 const TURNED := 35.0
 ## The movement of the crank twists her to the right by this much: she is turned back (degrees).
 const TWISTED := 30.0
+## It has her feet this high, for the step of the crane (m).
+const STEP_OF_CRANK := 0.11
 ## Share of an armful in which she hauls; in the rest one hand holds and the other goes ahead.
 const HAULS := 0.75
 ## With how much of a pull that one hand holds.
@@ -279,6 +281,7 @@ func _read_her(delta: float) -> void:
 	if not held or _spent or not free or not (aboard or shore >= 0) or not wren.work.start():
 		return
 	is_hauled = true
+	wren.work.step_down = STEP_OF_CRANK
 	from_shore = not aboard
 	_carrier.freed = true
 	_held_for = 0.0
