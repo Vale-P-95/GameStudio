@@ -13,7 +13,7 @@ Misure fatte in cloud, salvo dove è scritto PC. I MB vengono dalla lente della 
 | Suoni | 31 suoni continui: al massimo 1,1 ms ogni sessantesimo di secondo, su un processo a parte; circa 20 MB di file | niente da togliere |
 | Scatti alla prima volta | nelle camminate sul PC dell'1/1 il fotogramma più lungo è di 37 ms; primi passaggi con scatti: 7 righe su 124 | nessun lavoro ora; da riprovare sul PC con la memoria degli shader vuota |
 | Trasparenze sovrapposte | in cloud non si misurano | da misurare sul PC |
-| Immagini più fini del necessario | circa 280 MB fra orto, rocce, cortecce, tele e legni | confronto da vicino per Valerio: non si tocca niente prima del suo sì |
+| Immagini più fini del necessario | circa 280 MB fra orto, rocce, cortecce, tele e legni | ridotte tutte con il sì di Valerio (D-133) |
 
 ## Prima di accendere la pioggia nel porto
 
@@ -21,7 +21,11 @@ Misure fatte in cloud, salvo dove è scritto PC. I MB vengono dalla lente della 
 Cantina, cava, relitto, corderia e belvedere ne restano fuori: lì pioverebbe anche al chiuso.
 Oggi non si vede, perché `porto_luci.json` non ha pioggia. La mappa va rifatta sulla mappa intera insieme alla pioggia.
 
-## Immagini dei materiali a metà lato (da scegliere con Valerio)
+## Immagini dei materiali ridotte (D-133)
+
+**Valerio ha scelto di ridurle tutte il 2/1/2027.** La misura si imposta nel file `.import` (`process/size_limit`) e l'originale non cambia: per tornare
+indietro basta rimettere 0. Contate dopo l'importazione: 29 immagini da 347 a 79 MiB, cioè 281 MB in meno. Fps e memoria sul PC da misurare.
+[Confronto](../../../production/qa/evidence/narrows-porto/immagini-materiali-ridotte-2027-01-02.jpg).
 
 Prova in cloud a 2560 × 1440: ogni materiale su una parete piana, con la densità che ha nel porto (il quarto più stirato delle
 superfici), immagine intera e dimezzata. "Differenza" è la parte di pixel che cambia di oltre 8 livelli su 255.
