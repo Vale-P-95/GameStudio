@@ -21,6 +21,13 @@ const GUEST_LAYER := 1 << 12
 const NEAR_LAYER := 1 << 13
 ## How near (m).
 const NEAR := 10.0
+## The same for the sun, which is seen on the floor through the openings from farther: past this (m)
+## the front and the roof of the house throw the only shadows left to see. Before, the sun drew the
+## shapes of all the rooms at every frame, from anywhere in the harbour.
+const SUN_LAYER := 1 << 15
+const SUN_NEAR := 25.0
+## Past SUN_NEAR a room is a few dark panes: its meshes step down to their lighter levels sooner.
+const FAR_DETAIL := 0.25
 ## Higher than this over the floor, water has run off (m).
 const WET_FLOOR := 0.18
 const TEXTURES := "res://assets/art/environments/narrows_porto/%s_%s.webp"
@@ -98,6 +105,9 @@ const FIRE_AT_NOON := 0.4
 @export var eye_seconds := 0.9
 @export var picture: WorldEnvironment
 
+## Far rooms drawn lightly, in the picture and in the shadow of the sun; off only to compare.
+var lightened := true
+
 var _eye := 1.0
 var _air: ReflectionProbe
 ## Brightness of the air when the mirror of the room was drawn: see _fill_air().
@@ -118,6 +128,7 @@ var _far: ShaderMaterial
 var _pictures: Array[MeshInstance3D] = []
 ## The real room, or null with the eye far; out of the tree until it is all dressed.
 var _built: Node
+var _drawn: Array[MeshInstance3D] = []
 var _light: TextureLayered
 var _made: Dictionary[String, ShaderMaterial] = {}
 ## Mesh and surface of those still without their material.
@@ -165,6 +176,7 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	if _built != null and not _built.is_inside_tree():
+		_drawn.clear()
 		_built.free()
 		_built = null
 
@@ -196,12 +208,13 @@ func _process(delta: float) -> void:
 		_tell(&"sun_way", sun.global_basis.z if high > 0.0 else Vector3.ZERO)
 		_tell(&"room_sun", _vector(light) * sun_strength * enters(hour))
 		# From behind the front it could only come in by the cracks of the corners.
+		sun.shadow_caster_mask &= ~SHAPE_LAYER
 		if sun.global_basis.z.z > 0.0:
 			sun.light_cull_mask |= ROOM_LAYER
-			sun.shadow_caster_mask |= SHAPE_LAYER
+			sun.shadow_caster_mask |= SUN_LAYER
 		else:
 			sun.light_cull_mask &= ~ROOM_LAYER
-			sun.shadow_caster_mask &= ~SHAPE_LAYER
+			sun.shadow_caster_mask &= ~SUN_LAYER
 	if fire != null:
 		fire.share = lerpf(1.0, FIRE_AT_NOON, _day)
 		_tell(&"room_fire", fire.glow() * fire_strength)
@@ -253,16 +266,27 @@ func _tell(what: StringName, value: Variant) -> void:
 
 func _show_shape() -> void:
 	var camera := get_viewport().get_camera_3d()
-	var near := camera == null
-	if not near:
-		near = is_near(inside, global_transform.affine_inverse() * camera.global_position)
+	var far := 0.0
+	if camera != null:
+		far = distance_to(inside, global_transform.affine_inverse() * camera.global_position)
+	var layers := layers_seen_from(far)
+	if not lightened:
+		layers |= SUN_LAYER
 	for plain in _shapes:
-		plain.layers = SHAPE_LAYER | (NEAR_LAYER if near else 0)
+		plain.layers = layers
+	for drawn in _drawn:
+		drawn.lod_bias = 1.0 if layers & SUN_LAYER else FAR_DETAIL
 
 
-## Whether an eye at `at` is in `room` or near it.
-static func is_near(room: AABB, at: Vector3) -> bool:
-	return room.grow(NEAR).has_point(at)
+## The layers of the shapes for an eye this `far` (m) from the room.
+static func layers_seen_from(far: float) -> int:
+	return SHAPE_LAYER | (NEAR_LAYER if far < NEAR else 0) | (SUN_LAYER if far < SUN_NEAR else 0)
+
+
+## How far `at` is from `room`, along the axis it is farthest (m).
+static func distance_to(room: AABB, at: Vector3) -> float:
+	var out := (room.position - at).max(at - room.end)
+	return maxf(0.0, out[out.max_axis_index()])
 
 
 ## The light that fills the room for all that is not part of it: Wren, her weapons, what she drops.
@@ -407,9 +431,11 @@ func is_real() -> bool:
 func _bring(read: PackedScene, light: TextureLayered) -> void:
 	_built = read.instantiate()
 	_undressed.clear()
+	_drawn.clear()
 	for drawn: MeshInstance3D in _built.find_children("*", "MeshInstance3D", true, false):
 		drawn.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		drawn.layers = ROOM_LAYER
+		_drawn.append(drawn)
 		drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		for i in drawn.mesh.get_surface_count():
 			_undressed.append([drawn, i])
@@ -441,6 +467,7 @@ func _let_go() -> void:
 	for picture_of in _pictures:
 		picture_of.visible = true
 	_undressed.clear()
+	_drawn.clear()
 	_built.free()
 	_built = null
 	_light = null

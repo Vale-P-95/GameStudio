@@ -17,6 +17,24 @@ const THORNY_LAYER := 1 << 2
 ## The outer twigs give way to who passes by (m).
 const TWIGS := 0.35
 const LEAST_HEART := 0.2
+## A middle level with fewer triangles than this is not worth a shadow of its own.
+const MIDDLE_ABOVE := 250
+const NEEDLES := &"needles"
+## Leaves as they are drawn near, those of the farthest level without the wind, and the needles of
+## the pines with their edges faded by the antialiasing.
+const LEAVES := preload("res://assets/art/environments/narrows_riva/foglie_porto.gdshader")
+const STILL_LEAVES := preload(
+	"res://assets/art/environments/narrows_riva/foglie_porto_ferme.gdshader"
+)
+const SHARP_NEEDLES := preload("res://assets/art/environments/narrows_riva/aghi_netti.gdshader")
+const STILL_NEEDLES := preload(
+	"res://assets/art/environments/narrows_riva/aghi_netti_fermi.gdshader"
+)
+const FADED_NEEDLES := preload("res://assets/art/environments/narrows_riva/chiome_porto.gdshader")
+
+## The material of the farthest leaves for each of the near ones, the same for all
+## the plantings.
+static var _still: Dictionary[Material, Material] = {}
 
 ## All the plants, one mesh for each shape and level: armeria_a_l0, armeria_a_l1 and so on.
 @export var library: PackedScene
@@ -40,10 +58,31 @@ var lightened := true:
 		lightened = value
 		_shade()
 
+## While `light_above` is set, the middle level throws the shadow of the farthest one: past the
+## first metres a tuft is a soft spot of shade, and the sun drew each of its blades up to four
+## times. Off only to compare.
+var middle_lightened := true:
+	set(value):
+		middle_lightened = value
+		_shade()
+
+## The needles of the pines are cut sharp while FSR 2 rebuilds the picture. Faded edges belong to
+## the antialiasing that FSR 2 takes the place of: with it they only cost, all of them drawn among
+## the transparent things, and come out more ragged. Off only to compare.
+var sharp_needles := true:
+	set(value):
+		sharp_needles = value
+		_edge_needles()
+
+## Materials of the needles worn here, and how each of them is cut sharp.
+var _needles: Dictionary[ShaderMaterial, Shader] = {}
+var _edged_for := -1
 var _meshes: Dictionary[String, Mesh] = {}
 var _triangles: Dictionary[String, int] = {}
 ## [drawn, its shadow] of the plants whose shadow is light only while `lightened`.
 var _pairs: Array[Array] = []
+## The same for the middle level, while `middle_lightened`.
+var _middle: Array[Array] = []
 var _far: Array[MeshInstance3D] = []
 
 
@@ -74,6 +113,12 @@ func _ready() -> void:
 			add_child(drawn)
 			if level == 0:
 				_split_shadow(drawn, planting.kinds[i])
+			elif (
+				level == 1
+				and light_above > 0
+				and _triangles_of(planting.kinds[i], 1) > MIDDLE_ABOVE
+			):
+				_middle.append([drawn, _shade_with(drawn, mesh_of(planting.kinds[i], LEVELS - 1))])
 			elif level == LEVELS - 1 and drawn.mesh.get_aabb().size.y < far_unshaded_under:
 				_far.append(drawn)
 	if thorns.get_child_count() > 0:
@@ -81,6 +126,27 @@ func _ready() -> void:
 	else:
 		thorns.free()
 	_shade()
+	set_process(not _needles.is_empty())
+
+
+func _process(_delta: float) -> void:
+	# The player may change how the picture is rebuilt at any time.
+	if get_viewport().scaling_3d_mode != _edged_for:
+		_edge_needles()
+
+
+func _edge_needles() -> void:
+	if not is_inside_tree():
+		return
+	_edged_for = get_viewport().scaling_3d_mode
+	var sharp := sharp_needles and _edged_for == Viewport.SCALING_3D_MODE_FSR2
+	for needles in _needles:
+		needles.shader = _needles[needles] if sharp else FADED_NEEDLES
+
+
+## The materials of leaves that stand still because they are far, needles aside.
+static func still_leaves() -> Array[Material]:
+	return _still.values().filter(func(worn: Material) -> bool: return not worn.has_meta(NEEDLES))
 
 
 ## True if nothing is planted at `at` any more.
@@ -112,38 +178,52 @@ func _split_shadow(drawn: MeshInstance3D, kind: String) -> void:
 	var light := light_above > 0 and triangles > light_above and triangles <= heavy
 	if triangles <= heavy and not light:
 		return
-	var shade := drawn.duplicate() as MeshInstance3D
-	shade.mesh = mesh_of(kind, 1)
-	shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	var shade := _shade_with(drawn, mesh_of(kind, 1))
 	drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(shade)
 	if light:
 		_pairs.append([drawn, shade])
 
 
+## Adds what throws the shadow of `drawn` with the shape of `mesh`, where and as far as it is seen.
+func _shade_with(drawn: MeshInstance3D, mesh: Mesh) -> MeshInstance3D:
+	var shade := drawn.duplicate() as MeshInstance3D
+	shade.mesh = mesh
+	shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	add_child(shade)
+	return shade
+
+
 func _shade() -> void:
 	for pair in _pairs:
-		(pair[0] as MeshInstance3D).cast_shadow = (
-			GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			if lightened
-			else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-		)
-		(pair[1] as MeshInstance3D).visible = lightened
-	for drawn in _far:
-		drawn.cast_shadow = (
+		_lend(pair, lightened)
+	for pair in _middle:
+		_lend(pair, middle_lightened)
+	for far in _far:
+		far.cast_shadow = (
 			GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			if lightened
 			else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		)
 
 
-func _triangles_of(kind: String) -> int:
-	if not _triangles.has(kind):
-		var mesh := mesh_of(kind, 0)
+## Lets the second of `pair` throw the shadow of the first, or the first its own.
+func _lend(pair: Array, lent: bool) -> void:
+	(pair[0] as MeshInstance3D).cast_shadow = (
+		GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if lent
+		else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	)
+	(pair[1] as MeshInstance3D).visible = lent
+
+
+func _triangles_of(kind: String, level := 0) -> int:
+	var named := "%s_l%d" % [kind, level]
+	if not _triangles.has(named):
+		var mesh := mesh_of(kind, level)
 		@warning_ignore("integer_division")
 		var now := mesh.get_faces().size() / 3
-		_triangles[kind] = mesh.get_meta(LeafTrim.DRAWN, now)
-	return _triangles[kind]
+		_triangles[named] = mesh.get_meta(LeafTrim.DRAWN, now)
+	return _triangles[named]
 
 
 ## The mesh of a shape at one level of detail.
@@ -157,14 +237,34 @@ func _read_library() -> void:
 		return
 	var built := library.instantiate()
 	for found: MeshInstance3D in built.find_children("*", "MeshInstance3D", true, false):
-		_dress(found.mesh)
+		_dress(found.mesh, String(found.name).ends_with("_l%d" % (LEVELS - 1)))
 		_meshes[String(found.name)] = found.mesh
 	built.free()
 
 
-func _dress(mesh: Mesh) -> void:
+func _dress(mesh: Mesh, far: bool) -> void:
 	for i in mesh.get_surface_count():
-		var worn := mesh.surface_get_material(i).resource_name
+		var worn := mesh.surface_get_material(i)
 		# A mesh already dressed has a material without a name of its own.
-		if not worn.is_empty():
-			mesh.surface_set_material(i, load(TideCorner.MATERIALS % worn) as Material)
+		if not worn.resource_name.is_empty():
+			worn = load(TideCorner.MATERIALS % worn.resource_name) as Material
+			if far:
+				worn = _still_of(worn)
+			mesh.surface_set_material(i, worn)
+		var leaves := worn as ShaderMaterial
+		if leaves != null and leaves.get_meta(NEEDLES, leaves.shader == FADED_NEEDLES):
+			leaves.set_meta(NEEDLES, true)
+			_needles[leaves] = STILL_NEEDLES if far else SHARP_NEEDLES
+
+
+## What `worn` becomes where the wind is too small to be seen, or itself if it is not of leaves.
+static func _still_of(worn: Material) -> Material:
+	var leaves := worn as ShaderMaterial
+	if leaves == null or leaves.shader not in [LEAVES, FADED_NEEDLES]:
+		return worn
+	if not _still.has(worn):
+		var still := leaves.duplicate() as ShaderMaterial
+		if still.shader == LEAVES:
+			still.shader = STILL_LEAVES
+		_still[worn] = still
+	return _still[worn]
