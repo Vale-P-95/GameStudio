@@ -331,7 +331,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 37 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
-| [Fluidità e memoria](#fluidità-e-memoria) | 32 | 16 | 5 |
+| [Fluidità e memoria](#fluidità-e-memoria) | 33 | 16 | 5 |
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
 | [Edifici e oggetti](#edifici-e-oggetti) | 32 | 5 | 26 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
@@ -672,6 +672,7 @@ Schede complete: [tecniche/fluidita.md](tecniche/fluidita.md)
 | <a id="piante-piccole-fuori-dallombra-del-cielo-aperto"></a>[Piante piccole fuori dall'ombra del cielo aperto](tecniche/fluidita.md#piante-piccole-fuori-dallombra-del-cielo-aperto) | nel porto di prova | Le piante sotto i 70 cm non entrano nell'ombra della luce del cielo, dove non lasciavano traccia. |
 | <a id="luci-delle-stanze-a-metà-memoria-e-tetto-per-il-porto"></a>[Luci delle stanze a metà memoria e tetto per il porto](tecniche/fluidita.md#luci-delle-stanze-a-metà-memoria-e-tetto-per-il-porto) | in gioco | Le quattro stanze occupano meno memoria con la stessa immagine, e GitHub avvisa quando il porto cresce troppo. |
 | <a id="texture-intere-solo-da-vicino"></a>[Texture intere solo da vicino](tecniche/fluidita.md#texture-intere-solo-da-vicino) | in prova | Un luogo tiene sempre in memoria una copia piccola delle sue texture (512 pixel); quelle intere si leggono dal disco quando la telecamera si avvicina ed escono quando se ne va. Non manca mai niente: se il disco è in ritardo, per un momento un muro è meno nitido. |
+| <a id="stanza-finta-dietro-le-finestre"></a>[Stanza finta dietro le finestre](tecniche/fluidita.md#stanza-finta-dietro-le-finestre) | in prova | Da lontano una stanza non è in memoria: al suo posto si vedono le sue fotografie, stese sulla sagoma che già serve per le ombre. Hanno la profondità giusta mentre si cammina e la luce dell'ora e del fuoco. La stanza vera entra a 20 m ed esce a 26. |
 | <a id="modelli-letti-dal-disco-solo-quando-si-vedono"></a>[Modelli letti dal disco solo quando si vedono](tecniche/fluidita.md#modelli-letti-dal-disco-solo-quando-si-vedono) | in gioco | Le armi, gli oggetti rapidi e i vestiti tengono nei loro dati solo il nome del modello: le immagini entrano in memoria quando qualcosa li mostra ed escono quando nessuno li usa più. |
 
 ### Telecamera
@@ -845,6 +846,7 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 | [Piante piccole fuori dall'ombra del cielo aperto](tecniche/fluidita.md#piante-piccole-fuori-dallombra-del-cielo-aperto) | nel porto di prova | Buona, guadagno piccolo |
 | [Luci delle stanze a metà memoria e tetto per il porto](tecniche/fluidita.md#luci-delle-stanze-a-metà-memoria-e-tetto-per-il-porto) | in gioco | Buona per la memoria, da confermare in fps |
 | [Texture intere solo da vicino](tecniche/fluidita.md#texture-intere-solo-da-vicino) | in prova | Buona per la memoria |
+| [Stanza finta dietro le finestre](tecniche/fluidita.md#stanza-finta-dietro-le-finestre) | in prova | in attesa del giudizio di Valerio e della prova sul PC |
 | [Modelli letti dal disco solo quando si vedono](tecniche/fluidita.md#modelli-letti-dal-disco-solo-quando-si-vedono) | in gioco | Buona per la memoria |
 | [Ardesie e ceste semplificate da lontano](tecniche/edifici.md#ardesie-e-ceste-semplificate-da-lontano) | nel porto di prova | Buona contro il tremolio; effetto sulla fluidità non misurato |
 | [Un solo lettore audio per tutte le tende](tecniche/suono.md#un-solo-lettore-audio-per-tutte-le-tende) | in gioco | Non ancora giudicabile |

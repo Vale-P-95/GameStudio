@@ -48,6 +48,12 @@ func _run() -> void:
 		aim = _point(asked["aim"])
 	camera.look_at_from_position(from, aim)
 	await _frames(3)
+	# The first screen of the game stops everything until somebody chooses.
+	for screen in get_tree().root.find_children("*", "PresetScreen", true, false):
+		screen.free()
+	get_tree().paused = false
+	# The clock first takes the hour of the light of the game.
+	await _frames(2)
 	for layer: CanvasLayer in get_tree().root.find_children("*", "CanvasLayer", true, false):
 		layer.visible = false
 	var clock: DayNightCycle = level.get_node(^"DayNightCycle")
