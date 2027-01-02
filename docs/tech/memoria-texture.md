@@ -83,7 +83,7 @@ Chi aggiunge cose sotto il tetto aggiorna l'elenco con `--scrivi` nella stessa P
 
 ## Le luci delle stanze
 
-I quattro `*_luce.hdr` non sono immagini normali: lo shader legge un punto per ogni vertice, quindi non si possono comprimere a blocchi né rimpicciolire. Si salvano in RGBE (`.hdr`), che Godot tiene a 4 byte per punto invece degli 8 dell'`.exr`: da 133 a 66 MB. Errore massimo dello 0,39% sul singolo valore. BC6H è scartato: errore medio del 6-10%, con punte oltre il 50%. Le scrive `tools/blender/narrows_porto/cuoci_luce.py`.
+I quattro `*_luce.hdr` non sono immagini normali: lo shader legge un punto per ogni vertice, quindi non si possono comprimere a blocchi né rimpicciolire. Si salvano in RGBE (`.hdr`), che Godot tiene a 4 byte per punto invece degli 8 dell'`.exr`: da 133 a 66 MB. Rispetto all'EXR l'errore è al massimo dello 0,4% dove la luce supera 0,01; nei punti più bui è al massimo di 0,00006, che non si vede. BC6H è scartato: errore medio del 6-10%, con punte oltre il 50%. Le scrive `tools/blender/narrows_porto/cuoci_luce.py`. Provato in Blender 5.3 il 2/1/2027 sulla rimessa: con lo stesso seme il file nuovo e il vecchio EXR coincidono entro lo 0,4%, e a 48 campioni la luce rifatta ha una media vicina a quella in gioco (scarto fra 0 e 9% secondo lo strato, rumore compreso).
 
 ## Limiti e punti aperti
 

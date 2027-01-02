@@ -327,12 +327,12 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Luce e ombre](#luce-e-ombre) | 40 | 8 | 20 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 7 | 4 | 1 |
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 35 | 9 | 12 |
-| [Piante](#piante) | 20 | 8 | 5 |
+| [Piante](#piante) | 22 | 9 | 5 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 37 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 32 | 16 | 5 |
-| [Telecamera](#telecamera) | 5 | 2 | 2 |
+| [Telecamera](#telecamera) | 6 | 2 | 3 |
 | [Edifici e oggetti](#edifici-e-oggetti) | 32 | 5 | 26 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
 | [Suono e musica](#suono-e-musica) | 10 | 3 | 3 |
@@ -519,6 +519,8 @@ Schede complete: [tecniche/piante.md](tecniche/piante.md)
 |---|---|---|
 | <a id="radure-morbide-nella-semina"></a>[Radure morbide nella semina](tecniche/piante.md#radure-morbide-nella-semina) | in gioco | Apre una radura attorno a un luogo senza cancellare gli alberi vicini. |
 | <a id="piante-del-porto-muri-rupe-e-pini"></a>[Piante del porto: muri, rupe e pini](tecniche/piante.md#piante-del-porto-muri-rupe-e-pini) | nel porto di prova | Fa crescere dalle fughe del muro armeria, finocchio marino, felce e muschio, e in cima alle rupi festuca, ginestrone, erica e pini quasi dritti. |
+| <a id="fiori-della-scogliera-seminati-per-suolo-vento-e-umidità"></a>[Fiori della scogliera seminati per suolo, vento e umidità](tecniche/piante.md#fiori-della-scogliera-seminati-per-suolo-vento-e-umidità) | in gioco | Porta armeria, finocchio marino, felce e muschio in tutto il porto, ciascuno dove nascerebbe davvero, al posto di una parte dei ciuffi d'erba ripetuti. |
+| <a id="cinque-fiori-di-costa-in-tre-livelli-sullo-stesso-foglio"></a>[Cinque fiori di costa in tre livelli sullo stesso foglio](tecniche/piante.md#cinque-fiori-di-costa-in-tre-livelli-sullo-stesso-foglio) | in prova | Aggiunge silene marina, vulneraria, camomilla di mare, jasione e ombelico di Venere senza texture né materiali nuovi. |
 | <a id="piante-sempre-a-terra-nel-porto"></a>[Piante sempre a terra nel porto](tecniche/piante.md#piante-sempre-a-terra-nel-porto) | in gioco | Trova nel gioco ogni pianta staccata da terra o a sbalzo e la riporta sul terreno, spostandola il meno possibile. |
 | <a id="mucchio-dalghe-degli-orti"></a>[Mucchio d'alghe degli orti](tecniche/piante.md#mucchio-dalghe-degli-orti) | nel porto di prova | Un cumulo di alghe di spiaggia che si riconosce come concime: nastri di laminaria, ciuffi di fuco, lattuga di mare, una forca piantata dentro. |
 | <a id="alberi-pieni-del-porto-chiome-a-palchi-senza-trasparenza"></a>[Alberi pieni del porto: chiome a palchi senza trasparenza](tecniche/piante.md#alberi-pieni-del-porto-chiome-a-palchi-senza-trasparenza) | in gioco | Dà al porto alberi dalla chioma piena (corbezzolo, leccio, Hawserwood) che sfarfallano meno dei pini. |
@@ -682,6 +684,7 @@ Schede complete: [tecniche/telecamera.md](tecniche/telecamera.md)
 |---|---|---|
 | <a id="telecamera-che-prevede-gli-ostacoli"></a>[Telecamera che prevede gli ostacoli](tecniche/telecamera.md#telecamera-che-prevede-gli-ostacoli) | in gioco | La telecamera vede arrivare muri e soffitti e si sposta prima di toccarli. |
 | <a id="dissolvenza-davanti-allobiettivo"></a>[Dissolvenza davanti all'obiettivo](tecniche/telecamera.md#dissolvenza-davanti-allobiettivo) | in gioco | Mobili e lampade si sciolgono quando stanno per coprire Wren. |
+| <a id="pesce-appeso-che-svanisce-davanti-a-wren"></a>[Pesce appeso che svanisce davanti a Wren](tecniche/telecamera.md#pesce-appeso-che-svanisce-davanti-a-wren) | nel porto di prova | Il pesce degli stenditoi svanisce piano dove copre Wren, e torna quando non la copre più. |
 | <a id="telecamera-dietro-la-spalla"></a>[Telecamera dietro la spalla](tecniche/telecamera.md#telecamera-dietro-la-spalla) | nel porto di prova | Tiene Wren sempre nello stesso punto dello schermo e si allarga quando corre. |
 | <a id="telecamera-che-segue-wren-attraverso-le-porte"></a>[Telecamera che segue Wren attraverso le porte](tecniche/telecamera.md#telecamera-che-segue-wren-attraverso-le-porte) | nel porto di prova | Passa per la stessa apertura di Wren invece di saltare oltre il muro. |
 | <a id="più-telecamere-sullo-stesso-percorso"></a>[Più telecamere sullo stesso percorso](tecniche/telecamera.md#più-telecamere-sullo-stesso-percorso) | strumento in uso | Gira lo stesso percorso con telecamere diverse, per sceglierne una a confronto. |
