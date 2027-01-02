@@ -181,6 +181,7 @@ func _lighten() -> void:
 	get_viewport().msaa_3d = Viewport.MSAA_2X
 	var hard := RenderingServer.SHADOW_QUALITY_HARD
 	RenderingServer.directional_soft_shadow_filter_set_quality(hard)
+	NearShade.give_back(_level.get_node(^"WorldEnvironment") as WorldEnvironment)
 	_level.environment.ssao_enabled = false
 	_level.environment.volumetric_fog_enabled = false
 	_level.environment.glow_enabled = false

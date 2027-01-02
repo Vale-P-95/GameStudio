@@ -44,6 +44,7 @@ func _enter_tree() -> void:
 func _build() -> void:
 	var wider: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(WIDER))
 	_join(wider)
+	data["rotta"] = wider["rotta"]
 	_extend()
 	tints.merge(new_tints)
 	for path in hides:
