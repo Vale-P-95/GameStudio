@@ -65,3 +65,13 @@ static func finger_tips(skeleton: Skeleton3D, left: bool) -> Vector3:
 	var hand := skeleton.get_bone_global_rest(skeleton.find_bone("DEF-hand." + side))
 	var knuckle := skeleton.get_bone_global_rest(skeleton.find_bone("DEF-f_middle.01." + side))
 	return (hand.affine_inverse() * knuckle.origin).normalized() * FINGERS
+
+
+## The turn that brings the end of `arm` up to the height `least` over where it is held, and
+## nothing when it is already higher. Pure.
+static func lift(arm: Vector3, least: float) -> Basis:
+	var axis := arm.cross(Vector3.UP)
+	if arm.y >= least or axis.length() < 0.001:
+		return Basis.IDENTITY
+	var far := arm.length()
+	return Basis(axis.normalized(), asin(clampf(least / far, -1.0, 1.0)) - asin(arm.y / far))

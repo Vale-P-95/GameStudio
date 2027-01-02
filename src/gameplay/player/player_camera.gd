@@ -514,7 +514,11 @@ func _step_aside(
 		_no_room = 0.0
 		_no_room_speed = 0.0
 		return from
-	var less := far - from.distance_to(_arm.slide(space, from, from + by, true))
+	var beside := _arm.slide(space, from, from + by, true)
+	var less := far - from.distance_to(beside)
+	if less > 0.01 and _is_shut(space, beside) and not _is_shut(space, from):
+		# Along a rail or a wall at her shoulder the lens would be stopped on her back.
+		less = far
 	if delta > 0.0:
 		var time := ROOM_TAKEN if less > _no_room else ROOM_GIVEN
 		var moved := MovementMath.smooth_damp(_no_room, less, _no_room_speed, time, delta)
@@ -524,6 +528,12 @@ func _step_aside(
 		_no_room_speed = 0.0
 	_no_room = less
 	return from + by * clampf(1.0 - less / far, 0.0, 1.0)
+
+
+## True when behind `hold` there is no room for the lens to see her whole.
+func _is_shut(space: PhysicsDirectSpaceState3D, hold: Vector3) -> bool:
+	var least := minf(CameraArm.LEAST_BEFORE_THIN, _wanted)
+	return _arm.free_length(space, hold, _look(), least, true) < least - 0.001
 
 
 ## Eases the point the camera hangs from toward `goal`; at once with no `delta`.
