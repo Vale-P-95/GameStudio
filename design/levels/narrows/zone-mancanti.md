@@ -132,4 +132,4 @@ Il gancio cambia la forma approvata: lo decide Valerio.
 - **Prossimo passo:** giudizio di Valerio sul grigio e sul gancio; poi i modelli del molo.
 - **Rifare i dati:** `python3 tools/blender/narrows_porto/zone/ampliamento.py`, poi `... ampliamento.py mare` (rifà prima il mare di oggi e controlla che sia identico). Serve `scipy` e `shapely`.
 - **Prove:** `tests/integration/levels/test_narrows_wider_walk.gd`. **Immagini:** `tools/godot/narrows_wider_shots.tscn`.
-- **Manca:** il caricamento a zone (si fa con i primi modelli: il grigio non pesa); le foto vere di moli, saline e mulini, perché Wikimedia rifiuta le richieste (429) e Geograph e Flickr non sono fra i siti permessi; la mappa di gioco non mostra le zone nuove; il mare a levante di x 106 usa i valori del bordo della griglia.
+- **Manca:** il caricamento da vicino (il grigio non pesa: si fa con i primi modelli, riusando `NearTextures` della PR 1077); le foto vere di moli, saline e mulini, perché Wikimedia rifiuta le richieste (429) e Geograph e Flickr non sono fra i siti permessi; la mappa di gioco non mostra le zone nuove; il mare a levante di x 106 usa i valori del bordo della griglia.

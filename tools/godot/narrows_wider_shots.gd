@@ -6,7 +6,20 @@
 extends Node
 
 const LEVEL := preload("res://src/levels/narrows_porto/zone/narrows_wider.tscn")
-const SETTLE := 12
+const UNSEEN: Array[NodePath] = [
+	^"RelittoDentro",
+	^"Relitto",
+	^"Cantina",
+	^"Anelli",
+	^"Corderia",
+	^"Scaletta",
+	^"CantinaRupe",
+	^"Orti",
+	^"Vedetta",
+	^"Protezioni"
+]
+const SHOWN: Array[String] = ["Rocks", "Boulders", "BeachEnd", "Pines", "PinetaAlberi"]
+const SETTLE := 5
 ## Where Wren stands, where she looks, and for the views from outside the eye, its aim, its width.
 const VIEWS: Dictionary[String, Array] = {
 	"molo_alto":
@@ -50,8 +63,14 @@ func _ready() -> void:
 	var level: NarrowsWider = LEVEL.instantiate()
 	# Without a graphics card the whole harbour does not fit in memory: what no view shows stays out.
 	if args.has("leggero"):
+		get_node("/root/PipelineWarmup").set_process(false)
 		for room in level.find_children("*", "LitRoom", true, false):
 			room.free()
+		for plants: ShorePlants in level.find_children("*", "ShorePlants", true, false):
+			if not SHOWN.has(String(plants.name)):
+				plants.free()
+		for path in UNSEEN:
+			level.get_node(path).free()
 	add_child(level)
 	(level.get_node("Overlay") as CanvasLayer).visible = false
 	for title in names:
@@ -66,6 +85,7 @@ func _ready() -> void:
 			eye.look_at_from_position(view[2], view[3])
 			eye.make_current()
 		for tick in SETTLE:
+			_clear_the_view()
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(args[0].path_join(title + ".png"))
@@ -73,3 +93,12 @@ func _ready() -> void:
 		if eye != null:
 			eye.free()
 	get_tree().quit()
+
+
+## The first launch asks for the comfort presets, pausing the game: here nobody answers.
+func _clear_the_view() -> void:
+	for asked: Node in get_tree().root.find_children("*", "PresetScreen", true, false):
+		asked.queue_free()
+	for layer: CanvasLayer in get_tree().root.find_children("*", "CanvasLayer", true, false):
+		layer.visible = false
+	get_tree().paused = false
