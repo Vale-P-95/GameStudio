@@ -1,6 +1,6 @@
 # Cittadina di levante: piano di ampliamento
 
-2/1/2027. Chiesta da Valerio (chat del progetto, 11:56 UTC): che cosa manca rispetto alle vecchie tavole, quali zone aggiungere e perché, una piccola cittadina con il mercato, qualche elemento fantasy, mappa dall'alto. **Stato: piano approvato, un passo alla volta (D-142, 2/1/2027). Il passo 1 in grigio è nel gioco, in una scena a parte** (`narrows_town.tscn`; il gioco apre ancora quella di prima): Wren percorre ponte, guado, molo e mercato. Allargato e approvato da Valerio (D-147). Gli fps sul PC in grigio vanno bene. **Passo 3, dogana, fogna e scala dei giganti: in grigio nel gioco, approvate da Valerio (D-161)**; mancano gli fps sul PC ([che cosa c'è](#passo-3-in-grigio-dogana-fogna-e-scala-dei-giganti)). **Passo 2, le botteghe: in grigio nel gioco, approvate da Valerio (D-151)**; mancano gli fps sul PC ([che cosa c'è](#passo-2-in-grigio-le-botteghe)).
+2/1/2027. Chiesta da Valerio (chat del progetto, 11:56 UTC): che cosa manca rispetto alle vecchie tavole, quali zone aggiungere e perché, una piccola cittadina con il mercato, qualche elemento fantasy, mappa dall'alto. **Stato: piano approvato, un passo alla volta (D-142, 2/1/2027). Il passo 1 in grigio è nel gioco, in una scena a parte** (`narrows_town.tscn`; il gioco apre ancora quella di prima): Wren percorre ponte, guado, molo e mercato. Allargato e approvato da Valerio (D-147). Gli fps sul PC in grigio vanno bene. **Passo 3, dogana, fogna e scala dei giganti: in grigio nel gioco, approvate da Valerio (D-161)**; mancano gli fps sul PC ([che cosa c'è](#passo-3-in-grigio-dogana-fogna-e-scala-dei-giganti)). **Passo 4, cortile d'armi, casa della marea e porta alta: in grigio nel gioco, aspetta il giudizio di Valerio** ([che cosa c'è](#passo-4-in-grigio-cortile-darmi-casa-della-marea-e-porta-alta)). **Passo 2, le botteghe: in grigio nel gioco, approvate da Valerio (D-151)**; mancano gli fps sul PC ([che cosa c'è](#passo-2-in-grigio-le-botteghe)).
 
 **In breve:** una cittadina di 17 edifici a levante delle saline, su quattro livelli, costruita in quattro passi. Chiude il giro fra saline e mulino. Dalle strade e dalle case del porto di oggi non si vede; dalla spiaggia, dalla torre, dalla zattera e dal ponte del relitto se ne vede la sagoma oltre il mare.
 
@@ -131,7 +131,7 @@ Controllati con lo script: i dieci percorsi non hanno vuoti né urti. **Nel gioc
 | Scala del guado | 2,4 m | 3 m |
 | Rampe e varco della porta alta | 2,3 e 2,2 m | 4,3 e 4,2 m |
 
-Le regole sono in `LARGHEZZE` e i 31 posti misurati in `MISURE`, in `cittadina.py`: lo script si ferma se un posto è più stretto, e lo stesso controllo gira nel gioco. Le misure sono prese dopo la curva del disegno, che in alto stringe di un quinto: lo ha trovato la prova nel gioco. Chi aggiunge una strada aggiunge la sua misura.
+Le regole sono in `LARGHEZZE` e i 55 posti misurati in `MISURE`, in `cittadina.py`: lo script si ferma se un posto è più stretto, e lo stesso controllo gira nel gioco. Le misure sono prese dopo la curva del disegno, che in alto stringe di un quinto: lo ha trovato la prova nel gioco. Chi aggiunge una strada aggiunge la sua misura.
 
 ### Marea
 
@@ -140,7 +140,7 @@ Quote da `maree.md`, **scelte da Valerio (D-141, marea media)**; durata del gior
 - Il molo a +3,5 resta sempre asciutto. Allargandolo di 10 m al largo, guado, foce e sentiero a mare non si sono spostati; dal molo vecchio restano più di 80 m, anche con lo spostamento di D-146.
 - Il guado ha il fondo a -1,1. Oltre 1,2 m d'acqua Wren viene riportata indietro: nei giorni medi si passa per circa il 70% del tempo e si corre per circa il 45%.
 - La fogna ha il fondo a -1,3: si passa per circa il 62% del tempo. Il ripiano nascosto della grotta si raggiunge per circa il 35%, intorno all'alta ([passo 3](#passo-3-in-grigio-dogana-fogna-e-scala-dei-giganti)).
-- **Sentiero a mare, alzato:** sale da +0,1 sulla spiaggia a +0,92 in cinque metri e poi resta 25 cm sopra l'alta viva. Si bagna solo l'attacco sulla spiaggia.
+- **Sentiero a mare, alzato:** sale da +0,1 sulla spiaggia a +0,92 in cinque metri e poi resta 25 cm sopra l'alta viva. Si bagna solo l'attacco sulla spiaggia. È quello delle saline (`SENTIERO` in `ampliamento.py`, D-158): lo script della cittadina non ne disegna più uno suo.
 
 Le quote stanno solo in `src/levels/narrows_porto/data/harbour_tide.json`: le leggono il gioco (`HarbourTide`) e lo script della cittadina, che ne ricava guado e sentiero. Se cambiano, si cambia quel file e si rilancia lo script. Nella scena il tasto U passa da una marea all'altra; Y accende la marea di ogni luce, come nel porto ([maree](maree.md)).
 
@@ -279,6 +279,43 @@ Totale 350 MB, circa 3.015 con il porto. Restano fuori le persone, che non sono 
 - **Provato nel gioco:** percorsi nei due sensi, larghezze, bocca aperta e chiusa, uscita con l'alta viva, ripiano raggiungibile solo con l'alta (anche provando a saltare di corsa dal pontile), muro del cortile, scala dei giganti su e giù (`test_narrows_town_walk.gd`, `test_narrows_town_tide.gd`).
 - **Senza fonte:** misure di dogana, fogna e grotta sono ragionamento nostro.
 - **Mancano:** fps sul PC (`town_cost.tscn` misura anche i cinque posti nuovi); la prova con il mare che si muove davvero, perché lo scorrere delle ore è ancora aperto. Le onde dentro la grotta sono quelle del mare aperto. Guardie, passo furtivo nella dogana e oggetti da prendere non funzionano ancora.
+
+### Passo 4 in grigio: cortile d'armi, casa della marea e porta alta
+
+**Stato: in grigio nel gioco, aspetta il giudizio di Valerio.** [Mappa aggiornata](../../../production/qa/evidence/narrows-porto/cittadina-passo-4-mappa-2027-01-02.jpg), [viste dal gioco](../../../production/qa/evidence/narrows-porto/cittadina-passo-4-2027-01-02.jpg), video con Wren `/mnt/project-files/porto-narrows/cittadina/passo-4-cortile-marea-porta-2027-01-02.mp4`. Nel gioco: tasto N, luoghi Cortile d'armi, Casa della marea, Canne della marea, Porta alta, Porta alta da fuori; tasto U per la marea.
+
+| Zona | Come funziona davvero | Che cosa serve nel gioco |
+| --- | --- | --- |
+| **Cortile d'armi** | Le guardie devono fermare chi non paga, a terra e a bordo. Cerchio di sabbia per i duelli, pali di paglia per i colpi, tettoia con le spade di legno e l'acqua; un varco dà sul corpo di guardia | Si prova la spada senza rischio: il palo si piega sotto il colpo e torna dritto. Uno sta da solo, due sono vicini per la spada a giro |
+| **Casa della marea** | Il custode dice a barche, salinai e carrettieri quando il guado è aperto. Un galleggiante nel pozzo muove un segno lungo una tavola: un metro di mare è un metro di tavola. La tacca larga è il limite del guado | Si attraversa da parte a parte. Dentro si legge il mare esatto; fuori lo si capisce da lontano con il cesto |
+| **Terrazza alta** | Case, frutteto e canne sul bordo che guarda il guado | Giro completo attorno alle case, senza vicoli ciechi |
+| **Porta alta** | Si sbarra da dentro. Il muro, alto 4,2 m, arriva fin sul vuoto | La prima volta si apre solo da dentro, poi resta aperta: è la scorciatoia per mulino e locanda. Dalla corte si vede tutta la cittadina |
+
+**Chi arriva dalla brughiera e trova chiuso non resta bloccato:** scende dalla scala dei giganti, oppure torna dalle saline.
+
+**Il cesto e la marea.** Sale quando il mare supera -0,15 m, 25 cm prima che il guado si chiuda:
+
+| Mare | Cesto | Guado |
+| --- | --- | --- |
+| Basso (-1,47 e -1,22) e di oggi (-0,30) | giù | aperto |
+| Alto (+0,42 e +0,67) | su | chiuso |
+
+Le tre zone stanno a +13, +21 e +34 m: nessuna marea le bagna.
+
+**Respiro (D-147).** Cerchio 14,9 m nel punto più stretto, varco del corpo di guardia 4,6, corte della porta oltre 12, porta 4,6 fra i pilastri, stanza della marea 4,5. Strettoie volute, da 2 m in su: la strada davanti al corpo di guardia e il passaggio dietro le case alte.
+
+**Aggiunte non previste dal piano, da approvare:**
+
+1. **La murata finta** nel cortile: una cassa da scavalcare e un ponte alto 2,9 m da prendere con salto e appiglio. Le guardie ci provano l'abbordaggio; il giocatore ci prova le mosse che servono sulla scala dei giganti.
+2. **Il pozzo con il galleggiante** e la tavola nella casa della marea.
+3. **Il cesto sull'albero**, visibile dalla riva del guado.
+4. **Muro, corte e casetta del portinaio** alla porta alta. Nel piano la porta era un arco isolato, e le si girava attorno.
+5. **La porta guarda a ponente**, verso il mulino, in asse con l'ultima rampa; prima guardava a nord.
+
+- **Elemento fantasy di questo passo:** le canne della marea (C), già approvate. Per ora non suonano.
+- **Fonti:** palo alto quanto un uomo e armi da esercizio pesanti il doppio, da Vegezio al *Poem of the Pell* del Quattrocento ([ARMA](https://www.thearma.org/essays/pell/pellhistory.htm)); pozzo di calma e galleggiante appeso ([NOAA](https://oceanservice.noaa.gov/education/tutorial_tides/tides10_oldmeasure.html)): sono strumenti dell'Ottocento, qui anticipati come ingegno degli abitanti; palle issate per dire quanta acqua c'è sulla barra di un porto, a Irvine ([Irvine Harbourside](https://irvineharbourside.org/places_pilothouse.php)). Senza fonte: la murata finta, le misure del cortile e della porta.
+- **Provato nel gioco:** tutti i percorsi della cittadina nei due sensi; le 55 larghezze; i tre posti con la bassa viva e l'alta viva; porta chiusa da fuori e muro che non si scala in quattro punti; porta che si apre da dentro e resta aperta; palo colpito con la spada; murata; cesto e guado d'accordo a tutte e cinque le maree (`test_narrows_town_walk.gd`, `test_narrows_town_high.gd`).
+- **Mancano:** giudizio di Valerio; fps sul PC (`town_cost.tscn` misura anche i posti nuovi); il suono delle canne; gli orari sulla mappa e la porta sbarrata di notte, che aspettano lo scorrere delle ore; le guardie.
 
 ## Che cosa va deciso prima di riempirla
 

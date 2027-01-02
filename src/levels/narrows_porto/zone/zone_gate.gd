@@ -11,6 +11,8 @@ const REACH := Vector3(3.0, 2.5, 5.0)
 ## Where the way is seen through: the room around the place that clears it is smaller there.
 const GRATE_REACH := Vector3(1.6, 2.0, 1.6)
 const BARS := 6
+## A bar across planks that are shut from inside: how thick it is (m).
+const BOLT := 0.2
 
 var is_open := false
 
@@ -48,6 +50,11 @@ func build(spec: Dictionary, material: Material) -> void:
 			_draw(Vector3(size.x * 0.4 / BARS, size.y, size.z), Vector3(across, 0.0, 0.0), material)
 	else:
 		_draw(size, Vector3.ZERO, material)
+	if spec.has("stanga"):
+		# On the side it opens from, as high above the ground as the plan says.
+		var inside := signf(spec["apre"][0]) * (size.x + BOLT) * 0.5
+		var tall: float = spec["stanga"] - size.y * 0.5
+		_draw(Vector3(BOLT, BOLT, size.z * 1.05), Vector3(inside, tall, 0.0), material)
 	var side := Area3D.new()
 	side.collision_layer = 0
 	side.collision_mask = LAYER_PLAYER_BODY

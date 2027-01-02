@@ -321,7 +321,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Argomento | Schede | In gioco | Nel porto di prova |
 |---|---|---|---|
 | [Pioggia e bagnato](#pioggia-e-bagnato) | 6 | 3 | 1 |
-| [Acqua e riva](#acqua-e-riva) | 22 | 8 | 9 |
+| [Acqua e riva](#acqua-e-riva) | 23 | 8 | 10 |
 | [Vento e vita nell'aria](#vento-e-vita-nellaria) | 4 | 4 |  |
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 13 | 8 | 4 |
 | [Luce e ombre](#luce-e-ombre) | 41 | 8 | 21 |
@@ -330,7 +330,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Piante](#piante) | 24 | 11 | 6 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 42 | 4 | 2 |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 31 | 8 | 1 |
-| [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
+| [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 10 | 4 | 3 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 47 | 18 | 14 |
 | [Telecamera](#telecamera) | 6 | 2 | 3 |
 | [Edifici e oggetti](#edifici-e-oggetti) | 34 | 5 | 28 |
@@ -378,6 +378,7 @@ Schede complete: [tecniche/acqua.md](tecniche/acqua.md)
 | <a id="velo-bagnato-solo-su-chi-si-può-bagnare"></a>[Velo bagnato solo su chi si può bagnare](tecniche/acqua.md#velo-bagnato-solo-su-chi-si-può-bagnare) | scartata | Il velo d'acqua non si stende più sui pezzi che stanno sopra l'onda più alta del loro punto di riva. |
 | <a id="schiuma-e-bagnato-senza-calcoli-che-si-buttano"></a>[Schiuma e bagnato senza calcoli che si buttano](tecniche/acqua.md#schiuma-e-bagnato-senza-calcoli-che-si-buttano) | nel porto di prova | La schiuma e il bagnato lasciati dal mare (pietra, sabbia, grigio) saltano i conti che non arrivano nell'immagine. |
 | <a id="getti-e-veli-dacqua-che-cade"></a>[Getti e veli d'acqua che cade](tecniche/acqua.md#getti-e-veli-dacqua-che-cade) | nel porto di prova | Fa cadere l'acqua da scoli, gronde e sorgenti come una corda trasparente che si assottiglia e si spezza, e la fa scorrere aderente alla pietra dove trabocca. |
+| <a id="segnali-della-marea-cesto-sullalbero-e-tavola-nel-pozzo"></a>[Segnali della marea: cesto sull'albero e tavola nel pozzo](tecniche/acqua.md#segnali-della-marea-cesto-sullalbero-e-tavola-nel-pozzo) | nel porto di prova | Dice a chi sta al guado se si passa, da lontano e senza scritte; nella casa della marea si legge il livello esatto. |
 | <a id="zattera-che-sale-e-scende-con-la-marea"></a>[Zattera che sale e scende con la marea](tecniche/acqua.md#zattera-che-sale-e-scende-con-la-marea) | nel porto di prova | Fa da ascensore lento: con la bassa sta sul fondo, con l'alta porta Wren dove prima non arrivava. |
 
 ### Vento e vita nell'aria
@@ -650,6 +651,7 @@ Schede complete: [tecniche/fisica.md](tecniche/fisica.md)
 | <a id="galleggiamento-degli-oggetti"></a>[Galleggiamento degli oggetti](tecniche/fisica.md#galleggiamento-degli-oggetti) | spenta | Fa galleggiare casse, barche e tronchi secondo il loro peso, seguendo le onde. |
 | <a id="corda-a-punti"></a>[Corda a punti](tecniche/fisica.md#corda-a-punti) | solo studiata | Farebbe muovere una corda tesa fra due pali con il vento e con chi la tocca. |
 | <a id="gru-a-ruota-mossa-da-una-manovella"></a>[Gru a ruota mossa da una manovella](tecniche/fisica.md#gru-a-ruota-mossa-da-una-manovella) | nel porto di prova | Wren, in piedi accanto alla ruota, gira la manovella a due mani e alza o cala il carico; spinge il timone e gira tutta la gru dalla riva alla banchina. |
+| <a id="palo-di-paglia-che-si-piega-sotto-la-spada"></a>[Palo di paglia che si piega sotto la spada](tecniche/fisica.md#palo-di-paglia-che-si-piega-sotto-la-spada) | nel porto di prova | Bersaglio del cortile d'armi: cede nel verso del colpo, oscilla e torna dritto. |
 
 ### Fluidità e memoria
 
@@ -839,6 +841,7 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 | [Velo bagnato solo dove serve](tecniche/acqua.md#velo-bagnato-solo-dove-serve) | nel porto di prova | Buona, guadagno trascurabile |
 | [Velo bagnato solo su chi si può bagnare](tecniche/acqua.md#velo-bagnato-solo-su-chi-si-può-bagnare) | scartata | Scartata |
 | [Schiuma e bagnato senza calcoli che si buttano](tecniche/acqua.md#schiuma-e-bagnato-senza-calcoli-che-si-buttano) | nel porto di prova | Buona, guadagno trascurabile |
+| [Segnali della marea: cesto sull'albero e tavola nel pozzo](tecniche/acqua.md#segnali-della-marea-cesto-sullalbero-e-tavola-nel-pozzo) | nel porto di prova | Da giudicare |
 | [Zattera che sale e scende con la marea](tecniche/acqua.md#zattera-che-sale-e-scende-con-la-marea) | nel porto di prova | Da giudicare |
 | [Ombra del sole con metà letture](tecniche/luce.md#ombra-del-sole-con-metà-letture) | in gioco | Buona, adottata |
 | [Massi e radici con ombra leggera](tecniche/luce.md#massi-e-radici-con-ombra-leggera) | in gioco | Non buona per la fluidità |
@@ -855,6 +858,7 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 | [Solo le espressioni del viso che si usano](tecniche/wren.md#solo-le-espressioni-del-viso-che-si-usano) | nel porto di prova | Buona |
 | [Immagini di spada e fodero a metà lato](tecniche/wren.md#immagini-di-spada-e-fodero-a-metà-lato) | nel porto di prova | Buona |
 | [Ombra leggera per le lanterne](tecniche/wren.md#ombra-leggera-per-le-lanterne) | in prova | Non ancora giudicabile |
+| [Palo di paglia che si piega sotto la spada](tecniche/fisica.md#palo-di-paglia-che-si-piega-sotto-la-spada) | nel porto di prova | Da giudicare |
 | [Dissolvenza in lontananza](tecniche/fluidita.md#dissolvenza-in-lontananza) | in gioco | Buona |
 | [Stesso punto di misura per i livelli di dettaglio](tecniche/fluidita.md#stesso-punto-di-misura-per-i-livelli-di-dettaglio) | in gioco | Buona come correzione di un difetto |
 | [Cambio in dissolvenza fra modello vicino e lontano](tecniche/fluidita.md#cambio-in-dissolvenza-fra-modello-vicino-e-lontano) | in gioco | Buona per l'immagine, quasi neutra per i tempi |

@@ -391,11 +391,11 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** La cittadina di levante compare intera solo quando Wren ci arriva; da lontano se ne disegna la sagoma.
 - **Stato:** nel porto di prova, scena a parte (`narrows_town.tscn`).
 - **Dove sta:** `src/levels/narrows_porto/zone/levante_town.gd`, `levante_town.tscn` (le stanze da cui si vede e da cui si carica).
-- **Costo:** dal porto di oggi 856 triangoli, oppure 8.333 dove il mare è aperto; nella cittadina 17.861 (20.595 con le botteghe del passo 2, da misurare). Sul PC dal porto non toglie fps.
+- **Costo:** dal porto di oggi 856 triangoli, oppure 8.333 dove il mare è aperto; nella cittadina 17.861 (23.535 con il passo 4, da misurare). Sul PC dal porto non toglie fps.
 - **Fonte:** pratica comune (caricare il mondo a zone); scritta da noi.
 - **Esito in breve:** nel cloud il terreno è pronto prima che Wren arrivi; sul PC il porto costa uguale
 - **Problema:** una zona in più, sempre in memoria, peserebbe anche sul porto da cui non si vede.
-- **Come funziona:** tre stati (niente, sagoma, tutta) scelti da stanze invisibili. I volumi si leggono e si costruiscono in un altro filo del processore, poi si scambiano in un solo fotogramma. Le rupi all'orizzonte restano sempre. Con la cittadina intera arrivano anche le sue sagome che nascondono (`Screens`, 632 triangoli su 2.000), con un conto separato da quello del porto. Se Wren arrivasse prima del terreno, il gioco lo aspetta.
+- **Come funziona:** tre stati (niente, sagoma, tutta) scelti da stanze invisibili. I volumi si leggono e si costruiscono in un altro filo del processore, poi si scambiano in un solo fotogramma. Le rupi all'orizzonte restano sempre. Con la cittadina intera arrivano anche le sue sagome che nascondono (`Screens`, 648 triangoli su 2.000), con un conto separato da quello del porto. Se Wren arrivasse prima del terreno, il gioco lo aspetta.
 - **Come si usa:** da solo nella scena. Le stanze si spostano nell'editor; `test_narrows_town_walk.gd` controlla che da nessun luogo si veda qualcosa che non c'è.
 - **Misurato:** cloud: di corsa dalle saline, la cittadina è intera prima del ponte. PC, 2/1/2027 (`town_cost.tscn`, QHD pieno senza FSR 2, un avvio per scena): cinque posti del porto fra -1,0 e +7,3 fps, memoria -6 MB.
 - **Limiti:** prova sui volumi in grigio; con i modelli veri il tempo di caricamento e la memoria vanno rimisurati. Il passaggio fra sagoma e cittadina intera non è stato guardato in movimento.

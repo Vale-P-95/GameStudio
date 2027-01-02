@@ -93,3 +93,16 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** gru a ruota medievali da porto; ingranaggio a pioli dei mulini; meccanica nostra.
 - **Immagine:** [gru a manovella](../../production/qa/evidence/narrows-porto/gru-manovella-2026-12-28.jpg)
 
+### Palo di paglia che si piega sotto la spada
+- **Che cosa fa:** Bersaglio del cortile d'armi: cede nel verso del colpo, oscilla e torna dritto.
+- **Stato:** nel porto di prova
+- **Dove sta:** `src/levels/narrows_porto/zone/straw_post.gd`, tre pali nei punti `bersagli` di `cittadina_grigio.json`; prova in `test_narrows_town_high.gd`.
+- **Costo:** una molla per palo, ferma quando il palo è fermo. PC non misurato.
+- **Fonte:** palo da esercizio medievale ([ARMA](https://www.thearma.org/essays/pell/pellhistory.htm)); molla scritta da noi.
+- **Esito in breve:** risponde ai colpi veri di Wren; aspetta il giudizio di Valerio
+- **Problema:** un palo rigido non dice se il colpo è arrivato né da che parte.
+- **Come funziona:** il colpo dà una velocità di inclinazione secondo la sua forza, con un massimo; una molla smorzata la riporta a zero. Riceve i colpi come il sacco della veleria e non ha vita. Ciò che ferma Wren continua invisibile fino a 3,8 m, altrimenti in cima troverebbe un appiglio.
+- **Come si usa:** un punto in più in `BERSAGLI`, in `cittadina.py`.
+- **Misurato:** cloud, prova nel gioco: piega fra 1 e 25 gradi, fermo entro 4 secondi.
+- **Limiti:** il corpo che ferma Wren non si piega con la paglia.
+- **Verdetto:** **Da giudicare.** Funziona nel grigio; manca il parere di Valerio.

@@ -268,6 +268,20 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Limiti:** il getto legge lo schermo, quindi dove non c'è altra acqua con lo specchio si paga la copia del fotogramma (E-160). Un getto davanti a una vasca non vede l'acqua della vasca dietro di sé.
 - **Provato e scartato:** getti troppo sottili (sparivano sul muro chiaro), gocce bianche e piene (parevano chicchi di riso), schiuma a punti (coriandoli), velo solo trasparente agli orti (non si vedeva: ora porta un po' d'aria, `velo_vasca`), increspature fitte e lucide sul velo (parevano lustrini), strozzature oltre 15 al secondo (a 30 fotogrammi sembrerebbero ferme).
 
+### Segnali della marea: cesto sull'albero e tavola nel pozzo
+- **Che cosa fa:** Dice a chi sta al guado se si passa, da lontano e senza scritte; nella casa della marea si legge il livello esatto.
+- **Stato:** nel porto di prova
+- **Dove sta:** `src/levels/narrows_porto/zone/tide_signs.gd`, posati da `narrows_town.gd` con i dati `segni_della_marea` di `cittadina_grigio.json`; prove in `test_narrows_town_high.gd`.
+- **Costo:** tre oggetti che si muovono, nessun calcolo d'acqua. PC non misurato.
+- **Fonte:** pozzo di calma con galleggiante ([NOAA](https://oceanservice.noaa.gov/education/tutorial_tides/tides10_oldmeasure.html)) e palle issate nei porti ([Irvine](https://irvineharbourside.org/places_pilothouse.php)); realizzazione nostra.
+- **Esito in breve:** cesto e guado d'accordo a tutte e cinque le maree; aspetta il giudizio di Valerio
+- **Problema:** la marea chiudeva il guado e lo si scopriva solo entrando in acqua.
+- **Come funziona:** tutti e due leggono il livello fermo del mare. Il segno sta sulla fune del galleggiante, quindi sale con il mare, metro per metro. Il cesto si alza 25 cm prima che il guado si chiuda: la soglia la calcola `cittadina.py` dal fondo del guado.
+- **Come si usa:** nessuna regolazione nella scena; se cambiano marea o guado si rilancia `cittadina.py scrivi`.
+- **Misurato:** cloud, prove nel gioco.
+- **Limiti:** segue il livello, non le onde. Il suono delle canne non c'è ancora.
+- **Verdetto:** **Da giudicare.** Funziona nel grigio; manca il parere di Valerio.
+
 ### Zattera che sale e scende con la marea
 - **Che cosa fa:** Fa da ascensore lento: con la bassa sta sul fondo, con l'alta porta Wren dove prima non arrivava.
 - **Stato:** nel porto di prova
