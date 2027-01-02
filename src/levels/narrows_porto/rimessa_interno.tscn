@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://src/levels/narrows_porto/lit_room.gd" id="1_room"]
 [ext_resource type="Script" path="res://src/levels/narrows_porto/room_fire.gd" id="2_fire"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/rimessa_interno.glb" id="3_model"]
-[ext_resource type="CompressedTexture2DArray" path="res://assets/art/environments/narrows_porto/rimessa_interno_luce.exr" id="4_layers"]
+[ext_resource type="CompressedTexture2DArray" path="res://assets/art/environments/narrows_porto/rimessa_interno_luce.hdr" id="4_layers"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/rimessa_interno_ombra.glb" id="6_shadow"]
 [ext_resource type="Script" path="res://src/data/room_look.gd" id="5_look"]
 

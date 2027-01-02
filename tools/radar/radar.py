@@ -157,7 +157,7 @@ def file_del_ramo() -> tuple[list[str], str]:
 
 def categoria(percorso: str) -> str:
     nome = percorso.lower()
-    if nome.endswith((".glb", ".blend", ".exr", ".lmbake")):
+    if nome.endswith((".glb", ".blend", ".exr", ".hdr", ".lmbake")):
         return "modelli e luci"
     if nome.endswith("narrows_zone.tscn"):
         return "scena del porto"
