@@ -103,6 +103,8 @@ Peso previsto: nessuna superficie in più. L'alga è una variante del fuco con u
 
 ## Il grigio percorribile (2/1/2027)
 
+[Tredici viste dal gioco](../../../production/qa/evidence/narrows-porto/zone-grigio-2027-01-02.jpg), riprese con `tools/godot/narrows_wider_shots.tscn`.
+
 Scena `src/levels/narrows_porto/zone/narrows_wider.tscn`: eredita da `narrows_zone.tscn`, che non cambia, e aggiunge `ampliamento_grigio.json`. Il gioco apre ancora la scena di prima.
 
 Che cosa è cambiato rispetto alla pianta, e perché:
