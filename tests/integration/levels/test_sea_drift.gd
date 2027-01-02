@@ -36,6 +36,7 @@ func before_test() -> void:
 	_sea.level = 0.0
 	_sea.swell = 0.0
 	add_child(_sea)
+	_sea.alive = true
 	_sea.set_process(false)
 	var ground := StaticBody3D.new()
 	var shape := CollisionShape3D.new()
@@ -69,8 +70,6 @@ func _drop(kind: String, x: float, z := 0.0, over := 0.3) -> DriftingBody:
 
 func _run(seconds: float) -> void:
 	for tick in int(seconds / TICK):
-		_sea.time += TICK
-		_sea.stream.watch(TICK)
 		await get_tree().physics_frame
 
 
@@ -124,6 +123,20 @@ func test_the_waves_bring_it_in_and_the_ebb_leaves_it_dry() -> void:
 		await _run(TICK)
 	await _run(3.0)
 	assert_float(cask.position.distance_to(lay)).is_greater(0.15)
+
+
+## On the front of a wave it comes up with it and goes down with it: no air is seen under it.
+func test_the_water_never_leaves_it_hanging() -> void:
+	_sea.swell = 0.35
+	var cask := _drop("botte vuota", 2.0, 0.0, 0.1)
+	await _run(4.0)
+	var gap := -INF
+	for i in 600:
+		await _run(TICK)
+		var at := cask.position
+		var top := _sea.level + _sea.waves_at(Vector2(at.x, at.z), _sea.time)
+		gap = maxf(gap, at.y - 0.35 - top)
+	assert_float(gap).is_less(0.0)
 
 
 func test_what_is_struck_moves_what_it_meets() -> void:

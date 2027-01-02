@@ -63,6 +63,7 @@ const LEGS := 0.16
 ## without a hole the bed would show through its pools as dry sand (x, z, width, depth).
 @export var own_ground: Array[Rect2] = [Rect2(11.5, -1.0, 13.0, 9.0)]
 
+## Goes on with the steps of the physics, that move what floats.
 var time := 0.0
 var map: Image
 var chart: ImageTexture
@@ -92,13 +93,16 @@ var pushers: Array[Vector4] = []
 ## The level it was built at: the one of the maps of waves and edges, and of the wet coat.
 var _built_at := -0.3
 var _paint: ShaderMaterial
+var _tick := 0.0
 var _afloat: Array[Node3D] = []
 var _afloat_size: PackedVector2Array = []
 
 
-func _process(delta: float) -> void:
-	time += delta
-	RenderingServer.global_shader_parameter_set(&"water_time", time)
+func _process(_delta: float) -> void:
+	# Drawn as late as the bodies are, that go smoothly from one step to the next: or what floats
+	# would hang over a falling wave.
+	var late := (1.0 - Engine.get_physics_interpolation_fraction()) * _tick
+	RenderingServer.global_shader_parameter_set(&"water_time", time - late)
 	if water == null:
 		return
 	_rock()
@@ -114,6 +118,8 @@ func _process(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	time += delta
+	_tick = delta
 	if alive:
 		stream.watch(delta)
 		if stirred != null:
