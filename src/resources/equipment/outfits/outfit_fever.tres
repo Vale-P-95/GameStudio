@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" path="res://src/data/equipment/outfit.gd" id="1_outfit"]
 [ext_resource type="Script" path="res://src/data/equipment/accessory.gd" id="2_acc"]
-[ext_resource type="PackedScene" path="res://assets/art/3d/characters/wren/outfits/wren_outfit_fever.glb" id="3_body"]
 
 [resource]
 script = ExtResource("1_outfit")
@@ -10,5 +9,5 @@ id = &"fever"
 display_name = "Fever-bark coat"
 description = "Dyed in fever bark, with a soaked mask for the marsh breath."
 accessories = Array[ExtResource("2_acc")]([])
-body_scene = ExtResource("3_body")
+body_scene_path = "res://assets/art/3d/characters/wren/outfits/wren_outfit_fever.glb"
 back_depth = 0.195

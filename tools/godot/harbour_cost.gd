@@ -156,7 +156,7 @@ func _ready() -> void:
 	var only_whole := args.has("insieme")
 	if only_whole:
 		_voices.clear()
-	if args.has("definitivo"):
+	if args.has("definitivo") and not RealWren.enabled():
 		_bring_new_wren()
 	var spots := _spots_of(args)
 	if spots.is_empty() and args.has("riva"):
@@ -164,7 +164,7 @@ func _ready() -> void:
 	elif spots.is_empty():
 		spots = await _worst_spots()
 		spots.append_array(_standing([QUAY_SPOT]))
-	if args.has("definitivo"):
+	if args.has("definitivo") and not RealWren.enabled():
 		_rooms = _standing(ROOM_SPOTS)
 		spots.append_array(_rooms)
 	spots = _more_spots(spots)

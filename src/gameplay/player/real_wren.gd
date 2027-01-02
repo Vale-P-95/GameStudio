@@ -3,8 +3,9 @@
 ## and pull-up.
 ##
 ## Gameplay stays where it was: Player owns speed, states and timing, and this node picks
-## the clip and the second of it to show. The old body and its animator are hidden and
-## stopped, never removed. Turn it on with the project setting [code]game/wren/realistic[/code].
+## the clip and the second of it to show. The old body, its animator and the weapon models are
+## not even loaded (Player._choose_body). Turn it on with the project setting
+## [code]game/wren/realistic[/code].
 ## Clips and roads come from `tools/blender/wren/anima/al_gioco_nuovo.py`.
 class_name RealWren
 extends Node
@@ -44,6 +45,8 @@ const LEAD_IN := 0.4
 const LEAD_OUT := 0.4
 ## A thing in her hand is drawn no longer than this (m).
 const HANDFUL := 0.2
+## Part of a blow after which its whoosh is heard: the one tuned on the blows in use.
+const STRIKE_AT := 0.3875
 const DRAW := &"Estrae"
 const SHEATHE := &"Rinfodera"
 ## Bones that draw and sheathe: the legs go on with what they were doing.
@@ -274,16 +277,10 @@ static func run_share(speed: float) -> float:
 
 
 func _ready() -> void:
-	var old := player.body
 	model = (load(FOLDER + "/wren_intero.glb") as PackedScene).instantiate()
 	model.name = "RealBody"
-	model.transform = old.transform
+	model.transform = player.body.transform
 	player.visual.add_child(model)
-	old.visible = false
-	var old_animator := player.get_node_or_null("PlayerAnimator") as PlayerAnimator
-	if old_animator != null and old_animator.tree != null:
-		old_animator.tree.active = false
-		old_animator.process_mode = Node.PROCESS_MODE_DISABLED
 	skeleton = model.find_children("*", "Skeleton3D", true, false)[0]
 	_look = WrenMateriali.new(FOLDER)
 	_look.vesti(model)

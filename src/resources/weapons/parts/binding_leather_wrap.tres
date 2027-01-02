@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="WeaponPart" format=3]
 
 [ext_resource type="Script" path="res://src/data/weapons/weapon_part.gd" id="1_part"]
-[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/parts/wpn_binding_leather_wrap.glb" id="2_visual"]
 
 [resource]
 script = ExtResource("1_part")
@@ -11,4 +10,4 @@ description = "Strips of old book leather, wound tight over the grip."
 slot = 2
 posture = 11.0
 guard = 0.75
-visual = ExtResource("2_visual")
+visual_path = "res://assets/art/3d/weapons/parts/wpn_binding_leather_wrap.glb"
