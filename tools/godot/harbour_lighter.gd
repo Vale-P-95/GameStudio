@@ -48,7 +48,7 @@ func _find_voices() -> void:
 		elif one is LitRoom:
 			rooms.append([one, &"lightened", false])
 	for leaves in ShorePlants.still_leaves():
-		still.append([leaves, &"shader", ShorePlants.LEAVES])
+		still.append([leaves, &"shader", ShorePlants.FLAT_LEAVES])
 	_say(GRASS, grass)
 	_say(SHARP, needles)
 	_say(STILL, still)

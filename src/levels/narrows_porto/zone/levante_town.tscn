@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/narrows_porto/zone/levante_town.gd" id="1_town"]
+
+[node name="LevanteTown" type="Node3D"]
+script = ExtResource("1_town")
+whole_from = Array[AABB]([AABB(94, -20, -130, 160, 100, 170), AABB(78, 28, -130, 30, 70, 66)])
+masses_from = Array[AABB]([AABB(56, -20, -130, 60, 100, 170), AABB(-70, -20, -10, 130, 100, 100), AABB(40, 20, -130, 60, 60, 90), AABB(-52, -20, -30, 20, 40, 20)])
+ground = AABB(106.5, -20, -130, 120, 100, 165)
+tints = Dictionary[String, Color]({
+"acqua": Color(0.16, 0.34, 0.36, 1),
+"aiuola": Color(0.3, 0.38, 0.18, 1),
+"alga": Color(0.2, 0.6, 0.48, 1),
+"basalto": Color(0.22, 0.23, 0.26, 1),
+"buio": Color(0.05, 0.05, 0.05, 1),
+"corda": Color(0.55, 0.45, 0.28, 1),
+"ferro": Color(0.1, 0.1, 0.11, 1),
+"intonaco": Color(0.74, 0.69, 0.6, 1),
+"legno": Color(0.42, 0.3, 0.19, 1),
+"muro": Color(0.6, 0.55, 0.47, 1),
+"osso": Color(0.83, 0.78, 0.66, 1),
+"piano": Color(0.55, 0.51, 0.44, 1),
+"roccia": Color(0.37, 0.36, 0.34, 1),
+"tetto": Color(0.25, 0.29, 0.35, 1),
+"vaso": Color(0.56, 0.27, 0.15, 1),
+"vela": Color(0.7, 0.48, 0.2, 1),
+"verde": Color(0.24, 0.32, 0.14, 1)
+})
+floors = Dictionary[String, String]({
+"aiuola": "grass",
+"legno": "wood",
+"vela": "wood"
+})

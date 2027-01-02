@@ -1,0 +1,27 @@
+[
+ {
+  "nome": "foglie-leggere-qhd",
+  "titolo": "Foglie più leggere, una modifica alla volta, con FSR 2, QHD",
+  "ramo": "claude/project-thread-7e5ktj",
+  "commit": "HEAD",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_leaves.tscn",
+   "--",
+   "{uscita}",
+   "2560x1440"
+  ],
+  "minuti": 30,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 1.5
+ }
+]

@@ -2,6 +2,8 @@
 // mare.py): the sea draws it and the sand under it knows from it when it was last wet.
 
 global uniform float water_time;
+// Height of the still sea (m): HarbourSea alone tells it, and every shader follows the tide.
+global uniform float sea_level;
 
 // R: when the swell gets here (s), G: how high, for each metre it has out at sea, B: how much it
 // breaks here, A: height of the bed (m).
@@ -14,7 +16,6 @@ uniform float swell = 0.22;
 uniform float period = 5.5;
 uniform vec2 swell_way = vec2(0.97, -0.24);
 uniform float swell_speed = 7.467;
-uniform float sea_level = -0.3;
 
 const float WAVE_TAU = 6.2831853;
 

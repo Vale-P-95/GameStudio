@@ -2,6 +2,7 @@
 # dell'1/1/2027. Servono solo a bilanciare i gruppi di run_tests.sh: un file che manca vale 1 secondo.
 tests/integration/levels/test_stillmere_details.gd 292
 tests/integration/levels/test_narrows_zone_walk.gd 208
+tests/integration/levels/test_narrows_town_walk.gd 135
 tests/integration/levels/test_narrows_wider_walk.gd 140
 tests/integration/levels/test_narrows_wreck_rooms.gd 55
 tests/integration/levels/test_land_combat_feedback.gd 159
@@ -45,6 +46,7 @@ tests/integration/creatures/test_kappa.gd 16
 tests/integration/player/test_sling.gd 15
 tests/integration/player/test_animation_smoothness.gd 14
 tests/integration/player/test_quick_tools.gd 13
+tests/integration/levels/test_harbour_tide_walk.gd 35
 tests/integration/levels/test_harbour_wade.gd 13
 tests/integration/player/test_traversal_slopes.gd 12
 tests/unit/creatures/test_creature_footing.gd 11
