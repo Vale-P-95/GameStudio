@@ -17,6 +17,12 @@ const CORNER := Vector2(-150.0, -150.0)
 const EDGE_CELLS := 512
 const EDGE_CORNER := Vector2(-60.0, -70.0)
 const EDGE_SIDE := 128.0
+## Beside the map of the waves, the ones for the lowest and the highest sea: what their names add
+## and the level they are for (HarbourTide). Where a place has none, its one map serves every level.
+const OTHER_TIDES: Dictionary[String, String] = {
+	"_bassa_viva": "bassa viva",
+	"_alta_viva": "alta viva",
+}
 ## Channel of the map that holds the height of the bed.
 const BED := 3
 ## Shallower than this (m) the sand is only wet.
@@ -45,6 +51,7 @@ const LEGS := 0.16
 		level = value
 		if water != null:
 			_tell_level()
+			_choose_waves()
 			level_changed.emit(level)
 ## Half the height of the swell out at sea (m): 0.22 on a fair day.
 @export var swell := 0.22
@@ -69,8 +76,15 @@ var feet: WadingFeet
 ## Who the water holds back.
 var wader: Player
 
-## The level it was built at: the one of the maps of waves and edges, and of the wet coat.
+## How high the sea stood at the most (m) in the last hours, for the sand it has just left: in the
+## few that keep it soaked and in the more that keep it damp (TideKeeper). Never over `level` where
+## no tide falls. To be set before `level`, that tells everyone.
+var stood := Vector2(-INF, -INF)
+
+## The level it was built at: the one of the maps of edges, and of the wet coat.
 var _built_at := -0.3
+## The maps of the waves by the level they are for (m).
+var _maps: Dictionary[float, Image] = {}
 var _paint: ShaderMaterial
 var _afloat: Array[Node3D] = []
 var _afloat_size: PackedVector2Array = []
@@ -205,6 +219,11 @@ func sea_at(at: Vector2) -> Color:
 func build(sand: ShaderMaterial, layer: int) -> void:
 	_built_at = level
 	map = read_map(map_path)
+	_maps = {level: map}
+	for added: String in OTHER_TIDES:
+		var path := map_path.trim_suffix(".bin") + added + ".bin"
+		if FileAccess.file_exists(path):
+			_maps[HarbourTide.levels[OTHER_TIDES[added]]] = read_map(path)
 	chart = ImageTexture.create_from_image(map)
 	lace = lace_texture(512)
 	bumps = StorybookAtmosphere.noise_texture(512, 7.0, 4, 21, true)
@@ -247,6 +266,42 @@ func build(sand: ShaderMaterial, layer: int) -> void:
 func _tell_level() -> void:
 	water.position.y = level
 	RenderingServer.global_shader_parameter_set(&"sea_level", level)
+
+
+## In deeper water the waves run faster and break nearer the shore: takes the map of the level the
+## sea stands at, or what lies between the two nearest.
+func _choose_waves() -> void:
+	if _maps.size() < 2:
+		return
+	map = waves_between(_maps, level)
+	chart.update(map)
+
+
+## The map of the waves for a sea at `height` (m), out of `maps` (m -> map).
+static func waves_between(maps: Dictionary[float, Image], height: float) -> Image:
+	var below := -INF
+	var above := INF
+	for at: float in maps:
+		if at <= height:
+			below = maxf(below, at)
+		if at >= height:
+			above = minf(above, at)
+	if below == -INF or is_equal_approx(above, height):
+		return maps[above]
+	if above == INF or is_equal_approx(below, height):
+		return maps[below]
+	var share := (height - below) / (above - below)
+	var low := maps[below].duplicate() as Image
+	low.convert(Image.FORMAT_RGBAF)
+	var high := maps[above].duplicate() as Image
+	high.convert(Image.FORMAT_RGBAF)
+	var from := low.get_data().to_float32_array()
+	var to := high.get_data().to_float32_array()
+	for i in from.size():
+		from[i] = lerpf(from[i], to[i], share)
+	var mixed := Image.create_from_data(SIDE, SIDE, false, Image.FORMAT_RGBAF, from.to_byte_array())
+	mixed.convert(Image.FORMAT_RGBAH)
+	return mixed
 
 
 ## Whether the tide has moved the sea from where it was built.

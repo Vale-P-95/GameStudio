@@ -4,6 +4,11 @@
 class_name TideKeeper
 extends Node
 
+## Hours the sand stays soaked after the sea has left it, and hours before its top is dry again. By
+## eye, from true beaches (design/levels/narrows/maree.md).
+const SOAKED := 2.5
+const DRIES := 4.0
+
 ## Whether the tide moves the sea.
 var active := false:
 	set(value):
@@ -30,5 +35,11 @@ func follow(preset: String) -> void:
 
 
 func _move() -> void:
-	if _sea != null:
-		_sea.level = HarbourTide.level_for(_light) if active else _still
+	if _sea == null:
+		return
+	var height := HarbourTide.level_for(_light) if active else _still
+	# A light without a tide of its own has the sea of always, and sand that no tide left.
+	_sea.stood = Vector2(height, height)
+	if active and HarbourTide.has_tide(_light):
+		_sea.stood = Vector2(HarbourTide.stood(height, SOAKED), HarbourTide.stood(height, DRIES))
+	_sea.level = height

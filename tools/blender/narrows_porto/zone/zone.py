@@ -4,7 +4,7 @@
 
 Parte dal porto grigio gia' esportato (porto_grigio.json, di pianta.py ed esporta.py), che non tocca,
 vi apre i passaggi, aggiunge le zone e scrive accanto zone_grigio.json e zone_mare.bin. Da rilanciare
-quando cambia porto_grigio.json. Non serve Blender: bastano numpy, scipy e shapely.
+quando cambia porto_grigio.json. Con `maree` rifa' solo le onde della secca e della piena. Non serve Blender: bastano numpy, scipy e shapely.
 Misure in metri come in pianta.py: x est, y verso la rupe, z in alto, 0 = sabbia con la bassa marea.
 """
 import json
@@ -401,9 +401,9 @@ def mare(pianta):
     fondo = np.maximum(fondo, -1.0 - 0.02 * lontano ** 2 - 0.12 * lontano)
     vero = M.muri
 
-    def muri(_pezzi, _mare, x, z):
+    def muri(_pezzi, livello, x, z):
         """Le caselle piene su qualunque griglia: quella delle onde o quella fine delle sponde."""
-        pieno = vero(pianta, -0.3, x, z)
+        pieno = vero(pianta, livello, x, z)
         for d in dentro:
             pieno |= contains_xy(d, x, -z)
         for p in pianta:
@@ -434,6 +434,37 @@ def scava_l_approdo():
     fuori = np.hypot(np.maximum(np.maximum(x0 - x, x - x1), 0), np.maximum(np.maximum(z0 - z, z - z1), 0))
     dati[..., 3] = np.minimum(dati[..., 3], quota + 0.5 * fuori)
     file.write_bytes(dati.tobytes())
+
+
+def maree():
+    """Le onde alle altezze estreme della marea, accanto a quelle di oggi: zone_mare_bassa_viva.bin e zone_mare_alta_viva.bin.
+
+    Con piu' acqua le onde corrono piu' svelte e si rompono piu' vicino a riva: la mappa di un livello non vale per un
+    altro. Il gioco le mescola quando il mare sta in mezzo (HarbourSea). Prima rifa' quella di oggi e controlla che esca
+    uguale. Le sponde restano quelle di oggi."""
+    global DATI
+    import tempfile
+
+    vera, principale, fondale, muri = DATI, M.main, M.fondale, M.muri
+    marea = json.loads((vera / "harbour_tide.json").read_text())
+    ampia = marea["moon"] + marea["sun"]
+    fatte = {}
+    try:
+        for nome, livello in (("", marea["today"]), ("_bassa_viva", marea["middle"] - ampia), ("_alta_viva", marea["middle"] + ampia)):
+            M.main, M.fondale, M.muri = principale, fondale, muri
+            pianta = json.loads((vera / "zone_grigio.json").read_text())
+            pianta["mare"] = livello
+            with tempfile.TemporaryDirectory() as c:
+                DATI = Path(c)
+                (DATI / "zone_grigio.json").write_text(json.dumps(pianta))
+                mare(pianta["pezzi"])
+                fatte[nome] = (DATI / "zone_mare.bin").read_bytes()
+    finally:
+        DATI = vera
+    if fatte.pop("") != (DATI / "zone_mare.bin").read_bytes():
+        raise SystemExit("la mappa di oggi non esce uguale a zone_mare.bin: niente scritto")
+    for nome, dati in fatte.items():
+        (DATI / f"zone_mare{nome}.bin").write_bytes(dati)
 
 
 class CARTELLA_MARE:
@@ -476,7 +507,8 @@ def main():
     (DATI / "zone_grigio.json").write_text(json.dumps(dati, ensure_ascii=False).replace('{"nome"', '\n{"nome"') + "\n")
     print(len(base["pezzi"]), "pezzi del porto,", len(pezzi), "in tutto")
     mare(pezzi)
+    print("ora le onde della secca e della piena: zone.py maree")
 
 
 if __name__ == "__main__":
-    main()
+    maree() if "maree" in sys.argv[1:] else main()
