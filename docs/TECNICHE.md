@@ -80,7 +80,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 
 | Tecnica | Origine | Stato | Perché, in breve | Dettagli |
 |---|---|---|---|---|
-| Texture intere solo da vicino | inventata | in prova | circa 295 MB in meno lontano dalle stanze, stima | [scheda](#texture-intere-solo-da-vicino) |
+| Texture intere solo da vicino | inventata | in prova | sul PC picco e fps invariati | [scheda](#texture-intere-solo-da-vicino) |
 | Compressione BC7 delle texture | trovata | in uso | evita il crash di memoria, sulle copie dove è stata lanciata | [scheda](#compressione-bc7-delle-texture-dei-modelli) |
 | Ombra del sole con metà letture | adattata | in uso | 0,6-1,4 ms in meno sul PC | [scheda](#ombra-del-sole-con-metà-letture) |
 | Dissolvenza in lontananza | adattata | in uso | niente più comparse a blocchi | [scheda](#dissolvenza-in-lontananza) |
@@ -857,7 +857,7 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 | [Limite a 30 fotogrammi al secondo](tecniche/fluidita.md#limite-a-30-fotogrammi-al-secondo) | in gioco | Buona per chi vuole un ritmo costante |
 | [Piante piccole fuori dall'ombra del cielo aperto](tecniche/fluidita.md#piante-piccole-fuori-dallombra-del-cielo-aperto) | nel porto di prova | Buona, guadagno piccolo |
 | [Luci delle stanze a metà memoria e tetto per il porto](tecniche/fluidita.md#luci-delle-stanze-a-metà-memoria-e-tetto-per-il-porto) | in gioco | Buona per la memoria, da confermare in fps |
-| [Texture intere solo da vicino](tecniche/fluidita.md#texture-intere-solo-da-vicino) | in prova | Buona per la memoria |
+| [Texture intere solo da vicino](tecniche/fluidita.md#texture-intere-solo-da-vicino) | in prova | Da rivedere |
 | [Modelli letti dal disco solo quando si vedono](tecniche/fluidita.md#modelli-letti-dal-disco-solo-quando-si-vedono) | in gioco | Buona |
 | [Ardesie e ceste semplificate da lontano](tecniche/edifici.md#ardesie-e-ceste-semplificate-da-lontano) | nel porto di prova | Buona contro il tremolio; effetto sulla fluidità non misurato |
 | [Un solo lettore audio per tutte le tende](tecniche/suono.md#un-solo-lettore-audio-per-tutte-le-tende) | in gioco | Non ancora giudicabile |
