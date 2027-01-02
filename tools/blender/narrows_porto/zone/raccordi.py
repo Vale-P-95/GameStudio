@@ -214,16 +214,16 @@ def piede_dei_fronti(p):
 
 
 def scrivi(pezzi, uscita):
-    """glTF con sole posizioni, normali e colori: i materiali della riva si stendono da soli nel mondo."""
+    """glTF con posizioni, normali e colori: i materiali della riva si stendono da soli nel mondo. Le pietre tagliate hanno anche le UV."""
     j = {"asset": {"version": "2.0", "generator": "raccordi.py"}, "scene": 0, "scenes": [{"nodes": []}], "nodes": [], "meshes": [], "materials": [], "accessors": [], "bufferViews": []}
     dati = b""
     materiali = []
-    for nome, materiale, v, n, c, f in pezzi:
+    for nome, materiale, v, n, c, f, *uv in pezzi:
         if materiale not in materiali:
             materiali.append(materiale)
             j["materials"].append({"name": materiale})
         chiavi = []
-        for a, tipo, forma, meta in ((v, "<f4", "VEC3", 34962), (n, "<f4", "VEC3", 34962), (c, "u1", "VEC4", 34962), (f.reshape(-1, 1), "<u4", "SCALAR", 34963)):
+        for a, tipo, forma, meta in ((v, "<f4", "VEC3", 34962), (n, "<f4", "VEC3", 34962), (c, "u1", "VEC4", 34962), (f.reshape(-1, 1), "<u4", "SCALAR", 34963), *((u, "<f4", "VEC2", 34962) for u in uv)):
             if tipo == "u1":
                 a = np.round(np.clip(a, 0, 1) * 255)
             a = np.ascontiguousarray(a, tipo)
@@ -236,7 +236,8 @@ def scrivi(pezzi, uscita):
             j["accessors"].append(voce)
             chiavi.append(len(j["accessors"]) - 1)
             dati += a.tobytes()
-        j["meshes"].append({"name": nome, "primitives": [{"attributes": {"POSITION": chiavi[0], "NORMAL": chiavi[1], "COLOR_0": chiavi[2]}, "indices": chiavi[3], "material": materiali.index(materiale)}]})
+        attributi = {"POSITION": chiavi[0], "NORMAL": chiavi[1], "COLOR_0": chiavi[2], **({"TEXCOORD_0": chiavi[4]} if uv else {})}
+        j["meshes"].append({"name": nome, "primitives": [{"attributes": attributi, "indices": chiavi[3], "material": materiali.index(materiale)}]})
         j["nodes"].append({"name": nome, "mesh": len(j["meshes"]) - 1})
         j["scenes"][0]["nodes"].append(len(j["nodes"]) - 1)
     j["buffers"] = [{"byteLength": len(dati)}]

@@ -71,6 +71,14 @@ const GAPS: Dictionary[String, Array] = {
 	"under the garden wall over the stairs":
 	[Vector3(28.6, 18.0, -28.0), Vector3(30.3, 18.9, -27.0)],
 	"under the wall of the pinewood": [Vector3(67.6, 23.4, -50.0), Vector3(67.6, 23.5, -52.6)],
+	"head of the wall over the quarry ramp":
+	[Vector3(66.6, 23.6, -49.5), Vector3(66.6, 23.0, -52.5)],
+	"ditch between the quarry road and the cliff":
+	[Vector3(54.0, 24.7, -54.2), Vector3(54.0, 22.9, -56.4)],
+	"ditch between the pinewood and the cliff":
+	[Vector3(62.0, 24.7, -62.0), Vector3(59.6, 23.0, -62.0)],
+	"under the grass over the landing of the stairs":
+	[Vector3(28.3, 18.9, -38.8), Vector3(30.2, 18.7, -39.8)],
 }
 
 ## Where two grounds meet and were cut straight, on the plan (x, z), and the height of the ground:

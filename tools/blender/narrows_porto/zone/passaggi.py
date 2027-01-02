@@ -42,7 +42,10 @@ SALE = (
     (r"pietra|arenaria|granito|calce|blocchi|giunta|intonaco|mattone", 0.16),
     (r"lastra|ardesia|larice|legno|trave|assi", 0.05),
 )
+# dove una strada battuta attraversa il bordo di due fogli l'erba non la taglia: x da, a; z del lato della rupe ai due capi; z dell'altro lato
+VARCHI = ((45.6, 54.0, -54.9, -56.3, -52.3),)
 NOME = "lembo_passaggio_"
+NOSTRI = (NOME, "lembo_cuore_", "lembo_mensola_", "fondazione_")  # cio' che aggiungono questi script: si misura senza
 
 
 def onda(p, passo, seme):
@@ -75,7 +78,7 @@ def dati(j, blocco, k):
 class Suoli:
     """Colonne di piani: per ogni punto della griglia le quote che si incontrano scendendo, e di che cosa sono."""
 
-    def __init__(self, cartella):
+    def __init__(self, cartella, via=()):
         elenco = json.loads((cartella / "surfaces.json").read_text())
         q = np.memmap(cartella / "surfaces.bin", "<f4").reshape(-1, 3, 3)
         forme, chi, da = [], [], 0
@@ -83,7 +86,7 @@ class Suoli:
         for e in elenco:
             n = e["corners"] // 3
             m = e["material"]
-            m = "" if NOME in e["name"] or "orlo_terreno" in m else m
+            m = "" if any(x in e["name"] for x in (*NOSTRI, *via)) or "orlo_terreno" in m else m
             sale = next((s for r, s in SALE if re.match(r, m)), 0.0)
             # un piano morbido e' un foglio di terra: le pareti della cava hanno lo stesso materiale ma sono roccia
             morbido = m.removesuffix(".tres") in MORBIDI and not re.search(r"fronte|piede|lembo", e["name"] + e["path"])
@@ -208,6 +211,17 @@ def costruisci(cartella, conta=False):
     piega = (onda(punti[:, [0, 2]], 1.1, 41) + 0.6 * onda(punti[:, [0, 2]], 0.45, 43) - 0.8) * 1.5
     dolce[:, 0] = np.clip(dolce[:, 0] + piega * 4 * dolce[:, 0] * (1 - dolce[:, 0]) * 0.45, 0, 1)
     copre = np.clip(1.15 - passi / ALONE * 1.15, 0, 1)
+    for x0, x1, zr0, zr1, zv in VARCHI:
+        x, y, z = punti.T
+        qui = (x > x0) & (x < x1) & (z > -56.0) & (z < zv) & (np.abs(y - 23.0) < 0.3)
+        # lingue d'erba lunghe e corte dalla parte della rupe, un filo al piede del muro
+        lembo = zr0 + (zr1 - zr0) * (x - x0) / (x1 - x0) + 1.5 * (onda(punti[:, [0, 2]], 1.5, 51) - 0.45) + 0.7 * (onda(punti[:, [0, 2]], 0.5, 52) - 0.5)
+        muro = zv - 0.35 - 0.5 * onda(punti[:, [0, 2]], 0.9, 53)
+        battuto = np.clip(0.5 + (z - lembo) * 1.3, 0.08, 1) * np.clip(1.1 - (z - muro) * 1.2, 0.35, 1)
+        dolce[qui] = np.c_[battuto, 0.25 + 0.5 * onda(punti[:, [0, 2]], 1.3, 54), np.ones(len(x))][qui]
+        passi[qui] = np.minimum(passi[qui], ALONE)
+        capi = np.clip(np.minimum(x - x0, x1 - x) / 1.2, 0, 1)
+        copre = np.where(qui, np.maximum(copre, capi), copre)
     vicino = (passi <= ALONE)[:, None]
     dolce = np.where(vicino, dolce, np.c_[tinta, erba])
     # 2. vicini duri
@@ -341,7 +355,8 @@ def metti(nuovi, prefisso):
         if not nodo["name"].startswith(prefisso):
             p = j["meshes"][nodo["mesh"]]["primitives"][0]
             v, n, c = (dati(j, blocco, p["attributes"][a]) for a in ("POSITION", "NORMAL", "COLOR_0"))
-            pezzi.append((nodo["name"], j["materials"][p["material"]]["name"], v, n, c / 255, dati(j, blocco, p["indices"]).reshape(-1, 3)))
+            uv = [dati(j, blocco, p["attributes"]["TEXCOORD_0"])] if "TEXCOORD_0" in p["attributes"] else []
+            pezzi.append((nodo["name"], j["materials"][p["material"]]["name"], v, n, c / 255, dati(j, blocco, p["indices"]).reshape(-1, 3), *uv))
     nuovi = list(nuovi)
     raccordi.scrivi(pezzi + nuovi, USCITA)
     print(prefisso, "triangoli", sum(len(p[5]) for p in nuovi), "pezzi", len(nuovi), "file", USCITA.stat().st_size // 1024, "kB")

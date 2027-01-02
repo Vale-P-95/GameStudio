@@ -26,7 +26,7 @@ POSATI = ("porta", "muro scala est", "muro scala ovest", "muro scala a valle", "
 RIENTRA, MAGLIA = 0.1, 0.4
 GIU = 1.3  # (m)
 SENZA = 0.8  # quanto scende dove sotto non trova niente (m)
-SPORGE = 0.14  # sotto il muro la roccia viene avanti a reggerlo, poi rientra (m)
+SPORGE = 0.14  # sotto i piloni la roccia viene avanti a reggerli, poi rientra; sotto i parapetti ci pensa fondazioni.py (m)
 NOME = "lembo_cuore_"  # "lembo_" non fa ombra: la fanno gia' le pietre davanti
 
 
@@ -45,7 +45,7 @@ def faccia(a, b, c):
     return a + b * t + c * s, f
 
 
-def cuore(scena, b, posato):
+def cuore(scena, b, posato, sporge):
     b = np.array(b, float)
     da, a = b[:3].copy(), b[3:].copy()
     lungo = 0 if a[0] - da[0] > a[2] - da[2] else 2
@@ -87,7 +87,7 @@ def cuore(scena, b, posato):
         p = v[f]
         f = f[np.linalg.norm(np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]), axis=1) > 1e-5]
         sotto = da[1] - v[:, 1]
-        avanti = np.where(sotto > -0.03, SPORGE * np.clip(1 - sotto / 1.1, 0, 1) * (0.55 + 0.9 * onda(v[:, [lungo, 1]], 0.5, 78)), 0) * (abs(fuori[1]) < 0.5 and not posato)
+        avanti = np.where(sotto > -0.03, sporge * np.clip(1 - sotto / 1.1, 0, 1) * (0.55 + 0.9 * onda(v[:, [lungo, 1]], 0.5, 78)), 0) * (abs(fuori[1]) < 0.5 and not posato)
         v = v + fuori * (avanti - onda(v[:, [lungo, 1]], 0.4, 77) * 0.04)[:, None]
         V.append(v)
         F.append(f + m)
@@ -101,7 +101,7 @@ def main(cartella):
     V, N, F, m = [], [], [], 0
     for p in DATI["pezzi"]:
         if p["nome"] in MURI + POSATI and "scatola" in p:
-            fatto = cuore(s.scena, p["scatola"], p["nome"] in POSATI)
+            fatto = cuore(s.scena, p["scatola"], p["nome"] in POSATI, SPORGE if p["nome"] == "pilone" else 0.0)
             if fatto is None or not len(fatto[1]):
                 continue
             v, f = fatto
