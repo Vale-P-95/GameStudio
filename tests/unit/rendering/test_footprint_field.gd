@@ -139,3 +139,11 @@ func test_a_print_of_sand_knows_when_the_foot_left_and_when_the_water_came() -> 
 	field.wash(one)
 	assert_bool(FootprintField.is_washed(one)).is_true()
 	assert_float(one.life).is_equal_approx(FootprintField.WASHES, 0.001)
+
+
+func test_only_the_squares_with_a_print_are_marked() -> void:
+	var window := Rect2i(Vector2i(-3, 5), Vector2i(8, 8))
+	assert_vector(FootprintField.bits_of([], window)).is_equal(Vector2i.ZERO)
+	# The square -1, 8 wraps to column 7 of row 0; 0, 12 to row 4; 40, 40 is out of the window.
+	var bits := FootprintField.bits_of([Vector2i(-1, 8), Vector2i(0, 12), Vector2i(40, 40)], window)
+	assert_vector(bits).is_equal(Vector2i(1 << 7, 1))

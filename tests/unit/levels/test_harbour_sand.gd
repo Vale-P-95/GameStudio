@@ -31,6 +31,15 @@ func test_the_shader_reads_the_units_the_maps_are_written_in() -> void:
 	var code := FileAccess.get_file_as_string(INCLUDE)
 	assert_str(code).contains("PRINT_DEEPEST = %.2f;" % HarbourSand.DEEPEST)
 	assert_str(code).contains("PRINT_STEEPEST = %.1f;" % HarbourSand.STEEPEST)
+	var squares := Vector2(HarbourSand.NEAR.y, HarbourSand.WIDE.y) / FootprintField.TILE
+	assert_str(code).contains("NEAR_SQUARES = %d;" % squares.x)
+	assert_str(code).contains("WIDE_SQUARES = %d;" % squares.y)
+
+
+func test_sand_without_prints_reads_no_map() -> void:
+	var sand := _sand()
+	var bare: Variant = sand.material.get_shader_parameter(&"near_trodden")
+	assert_bool(bare == null or bare == Vector2i.ZERO).is_true()
 
 
 func test_the_sand_gets_both_maps() -> void:
