@@ -23,7 +23,7 @@ Il repository ha circa 20 GB di file Git LFS e un limite mensile di traffico di 
 
 - **Non aprire il progetto intero in Godot senza i file LFS:** l'importazione non finisce. Usa la copia leggera (circa 20 secondi, script nel ramo del gioco):
   `GODOT=/percorso/godot tools/ci/progetto_leggero.sh /tmp/leggero tests/unit/…/test_x.gd`
-- Nella copia leggera mancano modelli, immagini, LimboAI e Terrain3D. I test che dipendono da quelli li fa GitHub sulla PR.
+- Nella copia leggera mancano modelli, immagini, LimboAI e Terrain3D. I test che dipendono da quelli li fa GitHub sulla PR. All'avvio compaiono errori su creature (`BTPlayer`) e terreno (`Terrain3DData`): lì sono normali, conta l'esito del tuo test.
 - `gdlint src tests` e `gdformat --check src tests` (`pip install -r tools/requirements-dev.txt`).
 - Un test saltato o disattivato non conta come verde. Non indebolire un test per farlo passare.
 - Scrivi solo ciò che hai provato davvero. Fps, aspetto e sensazione di gioco li prova Claude sul PC di riferimento: non dichiararli.
