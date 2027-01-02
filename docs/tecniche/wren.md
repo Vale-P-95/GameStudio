@@ -258,6 +258,36 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Lezione:** Blender crea le espressioni nuove già accese: senza azzerarle il volto è deformato.
 - **Verdetto:** **Buona con riserva:** PC, 1920 × 1080, dialogo 3,55 → 2,65 ms, gioco 1,10 → 0,91, lontano 0,61 → 0,48. Misurata in scena vuota, QHD no, e non è nel gioco.
 
+### Solo le espressioni del viso che si usano
+- **Che cosa fa:** All'importazione di Wren tiene le espressioni del viso che il gioco muove e lascia fuori dalla memoria le altre.
+- **Stato:** nel porto di prova.
+- **Dove sta:** [face_shapes_import.gd](../../src/gameplay/player/face_shapes_import.gd), indicato in `wren_intero.glb.import`; test `tests/unit/player/test_face_shapes_import.gd`.
+- **Costo:** nessuno a schermo.
+- **Fonte:** nostra.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/volto-espressioni-prima-dopo-2027-01-02.jpg)
+- **Esito in breve:** 43 MB di memoria in meno, stessa immagine
+- **Problema:** il viso porta 52 espressioni per pelle, ciglia e sopracciglia, e il gioco ne muove due, le palpebre. Ognuna tiene in memoria una copia dei punti.
+- **Come funziona:** toglie dai dati importati i blocchi delle espressioni non usate e non tocca nient'altro. Il file di Blender le conserva tutte. Le forme che non sono del viso, come le correzioni del vestito, restano.
+- **Come si usa:** quando serve un'altra espressione (bocca per i dialoghi, sopracciglia) si aggiunge il suo nome a `USED` e si reimporta.
+- **Misurato:** cloud: espressioni da 45,8 a 2,6 MB, file importato da 57,9 a 19,2 MB. Gli altri dati dei 74 pezzi sono identici byte per byte. Zero pixel diversi a 640 × 640 con occhi aperti, a metà e chiusi, davanti e dietro; fra occhi aperti e chiusi i pixel cambiano, quindi la prova vede il movimento. PC, 2/1/2027, commit c6f2df00 e 38401804: memoria di Godot da 3.543,9 a 3.502,5 MB, 41 in meno; battito di ciglia come prima.
+- **Limiti:** un nome non elencato in `USED` non muove niente. Il giorno dei dialoghi una parte di questi MB torna.
+- **Verdetto:** **Buona:** 41 MB in meno sul PC, stessa immagine.
+
+### Immagini di spada e fodero a metà lato
+- **Che cosa fa:** Le sei immagini di spada e fodero entrano nel gioco a 2048 invece che a 4096.
+- **Stato:** nel porto di prova.
+- **Dove sta:** `process/size_limit=2048` nei sei `.png.import` di `assets/art/3d/characters/wren/definitivo/spada/`.
+- **Costo:** nessuno.
+- **Fonte:** pratica comune.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/spada-fodero-dimezzate-vicino-2027-01-02.jpg)
+- **Esito in breve:** 96 MB di immagini in meno sul PC; a distanza di gioco non si nota
+- **Problema:** due oggetti piccoli occupavano 134 MB, più del necessario alla distanza da cui si guardano.
+- **Come funziona:** l'importazione riduce l'immagine; l'originale resta a piena misura.
+- **Come si usa:** per tornare indietro si rimette `process/size_limit=0`.
+- **Misurato:** PC, GTX 1660 Super, QHD, 2/1/2027, commit 37794059, una misura per versione: immagini nel contatore di Godot da 3.234,5 a 3.138,5 MB. L'intera scheda resta a 3.960 MB, perché la sua memoria cresce a blocchi. Cloud: a 5 m cambiano 1-2 punti, a 50 cm circa 3.000 su 921.600 ([conti](../ricerche/alleggerimento/setaccio-quarto-giro-2027-01-02.md)).
+- **Limiti:** a mezzo metro cuoio, cuciture e lama sono un po' meno nitidi.
+- **Verdetto:** **Buona:** scelta da Valerio con il confronto davanti (D-140).
+
 ### Capelli mossi da quattro ossa
 - **Che cosa fa:** Muove i capelli con quattro ossa, lasciando ferme le radici.
 - **Stato:** in prova.

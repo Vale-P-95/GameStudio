@@ -35,7 +35,6 @@ const PER_POINT := 3
 ## Seconds of full rain that wet the harbour through, and that it takes to dry after it.
 @export var soaks_in := 45.0
 @export var dries_in := 240.0
-@export var sea_level := -0.3
 
 ## How wet the harbour is, from 0 to 1.
 var soak := 0.0
@@ -173,7 +172,6 @@ func _make_coat() -> void:
 	# Before the sea and all that can be seen through.
 	film.render_priority = -99
 	film.set_shader_parameter(&"grain", _grain)
-	film.set_shader_parameter(&"sea_level", sea_level)
 	coat = _sheet("Coat", film)
 
 
@@ -211,7 +209,6 @@ func _make_splashes() -> void:
 	for i in SPLASHES:
 		many.set_instance_transform(i, Transform3D.IDENTITY)
 	var crown := _told(SPLASH)
-	crown.set_shader_parameter(&"sea_level", sea_level)
 	splashes = MultiMeshInstance3D.new()
 	splashes.name = "Splashes"
 	splashes.multimesh = many

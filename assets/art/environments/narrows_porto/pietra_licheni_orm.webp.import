@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://usr4vvh0yqe2"
-path.bptc="res://.godot/imported/pietra_licheni_orm.webp-bfb5297261548872c6f4d8ca8a6234ab.bptc.ctex"
+path.s3tc="res://.godot/imported/pietra_licheni_orm.webp-bfb5297261548872c6f4d8ca8a6234ab.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,12 +12,12 @@ metadata={
 [deps]
 
 source_file="res://assets/art/environments/narrows_porto/pietra_licheni_orm.webp"
-dest_files=["res://.godot/imported/pietra_licheni_orm.webp-bfb5297261548872c6f4d8ca8a6234ab.bptc.ctex"]
+dest_files=["res://.godot/imported/pietra_licheni_orm.webp-bfb5297261548872c6f4d8ca8a6234ab.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

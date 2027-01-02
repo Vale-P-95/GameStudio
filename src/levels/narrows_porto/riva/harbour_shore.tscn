@@ -21,6 +21,9 @@
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_riva/piante_muro.glb" id="lib_piante_muro"]
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/riva/scogliera_terra.tres" id="set_cliff"]
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/riva/scogliera_fughe.tres" id="set_cracks"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_riva/fiori_porto.glb" id="lib_fiori_porto"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/riva/fiori_terra.tres" id="set_flowers"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/riva/fiori_fughe.tres" id="set_pennyworts"]
 
 [node name="HarbourShore" type="Node3D" node_paths=PackedStringArray("solid_rocks", "trees")]
 script = ExtResource("1_shore")
@@ -93,5 +96,21 @@ script = ExtResource("3_plants")
 library = ExtResource("lib_piante_muro")
 planting = ExtResource("set_cracks")
 until = PackedFloat32Array(5, 14, 60)
+light_above = 1500
+far_unshaded_under = 0.7
+
+[node name="Flowers" type="Node3D" parent="."]
+script = ExtResource("3_plants")
+library = ExtResource("lib_fiori_porto")
+planting = ExtResource("set_flowers")
+until = PackedFloat32Array(7, 22, 120)
+light_above = 1500
+far_unshaded_under = 0.7
+
+[node name="Pennyworts" type="Node3D" parent="."]
+script = ExtResource("3_plants")
+library = ExtResource("lib_fiori_porto")
+planting = ExtResource("set_pennyworts")
+until = PackedFloat32Array(9, 20, 60)
 light_above = 1500
 far_unshaded_under = 0.7

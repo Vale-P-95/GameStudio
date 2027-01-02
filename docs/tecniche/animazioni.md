@@ -327,7 +327,8 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Problema:** un personaggio fermo e immobile sembra un manichino.
 - **Come funziona:** il ciclo dura 16 s, con quattro respiri e un cambio di gamba non simmetrico. Ogni gesto (si guarda intorno, si sistema la giacca, scioglie la spalla) è lo stesso ciclo dal secondo zero con un movimento sopra: alla fine il ciclo riprende dallo stesso secondo. Prima si muovono gli occhi, poi la testa, poi il busto. Occhi e palpebre stanno in un file a parte, un valore per fotogramma.
 - **Come si accende (deciso con Valerio):** un gesto dopo 6-8 s senza comandi, mai due volte lo stesso di fila; qualsiasi tasto lo interrompe subito; niente gesti in combattimento; la telecamera non si muove da sola.
-- **Misurato:** mani nei vestiti al massimo 3 mm; 17 mm per i fotogrammi in cui le dita prendono e lasciano la giacca.
+- **Misurato:** mani nei vestiti al massimo 3 mm.
+- **Senza giacca (D-153):** nel gioco il gesto della giacca non parte più; restano guardarsi intorno e sciogliere la spalla.
 
 ### Salti, capriole e colpi da movimento catturato
 - **Che cosa fa:** Salti, capriole e colpi di spada ricavati da movimenti catturati.

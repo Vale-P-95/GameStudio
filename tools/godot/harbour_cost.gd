@@ -112,6 +112,10 @@ var _software := false
 var _lights: Array[String] = []
 ## The scene that is measured.
 var _scene := LEVEL
+## How the picture is rebuilt when the level opens. FSR 2 switched on over a level already built
+## leaves the sparks of the fires with an old buffer, and every picture with a fire in view writes
+## "uniform_set is null" in the log: who measures with FSR 2 opens with it.
+var _upscaler := GraphicsSettings.Upscaler.SHARP
 ## Share of the screen the 3D is drawn at when nothing else is asked.
 var _whole_scale := 1.0
 ## What is really drawn, in pixels.
@@ -339,7 +343,7 @@ func _open_level() -> void:
 	graphics.quality = GraphicsSettings.Quality.HIGH
 	graphics.render_scale = 0
 	graphics.antialiasing = 1
-	graphics.upscaler = GraphicsSettings.Upscaler.SHARP
+	graphics.upscaler = _upscaler
 	_level = (load(_scene) as PackedScene).instantiate()
 	_level.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(_level)

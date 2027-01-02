@@ -12,8 +12,6 @@ extends "res://tools/godot/harbour_lighter.gd"
 const LOW_VIEWS: Array[String] = ["promontorio", "rupe_a", "pineta"]
 const SHEET_CODE := "res://assets/art/environments/narrows_riva/foglie_porto.gdshaderinc"
 const LIBRARY := "res://assets/art/environments/narrows_riva/piante_rupe.glb"
-## How much light goes through the leaves and the blades on the sheet, in the mean.
-const THROUGH := "vec3(0.5, 0.5, UV.x < 0.0236 ? 0.39 : 0.61)"
 const FESCUE := "festuca"
 const SIMPLER := "PROVA luce semplice dal secondo livello"
 
@@ -100,16 +98,14 @@ func _say_before() -> void:
 func _say_trials() -> void:
 	var clock := [["// Foglie, fiori", "#define OROLOGIO\n// Foglie, fiori"]]
 	var still := [["// Foglie, fiori", "#define FERME\n// Foglie, fiori"]]
-	# The sheet of the reliefs is not read: its blue, how much light goes through, is its mean.
-	var flat := [["texture(normali, UV, -0.4).xyz", THROUGH]]
+	var flat := [["// Foglie, fiori", "#define LISCE\n// Foglie, fiori"]]
 	var far: Array = _light_by(clock + flat, still + flat, ", specular_disabled, diffuse_lambert")
 	_say(SIMPLER, far)
 	var near: Array[MeshInstance3D] = []
 	near.assign(_levels[0])
 	var simple := _rewritten(clock + flat, ", specular_disabled, diffuse_lambert")
 	_say("PROVA luce semplice ovunque", far + _paint(near, simple))
-	_say("PROVA senza rilievo dal secondo livello", _light_by(clock + flat, still + flat, ""))
-	var by_corner := _light_by(clock, still, ", vertex_lighting")
+	var by_corner := _light_by(clock + flat, still + flat, ", vertex_lighting")
 	_say("PROVA luce sui vertici dal secondo livello", by_corner)
 	_say("PROVA ciuffi vicini fino a 5 m", _tufts_until(5.0))
 
@@ -135,7 +131,9 @@ func _rewritten(changes: Array, modes := "") -> Shader:
 			_fail("nello shader delle foglie non c'è più: %s" % change[0])
 		code = code.replace(change[0], change[1])
 	var made := Shader.new()
-	made.code = "shader_type spatial;\nrender_mode cull_disabled%s;\n" % modes + code
+	made.code = (
+		"shader_type spatial;\nrender_mode world_vertex_coords, cull_disabled%s;\n" % modes + code
+	)
 	return made
 
 

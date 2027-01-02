@@ -5,7 +5,7 @@
 ## The camera is over Wren's shoulder: the view is chosen in the options (Game) or while playing:
 ## B the next view, mouse wheel nearer and farther, K and L Wren nearer to the middle and to the
 ## left, N the next place. On the gamepad the view changes with Select.
-## H changes the light (LIGHTS), J lets the hours run and stops them.
+## H changes the light (LIGHTS), J lets the hours run and stops them, Y tries the tide (TideKeeper).
 class_name NarrowsPorto
 extends Node3D
 
@@ -40,6 +40,10 @@ const PLACES := Vector2(0.25, 0.5)
 const DROWNS := 1.2
 ## The deepest water (m) she is brought back to: well short of DROWNS, or she would drown again.
 const FIRM_DEPTH := 0.6
+## After "--" on the command line it turns the tide on, for whatever tool opens the harbour.
+const TIDE_WORD := "tide=1"
+## She is not put in a place with more water than this over it (m): her feet wet, no more.
+const WET_FEET := 0.2
 ## A place is reached within this distance (m).
 const PLACE_NEAR := 5.0
 ## Parts of the shadow map of the lamps, each shared out by itself.
@@ -64,6 +68,8 @@ const CHART := "res://src/levels/narrows_porto/data/harbour_chart.json"
 @export var start_place := "Spiaggia"
 ## Pitch of the camera when she is put somewhere (degrees).
 @export var start_pitch := -7.4
+## Whether the sea follows the tide: off until Valerio approves it (D-141).
+@export var with_tide := false
 ## The light of the start, one of LIGHTS.
 @export var current_preset := "narrows_noon"
 ## File of the lights, read by DayNightCycle.
@@ -83,6 +89,7 @@ var player: Player
 var audio: HarbourAudio
 ## The view in use: a copy, so that the wheel does not change the one it comes from.
 var view: CameraView
+var tide: TideKeeper
 ## What DayNightCycle asks of a land.
 var sun: DirectionalLight3D
 var environment: Environment
@@ -144,7 +151,7 @@ func _start_playing() -> void:
 	add_child(inn)
 	var chart := ChartScreen.new()
 	chart.name = "Chart"
-	chart.set_up(CHART, player, data["luoghi"], float(data["mare"]))
+	chart.set_up(CHART, player, data["luoghi"], _sea.level)
 	add_child(chart)
 	add_child(PauseMenu.new())
 	GameSession.graphics.apply_picture(get_viewport(), self)
@@ -203,7 +210,7 @@ func _solid_meshes() -> Array:
 func _physics_process(delta: float) -> void:
 	if player == null:
 		return
-	if player.global_position.y < float(data["mare"]) - DROWNS:
+	if player.global_position.y < _sea.level - DROWNS:
 		_put(_firm.origin, player.visual.rotation.y)
 		_hide_jump()
 	elif player.is_on_floor() and player.state == Player.State.MOVE and _is_firm():
@@ -231,6 +238,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				next_light()
 			KEY_J when not key.echo:
 				_clock.day_minutes = 0.0 if _clock.day_minutes > 0.0 else RUNNING_DAY
+			KEY_Y when not key.echo:
+				tide.active = not tide.active
+				_say_view()
 			KEY_K:
 				nudge_view(0.0, PLACE_STEP)
 			KEY_L:
@@ -280,6 +290,7 @@ func show_light(preset: String) -> void:
 	current_preset = preset
 	_clock.day_minutes = 0.0
 	_clock.jump_to(preset)
+	tide.follow(preset)
 	if view != null:
 		_say_view()
 
@@ -295,12 +306,37 @@ func nudge_view(farther: float, aside: float) -> void:
 	_say_view()
 
 
-## Puts Wren in the place called `place`, looking at what it is there for.
+## Puts Wren in the place called `place`, looking at what it is there for. Where the tide covers it,
+## in the nearest one it leaves dry.
 func go_to(place: String) -> void:
+	if _sea.level - point_of(data["luoghi"][place]["punto"]).y > WET_FEET:
+		place = dry_place(point_of(data["luoghi"][place]["punto"]))
 	var spot: Dictionary = data["luoghi"][place]
 	_put(point_of(spot["punto"]), deg_to_rad(spot["gradi"]))
 	_place = place
 	_place_words.text = place
+
+
+## The place nearest to `at` that stands over the sea of now.
+func dry_place(at: Vector3) -> String:
+	var best := ""
+	var near := INF
+	for place: String in data["luoghi"]:
+		var spot := point_of(data["luoghi"][place]["punto"])
+		if spot.y > _sea.level and spot.distance_to(at) < near:
+			near = spot.distance_to(at)
+			best = place
+	return best
+
+
+## Where she would be brought back may be under water now.
+func _keep_firm(level: float) -> void:
+	if player == null:
+		return
+	if _firm.origin.y < level - FIRM_DEPTH:
+		_firm.origin = point_of(data["luoghi"][dry_place(_firm.origin)]["punto"])
+	if player.spawn_point.origin.y < level - FIRM_DEPTH:
+		player.spawn_point.origin = _firm.origin + Vector3.UP * 0.1
 
 
 ## Lets the feet of `wren`, already in the tree, find the steps.
@@ -339,7 +375,7 @@ func _hide_jump() -> void:
 ## True with ground all around her feet, and no deep water: not on the very edge she is about to
 ## fall from, nor where she is about to drown.
 func _is_firm() -> bool:
-	if player.global_position.y < float(data["mare"]) - FIRM_DEPTH:
+	if player.global_position.y < _sea.level - FIRM_DEPTH:
 		return false
 	var space := get_world_3d().direct_space_state
 	for way: Vector3 in [Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD, Vector3.BACK]:
@@ -379,7 +415,8 @@ func _say_view() -> void:
 	_words.text += "B cambia vista   Rotella vicino e lontano   K / L Wren al centro o a sinistra"
 	_words.text += "   N luogo dopo\n"
 	_words.text += (
-		"Luce: %s   H cambia luce   J ferma e fa scorrere le ore" % LIGHTS[current_preset]
+		"Luce: %s   H cambia luce   J ferma e fa scorrere le ore   Y marea: %s, mare a %.2f m"
+		% [LIGHTS[current_preset], "accesa" if tide.active else "spenta", _sea.level]
 	)
 
 
@@ -401,6 +438,12 @@ func _fill_sea() -> void:
 	_sea.tell(sand)
 	for drawn: MeshInstance3D in find_children("Drawn_*", "MeshInstance3D", false, false):
 		_sea.tell(drawn.material_override)
+	_sea.level_changed.connect(_keep_firm)
+	tide = TideKeeper.new()
+	tide.name = "Tide"
+	add_child(tide)
+	tide.set_up(_sea, current_preset)
+	tide.active = with_tide or TIDE_WORD in OS.get_cmdline_user_args()
 
 
 func _surface(material: String) -> ShaderMaterial:
@@ -480,6 +523,7 @@ func _light() -> void:
 	environment.sky = StorybookAtmosphere.make_sky()
 	NearShade.take_over($WorldEnvironment as WorldEnvironment)
 	lighting = StillmereLighting.load_file(lighting_path)
+	($Sand as HarbourSand).lit_by(sun)
 
 
 ## Eight large places in the shadow map of the lamps, two squares each, instead of four large ones

@@ -1,6 +1,6 @@
 # Maree del porto: misure e piano
 
-2/1/2027. Chiesto da Valerio (chat del progetto, 11:44, 11:46 e 11:52 UTC): progettare le maree durante la giornata, con video in grigio, mappe e misure; verificare che cosa finisce sott'acqua; calcolare l'entità in modo realistico. **Stato: ampiezza media (2,1 m) scelta da Valerio il 2/1/2027 alle 12:42 UTC, D-141. Nel gioco non è ancora cambiato niente:** ogni passo entra spento finché Valerio non lo approva.
+2/1/2027. Chiesto da Valerio (chat del progetto, 11:44, 11:46 e 11:52 UTC): progettare le maree durante la giornata, con video in grigio, mappe e misure; verificare che cosa finisce sott'acqua; calcolare l'entità in modo realistico. **Stato: ampiezza media (2,1 m) scelta da Valerio il 2/1/2027 alle 12:42 UTC, D-141. Il passo 2 è nel gioco, spento:** ogni passo entra spento finché Valerio non lo approva.
 
 **In breve:** marea di 2,1 m nei giorni di marea viva e 1,2 m in quelli di marea morta, misurata su uno stretto vero. Il porto la regge quasi com'è: vanno spostate poche cose, nessuna stanza finita si allaga.
 
@@ -142,16 +142,47 @@ Il livello da solo non costa. Gli fps vanno misurati alla spiaggia e alla secca 
 Ogni passo si può fermare lì, e il gioco resta intero.
 
 1. **Ampiezza:** scelta, D-141. Fatto.
-2. **Prossimo passo. Livello unico e marea ferma per ogni luce**, spenta finché non è approvata: mezzogiorno in secca, tramonto pieno. Caduta, guado, piogge e suoni seguono il livello. Prove: un passaggio sempre aperto fra spiaggia e nave, cantina e stiva asciutte, nessun luogo di partenza sott'acqua.
-3. **Cose che galleggiano e approdi:** barca abbassata, zattera, barca della cantina, pontiletto e approdo più alti, sacchi di sale su un'asse.
+2. **Fatto, spento ([come si prova](#passo-2-come-si-prova)). Livello unico e marea ferma per ogni luce**, spenta finché Valerio non dice di accenderla: mezzogiorno in secca, tramonto pieno. Caduta, guado, piogge e suoni seguono il livello. Prove: un passaggio sempre aperto fra spiaggia e nave, cantina e stiva asciutte, nessun luogo di partenza sott'acqua.
+3. **Prossimo passo. Cose che galleggiano e approdi:** barca abbassata, zattera, barca della cantina, pontiletto e approdo più alti, sacchi di sale su un'asse.
 4. **Onde e bagnato a ogni livello:** cinque mappe, mano d'acqua solo dove serve, sabbia che asciuga piano. Confronto con foto vere di una riva in secca. Misura sul PC prima e dopo: se gli fps calano si alleggerisce prima di andare avanti.
 5. **Marea che si muove:** con le ore, oppure con il riposo, secondo la scelta sul giorno e la notte.
 6. **Segni di vita:** rivoli, granchi e uccelli sulla secca, pescatori che lavorano con la bassa, saline e navi che seguono l'acqua.
 
 I passi 2 e 3 sono lavori piccoli, il 4 è il più grande. Lo scavo di 30 cm all'attracco va fatto **prima** dei modelli del molo.
 
+## Passo 2: come si prova
+
+[Immagini](../../../production/qa/evidence/narrows-porto/marea-nel-gioco-2027-01-02.jpg): spiaggia, guado e nave, oggi e con la marea.
+
+- **Nel gioco:** tasto **Y** per accendere e spegnere, **H** per cambiare luce. Da riga di comando `-- tide=1`, con qualunque strumento che apre il porto. Viste per le misure: `tools/godot/harbour_tide_views.json`.
+- **Chi muove il mare:** `TideKeeper` (`tide_keeper.gd`) è l'unico che scrive `HarbourSea.level`; gli shader leggono il valore globale `sea_level`. Quote e luci stanno solo in `harbour_tide.json`. Con le ore che scorrono (J) il mare resta quello dell'ultima luce scelta: lo muove il passo 5.
+- **Se l'acqua sale** dove Wren è stata, il punto in cui torna dopo una caduta passa al luogo asciutto più vicino. Un luogo con più di 20 cm d'acqua non si usa per partire: si va al più vicino all'asciutto.
+- **Suoni:** onde e risacca si spostano dove arriva il mare. Con la piena la sabbia è tutta coperta e la risacca tace: restano le onde contro i muri.
+
+Provato con Wren e i suoi comandi veri (`tests/integration/levels/test_harbour_tide_walk.gd`):
+
+| Prova | Esito |
+| --- | --- |
+| Guado con la bassa, andata e ritorno | Si passa, con meno di 40 cm d'acqua. Per salire sulla secca serve un salto o un passo alto: nel tratto diretto (z 11,5) la roccia sale di circa 70 cm in mezzo metro |
+| Guado fino a quando galleggia la zattera | Si passa ancora con il mare a -0,42, accanto all'approdo della zattera (z 3,8), dove il fondo è a -1,58. Fuori da lì ci sono buche fino a -1,7: chi ci finisce torna all'ultimo punto asciutto |
+| Zattera con la piena | Attraversa, ma a quota fissa: il piano è 37 cm sott'acqua, da rifare nel passo 3 |
+| Cantina e stiva con la piena | Pavimenti asciutti, con più di 10 cm di margine sul mare fermo |
+| Luoghi di partenza, nelle due luci | Nessuno con più di 20 cm d'acqua; Cengia, Bocca della cantina, Secca e Relitto hanno 17 cm |
+
+Dalle immagini, per i passi dopo: con la piena la barca sotto la gru e il pontiletto sono sommersi e fermi (passo 3); la schiuma fa righe parallele su tutta la spiaggia e la sabbia scoperta dalla bassa è subito asciutta (passo 4).
+
+## Passo 4: da dove si riparte
+
+Altezze approvate da Valerio (D-148). Niente di questo passo è stato ancora scritto: qui sotto c'è ciò che si è letto nel codice, non ancora provato.
+
+- **Obiettivo:** meno righe di schiuma con la piena; con la bassa, sabbia appena scoperta ancora bagnata.
+- **Schiuma, causa probabile:** `mare.py` calcola la mappa del mare (arrivo dell'onda, altezza, quanto frange) una volta sola, per il mare a -0,30. Quando il livello cambia, `harbour_waves.gdshaderinc` corregge solo la profondità: le onde frangono dove frangevano prima, anche se ora lì l'acqua è fonda. Rimedio del piano: una mappa per ogni livello. Prima si prova con una sola, quella della piena. Attenzione: la mappa serve anche a Wren nell'acqua e ai suoni (`HarbourSea`).
+- **Sabbia, causa probabile:** in `sabbia.gdshader` e `harbour_shore.gdshaderinc` il bagnato viene solo dall'ultima onda e dall'altezza sul mare di adesso. Manca il ricordo della piena: serve una fascia fra il livello di adesso e quello dell'ultima piena, più scura in basso e asciutta in alto, che a marea spenta valga zero. Foto vere di una riva in secca prima di scegliere i valori.
+- **Lavori vicini:** la PR 1122 («Rendere viva la sabbia») cambia `sabbia.gdshader`, `harbour_sand.gd` e `narrows_porto.gd`: partire da lì o aspettare che sia unita. Il passo 3 (barche) parte dal ramo della PR 1120. Il molo si sposta (D-146) e chi lo fa rigenera `ampliamento_mare.bin` e `ampliamento_sponde.bin`: le mappe per livello dell'ampliamento si fanno dopo.
+- **Prove:** stesse viste di `tools/godot/harbour_tide_views.json`, prima e dopo, con e senza `tide=1`; a marea spenta l'immagine non deve cambiare. Fps sul PC prima e dopo.
+
 ## Non verificato
 
-- Passaggio a piedi nel guado e onda su cantina, stiva e cengia: calcolati dalle quote, non provati con Wren.
+- Onda su cantina, stiva e cengia: con le onde a ogni livello, passo 4.
 - Peso della barca e pescaggio della nave: stime.
 - Nessuna misura di fps.

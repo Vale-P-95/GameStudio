@@ -1,11 +1,12 @@
 # Cittadina di levante: piano di ampliamento
 
-2/1/2027. Chiesta da Valerio (chat del progetto, 11:56 UTC): che cosa manca rispetto alle vecchie tavole, quali zone aggiungere e perché, una piccola cittadina con il mercato, qualche elemento fantasy, mappa dall'alto. **Stato: piano approvato, un passo alla volta (D-142, 2/1/2027). Nel gioco non è ancora cambiato niente:** il prossimo lavoro è il passo 1 in grigio.
+2/1/2027. Chiesta da Valerio (chat del progetto, 11:56 UTC): che cosa manca rispetto alle vecchie tavole, quali zone aggiungere e perché, una piccola cittadina con il mercato, qualche elemento fantasy, mappa dall'alto. **Stato: piano approvato, un passo alla volta (D-142, 2/1/2027). Il passo 1 in grigio è nel gioco, in una scena a parte** (`narrows_town.tscn`; il gioco apre ancora quella di prima): Wren percorre ponte, guado, molo e mercato. Allargato e approvato da Valerio (D-147). Gli fps sul PC in grigio vanno bene.
 
-**In breve:** una cittadina di 17 edifici a levante delle saline, su quattro livelli, costruita in quattro passi. Chiude il giro fra saline e mulino. Dai 27 luoghi del porto di oggi non si vede, quindi lì non dovrebbe costare fps.
+**In breve:** una cittadina di 17 edifici a levante delle saline, su quattro livelli, costruita in quattro passi. Chiude il giro fra saline e mulino. Dalle strade e dalle case del porto di oggi non si vede; dalla spiaggia, dalla torre, dalla zattera e dal ponte del relitto se ne vede la sagoma oltre il mare.
 
 - [Mappa dall'alto, in scala](../../../production/qa/evidence/narrows-porto/cittadina-mappa-2027-01-02.jpg) e [otto viste in grigio](../../../production/qa/evidence/narrows-porto/cittadina-grigio-2027-01-02.jpg).
 - Video in grigio, dalle saline alla porta alta: `/mnt/project-files/porto-narrows/cittadina/giro-in-grigio-2027-01-02.mp4`. È reso in Blender con una sagoma che segue il percorso: non è una prova in gioco.
+- **Allargata il 2/1/2027 (D-147):** mappa, viste e primo video sono di prima e mostrano strade più strette; valgono ancora per le zone e il loro ordine. Le misure nuove sono in [Larghezze](#larghezze).
 - Volumi e misure: `python3 tools/blender/narrows_porto/zone/cittadina.py`. I nomi sono provvisori.
 
 ## Che cosa manca rispetto alle tavole
@@ -81,28 +82,66 @@ Regola del progetto: il fantasy viene da una natura grandiosa e dall'ingegno deg
 
 | Voce | Valore |
 | --- | --- |
-| Ingombro della cittadina | circa 70 x 90 m |
-| Superficie aperta fra le case | circa 4.900 m²: molo 1.070, mercato 1.450, mezzo 1.200, alta 1.210. **Quanto tutto il porto di oggi** (circa 5.000) |
+| Ingombro della cittadina | circa 70 x 105 m: il molo esce 10 m più al largo, il resto non si sposta |
+| Superficie aperta fra le case | circa 5.600 m²: molo 1.230, mercato 1.900 (era 1.450), mezzo 1.250, alta 1.220. **Poco più di tutto il porto di oggi** (circa 5.000) |
 | Edifici | 17, più il mercato coperto |
 | Livelli | molo +3,5; mercato +6; mezzo +13; alta +21; cresta +34 |
-| Dalle saline alla piazza | 64 m, 11 s di corsa |
-| Dalla piazza alla porta alta | 177 m, 29 s |
-| Dalla porta alta alla brughiera | 57 m, 10 s |
-| Via dei carri, molo - mezzo | pendenza 10-12 gradi: la fa un carro |
+| Dalle saline alla piazza | 76 m, 13 s di corsa |
+| Dalla piazza alla porta alta | 194 m, 32 s |
+| Dalla porta alta al mulino | 68 m, 11 s |
+| Via dei carri, molo - mezzo | pendenza 12 gradi: la fa un carro |
 | Scala dei giganti | 51 pietre; il passo più alto è 1,29 m, quindi un solo appiglio o poco più (Wren scavalca fino a 1,2 m e si appende fino a 2,2 m) |
 
-Controllati con lo script: gli otto percorsi non hanno vuoti né urti; fra le case restano almeno 1,2 m. Il controllo è fatto sul disegno dritto, prima di curvare strade e muri. **Wren non li ha ancora percorsi.**
+Controllati con lo script: i dieci percorsi non hanno vuoti né urti. **Nel gioco Wren ne percorre nove, andata e ritorno,** senza fermarsi e con la telecamera sempre oltre 1,2 m da lei (`test_narrows_town_walk.gd`); la fogna è del passo 3 e aspetta la scala a pioli.
+
+### Larghezze
+
+**Regola per tutti i passi (D-147).** Larghezza libera, fra muri, banchi e parapetti. Conti: un corpo occupa 0,6 m, chi si ferma a un banco 0,8 m, un carretto 1,8 m con le ruote; la capriola di Wren copre 4 m e la spada a giro 2,1 m.
+
+| Posto | Almeno | Perché |
+| --- | --- | --- |
+| Piazza, molo davanti alle botteghe | 12 m | Un duello al centro con 4 m di capriola per parte, la telecamera dietro e gente attorno |
+| Via, ponte, strada fra le case | 5,5 m | Due carretti che si incrociano, oppure un carretto e due persone per parte |
+| Corsia fra i banchi | 5 m | Clienti fermi da tutte e due le parti e due file che passano in mezzo |
+| Scala fra i livelli | 4,5 m | Tre persone affiancate e spazio per la telecamera |
+| Porta | 4 m | Un carretto e una persona |
+| Vicolo | 2 m | Pochi e voluti: due persone che si sfiorano. Oggi sono due, più la scala del guado |
+
+**Misure vere.**
+
+- Strade delle città nuove medievali francesi: 6-10 m; vicoli 5-6 m, a volte 2-2,5 m; piazze del mercato di solito 50-55 m per lato ([Bastide](https://en.wikipedia.org/wiki/Bastide)).
+- Via regia nelle *Leges Henrici Primi* (1114-1118): tanto larga che due carri si incrocino, circa 20 piedi, 6 m ([Designing Buildings](https://www.designingbuildings.co.uk/wiki/The_history_of_the_dimensions_and_design_of_roads%2C_streets_and_carriageways)).
+- Ponte medievale di Twyford, citato nel 1325: circa 4 m fra i parapetti ([Kent County Council](https://heritage.kent.gov.uk/Monument/MKE1079)). Il nostro ne ha 6: è più largo del vero, per lasciare posto alla telecamera e a chi si incrocia.
+- Per la porta non ho trovato una misura medievale sicura: i 4 m vengono solo dal conto del carretto.
+
+**Prima e dopo** ([viste dalla stessa telecamera](../../../production/qa/evidence/narrows-porto/cittadina-larghezze-prima-dopo-2027-01-02.jpg)).
+
+| Posto | Prima | Dopo |
+| --- | --- | --- |
+| Piazza del mercato, fra costole e banchi | 4,8 m | 12,8 m, lunga 38 |
+| Corsia sotto le costole | 3,2 m | 6,3 m |
+| Via dei carri | 4,3 m | 6,3 m, con 4 m in piano per voltare in piazza |
+| Ponte | 4 m | 6 m |
+| Gradini della piazza | 6 m | 8 m |
+| Scala lunga e scala alta | 3,5 e 3,4 m | 5 m |
+| Molo davanti alle botteghe | 11,1 m | 13,4 m |
+| Molo davanti alla dogana | 6,4 m | 9,6 m |
+| Strada di mezzo | 6,5 m | 7,7 m |
+| Scala del guado | 2,4 m | 3 m |
+| Rampe e varco della porta alta | 2,3 e 2,2 m | 4,3 e 4,2 m |
+
+Le regole sono in `LARGHEZZE` e i 21 posti misurati in `MISURE`, in `cittadina.py`: lo script si ferma se un posto è più stretto, e lo stesso controllo gira nel gioco. Le misure sono prese dopo la curva del disegno, che in alto stringe di un quinto: lo ha trovato la prova nel gioco. Chi aggiunge una strada aggiunge la sua misura.
 
 ### Marea
 
 Quote da `maree.md`, **scelte da Valerio (D-141, marea media)**; durata del giorno e scorrere delle ore sono ancora aperti: alta media +0,42, viva +0,67; bassa media -1,22. Con quelle:
 
-- Il molo a +3,5 resta sempre asciutto.
+- Il molo a +3,5 resta sempre asciutto. Allargandolo di 10 m al largo, guado, foce e sentiero a mare non si sono spostati; dal molo vecchio restano più di 80 m, anche con lo spostamento di D-146.
 - Il guado ha il fondo a -1,1. Oltre 1,2 m d'acqua Wren viene riportata indietro: nei giorni medi si passa per circa il 70% del tempo e si corre per circa il 45%.
 - La fogna ha il fondo a -1,3: si passa per circa il 60% del tempo.
-- **Da sistemare con le saline:** il sentiero a mare parte a +0,1 dalla spiaggia e con l'alta va sotto di 30-60 cm. È l'unica via bassa per la cittadina: va alzato, oppure si passa dalla scala della pineta.
+- **Sentiero a mare, alzato:** sale da +0,1 sulla spiaggia a +0,92 in cinque metri e poi resta 25 cm sopra l'alta viva. Si bagna solo l'attacco sulla spiaggia.
 
-Se l'ampiezza cambia, si cambia una riga nello script.
+Le quote stanno solo in `src/levels/narrows_porto/data/harbour_tide.json`: le leggono il gioco (`HarbourTide`) e lo script della cittadina, che ne ricava guado e sentiero. Se cambiano, si cambia quel file e si rilancia lo script. Nella scena il tasto U passa da una marea all'altra; Y accende la marea di ogni luce, come nel porto ([maree](maree.md)).
 
 ## Peso e fps
 
@@ -110,12 +149,26 @@ Se l'ampiezza cambia, si cambia una riga nello script.
 
 | Da | Case in vista |
 | --- | --- |
-| I 27 luoghi del porto di oggi | 0 |
+| Strade, case e cava del porto di oggi | 0 |
+| Spiaggia, piede e galleria della torre, zattera, ponte del relitto | la sagoma: molo, cortile della dogana, tetti |
+| Testa e strada della cava, pineta | 1 o 2 tetti e la cresta |
 | Molo vecchio | da 5 a 11 |
 | Saline e loro scala | da 0 a 12 |
 | Ciglio e mulino | 1 dal mulino, 0 dagli altri |
 
-Dal porto quindi si può non caricare nulla; dal molo e dalle saline basta una versione leggera. È un calcolo sui volumi: gli fps si sanno solo misurando.
+Corretto il 2/1/2027 dalla prova nel gioco: il primo conto diceva zero da tutti i luoghi, perché guardava solo la cima delle case.
+
+**Come si carica** (`levante_town.gd`, tutto in sottofondo; [scheda](../../../docs/tecniche/fluidita.md#cittadina-che-si-carica-da-vicino)):
+
+| Dove è Wren | Che cosa c'è | Triangoli |
+| --- | --- | --- |
+| Ovunque | la riga delle rupi all'orizzonte | 856 |
+| Dove il mare è aperto, saline, strada della cava, pineta | anche la sagoma, senza niente su cui camminare | 7.477 in più |
+| Dal ponte in là, e dal ciglio | tutta, con i volumi da calpestare, al posto della sagoma | 17.005 |
+
+**Muri che nascondono: il posto è finito.** Il porto usa già 39.994 dei 40.000 triangoli concessi agli schermi di `harbour_occluders.gd`, e 337 forme restano fuori. La cittadina non ne usa nessuno. Perché le sue case si nascondano a vicenda serve un conto separato, che valga solo quando si è lì: se entrassero in quello del porto, ne toglierebbero i muri in silenzio.
+
+**Per i modelli che verranno.** I muri delle case sono blocchi chiusi, quindi buoni come schermi; i lati vanno a passi di mezzo metro e le altezze di 20 cm, così gli stessi pezzi si ripetono. Pochi materiali in comune fra le case farebbero risparmiare memoria (stima fino a 200 MB su 350, `tecniche-nuove-giro-3`): è una **proposta**, la sceglie Valerio.
 
 **Tetto proposto**, non misura. Il conto del porto è 2.756 MB, meno i 281 della PR 1103, più i 190 delle tre zone: circa 2.665 MB su 3.300.
 
@@ -140,12 +193,31 @@ Totale 350 MB, circa 3.015 con il porto. Restano fuori le persone, che non sono 
 3. Tavole a colori: prima soggetti, numero, modello e costo, poi il suo sì.
 4. Modelli, un passo alla volta, con una misura sul PC fra l'uno e l'altro. Prima vengono molo, saline e ciglio, perché la strada passa di lì.
 
-### Come riprendere il passo 1
+### Passo 1 in grigio: che cosa c'è e che cosa manca
 
-- **Che cosa fare:** portare nel gioco i volumi di ponte, guado, molo dei pescatori e mercato. `python3 tools/blender/narrows_porto/zone/cittadina.py scrivi` li esporta in `cittadina_grigio.json`. Saline e sentiero servono solo in grigio, per arrivarci.
-- **Prima di cominciare:** le quote della marea sono quelle qui sopra (D-141); alzare il sentiero a mare fra spiaggia e saline.
-- **Da provare:** Wren percorre ponte, guado, molo e piazza senza bloccarsi; capriola e scavalco; misura degli fps dalla piazza e dalla porta alta, che in grigio serve anche se è del passo 4.
-- **Finito quando:** c'è un video girato nel gioco con Wren, le misure sono scritte qui e Valerio l'ha visto.
+- **Da provare a mano:** `godot --path . res://src/levels/narrows_porto/zone/narrows_town.tscn`. Si parte dal ponte; N cambia luogo, U la marea.
+- **Video girato nel gioco:** `/mnt/project-files/porto-narrows/cittadina/passo-1-nel-gioco-2027-01-02.mp4`, con Wren comandata dal suo controller vero ([fotogrammi](../../../production/qa/evidence/narrows-porto/cittadina-passo-1-2027-01-02.jpg)). Volumi in grigio, girato nel cloud: non dice niente sugli fps. **Video dopo D-147**, con sagome di gente e un carretto solo per la scala (`town_tour.tscn`, `folk=1`): `/mnt/project-files/porto-narrows/cittadina/passo-1-allargato-2027-01-02.mp4`.
+- **Marea e guado:** con la bassa media e con il mare di oggi si passa; con l'alta media il guado è chiuso e Wren torna a riva.
+- **Banco e piazza:** scavalca il banco di pietra del mercato e fa la capriola in piazza.
+- **Cambiato provando:** piedi della scala del guado e della porta alta più larghi, via dei carri in piano due metri e mezzo prima, perché lì la telecamera le finiva addosso.
+- **Mare a levante:** la mappa delle onde finisce a x = 106. Più in là il mare usa i valori del bordo: onde e guado in quella zona sono approssimati.
+- **Fps sul PC, misurati il 2/1/2027** (commit 3817ace72, GTX 1660 Super, QHD a risoluzione piena, **senza FSR 2**: non si confrontano col quadro al 67%; un avvio per scena, 4 misure per vista). Strumento: `tools/godot/town_cost.tscn`, con e senza `prima`.
+
+| Posto | Giorno, senza → con | Tramonto, senza → con |
+| --- | --- | --- |
+| Banchina | 58,9 → 59,6 | 48,6 → 48,9 |
+| Ponte della locanda | 46,4 → 46,9 | 38,7 → 39,0 |
+| Testa del molo vecchio | 88,4 → 88,4 | 72,2 → 71,8 |
+| Saline | 102,4 → 109,7 | 88,9 → 92,8 |
+| Mulino | 116,9 → 117,5 | 103,3 → 102,3 |
+| Ponte del torrente | 121,7 | 103,0 |
+| Molo dei pescatori | 110,3 | 93,1 |
+| Piazza del mercato | 114,4 | 95,9 |
+| Costole | 116,1 | 97,7 |
+| Porta alta | 110,4 | 94,2 |
+
+  Dal porto di oggi la cittadina non toglie fps. Il guadagno alle saline non ha una causa trovata: con un solo avvio per scena può essere variazione fra un avvio e l'altro. **Limite:** sono volumi in grigio; materiali, case vere e luci costeranno di più. Manca la prova degli scatti di corsa dalle saline al ponte.
+- **Giudizio di Valerio:** sì, 2/1/2027 (D-147). Il passo 2 è cominciato su un ramo a parte.
 
 ## Che cosa va deciso prima di riempirla
 

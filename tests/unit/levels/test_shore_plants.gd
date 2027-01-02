@@ -65,7 +65,9 @@ func test_the_five_flowers_share_the_leaves_of_the_others() -> void:
 		for shape: String in ["a", "b"]:
 			assert_array(names).contains(["%s_%s_l0" % [plant, shape]])
 	var path := "res://assets/art/environments/narrows_riva/fiori_porto.glb"
-	var built: Node = auto_free((load(path) as PackedScene).instantiate())
+	# Read anew: the harbour, if a test before this one has opened it, dresses the meshes it shares.
+	var fresh := ResourceLoader.load(path, "PackedScene", ResourceLoader.CACHE_MODE_IGNORE)
+	var built: Node = auto_free((fresh as PackedScene).instantiate())
 	for found: MeshInstance3D in built.find_children("*", "MeshInstance3D", true, false):
 		assert_int(found.mesh.get_surface_count()).is_equal(1)
 		assert_str(found.mesh.surface_get_material(0).resource_name).is_equal("foglie_rupe")
@@ -73,12 +75,15 @@ func test_the_five_flowers_share_the_leaves_of_the_others() -> void:
 
 func test_the_harbour_has_more_than_grass_heather_and_gorse() -> void:
 	var grown := {}
-	for list: String in ["scogliera_terra", "scogliera_fughe"]:
+	var lists: Array[String] = ["scogliera_terra", "scogliera_fughe", "fiori_terra", "fiori_fughe"]
+	for list in lists:
 		var path := "res://src/levels/narrows_porto/riva/%s.tres" % list
 		for kind in (load(path) as ShorePlanting).kinds:
 			var plant := kind.get_slice("_", 0)
 			grown[plant] = grown.get(plant, 0) + 1
-	for plant: String in ["armeria", "finocchio", "felce", "muschio"]:
+	var plants := ["armeria", "finocchio", "felce", "muschio"]
+	plants.append_array(["silene", "vulneraria", "camomilla", "jasione", "ombelico"])
+	for plant: String in plants:
 		assert_int(grown.get(plant, 0)).override_failure_message(plant).is_greater(50)
 
 
@@ -134,3 +139,42 @@ func test_height_of_a_foot_is_read_between_the_points() -> void:
 	var slope := PackedFloat32Array([0.0, 1.0, 0.0, 1.0])
 	assert_float(feet.height(slope, Vector2.ZERO)).is_equal_approx(0.5, 0.001)
 	assert_float(feet.height(slope, Vector2(5.0, 0.0))).is_equal_approx(1.0, 0.001)
+
+
+## The relief of a leaf is smaller than a dot of the screen from the second level on.
+func test_leaves_lose_their_relief_from_the_second_level_and_the_wind_at_the_last() -> void:
+	var near := load(TideCorner.MATERIALS % "foglie_rupe") as ShaderMaterial
+	var flat := ShorePlants.flat_of(near) as ShaderMaterial
+	var far := ShorePlants.still_of(flat) as ShaderMaterial
+	assert_object(near.shader).is_same(ShorePlants.LEAVES)
+	assert_object(flat.shader).is_same(ShorePlants.FLAT_LEAVES)
+	assert_object(far.shader).is_same(ShorePlants.STILL_FLAT_LEAVES)
+	assert_object(far.get_shader_parameter(&"colore")).is_same(near.get_shader_parameter(&"colore"))
+	assert_object(ShorePlants.flat_of(near)).is_same(flat)
+	assert_array(ShorePlants.still_leaves()).contains([far])
+
+
+func test_needles_and_stone_keep_their_relief() -> void:
+	for worn: String in ["foglie_alte", "corteccia"]:
+		var material := load(TideCorner.MATERIALS % worn) as Material
+		assert_object(ShorePlants.flat_of(material)).is_same(material)
+
+
+## The leaves put the push of the wind on corners that are in the world already.
+func test_every_shader_of_leaves_works_in_the_world() -> void:
+	var folder := "res://assets/art/environments/narrows_riva/"
+	var found := 0
+	for file in DirAccess.get_files_at(folder):
+		if file.get_extension() != "gdshader":
+			continue
+		var code := (load(folder + file) as Shader).code
+		if code.contains("foglie_porto.gdshaderinc") or code.contains("chiome_alberi.gdshaderinc"):
+			found += 1
+			assert_str(code).override_failure_message(file).contains("world_vertex_coords")
+	assert_int(found).is_equal(11)
+
+
+## FSR 2 has the engine read every picture finer already; without it the leaves ask for it.
+func test_leaves_are_read_less_finely_only_under_fsr2() -> void:
+	assert_float(ShorePlants.sharpness_for(Viewport.SCALING_3D_MODE_FSR2)).is_equal(0.0)
+	assert_float(ShorePlants.sharpness_for(Viewport.SCALING_3D_MODE_BILINEAR)).is_equal(1.0)

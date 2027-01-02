@@ -70,6 +70,8 @@ I guadagni non si sommano: 1 e 3 toccano la stessa voce.
 - **Trappola:** se il canale del metallo fosse zero ovunque, Godot sceglierebbe un altro formato, grande quanto BC7. Nelle immagini caricate non succede.
 - **Prova:** conto della memoria prima e dopo, e riflessi radenti a 0,5 m su pietra bagnata, legno e quercia. Da fare insieme alla riduzione delle immagini, che tocca gli stessi file.
 
+- **Esito (2/1/2027, pomeriggio):** provata con il compressore di Godot. Sedici immagini su 29 restano uguali a occhio: 72,7 MB in meno invece di 85 nel punto peggiore, 17,3 lontano dalle stanze. Le altre restano in BC7 ([scheda](../../tecniche/fluidita.md#ruvidità-e-occlusione-in-formato-leggero)).
+
 ### 5. Foglie lette troppo fini
 
 - **Letto nel codice.** Con FSR 2 al 67% Godot legge già tutte le texture più fini di 0,58 livelli (`renderer_viewport.cpp`). Le foglie chiedono di loro altri 0,7 livelli: in tutto circa 1,3, più del dettaglio che lo schermo può mostrare. In più, la correzione che tiene piene le chiome lontane conta solo lo 0,7.

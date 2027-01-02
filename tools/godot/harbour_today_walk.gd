@@ -9,6 +9,7 @@ const ZONE := "res://src/levels/narrows_porto/zone/narrows_zone.tscn"
 
 func _open_level() -> void:
 	_scene = ZONE
+	_upscaler = GraphicsSettings.Upscaler.TEMPORAL
 	_passes.append("terzo")
 	await super()
 	_rebuild(true)
