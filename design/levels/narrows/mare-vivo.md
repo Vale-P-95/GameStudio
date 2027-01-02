@@ -52,7 +52,13 @@ Oggi nessuno la tira: parte da sola e fa 11,45 m a 2 m/s. Con circa 0,8 m² di b
 | Nel gioco | Tieni il comando e tiri: senti il peso, l'onda ti frena o ti aiuta, puoi fermarti a metà | Lento, sempre uguale | Solo aspettare |
 | Che cosa serve | Movimento delle braccia di Wren (video: costo e sì a parte); cima di richiamo | Modello nuovo, movimento della manovella | Corrente vera |
 
-**Consiglio: A.** C resta una buona idea per un traghetto più grande nel canale aperto dei Narrows, se un giorno la corrente ci sarà.
+**Scelta di Valerio: A, ma più veloce (D-152):** 15-20 secondi sarebbero noiosi. Obiettivo 8-10 secondi, da provare.
+
+- **Che cosa costa al realismo:** 11,45 m in 9 secondi sono 1,27 m/s. Con le botti di traverso servono circa 660 N (67 kg), troppo per una persona; messe per il lungo, con coefficiente 0,5, circa 330 N (34 kg): uno sforzo forte ma credibile per pochi secondi. Il resto lo danno le onde a favore. Coefficienti stimati.
+- **Che cosa fa chi gioca (proposta):** tiene premuto per tirare; un colpo a tempo con l'onda che spinge dà più velocità, l'onda contraria frena; se molla, la zattera scivola e rallenta. Chi non va a tempo arriva lo stesso.
+- **Richiamo:** dall'altra riva Wren tira la stessa fune e la zattera le viene incontro, con gli stessi tempi.
+
+C resta una buona idea per un traghetto più grande nel canale aperto dei Narrows, se un giorno la corrente ci sarà.
 
 ## Piano a passi
 
@@ -61,7 +67,7 @@ Costi **stimati** in millisecondi di processore sul PC, salvo dove scritto; la s
 | Passo | Che cosa | Costo |
 | --- | --- | --- |
 | 1. **Scritto, spento** | Barca sotto la gru: galleggiamento, cime, fondo, peso di Wren | vedi sotto |
-| 2 | Zattera con il meccanismo scelto, che beccheggia e rallenta | 0,05 |
+| 2. **Prossimo** | Zattera tirata a mano in 8-10 secondi, che beccheggia e sente le onde | 0,05 |
 | 3 | Wren in acqua: le onde la spingono e la trattengono | 0,02 |
 | 4 | Oggetti che galleggiano o affondano (botti, casse, remi): al massimo 8 svegli insieme | 0,2 |
 | 5 | L'acqua risponde: scia e onde di barche e oggetti su una griglia vicino a Wren | 0,3-0,5 di scheda video: il più caro, prima una prova |
