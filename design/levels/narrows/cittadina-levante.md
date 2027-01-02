@@ -1,6 +1,6 @@
 # Cittadina di levante: piano di ampliamento
 
-2/1/2027. Chiesta da Valerio (chat del progetto, 11:56 UTC): che cosa manca rispetto alle vecchie tavole, quali zone aggiungere e perché, una piccola cittadina con il mercato, qualche elemento fantasy, mappa dall'alto. **Stato: piano approvato, un passo alla volta (D-141, 2/1/2027). Nel gioco non è ancora cambiato niente:** il prossimo lavoro è il passo 1 in grigio.
+2/1/2027. Chiesta da Valerio (chat del progetto, 11:56 UTC): che cosa manca rispetto alle vecchie tavole, quali zone aggiungere e perché, una piccola cittadina con il mercato, qualche elemento fantasy, mappa dall'alto. **Stato: piano approvato, un passo alla volta (D-142, 2/1/2027). Nel gioco non è ancora cambiato niente:** il prossimo lavoro è il passo 1 in grigio.
 
 **In breve:** una cittadina di 17 edifici a levante delle saline, su quattro livelli, costruita in quattro passi. Chiude il giro fra saline e mulino. Dai 27 luoghi del porto di oggi non si vede, quindi lì non dovrebbe costare fps.
 
@@ -75,7 +75,7 @@ Regola del progetto: il fantasy viene da una natura grandiosa e dall'ingegno deg
 | C | **Canne della marea** | Il mare che sale spinge l'aria da una grotta nelle canne | Si sente da lontano che il guado sta per chiudersi, senza scritte | È il principio dell'organo di Blackpool, che suona nelle ore intorno all'alta marea ([fonte](https://en.wikipedia.org/wiki/Blackpool_High_Tide_Organ)) |
 | D | **Scala dei giganti** | La gente dice che l'hanno fatta i giganti | La salita lunga | È geologia vera: al Giant's Causeway le colonne arrivano a circa 12 m ([fonte](https://www.wikiwand.com/en/articles/Giants_Causeway)). La nostra è più alta: qui sta l'invenzione |
 
-**Approvati tutti e quattro (D-141):** ognuno ha un compito e A, C e D si vedono o si sentono anche da fuori. Se sono troppi, il primo da togliere è D, che si può fare come rupe normale con appigli.
+**Approvati tutti e quattro (D-142):** ognuno ha un compito e A, C e D si vedono o si sentono anche da fuori. Se sono troppi, il primo da togliere è D, che si può fare come rupe normale con appigli.
 
 ## Misure
 
@@ -135,7 +135,7 @@ Totale 350 MB, circa 3.015 con il porto. Restano fuori le persone, che non sono 
 
 ## Ordine dei lavori
 
-1. Scelta di Valerio su zone ed elementi: **fatta**, D-141.
+1. Scelta di Valerio su zone ed elementi: **fatta**, D-142.
 2. Grigio in Godot del passo 1, con Wren che cammina davvero e la misura dalla porta alta.
 3. Tavole a colori: prima soggetti, numero, modello e costo, poi il suo sì.
 4. Modelli, un passo alla volta, con una misura sul PC fra l'uno e l'altro. Prima vengono molo, saline e ciglio, perché la strada passa di lì.

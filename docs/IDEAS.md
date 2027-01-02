@@ -349,9 +349,9 @@ Richiesta di Valerio. Dettagli, fonti e prove piccole in [altre tecniche degli s
 | I-171 | Vento delle foglie calcolato nel mondo | Lettura del codice di Godot | Toglie a ogni vertice un conto che si annulla. [Secondo giro](ricerche/alleggerimento/tecniche-nuove-giro-2-2027-01-02.md) | Prestazioni | Alta | proposta |
 | I-172 | Ombra del cielo aperto tenuta ferma | Unity HDRP, ombre in memoria | Un faretto lontano al posto della seconda luce direzionale; prima si misura quanto vale. [Secondo giro](ricerche/alleggerimento/tecniche-nuove-giro-2-2027-01-02.md) | Prestazioni | Media | proposta |
 | I-173 | Immagini di servizio dei materiali in DXT1 | Unreal, impostazione "Masks" | Metà memoria a pari risoluzione, ferro e vernice esclusi. [Secondo giro](ricerche/alleggerimento/tecniche-nuove-giro-2-2027-01-02.md) | Prestazioni | Media | proposta |
-| I-175 | Costole di una bestia di mare come travi del mercato | Case artiche con ossa di balena | Punto di riferimento della piazza. [Cittadina](../design/levels/narrows/cittadina-levante.md) | Level design, Arte | Media | accettata (D-141) |
-| I-176 | Lume d'alga che fa luce solo se lo si muove | *Swell wrack* del molo | Chi corre si vede, chi striscia resta al buio. [Cittadina](../design/levels/narrows/cittadina-levante.md) | Meccaniche, Arte | Media | accettata (D-141) |
-| I-177 | Canne che suonano quando sale la marea | Organo di mare di Blackpool | Avvisa che il guado si chiude, senza scritte. [Cittadina](../design/levels/narrows/cittadina-levante.md) | Level design, Audio | Media | accettata (D-141) |
+| I-175 | Costole di una bestia di mare come travi del mercato | Case artiche con ossa di balena | Punto di riferimento della piazza. [Cittadina](../design/levels/narrows/cittadina-levante.md) | Level design, Arte | Media | accettata (D-142) |
+| I-176 | Lume d'alga che fa luce solo se lo si muove | *Swell wrack* del molo | Chi corre si vede, chi striscia resta al buio. [Cittadina](../design/levels/narrows/cittadina-levante.md) | Meccaniche, Arte | Media | accettata (D-142) |
+| I-177 | Canne che suonano quando sale la marea | Organo di mare di Blackpool | Avvisa che il guado si chiude, senza scritte. [Cittadina](../design/levels/narrows/cittadina-levante.md) | Level design, Audio | Media | accettata (D-142) |
 
 ## Schede per gioco di riferimento
 
