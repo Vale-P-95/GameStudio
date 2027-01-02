@@ -50,6 +50,7 @@ func _build() -> void:
 		data[kind].append_array(wider[kind])
 	for kind in TABLES:
 		data[kind].merge(wider[kind])
+	data["rotta"] = wider["rotta"]
 	tints.merge(new_tints)
 	for path in hides:
 		var hidden := get_node_or_null(path) as Node3D

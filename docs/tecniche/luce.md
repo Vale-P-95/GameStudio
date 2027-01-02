@@ -321,6 +321,38 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Misurato:** cloud: camminando nel prato non sfarfalla più di oggi (6,8 su 255 con e senza; borgo non misurato), prato più scuro del 4% (rosso da 165 a 156 su 255 dopo la regolazione, prima 149). Di notte le ombre si approfondiscono senza perdere le finestre. Versione leggera, `SkyShade.new(1)`: a occhio uguale. Millisecondi **non misurati**, stima 1,4 ms in QHD; la mappa dei costi ha le righe "con luce del cielo coperta, giri 2" (piena) e "giri 1" (leggera).
 - **Limiti:** vede solo ciò che è sullo schermo; il prato perde un poco d'oro; negli interni si fa da parte, perché le stanze hanno già la loro luce e la loro occlusione; provata in Hollow Plains, e in Cedar Deep senza le texture del suolo; non provata con il disegno su filo separato.
 
+### Occlusione letta dalla profondità
+- **Che cosa fa:** Tiene il buio sotto gronde, ai piedi dei muri e fra le piante, senza far disegnare due volte i materiali.
+- **Stato:** nel porto di prova. Approvata da Valerio il 2/1/2027 (D-134).
+- **Dove sta:** `src/rendering/near_shade.gd` e `.glsl`; banco `tools/godot/harbour_shade.tscn`, elenco `tools/misure/misure_occlusione.json`.
+- **Costo:** PC, QHD, FSR 2 al 67%, c10c59c44 (con la PR 1069): da 4,9 a 8,1 fps medi in più dell'occlusione del motore; costa da 0,8 a 1,5 fps rispetto a non averne nessuna. Senza la PR 1069 (480ea75bc) il guadagno era da 4,1 a 5,6 fps, a memoria invariata.
+- **Fonte:** adattata.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/occlusione-leggera-2027-01-02.jpg)
+- **Esito in breve:** 4,9-8,1 fps in più sul PC, immagine quasi uguale; approvata
+- **Problema:** con l'occlusione del motore accesa il primo passaggio scrive anche le normali: ogni foglia e roccia esegue due volte il suo materiale intero. L'effetto in sé, a qualità media, legge solo 10 punti a metà risoluzione.
+- **Come funziona:** lo stesso calcolo del motore (ASSAO, qualità media, metà risoluzione, due sfocature), ma la pendenza di ogni punto si ricava dalla profondità. Il risultato va al motore al posto del suo, come fa [SkyShade](#luce-del-cielo-che-sa-che-cosa-la-copre).
+- **Come si usa:** `NearShade.take_over(world_environment)` prende raggio, forza e sfumature dall'ambiente e spegne quella del motore; `give_back` rimette tutto com'era. Non insieme a SkyShade.
+- **Misurato:** PC con la PR 1069 (c10c59c44):
+
+  | Vista, fps medi (1% peggiore) | Motore | Leggera |
+  | --- | --- | --- |
+  | Promontorio, mezzogiorno | 45,9 (43) | 52,1 (48) |
+  | Promontorio, tramonto | 41,8 (39) | 46,7 (43) |
+  | Pineta, mezzogiorno | 47,6 (44) | 55,7 (51) |
+  | Pineta, tramonto | 44,5 (42) | 51,1 (48) |
+
+  Prima, senza la PR 1069 (480ea75bc), fps medi (1% peggiore):
+
+  | Vista | Motore | Leggera | Spenta, con le normali | Spenta |
+  | --- | --- | --- | --- | --- |
+  | Promontorio, mezzogiorno | 41,3 (38) | 46,3 (43) | 41,7 | 47,2 |
+  | Promontorio, tramonto | 38,0 (35) | 42,1 (39) | 38,4 | 42,9 |
+  | Pineta, mezzogiorno | 41,3 (39) | 46,9 (44) | 41,6 | 47,7 |
+  | Pineta, tramonto | 38,1 (36) | 42,6 (40) | 38,5 | 43,6 |
+
+  Le normali scritte dal motore erano quasi tutto il costo. Nelle 16 foto QHD del PC la luminosità media cambia di 0,04-0,45 su 255; stivali, erba, sassi e piedi dei muri a occhio sono uguali. Cambia di più un gruppo di foglie dietro il tronco della gomena, al promontorio: fino a 26-35 su 255 più chiaro in un riquadro di 40 pixel, perché questa non legge le normali piegate delle chiome. Cloud, scena di prova con FSR 2: differenza media 0,6 su 255 dall'occlusione del motore. Toglie la riga scura che quella del motore lascia sul bordo basso dell'immagine.
+- **Limiti:** non vede il rilievo finto delle texture né le normali piegate delle chiome. A risoluzione piena con MSAA nel cloud non si vede nessuna delle due; sul PC anche lì le due immagini sono quasi uguali. Nelle stanze con un ambiente proprio si fa da parte.
+
 ### Ombre d'orizzonte
 - **Che cosa fa:** Dà alle cose lontane l'ombra di colline e case senza ridisegnarle tutte.
 - **Stato:** spenta. Solo Hollow Plains. Si accende se la misura sul PC la conferma.

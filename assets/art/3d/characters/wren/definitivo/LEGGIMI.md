@@ -1,5 +1,7 @@
 # Wren definitivo per Godot (28/12/2026)
 
+> **Dal 2/1/2027** `wren_intero.glb` è il corpo nuovo vestito (`tools/blender/wren/gioco/`): 90 ossa, forme correttive `cor_*` guidate da `wren_correttive.json`, triangoli 276 mila da vicino e 30 mila da lontano, ombra 30 mila. Capi, corpo e mani non hanno la versione `_l1`. I fogli `W_*`, `A_*`, `mano_sx_*`, `luce_wren_*` non servono più. Dove il testo sotto dice altro, vale questa nota.
+
 Volto e corpo approvati da Valerio il 28/12/2026, con le tre correzioni chieste (polsini, bordo del colletto, ciocche dietro l'orecchio).
 
 - `wren_intero.glb`: corpo intero, 102 ossa con nomi e posa di riposo identici a `corpo/definitivo/wren_intero.glb`; 52 espressioni; ogni pezzo in tre versioni (`nome`, `nome_l1`, `nome_l2`). Triangoli 302 mila, 133 mila, 28 mila.
