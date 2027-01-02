@@ -2,14 +2,16 @@
 ## goes from one height to another, or Wren walking and riding the raft.
 ##
 ##   godot --path . --fixed-fps 12 --resolution 960x540 \
-##     res://tools/godot/harbour_tide_film.tscn -- <shots.json> <shot,shot|all> <folder> [still]
+##     res://tools/godot/harbour_tide_film.tscn -- \
+##     <shots.json> <shot,shot|all> <folder> [still] [before]
 ##
 ## A shot: {"light": "narrows_dusk", "eye": [x,y,z], "at": [x,y,z], "fov": 50, "seconds": 8,
 ## "sea": [from, to], "wren": [[x,z],...], "ride": 2, "far": true, "from": 3}. "ride": after that
 ## corner of hers she waits for the raft to take her over; "far": the raft begins at the beach;
 ## "from" begins that many seconds in. Frames land in <folder>/<shot>/0000.jpg, FPS a second;
 ## with "still" only the first and the last. Frames already there are kept: after a stop for lack of
-## memory, the same command goes on from where it was.
+## memory, the same command goes on from where it was. "before": boat, raft and landings do not
+## follow the sea.
 extends Node3D
 
 const LEVEL := preload("res://src/levels/narrows_porto/zone/narrows_zone.tscn")
@@ -48,6 +50,8 @@ func _ready() -> void:
 	_level = LEVEL.instantiate()
 	_level.with_tide = true
 	_lighten()
+	if args.has("before"):
+		_level.get_node("Marea").free()
 	add_child(_level)
 	for frame in 3:
 		await get_tree().process_frame
@@ -56,6 +60,7 @@ func _ready() -> void:
 		screen.queue_free()
 	for layer: CanvasLayer in get_tree().root.find_children("*", "CanvasLayer", true, false):
 		layer.visible = false
+	get_tree().paused = false
 	# Frames are far apart in time: what blends one with the next would leave trails.
 	get_viewport().msaa_3d = Viewport.MSAA_DISABLED
 	get_viewport().scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
@@ -65,7 +70,7 @@ func _ready() -> void:
 	_level.player.read_device_input = false
 	for title in names:
 		_shot = shots[title]
-		await _film(args[2].path_join(title), args.size() > 3)
+		await _film(args[2].path_join(title), args.has("still"))
 	get_tree().quit()
 
 
@@ -80,8 +85,6 @@ func _film(folder: String, still: bool) -> void:
 	_level.carriers[1]._along = 1.0 if _shot.get("far", false) else 0.0
 	_next = 1
 	_nearest = INF
-	# Where nothing moves the harbour may sleep: awake it takes 4 GB more here.
-	get_tree().paused = not _shot.has("wren") and _shot["sea"][0] == _shot["sea"][1]
 	if _shot.has("wren"):
 		_level._put(_corner(0), MovementMath.yaw_of(_corner(1) - _corner(0)))
 	else:

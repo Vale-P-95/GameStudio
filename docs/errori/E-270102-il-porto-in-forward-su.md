@@ -10,7 +10,7 @@
 
 **Impatto:** circa 40 minuti persi; nessun file perso.
 
-**Soluzione:** `tools/godot/narrows_wider_shots.tscn` con `leggero` (stanze, relitto e piante basse fuori, niente `PipelineWarmup`), `MALLOC_ARENA_MAX=2`, e uno script che chiude Godot a 13,3 GB. Circa due minuti di avvio, poi uno per immagine. Con OpenGL la memoria basta ma l'acqua esce sbagliata. `LP_NATIVE_VECTOR_WIDTH=128` fa cadere il driver.
+**Soluzione:** `tools/godot/narrows_wider_shots.tscn` con `leggero` (stanze, relitto e piante basse fuori, niente `PipelineWarmup`), `MALLOC_ARENA_MAX=2`, e uno script che chiude Godot a 13,3 GB. Circa due minuti di avvio, poi uno per immagine. Con OpenGL la memoria basta ma l'acqua esce sbagliata. `LP_NATIVE_VECTOR_WIDTH=128` fa cadere il driver. Se non basta, memoria di riserva su disco (`fallocate`, `mkswap`, `swapon`, 10 GB in `/tmp`): la ripresa della marea, `tools/godot/harbour_tide_film.tscn`, così è arrivata in fondo, circa 2 secondi a fotogramma a 800 × 450. La memoria va alle circa 530 vernici preparate all'avvio, non alle immagini (350 MB).
 
 **Regola nata:** prima di disegnare il porto nel cloud controllare con `ps -C godot` che non resti aperto un altro Godot, e salvare il lavoro su GitHub.
 
