@@ -3,9 +3,11 @@
 ## it also runs in the cloud, in a small window.
 ##
 ##   godot --path . res://tools/godot/harbour_shadow_census.tscn -- <folder> <WxH>
-##   [viste=porta,rupe] [luce=narrows_dusk] [posti] [solo=Sun]
+##   [viste=porta,rupe] [luce=narrows_dusk] [posti] [solo=Sun] [senza_velo]
 ## With `posti` every place of the level is taken away in turn too. With `solo=` only that light
-## keeps its shadow, and the meshes that throw it are told one by one. It writes censimento.json.
+## keeps its shadow, and the meshes that throw it are told one by one. The engine counts the coat
+## of water of the wet stones in the shadow too, where it is not drawn: `senza_velo` takes it away,
+## for the true number. It writes censimento.json.
 extends "res://tools/misure/zona_costo.gd"
 
 const HarbourLanterns := preload("res://tools/godot/harbour_lanterns.gd")
@@ -42,6 +44,11 @@ func _ready() -> void:
 		elif arg.begins_with("luce="):
 			light = arg.substr(5)
 	await _open_level()
+	if args.has("senza_velo"):
+		for drawn: GeometryInstance3D in _level.find_children(
+			"*", "GeometryInstance3D", true, false
+		):
+			drawn.material_overlay = null
 	get_viewport().mesh_lod_threshold *= float(sides[0]) / PLAYED_WIDTH
 	for view in views:
 		await _go(light, SPOTS[view])

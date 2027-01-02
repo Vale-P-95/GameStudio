@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Works out where the sun of The Narrows never reaches, hour by hour (SunShadeMap).
+"""Works out where the sun of The Narrows never reaches, hour by hour (SunShadeMap): square by
+square, and for each thing that throws a shadow and never moves.
 
     godot --headless --path . res://tools/pipelines/sun_shade/walls.tscn -- <folder>
     python3 tools/pipelines/sun_shade/bake.py <folder>
@@ -24,7 +25,7 @@ OUT = ROOT / "src/levels/narrows_porto/data/sun_shade.tres"
 # As in day_night_cycle.gd.
 SUNRISE, SUNSET = 6.0, 19.0
 LOWEST = math.sin(math.radians(1.0))
-STRETCH = 0.125  # hours
+STRETCH = 0.0625  # hours
 LOOKS = 3  # ways of the sun looked at in a stretch, the two ends included
 CORNER, END, SIDE = (-62.0, -74.0), (96.0, 28.0), 2.0
 GROUND, TOP, STEP = -4.0, 44.0, 0.5
@@ -34,6 +35,12 @@ GRID = 0.25  # m between the rays
 MARGIN = 0.5
 # Who leans on a wall is behind it from here on (m).
 BEHIND = 0.05
+# The things are looked at one by one, through these many ways of the sun in a stretch.
+CLOSE_LOOKS = 5
+# Points looked at on a thing: one for so much of its surface (m2), within these two numbers.
+SPARSE, FEWEST, MOST = 0.02, 60, 12000
+# How many of them are enough to see that most things are in the sun.
+GLANCE = 12
 
 
 def sun_ways(path: dict, hours: np.ndarray) -> np.ndarray:
@@ -129,13 +136,90 @@ def stretch(ways: np.ndarray) -> np.ndarray:
     return np.packbits(squares(points), axis=-1, bitorder="little")
 
 
+def sown(folder: str) -> tuple[list, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """The keys of the things; points on their triangles, with the front of the triangle, the
+    thing and the slack of each."""
+    told = json.loads((Path(folder) / "things.json").read_text())
+    corners = np.fromfile(Path(folder) / "shapes.bin", np.float32).reshape(-1, 3, 3)
+    places = np.fromfile(Path(folder) / "places.bin", np.float32).reshape(-1, 4, 3)
+    ends = np.cumsum([0] + told["shapes"]) // 3
+    dice = np.random.default_rng(1)
+    points, fronts, whose, slacks, at = [], [], [], [], 0
+    for index, (_, shape, copies, slack, _) in enumerate(told["things"]):
+        faces = corners[ends[shape] : ends[shape + 1]].astype(float)
+        turned = np.cross(faces[:, 2] - faces[:, 0], faces[:, 1] - faces[:, 0])
+        wide = np.linalg.norm(turned, axis=1) / 2
+        grown = np.linalg.norm(places[at, 0]) * np.linalg.norm(places[at, 1])
+        many = int(np.clip(wide.sum() * grown * copies / SPARSE, FEWEST, MOST))
+        which = dice.choice(len(faces), many, p=(wide + 1e-9) / (wide + 1e-9).sum())
+        copy = places[at + dice.integers(copies, size=many)].astype(float)
+        a, b = dice.random((2, many, 1))
+        a, b = np.where(a + b > 1, 1 - a, a), np.where(a + b > 1, 1 - b, b)
+        one, two, three = faces[which].transpose(1, 0, 2)
+        spot = one + (two - one) * a + (three - one) * b
+        points.append(np.einsum("nk,nkj->nj", spot, copy[:, :3]) + copy[:, 3])
+        edges = [np.einsum("nk,nkj->nj", side - one, copy[:, :3]) for side in (three, two)]
+        fronts.append(np.cross(*edges))
+        whose.append(np.full(many, index))
+        slacks.append(np.full(many, slack))
+        at += copies
+    keys = [int(thing[0]) for thing in told["things"]]
+    return keys, *map(np.concatenate, (points, fronts, whose, slacks))
+
+
+def reached(scene, way: np.ndarray, points: np.ndarray, own: np.ndarray, faces: np.ndarray):
+    """Which points see the light at `way` past the walls. A thing that is a wall itself (`own`)
+    is not behind itself: its own triangles do not count."""
+    free = np.zeros(len(points), bool)
+    left, start = np.arange(len(points)), points + way * BEHIND
+    while len(left):
+        away = np.broadcast_to(way, (len(left), 3)).astype(np.float32).copy()
+        met = scene.run(start[left].astype(np.float32), away, output=1)
+        hit = met["primID"] >= 0
+        free[left[~hit]] = True
+        itself = hit.copy()
+        itself[hit] = WALL_OF[faces[met["primID"][hit]]] == own[left[hit]]
+        start[left[itself]] += way * (met["tfar"][itself, None] + BEHIND)
+        left = left[itself]
+    return free
+
+
+def hidden(ways: np.ndarray) -> np.ndarray:
+    """Which things have no point in the light all along `ways`."""
+    _, points, fronts, whose, slacks = THINGS
+    lit = np.zeros(whose[-1] + 1, bool)
+    first = np.searchsorted(whose, np.arange(len(lit)))
+    glance = np.arange(len(whose)) - first[whose] < GLANCE
+    # A glance from the middle of the stretch tells most of what is in the sun.
+    for some, looked in ((glance, ways[len(ways) // 2 :][:1]), (np.ones_like(glance), ways)):
+        for way in looked:
+            # Corners of a shape are as thin as they want: both sides of it are looked at.
+            faces = np.flatnonzero(BOTH_SIDES | (FRONTS @ way > 0))
+            scene = scene_towards(way)
+            across = np.cross([0.0, 1.0, 0.0], way)
+            across /= np.linalg.norm(across)
+            over = np.cross(way, across)
+            for aside in (0 * across, across, -across, over, -over):
+                those = np.flatnonzero(some & ~lit[whose])
+                spots = points[those] + aside * slacks[those, None]
+                free = reached(scene, way, spots, OWN_WALL[whose[those]], faces)
+                lit[whose[those[free]]] = True
+    return ~lit
+
+
 def prepare(folder: str) -> None:
-    global FACES, FRONTS, BOTH_SIDES, WALLS
+    global FACES, FRONTS, BOTH_SIDES, WALLS, THINGS, WALL_OF, OWN_WALL
     FACES = np.fromfile(Path(folder) / "walls.bin", np.float32).reshape(-1, 3, 3)
     BOTH_SIDES = np.fromfile(Path(folder) / "sides.bin", np.uint8).astype(bool)
     WALLS = FACES.reshape(-1, 3).astype(float)
     # In Godot the front is the side from which the corners run clockwise.
     FRONTS = np.cross(FACES[:, 2] - FACES[:, 0], FACES[:, 1] - FACES[:, 0])
+    THINGS = sown(folder)
+    names = json.loads((Path(folder) / "walls.json").read_text())
+    sizes = json.loads((Path(folder) / "wall_sizes.json").read_text())
+    WALL_OF = np.repeat(np.arange(len(names)), sizes)
+    things = json.loads((Path(folder) / "things.json").read_text())["things"]
+    OWN_WALL = np.array([names.index(t[4]) if t[4] in names else -1 for t in things])
 
 
 def main() -> None:
@@ -146,8 +230,23 @@ def main() -> None:
         sun_ways(cycle["sun_path"], np.linspace(a, b, LOOKS)) for a, b in zip(hours, hours[1:])
     ]
     looked.append(moon_way(cycle["moon"])[None])
-    with multiprocessing.Pool(3, prepare, (folder,)) as pool:
+    closely = [
+        sun_ways(cycle["sun_path"], np.linspace(a, b, CLOSE_LOOKS))
+        for a, b in zip(hours, hours[1:])
+    ]
+    closely.append(looked[-1])
+    with multiprocessing.Pool(4, prepare, (folder,)) as pool:
         made = np.stack(pool.map(stretch, looked, chunksize=1))
+        shaded = np.stack(pool.map(hidden, closely, chunksize=1))
+    keys = sown(folder)[0]
+    # Two things with the same key are in the shade only together.
+    known = sorted(set(keys))
+    together = np.ones((len(shaded), len(known)), bool)
+    np.logical_and.at(together, (slice(None), np.searchsorted(known, keys)), shaded)
+    # What is never in the shade is of no use in the list.
+    known = np.array(known)[together.any(axis=0)]
+    things = np.packbits(together[:, together.any(axis=0)], axis=-1, bitorder="little")
+    packed_things = base64.b64encode(zlib.compress(things.tobytes(), 9)).decode()
     names = json.loads((Path(folder) / "walls.json").read_text())
     triangles = (Path(folder) / "walls.bin").stat().st_size // 36
     ends = [f"{value:.7g}" for ways in looked for way in (ways[0], ways[-1]) for value in way]
@@ -165,10 +264,13 @@ def main() -> None:
         f"walls = PackedStringArray({quoted})\n"
         f"wall_triangles = {triangles}\n"
         f'packed = PackedByteArray("{packed}")\n'
+        f"things = PackedInt64Array({', '.join(map(str, known))})\n"
+        f'packed_things = PackedByteArray("{packed_things}")\n'
     )
     share = np.unpackbits(made, axis=-1).mean(axis=(1, 2, 3))
     print(f"{len(names)} walls, {triangles} triangles, {OUT.stat().st_size // 1024} KB")
     print("in the shade:", " ".join(f"{s:.2f}" for s in share))
+    print(f"things: {len(known)} of {len(keys)};", " ".join(map(str, shaded.sum(axis=1))))
 
 
 if __name__ == "__main__":

@@ -6,6 +6,11 @@ const LEVEL := preload("res://src/levels/narrows_porto/zone/narrows_zone.tscn")
 const ShapePieces := preload("res://src/levels/narrows_porto/shape_pieces.gd")
 ## The evening of porto_luci.json.
 const DUSK := 18.4
+const NOON := 12.0
+const FRONTS: Array[String] = [
+	"Loggia/loggia_pesce/LoggiaFacciata",
+	"HarbourShore/TideCorner/angolo_marea/muro",
+]
 ## In front of the gate, under the cliff, and on top of it.
 const GATE := Vector3(25.5, 3.4, -12.9)
 const CLIFF := Vector3(-12.0, 21.5, -52.0)
@@ -73,9 +78,29 @@ func test_at_dusk_the_sun_leaves_out_what_stands_behind_the_cliff() -> void:
 	assert_bool(_shade.is_shaded(AABB(GATE - body * Vector3(0.5, 0.0, 0.5), body))).is_true()
 	assert_bool(_shade.is_shaded(AABB(CLIFF - body * Vector3(0.5, 0.0, 0.5), body))).is_false()
 	assert_int(_shaded().size()).is_greater(1000)
+	# A wall is left out only when it stands in the shade of other walls.
+	var drawn := 0
 	for wall in _shade.map.walls:
-		var drawn := _level.get_node(NodePath(wall)) as MeshInstance3D
-		assert_int(drawn.layers & _level.sun.shadow_caster_mask).is_not_equal(0)
+		var it := _level.get_node(NodePath(wall)) as MeshInstance3D
+		var place := _shade.place_of(it, it.global_transform * it.get_aabb())
+		var is_drawn := it.layers & _level.sun.shadow_caster_mask != 0
+		assert_bool(is_drawn).is_equal(not _shade.is_hidden(place))
+		drawn += int(is_drawn)
+	assert_int(drawn).is_greater(0)
+
+
+## Just behind a wall the squares of the map are too wide: these are known one by one. If this
+## fails, one of them has changed: make the map again with tools/pipelines/sun_shade/bake.py.
+func test_at_dusk_the_fronts_behind_the_walls_are_left_out_too() -> void:
+	_shine_at(DUSK)
+	for title: String in FRONTS:
+		var front := _level.get_node(title) as MeshInstance3D
+		assert_bool(_shade.is_shaded(front.global_transform * front.get_aabb())).is_false()
+		assert_int(front.layers & _level.sun.shadow_caster_mask).is_equal(0)
+	_shine_at(NOON)
+	for title: String in FRONTS:
+		var front := _level.get_node(title) as MeshInstance3D
+		assert_int(front.layers & _level.sun.shadow_caster_mask).is_not_equal(0)
 
 
 ## Only the sun leaves them out: lanterns and open sky draw what they drew.
