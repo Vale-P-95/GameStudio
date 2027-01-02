@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Piante basse della riva (2/1/2027, PR 1089, non ancora unita):** quasi tutto il costo è la festuca, 11-15 fps. Tre modifiche: vento con l'orologio del mare, fili con meno tratti, primo livello fino a 5 m ([scheda](../TECNICHE.md#fili-derba-con-meno-tratti)). Prova sul PC (6977e624, QHD, FSR 2 al 67%): promontorio 45,2 → 50,3 fps di giorno e 41,5 → 46,2 al tramonto, rupe A 54,2 → 61,5 e 49,7 → 56,3; in pineta nulla. **Manca:** rimisurare la versione scritta nel gioco, il giudizio di Valerio sulle immagini e una luce più semplice da lontano (la luce sulle foglie vale 4,6-6,0 fps).
 - **Promontorio e pineta alleggeriti (2/1/2027, PR 1069):** ombre dell'erba con la forma del livello lontano, stanze oltre 25 m fuori dall'ombra del sole, pini a bordo netto con FSR 2, vento spento sul livello più lontano. Misurato sul PC (3728e6d001, QHD, FSR 2 al 67%, mediana di tre giri, fps medi e 1% peggiore):
 
   | Vista | Prima | Dopo |
