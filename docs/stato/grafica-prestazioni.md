@@ -4,7 +4,20 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 
 ## Stato
 - **Superfici delle stanze solo da vicino (2/1/2027):** le texture intere dei quattro interni si caricano a 20 m ed escono a 26; da lontano resta una copia piccola, senza differenze visibili ([scheda](../TECNICHE.md#texture-intere-solo-da-vicino)). Nella prova 372 MB in meno, circa 295 stimati nel porto perché la calce serve anche fuori. Da misurare sul PC: memoria, 1% peggiore e scatto entrando. Luci e modelli delle stanze (circa 190 MB) restano caricati: prossimo passo la stanza finta dietro le finestre (interior mapping, proposta di Valerio).
-- **Memoria del porto, passo 1 del piano degli fps (1/1/2027, D-128):** con il Wren realistico non si caricano più il vecchio corpo, le armi vecchie e gli oggetti rapidi, circa 1 GB secondo la lente ([scheda](../TECNICHE.md#modelli-letti-dal-disco-solo-quando-si-vedono)). Immagine e suoni restano gli stessi. Prova sul PC in QHD, 4 viste ferme di giorno: con 768 MB occupati apposta il gioco scende da 52-76 a 34-44 fps, e senza le immagini del vecchio Wren e delle armi resta a 49-71. La memoria video piena fa quindi crollare gli fps. Il prima e dopo di questa versione è ancora da misurare.
+- **Memoria del porto, passo 1 del piano degli fps (1/1/2027, D-128):** con il Wren realistico non si caricano più il vecchio corpo, le armi vecchie e gli oggetti rapidi, circa 1 GB secondo la lente ([scheda](../TECNICHE.md#modelli-letti-dal-disco-solo-quando-si-vedono)). Immagine e suoni restano gli stessi. Misurato sul PC (29e5b2c68 e 87f3a5c3e, mezzogiorno, FSR 2 al 67%, 3 giri alternati, valore centrale). Fps medi e, fra parentesi, 1% peggiore:
+
+  | Scheda e memoria | Rupe A | Rupe B | Porta | Banchina |
+  | --- | --- | --- | --- | --- |
+  | QHD, prima | 50 (46) | 65 (58) | 73 (63) | 70 (61) |
+  | QHD, dopo | 50 (46) | 65 (59) | 73 (64) | 70 (62) |
+  | QHD con 768 MB occupati, prima | 21 (13) | 25 (21) | 25 (16) | 25 (21) |
+  | QHD con 768 MB occupati, dopo | 49 (45) | 64 (57) | 71 (62) | 69 (60) |
+  | Full HD, prima | 69 (61) | 94 (78) | 106 (87) | 100 (82) |
+  | Full HD, dopo | 69 (61) | 93 (80) | 106 (89) | 99 (83) |
+  | Full HD con 768 MB occupati, prima | 65 (57) | 85 (71) | 93 (77) | 89 (75) |
+  | Full HD con 768 MB occupati, dopo | 68 (61) | 91 (78) | 103 (86) | 98 (83) |
+
+  Il passo 1 evita il crollo quando la memoria si riempie; a memoria libera gli fps non cambiano. Memoria del gioco in QHD da 4.822 a 3.734 MB; massimo della scheda da 5.543 a 4.386 MB in QHD e da 5.338 a 4.354 in Full HD. In QHD la rupe A resta a 50 fps e l'1% peggiore è sotto i 60 anche alla rupe B: lì servono gli altri passi del piano.
 - **Porto di oggi, misure dell'1/1/2027** (commit f5dcc663f, FSR 2 al 67%, camminata su 31 percorsi, giorno e tramonto):
 
   | Camminando | QHD | Full HD |
