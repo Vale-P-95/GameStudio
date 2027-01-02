@@ -53,9 +53,9 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Problema:** nel porto i fiori erano di pochi tipi, e ogni foglio o materiale nuovo costa memoria e chiamate di disegno.
 - **Come funziona:** da vicino ogni petalo, calice e campanella è modellato. Le versioni leggere nascono dalle stesse foglie: ne resta una ogni tre, poi una ogni dieci circa, allargata per coprire la stessa area, e il fiore diventa un disegno intero con gli stessi colori. Nei capolini la luce segue la palla e non il singolo fiorellino, così la testa non diventa scura da vicino e chiara da lontano.
 - **Come si usa:** un nodo `ShorePlants` con questa libreria, materiale `foglie_rupe`, distanze 7, 22 e 120 m.
-- **Misurato (banco di prova nel cloud, punti di uno schermo a 1440 righe, versione vicina contro leggera alla distanza del cambio):** nelle quattro specie da terra i punti coperti cambiano fra -18% e +17%, la tinta media al massimo di 20 su 255.
+- **Misurato (banco di prova nel cloud, punti di uno schermo a 1440 righe, versione vicina contro leggera alla distanza del cambio):** nelle quattro specie da terra i punti coperti cambiano fra -15% e +20%, la tinta media al massimo di 19 su 255.
 - **Limiti:** il cambio resta netto, non sfumato: si giudica camminando nel porto. Su un fondo scuro il rovescio delle foglie è quasi nero.
-- **Provato e scartato:** lana del calice fino a metà fiore (la vulneraria pareva una margherita grigia), foglia della camomilla con tredici coppie di fili (da vicino una felce piena), silene con i soli getti (buco in mezzo: ora un tappeto di foglie basse).
+- **Provato e scartato:** lana del calice fino a metà fiore (la vulneraria pareva una margherita grigia), fiorellini della vulneraria aperti a raggiera (margherite: ora scaglie lanose embricate che chiudono il capolino), steli a strisce in croce (se ne vedeva il rovescio, neri: ora tre facce, stessi triangoli), foglia della camomilla con tredici coppie di fili (da vicino una felce piena), silene con i soli getti (buco in mezzo: ora un tappeto di foglie basse).
 
 ### Piante sempre a terra nel porto
 - **Che cosa fa:** Trova nel gioco ogni pianta staccata da terra o a sbalzo e la riporta sul terreno, spostandola il meno possibile.

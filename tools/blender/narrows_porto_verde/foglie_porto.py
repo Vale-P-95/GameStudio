@@ -311,9 +311,9 @@ def fiori_2027(F):
 
     bianco = np.array([0.76, 0.77, 0.74])
     b, x, y, u, t, m, f = uv("silene_petalo")  # diviso in due lobi fino a un terzo
-    w = PchipInterpolator([0, 0.10, 0.35, 0.70, 0.90, 1], [0.12, 0.22, 0.60, 0.94, 0.80, 0.30])(t)
-    tacca = 0.085 * sfuma(t, 0.58, 1.0)
-    fuori = np.maximum(np.maximum(np.abs(u) - w, np.where(t > 0.58, tacca - np.abs(u), -9)) * 44, y - 187 + 20 * (np.abs(u) - 0.45) ** 2)
+    w = PchipInterpolator([0, 0.10, 0.35, 0.70, 0.90, 1], [0.12, 0.20, 0.52, 0.94, 0.86, 0.50])(t)
+    tacca = 0.13 * sfuma(t, 0.46, 1.0)
+    fuori = np.maximum(np.maximum(np.abs(u) - w, np.where(t > 0.46, tacca - np.abs(u), -9)) * 44, y - 187 + 20 * (np.abs(u) - 0.45) ** 2)
     vene = np.exp(-((((u / np.maximum(w, 0.05)) * 3.5) % 1 - 0.5) / 0.12) ** 2) * sfuma(t, 0.1, 0.4)
     c = bianco * (1 - 0.10 * vene + 0.10 * (m - 0.5))[..., None]
     c = c + (np.array([0.42, 0.50, 0.22]) - c) * (1 - sfuma(t, 0.04, 0.26))[..., None]
@@ -321,7 +321,7 @@ def fiori_2027(F):
 
     b, x, y, u, t, m, f = uv("silene_calice")  # gonfio, rosa polvere, con una rete di vene scure
     rete = np.exp(-(((u * 2.5 + 0.22 * np.sin(t * 19)) % 1 - 0.5) / 0.085) ** 2) + 0.55 * np.exp(-(((t * 6 + 0.25 * np.sin(u * 15.7)) % 1 - 0.5) / 0.07) ** 2) * sfuma(t, 0.2, 0.5)
-    c = np.array([0.33, 0.36, 0.20]) * (1 - t[..., None]) + np.array([0.50, 0.30, 0.29]) * t[..., None]
+    c = np.array([0.33, 0.33, 0.20]) * (1 - sfuma(t, 0.1, 0.6)[..., None]) + np.array([0.44, 0.25, 0.25]) * sfuma(t, 0.1, 0.6)[..., None]
     c = (c + (np.array([0.24, 0.075, 0.095]) - c) * np.clip(rete, 0, 1)[..., None] * 0.62) * (0.9 + 0.2 * m)[..., None]
     pieno(F, b, c, 4 * np.clip(rete, 0, 1), 0.55)
 
@@ -335,8 +335,8 @@ def fiori_2027(F):
     peli /= peli.std()
     lana = 1 - sfuma(t + 0.02 * peli, 0.30, 0.42)
     fuori = np.maximum(np.abs(u) - w - 0.07 * peli * lana, t - 0.985) * 44
-    giallo = np.array([0.76, 0.51, 0.050]) * (1 - 0.30 * np.exp(-(u / 0.10) ** 2))[..., None]
-    giallo = giallo + (np.array([0.50, 0.11, 0.022]) - giallo) * (sfuma(t, 0.70, 0.97) * 0.75)[..., None]
+    giallo = np.array([0.66, 0.47, 0.060]) * (1 - 0.30 * np.exp(-(u / 0.10) ** 2))[..., None]
+    giallo = giallo + (np.array([0.30, 0.085, 0.035]) - giallo) * (sfuma(t, 0.68, 0.95) * 0.80)[..., None]
     c = giallo * (1 - lana[..., None]) + np.array([0.46, 0.42, 0.30]) * (0.86 + 0.16 * peli)[..., None] * lana[..., None]
     F.metti(b, fuori, c, 9 * np.sqrt(np.clip(1 - (u / np.maximum(w, 0.05)) ** 2, 0, 1)) + peli * lana, 0.55)
 
@@ -403,18 +403,18 @@ def fiori_2027(F):
             F.metti(b, fuori, tinta * r.uniform(0.88, 1.03) * (0.90 + 0.12 * p)[..., None], 6 * (1 - np.abs(q)), 0.85)
         return b, np.hypot(u, v), m
 
-    b, d, m = petali("testa_silene", 5, 0.47, 0.02, bianco, 0.07)
+    b, d, m = petali("testa_silene", 5, 0.42, 0.02, bianco, 0.11)
     F.metti(b, (d - 0.15) * 50, np.broadcast_to(np.array([0.36, 0.40, 0.16]), d.shape + (3,)), 2 + 0 * d, 0.5)
     b, d, m = petali("testa_camomilla", 14, 0.16, 0.05, bianco)
     F.metti(b, (d - 0.33) * 50, np.array([0.66, 0.37, 0.014]) * (0.75 + 0.5 * m)[..., None], 14 * (1 - d), 0.3)
-    for nome, tinte, quanti in (("testa_vulneraria", (([0.47, 0.42, 0.28], [0.70, 0.43, 0.040]), ([0.45, 0.38, 0.22], [0.54, 0.19, 0.030])), 46),
+    for nome, tinte, quanti in (("testa_vulneraria", (([0.47, 0.42, 0.28], [0.57, 0.40, 0.080]), ([0.44, 0.37, 0.24], [0.34, 0.12, 0.050])), 46),
                                 ("testa_jasione", (([0.17, 0.18, 0.46], [0.31, 0.34, 0.72]), ([0.20, 0.17, 0.47], [0.40, 0.33, 0.66])), 70)):
         b = PEZZI[nome]
         for i in range(quanti):
             a, k = i * 2.39996, r.uniform(0.8, 1.2)
             e = np.array([np.cos(a), np.sin(a) * 1.18])
             fine = 47 * (1 - 0.72 * i / quanti) * r.uniform(0.88, 1.0)
-            c0, c1 = tinte[int(r.random() < 0.25)]
+            c0, c1 = tinte[int(r.random() < 0.4)]
             spina(F, b, np.array([50, 60]) + e * fine * 0.25, np.array([50, 60]) + e * fine, 4.0, 5.5 if nome[6] == "v" else 2.7, np.array(c0) * k, np.array(c1) * k, 2 + i * 0.1, 0.7)
     b = PEZZI["ombelico_spiga"]
     spina(F, b, (50, 0), (50, 116), 5, 3, (0.16, 0.16, 0.06), (0.24, 0.24, 0.09), 1)

@@ -54,11 +54,26 @@ def petalo(P, k, c, m, fuori, lungo, largo, pezzo, tono, luce, apre=0.45, cade=0
 
 
 def gambo(P, assi, largo, tono, quali=(0, 1, 2), luce=(0.35, 1.0), pezzo="stelo"):
-    """Stelo in croce da vicino, una striscia sola da lontano."""
-    for k in quali:
-        P.foglia(k, (assi, assi[::2] if len(assi) % 2 else [assi[0], assi[-1]], [assi[0], assi[-1]])[k], largo * (1, 1.6, 2.6)[k], pezzo, tono, 0.0, (0.05, 1.0), luce)
+    """Stelo tondo a tre facce da vicino, una striscia sola da lontano. Le strisce in croce mostravano il rovescio: steli neri."""
+    tono *= 1.9
     if 0 in quali:
-        P.foglia(0, [(p, l, n) for p, n, l in assi[::2]], largo, pezzo, tono, 0.0, (0.05, 1.0), luce)
+        x0, y0, x1, y1 = PEZZI[pezzo]
+        tratti, prima = assi[::2] if len(assi) % 2 else assi, None
+        for i, (p, n, l) in enumerate(tratti):
+            t, anello = i / (len(tratti) - 1), []
+            for j in range(4):
+                a = j / 3 * 2 * math.pi
+                m = l * math.cos(a) + n * math.sin(a)
+                anello.append(P.vertice(0, p + m * largo * 0.55, (m + SU * 0.6).normalized(), ((x0 + (x1 - x0) * (0.35 + 0.1 * j)) / LATO, 1 - (y0 + (y1 - y0) * (0.02 + 0.9 * t)) / LATO),
+                                        (min(tono * 0.5, 1.0), 0.05 + 0.95 * t, 0.12, luce[0] + (luce[1] - luce[0]) * t)))
+            if prima:
+                for j in range(3):  # lato, normale e direzione: il giro che guarda in fuori
+                    P.l[0][1].append((prima[j + 1], prima[j], anello[j], anello[j + 1]))
+                    P.l[0][5].append(0)
+            prima = anello
+    for k in quali:
+        if k:
+            P.foglia(k, (assi, assi[::2] if len(assi) % 2 else [assi[0], assi[-1]], [assi[0], assi[-1]])[k], largo * (1, 1.6, 2.6)[k], pezzo, tono, 0.12, (0.05, 1.0), luce, piatta=0.8)
 
 
 def foglia3(P, i, p, d, l, largo, pezzo, tono, eta, r, luce, passi=(2, 1, 1), salta=(1, 3, 12), lunga=(1, 1.45, 2.1), larga=(1, 1.9, 4.6), piega=0.35, vento=(0.0, 0.12)):
@@ -104,9 +119,9 @@ def silene(nome, seme, R, getti, fiori):
         assi = curva(p, d * 0.5 + SU * 0.8 + a_caso(r) * 0.25, r.uniform(0.025, 0.055), 2, a_caso(r) * 0.5 + giro(i * GIRO) * 0.5, r, 0.1, LIBERA)
         gambo(P, assi, 0.0017, 1.2, (0, 1), (0.6, 1.0))
         cima = assi[-1][0]
-        asse = (giro(i * GIRO + r.normal(0, 0.4), r.uniform(0.25, 1.1)) + a_caso(r) * 0.2).normalized()
+        asse = (giro(i * GIRO + r.normal(0, 0.4), r.uniform(-0.05, 0.65)) + a_caso(r) * 0.2).normalized()
         boccio = i % 4 == 3
-        lc, rc = 0.0155, 0.0054
+        lc, rc = 0.0175, 0.0068
         if boccio:
             lc *= 0.75
         for k, lati in ((0, 7), (1, 4)):
@@ -119,7 +134,7 @@ def silene(nome, seme, R, getti, fiori):
         v = asse.cross(u)
         for e in range(5):
             b = e * 1.2566 + r.normal(0, 0.05)
-            petalo(P, 0, bocca, asse, u * math.cos(b) + v * math.sin(b), h, h * 0.98, "silene_petalo", tono, 1.0, 0.40, 0.75)
+            petalo(P, 0, bocca, asse, u * math.cos(b) + v * math.sin(b), h, h * 1.06, "silene_petalo", tono, 1.0, 0.40, 0.75)
         for e in range(5):  # stami
             b = e * 1.2566 + 0.6
             petalo(P, 0, bocca, asse, u * math.cos(b) + v * math.sin(b), 0.007, 0.0012, "lama", 2.4, 1.0, 1.8, 0.1, 1)
@@ -163,20 +178,18 @@ def vulneraria(nome, seme, R, steli, ciuffi):
                 c = c - su * 0.006
             T, tono, eta = r.uniform(0.0120, 0.0150), r.uniform(0.95, 1.2), 0.85 if secco else 0.0
             giri = SU.rotation_difference(m0)
-            for j in range(38):
-                m = sfera(j, 38, 1.25)
+            for j in range(36):  # scaglie lanose embricate, strette in alto: il capolino resta chiuso
+                m = sfera(j, 36, 1.60)
                 luce = 0.62 + 0.38 * max(m.z, 0)
                 m.rotate(giri)
-                m = (m + a_caso(r) * 0.16).normalized()
-                lato = m.cross(a_caso(r)).normalized()
-                n = lato.cross(m)
-                n = n if n.dot(m0) >= 0 else -n
-                lato = m.cross(n)
-                verso = (n + m * 1.4).normalized()  # la luce segue la palla, non il singolo fiorellino
-                f = [(c + m * T * 0.30, verso, lato), (c + m * T * 0.82 + n * T * 0.05, verso, lato), (c + m * T * 1.28 - n * T * 0.08, verso, lato)]
-                P.foglia(0, f, T * 0.40, "vulneraria_fiore", tono * r.uniform(0.85, 1.15), eta, (1.0, 1.0), (luce * 0.7, luce))
-                if j % 3 == 0:
-                    P.foglia(0, [(q, (lato + m * 1.4).normalized(), n) for q, _, _ in f[::2]], T * 0.40, "vulneraria_fiore", tono * r.uniform(0.8, 1.05), eta, (1.0, 1.0), (luce * 0.7, luce))
+                d = (m0 * 0.80 + m * 0.80 + a_caso(r) * 0.20).normalized()
+                n = m + a_caso(r) * 0.15
+                n = (n - d * n.dot(d)).normalized()
+                lato = d.cross(n)
+                q = c + m0 * T * 0.20 + m * T * 0.62 * r.uniform(0.85, 1.12)
+                h = T * r.uniform(0.85, 1.15)
+                P.foglia(0, [(q - d * h * 0.45, (n + SU * 0.3).normalized(), lato), (q + d * h * 0.15 + n * T * 0.10, (n + SU * 0.3).normalized(), lato), (q + d * h * 0.62, (n + d * 0.5).normalized(), lato)],
+                         T * 0.42, "vulneraria_fiore", tono * r.uniform(0.85, 1.25), max(eta, 0.45 * (r.random() < 0.15)), (1.0, 1.0), (luce * 0.75, luce))
             for k, quante in ((1, 5), (2, 1)):
                 for j in range(quante):
                     m = sfera(j, quante, 1.2) if k == 1 else Vector(r.normal(0, 0.45, 3)) + SU
