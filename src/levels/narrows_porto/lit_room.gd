@@ -19,6 +19,8 @@ const GUEST_LAYER := 1 << 12
 ## The shape of the room the eye is in or near: there the sun and the open sky draw it too, or they
 ## would reach a lamp or Wren through its walls. Of the other rooms nobody sees the difference.
 const NEAR_LAYER := 1 << 13
+## In place of NEAR_LAYER when the room stands in the shade of the cliff: the sun leaves it out.
+const NEAR_IN_SHADE_LAYER := 1 << 17
 ## How near (m).
 const NEAR := 10.0
 ## The same for the sun, which is seen on the floor through the openings from farther: past this (m)
@@ -59,6 +61,8 @@ const FIRE_AT_NOON := 0.4
 @export var sun: DirectionalLight3D
 @export var clock: DayNightCycle
 @export var fire: RoomFire
+## Tells when the sun does not reach the room anyway.
+@export var shade: SunShade
 @export_group("Openings")
 ## Middle of each opening on the wall of the sea, and half its width and height (m).
 @export var opening_at: PackedVector3Array = []
@@ -112,7 +116,11 @@ var _outdoors := 1.0
 ## 0 with the shutters of the night, 1 at noon.
 var _day := 1.0
 var _materials: Array[ShaderMaterial] = []
+## What throws the shadows of the room, and the room it takes in the world.
 var _shapes: Array[MeshInstance3D] = []
+var _boxes: Array[AABB] = []
+## For which eye and which shade their layers were chosen last.
+var _chosen := Vector2i.ONE * -1
 var _drawn: Array[MeshInstance3D] = []
 
 
@@ -138,8 +146,13 @@ func _ready() -> void:
 		for plain: MeshInstance3D in thrown.find_children("*", "MeshInstance3D", true, false):
 			plain.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 			plain.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+			if plain.get_child_count() > 0:
+				# It is here for the occlusion culling alone: its pieces throw the shadow.
+				plain.layers = 0
+				continue
 			plain.layers = SHAPE_LAYER | NEAR_LAYER
 			_shapes.append(plain)
+			_boxes.append(plain.global_transform * plain.get_aabb())
 	_air = ReflectionProbe.new()
 	_air.position = inside.get_center()
 	_air.size = inside.grow(AIR_EDGE).size
@@ -230,13 +243,24 @@ func _show_shape() -> void:
 	var far := 0.0
 	if camera != null:
 		far = distance_to(inside, global_transform.affine_inverse() * camera.global_position)
-	var layers := layers_seen_from(far)
+	var layers_here := layers_seen_from(far)
 	if not lightened:
-		layers |= SUN_LAYER
-	for plain in _shapes:
-		plain.layers = layers
+		layers_here |= SUN_LAYER
+	var choice := Vector2i(layers_here, shade.turns if shade != null else 0)
+	if choice == _chosen:
+		return
+	_chosen = choice
+	for i in _shapes.size():
+		var shaded := shade != null and shade.is_shaded(_boxes[i])
+		_shapes[i].layers = layers_in_shade(layers_here) if shaded else layers_here
 	for drawn in _drawn:
-		drawn.lod_bias = 1.0 if layers & SUN_LAYER else FAR_DETAIL
+		drawn.lod_bias = 1.0 if layers_here & SUN_LAYER else FAR_DETAIL
+
+
+## The same once the shape stands in the shade of the cliff: the sun leaves it out.
+static func layers_in_shade(seen: int) -> int:
+	var others := seen & ~(SUN_LAYER | NEAR_LAYER)
+	return others | (NEAR_IN_SHADE_LAYER if seen & NEAR_LAYER else 0)
 
 
 ## The layers of the shapes for an eye this `far` (m) from the room.
@@ -270,10 +294,20 @@ func _fill_air() -> void:
 func _shade_wren() -> void:
 	if not is_instance_valid(_wren):
 		_wren = get_tree().get_first_node_in_group(&"player") as Node3D
+		if _wren != null:
+			_lighten_shadow()
 	var at := Vector3(0.0, -1000.0, 0.0)
 	if _wren != null and _wren.is_visible_in_tree():
 		at = _wren.global_position
 	_tell(&"wren_at", at)
+
+
+## Lanterns draw her shadow again at every breath, six times over: in the open too her simple shape
+## is enough.
+func _lighten_shadow() -> void:
+	for part: MeshInstance3D in _wren.find_children("*", "MeshInstance3D", true, false):
+		if part.name != PlainShadow.TWIN:
+			PlainShadow.give(part, GUEST_LAYER)
 
 
 ## In the open the paint of Wren keeps the colour of the sun even in full shade (wren_light): under

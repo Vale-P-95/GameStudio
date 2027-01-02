@@ -37,6 +37,8 @@
 [ext_resource type="Script" path="res://src/levels/narrows_porto/harbour_weather.gd" id="21_weather"]
 [ext_resource type="Script" path="res://src/levels/narrows_porto/riva/tide_corner.gd" id="90_falls"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_riva/acqua_cadente.glb" id="91_falls"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/sun_shade.gd" id="92_shade"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/data/sun_shade.tres" id="93_map"]
 
 [sub_resource type="Environment" id="Env_noon"]
 background_mode = 2
@@ -139,24 +141,28 @@ casters = PackedStringArray()
 sun = NodePath("../Sun")
 flames = PackedVector3Array(13.18, 5.76, -12.6, 19.82, 5.76, -12.6, 34, 6.19, -14, 23.14, 6, -9.59, 28.12, 6, -9.52)
 
-[node name="CasaPescatori" parent="." node_paths=PackedStringArray("sun", "clock", "picture") instance=ExtResource("18_casa")]
+[node name="CasaPescatori" parent="." node_paths=PackedStringArray("sun", "clock", "shade", "picture") instance=ExtResource("18_casa")]
 sun = NodePath("../Sun")
 clock = NodePath("../DayNightCycle")
+shade = NodePath("../SunShade")
 picture = NodePath("../WorldEnvironment")
 
-[node name="RimessaInterno" parent="." node_paths=PackedStringArray("sun", "clock", "picture") instance=ExtResource("18_rimessa")]
+[node name="RimessaInterno" parent="." node_paths=PackedStringArray("sun", "clock", "shade", "picture") instance=ExtResource("18_rimessa")]
 sun = NodePath("../Sun")
 clock = NodePath("../DayNightCycle")
+shade = NodePath("../SunShade")
 picture = NodePath("../WorldEnvironment")
 
-[node name="LoggiaInterno" parent="." node_paths=PackedStringArray("sun", "clock", "picture") instance=ExtResource("18_loggia")]
+[node name="LoggiaInterno" parent="." node_paths=PackedStringArray("sun", "clock", "shade", "picture") instance=ExtResource("18_loggia")]
 sun = NodePath("../Sun")
 clock = NodePath("../DayNightCycle")
+shade = NodePath("../SunShade")
 picture = NodePath("../WorldEnvironment")
 
-[node name="LocandaInterno" parent="." node_paths=PackedStringArray("sun", "clock", "picture") instance=ExtResource("18_locanda")]
+[node name="LocandaInterno" parent="." node_paths=PackedStringArray("sun", "clock", "shade", "picture") instance=ExtResource("18_locanda")]
 sun = NodePath("../Sun")
 clock = NodePath("../DayNightCycle")
+shade = NodePath("../SunShade")
 picture = NodePath("../WorldEnvironment")
 
 [node name="Stenditoi" type="Node3D" parent="."]
@@ -259,6 +265,11 @@ vegetation = false
 script = ExtResource("9_day")
 day_minutes = 0.0
 low_sun_fill = 1.0
+
+[node name="SunShade" type="Node" parent="." node_paths=PackedStringArray("sun")]
+script = ExtResource("92_shade")
+map = ExtResource("93_map")
+sun = NodePath("../Sun")
 
 [node name="Overlay" type="CanvasLayer" parent="."]
 
