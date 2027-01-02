@@ -7,7 +7,7 @@ CAMPIONI 0: la maglia è la stessa e la luce resta quella già calcolata
 Uno strato per il cielo, uno per il fuoco e uno per ogni posizione del sole (ORE_SOLE). Sole e fiamma diretti restano
 al gioco, con le loro ombre: qui c'è solo quello che arriva dopo il primo rimbalzo. Ogni punto della maglia con la sua
 normale ha un suo texel, scritto nella seconda UV: niente giunte e niente srotolamento.
-Esce NOME.glb con le due UV e NOME_luce.exr.
+Esce NOME.glb con le due UV e NOME_luce.hdr.
 Unità del gioco: 1 = la radianza di una superficie bianca illuminata dritta da un sole di energia 1.
 """
 
@@ -354,14 +354,27 @@ def salva(grezze, dove, normali, archi, dentro, vani, uscita, coperte=None):
 
 
 def scrivi(fila, uscita):
-    """Gli strati uno sotto l'altro in un EXR: Godot lo importa come Texture2DArray, una fetta per strato."""
-    alto, largo = fila.shape[:2]
-    foglio = bpy.data.images.new("strati", largo, alto, float_buffer=True, is_data=True)
-    foglio.pixels.foreach_set(np.concatenate([fila[::-1], np.ones((alto, largo, 1), "f4")], 2).astype("f4").ravel())
-    s = bpy.context.scene.render.image_settings
-    s.file_format, s.color_mode, s.color_depth, s.exr_codec = "OPEN_EXR", "RGB", "16", "ZIP"
-    bpy.context.scene.view_settings.view_transform = "Raw"
-    foglio.save_render(str(uscita))
+    """Gli strati uno sotto l'altro in un HDR (RGBE): Godot lo importa come Texture2DArray, una fetta per strato.
+
+    In memoria occupa metà di un EXR (4 byte a texel invece di 8) con un errore massimo dello 0,4% del canale più forte.
+    La compressione a blocchi qui non si può usare: ogni texel è la luce di un punto, e quelli vicini non si somigliano.
+    """
+    massimo = fila.max(2)
+    esponente = np.frexp(massimo)[1]
+    esponente += np.rint(np.ldexp(massimo, 8 - esponente)) > 255  # l'arrotondamento può sfondare il byte
+    byte = np.rint(np.ldexp(fila, (8 - esponente)[..., None]))
+    righe = np.concatenate([byte, (esponente + 128)[..., None]], 2)
+    righe[massimo < 1e-32] = 0
+    righe = righe.astype("u1")
+    alto, largo = massimo.shape
+    with open(uscita, "wb") as f:
+        f.write(b"#?RADIANCE\nFORMAT=32-bit_rle_rgbe\n\n-Y %d +X %d\n" % (alto, largo))
+        for riga in righe:
+            f.write(bytes((2, 2, largo >> 8, largo & 255)))
+            for canale in riga.T:
+                for i in range(0, largo, 128):
+                    pezzo = canale[i:i + 128].tobytes()
+                    f.write(bytes((len(pezzo),)) + pezzo)
 
 
 def ricuoci(sonde_note, stanza, prima, righe, uscita, campioni=256):
@@ -392,7 +405,7 @@ if __name__ == "__main__":
     stanza = importlib.import_module(nome)
     oggetti = stanza.costruisci()
     fuori = stanza.fuori()
-    cuoci(oggetti, stanza.VANI, stanza.DENTRO, stanza.LUME, cartella / f"{nome}_luce.exr", int(sys.argv[3]) if len(sys.argv) > 3 else 256,
+    cuoci(oggetti, stanza.VANI, stanza.DENTRO, stanza.LUME, cartella / f"{nome}_luce.hdr", int(sys.argv[3]) if len(sys.argv) > 3 else 256,
           con_i_fondi(getattr(stanza, "coperte", None), getattr(stanza, "FONDI", ())), getattr(stanza, "CANDELE", ()))
     bpy.ops.object.select_all(action="DESELECT")
     for o in oggetti:

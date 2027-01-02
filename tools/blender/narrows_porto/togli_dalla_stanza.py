@@ -165,7 +165,7 @@ if __name__ == "__main__":
         sys.argv[2:3] = ["", *["0"] * 6]
     scatola = [float(v) for v in sys.argv[3:9]]
     campioni = int(sys.argv[9]) if len(sys.argv) > 9 else 256
-    modello, luce = cl.CARTELLA / f"{nome}.glb", cl.CARTELLA / f"{nome}_luce.exr"
+    modello, luce = cl.CARTELLA / f"{nome}.glb", cl.CARTELLA / f"{nome}_luce.hdr"
     if oggetto == "ANTE":
         togli(modello, "", girate=ante(nome))
         togli(cl.CARTELLA / f"{nome}_ombra.glb", "Ombra", girate=ante(nome))
