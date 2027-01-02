@@ -6,6 +6,8 @@ extends RefCounted
 const HEAVIEST := 1500
 ## And all of them together.
 const ALL := 40000
+## With less room than this no shape is worth trying: a box alone takes as many.
+const SMALLEST := 12
 
 
 ## One OccluderInstance3D under `holder` for each of `meshes`, where it stands, made simpler when it
@@ -22,6 +24,10 @@ static func add(holder: Node3D, meshes: Array) -> Dictionary:
 	# Copies of one shape are made simple once: it is the slow part of the loading.
 	var shapes: Dictionary[Mesh, ArrayOccluder3D] = {}
 	for drawn: MeshInstance3D in largest:
+		# Full: making the rest simple would only lengthen the loading.
+		if ALL - triangles < SMALLEST:
+			left_out += 1
+			continue
 		if not shapes.has(drawn.mesh):
 			shapes[drawn.mesh] = simple(drawn.mesh.get_faces(), HEAVIEST)
 		var shape := shapes[drawn.mesh]

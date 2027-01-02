@@ -347,6 +347,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** le forme grigie, le forme d'ombra di case e stanze e le rocce lontane, rese semplici, fanno da schermo.
 - **Come si usa:** agisce da sola nel porto. `tools/godot/harbour_trials.tscn` la spegne per confronto.
 - **Misurato:** PC, QHD, 29/12: 0,5-1,4 ms in meno vicino ai muri; acceso contro spento su tutte le viste, media 0,53 ms e massimo 1,18 ([registro](../misure/REGISTRO.md), giro 2).
+- **Ritrovata spenta, 2/1/2027:** la mappa intera (`narrows_zone.gd`) costruisce il porto per conto suo e non la chiamava, quindi nel gioco non agiva. Ora la chiama. Cloud, 136 viste da 34 luoghi: in media 2.207 oggetti disegnati invece di 3.421; banchina da 7.080 a 1.088. Con ogni oggetto di un colore diverso, 134 viste uguali e 29 punti diversi in tutto nelle altre due. Millisecondi sulla mappa intera da misurare. Stessa dimenticanza per la ripartizione della mappa d'ombra delle lampade: al tramonto fino a mezzo milione di triangoli d'ombra in meno.
 - **Limiti:** controllata con immagini ferme: in movimento va guardata. Nelle Pianure non dava guadagno (E-74). Non nasconde le ombre.
 - **Verdetto:** **Buona:** 0,5-1,4 ms di scheda video in meno vicino ai muri (QHD), nulla sulla rupe, immagine identica in 16 viste ferme. Nel giro per interventi la media è 0,53 ms. Manca il controllo in movimento e la misura in Full HD.
 
