@@ -77,6 +77,8 @@ La voce 880 è ricavata dalla lente dell'1/1 ed è la meno sicura: il tetto si r
 
 Chi aggiunge cose sotto il tetto aggiorna l'elenco con `--scrivi` nella stessa PR, così la volta dopo si vede solo la crescita nuova.
 
+**Le stanze contano intere.** Le texture che si caricano solo da vicino (`NearTextures`) entrano tutte nel conto, perché il tetto vale per il punto peggiore: il guadagno lontano dalle stanze qui non si vede. Vale anche per le stanze finte (`RoomSwap`): contano la stanza vera e le sue fotografie.
+
 **Limiti del conteggio.** È calcolato dai file, non letto dalla scheda. Le immagini fatte dal codice, le ombre e lo schermo restano fuori. Le immagini estratte dai `.glb` contano come compresse: su una copia dove `import_compresso` non è stato lanciato il consumo vero è più alto. Confronto con la lente sul PC dell'1/1: 3749 MB contro 3747 (senza le luci delle stanze).
 
 ## Le luci delle stanze
