@@ -2,9 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://bdyp88ixchyhh"
+path.bptc="res://.godot/imported/legno_calpestato_colore.webp-96a76a1ae370fecb0b342768c1e8d218.bptc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
 
 [deps]
 
+source_file="res://assets/art/environments/narrows_porto/interni/lontano/legno_calpestato_colore.webp"
+dest_files=["res://.godot/imported/legno_calpestato_colore.webp-96a76a1ae370fecb0b342768c1e8d218.bptc.ctex"]
 
 [params]
 

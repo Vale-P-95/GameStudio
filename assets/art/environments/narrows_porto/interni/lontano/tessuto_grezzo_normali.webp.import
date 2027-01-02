@@ -2,9 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://c0cfj30yt3mup"
+path.bptc="res://.godot/imported/tessuto_grezzo_normali.webp-50f629fbfd93af5af5b77e993079f21c.bptc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
 
 [deps]
 
+source_file="res://assets/art/environments/narrows_porto/interni/lontano/tessuto_grezzo_normali.webp"
+dest_files=["res://.godot/imported/tessuto_grezzo_normali.webp-50f629fbfd93af5af5b77e993079f21c.bptc.ctex"]
 
 [params]
 

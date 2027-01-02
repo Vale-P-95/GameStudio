@@ -2,9 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://cj340srqfffgl"
+path.bptc="res://.godot/imported/pietra_scalpellata_colore.webp-fe2763374640bc95f70e189c30d468b5.bptc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
 
 [deps]
 
+source_file="res://assets/art/environments/narrows_porto/interni/lontano/pietra_scalpellata_colore.webp"
+dest_files=["res://.godot/imported/pietra_scalpellata_colore.webp-fe2763374640bc95f70e189c30d468b5.bptc.ctex"]
 
 [params]
 

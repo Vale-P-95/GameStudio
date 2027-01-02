@@ -2,9 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://dm7awim17evn6"
+path.bptc="res://.godot/imported/intonaco_calce_colore.webp-28ec3aa71299878f4f4598b3ac1c0652.bptc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
 
 [deps]
 
+source_file="res://assets/art/environments/narrows_porto/interni/lontano/intonaco_calce_colore.webp"
+dest_files=["res://.godot/imported/intonaco_calce_colore.webp-28ec3aa71299878f4f4598b3ac1c0652.bptc.ctex"]
 
 [params]
 

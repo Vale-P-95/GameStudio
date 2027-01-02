@@ -2,9 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://vvilauv4ebi8"
+path.bptc="res://.godot/imported/rovere_scuro_orm.webp-0b8e19416846e50f6d4843014400b768.bptc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
 
 [deps]
 
+source_file="res://assets/art/environments/narrows_porto/interni/lontano/rovere_scuro_orm.webp"
+dest_files=["res://.godot/imported/rovere_scuro_orm.webp-0b8e19416846e50f6d4843014400b768.bptc.ctex"]
 
 [params]
 

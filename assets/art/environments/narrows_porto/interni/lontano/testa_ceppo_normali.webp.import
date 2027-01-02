@@ -2,9 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://bdjh00t06bh2y"
+path.bptc="res://.godot/imported/testa_ceppo_normali.webp-d47dbe35ccf11e62723379acebe060be.bptc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
 
 [deps]
 
+source_file="res://assets/art/environments/narrows_porto/interni/lontano/testa_ceppo_normali.webp"
+dest_files=["res://.godot/imported/testa_ceppo_normali.webp-d47dbe35ccf11e62723379acebe060be.bptc.ctex"]
 
 [params]
 

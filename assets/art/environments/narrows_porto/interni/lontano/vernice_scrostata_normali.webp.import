@@ -2,9 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://btt108g52cgj4"
+path.bptc="res://.godot/imported/vernice_scrostata_normali.webp-3b273d0544f1aabe5bd48e61168254ed.bptc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
 
 [deps]
 
+source_file="res://assets/art/environments/narrows_porto/interni/lontano/vernice_scrostata_normali.webp"
+dest_files=["res://.godot/imported/vernice_scrostata_normali.webp-3b273d0544f1aabe5bd48e61168254ed.bptc.ctex"]
 
 [params]
 

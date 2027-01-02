@@ -2,9 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://ba0m5tl7ns43a"
+path.bptc="res://.godot/imported/rovere_scuro_colore.webp-43365b6f629e202d95c5fd9009b2d9e2.bptc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
 
 [deps]
 
+source_file="res://assets/art/environments/narrows_porto/interni/lontano/rovere_scuro_colore.webp"
+dest_files=["res://.godot/imported/rovere_scuro_colore.webp-43365b6f629e202d95c5fd9009b2d9e2.bptc.ctex"]
 
 [params]
 

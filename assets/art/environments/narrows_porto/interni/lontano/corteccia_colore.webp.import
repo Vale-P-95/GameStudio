@@ -2,9 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://bv5bwdfg6l8qo"
+path.bptc="res://.godot/imported/corteccia_colore.webp-827fec0ef7bf3790a4854ad085b06e87.bptc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
 
 [deps]
 
+source_file="res://assets/art/environments/narrows_porto/interni/lontano/corteccia_colore.webp"
+dest_files=["res://.godot/imported/corteccia_colore.webp-827fec0ef7bf3790a4854ad085b06e87.bptc.ctex"]
 
 [params]
 

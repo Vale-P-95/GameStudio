@@ -2,9 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://skh3ab0mocwc"
+path.bptc="res://.godot/imported/intonaco_calce_orm.webp-dbeec213e658e3fd033106b351d2e61e.bptc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
 
 [deps]
 
+source_file="res://assets/art/environments/narrows_porto/interni/lontano/intonaco_calce_orm.webp"
+dest_files=["res://.godot/imported/intonaco_calce_orm.webp-dbeec213e658e3fd033106b351d2e61e.bptc.ctex"]
 
 [params]
 

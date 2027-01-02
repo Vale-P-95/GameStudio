@@ -2,9 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://duif8ju10s4sx"
+path.bptc="res://.godot/imported/pietra_scalpellata_normali.webp-565237866108c0500999575baf7939de.bptc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
 
 [deps]
 
+source_file="res://assets/art/environments/narrows_porto/interni/lontano/pietra_scalpellata_normali.webp"
+dest_files=["res://.godot/imported/pietra_scalpellata_normali.webp-565237866108c0500999575baf7939de.bptc.ctex"]
 
 [params]
 

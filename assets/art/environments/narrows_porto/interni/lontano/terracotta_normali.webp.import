@@ -2,9 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://cx4fsffr766ge"
+path.bptc="res://.godot/imported/terracotta_normali.webp-6628b3f9f86b286403f6bfb3a1bd87f6.bptc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
 
 [deps]
 
+source_file="res://assets/art/environments/narrows_porto/interni/lontano/terracotta_normali.webp"
+dest_files=["res://.godot/imported/terracotta_normali.webp-6628b3f9f86b286403f6bfb3a1bd87f6.bptc.ctex"]
 
 [params]
 

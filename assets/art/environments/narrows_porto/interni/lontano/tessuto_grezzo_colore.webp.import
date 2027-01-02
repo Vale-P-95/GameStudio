@@ -2,9 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://esgcxslcaph4"
+path.bptc="res://.godot/imported/tessuto_grezzo_colore.webp-c31f48d438b2c27410fa747912ae2233.bptc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
 
 [deps]
 
+source_file="res://assets/art/environments/narrows_porto/interni/lontano/tessuto_grezzo_colore.webp"
+dest_files=["res://.godot/imported/tessuto_grezzo_colore.webp-c31f48d438b2c27410fa747912ae2233.bptc.ctex"]
 
 [params]
 

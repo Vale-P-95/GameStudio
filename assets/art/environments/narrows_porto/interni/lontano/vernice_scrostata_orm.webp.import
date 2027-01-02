@@ -2,9 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://bsq2q04rmn3qv"
+path.bptc="res://.godot/imported/vernice_scrostata_orm.webp-96beee62b0a52cc24051ef89ea8ad2d8.bptc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
 
 [deps]
 
+source_file="res://assets/art/environments/narrows_porto/interni/lontano/vernice_scrostata_orm.webp"
+dest_files=["res://.godot/imported/vernice_scrostata_orm.webp-96beee62b0a52cc24051ef89ea8ad2d8.bptc.ctex"]
 
 [params]
 

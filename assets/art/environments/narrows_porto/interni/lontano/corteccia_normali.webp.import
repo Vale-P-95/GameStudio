@@ -2,9 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://dcfcrsa3xtofq"
+path.bptc="res://.godot/imported/corteccia_normali.webp-f7b149174b9f24a15cd3806e124d9257.bptc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
 
 [deps]
 
+source_file="res://assets/art/environments/narrows_porto/interni/lontano/corteccia_normali.webp"
+dest_files=["res://.godot/imported/corteccia_normali.webp-f7b149174b9f24a15cd3806e124d9257.bptc.ctex"]
 
 [params]
 

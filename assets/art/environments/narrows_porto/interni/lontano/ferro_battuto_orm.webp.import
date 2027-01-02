@@ -2,9 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://dl3cobqs78gfk"
+path.bptc="res://.godot/imported/ferro_battuto_orm.webp-02de28797ccf863bad2de8d2f206b955.bptc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
 
 [deps]
 
+source_file="res://assets/art/environments/narrows_porto/interni/lontano/ferro_battuto_orm.webp"
+dest_files=["res://.godot/imported/ferro_battuto_orm.webp-02de28797ccf863bad2de8d2f206b955.bptc.ctex"]
 
 [params]
 

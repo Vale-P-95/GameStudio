@@ -2,9 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://rubhut5twm2w"
+path.bptc="res://.godot/imported/terracotta_colore.webp-079b30f20a0008221f0e67d39c099944.bptc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
 
 [deps]
 
+source_file="res://assets/art/environments/narrows_porto/interni/lontano/terracotta_colore.webp"
+dest_files=["res://.godot/imported/terracotta_colore.webp-079b30f20a0008221f0e67d39c099944.bptc.ctex"]
 
 [params]
 

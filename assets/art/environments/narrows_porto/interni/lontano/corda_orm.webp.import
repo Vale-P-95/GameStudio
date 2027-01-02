@@ -2,9 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://ci3r06h27n6mk"
+path.bptc="res://.godot/imported/corda_orm.webp-12f72a833888665ec666d14a879ff1f3.bptc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
 
 [deps]
 
+source_file="res://assets/art/environments/narrows_porto/interni/lontano/corda_orm.webp"
+dest_files=["res://.godot/imported/corda_orm.webp-12f72a833888665ec666d14a879ff1f3.bptc.ctex"]
 
 [params]
 
