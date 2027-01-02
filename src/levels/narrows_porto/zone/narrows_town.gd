@@ -48,7 +48,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_words.text += "\nMarea: %s, %+.2f m   U cambia marea" % [water, _sea.level]
 
 
-## The light brings its own water only while the tide is on: otherwise the sea stays where it was put.
+## The light brings its own water only while the tide is on: otherwise the sea stays where it was.
 func show_light(preset: String) -> void:
 	super(preset)
 	if tide != null and not tide.active:

@@ -116,3 +116,34 @@ func test_the_map_costs_what_we_say() -> void:
 func test_old_prints_are_drawn_again_less_often() -> void:
 	assert_float(FootprintField.patience(0.0)).is_equal_approx(0.1, 0.001)
 	assert_float(FootprintField.patience(100.0)).is_greater(FootprintField.patience(10.0))
+
+
+func test_a_print_of_sand_knows_when_the_foot_left_and_when_the_water_came() -> void:
+	var field := _field()
+	var one := field.stamp(
+		Vector3.ONE,
+		Vector3.FORWARD,
+		FootprintField.Kind.BOOT,
+		Vector2(0.11, 0.28),
+		0.05,
+		FootprintField.Surface.SAND
+	)
+	assert_float(one.bytes.decode_float(FootprintField.LIFTED_AT)).is_equal(FootprintField.NOT_YET)
+	assert_bool(FootprintField.is_washed(one)).is_false()
+
+	field.lift(one, 0.5)
+	assert_float(one.bytes.decode_float(FootprintField.LIFTED_AT)).is_equal(0.0)
+	assert_float(one.bytes.decode_float(FootprintField.PUSHED_AT)).is_equal(0.5)
+	assert_float(one.moves_until).is_equal(FootprintField.SLIDES)
+
+	field.wash(one)
+	assert_bool(FootprintField.is_washed(one)).is_true()
+	assert_float(one.life).is_equal_approx(FootprintField.WASHES, 0.001)
+
+
+func test_only_the_squares_with_a_print_are_marked() -> void:
+	var window := Rect2i(Vector2i(-3, 5), Vector2i(8, 8))
+	assert_vector(FootprintField.bits_of([], window)).is_equal(Vector2i.ZERO)
+	# The square -1, 8 wraps to column 7 of row 0; 0, 12 to row 4; 40, 40 is out of the window.
+	var bits := FootprintField.bits_of([Vector2i(-1, 8), Vector2i(0, 12), Vector2i(40, 40)], window)
+	assert_vector(bits).is_equal(Vector2i(1 << 7, 1))

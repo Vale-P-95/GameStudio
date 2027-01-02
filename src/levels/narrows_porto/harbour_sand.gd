@@ -21,34 +21,71 @@ const GRAVEL := {
 	"pool_albedo": "sabbia_colore",
 	"pool_normal": "sabbia_normali",
 }
-## Prints kept: the array of the shader.
-const KEPT := 48
-## Metres between a print and the next (one step of Wren walking), half the width of the gait,
-## and how far the toes turn out (rad).
-const STRIDE := 0.66
-const APART := 0.1
-const TOES_OUT := 0.1
-## Added to what is left of a print of the left foot: the shader mirrors the boot.
-const LEFT_FOOT := 2.0
+## What fills a channel of the maps of the prints, as sand_prints.gdshaderinc reads them: metres,
+## and rise over run.
+const DEEPEST := 0.10
+const STEEPEST := 2.0
+## The two maps: metres across and texels. The fine one is near the eye, the wide one carries the
+## trail away. 5.3 + 3.0 MB.
+const NEAR := Vector2(10.24, 1024)
+const WIDE := Vector2(30.72, 768)
+## Width and length of her boot (m), and how deep it goes walking in dry and in wet sand.
+const BOOT := Vector2(0.108, 0.285)
+const DEPTH := Vector2(0.050, 0.013)
+## Height over the sea where the sand begins to dry, and where it is dry (m).
+const DAMP := Vector2(0.13, 0.24)
+## Seconds the wind takes to smooth a print in dry sand. In wet sand it waits for the water.
+const DRY_LIFE := 900.0
+const WET_LIFE := 2400.0
+## Prints kept in the whole beach, and how many are looked at in a tick for water over them.
+const KEPT := 1200
+const LOOKED_AT := 40
+## How far she sinks in dry sand (m), and how fast she goes down and comes up (1/s).
+const SINKS := 0.035
+const SINK_RATE := 9.0
+## Seconds wet sand stays squeezed dry round a foot that stands on it, and after it left.
+const PALES := 0.12
+const DARKENS := 1.1
+## Speeds (m/s) between which a step goes from the lightest to the heaviest.
+const PACES := Vector2(1.2, 6.5)
+## A fall this fast (m/s) doubles the depth of a print.
+const HARD_FALL := 7.0
 ## Higher than this she may stand on stone or wood: only the ground can tell (m).
 const SAND_TOP := 0.35
 ## What the steps are called on sand (data/porto_suoni.json).
 const SOUND := "sand"
-## What the water takes of a print in a second.
-const WASHED := 3.0
-## Metres round a print beyond which the shader does not see it.
-const PRINT_REACH := 0.28
+
+
+## One print, in the two maps, and where its bottom is.
+class Mark:
+	var near: FootprintField.Print
+	var wide: FootprintField.Print
+	var at := Vector3.ZERO
+	var way := Vector2.UP
+	var damp := 0.0
+
 
 var material := ShaderMaterial.new()
 var sea: HarbourSea
-var walker: Player
+var walker: Player:
+	set(who):
+		walker = who
+		_watch()
 ## Says what the ground at a point (Vector3) is made of, as the steps hear it.
 var floor_at: Callable
 
-var _prints: PackedVector4Array = []
-var _heights: PackedFloat32Array = []
-var _last := Vector3.INF
-var _foot := 1.0
+var near := FootprintField.new()
+var wide := FootprintField.new()
+var spray := SandSpray.new()
+var feet: TreadingFeet
+
+var _marks: Array[Mark] = []
+var _next := 0
+## The print under each foot, while it stands.
+var _under: Array[Mark] = [null, null]
+## x, z, how pale the wet sand is round each foot.
+var _pale: PackedVector4Array = [Vector4.ZERO, Vector4.ZERO]
+var _planter: FootPlanter
 
 
 func _init() -> void:
@@ -57,8 +94,11 @@ func _init() -> void:
 		var named := MAPS + "sabbia_" + String(STATES[part])
 		material.set_shader_parameter(StringName(part + "_albedo"), load(named + "_colore.webp"))
 		material.set_shader_parameter(StringName(part + "_normal"), load(named + "_normali.webp"))
-	material.set_shader_parameter(&"sole_dry", load(MAPS + "orma_asciutta.png"))
-	material.set_shader_parameter(&"sole_wet", load(MAPS + "orma_bagnata.png"))
+	_set_field(near, "near", NEAR)
+	_set_field(wide, "wide", WIDE)
+	# The wide map has larger squares: more prints fall in each.
+	wide.most_in_a_tile = 160
+	add_child(spray)
 
 
 ## Takes from the material of a built shore the gravel on its sand, and the sand by its pools.
@@ -69,23 +109,82 @@ func take_gravel(from: ShaderMaterial) -> void:
 		)
 
 
-func _physics_process(delta: float) -> void:
-	if walker == null or sea == null:
+func _set_field(field: FootprintField, named: String, size: Vector2) -> void:
+	field.named = named
+	field.span = size.x
+	field.side = int(size.y)
+	field.deepest = DEEPEST
+	field.steepest = STEEPEST
+	field.press_seconds = 0.06
+	field.dress(material)
+	add_child(field)
+
+
+## The sun whose light the walls of a print stop.
+func lit_by(sun: DirectionalLight3D) -> void:
+	near.lit_by(sun)
+
+
+func _watch() -> void:
+	if feet != null:
+		feet.queue_free()
+		feet = null
+	_planter = null
+	_under = [null, null]
+	if walker == null:
 		return
-	var at := walker.global_position
-	if walker.is_on_floor():
-		var gone := Vector2(at.x - _last.x, at.z - _last.z)
-		if _last == Vector3.INF or gone.length() > STRIDE * 3.0:
-			_last = at
-		elif gone.length() >= STRIDE:
-			var way := gone.normalized()
-			_foot = -_foot
-			var aside := Vector2(-way.y, way.x) * APART * _foot
-			var foot := Vector3(at.x + aside.x, at.y, at.z + aside.y)
-			if is_sand(foot):
-				tread(foot, way, _foot > 0.0)
-			_last = at
-	_wash(delta)
+	feet = TreadingFeet.new()
+	add_child(feet)
+	feet.watch(walker)
+	_planter = feet.planter()
+	feet.stood.connect(_on_stood)
+	feet.left.connect(_on_left)
+
+
+func _physics_process(delta: float) -> void:
+	if sea == null:
+		return
+	_wash()
+	_squeeze(delta)
+	_sink(delta)
+
+
+func _on_stood(i: int, at: Vector3, way: Vector2, fell: float) -> void:
+	_under[i] = null
+	if not is_sand(at) or depth_of_water(at) > 0.03:
+		return
+	var weight := lerpf(0.85, 1.25, effort()) + clampf(fell / HARD_FALL, 0.0, 1.2)
+	_under[i] = tread(at, way, i == 1, weight)
+	if fell > 2.0:
+		spray.thud(at, clampf(fell / HARD_FALL, 0.0, 1.0), _under[i].damp)
+
+
+func _on_left(i: int, at: Vector3, going: Vector3) -> void:
+	var mark := _under[i]
+	_under[i] = null
+	if mark == null:
+		return
+	var push := effort()
+	near.lift(mark.near, push)
+	wide.lift(mark.wide, push)
+	var toes := Vector3(at.x, mark.at.y, at.z)
+	spray.kick(toes, going, mark.way, 0.25 + 0.75 * push, mark.damp)
+
+
+## How hard she pushes the ground, 0 walking slowly to 1 running.
+func effort() -> float:
+	var pace := Vector2(walker.velocity.x, walker.velocity.z).length()
+	return clampf(inverse_lerp(PACES.x, PACES.y, pace), 0.0, 1.0)
+
+
+func depth_of_water(at: Vector3) -> float:
+	var top := sea.surface_at(at)
+	return 0.0 if is_nan(top) else top - at.y
+
+
+## 0 where the sand is dry, 1 where the waves keep it wet.
+func damp_at(at: Vector3) -> float:
+	return 1.0 - smoothstep(DAMP.x, DAMP.y, at.y - sea.level)
 
 
 ## True where a boot at `at` leaves its print: low by the sea, or on sand among higher rocks.
@@ -95,60 +194,65 @@ func is_sand(at: Vector3) -> bool:
 	return floor_at.is_valid() and floor_at.call(at) == SOUND
 
 
-## Leaves the print of a boot at `at`, walking towards `way` (x, z).
-func tread(at: Vector3, way: Vector2, right: bool) -> void:
-	# Near the water line the sand is firm and keeps the nails of the sole.
-	var wet := at.y - sea.level < 0.17
-	var heading := atan2(way.x, -way.y) + (TOES_OUT if right else -TOES_OUT)
-	var whole := 1.0 if right else 1.0 + LEFT_FOOT
-	_prints.append(Vector4(at.x, at.z, heading, -whole if wet else whole))
-	_heights.append(at.y)
-	if _prints.size() > KEPT:
-		_prints.remove_at(0)
-		_heights.remove_at(0)
-	_tell()
+## Leaves the print of a boot at `at`, toes along `way` (x, z). `weight` multiplies its depth.
+func tread(at: Vector3, way: Vector2, right: bool, weight := 1.0) -> Mark:
+	var mark := Mark.new()
+	mark.at = at
+	mark.way = way
+	mark.damp = damp_at(at)
+	var deep := lerpf(DEPTH.x, DEPTH.y, mark.damp) * weight
+	var kind := FootprintField.Kind.BOOT
+	var sand := FootprintField.Surface.SAND + mark.damp
+	var life := lerpf(DRY_LIFE, WET_LIFE, mark.damp)
+	var toes := Vector3(way.x, 0.0, way.y)
+	mark.near = near.stamp(at, toes, kind, BOOT, deep, sand, not right, life)
+	mark.wide = wide.stamp(at, toes, kind, BOOT, deep, sand, not right, life)
+	_marks.append(mark)
+	if _marks.size() > KEPT:
+		_marks = _marks.slice(KEPT / 16)
+	return mark
 
 
 ## How many prints are still to be seen.
 func prints_left() -> int:
-	return _prints.size()
+	return _marks.size()
 
 
-func _wash(delta: float) -> void:
-	var changed := false
-	for i in range(_prints.size() - 1, -1, -1):
-		var print_now := _prints[i]
-		var top := sea.surface_at(Vector3(print_now.x, _heights[i], print_now.y))
-		if is_nan(top) or top < _heights[i] + 0.004:
-			continue
-		var foot := LEFT_FOOT if absf(print_now.w) > 1.5 else 0.0
-		var left := absf(print_now.w) - foot - WASHED * delta
-		changed = true
-		if left <= 0.0:
-			_prints.remove_at(i)
-			_heights.remove_at(i)
+## A few prints in turn: those with water over them are smoothed out.
+func _wash() -> void:
+	for n in mini(LOOKED_AT, _marks.size()):
+		_next = _next - 1 if _next > 0 else _marks.size() - 1
+		if _next < 0 or _next >= _marks.size():
+			return
+		var mark := _marks[_next]
+		if depth_of_water(mark.at) > 0.004:
+			near.wash(mark.near)
+			wide.wash(mark.wide)
+			_marks.remove_at(_next)
+
+
+func _squeeze(delta: float) -> void:
+	for i in _under.size():
+		var mark := _under[i]
+		var now := _pale[i]
+		if mark != null and mark.damp > 0.0:
+			if Vector2(now.x, now.y).distance_to(Vector2(mark.at.x, mark.at.z)) > 0.01:
+				now = Vector4(mark.at.x, mark.at.z, 0.0, 0.0)
+			now.z = minf(now.z + delta / PALES, 1.0)
+		elif now.z > 0.0:
+			now.z = maxf(now.z - delta / DARKENS, 0.0)
 		else:
-			print_now.w = signf(print_now.w) * (left + foot)
-			_prints[i] = print_now
-	if changed:
-		_tell()
+			continue
+		_pale[i] = now
+		material.set_shader_parameter(&"squeezed", _pale)
 
 
-func _tell() -> void:
-	var said := _prints.duplicate()
-	said.resize(KEPT)
-	material.set_shader_parameter(&"prints", said)
-	material.set_shader_parameter(&"print_count", _prints.size())
-	material.set_shader_parameter(&"print_box", box_of(_prints))
-
-
-## x, z of the two corners of the ground that `these` prints can touch.
-static func box_of(these: PackedVector4Array) -> Vector4:
-	var low := Vector2.INF
-	var high := -Vector2.INF
-	for one in these:
-		low = low.min(Vector2(one.x, one.y))
-		high = high.max(Vector2(one.x, one.y))
-	low -= Vector2.ONE * PRINT_REACH
-	high += Vector2.ONE * PRINT_REACH
-	return Vector4(low.x, low.y, high.x, high.y)
+## Her boots go down into dry sand.
+func _sink(delta: float) -> void:
+	if _planter == null:
+		return
+	var deep := 0.0
+	var at := walker.global_position
+	if walker.is_on_floor() and is_sand(at):
+		deep = SINKS * (1.0 - damp_at(at))
+	_planter.sink = lerpf(_planter.sink, deep, 1.0 - exp(-SINK_RATE * delta))

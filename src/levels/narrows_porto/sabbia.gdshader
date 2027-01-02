@@ -4,12 +4,10 @@ shader_type spatial;
 // who walks on it, only in light and shade so that feet and ground still meet.
 
 #include "res://assets/art/shaders/harbour_shore.gdshaderinc"
+#include "res://src/levels/narrows_porto/sand_prints.gdshaderinc"
 
-const int PRINTS = 48;
 // Metres covered by one tile of the textures.
 const float TILE = 1.9;
-// Metres covered by the picture of one print, and the height its red channel spans (m).
-const vec2 SOLE = vec2(0.22, 0.44);
 
 uniform sampler2D dry_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D dry_normal : filter_linear_mipmap_anisotropic, repeat_enable;
@@ -21,8 +19,6 @@ uniform sampler2D shell_albedo : source_color, filter_linear_mipmap_anisotropic,
 uniform sampler2D shell_normal : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D trod_albedo : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D trod_normal : filter_linear_mipmap_anisotropic, repeat_enable;
-uniform sampler2D sole_dry : filter_linear_mipmap, repeat_disable;
-uniform sampler2D sole_wet : filter_linear_mipmap, repeat_disable;
 
 // The gravel of a built shore and the damp sand by its pools, by the colour of its vertices: red is
 // how far the pools are (up to a half), green how damp, blue the gravel. The bed has none: white.
@@ -32,12 +28,8 @@ uniform sampler2D pool_albedo : source_color, filter_linear_mipmap_anisotropic, 
 uniform sampler2D pool_normal : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D gravel_spots : hint_default_black, filter_linear_mipmap, repeat_enable;
 
-// x, z, heading (rad), and how much is left of it, plus 2 for a left foot; below zero it was
-// trodden on wet sand.
-uniform vec4 prints[PRINTS];
-uniform int print_count = 0;
-// x, z of the two corners of the ground the prints can touch.
-uniform vec4 print_box = vec4(-1e9, -1e9, 1e9, 1e9);
+// The last two feet on wet sand: x, z, how much it is still squeezed dry round them (0-1).
+uniform vec4 squeezed[2];
 
 varying vec3 world_at;
 varying vec3 world_normal;
@@ -45,36 +37,6 @@ varying vec3 world_normal;
 void vertex() {
 	world_at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	world_normal = normalize(MODEL_NORMAL_MATRIX * NORMAL);
-}
-
-// Height (m), broken sand and how wet it was when trodden, at a point.
-vec3 trodden(vec2 at) {
-	vec3 sum = vec3(0.0);
-	for (int i = 0; i < print_count; i++) {
-		vec2 off = at - prints[i].xy;
-		if (dot(off, off) > 0.07) {
-			continue;
-		}
-		float c = cos(prints[i].z);
-		float s = sin(prints[i].z);
-		// Toes towards the heading, which is the top of the picture.
-		vec2 uv = vec2(off.x * c - off.y * s, -(off.x * s + off.y * c)) / SOLE + 0.5;
-		if (any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) {
-			continue;
-		}
-		bool wet = prints[i].w < 0.0;
-		float left = abs(prints[i].w);
-		// The picture is a right boot: the left one is its mirror.
-		if (left > 1.5) {
-			left -= 2.0;
-			uv.x = 1.0 - uv.x;
-		}
-		vec2 there = wet ? textureLod(sole_wet, uv, 0.0).rg : textureLod(sole_dry, uv, 0.0).rg;
-		sum.x += (there.r - 0.5) * (wet ? 0.026 : 0.042) * left;
-		sum.y = max(sum.y, there.g * left);
-		sum.z = max(sum.z, wet ? smoothstep(0.0, -0.004, (there.r - 0.5) * 0.026) * left : 0.0);
-	}
-	return sum;
 }
 
 // Adds one state, taken twice so that its tile does not show from above: `turned` chooses
@@ -100,6 +62,7 @@ void lay(sampler2D albedo, sampler2D bumps_of, float weight, vec2 uv, vec2 other
 
 void fragment() {
 	vec2 at = world_at.xz;
+	SandPrint mark = print_at(at, world_at - CAMERA_POSITION_WORLD);
 	vec3 left = shore_at(world_at, at, world_normal.y);
 	float over = world_at.y - sea_level;
 	float rough_edge = (shore_noise(at * 1.3) - 0.5) * 0.07 + (shore_noise(at * 5.0) - 0.5) * 0.025;
@@ -118,14 +81,20 @@ void fragment() {
 	}
 	firm *= 1.0 - shells;
 
-	vec2 uv = at / TILE;
+	// Dry sand that was moved is loose: it has the grain of the trodden one.
+	if (mark.dry > 0.1) {
+		walked = max(walked, smoothstep(0.1, 0.7, mark.dry));
+	}
+	vec2 uv = (at + mark.shift) / TILE;
 	vec2 other = vec2(uv.x * 0.788 + uv.y * 0.616, -uv.x * 0.616 + uv.y * 0.788) * 0.83 + 0.37;
 	float turned = 0.0;
 	if (firm + shells + high > 0.0) {
 		turned = smoothstep(0.4, 0.6, shore_noise(at * 0.6 + 3.0) * 0.75 + shore_noise(at * 2.7) * 0.25);
 	}
-	vec4 grads = vec4(dFdx(uv), dFdy(uv));
-	vec4 other_grads = vec4(dFdx(other), dFdy(other));
+	// Of the flat sand: in a hole the point seen jumps from wall to bottom.
+	vec4 grads = vec4(dFdx(at), dFdy(at)) / TILE;
+	vec4 other_grads = vec4(grads.x * 0.788 + grads.y * 0.616, -grads.x * 0.616 + grads.y * 0.788,
+			grads.z * 0.788 + grads.w * 0.616, -grads.z * 0.616 + grads.w * 0.788) * 0.83;
 	float total = max(under + firm + shells + high, 0.001);
 	vec3 colour = vec3(0.0);
 	vec2 tilt = vec2(0.0);
@@ -152,27 +121,42 @@ void fragment() {
 	// Broad patches of tone.
 	colour *= 0.92 + 0.16 * shore_noise(at * 0.27 + 11.0);
 
-	vec3 mark = vec3(0.0);
-	vec2 slope = vec2(0.0);
-	if (print_count > 0 && all(greaterThanEqual(at, print_box.xy))
-			&& all(lessThanEqual(at, print_box.zw))) {
-		mark = trodden(at);
-		float e = 0.005;
-		slope = vec2(trodden(at + vec2(e, 0.0)).x - trodden(at - vec2(e, 0.0)).x,
-				trodden(at + vec2(0.0, e)).x - trodden(at - vec2(0.0, e)).x) / (2.0 * e);
-	}
-
 	// Under the sea there is no film to shine: the water over it has its own mirror.
 	float film = left.y * left.y * smoothstep(-0.25, 0.0, over);
 	// The wet state is already darker than the dry one: only a little more for the water in it.
 	colour *= mix(1.0, 0.72, left.x);
-	colour *= 1.0 - 0.06 * mark.y * (1.0 - left.x) - clamp(-mark.x * 9.0, 0.0, 0.2) - 0.14 * mark.z;
-
-	vec2 lean = vec2(tilt.x, -tilt.y) * (1.0 - 0.55 * film) - slope * 1.2;
+	// Weight on wet sand opens its grains and the water sinks in: it pales round the foot, then
+	// darkens again.
+	float pale = 0.0;
+	if (left.x > 0.0 && squeezed[0].z + squeezed[1].z > 0.0) {
+		for (int i = 0; i < 2; i++) {
+			if (squeezed[i].z > 0.0) {
+				pale = max(pale, squeezed[i].z * (1.0 - smoothstep(0.10, 0.24, length(at - squeezed[i].xy))));
+			}
+		}
+		pale *= left.x;
+		film *= 1.0 - pale;
+		colour *= 1.0 + 0.30 * pale;
+	}
+	vec2 lean = vec2(tilt.x, -tilt.y) * (1.0 - 0.55 * film);
+	if (mark.dry + mark.wet + abs(mark.height) + abs(mark.slope.x) + abs(mark.slope.y) > 0.0) {
+		// Under the dry crust the sand is damp, and less sky gets down there.
+		float deep = clamp(-mark.height / 0.05, 0.0, 1.0);
+		colour *= mix(vec3(1.0), vec3(0.80, 0.76, 0.72), mark.dry * deep);
+		colour *= 1.0 - mark.wet * (0.10 + 0.20 * clamp(-mark.height / 0.010, 0.0, 1.0)) * (1.0 - pale);
+		// What a shadow takes away is the sun alone: much at noon, little when it is low over the sea.
+		float sunny = near_sun.y / (near_sun.y + 0.28);
+		// A wall that turns away from it and one that another wall hides are the same shadow, once.
+		vec3 pressed = normalize(vec3(-mark.slope.x, 1.0, -mark.slope.y));
+		float away = clamp(1.0 - dot(pressed, near_sun) / max(near_sun.y, 0.05), 0.0, 1.0);
+		float hidden = max(mark.shade, near_sun.y > 0.02 ? away : 0.0);
+		colour *= mix(vec3(1.0), vec3(0.10, 0.12, 0.16), hidden * sunny);
+		lean -= mark.slope * (1.0 - hidden * sunny);
+	}
 	vec3 face = normalize(world_normal + vec3(lean.x, 0.0, lean.y));
 	float shine = mix(mix(0.93, 0.6, left.x), 0.1, film);
 	// The water standing in a print is not a mirror: it would read as a white sticker.
-	shine = mix(shine, max(shine, 0.4), mark.z);
+	shine = mix(shine, max(shine, 0.4), mark.wet);
 	NORMAL = normalize((VIEW_MATRIX * vec4(face, 0.0)).xyz);
 	ALBEDO = mix(colour, vec3(0.86, 0.89, 0.88), left.z * 0.85);
 	ROUGHNESS = mix(shine, 0.7, left.z);

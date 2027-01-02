@@ -1,32 +1,80 @@
-## The ground the prints of the harbour sand can touch: outside it a shader need not look for them.
+## The prints on the sand of the harbour: how wet sand and dry sand take a boot, what the water does
+## to a print, and that the shader reads what the maps are given.
 extends GdUnitTestSuite
 
 const SHORE := "res://assets/art/environments/narrows_riva/riva_porto.glb"
+const INCLUDE := "res://src/levels/narrows_porto/sand_prints.gdshaderinc"
 
 
-func test_box_holds_every_print_and_its_reach() -> void:
-	var prints := PackedVector4Array([Vector4(1.0, 5.0, 0.0, 1.0), Vector4(-2.0, 3.0, 1.0, -1.0)])
+## A sea that stands still over everything lower than `top`.
+class StillSea:
+	extends HarbourSea
+	var top := -0.3
 
-	var box := HarbourSand.box_of(prints)
+	func _ready() -> void:
+		set_process(false)
+		set_physics_process(false)
 
-	var reach := HarbourSand.PRINT_REACH
-	assert_vector(Vector2(box.x, box.y)).is_equal_approx(
-		Vector2(-2.0 - reach, 3.0 - reach), Vector2.ONE * 0.001
-	)
-	assert_vector(Vector2(box.z, box.w)).is_equal_approx(
-		Vector2(1.0 + reach, 5.0 + reach), Vector2.ONE * 0.001
-	)
-
-
-func test_reach_covers_what_the_shader_looks_at() -> void:
-	# The shader leaves a print beyond a squared distance of 0.07, and looks 5 mm to each side.
-	assert_float(HarbourSand.PRINT_REACH).is_greater(sqrt(0.07) + 0.005)
+	func surface_at(at: Vector3) -> float:
+		return top if at.y < top else NAN
 
 
-func test_box_of_no_print_holds_nothing() -> void:
-	var box := HarbourSand.box_of(PackedVector4Array())
+func _sand() -> HarbourSand:
+	var sand: HarbourSand = auto_free(HarbourSand.new())
+	sand.sea = auto_free(StillSea.new())
+	sand.sea.level = -0.3
+	return sand
 
-	assert_bool(box.x > box.z and box.y > box.w).is_true()
+
+func test_the_shader_reads_the_units_the_maps_are_written_in() -> void:
+	var code := FileAccess.get_file_as_string(INCLUDE)
+	assert_str(code).contains("PRINT_DEEPEST = %.2f;" % HarbourSand.DEEPEST)
+	assert_str(code).contains("PRINT_STEEPEST = %.1f;" % HarbourSand.STEEPEST)
+	var squares := Vector2(HarbourSand.NEAR.y, HarbourSand.WIDE.y) / FootprintField.TILE
+	assert_str(code).contains("NEAR_SQUARES = %d;" % squares.x)
+	assert_str(code).contains("WIDE_SQUARES = %d;" % squares.y)
+
+
+func test_sand_without_prints_reads_no_map() -> void:
+	var sand := _sand()
+	var bare: Variant = sand.material.get_shader_parameter(&"near_trodden")
+	assert_bool(bare == null or bare == Vector2i.ZERO).is_true()
+
+
+func test_the_sand_gets_both_maps() -> void:
+	var sand := _sand()
+	for map: StringName in [&"near_map", &"wide_map"]:
+		assert_object(sand.material.get_shader_parameter(map)).is_instanceof(Texture2DRD)
+
+
+func test_a_boot_goes_deeper_in_dry_sand_than_in_wet() -> void:
+	var sand := _sand()
+	var dry := sand.tread(Vector3(0.0, 0.0, 0.0), Vector2.UP, true)
+	var wet := sand.tread(Vector3(2.0, -0.25, 0.0), Vector2.UP, true)
+	assert_float(dry.damp).is_equal(0.0)
+	assert_float(wet.damp).is_equal(1.0)
+	assert_float(dry.near.bytes.decode_float(32)).is_greater(wet.near.bytes.decode_float(32) * 2.0)
+
+
+func test_water_over_a_print_takes_it_and_leaves_the_dry_ones() -> void:
+	var sand := _sand()
+	var low := sand.tread(Vector3(0.0, -0.25, 0.0), Vector2.UP, true)
+	sand.tread(Vector3(0.0, 0.0, 1.0), Vector2.UP, false)
+	sand._wash()
+	assert_int(sand.prints_left()).is_equal(2)
+	(sand.sea as StillSea).top = -0.2
+	for tick in 3:
+		sand._wash()
+	assert_int(sand.prints_left()).is_equal(1)
+	assert_bool(FootprintField.is_washed(low.near)).is_true()
+	assert_bool(FootprintField.is_washed(low.wide)).is_true()
+
+
+func test_the_beach_remembers_no_more_prints_than_it_should() -> void:
+	var sand := _sand()
+	for i in HarbourSand.KEPT + 10:
+		sand.tread(Vector3(i * 0.7, 0.0, 0.0), Vector2.RIGHT, i % 2 == 0)
+	assert_int(sand.prints_left()).is_less_equal(HarbourSand.KEPT)
 
 
 func test_the_beach_ends_as_the_bed_goes_on() -> void:

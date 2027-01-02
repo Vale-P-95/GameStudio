@@ -1,6 +1,6 @@
-## Footprints that stay on snow and mud: the foot sinks, the edge rises, the track softens with time
-## and can be followed. Every print keeps its shape (boot, paw, hoof, furrow), so a track tells who
-## made it.
+## Footprints that stay on snow, mud and sand: the foot sinks, the edge rises, the track softens
+## with time and can be followed. Every print keeps its shape (boot, paw, hoof, furrow), so a track
+## tells who made it.
 ##
 ## The prints live in a list. A square map around the camera, two centimetres to a texel, shows the
 ## ones nearby: a small compute shader draws the squares of the map that changed, never the whole
@@ -12,18 +12,31 @@ class_name FootprintField
 extends Node
 
 enum Kind { BOOT, PAW, HOOF, FURROW }
-enum Surface { SNOW, MUD }
+## Sand is given by how damp it is: 2 dry, 3 wet, and anything between.
+enum Surface { SNOW, MUD, SAND, WET_SAND }
 
 const SHADER := preload("res://src/rendering/footprint_field.glsl")
 ## Texels of a square of the map: the smallest piece drawn when the ground moves or grows old.
 const TILE := 128
 ## Copies of the map, each half as wide, for the prints seen from afar.
 const MIPS := 3
-const FLOATS := 12
+const FLOATS := 16
 ## Prints sent to the graphics card in one frame, at most.
 const MOST_SENT := 1024
-## Prints that one square of the map can hold. The oldest leave first.
+## Prints that one square of the map can hold, unless told otherwise. The oldest leave first.
 const MOST_IN_A_TILE := 64
+## Squares looked at in a frame to find one whose prints have grown old.
+const LOOKED_AT := 16
+## Seconds a print of sand is still moving after the foot left, and after water came over it.
+const SLIDES := 1.5
+const WASHES := 0.8
+## Where a print keeps the moment the foot left, the moment the water came and the strength of the
+## push (bytes).
+const LIFTED_AT := 48
+const WASHED_AT := 52
+const PUSHED_AT := 56
+## Written in place of a moment that has not come.
+const NOT_YET := -1.0
 ## Metres around a print where its raised edge can still be seen.
 const EDGE := 0.12
 ## The value of flat ground: whole bytes, so that nothing comes out as exactly nothing.
@@ -36,6 +49,8 @@ class Print:
 	var reach := 0.0
 	var born := 0.0
 	var life := 0.0
+	## The last moment it has to be drawn again at every frame.
+	var moves_until := 0.0
 	var bytes := PackedByteArray()
 
 
@@ -54,6 +69,14 @@ class Print:
 @export var most_prints := 4096
 ## Speed of the clock of the prints: a snowfall can fill them sooner.
 @export var haste := 1.0
+## Metres and rise over run that fill a channel of the map: the smaller, the finer its steps.
+@export var deepest := 0.25
+@export var steepest := 2.5
+## Prints that one square of the map can hold.
+@export var most_in_a_tile := MOST_IN_A_TILE
+## The start of the names the shader gives to its map, window and sun: two fields, one fine and one
+## wide, can then share a ground.
+@export var named := "footprint"
 
 var _clock := 0.0
 var _cells: Dictionary[Vector2i, Array] = {}
@@ -64,6 +87,12 @@ var _grounds: Array[Object] = []
 var _homes: Dictionary[Vector2i, Vector2i] = {}
 var _drawn_at: Dictionary[Vector2i, float] = {}
 var _next_slot := 0
+## The window whose squares have all been drawn.
+var _arrived := Rect2i()
+## The squares of the map with a print in them, a bit each, and for which window they were found.
+var _trodden := Vector2i.ZERO
+var _trodden_in := Rect2i()
+var _trodden_old := true
 var _drawn_texels := 0
 var _sun: DirectionalLight3D
 var _picture := Texture2DRD.new()
@@ -82,13 +111,13 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	for ground in _grounds:
 		if is_instance_valid(ground):
-			_tell(ground, "footprint_window", Vector4.ZERO)
+			_tell(ground, named + "_window", Vector4.ZERO)
 	RenderingServer.call_on_render_thread(_release)
 
 
 ## Lets a ground read the prints: a ShaderMaterial, or the material of a Terrain3D.
 func dress(ground: Object) -> void:
-	_tell(ground, "footprint_map", _picture)
+	_tell(ground, named + "_map", _picture)
 	_grounds.append(ground)
 
 
@@ -106,10 +135,10 @@ func stamp(
 	kind: Kind,
 	size: Vector2,
 	depth: float,
-	surface := Surface.SNOW,
+	surface: float = Surface.SNOW,
 	left := false,
 	lasting := -1.0
-) -> void:
+) -> Print:
 	var flat := Vector2(way.x, way.z).normalized()
 	if flat == Vector2.ZERO:
 		flat = Vector2.UP
@@ -119,9 +148,37 @@ func stamp(
 	one.born = _clock
 	one.life = lasting
 	if lasting < 0.0:
-		one.life = snow_life if surface == Surface.SNOW else mud_life
+		one.life = snow_life if int(surface) == Surface.SNOW else mud_life
+	one.moves_until = _clock + press_seconds
 	one.bytes = packed(one, flat, size, depth, kind, surface, left)
 	_keep(one)
+	return one
+
+
+## The foot leaves a print of sand: its walls slide in. `push` (0..1) is how hard it pushed off.
+func lift(one: Print, push := 0.0) -> void:
+	one.bytes.encode_float(LIFTED_AT, _clock)
+	one.bytes.encode_float(PUSHED_AT, push)
+	_stir(one, SLIDES)
+
+
+## Water has come over a print of sand: it is smoothed out and then forgotten.
+func wash(one: Print) -> void:
+	if is_washed(one):
+		return
+	one.bytes.encode_float(WASHED_AT, _clock)
+	one.life = _clock - one.born + WASHES
+	_stir(one, WASHES + 0.1)
+
+
+static func is_washed(one: Print) -> bool:
+	return one.bytes.decode_float(WASHED_AT) >= 0.0
+
+
+func _stir(one: Print, seconds: float) -> void:
+	one.moves_until = maxf(one.moves_until, _clock + seconds)
+	if not _fresh.has(one):
+		_fresh.append(one)
 
 
 ## A groove from one place to another: a dragged toe, a tail, a sled.
@@ -208,7 +265,7 @@ static func bytes_of_map(texels: int) -> int:
 
 ## A print as the shader reads it.
 static func packed(
-	one: Print, way: Vector2, size: Vector2, depth: float, kind: int, surface: int, left: bool
+	one: Print, way: Vector2, size: Vector2, depth: float, kind: int, surface: float, left: bool
 ) -> PackedByteArray:
 	var seed_value := absf(fmod(sin(one.at.x * 12.9898 + one.at.y * 78.233) * 43758.5453, 1.0))
 	return (
@@ -225,7 +282,11 @@ static func packed(
 				depth,
 				-1.0 - kind if left else float(kind),
 				surface,
-				seed_value
+				seed_value,
+				NOT_YET,
+				NOT_YET,
+				0.0,
+				0.0
 			]
 		)
 		. to_byte_array()
@@ -247,6 +308,7 @@ func _process(delta: float) -> void:
 	var corner := Vector2i((middle / metres).round()) - Vector2i.ONE * (tiles / 2)
 	var window := Rect2i(corner, Vector2i.ONE * tiles)
 	_publish(middle, (span - metres) * 0.5)
+	_mark_trodden(window)
 
 	var sent := PackedByteArray()
 	var orders: Array[PackedInt32Array] = []
@@ -297,8 +359,9 @@ func _walk() -> void:
 
 func _keep(one: Print) -> void:
 	for cell in cells_around(one.at, one.reach, _tile_metres()):
+		_trodden_old = _trodden_old or not _cells.has(cell)
 		var here: Array = _cells.get_or_add(cell, [])
-		if here.size() >= MOST_IN_A_TILE:
+		if here.size() >= most_in_a_tile:
 			var passing := here.find_custom(func(old: Print) -> bool: return old.life > 0.0)
 			here.remove_at(maxi(passing, 0))  # the track of a quest stays
 		here.append(one)
@@ -319,16 +382,26 @@ func _drop(one: Print) -> void:
 			_cells[cell].erase(one)
 			if _cells[cell].is_empty():
 				_cells.erase(cell)
+				_trodden_old = true
 
 
 ## Squares of ground that have just come into the map.
 func _draw_arrivals(window: Rect2i, orders: Array[PackedInt32Array], sent: PackedByteArray) -> void:
+	if window == _arrived:
+		return
+	var all := true
 	for y in range(window.position.y, window.end.y):
 		for x in range(window.position.x, window.end.x):
 			var cell := Vector2i(x, y)
 			var slot := slot_of(cell, window.size.x)
-			if _homes.get(slot) != cell and _draw_cell(cell, orders, sent):
+			if _homes.get(slot) == cell:
+				continue
+			if _draw_cell(cell, orders, sent):
 				_homes[slot] = cell
+			else:
+				all = false
+	if all:
+		_arrived = window
 
 
 ## The feet that are sinking now: only the texels they touch.
@@ -347,7 +420,7 @@ func _draw_fresh(window: Rect2i, orders: Array[PackedInt32Array], sent: PackedBy
 			continue
 		if not _send(texels_around(one.at, one.reach, texel), here, orders, sent):
 			still.append(one)
-		elif _clock - one.born <= press_seconds:
+		elif _clock <= one.moves_until:
 			still.append(one)
 	_fresh = still
 
@@ -356,7 +429,7 @@ func _draw_fresh(window: Rect2i, orders: Array[PackedInt32Array], sent: PackedBy
 func _draw_aging(window: Rect2i, orders: Array[PackedInt32Array], sent: PackedByteArray) -> void:
 	var left := aging_tiles_per_frame
 	var count := window.get_area()
-	for i in count:
+	for i in mini(LOOKED_AT, count):
 		if left <= 0:
 			return
 		_next_slot = (_next_slot + 1) % count
@@ -383,6 +456,7 @@ func _draw_cell(cell: Vector2i, orders: Array[PackedInt32Array], sent: PackedByt
 	_drawn_at[cell] = _clock
 	if alive.is_empty():
 		_cells.erase(cell)
+		_trodden_old = true
 		_drawn_at.erase(cell)
 	elif alive.size() < here.size():
 		_cells[cell] = alive
@@ -407,6 +481,33 @@ func _send(
 	return true
 
 
+## Tells the grounds which squares have prints, so that the others cost them nothing to draw.
+func _mark_trodden(window: Rect2i) -> void:
+	if not _trodden_old and window == _trodden_in:
+		return
+	_trodden_old = false
+	_trodden_in = window
+	var now := bits_of(_cells.keys(), window)
+	if now == _trodden:
+		return
+	_trodden = now
+	for ground in _grounds:
+		_tell(ground, named + "_trodden", now)
+
+
+## One bit for each square of a map of at most 8 x 8, set where `cells` fall inside the window.
+static func bits_of(cells: Array, window: Rect2i) -> Vector2i:
+	var words: Array[int] = [0, 0]
+	for cell: Vector2i in cells:
+		if window.has_point(cell):
+			var slot := slot_of(cell, window.size.x)
+			var bit := slot.y * window.size.x + slot.x
+			if bit < 64:
+				words[bit / 32] |= 1 << (bit % 32)
+	# The shader reads 32 bits without a sign.
+	return Vector2i(words[0], words[1])
+
+
 func _tile_metres() -> float:
 	return span * TILE / side
 
@@ -416,8 +517,8 @@ func _publish(middle: Vector2, reach: float) -> void:
 	if _sun != null and is_instance_valid(_sun) and _sun.is_visible_in_tree():
 		towards = _sun.global_basis.z
 	for ground in _grounds:
-		_tell(ground, "footprint_window", Vector4(middle.x, middle.y, reach, 1.0 / span))
-		_tell(ground, "footprint_sun", towards)
+		_tell(ground, named + "_window", Vector4(middle.x, middle.y, reach, 1.0 / span))
+		_tell(ground, named + "_sun", towards)
 
 
 func _tell(ground: Object, input: String, value: Variant) -> void:
@@ -500,7 +601,9 @@ func _step(
 			)
 			bytes.append_array(
 				(
-					PackedFloat32Array([texel * (1 << mip), now, pressing, 0.0, 0.0, 0.0])
+					PackedFloat32Array(
+						[texel * (1 << mip), now, pressing, deepest, steepest, WASHES]
+					)
 					. to_byte_array()
 				)
 			)
