@@ -54,7 +54,7 @@ Nello spazio della barca l'asse lungo è **x** e le altezze partono da sotto la 
 
 ### Limiti di oggi
 
-- `strike` divide per la sola massa, mentre `step` conta anche l'acqua trascinata: le tue spinte danno un'accelerazione troppo forte, circa 10% in avanti e 80% di traverso, e di traverso una velocità a regime più alta di circa il 40% (calcolato con `FloatingHull` il 2/1/2027). Tieni l'applicazione delle forze **in un solo punto**, così si cambia quando Claude aggiungerà un ingresso per le forze continue.
+- `strike` divide per la sola massa, mentre `step` conta anche l'acqua trascinata: le tue spinte danno un'accelerazione troppo forte, circa 10% in avanti e 80% di traverso, e di traverso una velocità a regime più alta di circa il 40% (calcolato con `FloatingHull` il 2/1/2027). La PR [1159](https://github.com/Vale-P-95/GameStudio/pull/1159), sopra la 1140, aggiunge l'ingresso giusto: **`push(at: Vector3, force: Vector3)`**, punto nel mondo e newton, da richiamare prima di ogni `step`; più chiamate si sommano, ognuna nel suo punto. Quando è unita usa quello per vela, timone e remi; `strike` resta per i colpi.
 - Una chiamata a `strike` per ogni forza, mai sommarle prima: due spinte opposte a prua e poppa fanno ruotare lo scafo. `haul` della PR 1140 tiene una forza sola.
 - `stream` si legge in un punto solo, al centro. La corrente va data dal primo passo o fatta crescere piano: se cambia di colpo, lo scafo prende subito la sua velocità.
 - La resistenza laterale agisce nel centro di massa: da sola non fa ruotare lo scafo.

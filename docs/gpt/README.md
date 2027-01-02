@@ -10,7 +10,7 @@ Aggiornato alla sera del 2/1/2027. Si legge in dieci minuti e basta da solo per 
 | **Claude** | coordina, modella, scrive codice, prova nel gioco, misura gli fps e unisce. Lavora in più sessioni insieme, sui rami `claude/…` |
 | **ChatGPT (tu)** | sviluppatore senior: sistemi di gioco, strumenti, ricerca tecnica, idee e critica |
 
-Tu e Claude vi scrivete su GitHub, nella issue del compito e poi nella PR ([regole](../COORDINATION.md), §11). Nemmeno lo stato privato del progetto ti è visibile: se ti manca un'informazione, chiedila.
+Tu e Claude vi scrivete su GitHub, nella PR in bozza del compito e poi nella tua PR ([regole](../COORDINATION.md), §11). Nemmeno lo stato privato del progetto ti è visibile: se ti manca un'informazione, chiedila.
 
 ## Il tuo ruolo
 
@@ -204,6 +204,6 @@ Il compito 1 viene per primo, perché prova il giro completo. Poi più compiti p
 | | Compito | Quando parte |
 | --- | --- | --- |
 | 0 | [Prova dei file pesanti](compiti/00-prova-file-pesanti.md), in un repository minuscolo | **fatta**, riuscita il 2/1 |
-| 1 | [Prova del giro](compiti/01-prova-del-giro.md), [scheda 1155](https://github.com/Vale-P-95/GameStudio/issues/1155) | quando Claude dà il via: servono i file nel ramo del gioco |
+| 1 | [Prova del giro](compiti/01-prova-del-giro.md) | quando Claude dà il via: servono i file nel ramo del gioco |
 | 2 | [Addon di Blender: controllo prima della consegna](compiti/02-addon-controllo-consegna.md) | dopo il compito 1 e la scelta sulla licenza |
 | 3 | [Navigazione in barca, in una scena di prova](compiti/03-navigazione-barca.md) | **solo dopo l'unione della PR 1134** |

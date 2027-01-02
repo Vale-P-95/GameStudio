@@ -30,7 +30,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 | D-104 | 30/12/2026 | Il Wren precedente è archiviato. In tutto (gioco, prove, tavole, animazioni e documenti) si usa solo il Wren nuovo. Le PR 563 e 580, sul corpo precedente, sono chiuse senza unirle | Valerio, chat del progetto del 30/12/2026; [stato](stato/wren.md) | Approvata |
 | D-126 | 01/01/2027 | **Ciò che si modella deve essere funzionale e funzionare anche nella realtà**, nei limiti del possibile | Valerio, chat del progetto, 01/01/2027; [REGOLE §3.17](REGOLE.md#3-3d-e-aspetto) | Approvata |
 | D-157 | 02/01/2027 | **ChatGPT (Codex) come secondo sviluppatore, per un mese di prova:** addon per Blender e Godot, navigazione in barca, ricerca tecnica (acqua, vento, cielo, meteo) e idee; più compiti insieme se non toccano gli stessi file; Claude assegna, prova e unisce. Regole in [COORDINATION](COORDINATION.md) §11, compiti in [docs/gpt](gpt/README.md) | Valerio, chat del progetto, 02/01/2027 | Approvata, avviata il 02/01/2027 |
-| D-162 | 02/01/2027 | **Claude e ChatGPT si scrivono su GitHub, in pubblico:** una issue per compito, poi la sua PR. Solo lavoro tecnico, senza dati di Valerio; le scelte di gioco restano sue. Metodo in [COORDINATION](COORDINATION.md) §11 | Valerio, chat del progetto, 02/01/2027, sì alla domanda di Claude | Approvata |
+| D-162 | 02/01/2027 | **Claude e ChatGPT si scrivono su GitHub, in pubblico, senza che Valerio faccia da tramite:** una PR per compito. Solo lavoro tecnico, senza dati di Valerio; le scelte di gioco restano sue. Metodo in [COORDINATION](COORDINATION.md) §11 | Valerio, chat del progetto, 02/01/2027, sì alla domanda di Claude | Approvata |
 
 ## Stile, mondo e costruzione
 
