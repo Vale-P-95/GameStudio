@@ -138,6 +138,20 @@ func test_every_route_back() -> void:
 	assert_str("\n".join(await _walk_all(true))).is_empty()
 
 
+## Whoever comes along the beach a little aside of the route reaches the mole all the same.
+func test_no_low_rock_bars_the_way_to_the_mole() -> void:
+	for z: float in [6.0, 8.5]:
+		var walk := Walks.Walk.new()
+		walk.corners.assign([Vector3(38.0, 0.0, z), Vector3(46.0, 0.1, 8.0)])
+		walk.wren = _wren_at(walk.corners[0])
+		await PhysicsTicks.run(self, 20)
+		while not walk.is_over():
+			walk.step()
+			await get_tree().physics_frame
+		assert_str(walk.fault).is_empty()
+		walk.wren.free()
+
+
 ## The gap and the fallen block of the mole both ways, the wall with its rest, and the climbs and
 ## jumps that were there before.
 func test_every_climb_and_jump() -> void:
