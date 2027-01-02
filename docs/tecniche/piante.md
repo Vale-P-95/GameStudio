@@ -62,7 +62,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** Distribuisce i fiori del porto secondo un disegno visto dall'alto: un colore per zona, masse fitte, vuoti voluti.
 - **Stato:** in gioco dal 2/1/2027, scelta da Valerio (D-143); fps sul PC da misurare.
 - **Dove sta:** disegno in `tools/blender/narrows_porto_verde/composizione_fiori.json`, semina in `semina_composta.py`, liste in `src/levels/narrows_porto/riva/` e `zone/`.
-- **Costo:** su sette viste uguali, prima e dopo (1280 × 720, disegno software): chiamate di disegno da -1% a -14%, triangoli da -12% a +5% (il massimo al piede dello scivolo). Memoria uguale.
+- **Costo:** su sette viste uguali, prima e dopo (1280 × 720, disegno software): chiamate di disegno da -1% a -14%, triangoli da -12% a +5% (il massimo al piede dello scivolo). Sul PC (GTX 1660 Super, QHD con FSR 2 al 67%, tre giri alternati, 12 viste) undici cambiano di meno di 1 fps; lo scivolo dal basso al tramonto va da 70,1 a 69,4. Memoria +2 MB.
 - **Fonte:** inventata, dall'osservazione di Valerio del 2/1/2027.
 - **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/fiori-composizione-mappa-2027-01-02.jpg)
 - **Esito in breve:** ogni zona si riconosce dal suo colore, con meno piante di prima
