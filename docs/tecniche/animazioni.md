@@ -260,7 +260,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Presa della spada nel gioco
 - **Che cosa fa:** tiene le mani di Wren chiuse sull'impugnatura come mani vere, a una mano e a due, con i polsi entro gli angoli di una persona.
-- **Stato:** in prova; aspetta il sì di Valerio. La prima versione (PR 1128) è stata respinta: pollice allungato e polsi innaturali.
+- **Stato:** in gioco, approvata da Valerio (D-155). La prima versione (PR 1128) era stata respinta: pollice allungato e polsi innaturali.
 - **Dove sta:** `src/gameplay/player/sword_grip.gd`, con i dati `wren_impugnatura.json` calcolati da `impugna.py`; braccia delle clip da `polsi.py`; misure con `presa.py` e `misura_presa.py`, foto con `tools/godot/sword_grip.gd` ([gioco](../../tools/blender/wren/gioco/README.md)).
 - **Costo:** 15 ossa girate e una lettura della posa a fotogramma, nessuna texture, nessun osso nuovo. Millisecondi sul PC non misurati.
 - **Fonte:** nostra; il riferimento è la tavola approvata della presa a una mano.

@@ -14,4 +14,4 @@
 
 **Regola nata:** una presa si controlla con `misura_presa.py` lungo tutta la mossa: pelle sotto 1,8 volte e polso sotto 45 gradi nei colpi, oltre al contatto.
 
-**Stato:** Risolto, in attesa del sì di Valerio
+**Stato:** Risolto
