@@ -352,6 +352,7 @@ Richiesta di Valerio. Dettagli, fonti e prove piccole in [altre tecniche degli s
 | I-175 | Costole di una bestia di mare come travi del mercato | Case artiche con ossa di balena | Punto di riferimento della piazza. [Cittadina](../design/levels/narrows/cittadina-levante.md) | Level design, Arte | Media | accettata (D-142) |
 | I-176 | Lume d'alga che fa luce solo se lo si muove | *Swell wrack* del molo | Chi corre si vede, chi striscia resta al buio. [Cittadina](../design/levels/narrows/cittadina-levante.md) | Meccaniche, Arte | Media | accettata (D-142) |
 | I-177 | Canne che suonano quando sale la marea | Organo di mare di Blackpool | Avvisa che il guado si chiude, senza scritte. [Cittadina](../design/levels/narrows/cittadina-levante.md) | Level design, Audio | Media | accettata (D-142) |
+| I-174 | Stanze finte dietro le finestre, al posto di quelle vere quando si è lontani | Marvel's Spider-Man (PS5), proposta di Valerio, 02/01/2027 | Fotografie delle nostre stanze vere stese sulla sagoma delle ombre, con la luce dell'ora; da vicino entra la stanza vera ([scheda](TECNICHE.md#stanza-finta-dietro-le-finestre)) | Prestazioni | Alta | in prova su casa dei pescatori e locanda |
 
 ## Schede per gioco di riferimento
 

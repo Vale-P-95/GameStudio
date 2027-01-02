@@ -80,6 +80,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 
 | Tecnica | Origine | Stato | Perché, in breve | Dettagli |
 |---|---|---|---|---|
+| Texture intere solo da vicino | inventata | in prova | circa 295 MB in meno lontano dalle stanze, stima | [scheda](#texture-intere-solo-da-vicino) |
 | Compressione BC7 delle texture | trovata | in uso | evita il crash di memoria, sulle copie dove è stata lanciata | [scheda](#compressione-bc7-delle-texture-dei-modelli) |
 | Ombra del sole con metà letture | adattata | in uso | 0,6-1,4 ms in meno sul PC | [scheda](#ombra-del-sole-con-metà-letture) |
 | Dissolvenza in lontananza | adattata | in uso | niente più comparse a blocchi | [scheda](#dissolvenza-in-lontananza) |
@@ -330,7 +331,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 40 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
-| [Fluidità e memoria](#fluidità-e-memoria) | 40 | 16 | 13 |
+| [Fluidità e memoria](#fluidità-e-memoria) | 42 | 17 | 13 |
 | [Telecamera](#telecamera) | 6 | 2 | 3 |
 | [Edifici e oggetti](#edifici-e-oggetti) | 32 | 5 | 26 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
@@ -688,6 +689,8 @@ Schede complete: [tecniche/fluidita.md](tecniche/fluidita.md)
 | <a id="limite-a-30-fotogrammi-al-secondo"></a>[Limite a 30 fotogrammi al secondo](tecniche/fluidita.md#limite-a-30-fotogrammi-al-secondo) | in gioco | Tiene il gioco a 30 fotogrammi regolari, per chi preferisce un ritmo costante. |
 | <a id="piante-piccole-fuori-dallombra-del-cielo-aperto"></a>[Piante piccole fuori dall'ombra del cielo aperto](tecniche/fluidita.md#piante-piccole-fuori-dallombra-del-cielo-aperto) | nel porto di prova | Le piante sotto i 70 cm non entrano nell'ombra della luce del cielo, dove non lasciavano traccia. |
 | <a id="luci-delle-stanze-a-metà-memoria-e-tetto-per-il-porto"></a>[Luci delle stanze a metà memoria e tetto per il porto](tecniche/fluidita.md#luci-delle-stanze-a-metà-memoria-e-tetto-per-il-porto) | in gioco | Le quattro stanze occupano meno memoria con la stessa immagine, e GitHub avvisa quando il porto cresce troppo. |
+| <a id="texture-intere-solo-da-vicino"></a>[Texture intere solo da vicino](tecniche/fluidita.md#texture-intere-solo-da-vicino) | in prova | Un luogo tiene sempre in memoria una copia piccola delle sue texture (512 pixel); quelle intere si leggono dal disco quando la telecamera si avvicina ed escono quando se ne va. Non manca mai niente: se il disco è in ritardo, per un momento un muro è meno nitido. |
+| <a id="stanza-finta-dietro-le-finestre"></a>[Stanza finta dietro le finestre](tecniche/fluidita.md#stanza-finta-dietro-le-finestre) | in gioco | Da lontano una stanza non è in memoria: al suo posto si vedono le sue fotografie, stese sulla sagoma che già serve per le ombre. Hanno la profondità giusta mentre si cammina e la luce dell'ora e del fuoco. La stanza vera entra a 20 m ed esce a 26. |
 | <a id="modelli-letti-dal-disco-solo-quando-si-vedono"></a>[Modelli letti dal disco solo quando si vedono](tecniche/fluidita.md#modelli-letti-dal-disco-solo-quando-si-vedono) | in gioco | Le armi, gli oggetti rapidi e i vestiti tengono nei loro dati solo il nome del modello: le immagini entrano in memoria quando qualcosa li mostra ed escono quando nessuno li usa più. |
 
 ### Telecamera
@@ -871,6 +874,8 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 | [Limite a 30 fotogrammi al secondo](tecniche/fluidita.md#limite-a-30-fotogrammi-al-secondo) | in gioco | Buona per chi vuole un ritmo costante |
 | [Piante piccole fuori dall'ombra del cielo aperto](tecniche/fluidita.md#piante-piccole-fuori-dallombra-del-cielo-aperto) | nel porto di prova | Buona, guadagno piccolo |
 | [Luci delle stanze a metà memoria e tetto per il porto](tecniche/fluidita.md#luci-delle-stanze-a-metà-memoria-e-tetto-per-il-porto) | in gioco | Buona per la memoria, da confermare in fps |
+| [Texture intere solo da vicino](tecniche/fluidita.md#texture-intere-solo-da-vicino) | in prova | Da rivedere |
+| [Stanza finta dietro le finestre](tecniche/fluidita.md#stanza-finta-dietro-le-finestre) | in gioco | Da tenere |
 | [Modelli letti dal disco solo quando si vedono](tecniche/fluidita.md#modelli-letti-dal-disco-solo-quando-si-vedono) | in gioco | Buona |
 | [Ardesie e ceste semplificate da lontano](tecniche/edifici.md#ardesie-e-ceste-semplificate-da-lontano) | nel porto di prova | Buona contro il tremolio; effetto sulla fluidità non misurato |
 | [Un solo lettore audio per tutte le tende](tecniche/suono.md#un-solo-lettore-audio-per-tutte-le-tende) | in gioco | Non ancora giudicabile |
@@ -921,6 +926,7 @@ Non rifarle senza un motivo nuovo: il perché è nella scheda.
 - **Cottura da alto a basso e normali pesate con forza delle facce:** [modellazione](ricerche/modellazione-blender/README.md).
 - **Vento spento da lontano, pini netti con FSR 2, lanterne ferme, memoria con priorità, texture a campione:** [altre tecniche degli studi, 2/1/2027](ricerche/alleggerimento/tecniche-nuove-2027-01-02.md).
 - **Ombre del porto con metà letture e stesso bordo, vento delle foglie calcolato nel mondo, ombra del cielo aperto tenuta ferma, immagini di servizio in DXT1, foglie lette meno fini:** [secondo giro, 2/1/2027](ricerche/alleggerimento/tecniche-nuove-giro-2-2027-01-02.md).
+- **Dettaglio dei modelli scelto sui punti disegnati con FSR 2, materiali condivisi, sagome che nascondono e folla a tre livelli per la cittadina, programmi grafici preparati prima delle zone:** [terzo giro, 2/1/2027](ricerche/alleggerimento/tecniche-nuove-giro-3-2027-01-02.md). Ordine delle prove di tutti i giri: [scaletta](ricerche/alleggerimento/scaletta-prove.md).
 - **Confronto alla cieca delle scale di disegno in QHD:** [alleggerimento](ricerche/alleggerimento/README.md).
 Qui sta solo il riassunto: fonti e dettagli sono nelle ricerche.
 
