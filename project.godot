@@ -294,6 +294,10 @@ reflections/reflection_atlas/reflection_count=8
 
 [shader_globals]
 
+leaf_sharpness={
+"type": "float",
+"value": 1.0
+}
 sea_level={
 "type": "float",
 "value": -0.3
