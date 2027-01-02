@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RoomPhoto" format=3]
+
+[ext_resource type="Script" path="res://src/data/room_photo.gd" id="1_photo"]
+
+[resource]
+script = ExtResource("1_photo")
+paint = "res://assets/art/environments/narrows_porto/locanda_interno_foto.png"
+light = "res://assets/art/environments/narrows_porto/locanda_interno_foto_luce.hdr"
+fronts = PackedVector3Array(18, 27, -40, 6, 25, -43, 30, 25, -43)
+front_aim = Vector3(18, 27.5, -55.4)
+front_half = 7.2
+eyes = PackedVector3Array(18, 24.6, -57, 16.5, 28.2, -58)
+floors = PackedVector3Array(11.4, 23.0, -63.6, 24.6, 23.0, -55.4, 11.5, 26.52, -63.5, 15, 26.52, -55.5)
+far = 32.0
