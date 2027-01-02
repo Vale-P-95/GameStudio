@@ -330,7 +330,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 40 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
-| [Fluidità e memoria](#fluidità-e-memoria) | 40 | 16 | 13 |
+| [Fluidità e memoria](#fluidità-e-memoria) | 41 | 16 | 13 |
 | [Telecamera](#telecamera) | 6 | 2 | 3 |
 | [Edifici e oggetti](#edifici-e-oggetti) | 32 | 5 | 26 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
@@ -679,6 +679,7 @@ Schede complete: [tecniche/fluidita.md](tecniche/fluidita.md)
 | <a id="piante-ferme-nellombra-delle-lanterne"></a>[Piante ferme nell'ombra delle lanterne](tecniche/fluidita.md#piante-ferme-nellombra-delle-lanterne) | nel porto di prova | Le piante vicine a una lanterna le prestano una sola sagoma ferma: la lanterna disegna le ombre una volta e le tiene, invece di rifarle a ogni fotogramma. |
 | <a id="stanze-lontane-fuori-dallombra-del-sole"></a>[Stanze lontane fuori dall'ombra del sole](tecniche/fluidita.md#stanze-lontane-fuori-dallombra-del-sole) | nel porto di prova | Oltre 25 m la sagoma di una stanza non entra più nell'ombra del sole e i suoi arredi passano prima ai livelli leggeri. |
 | <a id="livelli-di-dettaglio-per-rocce-con-le-uv-spezzate"></a>[Livelli di dettaglio per rocce con le UV spezzate](tecniche/fluidita.md#livelli-di-dettaglio-per-rocce-con-le-uv-spezzate) | scartata | Dà alle rupi e alla secca i livelli lontani che Godot non riusciva a fare. |
+| <a id="dettaglio-dei-modelli-scelto-sui-punti-disegnati"></a>[Dettaglio dei modelli scelto sui punti disegnati](tecniche/fluidita.md#dettaglio-dei-modelli-scelto-sui-punti-disegnati) | in prova | Con FSR 2 i modelli lontani usano il livello adatto ai punti disegnati davvero, non a quelli dello schermo. |
 | <a id="vento-spento-sulle-foglie-lontane"></a>[Vento spento sulle foglie lontane](tecniche/fluidita.md#vento-spento-sulle-foglie-lontane) | nel porto di prova | Il livello più lontano di piante basse e pini sta fermo: da lì il vento sposta circa un punto. |
 | <a id="vento-delle-piante-con-lorologio-del-mare"></a>[Vento delle piante con l'orologio del mare](tecniche/fluidita.md#vento-delle-piante-con-lorologio-del-mare) | nel porto di prova | Le piante basse si muovono come prima, ma il tempo del vento lo dà il gioco e non il motore. |
 | <a id="fili-derba-con-meno-tratti"></a>[Fili d'erba con meno tratti](tecniche/fluidita.md#fili-derba-con-meno-tratti) | nel porto di prova | I ciuffi di festuca hanno fili fatti di meno pezzi. |
@@ -863,6 +864,7 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 | [Piante ferme nell'ombra delle lanterne](tecniche/fluidita.md#piante-ferme-nellombra-delle-lanterne) | nel porto di prova | Guadagno piccolo ma misurato |
 | [Stanze lontane fuori dall'ombra del sole](tecniche/fluidita.md#stanze-lontane-fuori-dallombra-del-sole) | nel porto di prova | Buona |
 | [Livelli di dettaglio per rocce con le UV spezzate](tecniche/fluidita.md#livelli-di-dettaglio-per-rocce-con-le-uv-spezzate) | scartata | Non buona |
+| [Dettaglio dei modelli scelto sui punti disegnati](tecniche/fluidita.md#dettaglio-dei-modelli-scelto-sui-punti-disegnati) | in prova | Da decidere sul PC |
 | [Vento spento sulle foglie lontane](tecniche/fluidita.md#vento-spento-sulle-foglie-lontane) | nel porto di prova | Buona, ma piccola |
 | [Vento delle piante con l'orologio del mare](tecniche/fluidita.md#vento-delle-piante-con-lorologio-del-mare) | nel porto di prova | Buona |
 | [Fili d'erba con meno tratti](tecniche/fluidita.md#fili-derba-con-meno-tratti) | nel porto di prova | Buona |

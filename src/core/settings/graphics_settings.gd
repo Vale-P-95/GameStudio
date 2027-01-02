@@ -20,6 +20,10 @@ const SIZES: Array[Vector2i] = [
 const SCALES: Array[float] = [1.0, 0.85, 0.75, 0.67, 0.5]
 const MSAA: Array[Viewport.MSAA] = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X]
 const FPS_LIMITS: Array[int] = [0, 30, 60, 120]
+## How far from its model a lighter level of it may stray, in dots of the screen: the engine's own.
+const WHOLE_DETAIL := 1.0
+## The farthest it may stray when FSR 2.2 draws fewer dots: beyond this nobody has looked at it.
+const LEAST_DETAIL := 1.5
 const UPSCALERS: Array[Viewport.Scaling3DMode] = [
 	Viewport.SCALING_3D_MODE_BILINEAR,
 	Viewport.SCALING_3D_MODE_FSR,
@@ -58,6 +62,9 @@ var upscaler := Upscaler.TEMPORAL
 var auto := false
 ## The step reached last time, so a computer is not measured from scratch at every start.
 var auto_step := -1
+## Under FSR 2.2 the lighter levels of a model are chosen by the dots really drawn, not by those of
+## the screen, which are more. Off: as the engine does by itself. Not among the player's options.
+var detail_by_drawn_dots := true
 ## Built by `apply_picture` while `auto` is on.
 var automatic: AutoGraphics
 
@@ -158,6 +165,12 @@ func effective_antialiasing() -> Viewport.MSAA:
 	return Viewport.MSAA_DISABLED if upscaler == Upscaler.TEMPORAL else MSAA[antialiasing]
 
 
+## How far a lighter level of a model may stray when the picture is drawn at `share` of the screen
+## and rebuilt by FSR 2.2, in dots of the screen: one of those really drawn.
+static func detail_for(share: float) -> float:
+	return clampf(WHOLE_DETAIL / share, WHOLE_DETAIL, LEAST_DETAIL)
+
+
 ## Hands the two choices back to the player, starting from what is on screen.
 func stop_automatic() -> void:
 	if not auto:
@@ -199,6 +212,9 @@ func _apply_scale(viewport: Viewport) -> void:
 	else:
 		viewport.scaling_3d_scale = share
 		viewport.scaling_3d_mode = mode
+	# The engine divides by the width of the screen, whatever is drawn of it.
+	var lighter := detail_by_drawn_dots and mode == Viewport.SCALING_3D_MODE_FSR2
+	viewport.mesh_lod_threshold = detail_for(share) if lighter else WHOLE_DETAIL
 
 
 func _prepare_automatic(viewport: Viewport) -> void:
