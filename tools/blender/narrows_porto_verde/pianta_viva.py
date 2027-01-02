@@ -12,6 +12,7 @@ from mathutils import Matrix, Vector
 from foglie_porto import LATO, PEZZI
 
 SU = Vector((0, 0, 1))
+LIBERA = -1e9  # per `curva`: nessuna parete dietro
 
 
 class Pianta:
@@ -100,6 +101,19 @@ def curva(p, d, lungo, passi, piega, r, vaga=0.0, davanti=0.004):
 def a_caso(r):
     v = Vector(r.normal(0, 1, 3))
     return v.normalized()
+
+
+def sfera(i, quanti, basso=1.0):
+    """Direzione i-esima su una cupola: i = 0 in cima, l'ultima all'orlo."""
+    z = 1 - basso * (i + 0.5) / quanti
+    q, a = math.sqrt(max(1 - z * z, 0)), i * 2.39996
+    return Vector((q * math.cos(a), q * math.sin(a), z))
+
+
+def tessera(P, k, c, n, h, r, pezzo, tono, eta, vento, luce):
+    lato = n.cross(a_caso(r)).normalized()
+    alto = m = n.cross(lato)
+    P.foglia(k, [(c - m * h / 2, (n - alto * 0.3).normalized(), lato), (c + m * h / 2, (n + alto * 0.3).normalized(), lato)], h, pezzo, tono, eta, vento, luce)
 
 
 def esporta(uscita):

@@ -62,3 +62,17 @@ Sono stime mie, senza una fonte precisa, le misure di ulva, balani, licheni, mus
 - Il vento viene dal mare e muove erba e cuscini nella stessa direzione; i pini restano quasi dritti.
 - Distanze proposte: 0-8 m, 8-25 m, oltre; per rupe, massi e pini 0-15 m, 15-50 m, oltre. Cambio graduale con `GradualLevels`.
 - Memoria video stimata: al massimo 340 MB (due atlanti di foglie, una corteccia, tre pietre), meno ciò che si riusa.
+
+## Fiori in più, 2/1/2027
+
+Armeria e finocchio marino tondi sono stati guardati su [117475733](https://www.inaturalist.org/observations/117475733) (CC BY, Jacek Pietruszewski), [152528189](https://www.inaturalist.org/observations/152528189) (CC BY, allan5519), [93640431](https://www.inaturalist.org/observations/93640431) (CC BY, bogsuckers), [94131934](https://www.inaturalist.org/observations/94131934) (CC BY, Karen Fry). Nessuna foto è nel gioco.
+
+Specie **scelte da Valerio il 2/1/2027 e modellate** in `fiori_porto.glb`, non ancora seminate (foto di iNaturalist; la jasione anche su [360798135](https://www.inaturalist.org/observations/360798135), CC BY, Cheryl Knott):
+
+| Specie | Dove nascerebbe | Foto |
+|---|---|---|
+| Silene marina (*Silene uniflora*) | orlo delle rupi, sassi, piedi dei muri al sole | [354628217](https://www.inaturalist.org/observations/354628217) (CC BY, Barry Stewart), [128122076](https://www.inaturalist.org/observations/128122076) (CC0) |
+| Vulneraria (*Anthyllis vulneraria*) | prati magri al sole, bordi dei sentieri | [220704524](https://www.inaturalist.org/observations/220704524) (CC BY, ikelman), [169182599](https://www.inaturalist.org/observations/169182599) (CC BY, Stanley Davis) |
+| Camomilla di mare (*Tripleurospermum maritimum*) | terra smossa, cava, margini degli orti | [380129935](https://www.inaturalist.org/observations/380129935) (CC0), [195746371](https://www.inaturalist.org/observations/195746371) (CC0) |
+| Jasione (*Jasione montana*) | muretti a secco, cima della cava, erba rada | [178351746](https://www.inaturalist.org/observations/178351746) (CC BY, Jamie O'Neill), [390313743](https://www.inaturalist.org/observations/390313743) (CC0) |
+| Ombelico di Venere (*Umbilicus rupestris*) | muri in ombra, scale, sotto gli archi | [149510390](https://www.inaturalist.org/observations/149510390) (CC BY, Chris Jewson), [12162282](https://www.inaturalist.org/observations/12162282) (CC BY, Don Loarie) |
