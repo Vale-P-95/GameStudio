@@ -2,16 +2,16 @@
 
 importer="2d_array_texture"
 type="CompressedTexture2DArray"
-uid="uid://d4gnee77w5gk"
-path="res://.godot/imported/loggia_interno_luce.exr-095d9cd4205a67b0fa016bd0ed56f867.ctexarray"
+uid="uid://ccw5fsb1tqu4i"
+path="res://.godot/imported/locanda_interno_luce.hdr-fa5a871595b0608af209b38240be612d.ctexarray"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/environments/narrows_porto/loggia_interno_luce.exr"
-dest_files=["res://.godot/imported/loggia_interno_luce.exr-095d9cd4205a67b0fa016bd0ed56f867.ctexarray"]
+source_file="res://assets/art/environments/narrows_porto/locanda_interno_luce.hdr"
+dest_files=["res://.godot/imported/locanda_interno_luce.hdr-fa5a871595b0608af209b38240be612d.ctexarray"]
 
 [params]
 

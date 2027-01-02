@@ -36,6 +36,11 @@ const MOST_THIN := 3
 ## fast it then goes through (m/s).
 const THIN_PATIENCE := 0.35
 const THIN_SPEED := 14.0
+## With less room than this in front of something thin the lens stays behind it: it would be on
+## her back (m).
+const LEAST_BEFORE_THIN := 1.2
+## A box no thicker than this, on two of its sides, is a pole or a rail, however long (m).
+const ROD := 0.26
 ## Speed of the way in when an obstacle came between unforeseen (m/s).
 const SLIP_SPEED := 18.0
 ## How quickly the speed of the way in follows what is needed (s).
@@ -114,6 +119,8 @@ func reset(space: PhysicsDirectSpaceState3D, hold: Vector3, look: Vector2, wante
 	speed = 0.0
 	_last_wanted = wanted
 	length = free_length(space, hold, look, wanted, false)
+	if length < LEAST_BEFORE_THIN:
+		length = free_length(space, hold, look, wanted, true)
 
 
 ## The length for this frame. `hold` is the point the camera hangs from, `look` its pitch and yaw,
@@ -133,7 +140,9 @@ func step(
 	_is_crossing = _is_crossing or _covered > 0.0
 	_covered = _covered + delta if _is_thin else 0.0
 	if _covered > THIN_PATIENCE:
-		goal = minf(goal, free_length(space, hold, look, wanted, false))
+		var before_it := free_length(space, hold, look, wanted, false)
+		if before_it >= LEAST_BEFORE_THIN:
+			goal = minf(goal, before_it)
 	var hurry := maxf((length - goal) / 0.1, 0.0)
 	if goal < solid:
 		hurry = minf(hurry, THIN_SPEED)
@@ -207,7 +216,8 @@ func free_length(
 		return free
 	var reached := free
 	for i in MOST_THIN:
-		if not _is_thin_at(space, hold, back, reached + RADIUS * 2.0):
+		var is_thin := _is_rod_at(space, hold + back * (reached + RADIUS * 0.5))
+		if not is_thin and not _is_thin_at(space, hold, back, reached + RADIUS * 2.0):
 			break
 		var start := _room_behind(space, hold, back, reached, wanted)
 		if is_nan(start):
@@ -428,6 +438,28 @@ func _is_thin_at(
 		if not ended:
 			return false
 	return true
+
+
+## True when all that stops a lens at `at` are poles and rails. A rack is as wide as a wall for the
+## row of rays, and still she is seen through it.
+func _is_rod_at(space: PhysicsDirectSpaceState3D, at: Vector3) -> bool:
+	_sweep.collision_mask = _now_mask
+	_sweep.exclude = exclude
+	_sweep.transform.origin = at
+	_sweep.motion = Vector3.ZERO
+	var touched := space.intersect_shape(_sweep, 4)
+	for hit in touched:
+		var body := hit["collider"] as CollisionObject3D
+		if body == null:
+			return false
+		var of := body.shape_find_owner(hit["shape"])
+		var box := body.shape_owner_get_shape(of, 0) as BoxShape3D
+		if box == null:
+			return false
+		var size := box.size
+		if maxf(minf(size.x, size.y), minf(maxf(size.x, size.y), size.z)) > ROD:
+			return false
+	return not touched.is_empty()
 
 
 ## Where the lens has room again behind an obstacle, or NAN.
