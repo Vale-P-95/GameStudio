@@ -38,6 +38,8 @@ var _nearest := INF
 
 
 func _ready() -> void:
+	# Without a graphics card only the frames that are kept are drawn. It needs --fixed-fps.
+	RenderingServer.render_loop_enabled = false
 	var args := OS.get_cmdline_user_args()
 	var shots: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(args[0]))
 	var names := PackedStringArray(shots.keys()) if args[1] == "all" else args[1].split(",")
@@ -45,6 +47,14 @@ func _ready() -> void:
 	_level.with_tide = true
 	_lighten()
 	add_child(_level)
+	for frame in 3:
+		await get_tree().process_frame
+	# The welcome card would hold the game still, and would be in the picture.
+	for screen: PresetScreen in get_tree().root.find_children("*", "PresetScreen", true, false):
+		screen.queue_free()
+	get_tree().paused = false
+	for layer: CanvasLayer in get_tree().root.find_children("*", "CanvasLayer", true, false):
+		layer.visible = false
 	# Frames are far apart in time: what blends one with the next would leave trails.
 	get_viewport().msaa_3d = Viewport.MSAA_DISABLED
 	get_viewport().scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
@@ -52,8 +62,6 @@ func _ready() -> void:
 	_eye = Camera3D.new()
 	add_child(_eye)
 	_level.player.read_device_input = false
-	# Without a graphics card only the frames that are kept are drawn. It needs --fixed-fps.
-	RenderingServer.render_loop_enabled = false
 	for title in names:
 		_shot = shots[title]
 		await _film(args[2].path_join(title), args.size() > 3)
@@ -100,8 +108,6 @@ func _film(folder: String, still: bool) -> void:
 
 
 func _draw() -> void:
-	for layer: CanvasLayer in get_tree().root.find_children("*", "CanvasLayer", true, false):
-		layer.visible = false
 	RenderingServer.render_loop_enabled = true
 	await RenderingServer.frame_post_draw
 	RenderingServer.render_loop_enabled = false
