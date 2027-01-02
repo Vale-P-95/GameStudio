@@ -5,7 +5,8 @@
 ## godot --fixed-fps 60 --path . -s tools/godot/sword_grip.gd -- <out folder> <pixels> \
 ##     <scene:ticks,ticks...:view,view...> [more]
 ## scene = still, walk, run, light, heavy, draw, sheathe, low   ticks = 60ths of a second from its start
-## view = back, palm, thumb, guard (close, fixed to the hand), side, front (the whole of her)
+## view = back, palm, thumb, guard (close, fixed to the hand), side, front (the whole of her);
+## other_back and so on look at the other hand, lower on the hilt
 ## Next to every picture goes a .json with bones and sword, read by tools/blender/wren/gioco/presa.py.
 ## With 0 pixels it writes only the .json.
 extends SceneTree
@@ -24,6 +25,9 @@ const CLOSE := {
 ## the fingers.
 const AWAY := 0.85
 const ARM: Array[String] = ["wren_mano_dx", "wren_corpo_braccio_dx", "wren_mano_sx"]
+## How much lower on the hilt the other hand is (m), and the word that asks for it.
+const LOWER := 0.135
+const OTHER := "other_"
 const WHOLE := {"side": 118.0, "front": 20.0}
 
 var _view: SubViewport
@@ -125,16 +129,18 @@ func _photograph(id: String, views: PackedStringArray) -> void:
 	var sword: Node3D = _wren._hand_sword
 	var model: Transform3D = _wren.model.global_transform
 	for view in views:
-		_show_only_arm(view in CLOSE)
-		if view in CLOSE:
+		var close := view.trim_prefix(OTHER)
+		_show_only_arm(close in CLOSE)
+		if close in CLOSE:
 			# Fixed to the hand, not to the sword: before and after share the framing.
 			var hand: Transform3D = (
 				_wren.skeleton.global_transform * (_poses["DEF-hand.R"] as Transform3D)
 			)
-			var axes: Basis = (hand * _wren._sword_grip).basis.orthonormalized()
-			var at: Vector3 = hand * _wren._sword_grip * Vector3(0.0, 0.01, 0.0)
+			var axes: Basis = (hand * _wren._grip.sword).basis.orthonormalized()
+			var height := 0.01 - (LOWER if view.begins_with(OTHER) else 0.0)
+			var at: Vector3 = hand * _wren._grip.sword * Vector3(0.0, height, 0.0)
 			_camera.look_at_from_position(
-				at + axes * (CLOSE[view] as Vector3).normalized() * AWAY, at, axes.y
+				at + axes * (CLOSE[close] as Vector3).normalized() * AWAY, at, axes.y
 			)
 		else:
 			var turn := Basis(Vector3.UP, deg_to_rad(WHOLE[view]))

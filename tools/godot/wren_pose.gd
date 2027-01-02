@@ -53,7 +53,6 @@ func _run() -> void:
 		(wren.get("_hand_sword") as Node3D).visible = in_hand
 		(wren.get("_sheathed_sword") as Node3D).visible = not in_hand
 		var grip: Object = wren.get("_grip")
-		(wren.get("_hand_sword") as Node3D).transform = grip.call("sword_at", 0.0)
 		grip.set("held", 1.0 if in_hand else 0.0)
 		grip.set("lowered", 0.0)
 		if in_hand and not "Colpo" in part[1]:

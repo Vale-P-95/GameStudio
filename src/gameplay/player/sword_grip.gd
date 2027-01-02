@@ -1,9 +1,9 @@
-## The fingers of the realistic Wren on the hilt: whenever a clip closes the right hand on the
-## sword, they go where they touch the grip instead of passing through it, and follow the hilt
-## when the point is lowered, with a little help from the wrist. Arm and timing stay those of
-## the clip.
+## The right hand of the realistic Wren on the hilt: whenever a clip closes it on the sword, the
+## fingers wrap the grip the way a real hand does, the hilt across the palm and the thumb over
+## the index finger. Blows, drawing and sheathing already carry the arm that goes with this hold;
+## in every other clip the wrist turns a little to keep the point where it belongs.
 ##
-## The two grips come from `tools/blender/wren/gioco/impugna.py`.
+## The hold comes from `tools/blender/wren/gioco/impugna.py`, the arms from `polsi.py` there.
 class_name SwordGrip
 extends SkeletonModifier3D
 
@@ -15,26 +15,18 @@ const GAUGE := &"DEF-f_middle.02.R"
 
 ## 1 with the sword in hand, or still in the sheath and about to leave it.
 var held := 0.0
-## 0 held firm for a blow, 1 with the point lowered.
+## Where the wrist brings the point: 1 lowered, 0 as in the clip, -1 raised to clear the ground.
 var lowered := 0.0
-## How closed the hand was in the last pose, 0 to 1.
-var closed := 0.0
 ## The sword in the axes of the bone of the hand.
-var firm := _transform(DATA.data["ferma"]["spada"])
-var loose := _transform(DATA.data["bassa"]["spada"])
+var sword := _transform(DATA.data["destra"]["spada"])
 
 var _bones: PackedInt32Array = []
-var _firm: Array[Quaternion] = []
-var _loose: Array[Quaternion] = []
+var _fingers: Array[Quaternion] = []
 var _gauge := -1
 var _hand := -1
 var _fist := _turn(DATA.data["pugno"][String(GAUGE)])
-var _wrist := _turn(DATA.data["polso"])
-
-
-## Where the sword is in the hand, `low` from firm to lowered.
-func sword_at(low: float) -> Transform3D:
-	return firm.interpolate_with(loose, low)
+var _low := _turn(DATA.data["abbassata"])
+var _high := _turn(DATA.data["alta"])
 
 
 func _process_modification_with_delta(_delta: float) -> void:
@@ -43,16 +35,15 @@ func _process_modification_with_delta(_delta: float) -> void:
 		return
 	if _gauge < 0:
 		_find_bones(skeleton)
-	closed = closeness(skeleton.get_bone_pose_rotation(_gauge), _fist)
-	var share := closed * held
+	var share := closeness(skeleton.get_bone_pose_rotation(_gauge), _fist) * held
 	if share <= 0.0:
 		return
 	for i in _bones.size():
-		var wanted := _firm[i].slerp(_loose[i], lowered)
 		var now := skeleton.get_bone_pose_rotation(_bones[i])
-		skeleton.set_bone_pose_rotation(_bones[i], now.slerp(wanted, share))
-	if lowered > 0.0:
-		var wrist := Quaternion.IDENTITY.slerp(_wrist, lowered * share)
+		skeleton.set_bone_pose_rotation(_bones[i], now.slerp(_fingers[i], share))
+	if lowered != 0.0:
+		var aim := _low if lowered > 0.0 else _high
+		var wrist := Quaternion.IDENTITY.slerp(aim, absf(lowered) * share)
 		skeleton.set_bone_pose_rotation(_hand, skeleton.get_bone_pose_rotation(_hand) * wrist)
 
 
@@ -64,11 +55,10 @@ static func closeness(now: Quaternion, fist: Quaternion) -> float:
 func _find_bones(skeleton: Skeleton3D) -> void:
 	_gauge = skeleton.find_bone(GAUGE)
 	_hand = skeleton.find_bone(&"DEF-hand.R")
-	var fingers: Dictionary = DATA.data["ferma"]["dita"]
+	var fingers: Dictionary = DATA.data["destra"]["dita"]
 	for bone: String in fingers:
 		_bones.append(skeleton.find_bone(bone))
-		_firm.append(_turn(fingers[bone]))
-		_loose.append(_turn(DATA.data["bassa"]["dita"][bone]))
+		_fingers.append(_turn(fingers[bone]))
 
 
 static func _turn(q: Array) -> Quaternion:

@@ -109,9 +109,11 @@ func test_the_grip_lets_go_of_an_open_hand() -> void:
 	assert_float(SwordGrip.closeness(Quaternion(Vector3.RIGHT, 0.4), fist)).is_equal(0.0)
 
 
-func test_both_grips_move_the_same_fingers() -> void:
+func test_both_hands_close_every_finger_on_the_hilt() -> void:
 	var data := SwordGrip.DATA.data as Dictionary
-	assert_int((data["ferma"]["dita"] as Dictionary).size()).is_equal(15)
-	assert_array(data["bassa"]["dita"].keys()).contains_exactly_in_any_order(
-		data["ferma"]["dita"].keys()
-	)
+	for hand: String in ["destra", "sinistra"]:
+		assert_int((data[hand]["dita"] as Dictionary).size()).is_equal(15)
+
+
+func test_she_does_not_fix_a_jacket_she_no_longer_wears() -> void:
+	assert_array(RealWren.GESTURES).not_contains([&"Giacca"])

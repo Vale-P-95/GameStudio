@@ -1,219 +1,208 @@
-"""Chiude la mano destra di Wren sulla spada, per contatto, sulla pelle e sulla spada vere del gioco. Riferimento: tavola approvata 8b.
+"""Chiude le mani di Wren sulla spada, per contatto, sulla pelle e sulla spada vere del gioco. Riferimento: tavola approvata 8b.
 
-python impugna.py <cartella definitivo> <uscita.json>
+python impugna.py <cartella definitivo> <uscita.json>      (circa 40 s)
 
-Parte dalla mano chiusa dei colpi approvati (Colpo_Leggero) e cerca, con meno cambiamenti possibile, dove sta la spada e quanto piega ogni dito
-perche' il palmo e le dita tocchino il manico senza entrarci e la mano resti sotto la guardia. Due prese:
-  ferma  la lama ha la stessa direzione di oggi rispetto alla mano: colpi, estrazione, passo furtivo
-  bassa  la punta scende di BASSA gradi, come fa il gioco da fermo, in cammino e in corsa: POLSO gradi li fa il polso, il resto il pugno
-La direzione della lama, il braccio e le mosse non cambiano. Scrive, per ogni presa, la spada nello spazio dell'osso della mano e le rotazioni locali delle dita."""
+Ogni dito parte dalla mano aperta e piega solo come un dito vero: assi presi dalle ossa, limiti umani (BASSO, ALTO). Il pollice piega verso il palmo,
+mai di lato, e la sua base gira su se stessa al massimo di 35 gradi. Si cercano insieme il posto della spada nella mano e le dita:
+  palmo largo contro il manico, che lo attraversa in diagonale; dita chiuse attorno; polpastrello del pollice sull'indice; la pelle non si tira.
+Scrive per le due mani la spada nello spazio dell'osso della mano e le rotazioni locali delle dita; poi i due giri di polso che il gioco aggiunge
+alle mosse nate senza questa presa: "abbassata" (fermo, cammino, corsa: la punta guarda dove guardava) e "alta" (passo furtivo)."""
 import json, os, sys
 import numpy as np
 from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation as Ro
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import presa
+import mosse, presa
 from presa import glb, DITA
 
-L = ".R"
-MANO = "DEF-hand" + L
-BASSA = np.array([-5.0, 0.0, 37.6])  # gradi attorno agli assi della spada: media misurata in gioco da fermo e in cammino
-POLSO = 12.0  # di questi, quelli che fa il polso (oggi sta a 6-14, un polso vero arriva a circa 30): il pugno resta piu' chiuso
+inv = np.linalg.inv
 SCALA = 1.0594  # SWORD_SCALE di real_wren.gd e la scala della matrice "spada" di wren_mosse.json
-PELLE = .0015  # quanto la pelle cede sotto il manico
-PALMO = .0035  # il palmo e' piu' morbido
-# quanto ogni giuntura puo' cambiare rispetto al pugno (gradi): pollice tre giri alla base e due pieghe, dita apertura e tre pieghe
-LIMITI = np.radians([[-75, -75, -50, -40, -30, *[-12, -55, -20, -15, -1] * 4], [50, 50, 50, 50, 50, *[12, 12, 20, 15, 1] * 4]])
+BASSA = [-5.0, 0.0, 37.6]  # gradi attorno agli assi della spada di cui la punta scende in gioco fuori dai colpi
+ALTA = .5  # parte del giro che riporta la lama com'era nelle mosse: nel passo furtivo la mano e' al ginocchio
+# la spada dei colpi sta di traverso (90 gradi fra lama e mano); da li' parte la ricerca: giri attorno a y, x, z della spada, poi quanto possono cambiare
+DIAGONALE, BANDA = np.radians([5, -14, 36]), np.r_[.02, .035, .03, np.radians([12, 5, 5])]
+SINISTRA = .131  # la sinistra sta questo tratto piu' in basso sul manico (m)
+GIRO_SINISTRA = np.radians(120)  # e sta girata attorno al manico: nel colpo pesante cosi' il polso resta dritto
+# assi di piega e di apertura delle dita, uguali per tutte, nel sistema di ogni osso della destra
+PIEGA, APRE = np.array([-.63, 0, -.777]), np.array([-.777, 0, .63])
+# gradi dal riposo. Pollice: base piega (negativo = verso il palmo), base apre, base gira, nocca piega, nocca di lato, punta; dita: apre, tre pieghe
+BASSO = np.radians([-50, -50, -35, 0, -6, -5] + [-10, 20, 30, 10] * 4)
+ALTO = np.radians([20, 15, 35, 60, 6, 75] + [12, 95, 110, 70] * 4)
+RAGGIO = dict(thumb=.0098, f_index=.0085, f_middle=.0087, f_ring=.0082, f_pinky=.0072)
+TRATTO = np.linspace(0, 1, 5)[:, None]
 
 
-def riposo(file):
-    j, _ = glb.apri(file)
-    N = j["nodes"]
-    padre = {c: i for i, n in enumerate(N) for c in n.get("children", [])}
-    def loc(n):
-        m = np.eye(4)
-        m[:3, :3] = Ro.from_quat(n.get("rotation", [0, 0, 0, 1])).as_matrix()
-        m[:3, 3] = n.get("translation", [0, 0, 0])
-        return m
-    return {n["name"]: loc(n) for n in N if "mesh" not in n}, {N[i]["name"]: N[p]["name"] for i, p in padre.items()}
+class Pugno:
+    def __init__(s, cartella, lato, campo):
+        s.lato, s.verso, s.campo = lato, 1 if lato == ".R" else -1, campo
+        O = mosse.Ossa(cartella + "/wren_intero.glb")
+        m = presa.Mano(cartella + "/wren_intero.glb", "wren_mano_dx" if lato == ".R" else "wren_mano_sx")
+        g = inv(O.glo["DEF-hand" + lato])
+        s.X0 = m.X @ g.T
+        s.ossa = [f"DEF-{d}.0{i}{lato}" for d in DITA for i in (1, 2, 3)]
+        P = np.stack([m.P[:, m.ossa.index(o)] for o in s.ossa], 1)
+        s.P = np.c_[1 - P.sum(1), P]
+        s.loc = {o: O.loc[o] for o in s.ossa}
+        s.riposo_inv = np.stack([np.eye(4)] + [inv(g @ O.glo[o]) for o in s.ossa])
+        s.mano = np.where(s.X0[:, 1] > -.005)[0]
+        s.palmo = (s.P[:, 0] > .6) & (s.X0[:, 1] > .02) & (s.X0[:, 0] * s.verso > 0)
+        # lati dei triangoli del pollice e della sua base: quanto si tira la pelle
+        E = np.unique(np.sort(np.vstack([m.i.reshape(-1, 3)[:, a] for a in ([0, 1], [1, 2], [2, 0])]), 1), axis=0)
+        lungo = np.linalg.norm(s.X0[E[:, 0], :3] - s.X0[E[:, 1], :3], axis=1)
+        k = (lungo > 3e-4) & (s.P[:, 1:4].sum(1)[E].max(1) > .15)
+        s.lati, s.lungo = E[k], lungo[k]
+
+    def _specchio(s, v):
+        return np.asarray(v) * ([1, 1, 1] if s.verso > 0 else [1, -1, -1])
+
+    def dita(s, v):
+        """v: 6 gradi di liberta' del pollice, poi 4 per dito (vedi BASSO)"""
+        R = lambda a: Ro.from_rotvec(s._specchio(a))
+        giri = [R([0, 0, v[1]]) * R([-v[0], 0, 0]) * R([0, v[2], 0]), R([-v[3], 0, v[4]]), R([-v[5], 0, 0])]
+        for a, b, c, d in v[6:].reshape(4, 4):
+            giri += [R(APRE * a) * R(PIEGA * b), R(PIEGA * c), R(PIEGA * d)]
+        return {o: Ro.from_matrix(s.loc[o][:3, :3]) * g for o, g in zip(s.ossa, giri)}
+
+    def catene(s, q):
+        o = []
+        for i, n in enumerate(s.ossa):
+            l = s.loc[n].copy()
+            l[:3, :3] = q[n].as_matrix()
+            o.append(l if i % 3 == 0 else o[-1] @ l)
+        return np.stack(o)
+
+    def pelle(s, M, chi=slice(None)):
+        return np.einsum("vk,kij,vj->vi", s.P[chi], np.concatenate([np.eye(4)[None], M]) @ s.riposo_inv, s.X0[chi])[:, :3]
+
+    def spada(s, base, t):
+        S = base.copy()
+        S[:3, :3] = S[:3, :3] @ Ro.from_euler("yxz", t[3:6]).as_matrix()
+        S[:3, 3] += t[:3] * [s.verso, 1, 1]
+        return S
+
+    def distanze(s, S, X):
+        return s.campo((np.c_[X, np.ones(len(X))] @ inv(S).T)[:, :3]) * SCALA
+
+    def capsule(s, M, d):
+        p = M[3 * DITA.index(d):][:3]
+        punta = p[2] @ [0 if d == "thumb" else .004 * s.verso, .021, 0, 1]
+        n = [p[0][:3, 3], p[1][:3, 3], p[2][:3, 3], punta[:3]]
+        return [a + (b - a) * TRATTO for a, b in zip(n, n[1:])]
+
+    def stira(s, M):
+        X = s.pelle(M)
+        return np.linalg.norm(X[s.lati[:, 0]] - X[s.lati[:, 1]], axis=1) / s.lungo
+
+    def costo(s, x, base, t0, pollice, guardia):
+        S, M = s.spada(base, x[:6]), s.catene(s.dita(x[6:]))
+        X = s.pelle(M, s.pochi)
+        D = s.distanze(S, X)
+        entra = np.minimum(D + s.cede, 0) * 260
+        e = [entra if pollice else np.where(s.del_pollice, 0, entra)]
+        vicini = lambda o, n=8: np.sort(D[s.zone[o + s.lato]])[:n].mean()
+        e.append([(np.maximum(np.sort(D[s.palmo[s.pochi]])[:60], -.001).mean() + .0005) * 700])  # palmo largo contro il manico
+        e.append([max(vicini(f"DEF-{d}.0{i}") + .0005, 0) * (150, 350, 450)[i - 1] for d in DITA[1:] for i in (1, 2, 3)])
+        C = {d: s.capsule(M, d) for d in DITA}
+        tra = lambda a, b: np.linalg.norm(a[:, None] - b[None], axis=-1)
+        for a, b in zip(DITA[1:], DITA[2:]):  # le dita non si attraversano
+            e.append([min(tra(C[a][i], C[b][k])[1:, 1:].min() - (RAGGIO[a] + RAGGIO[b]) * .9, 0) * 400 for i in range(3) for k in range(3)])
+        if pollice:
+            e.append([min(tra(C["thumb"][i], C[d][k]).min() - (RAGGIO["thumb"] + RAGGIO[d]) * .93, 0) * 500 for d in DITA[1:3] for k in range(3) for i in (1, 2)])
+            asse, sotto = S[:3, 1] / SCALA, .6 * C["f_index"][2][1] + .4 * C["f_middle"][2][1]
+            fuori = sotto - S[:3, 3]
+            fuori -= (fuori @ asse) * asse
+            e.append((C["thumb"][2][3] - sotto - fuori / np.linalg.norm(fuori) * (RAGGIO["thumb"] + RAGGIO["f_index"]) * .95) * 150)
+            e.append([max(vicini("DEF-thumb.02") - .0005, 0) * 200])
+            r = s.stira(M)
+            e += [np.maximum(r - 1.3, 0) * 1.2, np.maximum(.55 - r, 0) * .8]
+        V = x[12:].reshape(4, 4)
+        e += [V[:, 0], (V[:, 3] - .6 * V[:, 2]) * .8, np.diff(V[:, 1]) * 5, np.diff(V[:, 2]) * .8, x[6:12] * [.3, .5, 1.5, .25, 1.5, .25], x[3:6] - t0[3:6]]
+        if guardia:
+            h = (np.c_[X, np.ones(len(X))] @ inv(S).T)[:, 1] * SCALA
+            e.append([(np.sort(h[s.zone[f"DEF-f_index.01{s.lato}"]])[-10:].mean() - .047) * 150])
+        else:
+            e.append([(np.linalg.inv(base)[1, :3] * SCALA ** 2 @ (S[:3, 3] - base[:3, 3] - t0[:3])) * 150])  # la mano resta al suo posto lungo il manico
+        return np.concatenate([np.ravel(a) for a in e])
+
+    def cerca(s, base, t0, guardia, da=None):
+        """da: una presa gia' trovata da cui partire"""
+        s.pochi = s.mano[::2]
+        P = s.P[s.pochi]
+        s.cede = .0012 + .0022 * (P[:, 0] > .5) + .0018 * (P[:, 1] > .4)  # di quanto la pelle cede: dita, palmo, base del pollice
+        s.del_pollice = P[:, 1:4].sum(1) > .05
+        s.zone = {o: np.where(P[:, 1 + i] > .6)[0] for i, o in enumerate(s.ossa)}
+        lo, hi = np.r_[t0 - BANDA, BASSO], np.r_[t0 + BANDA, ALTO]
+        fra = lambda x, a, b: np.clip(x, a + 1e-5, b - 1e-5)
+        opz = dict(bounds=(lo, hi), x_scale=np.r_[[.01] * 3, np.ones(25)])
+        intera = lambda x: least_squares(s.costo, fra(x, lo, hi), args=(base, t0, True, guardia), max_nfev=40, **opz)
+        if da is not None:
+            r = intera(da)
+            return r.x, r.cost
+        # 1. mano senza pollice
+        x = least_squares(s.costo, fra(np.r_[t0, np.radians([15, 0, 0, 25, 0, 20] + [0, 60, 80, 45] * 4)], lo, hi), args=(base, t0, False, guardia), max_nfev=30, **opz).x
+        # 2. pollice: molte pose a caso, si rifiniscono le migliori e diverse fra loro
+        a, b = lo[6:12], hi[6:12]
+        V = a + (b - a) * np.random.default_rng(0).random((1200, 6))
+        V[:, 4] = 0
+        solo = lambda v: s.costo(np.r_[x[:6], v, x[12:]], base, t0, True, guardia)
+        scelte = []
+        for i in np.argsort([(solo(v) ** 2).sum() for v in V])[:40]:
+            if len(scelte) < 3 and all(np.linalg.norm(V[i] - V[j]) > .35 for j in scelte):
+                scelte.append(i)
+        giri = sorted((least_squares(solo, fra(V[i], a, b), bounds=(a, b), max_nfev=25) for i in scelte), key=lambda r: r.cost)[:2]
+        # 3. tutto insieme
+        r = min((intera(np.r_[x[:6], g.x, x[12:]]) for g in giri), key=lambda r: r.cost)
+        return r.x, r.cost
 
 
-def dita_di(file, mossa):
-    """rotazioni locali delle dita nel primo fotogramma di una mossa"""
-    j, d = glb.apri(file)
-    a = next(a for a in j["animations"] if a["name"] == mossa)
+def spada_dei_colpi(cartella):
+    """la spada nello spazio dell'osso della mano destra, come l'hanno le mosse nate prima di questa presa"""
+    O = mosse.Ossa(cartella + "/wren_intero.glb")
+    return inv(O.glo["DEF-hand.R"]) @ np.array(json.load(open(cartella + "/wren_mosse.json"))["spada"])
+
+
+def pugno_dei_colpi(cartella):
+    j, d = glb.apri(cartella + "/wren_mosse.glb")
+    a = next(a for a in j["animations"] if a["name"] == "Colpo_Leggero")
     o = {}
     for c in a["channels"]:
         n = j["nodes"][c["target"]["node"]]["name"]
-        if n.endswith(L) and n.startswith(("DEF-f_", "DEF-thumb")) and c["target"]["path"] == "rotation":
-            o[n] = Ro.from_quat(glb.leggi(j, d, a["samplers"][c["sampler"]]["output"])[0])
+        if n.endswith(".R") and n.startswith(("DEF-f_", "DEF-thumb")) and c["target"]["path"] == "rotation":
+            o[n] = np.round(glb.leggi(j, d, a["samplers"][c["sampler"]]["output"])[0].astype(float), 6).tolist()
     return o
-
-
-class Presa:
-    def __init__(s, cartella):
-        s.mano = presa.Mano(cartella + "/wren_intero.glb")
-        s.campo = presa.Campo(presa.spada(cartella))
-        s.loc, padre = riposo(cartella + "/wren_intero.glb")
-        s.pugno, s.aperta = dita_di(cartella + "/wren_mosse.glb", "Colpo_Leggero"), dita_di(cartella + "/wren_mosse.glb", "Fermo")
-        g = np.eye(4)
-        n, catena = MANO, []
-        while n in s.loc:
-            catena.append(n)
-            n = padre.get(n)
-        for n in reversed(catena):
-            g = g @ s.loc[n]
-        s.spada0 = np.linalg.inv(g) @ np.array(json.load(open(cartella + "/wren_mosse.json"))["spada"])
-        # punti della mano nello spazio dell'osso della mano, a riposo; un terzo basta per cercare
-        m = s.mano
-        s.X0 = m.X @ np.linalg.inv(g).T
-        ossa = [f"DEF-{d}.0{i}{L}" for d in DITA for i in (1, 2, 3)]
-        s.ossa = ossa
-        P = np.stack([m.P[:, m.ossa.index(o)] for o in ossa], 1)
-        s.P = np.c_[1 - P.sum(1), P]
-        s.riposo_inv = {o: np.linalg.inv(s.catena({}, o)) for o in ossa}
-        s.padre = padre
-        s.scelti = np.where(s.X0[:, 1] > .0)[0]
-        # assi di piega: da mano aperta a pugno, nel sistema dell'osso prima
-        s.asse = {}
-        for o in ossa:
-            v = (s.pugno[o] * s.aperta[o].inv()).as_rotvec()
-            s.asse[o] = v / np.linalg.norm(v)
-        k = s.X0[:, :3]
-        s.zone = {o: np.where((P[:, i] > .6))[0] for i, o in enumerate(ossa)}
-        s.palmo = np.where((s.P[:, 0] > .8) & (k[:, 1] > .03))[0]
-
-    def catena(s, q, osso):
-        """matrice di un osso delle dita nello spazio della mano"""
-        d, i = osso[4:].rsplit(".", 2)[0], int(osso.rsplit(".", 2)[1])
-        m = np.eye(4)
-        for k in range(1, i + 1):
-            n = f"DEF-{d}.0{k}{L}"
-            l = s.loc[n].copy()
-            if n in q:
-                l[:3, :3] = q[n].as_matrix()
-            m = m @ l
-        return m
-
-    def pelle(s, q, chi):
-        M = np.stack([np.eye(4)] + [s.catena(q, o) @ s.riposo_inv[o] for o in s.ossa])
-        return np.einsum("vk,kij,vj->vi", s.P[chi], M, s.X0[chi])[:, :3]
-
-    def dita(s, x):
-        """x: per ogni dito allarga, piega 1, 2, 3 in piu' rispetto al pugno; il pollice ha tre giri alla base"""
-        q = {}
-        for k, d in enumerate(DITA):
-            v = x[5 * k:5 * k + 5]
-            o = [f"DEF-{d}.0{i}{L}" for i in (1, 2, 3)]
-            base = Ro.from_rotvec(v[:3]) if d == "thumb" else Ro.from_rotvec([v[0], 0, 0]) * Ro.from_rotvec(s.asse[o[0]] * v[1])
-            q[o[0]] = base * s.pugno[o[0]]
-            q[o[1]] = Ro.from_rotvec(s.asse[o[1]] * (v[3] if d == "thumb" else v[2])) * s.pugno[o[1]]
-            q[o[2]] = Ro.from_rotvec(s.asse[o[2]] * (v[4] if d == "thumb" else v[3])) * s.pugno[o[2]]
-        return q
-
-    def spada(s, t, giro):
-        m = s.spada0.copy()
-        R = m[:3, :3] @ Ro.from_euler("xyz", giro, degrees=True).as_matrix() if np.any(giro) else m[:3, :3]
-        m[:3, :3] = R
-        m[:3, 3] = s.spada0[:3, 3] + R / SCALA @ t
-        return m
-
-    def distanze(s, q, S, chi):
-        X = s.pelle(q, chi)
-        return s.campo((np.c_[X, np.ones(len(X))] @ np.linalg.inv(S).T)[:, :3]) * SCALA, X
-
-    def capsule(s, q, d):
-        p = [s.catena(q, f"DEF-{d}.0{i}{L}") for i in (1, 2, 3)]
-        punta = p[2] @ [0, .022, 0, 1]
-        return [(p[0][:3, 3], p[1][:3, 3]), (p[1][:3, 3], p[2][:3, 3]), (p[2][:3, 3], punta[:3])]
-
-    def cerca(s, giro, pollice0=None):
-        """prima la spada e le quattro dita, poi il pollice sopra a loro"""
-        pollice = s.P[:, [1 + s.ossa.index(f"DEF-thumb.0{i}{L}") for i in (1, 2, 3)]].sum(1)
-        quattro, uno = s.scelti[pollice[s.scelti] < .05][::2], s.scelti[pollice[s.scelti] > .05]
-        r = dict(thumb=.0095, f_index=.0085, f_middle=.0087, f_ring=.0082, f_pinky=.0072)
-        T = np.linspace(0, 1, 5)[:, None]
-        posto = {v: i for i, v in enumerate(quattro)}
-        zone = {o: np.array([posto[v] for v in z if v in posto]) for o, z in s.zone.items() if "thumb" not in o}
-        palmo = np.array([posto[v] for v in s.palmo if v in posto])
-        cede = np.full(len(quattro), PELLE)
-        cede[palmo] = PALMO
-        punti = lambda q, d: [a + (b - a) * T for a, b in s.capsule(q, d)]
-
-        def res4(x):
-            t, v = x[:3], np.r_[np.zeros(5), x[3:]]
-            q = s.dita(v)
-            D, _ = s.distanze(q, s.spada(t, giro), quattro)
-            e = [np.minimum(D + cede, 0) * 250, [(np.sort(D[palmo])[:12].mean() + .001) * 300]]
-            for d in DITA[1:]:
-                for i in (1, 2, 3):
-                    e.append([max(np.sort(D[zone[f"DEF-{d}.0{i}{L}"]])[:8].mean() + .0005, 0) * (40, 350, 500)[i - 1]])
-            C = {d: punti(q, d) for d in DITA[1:]}
-            for a, b in zip(DITA[1:], DITA[2:]):                       # le dita non si attraversano
-                for i in (1, 2):
-                    for k in (1, 2):
-                        e.append([min(np.linalg.norm(C[a][i][:, None] - C[b][k][None], axis=-1).min() - (r[a] + r[b]) * .9, 0) * 400])
-            e.append(v[5:] * np.tile([1.5, .5, .5, .5, .01], 4))
-            for k in range(1, 5):                                      # la punta del dito segue la falange prima
-                e.append([(v[5 * k + 3] - .6 * v[5 * k + 2]) * .8])
-            e.append((t - [0, .015, 0]) * [20, 60, 20])                # la mano resta appena sotto la guardia
-            return np.concatenate([np.ravel(a) for a in e])
-
-        alto, basso = np.r_[[.012, .030, .012], LIMITI[1][5:]], np.r_[[-.012, .016 if np.any(giro) else .021, -.012], LIMITI[0][5:]]
-        scala = np.radians(np.r_[[0] * 3, *([0, -a, 5, 5, 0] for a in (40, 20, 5, 0))])  # il manico va di traverso: l'indice si apre piu' del mignolo
-        if not np.any(giro):  # nel colpo pesante anche la sinistra tiene il manico: la spada scorre solo lungo la lama
-            alto[[0, 2]], basso[[0, 2]] = .002, -.002
-        parti = [np.r_[0, .022, 0, np.zeros(20)] + k * scala for k in ((0, 1) if np.any(giro) else (0,))]
-        b4 = min((least_squares(res4, np.clip(p, basso + 1e-4, alto - 1e-4), bounds=(basso, alto), x_scale=np.r_[[.01] * 3, np.ones(20)], max_nfev=50) for p in parti), key=lambda b: b.cost)
-        t, v4 = b4.x[:3], b4.x[3:]
-        S = s.spada(t, giro)
-        q4 = s.dita(np.r_[np.zeros(5), v4])
-        C = {d: punti(q4, d) for d in DITA[1:3]}
-        lungo = np.linalg.inv(S)[1, :3] * SCALA
-        # si chiude di traverso: il polpastrello posa sull'ultima falange di indice e medio, dal lato del palmo (tavola 8b)
-        sotto = .65 * C["f_index"][2][1] + .35 * C["f_middle"][2][1]
-        asse, centro = S[:3, 1] / SCALA, S[:3, 3]
-        fuori = sotto - centro - ((sotto - centro) @ asse) * asse
-        posa = sotto + fuori / np.linalg.norm(fuori) * (r["thumb"] + r["f_index"]) * .92
-
-        def res1(v):
-            q = s.dita(np.r_[v, v4])
-            D, _ = s.distanze(q, S, uno)
-            P = punti(q, "thumb")
-            e = [np.minimum(D + PELLE, 0) * 700]
-            g = [np.linalg.norm(P[i][:, None] - C[d][k][None], axis=-1) - (r["thumb"] + r[d]) * .92 for d in C for k in (0, 1, 2) for i in (1, 2)]
-            e.append([min(a.min(), 0) * 400 for a in g])
-            e.append((P[2][3] - posa) * 200)
-            e.append(v * [1.5, 1.5, 2.5, 1, 1])
-            return np.concatenate([np.ravel(a) for a in e])
-
-        giri = [np.zeros(3), *(np.eye(3)[i] * a for i in range(3) for a in (-.8, .8))]
-        if pollice0 is not None:
-            giri.append(pollice0[:3])
-        b1 = min((least_squares(res1, np.r_[g, .3, .3], bounds=(LIMITI[0][:5], LIMITI[1][:5]), max_nfev=40) for g in giri), key=lambda b: b.cost)
-        print(f"  costo dita {b4.cost:.2f} pollice {b1.cost:.2f}")
-        return np.r_[t, b1.x, v4], b4.cost + b1.cost
 
 
 def main():
     cartella, uscita = sys.argv[1:3]
-    s = Presa(cartella)
-    fuori, pollice = {}, None
-    for nome, giro in (("bassa", BASSA - [0, 0, POLSO]), ("ferma", np.zeros(3))):
-        x, costo = s.cerca(giro, pollice)
-        pollice = x[3:8]
-        S, q = s.spada(x[:3], giro), s.dita(x[3:])
-        D, X = s.distanze(q, S, s.scelti)
-        alto = (np.c_[X, np.ones(len(X))] @ np.linalg.inv(S).T)[:, 1] > presa.GUARDIA
-        print(f"{nome}: costo {costo:.3f}, spada spostata di {np.round(x[:3] * 1000, 1)} mm, a contatto {(abs(D[~alto]) < .0015).sum()}, dentro manico {D[~alto].min() * 1000:.1f}"
-              f" guardia {D[alto].min() * 1000 if alto.any() else 0:.1f} mm, oltre 2 mm {(D < -.002).sum()}")
-        for k, d in enumerate(DITA):
-            print("  ", d, np.degrees(x[3 + 5 * k:8 + 5 * k]).round().astype(int).tolist(), "punta", round(float(np.percentile(s.distanze(q, S, s.zone[f'DEF-{d}.03{L}'])[0], 10)) * 1000, 1), "mm")
-        fuori[nome] = dict(spada=np.round(S, 6).tolist(), dita={n: np.round(v.as_quat(), 6).tolist() for n, v in q.items()})
-    piatto = s.spada0[:3, 2] / SCALA  # il polso gira attorno al piatto della lama
-    fuori["polso"] = np.round(Ro.from_rotvec(piatto * np.radians(POLSO)).as_quat(), 6).tolist()
-    fuori["pugno"] = {n: np.round(v.as_quat(), 6).tolist() for n, v in s.pugno.items()}
+    campo = presa.Campo(presa.spada(cartella))
+    vecchia = spada_dei_colpi(cartella)
+    fuori, x = {}, None
+    for nome, lato in (("destra", ".R"), ("sinistra", ".L")):
+        p = Pugno(cartella, lato, campo)
+        base, t0 = vecchia.copy(), np.r_[.001, -.0015, -.029, DIAGONALE]
+        if lato == ".L":  # specchio della destra: il manico e' uguale dai due lati del piatto
+            base = np.diag([-1.0, 1, 1, 1]) @ base @ np.diag([1.0, 1, -1, 1])
+            t0[3:5] *= -1
+            x[3:5] *= -1
+            t0[3] += GIRO_SINISTRA
+            x[3] += GIRO_SINISTRA
+            S = p.spada(base, t0)
+            base[:3, 3] += S[:3, 1] / SCALA * SINISTRA
+        x, costo = p.cerca(base, t0, lato == ".R", x)
+        S, M = p.spada(base, x[:6]), p.catene(p.dita(x[6:]))
+        D, r, g = p.distanze(S, p.pelle(M, p.mano)) * 1000, p.stira(M), np.degrees(x[6:]).round().astype(int)
+        y = S[:3, 1] / SCALA
+        print(f"{nome}: costo {costo:.1f}, lama a {np.degrees(np.arccos(y[1])):.0f} gradi dalla mano, {(abs(D) < 1.5).sum()} punti a contatto, {(abs(D[p.palmo[p.mano]]) < 2).sum()} del palmo;"
+              f" pelle dentro al massimo {-D.min():.1f} mm, tirata p99 {np.percentile(r, 99):.2f} massimo {r.max():.2f}\n   pollice {g[:6].tolist()} dita {g[6:].reshape(4, 4).tolist()}")
+        fuori[nome] = dict(spada=np.round(S, 6).tolist(), dita={n: np.round(v.as_quat(), 6).tolist() for n, v in p.dita(x[6:]).items()})
+    R = lambda m: Ro.from_matrix(np.array(m)[:3, :3] / SCALA)
+    nuova = R(fuori["destra"]["spada"])
+    fuori["abbassata"] = np.round((R(vecchia) * Ro.from_euler("xyz", BASSA, degrees=True) * nuova.inv()).as_quat(), 6).tolist()
+    fuori["alta"] = np.round(Ro.from_rotvec((R(vecchia) * nuova.inv()).as_rotvec() * ALTA).as_quat(), 6).tolist()
+    for k in ("abbassata", "alta"):
+        print(k, "polso", np.degrees(Ro.from_quat(fuori[k]).as_rotvec()).round().astype(int).tolist())
+    fuori["pugno"] = pugno_dei_colpi(cartella)
     json.dump(fuori, open(uscita, "w"))
 
 
