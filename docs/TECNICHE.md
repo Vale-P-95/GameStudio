@@ -846,7 +846,7 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 | [Altre prove di alleggerimento](tecniche/fluidita.md#altre-prove-di-alleggerimento) | scartata | Non buone |
 | [Passare a Godot 4.8 per il caricamento delle texture](tecniche/fluidita.md#passare-a-godot-48-per-il-caricamento-delle-texture) | scartata | Non buona per ora |
 | [Ombre leggere delle stanze](tecniche/fluidita.md#ombre-leggere-delle-stanze) | nel porto di prova | Buona sui triangoli, da confermare in fps |
-| [Il sole basso non ridisegna ciò che è già al buio](tecniche/fluidita.md#il-sole-basso-non-ridisegna-ciò-che-è-già-al-buio) | nel porto di prova | Da confermare in fps |
+| [Il sole basso non ridisegna ciò che è già al buio](tecniche/fluidita.md#il-sole-basso-non-ridisegna-ciò-che-è-già-al-buio) | nel porto di prova | Da tenere |
 | [Muri che nascondono nel porto](tecniche/fluidita.md#muri-che-nascondono-nel-porto) | nel porto di prova | Buona |
 | [Ombre leggere delle piante basse](tecniche/fluidita.md#ombre-leggere-delle-piante-basse) | nel porto di prova | Buona, guadagno piccolo, immagine da guardare |
 | [Ombra del ciuffo lontano sui ciuffi a mezza distanza](tecniche/fluidita.md#ombra-del-ciuffo-lontano-sui-ciuffi-a-mezza-distanza) | nel porto di prova | Buona |

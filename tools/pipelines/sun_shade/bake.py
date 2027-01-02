@@ -69,8 +69,19 @@ def shrink(depth: np.ndarray, by: int) -> np.ndarray:
     return depth
 
 
+def scene_towards(way: np.ndarray):
+    """The triangles that the sun at `way` draws in its shadow: not those seen from behind."""
+    from embreex.mesh_construction import TriangleMesh
+    from embreex.rtcore_scene import EmbreeScene
+
+    scene = EmbreeScene()
+    TriangleMesh(scene, FACES[BOTH_SIDES | (FRONTS @ way > 0)])
+    return scene
+
+
 def shade(way: np.ndarray) -> np.ndarray:
     """Which points, [x, z, height], have a wall between them and the light at `way`."""
+    scene = scene_towards(way)
     across = np.cross([0.0, 1.0, 0.0], way)
     across /= np.linalg.norm(across)
     over = np.cross(way, across)
@@ -81,7 +92,7 @@ def shade(way: np.ndarray) -> np.ndarray:
     us, vs = np.meshgrid(u0 + np.arange(wide) * GRID, v0 + np.arange(tall) * GRID, indexing="ij")
     start = us.reshape(-1, 1) * across + vs.reshape(-1, 1) * over + far * way
     away = np.broadcast_to(-way, start.shape).astype(np.float32)
-    met = SCENE.run(start.astype(np.float32), away, query="DISTANCE").reshape(wide, tall)
+    met = scene.run(start.astype(np.float32), away, query="DISTANCE").reshape(wide, tall)
     # Nearest to the light: how far along `way` the first wall stands.
     wall = np.where(met < 1e6, far - met, -np.inf)
     wall = shrink(wall, math.ceil(MARGIN / GRID))
@@ -119,14 +130,12 @@ def stretch(ways: np.ndarray) -> np.ndarray:
 
 
 def prepare(folder: str) -> None:
-    global WALLS, SCENE
-    from embreex.mesh_construction import TriangleMesh
-    from embreex.rtcore_scene import EmbreeScene
-
-    faces = np.fromfile(Path(folder) / "walls.bin", np.float32).reshape(-1, 3, 3)
-    WALLS = faces.reshape(-1, 3).astype(float)
-    SCENE = EmbreeScene()
-    TriangleMesh(SCENE, faces)
+    global FACES, FRONTS, BOTH_SIDES, WALLS
+    FACES = np.fromfile(Path(folder) / "walls.bin", np.float32).reshape(-1, 3, 3)
+    BOTH_SIDES = np.fromfile(Path(folder) / "sides.bin", np.uint8).astype(bool)
+    WALLS = FACES.reshape(-1, 3).astype(float)
+    # In Godot the front is the side from which the corners run clockwise.
+    FRONTS = np.cross(FACES[:, 2] - FACES[:, 0], FACES[:, 1] - FACES[:, 0])
 
 
 def main() -> None:
