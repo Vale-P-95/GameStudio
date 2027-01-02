@@ -321,7 +321,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Argomento | Schede | In gioco | Nel porto di prova |
 |---|---|---|---|
 | [Pioggia e bagnato](#pioggia-e-bagnato) | 6 | 3 | 1 |
-| [Acqua e riva](#acqua-e-riva) | 21 | 8 | 8 |
+| [Acqua e riva](#acqua-e-riva) | 22 | 8 | 9 |
 | [Vento e vita nell'aria](#vento-e-vita-nellaria) | 4 | 4 |  |
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 13 | 8 | 4 |
 | [Luce e ombre](#luce-e-ombre) | 41 | 8 | 21 |
@@ -378,6 +378,7 @@ Schede complete: [tecniche/acqua.md](tecniche/acqua.md)
 | <a id="velo-bagnato-solo-su-chi-si-può-bagnare"></a>[Velo bagnato solo su chi si può bagnare](tecniche/acqua.md#velo-bagnato-solo-su-chi-si-può-bagnare) | scartata | Il velo d'acqua non si stende più sui pezzi che stanno sopra l'onda più alta del loro punto di riva. |
 | <a id="schiuma-e-bagnato-senza-calcoli-che-si-buttano"></a>[Schiuma e bagnato senza calcoli che si buttano](tecniche/acqua.md#schiuma-e-bagnato-senza-calcoli-che-si-buttano) | nel porto di prova | La schiuma e il bagnato lasciati dal mare (pietra, sabbia, grigio) saltano i conti che non arrivano nell'immagine. |
 | <a id="getti-e-veli-dacqua-che-cade"></a>[Getti e veli d'acqua che cade](tecniche/acqua.md#getti-e-veli-dacqua-che-cade) | nel porto di prova | Fa cadere l'acqua da scoli, gronde e sorgenti come una corda trasparente che si assottiglia e si spezza, e la fa scorrere aderente alla pietra dove trabocca. |
+| <a id="zattera-che-sale-e-scende-con-la-marea"></a>[Zattera che sale e scende con la marea](tecniche/acqua.md#zattera-che-sale-e-scende-con-la-marea) | nel porto di prova | Fa da ascensore lento: con la bassa sta sul fondo, con l'alta porta Wren dove prima non arrivava. |
 
 ### Vento e vita nell'aria
 
@@ -840,6 +841,7 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 | [Velo bagnato solo dove serve](tecniche/acqua.md#velo-bagnato-solo-dove-serve) | nel porto di prova | Buona, guadagno trascurabile |
 | [Velo bagnato solo su chi si può bagnare](tecniche/acqua.md#velo-bagnato-solo-su-chi-si-può-bagnare) | scartata | Scartata |
 | [Schiuma e bagnato senza calcoli che si buttano](tecniche/acqua.md#schiuma-e-bagnato-senza-calcoli-che-si-buttano) | nel porto di prova | Buona, guadagno trascurabile |
+| [Zattera che sale e scende con la marea](tecniche/acqua.md#zattera-che-sale-e-scende-con-la-marea) | nel porto di prova | Da giudicare |
 | [Ombra del sole con metà letture](tecniche/luce.md#ombra-del-sole-con-metà-letture) | in gioco | Buona, adottata |
 | [Massi e radici con ombra leggera](tecniche/luce.md#massi-e-radici-con-ombra-leggera) | in gioco | Non buona per la fluidità |
 | [Ombra di un edificio affidata a forme piene](tecniche/luce.md#ombra-di-un-edificio-affidata-a-forme-piene) | nel porto di prova | Buona |

@@ -3,64 +3,43 @@ extends GdUnitTestSuite
 ## quay and market, and the ways of the next steps. The tide shuts the ford, and the town is not in
 ## memory where nobody sees it.
 
-const LEVEL := preload("res://src/levels/narrows_porto/zone/narrows_town.tscn")
-const PLAYER := preload("res://src/gameplay/player/player.tscn")
-const ZONES := "res://src/levels/narrows_porto/data/zone_grigio.json"
+const Visit := preload("res://tests/integration/levels/town_visit.gd")
 const Walks := preload("res://tests/integration/levels/test_narrows_zone_walk.gd")
+const ZONES := "res://src/levels/narrows_porto/data/zone_grigio.json"
 const HEIGHT_SLACK := 0.4
 const CAMERA_NEAR := 1.2
 const EYE := 0.05
-## The sewer is in the plan of step 3: it has a ladder to climb and no way out on foot yet.
-const LATER: Array[String] = ["Fogna dei contrabbandieri"]
 ## Longest wait (ticks) for the town to come up.
 const COMES_UP := 600
-## Ticks she is given to cross the ford.
-const CROSSING := 1500
 ## Most triangles of the town drawn from afar, and of its cliffs, which are always there.
 const MASSES_MOST := 9000
 const SKYLINE_MOST := 1200
+## Most triangles of what hides the town from itself, drawn by the processor at every frame.
+const SCREENS_MOST := 2000
 ## How far to the side (m) a street is measured, and by what steps.
 const WIDEST := 20.0
 const STRIDE := 0.05
 
+var _visit: Visit
 var _level: NarrowsTown
-var _steps_per_frame := 0
 
 
 func before() -> void:
-	_steps_per_frame = Engine.max_physics_steps_per_frame
-	Engine.max_physics_steps_per_frame = 1
-	_level = LEVEL.instantiate()
-	_level.with_player = false
-	add_child(_level)
+	_visit = Visit.new(self)
+	_level = _visit.level
 
 
 func after() -> void:
-	Engine.max_physics_steps_per_frame = _steps_per_frame
-	_level.free()
+	_visit.end()
 
 
 func before_test() -> void:
-	_level.set_tide("oggi")
-	_level.town.walker = null
-	_level.town.bring(LevanteTown.State.WHOLE)
-	await PhysicsTicks.run(self, 3)
-
-
-func _wren_at(at: Vector3) -> Player:
-	var wren: Player = PLAYER.instantiate()
-	wren.read_device_input = false
-	wren.position = at + Vector3.UP * 0.1
-	_level.add_child(wren)
-	# As for the camera on the screen: see test_narrows_wider_walk.
-	wren.camera_rig.pcam.process_priority = 300
-	NarrowsPorto.welcome(wren)
-	return wren
+	await _visit.begin_again()
 
 
 func _ways() -> Array:
 	var plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(NarrowsTown.TOWN))
-	return plan["percorsi"].keys().filter(func(way: String) -> bool: return not LATER.has(way))
+	return plan["percorsi"].keys()
 
 
 func _walk_all(back: bool) -> PackedStringArray:
@@ -72,7 +51,7 @@ func _walk_all(back: bool) -> PackedStringArray:
 			walk.corners.append(NarrowsPorto.point_of(corner))
 		if back:
 			walk.corners.reverse()
-		walk.wren = _wren_at(walk.corners[0])
+		walk.wren = _visit.wren_at(walk.corners[0])
 		for other: Walks.Walk in walks:
 			walk.wren.add_collision_exception_with(other.wren)
 			other.wren.add_collision_exception_with(walk.wren)
@@ -141,24 +120,30 @@ func test_the_path_by_the_sea_stays_dry() -> void:
 
 
 func test_she_vaults_the_bench_of_the_market() -> void:
-	var climb := Walks.Climb.new()
-	climb.stops = _level.data["prove"]["Mercato: scavalca il banco di pietra"]
-	climb.wren = _wren_at(NarrowsPorto.point_of(climb.stops[0]["punto"]))
-	await PhysicsTicks.run(self, 20)
-	var vaulted := false
-	while not climb.is_over():
-		climb.step()
-		vaulted = vaulted or climb.wren.state != Player.State.MOVE
-		await get_tree().physics_frame
+	var climb := await _visit.climb("Mercato: scavalca il banco di pietra")
 	assert_str(climb.fault).is_empty()
-	assert_bool(vaulted).is_true()
-	climb.wren.free()
+	assert_bool(climb.vaulted).is_true()
+
+
+func test_she_vaults_the_staves_of_the_coopers() -> void:
+	var climb := await _visit.climb("Bottai: scavalca le doghe pronte")
+	assert_str(climb.fault).is_empty()
+	assert_bool(climb.vaulted).is_true()
+
+
+## The town hides itself behind boxes of its own, away from the account of the harbour.
+func test_the_screens_of_the_town_stay_in_their_account() -> void:
+	var screens: OccluderInstance3D = _level.town.get_node("Whole/Screens")
+	assert_int(screens.occluder.get_indices().size() / 3).is_between(1, SCREENS_MOST)
+	_level.town.bring(LevanteTown.State.MASSES)
+	await PhysicsTicks.run(self, 3)
+	assert_array(_level.town.find_children("*", "OccluderInstance3D", true, false)).is_empty()
 
 
 func test_she_rolls_across_the_square() -> void:
 	var stops: Array = _level.data["prove"]["Mercato: capriola dal pozzo alla piazza"]
 	var from := NarrowsPorto.point_of(stops[0]["punto"])
-	var wren := _wren_at(from)
+	var wren := _visit.wren_at(from)
 	await PhysicsTicks.run(self, 20)
 	wren.camera_rig.yaw = MovementMath.yaw_of(NarrowsPorto.point_of(stops[1]["punto"]) - from)
 	wren.input.move = Vector2(0.0, -1.0)
@@ -174,45 +159,20 @@ func test_she_rolls_across_the_square() -> void:
 	wren.free()
 
 
-## Where she gets to along the ford with this tide: the number of corners, and how many times the
-## sea gave her back.
-func _try_the_ford(tide: String) -> Vector2i:
-	_level.set_tide(tide)
-	var walk := Walks.Walk.new()
-	for corner: Array in _level.data["guado"]:
-		walk.corners.append(NarrowsPorto.point_of(corner))
-	walk.wren = _wren_at(walk.corners[0])
-	_level.player = walk.wren
-	_level._firm.origin = walk.corners[0]
-	await PhysicsTicks.run(self, 20)
-	var given_back := 0
-	var was := walk.wren.global_position
-	for tick in CROSSING:
-		if walk.is_over() or given_back > 1:
-			break
-		walk.step()
-		await get_tree().physics_frame
-		if walk.wren.global_position.distance_to(was) > 1.0:
-			given_back += 1
-		was = walk.wren.global_position
-	_level.player = null
-	var reached := walk.next
-	assert_bool(walk.fault == "" or given_back > 0).override_failure_message(walk.fault).is_true()
-	walk.wren.free()
-	return Vector2i(reached, given_back)
-
-
 func test_the_ford_is_open_with_the_low_water_and_today() -> void:
 	for tide: String in ["bassa media", "oggi"]:
-		var end := await _try_the_ford(tide)
-		assert_int(end.x).override_failure_message(tide).is_equal(_level.data["guado"].size())
-		assert_int(end.y).is_equal(0)
+		var walk := await _visit.walk_with_tide(_level.data["guado"], tide)
+		assert_str(walk.fault).is_empty()
+		assert_int(walk.reached).override_failure_message(tide).is_equal(
+			_level.data["guado"].size()
+		)
+		assert_int(walk.given_back).is_equal(0)
 
 
 func test_the_high_water_shuts_the_ford_and_gives_her_back() -> void:
-	var end := await _try_the_ford("alta media")
-	assert_int(end.x).is_less(_level.data["guado"].size())
-	assert_int(end.y).is_greater(0)
+	var walk := await _visit.walk_with_tide(_level.data["guado"], "alta media")
+	assert_int(walk.reached).is_less(_level.data["guado"].size())
+	assert_int(walk.given_back).is_greater(0)
 
 
 func test_every_new_place_has_ground_and_room() -> void:

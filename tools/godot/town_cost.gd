@@ -20,7 +20,21 @@ const SHARED: Array[Vector4] = [
 ]
 ## Places of the plan of the town to stand in.
 const TOWN_PLACES: Array[String] = [
-	"Ponte del torrente", "Molo dei pescatori", "Piazza del mercato", "Costole", "Porta alta"
+	"Ponte del torrente",
+	"Molo dei pescatori",
+	"Piazza del mercato",
+	"Costole",
+	"Porta alta",
+	"Forgia",
+	"Affumicatoio",
+	"Bottai",
+	"Erborista",
+	"Lavatoio",
+	"Dogana",
+	"Cortile della dogana",
+	"Bocca della fogna",
+	"Grotta",
+	"Scala dei giganti",
 ]
 
 
