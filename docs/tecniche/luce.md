@@ -17,6 +17,29 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Limiti:** con 4 letture da vicino si vede la grana. In movimento lo sfarfallio è stato controllato solo nel cloud.
 - **Verdetto:** **Buona, adottata:** PC, QHD, 0,6-1,4 ms in meno, differenza media 0,14 su 255 (cloud). Manca il controllo dello sfarfallio sul PC; Full HD non misurato.
 
+### Ombre del porto con metà letture e bordo uguale
+- **Che cosa fa:** Con FSR 2 le ombre di sole e cielo aperto leggono la loro mappa 8 volte invece di 16, e il bordo resta largo uguale.
+- **Stato:** in prova. Nel porto, di giorno e al tramonto, solo con FSR 2; aspetta la misura sul PC.
+- **Dove sta:** `src/levels/narrows_porto/narrows_porto.gd` (`half_readings`, `SAME_EDGE`); banco `tools/godot/harbour_soft.tscn`, elenco `tools/misure/misure_ombre_meta.json`.
+- **Costo:** da misurare sul PC.
+- **Fonte:** adattata da [Ombra del sole con metà letture](#ombra-del-sole-con-metà-letture) e da Call of Duty: Advanced Warfare ([ricerca](../ricerche/alleggerimento/README.md)).
+- **Immagine:** [prima, dopo e versione scartata, in una scena di prova](../../production/qa/evidence/narrows-porto/ombre-meta-letture-scena-di-prova-2027-01-02.jpg)
+- **Problema:** al tramonto ogni punto legge 16 volte la mappa del sole e 16 quella del cielo. Il 29/12 un gradino in meno faceva risparmiare in media 1,1 ms in QHD, ma il bordo si stringeva.
+- **Come funziona:** quel gradino dimezza le letture e insieme porta il raggio da 3 a 2 punti della mappa. La sfumatura allargata di 1,5 volte rimette il raggio a 3, anche per lo scarto che evita le macchie. FSR 2 gira le letture a ogni fotogramma e ne fa la media.
+- **Come si usa:** è automatica. Senza FSR 2, di notte e in qualità bassa resta tutto com'era. `half_readings = false` rimette le 16 letture.
+- **Misurato:** cloud, scena di prova a 1280 × 720 con FSR 2 al 67%, non il porto. Differenza media dalle 16 letture, tramonto e mezzogiorno: 0,17 e 0,13 su 255. Le stesse 16 letture rifatte due volte danno 0,12 e 0,11; il bordo stretto 0,23 e 0,15. In movimento i punti che tremano sono gli stessi (0,34 contro 0,36 su mille al tramonto, 0,50 e 0,50 a mezzogiorno).
+- **Limiti:** ingrandendo tre volte si vede una grana lieve nelle ombre sottili e lontane al tramonto. Da guardare nel porto vero, sul PC.
+
+### Ombra del cielo aperto tenuta ferma
+- **Che cosa fa:** Terrebbe in memoria l'ombra della luce del cielo, che non gira mai, invece di ridisegnarla a ogni fotogramma.
+- **Stato:** solo studiata. Prima si misura quanto può rendere al massimo.
+- **Dove sta:** banco `tools/godot/harbour_soft.tscn`, voce "ridisegno dell'ombra del cielo".
+- **Costo:** da misurare sul PC.
+- **Fonte:** nostra, sull'idea delle ombre in memoria di Unity HDRP ([ricerca](../ricerche/alleggerimento/README.md)).
+- **Problema:** Godot tiene in memoria solo le ombre di lampade e faretti, mai quelle delle luci come il sole.
+- **Come funziona:** la luce del cielo diventerebbe un faretto lontano e stretto. Il banco toglie dalla mappa tutto ciò che vi si disegna e lascia le letture: il risparmio è il massimo ottenibile.
+- **Limiti:** letto nel codice di Godot 4.7.2, la mappa di un faretto parte sempre da 2,5 cm e quella delle lampade ha 16 bit: a 300 m restano circa 5 gradini di profondità, quindi l'ombra non funzionerebbe. Servono 32 bit, cioè il doppio della memoria per tutte le ombre delle lampade. Inoltre Wren perderebbe l'ombra di questa luce e il sole avrebbe la mappa intera, con il bordo da ritarare.
+
 ### Ombre morbide che non tremano
 - **Che cosa fa:** Tiene ferme le ombre mentre il sole gira: niente bordi che tremano o scattano.
 - **Stato:** in gioco. In tutte le terre con il ciclo del giorno.

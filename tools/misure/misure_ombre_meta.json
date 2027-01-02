@@ -1,0 +1,52 @@
+[
+ {
+  "nome": "ombre-meta-qhd",
+  "titolo": "Ombre con metà letture e prezzo dell'ombra del cielo (FSR 2, QHD)",
+  "ramo": "claude/project-thread-9x0dm2",
+  "commit": "HEAD",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_soft.tscn",
+   "--",
+   "{uscita}",
+   "2560x1440"
+  ],
+  "minuti": 40,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.5
+ },
+ {
+  "nome": "ombre-meta-fhd",
+  "titolo": "Ombre con metà letture e prezzo dell'ombra del cielo (FSR 2, Full HD)",
+  "ramo": "claude/project-thread-9x0dm2",
+  "commit": "HEAD",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_soft.tscn",
+   "--",
+   "{uscita}",
+   "1920x1080"
+  ],
+  "minuti": 40,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.5
+ }
+]

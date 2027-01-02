@@ -54,6 +54,9 @@ const HATCH_NEAR := 1.2
 
 ## Seconds the words about camera and light stay on screen after a change.
 const WORDS_TIME := 7.0
+## With half the readings the engine also draws the edge narrower, 2 texels instead of 3: this much
+## more blur gives it back its width.
+const SAME_EDGE := 1.5
 const CHART := "res://src/levels/narrows_porto/data/harbour_chart.json"
 
 @export var with_player := true
@@ -81,6 +84,13 @@ var data: Dictionary = {}
 var occluded: Dictionary = {}
 var player: Player
 var audio: HarbourAudio
+## Under FSR 2.2, which builds the picture over time, the edges of the shadows of sun and open sky
+## read the map 8 times instead of 16 for each point. Without it, as before: to compare.
+var half_readings := true:
+	set(value):
+		half_readings = value
+		if is_node_ready():
+			_filter_shadows()
 ## The view in use: a copy, so that the wheel does not change the one it comes from.
 var view: CameraView
 ## What DayNightCycle asks of a land.
@@ -99,6 +109,8 @@ var _hatch_time := 0.0
 var _hatch_yaw := NAN
 var _words_left := 0.0
 var _floors: HarbourFloors
+## How soft the shadow of the open sky is in the scene.
+var _sky_blur := 1.0
 
 @onready var _clock: DayNightCycle = $DayNightCycle
 @onready var _sea: HarbourSea = $Sea
@@ -255,18 +267,25 @@ func choose_view(index: int, at_once := false) -> void:
 ## Called by GraphicsSettings: soft shadows need many samples, or they turn into dots.
 func apply_quality(high: bool) -> void:
 	_high_quality = high
-	sun.shadow_blur = sun_shadow_blur
 	_filter_shadows()
 
 
 ## One step below the softest by day, where it is hardly seen and saves 1,5-4 ms (chosen by Valerio,
 ## 29/12: by day only). With a low sun it was already so; by night the softest stay.
+## By day and at dusk FSR 2.2 does with half the readings, in an edge just as wide: it turns them at
+## every frame and puts the frames together.
 func _filter_shadows() -> void:
 	var quality := RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
+	var wider := 1.0
 	if _high_quality:
 		quality = RenderingServer.SHADOW_QUALITY_SOFT_HIGH
 		if not _open_sky.visible and not DayNightCycle.is_day(_clock.time_of_day):
 			quality = RenderingServer.SHADOW_QUALITY_SOFT_ULTRA
+		elif half_readings and GameSession.graphics.upscaler == GraphicsSettings.Upscaler.TEMPORAL:
+			quality = RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
+			wider = SAME_EDGE
+	sun.shadow_blur = sun_shadow_blur * wider
+	_open_sky.shadow_blur = _sky_blur * wider
 	RenderingServer.directional_soft_shadow_filter_set_quality(quality)
 
 
@@ -475,6 +494,7 @@ func _look_down_the_hatch(delta: float) -> void:
 ## The painted sky, and what the clock needs to light the place.
 func _light() -> void:
 	sun = $Sun
+	_sky_blur = _open_sky.shadow_blur
 	_open_sky.visibility_changed.connect(_filter_shadows)
 	environment = ($WorldEnvironment as WorldEnvironment).environment
 	environment.sky = StorybookAtmosphere.make_sky()

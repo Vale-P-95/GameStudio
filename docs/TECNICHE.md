@@ -324,7 +324,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Acqua e riva](#acqua-e-riva) | 20 | 8 | 8 |
 | [Vento e vita nell'aria](#vento-e-vita-nellaria) | 4 | 4 |  |
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 13 | 8 | 4 |
-| [Luce e ombre](#luce-e-ombre) | 41 | 8 | 21 |
+| [Luce e ombre](#luce-e-ombre) | 43 | 8 | 21 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 7 | 4 | 1 |
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 36 | 11 | 10 |
 | [Piante](#piante) | 23 | 9 | 6 |
@@ -416,6 +416,8 @@ Schede complete: [tecniche/luce.md](tecniche/luce.md)
 | Tecnica | Stato | Che cosa fa |
 |---|---|---|
 | <a id="ombra-del-sole-con-metà-letture"></a>[Ombra del sole con metà letture](tecniche/luce.md#ombra-del-sole-con-metà-letture) | in gioco | Calcola il bordo morbido delle ombre del sole con metà delle letture, senza differenze visibili. |
+| <a id="ombre-del-porto-con-metà-letture-e-bordo-uguale"></a>[Ombre del porto con metà letture e bordo uguale](tecniche/luce.md#ombre-del-porto-con-metà-letture-e-bordo-uguale) | in prova | Con FSR 2 le ombre di sole e cielo aperto leggono la loro mappa 8 volte invece di 16, e il bordo resta largo uguale. |
+| <a id="ombra-del-cielo-aperto-tenuta-ferma"></a>[Ombra del cielo aperto tenuta ferma](tecniche/luce.md#ombra-del-cielo-aperto-tenuta-ferma) | solo studiata | Terrebbe in memoria l'ombra della luce del cielo, che non gira mai, invece di ridisegnarla a ogni fotogramma. |
 | <a id="ombre-morbide-che-non-tremano"></a>[Ombre morbide che non tremano](tecniche/luce.md#ombre-morbide-che-non-tremano) | in gioco | Tiene ferme le ombre mentre il sole gira: niente bordi che tremano o scattano. |
 | <a id="luce-che-scivola-nei-momenti-della-trama"></a>[Luce che scivola nei momenti della trama](tecniche/luce.md#luce-che-scivola-nei-momenti-della-trama) | in gioco | Quando la trama cambia l'ora o il tempo, la luce ci arriva in cinque secondi invece che di colpo. |
 | <a id="massi-e-radici-con-ombra-leggera"></a>[Massi e radici con ombra leggera](tecniche/luce.md#massi-e-radici-con-ombra-leggera) | in gioco | Massi e radici fanno ombra con un modello più semplice: l'ombra sembra la stessa. |
