@@ -15,7 +15,7 @@ new_tints = Dictionary[String, Color]({
 "vaso": Color(0.56, 0.27, 0.15, 1),
 "verde": Color(0.24, 0.32, 0.14, 1)
 })
-makes_room = Array[PackedVector2Array]([PackedVector2Array(41.2, 5.5, 49.5, 5.5, 49.5, 14.6, 41.2, 14.6), PackedVector2Array(31, -90, 98, -90, 98, -65.4, 60, -65.4, 60, -56, 31, -56)])
+makes_room = Array[PackedVector2Array]([PackedVector2Array(41.2, 5.5, 49.5, 5.5, 49.5, 14.6, 41.2, 14.6), PackedVector2Array(31, -90, 98, -90, 98, -65.4, 60, -65.4, 60, -56, 31, -56), PackedVector2Array(-16, 22.5, 18, 22.5, 18, 45, -16, 45)])
 planters = Array[NodePath]([NodePath("HarbourShore/Rocks"), NodePath("HarbourShore/Boulders"), NodePath("HarbourShore/BeachEnd"), NodePath("HarbourShore/BeachChips"), NodePath("HarbourShore/Plants"), NodePath("HarbourShore/Pines"), NodePath("PinetaAlberi"), NodePath("CavaPiante")])
 hides = Array[NodePath]([NodePath("Cava/Portone")])
 
