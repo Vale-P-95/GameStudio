@@ -6,6 +6,8 @@ const PIECE := "Piece"
 ## Side of the cubes the triangles are shared out in, by their middle (m). Smaller ones would save
 ## few triangles more and cost a draw call each.
 const SIDE := 4.0
+## Where the triangles of a whole shape are kept once it is in pieces: out of the video memory.
+const FACES := &"faces"
 
 
 static func cut(whole: ArrayMesh) -> Array[ArrayMesh]:
@@ -25,3 +27,27 @@ static func cut(whole: ArrayMesh) -> Array[ArrayMesh]:
 		shares[place].set_material(whole.surface_get_material(0))
 		pieces.append(shares[place].commit())
 	return pieces
+
+
+## Takes the mesh off `whole`, whose pieces are drawn in its place, and keeps its triangles.
+static func put_away(whole: MeshInstance3D) -> void:
+	var told := SurfaceTool.new()
+	told.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for at in (whole.mesh as ArrayMesh).get_faces():
+		told.add_vertex(at)
+	told.index()
+	var arrays := told.commit_to_arrays()
+	whole.set_meta(FACES, [arrays[Mesh.ARRAY_VERTEX], arrays[Mesh.ARRAY_INDEX]])
+	whole.mesh = null
+
+
+## The whole shape again, for who needs it in one: whoever asks lets it go when done.
+static func whole_of(shape: MeshInstance3D) -> ArrayMesh:
+	var kept: Array = shape.get_meta(FACES)
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = kept[0]
+	arrays[Mesh.ARRAY_INDEX] = kept[1]
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh

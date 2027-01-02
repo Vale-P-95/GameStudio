@@ -104,5 +104,6 @@ func test_the_rooms_throw_their_shadow_in_pieces_with_every_triangle() -> void:
 			for piece: MeshInstance3D in whole.get_children():
 				assert_str(piece.name).starts_with(ShapePieces.PIECE)
 				faces += piece.mesh.get_faces().size()
-			assert_int(faces).is_equal(whole.mesh.get_faces().size())
-			assert_int(whole.layers).is_equal(0)
+			assert_int(faces).is_greater(0)
+			assert_int(faces).is_equal(ShapePieces.whole_of(whole).get_faces().size())
+			assert_object(whole.mesh).is_null()

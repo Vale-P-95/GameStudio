@@ -166,7 +166,15 @@ func _hide_what_walls_cover() -> void:
 	var holder := Node3D.new()
 	holder.name = "Occluders"
 	add_child(holder)
-	occluded = HarbourOccluders.add(holder, _solid_meshes())
+	var solid := _solid_meshes()
+	var in_pieces := solid.filter(
+		func(drawn: MeshInstance3D) -> bool: return drawn.has_meta(ShapePieces.FACES)
+	)
+	for shape: MeshInstance3D in in_pieces:
+		shape.mesh = ShapePieces.whole_of(shape)
+	occluded = HarbourOccluders.add(holder, solid)
+	for shape: MeshInstance3D in in_pieces:
+		shape.mesh = null
 	get_viewport().use_occlusion_culling = true
 
 
