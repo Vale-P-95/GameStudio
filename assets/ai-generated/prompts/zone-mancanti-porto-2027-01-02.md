@@ -1,6 +1,6 @@
 # Tavole delle zone mancanti del porto (2/1/2027)
 
-`gpt_image_2_6`, 16:9, qualità high. Sei tavole a 4K e due correzioni a 2K: **23,5 crediti** (saldo da 164,17 a 140,67), entro i 29,25 annunciati a Valerio prima di generare. Il costo delle correzioni è la differenza di saldo. **Da approvare da Valerio.** Nessun modello 3D a pagamento, nessun video.
+`gpt_image_2_6`, 16:9, qualità high. Sei tavole a 4K e due correzioni a 2K: **23,5 crediti** (saldo da 164,17 a 140,67), entro i 29,25 annunciati a Valerio prima di generare. Il costo delle correzioni è la differenza di saldo. **Approvate da Valerio il 2/1/2027 (D-132).** Nessun modello 3D a pagamento, nessun video.
 
 Immagini a 4K e guide: `/mnt/project-files/porto-narrows/zone-mancanti/`. Copie a 2560 x 1440: `assets/art/concept/environments/env_narrows_{molo,saline,ciglio}_*_01.jpg`. Le due correzioni sono già montate nelle tavole dei luoghi. Il progetto: [zone-mancanti.md](../../../design/levels/narrows/zone-mancanti.md).
 
@@ -193,4 +193,24 @@ MIDDLE ROW, SEVEN OBJECTS in three-quarter view, whole, each standing on the gro
 BOTTOM ROW, SIX PLANTS, each a whole natural clump on a small piece of its own soil, low and shaped by wind, botanically correct. 1: bell heather, dark green needles, deep purple bells. 2: ling heather, fine scale leaves, pale pink-lilac spikes. 3: dwarf gorse, dense spiny green cushion with yellow pea flowers. 4: bristle-leaved pale grass tuft bent by wind. 5: common gorse bush, taller, leaning to one side, yellow flowers, bare woody base. 6: sea campion, grey-green mat with white flowers and swollen calyx.
 
 No people, no animals, no insects, no text, no letters, no numbers, no labels, no arrows, no logos, no watermark, original design.
+```
+
+## Quattro elementi con un compito (da far vedere a Valerio)
+
+Job `4c64796e-4f13-49d0-9c31-ddd171c4dd63`, 3,25 crediti, 4K, detti a Valerio prima di generare. Allegati: le tre tavole dei luoghi. File `env_narrows_zone_elementi_01.jpg`. Nel modello le corde delle uova sono lente, o le terrebbero ferme, e le uova stanno nelle vasche profonde 20 cm: diametro 9 cm.
+
+```
+Concept board of FOUR working devices of a small medieval harbour, for building real-time 3D models. One single 16:9 image made of FOUR equal 16:9 views in a two by two grid with thin plain white gaps. Realistic medieval fantasy, photographic in-engine quality of a high-end third-person action adventure, no drawn outline. Each device must be physically believable and its function readable at first glance.
+
+IMAGE 1 is the stone mole, IMAGE 2 the salt pans, IMAGE 3 the windmill heath: take places, stone, oak, rope, cloth and colours from them, never their layout.
+
+TOP LEFT, THE STONE FLOATERS, clear morning, seen from the deck of the mole looking down at its calm inner side beside the breach. The fishermen repair the wall by floating boulders to it. One big rounded grey beach boulder hangs just under the water surface, held in a cradle of thick tarred rope between FOUR large sealed oak barrels, two on each side, that float half out of the water; two stout oak poles lie across the barrels and keep them apart, and the cradle ropes go over the poles. One mooring line runs from the poles to a round stone mooring post on the deck. The boulder is visible through clear green water. On the deck beside the broken edge: two finished squared blocks joined by one butterfly-shaped oak key let into their top faces, a wooden mallet and an iron bar.
+
+TOP RIGHT, THE SWELL WRACK, deep blue night with a little moonlight, same breach of the mole seen at eye height from the deck. An invented seaweed grows only in the band that the waves wet: thick forked fronds like bladder wrack, with rows of small translucent air bladders. Where a wave has just touched it, the bladders give a soft cold blue light from inside; where the water is still they are dark. The thin uneven line of blue light draws the edge of the water along both broken faces of the gap and along the lowest steps of a stone stair, so that one sees exactly where stone ends and sea begins. Light weak and natural like real sea sparkle, a faint reflection on wet stone, never neon. In the background the iron fire basket on its oak post burns with a warm orange fire, small.
+
+BOTTOM LEFT, THE BRINE EGGS, bright late morning, close view at knee height of the stone kerb of a salt pan with clear brine. Three hollow fired-clay eggs, each the size of a fist, each with a small loop and a thin cord tied to one wooden peg fixed in the kerb. They are of three weights, marked by glaze colour: one white, one ochre, one dark red. In this pan the white and the ochre eggs float, showing a third of their body above the surface; the dark red one still lies on the pan floor, visible through the water: the brine is strong but not ready yet. Salt crystals on cords, peg and kerb. Behind, out of focus, another pan with all three eggs floating and a white salt crust.
+
+BOTTOM RIGHT, THE SINGING MILL, windy late afternoon, view from below along one ochre canvas sail of the windmill. Along the rope that laces the cloth to the oak spar hang seven small round clay pots, from fist size to head size, unglazed terracotta, each firmly tied by two turns of cord around its neck, each with one round mouth turned to face the wind, so that the turning sail makes them sing in different notes. Weathered oak lattice, patched canvas, rope knots all readable; the peeling limewashed stone tower behind, the heath and the sea far below.
+
+Empty place: no people, no animals, no birds, no text, no letters, no numbers, no arrows, no labels, no logos, no watermark, no vignette, no magic glow effects, no sparkles in the air, original design.
 ```
