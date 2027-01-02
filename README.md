@@ -1,72 +1,85 @@
 # GameStudio
 
-Studio indie di una persona, con un obiettivo concreto: **pubblicare su Steam almeno un videogioco originale**, usando tutti gli strumenti utili (engine, AI per codice, arte e audio, automazioni).
+A one-person indie studio building an original **third-person action RPG**: medieval fantasy realism, a world that feels real and lived in. The goal is to release it on Steam once the game is complete.
 
-## Stato (30/12/2026)
+The game has no final title yet. It is being developed in English; project documentation is mostly in Italian.
 
-> La versione del gioco che si prova oggi è sul ramo [`claude/project-thread-so3ybj`](https://github.com/Vale-P-95/GameStudio/tree/claude/project-thread-so3ybj), non ancora unito a `main`. `main` non contiene i lavori più recenti sul porto e su Wren.
+## Where the project stands (2 January 2027)
 
-| Voce | Stato |
+> **The playable game lives on the [`claude/project-thread-so3ybj`](https://github.com/Vale-P-95/GameStudio/tree/claude/project-thread-so3ybj) branch**, which is not merged into `main` yet. `main` does not contain the latest work.
+
+The current focus is **a single location, brought to a professional level**: the harbour of **The Narrows**, with its protagonist **Wren** and Wren's animations. Story, dialogue, creatures, non-player characters and other lands come later. Whether the final game is an open world or a set of connected areas is still undecided.
+
+### In the game today
+
+- **The harbour and three surrounding areas:** a sea cellar under the inn, a quarry with a pine wood, and a reef with a wrecked ship, reached on a rope-drawn raft
+- **Wren:** walking, sneaking, running, jumping, rolling, vaulting, ledge climbing, and drawing and swinging a sword (there are no enemies yet)
+- **Things to do:** picking up objects and herbs, working the crank crane and the hoist, blowing the lookout horn, checking the map
+- **Atmosphere:** several times of day, a storm, water, wind and weather
+
+Several animations and features are placeholders or still being refined.
+
+### In progress
+
+- **The sea**, which is meant to become the heart of the game and what sets it apart: tides that change the shore, waves and wet sand that follow them, boats and rafts that move with the water. The tide system is partly built and still switched off
+- **A larger map:** an old pier, salt pans, a mill, and a market town east of the harbour, currently in grey-box form
+- **Wren's animations and sword handling**
+- **Materials and surfaces**, such as sand that reacts to footsteps
+- **Performance**
+
+### Visual direction
+
+Realistic, with no drawn outlines. Surfaces, plants, rocks, water and sky are based on real-world photos, video and scans with suitable licences. Wood, stone, leather, metal and water should react to light the way they really do.
+
+### Performance target
+
+A stable **60 fps at 2560 × 1440** on a GTX 1660 Super, with FSR 2 at 67% render scale, without giving up detail. It is not met in every view yet.
+
+## Technology
+
+| Area | Tools |
 |---|---|
-| Gioco | **Fantasy action RPG open world in 3D realistico**, con creature da mitologie e folklore di tutto il mondo ([ADR 0002](docs/decisions/0002-direzione-gioco.md)) |
-| Engine | **Godot 4.7.2**, GDScript ([ADR 0001](docs/decisions/0001-engine.md)) |
-| Fase | Primo scenario: il porto di The Narrows, con il protagonista Wren e le sue animazioni ([a che punto siamo](docs/ROADMAP.md)). Altre terre, creature e trama in pausa |
-| Steam | **In pausa**: prima si crea il gioco |
+| Engine | Godot 4.7.2 (Forward+), GDScript ([ADR 0001](docs/decisions/0001-engine.md)) |
+| 3D and art | Blender 5.3 → glTF → Godot, Krita, Material Maker |
+| AI assistance | Claude Code for development, generative tools for concepts, assets and audio |
+| Quality | `gdlint`, `gdformat`, GdUnit4 tests, GitHub Actions |
 
-## Piano in breve
+## Repository layout
 
-1. **Setup** di repo, tool e PC: fatto ([SETUP_PC.md](docs/SETUP_PC.md))
-2. **Concept**: bestiario, pitch definitivo, primi prototipi del combattimento
-3. **Prototipo e vertical slice**: una piccola regione con poche creature e un boss
-4. **Pre-produzione**: GDD completo, art bible, pipeline asset AI
-5. **Produzione → Alpha → Beta**: gioco completo e rifinito
-6. **Pubblicazione su Steam** (pagina, demo, lancio): **in pausa**, si riprende a gioco quasi finito
-
-Dettagli e durate sono in [docs/ROADMAP.md](docs/ROADMAP.md).
-
-## Cosa c'è già
-
-- **Progetto Godot** alla radice (`project.godot`) con gli addon GdUnit4, Dialogue Manager, Phantom Camera, LimboAI e Terrain3D
-- **Claude Code**: framework Claude Code Game Studios (49 agenti), circa 140 skill di game dev, plugin context7, playwright e security-guidance, MCP per Serena e Blender
-- **Qualità**: lint e formattazione GDScript, test GdUnit4, CI su GitHub Actions
-- **PC**: Git + LFS, VS Code, Godot, Blender con MCP, Krita, Material Maker; Higgsfield (piano Plus) collegato come connettore
-
-## Struttura del repo
-
-| Cartella | Contenuto |
+| Folder | Contents |
 |---|---|
-| `design/` | Concept, meccaniche, livelli, narrativa, UI/UX |
-| `src/` | Codice e scene del gioco (Godot) |
-| `addons/` | Addon Godot di terze parti |
-| `.claude/` | Agenti, skill, hook e regole di Claude Code |
-| `production/` | Stato delle sessioni e materiale di produzione del framework |
-| `assets/` | Arte 2D/3D, UI, font, VFX, asset generati da AI con registro |
-| `audio/` | Musica, effetti, voci, ambienti |
-| `tools/` | Script, pipeline, prompt e workflow AI |
-| `marketing/` | Trailer, screenshot, press kit, social, devlog |
-| `steam/` | Store page, achievement, config SteamPipe, documenti legali |
-| `builds/` | Build locali (ignorate da git) |
-| `docs/` | Roadmap, GDD, pitch, decisioni (ADR), tool, documentazione di terze parti |
+| `src/` | Game code and scenes |
+| `assets/` | Art, models, materials, and AI-generated assets with their log |
+| `audio/` | Music, sound effects, voices, ambience |
+| `design/` | Art direction, levels, mechanics (some older documents are archived) |
+| `tests/` | Unit and integration tests |
+| `tools/` | Scripts and asset pipelines |
+| `production/` | Test evidence and working notes |
+| `docs/` | Project overview, decisions, rules, status pages |
+| `addons/` | Third-party Godot addons |
+| `marketing/`, `steam/` | Reserved for the release, which is on hold |
 
-## Documenti chiave
+## Getting the code
 
-- [Roadmap](docs/ROADMAP.md)
-- [Scelta dell'engine (ADR 0001)](docs/decisions/0001-engine.md) · [Direzione del gioco (ADR 0002)](docs/decisions/0002-direzione-gioco.md)
-- [Ambiente di sviluppo sul PC](docs/SETUP_PC.md)
-- [Mappa delle skill per disciplina](docs/SKILLS.md)
-- Skill e plugin: [Claude Code](docs/third-party/claude-plugins.md) · [Addon Godot](docs/third-party/godot-addons.md) · [Lint, test e CI](docs/third-party/dev-tools.md)
-- [Template GDD](docs/GDD_TEMPLATE.md) · [Template pitch](docs/PITCH_TEMPLATE.md)
-- [Stack di tool e AI](docs/TOOLS.md)
-- [Come si lavora nel repo](CONTRIBUTING.md)
-
-## Primi passi
+Large binary files are stored with **Git LFS**, which has a limited monthly bandwidth. To get the code and documents without downloading them:
 
 ```bash
-git lfs install                          # prima di aggiungere file binari
-tools/scripts/setup_github.sh            # crea etichette e milestone M0–M5 su GitHub
-tools/scripts/setup_github.sh --issues   # ...e anche le issue iniziali di M0/M1
+GIT_LFS_SKIP_SMUDGE=1 git clone --branch claude/project-thread-so3ybj https://github.com/Vale-P-95/GameStudio.git
 ```
 
-## Contenuti generati da AI
+The game needs those binary files to run. Download only the ones you need, by path.
 
-Ogni asset creato con l'AI va registrato in [assets/ai-generated/AI_ASSET_LOG.md](assets/ai-generated/AI_ASSET_LOG.md) (tool, prompt, licenza). Serve per la dichiarazione dei contenuti AI richiesta da Steam e per verificare i diritti d'uso commerciale.
+## Documentation
+
+These links open the up-to-date versions on the game branch (in Italian):
+
+- [Project overview](https://github.com/Vale-P-95/GameStudio/blob/claude/project-thread-so3ybj/docs/PROGETTO.md)
+- [Status by topic](https://github.com/Vale-P-95/GameStudio/tree/claude/project-thread-so3ybj/docs/stato)
+- [Decision log](https://github.com/Vale-P-95/GameStudio/blob/claude/project-thread-so3ybj/docs/DECISIONS.md)
+- [Working rules](https://github.com/Vale-P-95/GameStudio/blob/claude/project-thread-so3ybj/docs/REGOLE.md)
+- [Techniques tried and adopted](https://github.com/Vale-P-95/GameStudio/blob/claude/project-thread-so3ybj/docs/TECNICHE.md)
+- [Roadmap](docs/ROADMAP.md)
+
+## AI-generated content
+
+Every AI-generated asset is recorded with its tool and prompt in [assets/ai-generated/AI_ASSET_LOG.md](assets/ai-generated/AI_ASSET_LOG.md). This supports Steam's AI content disclosure and the check of commercial usage rights.

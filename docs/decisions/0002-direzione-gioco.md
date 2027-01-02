@@ -1,5 +1,16 @@
 # ADR 0002 — Direzione del gioco
 
+> **In gran parte superata: nota del 2/1/2027.** Il testo resta com'era, per la storia. Vale il gioco descritto in [PROGETTO.md](../PROGETTO.md).
+>
+> | Che cosa qui sotto non vale più | Da quale decisione |
+> | --- | --- |
+> | Stile stilizzato, non fotorealistico | D-073, D-074, D-078 (realistico, senza contorno) |
+> | Creature da mitologie, bestiario, caccia, crescita dalle creature, trama della fase iniziale | D-099 (fase superata) |
+> | Open world | D-100 (mondo aperto o zone non è deciso) |
+> | Prossimi passi (bestiario, pitch, combattimento contro un boss) | D-099, D-100: si lavora solo su The Narrows, Wren e le animazioni |
+>
+> Restano validi: action RPG fantasy originale, Godot 4.7.2, pubblicazione su Steam rimandata.
+
 - **Stato:** Accettata (20/12/2026)
 - **Decisori:** Valerio
 - **Aggiornata il 28/12/2026:** lo stile visivo non è più stilizzato ma **realistico**, senza contorno disegnato, fantasy medievale e mai cupo (D-073, D-074, D-078, scelte di Valerio del 27/12). Il resto della decisione vale ancora. Si parte da una regione piccola e densa, The Narrows, con la grandezza fissata in D-079.

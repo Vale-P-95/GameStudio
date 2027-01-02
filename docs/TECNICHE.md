@@ -333,7 +333,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 47 | 18 | 14 |
 | [Telecamera](#telecamera) | 6 | 2 | 3 |
-| [Edifici e oggetti](#edifici-e-oggetti) | 32 | 5 | 26 |
+| [Edifici e oggetti](#edifici-e-oggetti) | 33 | 5 | 27 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
 | [Suono e musica](#suono-e-musica) | 10 | 3 | 3 |
 | [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 23 |  | 1 |
@@ -755,6 +755,7 @@ Schede complete: [tecniche/edifici.md](tecniche/edifici.md)
 | <a id="vuoti-nei-muri-finiti-un-modello-solo-di-riempimenti-trovati-con-i-raggi"></a>[Vuoti nei muri finiti: un modello solo di riempimenti, trovati con i raggi](tecniche/edifici.md#vuoti-nei-muri-finiti-un-modello-solo-di-riempimenti-trovati-con-i-raggi) | nel porto di prova | chiude i punti dei muri, delle scale e degli archi del porto da cui si vedeva il cielo o il buio, senza rifare i modelli già approvati. |
 | <a id="piante-da-raccogliere-negli-orti"></a>[Piante da raccogliere negli orti](tecniche/edifici.md#piante-da-raccogliere-negli-orti) | nel porto di prova | quattro piante curative con sagoma e colore diversi, riconoscibili da lontano, da raccogliere o masticare per un effetto a tempo. |
 | <a id="locanda-da-fuori-intonaco-che-cade-sulla-pietra-vite-a-foglie-vere-tavole-intagliate"></a>[Locanda da fuori: intonaco che cade sulla pietra, vite a foglie vere, tavole intagliate](tecniche/edifici.md#locanda-da-fuori-intonaco-che-cade-sulla-pietra-vite-a-foglie-vere-tavole-intagliate) | nel porto di prova | L'esterno della locanda con frontone, camino, scuri, portale, pergola con la vite, due tavoli con le panche e due botti, al posto dei blocchi grigi. |
+| <a id="molo-vecchio-conci-a-secco-fasce-della-marea-e-cose-che-galleggiano"></a>[Molo vecchio: conci a secco, fasce della marea e cose che galleggiano](tecniche/edifici.md#molo-vecchio-conci-a-secco-fasce-della-marea-e-cose-che-galleggiano) | nel porto di prova | il molo con il gancio (D-132, D-136), 12 m più al largo (D-146), al posto dei blocchi grigi: muro e parapetto di granito, lastricato, scala d'attracco, riparo del guardiano, segnale di fuoco, merci, breccia, massi appesi alle botti, alga che di notte si accende. |
 
 ### Modelli, Blender e tavole
 
