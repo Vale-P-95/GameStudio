@@ -24,6 +24,8 @@ const STEPPING := 0.6
 ## Most she pushes with her legs (N), and with her arms and legs where she swims.
 const LEGS_PUSH := 260.0
 const SWIM_PUSH := 75.0
+## How much faster she goes than those sums say, for the sake of play: 1 is the true pace.
+const EASE := 1.55
 ## How much of the water around her goes along with her.
 const ADDED := 0.6
 ## With less than this share of her weight on her feet they only brush the bed.
@@ -56,7 +58,7 @@ static func buoyed_at(depth: float) -> float:
 	return (legs + 0.64 * maxf(wet - HIPS, 0.0) / (TALL - HIPS)) / DENSITY
 
 
-## Speed (m/s) at which the water holds her back as hard as she can push.
+## Most she goes (m/s): where the water holds her back as hard as she can push, times `EASE`.
 static func fastest_at(depth: float, on_feet: bool) -> float:
 	var side := side_at(depth)
 	if side < 0.001:
@@ -64,7 +66,7 @@ static func fastest_at(depth: float, on_feet: bool) -> float:
 	var push := SWIM_PUSH
 	if on_feet:
 		push = maxf(minf(LEGS_PUSH, grip_at(depth)), SWIM_PUSH)
-	return sqrt(2.0 * push / (WATER * DRAG * side))
+	return EASE * sqrt(2.0 * push / (WATER * DRAG * side))
 
 
 ## What her feet hold (N).

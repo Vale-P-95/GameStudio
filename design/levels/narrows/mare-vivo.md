@@ -111,14 +111,15 @@ Costi **stimati** in millisecondi di processore sul PC, salvo dove scritto; la s
 
 Pesi calcolati da misure e materiali, da rivedere con gli oggetti veri del porto.
 
-**Wren, velocità massima con il solo passo (calcolo; a terra 4,5 m/s):**
+**Wren, velocità massima con il solo passo (a terra 4,5 m/s):**
 
 | Acqua | 10 cm | 30 cm | 50 cm | 80 cm | 100 cm | 120 cm | 140 cm |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Metri al secondo | 4,5 | 2,7 | 2,1 | 1,5 | 1,1 | 0,8 | 0,6 |
+| Calcolo vero | 4,5 | 2,7 | 2,1 | 1,5 | 1,1 | 0,8 | 0,6 |
+| Nel gioco (D-159) | 4,5 | 4,1 | 3,2 | 2,3 | 1,8 | 1,3 | 0,9 |
 
 - **Ginocchia:** un'onda da 0,9 m/s non la sposta. **Petto:** la stessa acqua la porta via piano. **Dove non tocca:** galleggia con la testa fuori e va con la corrente.
-- **Cambia il gioco:** oggi con un metro d'acqua va al 55% della velocità. Con il calcolo vero va più piano. Lo decide Valerio.
+- **Meno lenta del vero (D-159):** la velocità calcolata è moltiplicata per 1,55 (`EASE` in `wader_forces.gd`). Senza acqua viva, con un metro d'acqua va al 55% della velocità di terra.
 - **Non torna più indietro da sola:** con l'acqua viva accesa, in acqua alta non viene riportata all'asciutto.
 
 **Corrente:** va e viene con l'onda, porta verso riva dove l'onda rompe, corre lungo la spiaggia se l'onda arriva di traverso, entra ed esce con la marea.

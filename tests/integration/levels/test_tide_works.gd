@@ -248,8 +248,8 @@ func test_she_stays_aboard_and_the_boat_leans_under_her() -> void:
 	assert_float(at.y).is_between(0.0, 1.0)
 
 
-## With the living water: to the waist she goes at less than half her pace, where she does not touch
-## she floats and is not put back on the sand, and out of it nothing is left on her.
+## With the living water: to the thighs she goes at about six tenths of her pace, where she does not
+## touch she floats and is not put back on the sand, and out of it nothing is left on her.
 func test_the_living_water_slows_her_and_holds_her_up() -> void:
 	var sea := _sea()
 	var wren := _level.player
@@ -262,7 +262,7 @@ func test_the_living_water_slows_her_and_holds_her_up() -> void:
 	wren.input.move = Vector2(0.0, -1.0)
 	await PhysicsTicks.run(self, 90)
 	var pace := (from.x - wren.global_position.x) / 1.5
-	assert_float(pace).is_between(0.5, wren.stats.walk_speed * 0.65)
+	assert_float(pace).is_between(0.5, wren.stats.walk_speed * 0.7)
 	wren.input.move = Vector2.ZERO
 	_level._put(Vector3(-22.0, -1.0, 12.0), 0.0)
 	await PhysicsTicks.run(self, 240)

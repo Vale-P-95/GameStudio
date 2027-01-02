@@ -22,6 +22,10 @@ func test_the_deeper_the_slower() -> void:
 	assert_float(before).is_between(0.4, 1.1)
 
 
+func test_with_a_metre_of_water_she_keeps_a_brisk_walk() -> void:
+	assert_float(WaderForces.fastest_at(1.0, true)).is_between(1.7, 1.8)
+
+
 func test_she_floats_with_her_head_out() -> void:
 	assert_float(WaderForces.buoyed_at(0.85)).is_between(0.3, 0.45)
 	assert_float(WaderForces.buoyed_at(1.5)).is_less(1.0)
