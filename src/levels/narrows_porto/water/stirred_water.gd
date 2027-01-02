@@ -139,7 +139,7 @@ func _physics_process(delta: float) -> void:
 			0.14 + 0.05 * blow.z,
 			0.0,
 			deep,
-			0.55 * minf(blow.z, 1.3),
+			0.45 * minf(blow.z, 1.3),
 			0.0,
 			0.0,
 			0.0,

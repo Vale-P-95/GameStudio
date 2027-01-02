@@ -7,7 +7,10 @@ const ART := "res://assets/art/environments/narrows_porto/"
 const CASKS := ART + "locanda_fuori.glb"
 const CASK_NODE := "BottiFuori"
 const BOARD := ART + "legno.tres"
-const CLOTH := ART + "tela_sacco.tres"
+const SACKS := ART + "corderia.glb"
+const SACK_NODE := "Sacco0"
+## Colour of old boards, one a little unlike the next.
+const WOOD := Color(0.33, 0.215, 0.13)
 const SLAT := 0.018
 const SLATS := 4
 const GAP := 0.012
@@ -33,23 +36,45 @@ static func of(kind: String, stuff: DriftStuff) -> MeshInstance3D:
 
 ## One of the two casks by the inn, laid along x.
 static func _cask() -> Mesh:
-	var place: Node3D = load(CASKS).instantiate()
-	var pair: MeshInstance3D = place.find_child(CASK_NODE, true, false)
+	var pair := _piece(CASKS, CASK_NODE)
 	var room := pair.get_aabb()
-	var middle := room.get_center().x
+	var one := AABB(room.position, Vector3(room.size.z, room.size.y, room.size.z))
+	return _lay(pair, one, room.size * Vector3(0.0, 1.0, 1.0) + Vector3(room.size.z, 0.0, 0.0))
+
+
+## The sack that hangs in the rope walk, without its rope, lying down and full.
+static func _sack(size: Vector3) -> Mesh:
+	var sack := _piece(SACKS, SACK_NODE)
+	return _lay(sack, sack.get_aabb(), Vector3(size.y, size.x, size.z), "corda")
+
+
+static func _piece(path: String, title: String) -> MeshInstance3D:
+	var place: Node3D = load(path).instantiate()
+	var found: MeshInstance3D = place.find_child(title, true, false)
+	found.owner = null
+	found.get_parent().remove_child(found)
+	place.free()
+	return found
+
+
+## What stands in `room` of an upright `piece`, as big as `size`, laid along x around its middle.
+## It uses up the piece; the parts of the material `without` stay out.
+static func _lay(piece: MeshInstance3D, room: AABB, size: Vector3, without := "") -> Mesh:
 	var out := ArrayMesh.new()
-	# The first of them, and its own middle.
-	var centre := Vector3(room.position.x + room.size.z * 0.5, room.get_center().y, 0.0)
-	centre.z = room.get_center().z
 	var laid := Transform3D(Basis(Vector3.BACK, -PI * 0.5), Vector3.ZERO)
-	laid = laid * Transform3D(Basis.IDENTITY, -centre)
-	for surface in pair.mesh.get_surface_count():
-		var arrays := pair.mesh.surface_get_arrays(surface)
+	laid = laid * Transform3D(Basis.from_scale(size / room.size), Vector3.ZERO)
+	laid = laid * Transform3D(Basis.IDENTITY, -room.get_center())
+	for surface in piece.mesh.get_surface_count():
+		# The model carries only the names of the harbour's materials.
+		var title := piece.mesh.surface_get_material(surface).resource_name
+		if title == without:
+			continue
+		var arrays := piece.mesh.surface_get_arrays(surface)
 		var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 		var corners: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
 		var kept := PackedInt32Array()
 		for i in range(0, corners.size(), 3):
-			if points[corners[i]].x < middle:
+			if points[corners[i]].x <= room.end.x:
 				kept.append_array([corners[i], corners[i + 1], corners[i + 2]])
 		arrays[Mesh.ARRAY_INDEX] = kept
 		var whole := ArrayMesh.new()
@@ -57,10 +82,8 @@ static func _cask() -> Mesh:
 		var tool := SurfaceTool.new()
 		tool.append_from(whole, 0, laid)
 		tool.commit(out)
-		# The model carries only the names of the harbour's materials.
-		var title := pair.get_active_material(surface).resource_name
-		out.surface_set_material(surface, load(ART + title + ".tres"))
-	place.free()
+		out.surface_set_material(out.get_surface_count() - 1, load(ART + title + ".tres"))
+	piece.free()
 	return out
 
 
@@ -93,7 +116,10 @@ static func _crate(size: Vector3) -> Mesh:
 static func _boards(parts: Array[AABB]) -> Mesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var chance := RandomNumberGenerator.new()
+	chance.seed = 11
 	for part in parts:
+		tool.set_color(WOOD * chance.randf_range(0.78, 1.22))
 		var long := part.size.max_axis_index()
 		for axis in 3:
 			for to: float in [-1.0, 1.0]:
@@ -118,33 +144,5 @@ static func _side(tool: SurfaceTool, part: AABB, axis: int, to: float, long: int
 		var along := at[long] if axis != long else at[u]
 		var across := at[v] if u == long or axis == long else at[u]
 		tool.set_normal(out)
-		tool.set_uv(Vector2(along, across + part.position.y * 1.7))
+		tool.set_uv(Vector2(across + part.position.y * 1.7, along))
 		tool.add_vertex(at)
-
-
-## A full sack lying down.
-static func _sack(size: Vector3) -> Mesh:
-	var tool := SurfaceTool.new()
-	var ball := SphereMesh.new()
-	ball.radius = 0.5
-	ball.height = 1.0
-	ball.radial_segments = 28
-	ball.rings = 14
-	var arrays := ball.get_mesh_arrays()
-	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-	for i in points.size():
-		var p := points[i] * 2.0
-		# Full of salt: square shoulders, and folds toward the tied end.
-		p = Vector3(_plump(p.x), _plump(p.y), _plump(p.z)) * 0.5
-		p.y += 0.02 * sin(p.x * 23.0) * sin(p.z * 17.0)
-		points[i] = p * size
-	arrays[Mesh.ARRAY_VERTEX] = points
-	tool.create_from_arrays(arrays)
-	tool.generate_normals()
-	tool.generate_tangents()
-	tool.set_material(load(CLOTH))
-	return tool.commit()
-
-
-static func _plump(of_one: float) -> float:
-	return signf(of_one) * pow(absf(of_one), 0.72)
