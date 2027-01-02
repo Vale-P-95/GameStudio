@@ -1,8 +1,8 @@
 # Barche e molo vecchio: quanto spazio c'è
 
-2/1/2027. Valerio, 13:59 UTC: lo spazio interno al molo è dove entrano le barche? Sembra poco. **Stato: tre proposte in pianta, aspetta la sua scelta. I modelli non sono cambiati.**
+2/1/2027. Valerio, 13:59 UTC: lo spazio interno al molo è dove entrano le barche? Sembra poco. **Stato: scelta la C, molo 12 m più al largo (Valerio, 14:12 UTC, D-146). I modelli non sono ancora cambiati.**
 
-**In breve:** sì, si entra lì, ed è stretto davvero. Com'è modellato oggi ci passano solo barche fino a 14 m. Consiglio: spostare il molo 12 m più al largo (C).
+**In breve:** sì, si entra lì, ed è stretto davvero. Com'è modellato oggi ci passano solo barche fino a 14 m. Il molo si sposta 12 m più al largo (C).
 
 [Tavola con le quattro piante](../../../production/qa/evidence/narrows-porto/spazio-barche-molo-2027-01-02.jpg). Si rifà con `python3 tools/blender/narrows_porto/zone/spazio_barche.py CARTELLA`, poi `... CARTELLA tavola FOTO.jpg`. Non tocca i dati del gioco.
 
@@ -56,9 +56,9 @@ Provate e scartate: senza gancio (onda 0,73 all'attracco); 8 m più al largo (la
 
 **Quanto è solido il risultato per la cocca**, il cui pescaggio è una stima: con 1,5 m d'aria per lato e 2,7 m di pescaggio insieme, in C attracca ancora sempre, in B solo con l'acqua alta.
 
-## Lavoro dopo la scelta
+## Lavoro da fare (C)
 
-1. `ampliamento.py`: asse, gancio, canale, accosto, massi sulle botti; poi dati e mare.
+1. `ampliamento.py`, +12 a ogni z del molo oltre la radice: `ASSE` (46,13) (46,36) (38,50) (22,59) (7,61); `GANCIO` (1,5; 58,5) (1,5; 45,3); anche `ACCOSTO`, scala, bitte, parabordi, riparo, blocco, anelli, testa, segnale, merci, `PROVE` e `LUOGHI`. `CANALE` = (-16,46) (-8,37) (1,5,33,5) (12,37) (16,47), `MEZZO_CANALE` 7. `GALLEGGIANTI` = (32,0, 48,8) (35,2, 47,0). Poi dati e mare: l'onda deve tornare 0,33 all'attracco.
 2. `molo.py` legge quasi tutto da lì. A mano: testa, segnale, bitte del gancio, merci, distanze dei modelli lontani, ormeggi e anelli nella scena.
 3. Luoghi, percorsi e prove di cammino; prova di entrata con lo scafo.
 4. Foto dalle stesse viste, poi fps e memoria sul PC. In C il muro in più pesa: va misurato.
