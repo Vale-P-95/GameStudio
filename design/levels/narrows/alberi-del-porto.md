@@ -1,6 +1,6 @@
 # Alberi del porto
 
-Tre alberi accanto ai pini marittimi, nel porto che si gioca (29/12/2026). Fino alla scelta di Valerio nessun pino si toglie.
+Tre alberi accanto ai pini marittimi, nel porto che si gioca (29/12/2026). Fino alla scelta di Valerio nessun pino si toglie: il 2/1/2027 ha chiesto di vedere prima una proposta con circa nove pini sostituiti ([stato](../../../docs/stato/grafica-prestazioni.md)).
 
 | Albero | Nome nel gioco | Dove sta bene | A che cosa serve (proposta) |
 |---|---|---|---|

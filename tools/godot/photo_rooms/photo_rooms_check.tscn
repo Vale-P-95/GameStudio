@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/godot/photo_rooms/photo_rooms_check.gd" id="1_check"]
+[ext_resource type="Script" path="res://src/levels/atmosphere/day_night_cycle.gd" id="9_day"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/open_sky.gd" id="19_open_sky"]
+
+[sub_resource type="Environment" id="Env_noon"]
+background_mode = 2
+ambient_light_source = 3
+tonemap_mode = 2
+ssao_enabled = true
+ssao_radius = 1.2
+ssao_light_affect = 0.35
+fog_enabled = true
+fog_sky_affect = 0.0
+glow_enabled = true
+glow_bloom = 0.0
+
+[node name="PhotoRoomsCheck" type="Node3D"]
+script = ExtResource("1_check")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_noon")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+shadow_enabled = true
+
+[node name="OpenSky" type="DirectionalLight3D" parent="." node_paths=PackedStringArray("sun")]
+transform = Transform3D(0.866025, 0.321394, -0.383022, 0, 0.766044, 0.642788, 0.5, -0.55667, 0.663414, 0, 0, 0)
+light_color = Color(0.7, 0.74, 1, 1)
+shadow_enabled = true
+shadow_blur = 2.5
+directional_shadow_mode = 0
+directional_shadow_max_distance = 60.0
+script = ExtResource("19_open_sky")
+sun = NodePath("../Sun")
+
+[node name="DayNightCycle" type="Node" parent="."]
+script = ExtResource("9_day")
+day_minutes = 0.0
+low_sun_fill = 1.0
