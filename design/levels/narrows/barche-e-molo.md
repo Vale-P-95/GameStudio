@@ -1,6 +1,6 @@
 # Barche e molo vecchio: quanto spazio c'è
 
-2/1/2027. Valerio, 13:59 UTC: lo spazio interno al molo è dove entrano le barche? Sembra poco. **Stato: scelta la C, molo 12 m più al largo (Valerio, 14:12 UTC, D-146). Molo spostato e modello rigenerato lo stesso giorno, da approvare.**
+2/1/2027. Valerio, 13:59 UTC: lo spazio interno al molo è dove entrano le barche? Sembra poco. **Stato: scelta la C, molo 12 m più al largo (Valerio, 14:12 UTC, D-146). Molo spostato e modello rigenerato lo stesso giorno, approvato da Valerio (15:45 UTC).**
 
 **In breve:** sì, si entra lì. Il primo modello faceva passare solo barche fino a 14 m; con il molo 12 m più al largo (C) entra anche una cocca di 23 m.
 

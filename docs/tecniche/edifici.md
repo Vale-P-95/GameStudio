@@ -420,7 +420,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Molo vecchio: conci a secco, fasce della marea e cose che galleggiano
 - **Che cosa fa:** il molo con il gancio (D-132, D-136), 12 m più al largo (D-146), al posto dei blocchi grigi: muro e parapetto di granito, lastricato, scala d'attracco, riparo del guardiano, segnale di fuoco, merci, breccia, massi appesi alle botti, alga che di notte si accende.
-- **Stato:** nel porto di prova, scena `narrows_wider.tscn`, da approvare; il gioco apre ancora la scena di prima.
+- **Stato:** nel porto di prova, scena `narrows_wider.tscn`, approvato da Valerio (2/1/2027); il gioco apre ancora la scena di prima.
 - **Dove sta:** [modello](../../tools/blender/narrows_porto/zone/molo.py), [codice](../../src/levels/narrows_porto/zone/old_mole.gd), [pietra](../../assets/art/environments/narrows_porto/granito_molo.gdshader), [alga](../../assets/art/environments/narrows_porto/alga_risacca.gdshader); prove in `tests/integration/levels/test_old_mole.gd`. Da rilanciare se cambia `ampliamento.py`, che dà tutte le misure.
 - **Perché regge:** conci grandi posati a secco; quelli del parapetto sono legati da chiavi di quercia a coda di rondine e grappe di ferro; alla breccia si vede il riempimento di sassi; 159 massi al largo rompono l'onda prima del muro.
 - **Marea:** la pietra porta le fasce della marea intera (da -1,47 a +0,67 m, D-141) a quote fisse: dall'alto licheni, crosta scura dello spruzzo, velo verde, balani, pietra bruna sotto i fuchi. Con la bassa si scoprono da sole. La scala scende fino a -1,70.
