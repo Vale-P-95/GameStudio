@@ -481,42 +481,42 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Vento delle foglie calcolato nel mondo
 - **Che cosa fa:** La spinta del vento si somma alla foglia già al suo posto nel mondo, senza riportarla prima nel modello.
-- **Stato:** in prova, da misurare sul PC.
+- **Stato:** in prova: misurata sul PC, resta; entra con la PR 1121.
 - **Dove sta:** `assets/art/environments/narrows_riva/foglie_porto.gdshaderinc`, `chiome_alberi.gdshaderinc` e i nove shader che li usano (`render_mode world_vertex_coords`); test `tests/unit/levels/test_shore_plants.gd`.
-- **Costo:** nessuno. Guadagno da misurare.
+- **Costo:** nessuno. Fa guadagnare fino a 0,21 ms.
 - **Fonte:** pratica di Godot, trovata leggendo il codice ([ricerca](../ricerche/alleggerimento/tecniche-nuove-giro-2-2027-01-02.md), n. 2).
 - **Esito in breve:** stessa immagine, salvo arrotondamenti
 - **Problema:** per ogni vertice si calcolava la matrice inversa del modello, e subito dopo il motore rimoltiplicava per quella diritta: i due conti si annullavano.
 - **Come funziona:** con `world_vertex_coords` il motore consegna i vertici già nel mondo.
 - **Come si usa:** chi include uno dei due file deve chiedere `world_vertex_coords`; un test lo controlla. Confronto: `tools/godot/harbour_leaves.tscn`, voce "conto inutile nel vento".
-- **Misurato:** cloud, scena ridotta a risoluzione piena: cambia lo 0,01% dei punti sulle piante basse, nessuno sugli alberi.
-- **Limiti:** il compilatore della scheda potrebbe già semplificare il conto: allora il guadagno è zero.
+- **Misurato:** cloud, scena ridotta a risoluzione piena: cambia lo 0,01% dei punti sulle piante basse, nessuno sugli alberi. PC (a5ff1a1df, QHD, FSR 2 al 67%, 2/1/2027, un solo avvio, tolta dalla versione nuova): guadagno in tutte e sei le viste, fino a 0,21 ms; cambia al massimo lo 0,16% dei punti.
+- **Limiti:** il guadagno è sotto la soglia di 0,3 ms. Resta in deroga, decisa il 2/1/2027 dal coordinatore: l'immagine quasi non cambia e il guadagno c'è in ogni vista.
 
 ### Foglie lette meno fini con FSR 2
 - **Che cosa fa:** Con FSR 2 le immagini delle foglie si leggono alla finezza che decide il motore, senza la nitidezza in più chiesta dal nostro shader.
-- **Stato:** in prova, da misurare sul PC e da far vedere a Valerio se si nota.
+- **Stato:** in prova: misurata sul PC, supera la soglia; aspetta la scelta di Valerio perché toglie un po' di nitidezza.
 - **Dove sta:** variabile globale `leaf_sharpness` (`project.godot`), letta da `foglie_porto.gdshaderinc` e `chiome_alberi.gdshaderinc`; la imposta `shore_plants.gd` (`sharpness_for`).
-- **Costo:** nessuno. Guadagno da misurare, atteso piccolo.
+- **Costo:** un po' di nitidezza. Fa guadagnare fino a 0,58 ms.
 - **Fonte:** codice di Godot 4.7.2 ([ricerca](../ricerche/alleggerimento/tecniche-nuove-giro-2-2027-01-02.md), n. 5).
 - **Esito in breve:** foglie appena più morbide: si nota solo ingrandendo
 - **Problema:** con FSR 2 al 67% Godot legge già tutto più fine di 0,58 livelli; le foglie ne chiedevano altri 0,7.
 - **Come funziona:** vale 0 con FSR 2 e 1 senza: a risoluzione piena le foglie restano come prima.
 - **Come si usa:** confronto con `tools/godot/harbour_leaves.tscn`, voce "immagini lette più fini", e `tools/misure/foglie_confronto.py`.
-- **Misurato:** cloud, scena ridotta, 640 × 360 con FSR 2 al 67%, camera ferma: cambia il 5% dei punti; nitidezza -2,5% sulle piante basse e -6% su pini e alberi; luce della scena quasi uguale (-0,1 e +0,5 su 255). In movimento il brulichio non cambia, ma quella ripresa va rifatta sul PC.
-- **Limiti:** il cloud non ha misurato i fotogrammi al secondo.
+- **Misurato:** cloud, scena ridotta, 640 × 360 con FSR 2 al 67%, camera ferma: cambia il 5% dei punti; nitidezza -2,5% sulle piante basse e -6% su pini e alberi; luce della scena quasi uguale (-0,1 e +0,5 su 255). In movimento il brulichio non cambia, ma quella ripresa è a bassa risoluzione. PC (a5ff1a1df, QHD, FSR 2 al 67%, 2/1/2027, un solo avvio, tolta dalla versione nuova): fino a 0,58 ms; cambia il 3-10% dei punti, nitidezza -1,3-2%, aghi di pino al tramonto un po' più chiari; in movimento sfarfallio uguale entro lo 0,3%, in pineta al tramonto +2%.
+- **Limiti:** le ottimizzazioni non devono ridurre i dettagli: senza il sì di Valerio non entra.
 
 ### Foglie senza rilievo dal secondo livello
 - **Che cosa fa:** Le piante basse oltre i primi metri (5-8 secondo la pianta) non leggono più il rilievo della singola foglia.
-- **Stato:** in prova, da misurare sul PC e da far vedere a Valerio se si nota.
+- **Stato:** in prova: misurata sul PC, resta; entra con la PR 1121.
 - **Dove sta:** `foglie_porto_lisce.gdshader`, `foglie_porto_ferme_lisce.gdshader` in `assets/art/environments/narrows_riva/`; li mette `shore_plants.gd` (`flat_of`).
-- **Costo:** nessuno. Il banco della PR 1089 dava 1,1-2,1 fps con una versione un po' più leggera; questa è da misurare.
+- **Costo:** nessuno. Il banco della PR 1089 dava 1,1-2,1 fps con una versione un po' più leggera; questa fa guadagnare fino a 0,298 ms.
 - **Fonte:** pratica comune (materiali più semplici da lontano).
 - **Esito in breve:** nessuna differenza a occhio nelle immagini del cloud
 - **Problema:** dal secondo livello il rilievo di una foglia è più piccolo di un punto dello schermo, ma costava una lettura fine e i conti per girare la luce.
 - **Come funziona:** la luce segue la forma della carta. Quanta luce attraversa la foglia si legge ancora, dalla copia piccola della stessa immagine: con un valore unico per tutte le specie petali ed erba cambierebbero tono.
 - **Come si usa:** solo piante basse: gli aghi dei pini tengono il rilievo, gli alberi pieni lo perdono già al terzo livello. Confronto: voce "rilievo dal secondo livello" dello stesso banco.
-- **Misurato:** cloud, stessa scena: cambia lo 0,3% dei punti, quanto fra due riprese uguali; nitidezza -1%, luce uguale.
-- **Limiti:** resta una lettura, quindi può rendere meno della prova della PR 1089.
+- **Misurato:** cloud, stessa scena: cambia lo 0,3% dei punti, quanto fra due riprese uguali; nitidezza -1%, luce uguale. PC (a5ff1a1df, QHD, FSR 2 al 67%, 2/1/2027, un solo avvio, tolta dalla versione nuova): fino a 0,298 ms; cambia al massimo lo 0,08% dei punti.
+- **Limiti:** resta una lettura, quindi rende meno della prova della PR 1089. È appena sotto la soglia di 0,3 ms: resta in deroga, per la stessa ragione del vento.
 
 ### Fili d'erba con meno tratti
 - **Che cosa fa:** I ciuffi di festuca hanno fili fatti di meno pezzi.
