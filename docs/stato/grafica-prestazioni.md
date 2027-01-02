@@ -1,6 +1,6 @@
 # Grafica, prestazioni e bug
 
-Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
+Stato al 2/1/2027. Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
 - **Foglie più leggere (2/1/2027, PR 1121, misurate, non ancora nel gioco):** tre modifiche separate: [vento calcolato nel mondo](../TECNICHE.md#vento-delle-foglie-calcolato-nel-mondo), [foglie lette meno fini con FSR 2](../TECNICHE.md#foglie-lette-meno-fini-con-fsr-2) e [foglie senza rilievo dal secondo livello](../TECNICHE.md#foglie-senza-rilievo-dal-secondo-livello). Misurate sul PC tutte insieme (a5ff1a1df, QHD, FSR 2 al 67%, fps medi e 1% peggiore): di giorno promontorio 57,4 (53) → 59,5 (52), rupe A 68,5 (59) → 71,3 (61), pineta 57,2 (53) → 60,1 (56); al tramonto promontorio 51,2 (48) → 53,4 (49), rupe A 61,7 (56) → 64,5 (57), pineta 52,9 (48) → 55,2 (44). **Deroga:** vento (fino a 0,21 ms) e rilievo (fino a 0,298 ms) restano anche sotto la soglia di 0,3 ms, perché l'immagine quasi non cambia e il guadagno c'è. La lettura meno fine (fino a 0,58 ms, da sola 0,2-1,5 fps, nitidezza -1,3-2%) resta per scelta di Valerio (D-150). I millisecondi sono della sola scheda video: tutte insieme 0,59-0,98, che sul fotogramma intero sono 0,57-0,84. **Limite:** un solo avvio, e l'1% peggiore in pineta al tramonto è sceso da 48 a 44: si ripete con almeno tre avvii.

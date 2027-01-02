@@ -1,24 +1,25 @@
 # Contribuire a GameStudio
 
-Studio indie one-person: queste regole servono a tenere ordine anche lavorando da soli (e con agenti AI).
+Studio indie di una persona, che lavora con sessioni di Claude. Questa pagina dice in breve come si lavora oggi; le regole complete sono in [docs/REGOLE.md](docs/REGOLE.md) e [docs/COORDINATION.md](docs/COORDINATION.md), che vincono se qualcosa non coincide.
 
-## Workflow
+## Come si lavora
 
-1. **Issue prima di tutto**: ogni lavoro parte da un'issue (template in `.github/ISSUE_TEMPLATE/`), con etichetta di tipo, priorità (`p0`-`p2`) e milestone.
-2. **Un branch per issue/feature**, creato da `main`:
+1. **Un lavoro per sessione**, assegnato nel progetto. Non serve aprire prima un'issue.
+2. **Ramo di partenza.** Il gioco sta nel ramo `claude/project-thread-so3ybj`, non ancora unito a `main`: i lavori sul gioco partono da lì e ci tornano con una PR. Il ramo di lavoro è quello assegnato alla sessione (`claude/project-thread-…`).
+3. **Prima di iniziare:** pagina di stato in [docs/stato/](docs/stato/README.md), decisioni in [docs/DECISIONS.md](docs/DECISIONS.md), skill in [docs/SKILLS.md](docs/SKILLS.md).
+4. **Pull Request** in italiano semplice: che cosa cambia, come si prova, skill usate, che cosa resta. Per le modifiche visive servono riferimento, prima e dopo dalla stessa inquadratura.
+5. **Unione** a controlli verdi. Claude unisce le proprie PR senza chiedere, salvo quelle che aspettano una misura sul PC o un sì di Valerio.
+6. **Documenti** aggiornati nella stessa PR: stato, decisioni, regole, tecniche, errori, idee, secondo il caso.
 
-   | Prefisso    | Uso                         | Esempio                       |
-   |-------------|-----------------------------|-------------------------------|
-   | `feat/`     | meccanica / funzionalità    | `feat/12-dash-player`         |
-   | `fix/`      | bug                         | `fix/34-crash-salvataggio`    |
-   | `asset/`    | nuovi asset o sostituzioni  | `asset/21-sprite-nemici`      |
-   | `docs/`     | documentazione, GDD, ADR    | `docs/1-adr-engine`           |
-   | `chore/`    | tooling, config, CI         | `chore/5-setup-lfs`           |
+## Prove
 
-   Formato: `<tipo>/<numero-issue>-<descrizione-breve>` in minuscolo con trattini.
-3. **Commit piccoli e frequenti**, con la convenzione sotto.
-4. **Pull Request verso `main`**: compila il template, collega l'issue (`Closes #12`), allega screenshot/GIF per modifiche visive. Anche da soli: rileggi il diff prima del merge.
-5. **Merge** con *squash* e cancella il branch. `main` deve sempre aprirsi e buildare.
+```bash
+tools/ci/run_tests.sh                    # test GdUnit4, come in CI
+gdlint src tests && gdformat --check src tests
+python3 -m unittest discover -s tests/tecniche && python3 tools/tecniche/tecniche.py controlla
+```
+
+Un test disattivato o saltato non conta come verde.
 
 ## Convenzione commit
 
@@ -69,11 +70,8 @@ Formato: `<prefisso>_<nome>_<variante>_<NN>.<ext>` — minuscolo, `snake_case`, 
 - Immagini, audio, video, modelli 3D e file sorgente pesanti vanno su **Git LFS** (vedi `.gitattributes`).
 - Prima di committare un nuovo tipo di file binario, verifica che sia tracciato: `git lfs track "*.ext"`.
 - Niente build, cache dell'engine o export temporanei nel repo (vedi `.gitignore`).
+- Il traffico LFS è limitato: si scaricano solo i file che servono, scritti per nome. Leggi [REGOLE](docs/REGOLE.md) §1.15 prima di scaricare.
 
-## Setup GitHub
+## Repository pubblico
 
-Etichette, milestone e issue iniziali si creano con:
-
-```bash
-tools/scripts/setup_github.sh [owner/repo] [--issues]
-```
+Niente dati personali, percorsi del PC, crediti o spese nei documenti.
