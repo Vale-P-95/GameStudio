@@ -3,9 +3,11 @@ shader_type spatial;
 #include "res://assets/art/environments/narrows_riva/prato.gdshaderinc"
 
 void fragment() {
-	vec3 colore, nel_mondo;
-	float ombra, alto;
-	zolla(COLOR.r, COLOR.g, COLOR.b, colore, nel_mondo, ombra, alto);
+	vec4 m1, m2;
+	vec3 feltro, colore, nel_mondo;
+	float ombra;
+	grana(m1, m2, feltro);
+	zolla(COLOR.r, COLOR.g, COLOR.b, m1, m2, feltro, colore, nel_mondo, ombra);
 	ALBEDO = colore;
 	NORMAL = normalize((VIEW_MATRIX * vec4(nel_mondo, 0.0)).xyz);
 	ROUGHNESS = 0.94;
