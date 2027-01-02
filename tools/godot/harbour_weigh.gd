@@ -8,9 +8,9 @@
 ## `fondo` weighs the children of those nodes one by one too. `prima` weighs without what was made
 ## lighter (TECHNIQUES); `tecniche` weighs the whole view only, without and with each of them.
 ## `foto` weighs nothing: it saves each view before, before again (what moves by itself), with each
-## technique alone and with all; `passi=8` adds as many steps of half a metre forward, before and
-## after, to see the levels change. `leggera` does without the effects on the whole picture, for a
-## machine with little memory.
+## technique alone (not with `insieme`) and with all; `passi=8` adds as many steps of half a metre
+## forward, before and after, to see the levels change. `leggera` does without the effects on the
+## whole picture, for a machine with little memory.
 ## Levels of detail depend on the size of the picture: it is drawn small, and the threshold of the
 ## levels is brought down as much, so that the meshes are those of 2560x1440 with FSR 2 at 67%.
 extends Node
@@ -176,8 +176,9 @@ func _take(spot: Vector4, title: String, steps: int) -> void:
 	Engine.time_scale = 0.0
 	await _shoot(title + "_prima", [])
 	await _shoot(title + "_prima2", [])
-	for one in TECHNIQUES:
-		await _shoot(title + "_" + one, [one])
+	if not OS.get_cmdline_user_args().has("insieme"):
+		for one in TECHNIQUES:
+			await _shoot(title + "_" + one, [one])
 	await _shoot(title + "_dopo", TECHNIQUES)
 	var ahead := Basis(Vector3.UP, spot.w) * Vector3.FORWARD * 0.5
 	for i in range(1, steps + 1):
