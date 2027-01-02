@@ -66,7 +66,7 @@ Un documento della fase superata non ha alcun livello: non fa testo. Se il codic
 | Rami | quello assegnato dal sistema (`claude/project-thread-…`) |
 | Commit | Conventional Commits, descrizione in italiano |
 | PR | titolo `tipo: descrizione`; corpo con che cosa cambia, come si prova, skill usate, che cosa resta da allineare |
-| Merge | squash |
+| Merge | commit di unione (merge), senza squash |
 | Il repository è **pubblico** | niente dati personali, percorsi del PC, crediti o spese, né parole testuali di Valerio nei documenti nuovi **[V]** |
 
 ## 6. Dove stanno le cose
