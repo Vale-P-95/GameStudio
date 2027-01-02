@@ -14,4 +14,4 @@
 
 **Regola nata:** il motore nasconde una cosa solo dopo nove fotogrammi coperti, e i suoi raggi sono tanti quanti i processori: il controllo si fa con `jitter_projection` spento e 2048 raggi per processore, o il difetto si vede a caso. Due modelli nello stesso punto devono avere colori diversi, o se ne sparisce uno non si vede. La camera di prova si ferma prima dei muri: dentro un muro i difetti sono falsi. I triangoli invece si contano con `jitter_projection` acceso, come nel gioco, o il risparmio sembra doppio.
 
-**Stato:** Corretto; giri sulle sagome definitive in corso, poi misura sul PC
+**Stato:** Corretto; giri di controllo fatti in cloud, manca la misura sul PC
