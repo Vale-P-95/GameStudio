@@ -327,7 +327,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 7 | 4 | 1 |
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 36 | 11 | 10 |
 | [Piante](#piante) | 23 | 9 | 6 |
-| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 39 | 1 |  |
+| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 40 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 37 | 16 | 10 |
@@ -583,6 +583,7 @@ Schede complete: [tecniche/wren.md](tecniche/wren.md)
 | <a id="stivali-cintura-e-bracciale"></a>[Stivali, cintura e bracciale](tecniche/wren.md#stivali-cintura-e-bracciale) | in prova | Mette addosso al corpo nuovo stivali con risvolto, cintura con fibbia, borsa e pendenti, e bracciale allacciato, costruiti come oggetti veri. |
 | <a id="mosse-portate-su-uno-scheletro-di-misure-diverse"></a>[Mosse portate su uno scheletro di misure diverse](tecniche/wren.md#mosse-portate-su-uno-scheletro-di-misure-diverse) | in prova | fa fare al Wren vestito tutte le mosse già approvate, senza rianimarle. |
 | <a id="materiali-di-un-capo-portati-su-un-capo-nuovo"></a>[Materiali di un capo portati su un capo nuovo](tecniche/wren.md#materiali-di-un-capo-portati-su-un-capo-nuovo) | in prova | dà a giacca, calzoni e stivali nuovi il cuoio e la lana del Wren di prima, con pieghe, cuciture e usura al loro posto. |
+| <a id="camicia-e-farsetto-in-vista-suola-e-fibbia"></a>[Camicia e farsetto in vista, suola e fibbia](tecniche/wren.md#camicia-e-farsetto-in-vista-suola-e-fibbia) | in prova | toglie la giacca e mostra camicia e farsetto interi senza buchi al giro manica; dà a stivali e cintura una suola cucita e una fibbia forgiata. |
 | <a id="farsetto-accorciato-senza-risimularlo"></a>[Farsetto accorciato senza risimularlo](tecniche/wren.md#farsetto-accorciato-senza-risimularlo) | in prova | alza l'orlo di un capo già approvato senza cambiarne forma, pieghe e trapunta. |
 | <a id="giacca-di-cuoio-sopra-il-farsetto"></a>[Giacca di cuoio sopra il farsetto](tecniche/wren.md#giacca-di-cuoio-sopra-il-farsetto) | in prova | veste il corpo nuovo con la giacca di cuoio aperta, maniche arrotolate e fodera di lino, che segue il busto anche a braccia aperte. |
 | <a id="camicia-e-calzoni-da-stoffa-simulata"></a>[Camicia e calzoni da stoffa simulata](tecniche/wren.md#camicia-e-calzoni-da-stoffa-simulata) | in prova | Veste il corpo nuovo con camicia, calzoni e farsetto separati che cadono con pieghe proprie e seguono ogni posa senza far uscire la pelle. |

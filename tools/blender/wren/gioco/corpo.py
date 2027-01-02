@@ -23,7 +23,7 @@ lib.meshopt_simplifyWithAttributes.restype = _n
 
 SUOLA = 0.010  # metri: la suola sta sotto il piede nudo, che nel modello era a quota zero
 TESTA = glb.gira(np.array([0, 0.019, -0.015]))  # dove 16_gioco.py ha messo la testa approvata
-# con la giacca si coprono le maniche della camicia e le spalle del farsetto; senza (D-132, il vestito di adesso) restano in vista e si toglie lei
+# con la giacca si coprono le maniche della camicia e le spalle del farsetto; senza (D-138, il vestito di adesso) restano in vista e si toglie lei
 GIACCA = os.environ.get("GIACCA") == "1"
 COPERTI = ("wren_camicia_sotto", "wren_calzoni_laccio", "wren_giacca_laccio") + (("wren_camicia_maniche", "wren_farsetto_sotto") if GIACCA else ("wren_giacca",))
 GIRO = 0.035  # metri di camicia che restano sotto il farsetto attorno al giro manica: senza, dal giro si vede il vuoto

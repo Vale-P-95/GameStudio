@@ -468,8 +468,20 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Problema:** i capi nuovi avevano cuoio liscio o a macchie; i fogli di prima sono disegnati per un'altra maglia e un altro corpo.
 - **Come funziona:** il capo nuovo, portato alle misure del corpo di prima, si adagia sul capo di prima restando liscio. Ogni punto del suo foglio legge da lì, con un raggio, colore, rilievo, ruvidità e ombra. La forma adagiata resta anche al modello, così pieghe dipinte e pieghe vere coincidono. Le zone che prima stavano coperte (fondo manica, orlo e vita dei calzoni) prendono, specchiata, la stoffa accanto. Il farsetto tiene la sua trapunta e prende solo la grana della lana. Borsa e pendagli sono rigidi e girano attorno alla cintura del minimo che serve per non entrare nella coscia.
 - **Misurato:** distanza tra capo nuovo e capo di prima 0,3-0,4 mm a metà dei punti. Spalle sulla tavola 3: mezza larghezza a 1,40 m 24,2 cm, tavola 25,1, prima della correzione 27,5. Borsa con la coscia a 45 gradi: gira di 21 gradi; prima la forma correttiva la spostava fino a 15 cm.
-- **Limiti:** al gomito la manica resta 3-4 cm più in fuori della tavola, perché l'osso del braccio nuovo è più in fuori: si cambia solo cambiando il corpo. Colletto della giacca senza la cucitura doppia di prima. Fibbia e suola meno scolpite di prima. Con la coscia oltre 110 gradi borsa e pendagli entrano nella coscia fino a 3 cm.
+- **Limiti:** al gomito la manica resta 3-4 cm più in fuori della tavola, perché l'osso del braccio nuovo è più in fuori: si cambia solo cambiando il corpo. Colletto della giacca senza la cucitura doppia di prima. Con la coscia oltre 110 gradi borsa e pendagli entrano nella coscia fino a 3 cm.
 - **Provato e scartato:** leggere anche il farsetto dal capo di prima: sotto giacca e cintura quel foglio è vuoto.
+
+### Camicia e farsetto in vista, suola e fibbia
+- **Che cosa fa:** toglie la giacca e mostra camicia e farsetto interi senza buchi al giro manica; dà a stivali e cintura una suola cucita e una fibbia forgiata.
+- **Stato:** in prova. Montato nel gioco in attesa del sì di Valerio.
+- **Dove sta:** `giro_manica` in `corpo.py` e `dettagli.py` in [gioco](../../tools/blender/wren/gioco/README.md); `GIACCA=1` rimonta la giacca.
+- **Costo:** modello da 273.446 a 276.406 triangoli; da lontano da 29.984 a 30.311. I fogli della giacca non si caricano più. Millisecondi sul PC non misurati.
+- **Fonte:** nostra; forme da tavola 3 e dal Wren del 28/12.
+- **Immagine:** [tavola, oggi e nuovo](../../production/qa/evidence/wren-vestiti/18-fermo.jpg), [da vicino](../../production/qa/evidence/wren-vestiti/18-vicino.jpg), [mosse](../../production/qa/evidence/wren-vestiti/18-mosse.jpg)
+- **Problema:** la camicia coperta dal farsetto era tolta fino al bordo, e senza giacca dal giro manica si vedeva il vuoto; alzando le spalle la camicia bucava il farsetto.
+- **Come funziona:** tornano 35 mm di camicia sotto il farsetto. Lì pesi e forme correttive sono quelli del farsetto, e in 2 cm fuori dal giro tornano quelli della camicia: i due strati si muovono insieme. Suola e tacco sono fasce costruite sul contorno della suola di prima, con costa, solco, guardolo e taglio del tacco; colore e rilievo sono disegnati negli stessi rettangoli del foglio. La fibbia usa l'anello di prima, ingrossato e battuto, che passa davanti alla cintura; il capo di cuoio gli gira attorno.
+- **Misurato:** da fermo il gomito piega di 40 gradi, nel Wren di oggi 19-24: le spalle nuove sono 2,4 cm più basse e 2 cm più larghe e le mani sono allo stesso posto. A braccio nudo, nella stessa posa, la forma è naturale ([prova](../../production/qa/evidence/wren-vestiti/17-causa-braccia.jpg)). Dopo la correzione nessuna stoffa buca in cinque mosse riviste da vicino (arrampicata, appiglio, spalle, salto lungo, discesa), nel volteggio alto e in corsa, accovacciato, colpo e fermo; le altre mosse non sono state riguardate dopo.
+- **Limiti:** la tavola 3 ha la giacca, quindi per camicia e spalle del farsetto non c'è un riferimento diretto.
 
 ### Farsetto accorciato senza risimularlo
 - **Che cosa fa:** alza l'orlo di un capo già approvato senza cambiarne forma, pieghe e trapunta.

@@ -10,6 +10,8 @@ Dal personaggio montato da [accessori](../accessori/README.md) ai file in `asset
 | `mosse.py <wren_intero.glb del 28/12> <wren_intero.glb nuovo> <mosse di prima> <uscita>` | porta le mosse sullo scheletro nuovo, con elsa e manovella |
 | `orecchio.py <volto_colore.png> <uscita.png>` | pelle pulita dietro le orecchie. Una volta sola |
 
+Senza giacca (D-138) è il modo normale; `GIACCA=1 python corpo.py …` la rimonta e copre maniche della camicia e spalle del farsetto. `dettagli.py`, chiamato da `corpo.py`, rifà suola, tacco e fibbia e li disegna nei fogli.
+
 Ordine: `riporta.py`, `ossa.gd`, `corpo.py`. Le texture di prima sono in `/mnt/project-files/wren/definitivo-godot/texture/`; `corpo.py` vuole insieme i fogli di `riporta.py` e quelli del corpo in `/mnt/project-files/wren/corpo-nuovo/completo/texture/`.
 
 `gioco/correttive.json` di `16_gioco.py` diventa `wren_correttive.json`. I file di partenza del 28/12 sono in `/mnt/project-files/wren/definitivo-godot/`; le mosse di prima sono nella storia di git, commit 371588ab. `mosse.py` non va lanciato due volte sulle stesse mosse.
