@@ -103,9 +103,13 @@ var _outdoors := 1.0
 var _day := 1.0
 var _materials: Array[ShaderMaterial] = []
 var _shapes: Array[MeshInstance3D] = []
+## In full only with the eye near: four rooms of them took 350 MB of video memory all the time.
+var _textures := NearTextures.new()
 
 
 func _ready() -> void:
+	_textures.box = global_transform * inside
+	add_child(_textures)
 	var built := model.instantiate()
 	add_child(built)
 	var made: Dictionary[String, ShaderMaterial] = {}
@@ -324,10 +328,10 @@ func _wear(worn: String) -> ShaderMaterial:
 	material.shader = CLOTH if look.cloth else SURFACE
 	material.resource_name = worn
 	if not look.texture.is_empty():
-		material.set_shader_parameter(&"albedo_map", load(TEXTURES % [look.texture, "colore"]))
-		material.set_shader_parameter(&"normal_map", load(TEXTURES % [look.texture, "normali"]))
+		_textures.wear(material, &"albedo_map", TEXTURES % [look.texture, "colore"])
+		_textures.wear(material, &"normal_map", TEXTURES % [look.texture, "normali"])
 		if ResourceLoader.exists(TEXTURES % [look.texture, "orm"]):
-			material.set_shader_parameter(&"orm_map", load(TEXTURES % [look.texture, "orm"]))
+			_textures.wear(material, &"orm_map", TEXTURES % [look.texture, "orm"])
 	material.set_shader_parameter(&"layers", layers)
 	material.set_shader_parameter(&"repeats", look.repeats)
 	material.set_shader_parameter(&"turned", look.turned)

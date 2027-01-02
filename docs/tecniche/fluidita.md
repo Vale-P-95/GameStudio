@@ -427,6 +427,20 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Limiti:** il conteggio viene dai file, non dalla scheda.
 - **Verdetto:** **Buona per la memoria, da confermare in fps.** Cloud: 138 MB in meno e immagine uguale. Manca la misura sul PC prima e dopo.
 
+### Texture intere solo da vicino
+- **Che cosa fa:** Un luogo tiene sempre in memoria una copia piccola delle sue texture (512 pixel); quelle intere si leggono dal disco quando la telecamera si avvicina ed escono quando se ne va. Non manca mai niente: se il disco è in ritardo, per un momento un muro è meno nitido.
+- **Stato:** in prova, nelle quattro stanze del porto.
+- **Dove sta:** `src/rendering/near_textures.gd` (`NearTextures`), usata da `LitRoom`; copie in `interni/lontano/`, fatte da `tools/pipelines/copie_lontane.py`; prova in `tools/godot/near_rooms_check.tscn`; test `tests/unit/rendering/test_near_textures.gd`.
+- **Costo:** @COSTO@
+- **Fonte:** inventata; è la parte semplice del caricamento delle texture a richiesta, che Godot ha solo dalla 4.8.
+- **Esito in breve:** @BREVE@
+- **Problema:** le superfici delle stanze sono 4096 pixel e restavano sulla scheda anche con Wren sulla spiaggia, quando la scheda ne legge solo i livelli piccoli.
+- **Come funziona:** oltre 8 m dalla stanza uno schermo di 1440 righe non mostra più di 180 pixel al metro, e la copia da 512 ne ha almeno altrettanti. L'intera si chiede a 20 m (8 più 2 secondi di corsa a 6 m/s) e si lascia a 26, così andando avanti e indietro sul confine non si rilegge. Lettura in secondo piano, una texture per volta; un solo cambio per fotogramma.
+- **Come si usa:** si crea un `NearTextures`, gli si dà `box` (lo spazio del luogo nel mondo), lo si aggiunge sotto il luogo e per ogni texture si chiama `wear(materiale, parametro, percorso)`. Prima si fanno le copie: `python3 tools/pipelines/copie_lontane.py FILE...`. Una texture senza copia resta sempre intera. Gli strumenti che fotografano o misurano subito dopo un salto chiamano `fetch_now()` sul gruppo `near_textures`.
+- **Misurato:** @MISURE@
+- **Limiti:** le texture condivise escono solo quando sono lontani tutti i luoghi che le usano: davanti alla loggia pietra, legno e calce restano. `intonaco_calce` (64 MB) la usano anche i muri esterni (`calce.tres`) e non esce mai. Luci cotte e modelli delle stanze (circa 190 MB) restano sempre caricati: il passo dopo è la stanza finta dietro le finestre.
+- **Verdetto:** @VERDETTO@
+
 ### Modelli letti dal disco solo quando si vedono
 - **Che cosa fa:** Le armi, gli oggetti rapidi e i vestiti tengono nei loro dati solo il nome del modello: le immagini entrano in memoria quando qualcosa li mostra ed escono quando nessuno li usa più.
 - **Stato:** in gioco.
