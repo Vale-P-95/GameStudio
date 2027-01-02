@@ -5,7 +5,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 **Come si legge.** Cerca per parola o per numero (`grep -n "acqua" docs/DECISIONS.md`), non leggere il file intero.
 **Come si scrive.** Chi applica una decisione di Valerio aggiunge la riga nella stessa PR, sotto il suo gruppo. Una decisione non si cancella: se cambia idea si aggiunge una riga e la vecchia diventa *Sostituita*. Prima di prendere un numero controlla `main` e le PR aperte. Stato: *Approvata*, *Provvisoria*, *Sostituita*.
 
-**Prossimo numero libero: D-151.**
+**Prossimo numero libero: D-156.**
 
 ## Progetto e processo
 
@@ -29,6 +29,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 | D-103 | 30/12/2026 | Ciclo giorno e notte: utile in sviluppo per controllare la resa con esposizioni diverse; se resterà nel gioco finale non è deciso | Valerio, chat del progetto del 30/12/2026 | Provvisoria |
 | D-104 | 30/12/2026 | Il Wren precedente è archiviato. In tutto (gioco, prove, tavole, animazioni e documenti) si usa solo il Wren nuovo. Le PR 563 e 580, sul corpo precedente, sono chiuse senza unirle | Valerio, chat del progetto del 30/12/2026; [stato](stato/wren.md) | Approvata |
 | D-126 | 01/01/2027 | **Ciò che si modella deve essere funzionale e funzionare anche nella realtà**, nei limiti del possibile | Valerio, chat del progetto, 01/01/2027; [REGOLE §3.17](REGOLE.md#3-3d-e-aspetto) | Approvata |
+| D-154 | 02/01/2027 | GitHub blocca l'unione in `main` e nel ramo del gioco se le prove sono fallite o interrotte | [COORDINATION](COORDINATION.md) §10, regola «Prove obbligatorie» | Approvata |
 
 ## Stile, mondo e costruzione
 
@@ -116,6 +117,8 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 | D-148 | 02/01/2027 | **Altezze della marea nel porto:** secca a mezzogiorno (-1,47 m) e piena al tramonto (+0,67 m), come nelle immagini del passo 2. Il sì riguarda le altezze: accenderla nel gioco si chiede a Valerio quando barche, schiuma e bagnato sono a posto | Valerio, chat del progetto, 02/01/2027, 14:28 UTC: «Ok per le altezze delle maree»; [immagini](../production/qa/evidence/narrows-porto/marea-nel-gioco-2027-01-02.jpg) | Approvate le altezze; la marea resta spenta |
 | D-150 | 02/01/2027 | **Foglie del porto un po' meno nitide con FSR 2:** si leggono alla finezza che decide il motore. Gli aghi perdono circa il 4% di nitidezza; in pineta da 58,6 a 60,1 fps di giorno e da 53,8 a 55,2 al tramonto. Senza FSR 2 le foglie restano come prima | Valerio, 02/01/2027, scheda di scelta nella conversazione «Alleggerire il disegno delle foglie»: «Sì, tienile meno nitide»; PR 1121; [prima e dopo](../production/qa/evidence/narrows-porto/foglie-lettura-pc-2027-01-02.jpg) | Approvata |
 | D-151 | 02/01/2027 | **Cittadina di levante, passo 2: le cinque botteghe in grigio vanno bene così.** Forma e spazi di forgia, affumicatoio, bottai, erborista e lavatoio restano questi, compreso il canale di pietra che porta al lavatoio l'acqua della cascata, aggiunto da Claude e non previsto dal piano. Il sì riguarda i volumi; modelli, materiali e funzioni di gioco (affilare, consegnare le erbe, nascondersi nel fumo, portare il lume) sono lavori a parte | Valerio, scheda di scelta, 02/01/2027, 16:11 UTC: «Sì, vanno bene così»; [passo 2](../design/levels/narrows/cittadina-levante.md#passo-2-in-grigio-le-botteghe), PR 1132 | Approvata; si unisce dopo la PR 1117 e la misura degli fps sul PC |
+| D-153 | 02/01/2027 | **Il gesto della giacca esce dal gioco:** Wren non la porta più (D-138), quindi da fermo restano gli altri gesti. La clip rimane nel file | Valerio, 02/01/2027, «Ok invece per rimuovere l'animazione della giacca» | Approvata |
+| D-155 | 02/01/2027 | **Presa della spada di Wren approvata, a una mano e a due:** manico in diagonale nel palmo, pollice sull'indice, polsi e gomiti dei due colpi rifatti attorno alla presa | Valerio, 02/01/2027, scelta «Sì, mettila nel gioco» | Approvata |
 
 ## Proposte aperte
 

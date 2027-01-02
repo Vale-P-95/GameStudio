@@ -80,7 +80,7 @@ const TRAVERSAL := {
 	&"ledge_pull": &"Ledge_Pull",
 	&"ledge": &"Ledge_Pull",
 }
-const GESTURES: Array[StringName] = [&"Guarda", &"Giacca", &"Spalle"]
+const GESTURES: Array[StringName] = [&"Guarda", &"Spalle"]
 ## Metres of one cycle of walk and run, and the speeds between which one turns into the other.
 const WALK_STRIDE := 1.408
 const RUN_STRIDE := 3.4
@@ -112,8 +112,6 @@ const BLENDS := {
 	&"Furtivo_Sale": 0.15,
 	&"Furtivo_Fermo": 0.35,
 }
-## Degrees the point sinks in the loose fist when no blow is under way.
-const LOWERED := 38.0
 ## Where the two rings of the sheath hang from the belt, in the space of the model at rest:
 ## the mouth is forward, the point back and a little out, clear of the leg.
 const SHEATH_RING := Vector3(0.192, 0.985, 0.046)
@@ -146,6 +144,8 @@ var _seat: Transform3D
 ## DRAW, SHEATHE or nothing, its second, and the blow that waits for the sword.
 var _sword_move: StringName
 var _sword_time := 0.0
+## The second of it the arms are showing: the pose asked on a tick is seen on the next one.
+var _shown_time := 0.0
 var _waiting: StringName
 ## Drawn with its own key and not used yet: it stays out until she asks again.
 var _kept_out := false
@@ -156,6 +156,7 @@ var _pick_at := Vector3.ZERO
 var _picked: Node3D
 var _picked_scale := Vector3.ONE
 var _hands: RealHands
+var _grip: SwordGrip
 var _faces: Array[MeshInstance3D] = []
 var _phase := 0.0
 var _still_time := 0.0
@@ -163,7 +164,7 @@ var _gesture: StringName
 var _next_gesture := 0
 var _state_time := 0.0
 var _calm := 0.0
-var _sword_grip: Transform3D
+## Where the wrist brings the point, as in SwordGrip.
 var _lowered := 0.0
 var _air_time := 0.0
 var _jump: StringName
@@ -612,6 +613,9 @@ func _add_modifiers() -> void:
 	_hands.player = player
 	_hands.fit(clip_data(CRANK)["prese"])
 	skeleton.add_child(_hands)
+	_grip = SwordGrip.new()
+	_grip.name = "SwordGrip"
+	skeleton.add_child(_grip)
 	# Last: they round the joints of whatever pose the others have left.
 	LimbHelpers.attach(skeleton)
 	LimbCorrectives.attach(skeleton, CORRECTIVES.data)
@@ -641,18 +645,9 @@ func _mount_sword() -> void:
 	var hand := BoneAttachment3D.new()
 	hand.bone_name = "DEF-hand.R"
 	skeleton.add_child(hand)
-	var rows: Array = DATA.data["spada"]
-	var basis := Basis(
-		Vector3(rows[0][0], rows[1][0], rows[2][0]),
-		Vector3(rows[0][1], rows[1][1], rows[2][1]),
-		Vector3(rows[0][2], rows[1][2], rows[2][2])
-	)
-	var at_rest := Transform3D(basis, Vector3(rows[0][3], rows[1][3], rows[2][3]))
 	var sword: PackedScene = load(FOLDER + "/spada/wpn_wren_sword.glb")
 	_hand_sword = sword.instantiate()
-	var rest := skeleton.get_bone_global_rest(skeleton.find_bone("DEF-hand.R"))
-	_hand_sword.transform = rest.affine_inverse() * at_rest
-	_sword_grip = _hand_sword.transform
+	_hand_sword.transform = _grip.sword
 	hand.add_child(_hand_sword)
 	# The trail and the effects follow the pivot, which points along -Z.
 	player.weapon_pivot.visible = false
@@ -829,6 +824,7 @@ func _on_weapon_drawn_changed(drawn: bool) -> void:
 			start = second_at(clip_data(wanted), float(frame[7]))
 	_sword_move = wanted
 	_sword_time = start
+	_shown_time = start
 	_sword_clip.animation = StringName("sword/" + wanted)
 	_blend.request(0.16)
 
@@ -854,6 +850,7 @@ func _end_sword() -> void:
 func _run_sword(delta: float) -> void:
 	if _sword_move == &"":
 		return
+	_shown_time = _sword_time
 	_sword_time += delta * (HURRY if _waiting != &"" else 1.0)
 	if _sword_time >= float(clip_data(_sword_move)["dura"]):
 		_end_sword()
@@ -869,23 +866,23 @@ func _carry_sword(delta: float) -> void:
 		player.weapon_drawn = false
 	var in_hand := player.weapon_drawn and not clip in [&"Climb_Up", &"Ledge_Pull"]
 	if _sword_move != &"":
-		in_hand = not is_sheathed_at(_sword_move, clip_data(_sword_move), _sword_time)
+		in_hand = not is_sheathed_at(_sword_move, clip_data(_sword_move), _shown_time)
 	_hand_sword.visible = in_hand
 	_sheathed_sword.visible = not in_hand
 	_place_sheath(delta)
 	var blow := clip in [&"Colpo_Leggero", &"Colpo_Pesante"]
 	# Low, the hand is at the knee: a lowered point would go into the ground.
-	var firm := blow or _sword_move == SHEATHE or player.crouch.is_low
-	firm = firm or _pick == StringName(PICK_LOW + WITH_SWORD) and not has_put_away()
+	var raised := player.crouch.is_low
+	raised = raised or _pick == StringName(PICK_LOW + WITH_SWORD) and not has_put_away()
+	# These clips carry the arm that goes with the hold.
+	var made := blow or _sword_move == SHEATHE
 	if _sword_move == DRAW:
-		firm = _sword_time < float(clip_data(DRAW)["dura"]) - 0.25
-	_lowered = move_toward(_lowered, 0.0 if firm else 1.0, delta * (9.0 if blow else 4.0))
-	_hand_sword.transform = _sword_grip
-	var blade := _hand_sword.global_basis.y.normalized()
-	var axis := blade.cross(Vector3.DOWN)
-	if _lowered > 0.0 and axis.length() > 0.05:
-		var turn := minf(deg_to_rad(LOWERED) * _lowered, blade.angle_to(Vector3.DOWN) * 0.7)
-		_hand_sword.global_basis = Basis(axis.normalized(), turn) * _hand_sword.global_basis
+		made = _sword_time < float(clip_data(DRAW)["dura"]) - 0.25
+	var wanted := 0.0 if made else (-1.0 if raised else 1.0)
+	_lowered = move_toward(_lowered, wanted, delta * (9.0 if blow else 4.0))
+	_hand_sword.transform = _grip.sword
+	_grip.lowered = _lowered
+	_grip.held = 1.0 if in_hand or _sword_move != &"" else 0.0
 	if in_hand and not blow:
 		_keep_off_ground(_hand_sword, BLADE_TIP)
 
@@ -910,7 +907,7 @@ func _place_sheath(delta: float) -> void:
 		_keep_off_ground(_sheath, SHEATH_TIP)
 		return
 	var frames: Array = clip_data(_sword_move)["fodero"]
-	var at := clampf(_sword_time * 60.0, 0.0, frames.size() - 1.0)
+	var at := clampf(_shown_time * 60.0, 0.0, frames.size() - 1.0)
 	var a: Array = frames[floori(at)]
 	var b: Array = frames[ceili(at)]
 	var part := at - floorf(at)

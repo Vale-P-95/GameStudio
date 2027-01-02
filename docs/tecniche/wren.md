@@ -486,7 +486,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Problema:** il corpo nuovo ha spalle, braccia e bacino di misure diverse: con le mosse di prima mani e piedi finirebbero fuori posto.
 - **Come funziona:** tronco e testa girano quanto giravano; caviglie e dita arrivano nello stesso punto e con la stessa direzione di prima; gomiti e ginocchia si ricalcolano con la lunghezza vera delle ossa, piegando dalla stessa parte. Elsa e manovella si spostano con le dita. Da fermo (`Fermo`, `Guarda`, `Giacca`, `Spalle`) le mani non toccano nulla: lì il gomito tiene l'angolo di prima e la mano scende con la spalla; quando sale a toccare qualcosa torna al punto di prima. Torsione e forme correttive le calcola il gioco (`LimbHelpers`, `LimbCorrectives`), per ultime. I fogli di texture tengono solo i rettangoli ancora visibili, alla stessa risoluzione: il corpo passa da 4096 a 1536.
 - **Misurato:** 28 mosse; l'unico arto che non arriva è nella risalita sul bordo, di 1 mm.
-- **Limiti:** ogni mossa nuova fatta sullo scheletro di prima va passata da `mosse.py`. Impugnatura della spada uguale a prima: le dita chiudono, ma la mano resta addosso alla guardia.
+- **Limiti:** ogni mossa nuova fatta sullo scheletro di prima va passata da `mosse.py`. L'impugnatura della spada si calcola a parte: [presa nel gioco](animazioni.md#presa-della-spada-nel-gioco).
 
 ### Materiali di un capo portati su un capo nuovo
 - **Che cosa fa:** dà a giacca, calzoni e stivali nuovi il cuoio e la lana del Wren di prima, con pieghe, cuciture e usura al loro posto.
