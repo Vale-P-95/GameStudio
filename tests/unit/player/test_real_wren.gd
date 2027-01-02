@@ -90,3 +90,14 @@ func test_low_pace_is_the_one_of_the_low_step() -> void:
 func test_getting_up_halfway_down_starts_from_the_same_height() -> void:
 	assert_float(RealWren.low_turn(-1.0, 0.6)).is_equal(0.0)
 	assert_float(RealWren.low_turn(0.2, 0.6)).is_equal_approx(0.4, 0.001)
+
+
+func test_a_point_in_the_ground_is_lifted_just_out_of_it() -> void:
+	var arm := Vector3(0.2, -0.6, 0.3)
+	var lifted := RealHands.lift(arm, -0.4) * arm
+	assert_float(lifted.y).is_equal_approx(-0.4, 0.001)
+	assert_float(lifted.length()).is_equal_approx(arm.length(), 0.001)
+	assert_float(Vector2(lifted.x, lifted.z).angle()).is_equal_approx(
+		Vector2(arm.x, arm.z).angle(), 0.001
+	)
+	assert_vector(RealHands.lift(arm, -0.7) * arm).is_equal_approx(arm, Vector3.ONE * 0.001)

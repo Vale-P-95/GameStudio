@@ -28,7 +28,7 @@ func test_every_plant_has_all_its_levels() -> void:
 
 
 func test_cliff_and_rocks_have_all_their_levels() -> void:
-	for path in ["piante_rupe", "rocce_rupe", "alberi_porto"]:
+	for path in ["piante_rupe", "piante_scogliera", "rocce_rupe", "alberi_porto"]:
 		var names := _library_names("res://assets/art/environments/narrows_riva/%s.glb" % path)
 		assert_int(names.size()).is_greater(0)
 		for found in names:
@@ -44,6 +44,28 @@ func test_the_leaves_of_the_cliff_come_cut_from_the_import() -> void:
 		if found.mesh.has_meta(ShorePlants.LeafTrim.DRAWN):
 			cut += 1
 	assert_int(cut).is_greater(0)
+
+
+## They are laid by the hundred: far away each one has to cost little more than a tuft of grass.
+func test_the_plants_of_the_cliff_are_light_from_afar() -> void:
+	var path := "res://assets/art/environments/narrows_riva/piante_scogliera.glb"
+	var built: Node = auto_free((load(path) as PackedScene).instantiate())
+	var far := "_l%d" % (ShorePlants.LEVELS - 1)
+	for found: MeshInstance3D in built.find_children("*" + far, "MeshInstance3D", true, false):
+		@warning_ignore("integer_division")
+		var triangles := found.mesh.get_faces().size() / 3
+		assert_int(triangles).override_failure_message(String(found.name)).is_less(320)
+
+
+func test_the_harbour_has_more_than_grass_heather_and_gorse() -> void:
+	var grown := {}
+	for list: String in ["scogliera_terra", "scogliera_fughe"]:
+		var path := "res://src/levels/narrows_porto/riva/%s.tres" % list
+		for kind in (load(path) as ShorePlanting).kinds:
+			var plant := kind.get_slice("_", 0)
+			grown[plant] = grown.get(plant, 0) + 1
+	for plant: String in ["armeria", "finocchio", "felce", "muschio"]:
+		assert_int(grown.get(plant, 0)).override_failure_message(plant).is_greater(50)
 
 
 func test_no_gap_between_levels() -> void:

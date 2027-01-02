@@ -4,6 +4,8 @@
   patelle, ciottoli, filo d'acqua). Si mette in scena con `src/levels/narrows_porto/riva/tide_corner.tscn`.
 - `piante_muro.glb`: armeria, finocchio marino, felce marina e muschio, tre forme e tre livelli ciascuno (`armeria_a_l0` è la più vicina).
   Dove crescono lo dice `src/levels/narrows_porto/riva/tide_corner_plants.tres`; le mette in scena `shore_plants.gd`.
+- `piante_scogliera.glb`: armeria e finocchio marino tondi da ogni lato (`armeria_d..f`, `finocchio_d..f`), per prati e orli, stesso foglio di foglie. Distanze 7, 22 e 120 m.
+  Posti in `scogliera_terra.tres`; quelli nelle fughe dei muri, con le forme di `piante_muro.glb`, in `scogliera_fughe.tres`. Li scrive `semina_scogliera.py`.
 - `piante_rupe.glb`: festuca, ginestrone ed erica in tre forme, pino marittimo quasi dritto in quattro (da 5 a 9,6 m), tre livelli.
   I pini vanno in un `ShorePlants` a parte, con distanze 9, 60 e 600 m; le piante basse con 8, 26 e 140.
 - `alberi_porto.glb`: corbezzolo (5 m), leccio (7 m) e Hawserwood (8 m), tre livelli. Stanno accanto ai pini in `harbour_shore.tscn`; posti in `harbour_trial_trees.tres`, suolo sotto ogni piede in `harbour_trial_feet.tres`, erba in `harbour_trial_tufts.tres`: li scrive `semina_alberi.py`, da rilanciare se un albero si sposta. Foglie in `chiome_alberi_*`, shader `chioma_*.gdshader` (contenuto comune `chiome_alberi.gdshaderinc`; quelli `_l` sono da lontano).
@@ -33,6 +35,8 @@ python -I massi_scansione.py SCANSIONI TEXTURE affiora
 python piante_rupe.py assets/art/environments/narrows_riva/piante_rupe.glb
 python rocce_rupe.py SCANSIONI assets/art/environments/narrows_riva/rocce_rupe.glb
 python piante_muro.py assets/art/environments/narrows_riva/piante_muro.glb
+python piante_scogliera.py assets/art/environments/narrows_riva/piante_scogliera.glb
+python semina_scogliera.py CARTELLA   # dopo harbour_plants.tscn e ground_faces.tscn, una volta sola
 python foglie_alberi.py SCANSIONI/tex TEXTURE
 python alberi_porto.py TEXTURE/chiome_alberi_colore.webp assets/art/environments/narrows_riva/alberi_porto.glb
 python semina_alberi.py
