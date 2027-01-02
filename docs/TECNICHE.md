@@ -326,12 +326,12 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 13 | 8 | 4 |
 | [Luce e ombre](#luce-e-ombre) | 40 | 8 | 20 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 7 | 4 | 1 |
-| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 35 | 9 | 12 |
-| [Piante](#piante) | 22 | 9 | 5 |
+| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 35 | 11 | 10 |
+| [Piante](#piante) | 23 | 9 | 6 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 37 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
-| [Fluidità e memoria](#fluidità-e-memoria) | 32 | 16 | 5 |
+| [Fluidità e memoria](#fluidità-e-memoria) | 36 | 16 | 8 |
 | [Telecamera](#telecamera) | 6 | 2 | 3 |
 | [Edifici e oggetti](#edifici-e-oggetti) | 32 | 5 | 26 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
@@ -481,8 +481,8 @@ Schede complete: [tecniche/superfici.md](tecniche/superfici.md)
 | <a id="rive-e-rupi-posate-sul-modello-grigio"></a>[Rive e rupi posate sul modello grigio](tecniche/superfici.md#rive-e-rupi-posate-sul-modello-grigio) | nel porto di prova | Riveste rupi, spiaggia e promontorio del porto grigio senza spostare le misure collaudate a piedi. |
 | <a id="raccordi-fra-i-fogli-del-terreno"></a>[Raccordi fra i fogli del terreno](tecniche/superfici.md#raccordi-fra-i-fogli-del-terreno) | nel porto di prova | Chiude le fessure fra prati, muri e rupi da cui si vedeva il mare. |
 | <a id="suoli-cuciti-dalle-tavole-approvate"></a>[Suoli cuciti dalle tavole approvate](tecniche/superfici.md#suoli-cuciti-dalle-tavole-approvate) | in gioco | Ricava i terreni che si ripetono dalle tavole approvate, senza giunte visibili. |
-| <a id="sabbia-della-spiaggia-a-cinque-stati-con-orme"></a>[Sabbia della spiaggia a cinque stati, con orme](tecniche/superfici.md#sabbia-della-spiaggia-a-cinque-stati-con-orme) | nel porto di prova | Sabbia asciutta, compatta, increspata, con conchiglie e smossa, con le orme di uno stivale che l'onda cancella. |
-| <a id="sabbia-senza-i-conti-che-non-si-vedono"></a>[Sabbia senza i conti che non si vedono](tecniche/superfici.md#sabbia-senza-i-conti-che-non-si-vedono) | nel porto di prova | La sabbia salta i sorteggi che non arrivano nell'immagine e cerca le orme solo nel riquadro dove ce ne sono. |
+| <a id="sabbia-della-spiaggia-a-cinque-stati-con-orme"></a>[Sabbia della spiaggia a cinque stati, con orme](tecniche/superfici.md#sabbia-della-spiaggia-a-cinque-stati-con-orme) | in gioco | Sabbia asciutta, compatta, increspata, con conchiglie e smossa, con le orme di uno stivale che l'onda cancella. |
+| <a id="sabbia-senza-i-conti-che-non-si-vedono"></a>[Sabbia senza i conti che non si vedono](tecniche/superfici.md#sabbia-senza-i-conti-che-non-si-vedono) | in gioco | La sabbia salta i sorteggi che non arrivano nell'immagine e cerca le orme solo nel riquadro dove ce ne sono. |
 | <a id="libreria-di-materiali-3d"></a>[Libreria di materiali 3D](tecniche/superfici.md#libreria-di-materiali-3d) | in gioco | Una raccolta di pietre, legni e suoli con rilievo, uguale per tutte le terre. |
 | <a id="superfici-proprie-di-stillmere"></a>[Superfici proprie di Stillmere](tecniche/superfici.md#superfici-proprie-di-stillmere) | in gioco | Dà a Stillmere le sue superfici, diverse da quelle delle altre terre. |
 | <a id="atlante-con-volume-e-rocce-della-libreria"></a>[Atlante con volume e rocce della libreria](tecniche/superfici.md#atlante-con-volume-e-rocce-della-libreria) | in gioco | Fa sporgere pietre, tavole e tegole delle case e dà grana vera alle rocce, senza toccare i modelli. |
@@ -538,6 +538,7 @@ Schede complete: [tecniche/piante.md](tecniche/piante.md)
 | <a id="masse-di-piante-nel-modello-grigio"></a>[Masse di piante nel modello grigio](tecniche/piante.md#masse-di-piante-nel-modello-grigio) | strumento in uso | Decide posti e quantità delle piante con forme semplici, prima di modellarle. |
 | <a id="corteccia-da-immagine-generata-o-da-scansione-pura"></a>[Corteccia da immagine generata o da scansione pura](tecniche/piante.md#corteccia-da-immagine-generata-o-da-scansione-pura) | scartata | Usava come corteccia una sola immagine, senza altezza vera. |
 | <a id="pini-sfumati-senza-colorare-il-nascosto"></a>[Pini sfumati senza colorare il nascosto](tecniche/piante.md#pini-sfumati-senza-colorare-il-nascosto) | nel porto di prova | Tiene i bordi sfumati delle chiome dei pini senza colorare le foglie coperte da altre foglie. |
+| <a id="pini-a-bordo-netto-con-fsr-2"></a>[Pini a bordo netto con FSR 2](tecniche/piante.md#pini-a-bordo-netto-con-fsr-2) | nel porto di prova | Quando FSR 2 ricostruisce l'immagine, gli aghi dei pini si ritagliano netti come le altre foglie ed escono dai trasparenti. |
 | <a id="foglie-ritagliate-sulla-forma"></a>[Foglie ritagliate sulla forma](tecniche/piante.md#foglie-ritagliate-sulla-forma) | nel porto di prova | Le carte che portano le foglie delle piante basse seguono la forma della foglia, così la scheda disegna meno punti trasparenti. |
 
 ### Wren: pelle, capelli, occhi e abiti
@@ -668,6 +669,10 @@ Schede complete: [tecniche/fluidita.md](tecniche/fluidita.md)
 | <a id="ombre-leggere-delle-stanze"></a>[Ombre leggere delle stanze](tecniche/fluidita.md#ombre-leggere-delle-stanze) | nel porto di prova | Le ombre di fuoco, cielo e sole ridisegnano solo ciò che possono mostrare, con la stessa immagine. |
 | <a id="muri-che-nascondono-nel-porto"></a>[Muri che nascondono nel porto](tecniche/fluidita.md#muri-che-nascondono-nel-porto) | nel porto di prova | Quello che sta dietro muri, tetti e rocce non viene disegnato (occlusion culling). |
 | <a id="ombre-leggere-delle-piante-basse"></a>[Ombre leggere delle piante basse](tecniche/fluidita.md#ombre-leggere-delle-piante-basse) | nel porto di prova | I ciuffi d'erba gettano l'ombra con la forma più semplice, e quelli lontani non ne gettano. |
+| <a id="ombra-del-ciuffo-lontano-sui-ciuffi-a-mezza-distanza"></a>[Ombra del ciuffo lontano sui ciuffi a mezza distanza](tecniche/fluidita.md#ombra-del-ciuffo-lontano-sui-ciuffi-a-mezza-distanza) | nel porto di prova | L'erba fra 8 e 26 m getta l'ombra con la forma del livello lontano. |
+| <a id="stanze-lontane-fuori-dallombra-del-sole"></a>[Stanze lontane fuori dall'ombra del sole](tecniche/fluidita.md#stanze-lontane-fuori-dallombra-del-sole) | nel porto di prova | Oltre 25 m la sagoma di una stanza non entra più nell'ombra del sole e i suoi arredi passano prima ai livelli leggeri. |
+| <a id="livelli-di-dettaglio-per-rocce-con-le-uv-spezzate"></a>[Livelli di dettaglio per rocce con le UV spezzate](tecniche/fluidita.md#livelli-di-dettaglio-per-rocce-con-le-uv-spezzate) | scartata | Dà alle rupi e alla secca i livelli lontani che Godot non riusciva a fare. |
+| <a id="vento-spento-sulle-foglie-lontane"></a>[Vento spento sulle foglie lontane](tecniche/fluidita.md#vento-spento-sulle-foglie-lontane) | nel porto di prova | Il livello più lontano di piante basse e pini sta fermo: da lì il vento sposta circa un punto. |
 | <a id="regolarità-misurata-camminando"></a>[Regolarità misurata camminando](tecniche/fluidita.md#regolarità-misurata-camminando) | strumento in uso | Misura la durata di ogni fotogramma lungo i percorsi del porto, per trovare gli scatti che le medie nascondono. |
 | <a id="fsr-2-al-67-e-scheda-prestazioni"></a>[FSR 2 al 67% e scheda Prestazioni](tecniche/fluidita.md#fsr-2-al-67-e-scheda-prestazioni) | in gioco | Disegna il 3D più piccolo e lo ricostruisce alla grandezza dello schermo; chi gioca sceglie quanto dal menu Prestazioni. |
 | <a id="limite-a-30-fotogrammi-al-secondo"></a>[Limite a 30 fotogrammi al secondo](tecniche/fluidita.md#limite-a-30-fotogrammi-al-secondo) | in gioco | Tiene il gioco a 30 fotogrammi regolari, per chi preferisce un ritmo costante. |
@@ -812,9 +817,10 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 | [Sagome d'ombra con meno triangoli](tecniche/luce.md#sagome-dombra-con-meno-triangoli) | scartata | Non buona |
 | [Forma semplice per l'ombra della stanza](tecniche/luce.md#forma-semplice-per-lombra-della-stanza) | nel porto di prova | Buona |
 | [Ombre del sole un gradino meno morbide di giorno](tecniche/luce.md#ombre-del-sole-un-gradino-meno-morbide-di-giorno) | nel porto di prova | Buona con riserva |
-| [Sabbia senza i conti che non si vedono](tecniche/superfici.md#sabbia-senza-i-conti-che-non-si-vedono) | nel porto di prova | Buona |
+| [Sabbia senza i conti che non si vedono](tecniche/superfici.md#sabbia-senza-i-conti-che-non-si-vedono) | in gioco | Buona |
 | [Erba: meno lavoro per ciò che non si vede](tecniche/piante.md#erba-meno-lavoro-per-ciò-che-non-si-vede) | in gioco | Non ancora giudicabile |
 | [Pini sfumati senza colorare il nascosto](tecniche/piante.md#pini-sfumati-senza-colorare-il-nascosto) | nel porto di prova | Buona |
+| [Pini a bordo netto con FSR 2](tecniche/piante.md#pini-a-bordo-netto-con-fsr-2) | nel porto di prova | Buona |
 | [Foglie ritagliate sulla forma](tecniche/piante.md#foglie-ritagliate-sulla-forma) | nel porto di prova | Buona |
 | [Versioni per la distanza con le espressioni](tecniche/wren.md#versioni-per-la-distanza-con-le-espressioni) | in prova | Buona con riserva |
 | [Ombra leggera per le lanterne](tecniche/wren.md#ombra-leggera-per-le-lanterne) | in prova | Non ancora giudicabile |
@@ -843,6 +849,10 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 | [Ombre leggere delle stanze](tecniche/fluidita.md#ombre-leggere-delle-stanze) | nel porto di prova | Buona sui triangoli, da confermare in fps |
 | [Muri che nascondono nel porto](tecniche/fluidita.md#muri-che-nascondono-nel-porto) | nel porto di prova | Buona |
 | [Ombre leggere delle piante basse](tecniche/fluidita.md#ombre-leggere-delle-piante-basse) | nel porto di prova | Buona, guadagno piccolo, immagine da guardare |
+| [Ombra del ciuffo lontano sui ciuffi a mezza distanza](tecniche/fluidita.md#ombra-del-ciuffo-lontano-sui-ciuffi-a-mezza-distanza) | nel porto di prova | Buona |
+| [Stanze lontane fuori dall'ombra del sole](tecniche/fluidita.md#stanze-lontane-fuori-dallombra-del-sole) | nel porto di prova | Buona |
+| [Livelli di dettaglio per rocce con le UV spezzate](tecniche/fluidita.md#livelli-di-dettaglio-per-rocce-con-le-uv-spezzate) | scartata | Non buona |
+| [Vento spento sulle foglie lontane](tecniche/fluidita.md#vento-spento-sulle-foglie-lontane) | nel porto di prova | Buona, ma piccola |
 | [FSR 2 al 67% e scheda Prestazioni](tecniche/fluidita.md#fsr-2-al-67-e-scheda-prestazioni) | in gioco | Buona, adottata |
 | [Limite a 30 fotogrammi al secondo](tecniche/fluidita.md#limite-a-30-fotogrammi-al-secondo) | in gioco | Buona per chi vuole un ritmo costante |
 | [Piante piccole fuori dall'ombra del cielo aperto](tecniche/fluidita.md#piante-piccole-fuori-dallombra-del-cielo-aperto) | nel porto di prova | Buona, guadagno piccolo |
@@ -879,6 +889,7 @@ Non rifarle senza un motivo nuovo: il perché è nella scheda.
 - [Precisione di calcolo adattiva (VRS)](tecniche/fluidita.md#precisione-di-calcolo-adattiva-vrs)
 - [Altre prove di alleggerimento](tecniche/fluidita.md#altre-prove-di-alleggerimento)
 - [Passare a Godot 4.8 per il caricamento delle texture](tecniche/fluidita.md#passare-a-godot-48-per-il-caricamento-delle-texture)
+- [Livelli di dettaglio per rocce con le UV spezzate](tecniche/fluidita.md#livelli-di-dettaglio-per-rocce-con-le-uv-spezzate)
 - [Addon e strumenti di Blender non adottati](tecniche/blender.md#addon-e-strumenti-di-blender-non-adottati)
 - HairMesh: in [Addon e strumenti di Blender non adottati](tecniche/blender.md#addon-e-strumenti-di-blender-non-adottati)
 - Marionette (Animatica): in [Addon e strumenti di Blender non adottati](tecniche/blender.md#addon-e-strumenti-di-blender-non-adottati)

@@ -4,6 +4,16 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 
 ## Stato
 - **Superfici delle stanze solo da vicino (2/1/2027):** le texture intere dei quattro interni si caricano a 20 m ed escono a 26; da lontano resta una copia piccola, senza differenze visibili ([scheda](../TECNICHE.md#texture-intere-solo-da-vicino)). Nella prova 372 MB in meno, circa 295 stimati nel porto perché la calce serve anche fuori. Da misurare sul PC: memoria, 1% peggiore e scatto entrando. Luci e modelli delle stanze (circa 190 MB) restano caricati: prossimo passo la stanza finta dietro le finestre (interior mapping, proposta di Valerio).
+- **Promontorio e pineta alleggeriti (2/1/2027, PR 1069):** ombre dell'erba con la forma del livello lontano, stanze oltre 25 m fuori dall'ombra del sole, pini a bordo netto con FSR 2, vento spento sul livello più lontano. Misurato sul PC (3728e6d001, QHD, FSR 2 al 67%, mediana di tre giri, fps medi e 1% peggiore):
+
+  | Vista | Prima | Dopo |
+  | --- | --- | --- |
+  | Promontorio, mezzogiorno | 41,0 (39) | 45,2 (42) |
+  | Promontorio, tramonto | 37,8 (36) | 41,4 (39) |
+  | Pineta, mezzogiorno | 41,4 (39) | 48,0 (45) |
+  | Pineta, tramonto | 38,2 (36) | 44,5 (42) |
+
+  I valori "dopo" comprendono anche i livelli lontani delle rocce, poi tolti perché dentro il rumore (0,0-0,4 fps). I 60 fps non sono raggiunti. Togliendo del tutto una voce: le piante basse della riva valgono 18-19 fps al promontorio, i pini 8-10 in pineta, gli altri alberi fino a 0,5. **Prossimo passo:** alleggerire le piante basse della riva; i pini da sostituire li sceglie Valerio. Immagini prima e dopo guardate solo nel cloud.
 - **Memoria del porto, passo 1 del piano degli fps (1/1/2027, D-128):** con il Wren realistico non si caricano più il vecchio corpo, le armi vecchie e gli oggetti rapidi, circa 1 GB secondo la lente ([scheda](../TECNICHE.md#modelli-letti-dal-disco-solo-quando-si-vedono)). Immagine e suoni restano gli stessi. Misurato sul PC (29e5b2c68 e 87f3a5c3e, mezzogiorno, FSR 2 al 67%, 3 giri alternati, valore centrale). Fps medi e, fra parentesi, 1% peggiore:
 
   | Scheda e memoria | Rupe A | Rupe B | Porta | Banchina |

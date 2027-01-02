@@ -364,6 +364,55 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Limiti:** le ombre dei fili vicini cambiano disegno: da guardare sulle immagini.
 - **Verdetto:** **Buona, guadagno piccolo, immagine da guardare.** PC, QHD: 0,21 ms in meno in media e fino a 0,88. Le ombre dei fili vicini cambiano disegno e il confronto visivo non è annotato; Full HD non misurato.
 
+### Ombra del ciuffo lontano sui ciuffi a mezza distanza
+- **Che cosa fa:** L'erba fra 8 e 26 m getta l'ombra con la forma del livello lontano.
+- **Stato:** nel porto di prova.
+- **Dove sta:** `src/levels/narrows_porto/riva/shore_plants.gd` (`middle_lightened`, `MIDDLE_ABOVE`).
+- **Costo:** un nodo d'ombra in più per ciuffo sopra i 250 triangoli. Fa guadagnare 0,7-1,1 fps al promontorio (PC, QHD, FSR 2 al 67%, 2/1/2027).
+- **Fonte:** pratica comune (ombre con un livello di dettaglio più basso).
+- **Esito in breve:** 0,7-1,1 fps in più al promontorio, 0,3-0,5 in pineta, immagine uguale
+- **Problema:** il sole ridisegna ogni filo fino a quattro volte; sul promontorio i ciuffi a mezza distanza valevano da soli un quarto delle ombre.
+- **Come si usa:** agisce dove `light_above` è acceso; `middle_lightened = false` rimette le ombre di prima.
+- **Misurato:** cloud, mezzogiorno, triangoli d'ombra: promontorio 7,21 → 5,56 milioni, pineta 6,01 → 5,45. Cambia più di 8 livelli su 255 lo 0,09% dei punti (controllo 0).
+- **Verdetto:** **Buona:** PC, QHD, FSR 2 al 67%, 2/1/2027: promontorio +0,7 di giorno e +1,1 al tramonto; pineta +0,3 e +0,5, che è nel rumore.
+
+### Stanze lontane fuori dall'ombra del sole
+- **Che cosa fa:** Oltre 25 m la sagoma di una stanza non entra più nell'ombra del sole e i suoi arredi passano prima ai livelli leggeri.
+- **Stato:** nel porto di prova. Nelle quattro stanze.
+- **Dove sta:** `src/levels/narrows_porto/lit_room.gd` (`SUN_LAYER`, `SUN_NEAR`, `FAR_DETAIL`).
+- **Costo:** nessuno. Fa guadagnare 0,5-2 fps (PC, QHD, FSR 2 al 67%, 2/1/2027).
+- **Fonte:** inventata, dopo aver contato che cosa pesa vista per vista.
+- **Esito in breve:** 0,5-2 fps in più, immagine uguale
+- **Problema:** di giorno il sole ridisegnava le sagome di tutte e quattro le stanze da qualunque punto del porto, anche se la regola scritta era "entro 10 m": valeva solo per il cielo aperto.
+- **Come si usa:** `lightened = false` su una stanza rimette com'era, per il confronto. Una lampada di fuori esclude anche `LitRoom.SUN_LAYER`.
+- **Misurato:** cloud, mezzogiorno, promontorio: ombre 7,21 → 5,81 milioni, in vista 7,64 → 7,21. Al tramonto il sole è dietro la facciata e si alleggerisce solo ciò che è in vista.
+- **Verdetto:** **Buona:** PC, QHD, FSR 2 al 67%, 2/1/2027: promontorio +1,7 di giorno e +0,5 al tramonto, pineta +2,0 e +0,9.
+
+### Livelli di dettaglio per rocce con le UV spezzate
+- **Che cosa fa:** Dà alle rupi e alla secca i livelli lontani che Godot non riusciva a fare.
+- **Stato:** scartata.
+- **Dove sta:** tolta dal gioco; il codice è nella PR 1069, commit b0a4fdb9 (`rock_import.gd`).
+- **Costo:** nessun guadagno: 0,0-0,4 fps, dentro il rumore (PC, QHD, FSR 2 al 67%, 2/1/2027).
+- **Fonte:** inventata.
+- **Esito in breve:** meno triangoli, ma nessun fps in più
+- **Problema:** le UV delle rocce sono fatte di migliaia di isole. Il semplificatore non può togliere uno spigolo su una cucitura: nessuno dei circa 960.000 triangoli di roccia aveva livelli lontani. Lo shader però non legge mai le UV, perché stende la grana dalla posizione nel mondo.
+- **Come funziona:** all'importazione si tolgono UV e tangenti e si generano i livelli, per il colore e per l'ombra.
+- **Come si usa:** solo per i materiali elencati in `UNWRAPPED`, che non leggono le UV.
+- **Misurato:** cloud, pineta a mezzogiorno: 0,26 milioni in meno in vista e altrettanti nelle ombre; promontorio 0,05 e 0,07.
+- **Limiti:** guadagno piccolo dove la roccia è vicina.
+- **Verdetto:** **Non buona:** PC, QHD, FSR 2 al 67%, 2/1/2027: promontorio +0,2 e 0,0 fps, pineta +0,4 e +0,3, con 0,5 di rumore fra i giri. Scartata.
+
+### Vento spento sulle foglie lontane
+- **Che cosa fa:** Il livello più lontano di piante basse e pini sta fermo: da lì il vento sposta circa un punto.
+- **Stato:** nel porto di prova.
+- **Dove sta:** `assets/art/environments/narrows_riva/foglie_porto_ferme.gdshader`, `aghi_netti_fermi.gdshader`; li mette `shore_plants.gd`.
+- **Costo:** nessuno. Fa guadagnare 0,5-0,8 fps (PC, QHD, FSR 2 al 67%, 2/1/2027).
+- **Fonte:** pratica comune (Fortnite, Horizon Zero Dawn); il motivo è nel [codice di Godot](../ricerche/alleggerimento/README.md).
+- **Esito in breve:** 0,5-0,8 fps in più, stessa immagine da fermi
+- **Problema:** con FSR 2 tutto ciò che si muove con `TIME` passa in una passata a parte, dove il vertice si calcola due volte.
+- **Come funziona:** la stessa formula del vento con il tempo fermo a zero: ogni pianta resta piegata a modo suo.
+- **Verdetto:** **Buona, ma piccola:** PC, QHD, FSR 2 al 67%, 2/1/2027: promontorio +0,8 di giorno e +0,7 al tramonto, pineta +0,5 e +0,5; il rumore arriva a 0,5.
+
 ### Regolarità misurata camminando
 - **Che cosa fa:** Misura la durata di ogni fotogramma lungo i percorsi del porto, per trovare gli scatti che le medie nascondono.
 - **Stato:** strumento in uso.

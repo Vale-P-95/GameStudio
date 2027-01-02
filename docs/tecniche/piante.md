@@ -283,6 +283,20 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Limiti:** nella frangia di due aghi sovrapposti vince l'ultimo disegnato e non il più vicino. La prova delle immagini e dello sfarfallio non è stata fatta con Forward+.
 - **Verdetto:** **Buona:** PC, QHD, 0,84 ms in meno in media e fino a 5,57, con punti isolati diversi in 4 viste su 18. Full HD non misurato.
 
+### Pini a bordo netto con FSR 2
+- **Che cosa fa:** Quando FSR 2 ricostruisce l'immagine, gli aghi dei pini si ritagliano netti come le altre foglie ed escono dai trasparenti.
+- **Stato:** nel porto di prova.
+- **Dove sta:** `assets/art/environments/narrows_riva/{aghi_netti,aghi_netti_fermi}.gdshader`, `foglie_porto.gdshaderinc`; li sceglie `ShorePlants.sharp_needles` in `shore_plants.gd`.
+- **Costo:** nessuno. Fa guadagnare 4,0-4,6 fps in pineta e 1,2-1,4 al promontorio (PC, QHD, FSR 2 al 67%, 2/1/2027).
+- **Fonte:** inventata, dopo aver letto il codice di Godot 4.7.2.
+- **Esito in breve:** 4-4,6 fps in più in pineta; il pino resta l'albero più pesante
+- **Problema:** i bordi sfumati servono all'antialias MSAA. Con FSR 2 il gioco lo spegne, ma i pini restavano fra i trasparenti: si coloravano più volte, FSR 2 non conosceva il loro movimento e la chioma usciva seghettata.
+- **Come funziona:** `ShorePlants` guarda come si ricostruisce l'immagine e cambia lo shader del materiale. Senza FSR 2 tornano i bordi sfumati.
+- **Il tono:** fra gli opachi la chioma riceve anche l'occlusione calcolata sullo schermo, che la scuriva quasi della metà. Lo shader scrive la luce da sé e schiarisce cielo (`cielo`) e sole (`sole`) fino al tono di prima, misurato sulle immagini della pineta. Se cambia l'occlusione del porto, i due numeri si rifanno.
+- **Misurato (cloud, scheda simulata, 960 × 720, FSR 2 al 67%, 20 m, un albero alla volta):** campo vuoto 80 ms, pino sfumato 852, pino netto 99, leccio 81, corbezzolo 74, Hawserwood 81. Valgono solo come confronto: tolto il campo vuoto, il pino netto costa ancora 19 ms e gli altri alberi circa 1. Sfarfallio camminando, su 255: pino 20,1 → 18,9, leccio 13,1.
+- **Limiti:** la chioma è simile, non identica: bordi più puliti e ombre interne un poco più morbide. Quando passa una nuvola il pino ora scurisce con il terreno e con gli altri alberi (fino a un terzo): prima restava acceso, perché `cloud_shadows.gd` stende l'ombra prima dei trasparenti.
+- **Verdetto:** **Buona:** PC, QHD, FSR 2 al 67%, 2/1/2027: pineta +4,0 fps di giorno e +4,6 al tramonto, promontorio +1,2 e +1,4. Togliendo del tutto i pini se ne guadagnerebbero ancora 8-10 in pineta.
+
 ### Foglie ritagliate sulla forma
 - **Che cosa fa:** Le carte che portano le foglie delle piante basse seguono la forma della foglia, così la scheda disegna meno punti trasparenti.
 - **Stato:** nel porto di prova.
