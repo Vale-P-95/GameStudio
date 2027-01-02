@@ -1,3 +1,4 @@
+# gdlint: disable=max-public-methods
 extends GdUnitTestSuite
 ## What every finished piece of the three new places of The Narrows has to respect, whoever made it.
 
@@ -79,7 +80,16 @@ const GAPS: Dictionary[String, Array] = {
 	[Vector3(62.0, 24.7, -62.0), Vector3(59.6, 23.0, -62.0)],
 	"under the grass over the landing of the stairs":
 	[Vector3(28.3, 18.9, -38.8), Vector3(30.2, 18.7, -39.8)],
+	"behind the front of the quarry, from the stairs":
+	[Vector3(28.5, 11.13, -16.48), Vector3(41.0, 15.5, -18.8)],
+	"under the court of the sail loft":
+	[Vector3(17.52, 18.15, -48.74), Vector3(17.85, 23.05, -51.2)],
 }
+
+## On the plan (x, z): where the rock under the roads of the quarry came through the earth.
+const ROADS: Array[Vector2] = [
+	Vector2(78.5, -60.5), Vector2(79.1, -51.2), Vector2(70.0, -58.6), Vector2(48.9, -54.8)
+]
 
 ## Where two grounds meet and were cut straight, on the plan (x, z), and the height of the ground:
 ## the soil that passes from one to the other lies there.
@@ -447,6 +457,24 @@ func test_soil_lies_where_two_grounds_meet() -> void:
 			)
 
 
+## The earth of the roads hides the rock it lies on.
+func test_no_rock_comes_through_the_roads_of_the_quarry() -> void:
+	var earth := _faces_of(_level.get_node(^"CavaTerra"), "prato_*")
+	var rock := _faces_of(_level.get_node(^"CavaTerra"), "cava_*")
+	for spot in ROADS:
+		for x in range(-5, 6):
+			for z in range(-5, 6):
+				var from := Vector3(spot.x + x * 0.04, 24.5, spot.y + z * 0.04)
+				var above := earth.intersect_ray(from, Vector3.DOWN)
+				var below := rock.intersect_ray(from, Vector3.DOWN)
+				assert_bool(above.is_empty() or below.is_empty()).is_false()
+				(
+					assert_float((above["position"] as Vector3).y)
+					. override_failure_message("roccia in vista: %s" % from)
+					. is_greater((below["position"] as Vector3).y + 0.003)
+				)
+
+
 ## The reef of the wreck carries her on the rock one sees: no hole, no ledge taller than a step.
 func test_the_reef_is_walked_on_the_rock_one_sees() -> void:
 	await get_tree().physics_frame
@@ -484,9 +512,9 @@ func _is_reef(hit: Dictionary) -> bool:
 
 
 ## The triangles of the meshes of `shore`, to ask them with rays.
-func _faces_of(shore: Node3D) -> TriangleMesh:
+func _faces_of(shore: Node3D, pattern := "*") -> TriangleMesh:
 	var faces: PackedVector3Array = []
-	for view: MeshInstance3D in shore.find_children("*", "MeshInstance3D", true, false):
+	for view: MeshInstance3D in shore.find_children(pattern, "MeshInstance3D", true, false):
 		faces.append_array(view.global_transform * view.mesh.get_faces())
 	var all := TriangleMesh.new()
 	all.create_from_faces(faces)
