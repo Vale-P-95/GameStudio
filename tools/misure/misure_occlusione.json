@@ -2,7 +2,7 @@
  {
   "nome": "occlusione-qhd",
   "titolo": "Occlusione ambientale: leggera, del motore, solo normali, spenta (FSR 2, QHD)",
-  "ramo": "claude/project-thread-nije33",
+  "ramo": "claude/project-thread-9rw4mb",
   "commit": "HEAD",
   "comando": [
    "{godot}",
@@ -27,7 +27,7 @@
  {
   "nome": "occlusione-fhd",
   "titolo": "Occlusione ambientale: leggera, del motore, solo normali, spenta (FSR 2, Full HD)",
-  "ramo": "claude/project-thread-nije33",
+  "ramo": "claude/project-thread-9rw4mb",
   "commit": "HEAD",
   "comando": [
    "{godot}",

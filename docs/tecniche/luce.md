@@ -323,15 +323,24 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Occlusione letta dalla profondità
 - **Che cosa fa:** Tiene il buio sotto gronde, ai piedi dei muri e fra le piante, senza far disegnare due volte i materiali.
-- **Stato:** in prova. Nel porto sul ramo della PR; resta solo se la misura sul PC mostra il guadagno e le immagini non perdono niente.
+- **Stato:** in prova. Misurata sul PC: guadagna. Nel porto sul ramo della PR, entra se Valerio approva le immagini.
 - **Dove sta:** `src/rendering/near_shade.gd` e `.glsl`; banco `tools/godot/harbour_shade.tscn`, elenco `tools/misure/misure_occlusione.json`.
-- **Costo:** Millisecondi **non misurati**. Prima misura sul PC (QHD, FSR 2 67%): togliere del tutto l'occlusione del motore vale da 5,6 a 9,1 fps fra promontorio e pineta; è il massimo che questa tecnica può avvicinare.
+- **Costo:** PC, QHD, FSR 2 al 67%, 480ea75bc, cinque giri: da 4,1 a 5,6 fps medi in più dell'occlusione del motore, memoria invariata. Costa da 0,7 a 1,0 fps rispetto a non averne nessuna. Il ramo misurato non aveva la PR 1069: il guadagno sommato non è misurato.
 - **Fonte:** adattata.
-- **Esito in breve:** ombra quasi uguale a quella del motore; aspetta la misura
+- **Esito in breve:** 4-5,6 fps in più sul PC, immagine quasi uguale; aspetta il giudizio di Valerio
 - **Problema:** con l'occlusione del motore accesa il primo passaggio scrive anche le normali: ogni foglia e roccia esegue due volte il suo materiale intero. L'effetto in sé, a qualità media, legge solo 10 punti a metà risoluzione.
 - **Come funziona:** lo stesso calcolo del motore (ASSAO, qualità media, metà risoluzione, due sfocature), ma la pendenza di ogni punto si ricava dalla profondità. Il risultato va al motore al posto del suo, come fa [SkyShade](#luce-del-cielo-che-sa-che-cosa-la-copre).
 - **Come si usa:** `NearShade.take_over(world_environment)` prende raggio, forza e sfumature dall'ambiente e spegne quella del motore; `give_back` rimette tutto com'era. Non insieme a SkyShade.
-- **Misurato:** cloud, scena di prova con FSR 2: differenza media 0,6 su 255 dall'occlusione del motore. Toglie la riga scura che quella del motore lascia sul bordo basso dell'immagine.
+- **Misurato:** PC, fps medi (1% peggiore):
+
+  | Vista | Motore | Leggera | Spenta, con le normali | Spenta |
+  | --- | --- | --- | --- | --- |
+  | Promontorio, mezzogiorno | 41,3 (38) | 46,3 (43) | 41,7 | 47,2 |
+  | Promontorio, tramonto | 38,0 (35) | 42,1 (39) | 38,4 | 42,9 |
+  | Pineta, mezzogiorno | 41,3 (39) | 46,9 (44) | 41,6 | 47,7 |
+  | Pineta, tramonto | 38,1 (36) | 42,6 (40) | 38,5 | 43,6 |
+
+  Le normali scritte dal motore erano quasi tutto il costo. Nel confronto del PC ridotto a 960 × 540 per foto la luminosità media cambia di 0,03-0,42 su 255 e di 2 al massimo in una zona (1/16 × 1/9 dell'immagine). Cloud, scena di prova con FSR 2: differenza media 0,6 su 255 dall'occlusione del motore. Toglie la riga scura che quella del motore lascia sul bordo basso dell'immagine.
 - **Limiti:** non vede il rilievo finto delle texture né le normali piegate delle chiome. A risoluzione piena con MSAA nel cloud non si vede nessuna delle due occlusioni: da guardare sul PC. Nelle stanze con un ambiente proprio si fa da parte.
 
 ### Ombre d'orizzonte

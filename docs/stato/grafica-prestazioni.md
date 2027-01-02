@@ -3,7 +3,8 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
-- **Occlusione ambientale del porto (2/1/2027):** pronta una versione che non chiede le normali al primo passaggio ([scheda](../TECNICHE.md#occlusione-letta-dalla-profondità)); aspetta la misura sul PC (`tools/misure/misure_occlusione.json`). Resta solo se guadagna fps.
+- **Occlusione ambientale del porto (2/1/2027):** la versione leggera dà sul PC da 4,1 a 5,6 fps medi in più (QHD, FSR 2 al 67%: promontorio 41,3 → 46,3 a mezzogiorno e 38,0 → 42,1 al tramonto; pineta 41,3 → 46,9 e 38,1 → 42,6), memoria invariata ([scheda e tabella](../TECNICHE.md#occlusione-letta-dalla-profondità)). Aspetta il giudizio di Valerio sulle immagini. **Da misurare:** il guadagno insieme alla PR 1069, che nel ramo provato non c'era.
+- **Macchia grigia a forma di fiasca in pineta (2/1/2027):** è la roccia che spunta di circa un millimetro dal prato, vicino a (78,5; 24; -60,5). Causa trovata, non ancora corretta ([errore](../errori/E-270102-la-roccia-spunta-dal-prato.md)).
 - **Promontorio e pineta alleggeriti (2/1/2027, PR 1069):** ombre dell'erba con la forma del livello lontano, stanze oltre 25 m fuori dall'ombra del sole, pini a bordo netto con FSR 2, vento spento sul livello più lontano. Misurato sul PC (3728e6d001, QHD, FSR 2 al 67%, mediana di tre giri, fps medi e 1% peggiore):
 
   | Vista | Prima | Dopo |
