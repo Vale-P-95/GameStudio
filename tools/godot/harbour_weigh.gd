@@ -111,9 +111,9 @@ func _ready() -> void:
 	for light: String in lights:
 		_level.show_light(light)
 		for view in views:
-			_stand(VIEWS[view])
+			_stand(_place_of(view))
 			if args.has("foto"):
-				await _take(VIEWS[view], "%s_%s" % [view, light], steps)
+				await _take(_place_of(view), "%s_%s" % [view, light], steps)
 				continue
 			for i in 5:
 				await get_tree().process_frame
@@ -186,7 +186,7 @@ func _leave_out_of_sight(views: PackedStringArray) -> void:
 		var box := drawn.global_transform * drawn.get_aabb()
 		var needed := false
 		for view in views:
-			var spot := VIEWS[view]
+			var spot := _place_of(view)
 			var eye := Vector3(spot.x, spot.y, spot.z)
 			var ahead := Basis(Vector3.UP, spot.w) * Vector3.FORWARD
 			var near := eye.clamp(box.position, box.end).distance_to(eye) < NEARBY
@@ -207,6 +207,11 @@ func _make_plain() -> void:
 	var picture: Environment = _level.environment
 	for effect: StringName in PLAIN_WITHOUT:
 		picture.set(effect, false)
+
+
+## Where Wren stands in `view`: another tool may have places of its own.
+func _place_of(view: String) -> Vector4:
+	return VIEWS[view]
 
 
 func _stand(spot: Vector4) -> void:

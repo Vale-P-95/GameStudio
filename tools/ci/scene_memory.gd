@@ -25,6 +25,8 @@ func _ready() -> void:
 	add_child(packed.instantiate())
 	for i in FRAMES:
 		await get_tree().process_frame
+	# The worst case counts: every place with the eye in it.
+	get_tree().call_group(NearTextures.GROUP, &"fetch_now")
 	var lens := MemoryLens.new()
 	lens.walk(get_tree().root, self)
 	lens.walk_cache()
