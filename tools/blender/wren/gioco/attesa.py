@@ -351,6 +351,15 @@ def passaggio(w, A, B, c):
     return t, L
 
 
+def slancio(t, esce):
+    """il bacino accompagna le braccia: estraendo va verso l'elsa e poi si apre scendendo un poco, rinfoderando si apre piano verso il fodero.
+    Ritorna giro a sinistra (gradi) e altezza (m); zero ai capi"""
+    onda = lambda a, b: np.sin(np.pi * np.clip((t - a) / (b - a), 0, 1)) ** 2
+    if esce:
+        return -5.0 * onda(.05, .7), -.006 * onda(0, .7)
+    return 5.0 * onda(.02, .36) - 7.0 * onda(.30, .7), -.012 * onda(.22, .7)
+
+
 def gambe(w, posa, esce, c):
     """solo bacino e gambe contano: il resto lo copre la mossa della spada"""
     t = np.arange(round(c["dura"] * 60) + 1) / 60
@@ -360,6 +369,9 @@ def gambe(w, posa, esce, c):
     v = liscia(t / c["dura"])[:, None]
     P = {k: a[k] + (b[k] - a[k]) * v for k in a}
     P["destro"] = passo(a["destro"], b["destro"], t, dict(c, piede=(.15, .8)))
+    gira, giu = slancio(t, esce)
+    P["gira"][:, 0] += gira
+    P["bacino"][:, 1] += giu
     P["bacino"][:, 0] += .022 * np.sin(np.pi * np.clip((t / c["dura"]) / .95, 0, 1)) ** 2
     L = w.completa(P, lambda G: posa.braccia(t if esce else t - c["dura"], G))
     for n, m in posa.q["dita_s"].items():
@@ -386,7 +398,7 @@ def fodero_libero(w, L):
     return np.round(np.r_[Ro.from_matrix(F[:3, :3]).as_quat(), F[:3, 3]], 5).tolist()
 
 
-def scrivi(w, clip, uscita):
+def scrivi_glb(w, clip, file):
     W, N = glb.Scrivi(), w.O
     W.scheletro([(n, N.padre[n] if N.padre[n] != "Wren" else None, N.glo[n]) for n in N.ordine if n != "Wren"])
     W.j["animations"] = []
@@ -406,7 +418,12 @@ def scrivi(w, clip, uscita):
                 an["samplers"].append(dict(input=tempo, output=W.acc(y.astype("f"), tipo), interpolation="LINEAR"))
         W.j["animations"].append(an)
     del W.j["materials"], W.j["meshes"]
-    W.salva(f"{uscita}/wren_attesa.glb")
+    W.salva(file)
+
+
+def scrivi(w, clip, uscita):
+    N = w.O
+    scrivi_glb(w, clip, f"{uscita}/wren_attesa.glb")
     dati = {n: dict(fps=60, dura=round(float(t[-1]), 4)) for n, (t, _) in clip.items()}
     # dove stanno i piedi, sinistro e destro: posizione e direzione nello spazio del modello (stance_steps.gd)
     piedi = lambda G: [np.round(np.r_[G[o][:3, 3], Ro.from_matrix(G[o][:3, :3]).as_quat()], 5).tolist() for o in ("DEF-foot.L", "DEF-foot.R")]

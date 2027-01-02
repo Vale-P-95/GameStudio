@@ -164,11 +164,13 @@ func _row() -> Dictionary:
 	var out := {}
 	var skeleton: Skeleton3D = _wren.skeleton
 	for bone: String in _poses:
-		if not (".tw" in bone or "capelli" in bone):
+		if not "capelli" in bone:
 			out[bone] = _numbers(skeleton.global_transform * (_poses[bone] as Transform3D))
-	out["sword"] = _numbers((_wren._hand_sword as Node3D).global_transform)
+	var in_hand: bool = (_wren._hand_sword as Node3D).visible
+	var sword: Node3D = _wren._hand_sword if in_hand else _wren._sheathed_sword
+	out["sword"] = _numbers(sword.global_transform)
 	out["sheath"] = _numbers((_wren._sheath as Node3D).global_transform)
-	out["in_hand"] = (_wren._hand_sword as Node3D).visible
+	out["in_hand"] = in_hand
 	out["clip"] = String(_wren.clip)
 	out["move"] = String(_wren._sword_move)
 	out["drawn"] = _player.weapon_drawn

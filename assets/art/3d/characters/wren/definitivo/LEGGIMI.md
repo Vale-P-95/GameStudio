@@ -42,7 +42,7 @@ In Godot 4.7.2 senza scheda video: riposo, testa girata, occhi chiusi, colpo pes
 Costo e memoria si misurano con `tools/godot/wren_closeup_cost.tscn`. Gli strumenti che costruiscono il modello sono in `tools/blender/wren/primi_piani/`.
 
 ## Spada
-`wren_spada.glb` (clip `Estrae` e `Rinfodera`) e `wren_spada.json` (posa del fodero e uscita della lama a ogni fotogramma): li legge `src/gameplay/player/real_wren.gd`. Li costruiscono `estrae.py` e `al_gioco_nuovo.py` in `tools/blender/wren/anima/`.
+`wren_spada.glb` (clip `Estrae`, `Estrae_Allerta` e `Rinfodera`) e `wren_spada.json` (posa del fodero e uscita della lama a ogni fotogramma): li legge `src/gameplay/player/real_wren.gd`. Li costruisce `tools/blender/wren/gioco/estrazione.py`.
 
 ## Presa e manovella
 `wren_presa.glb` (clip `Raccogli`, `Raccogli_Spada`, `Prendi`, `Prendi_Spada`, `Manovella`) e `wren_presa.json` (tempi della presa, mano, prese sulla barra): li legge `real_wren.gd`. Li costruiscono `raccogli.py`, `manovella.py` e `al_gioco_nuovo.py` in `tools/blender/wren/anima/`.
