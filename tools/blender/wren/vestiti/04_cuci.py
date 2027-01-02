@@ -1,7 +1,7 @@
 """Capo finito per il gioco: bordi con spessore, risvolti, lacci, UV in pezze come un cartamodello, texture. 04_cuci.py <capo> -> ve/<capo>_gioco.pkl, texture/<capo>_*.png"""
 from capo import *;import cv2,bpy,pickle,importlib
 from numba import njit
-n_c=sys.argv[1];ca=n_c=='calzoni';fa_=n_c=='farsetto';gia=n_c=='giacca';FM=.100 if gia else .082;c=Capo(n_c);z=np.load(f've/{n_c}_forma.npz');Y=z['v'];f0=z['f'];n0=len(Y);X=c.X;f=c.f;R=2048;rng=np.random.default_rng(2)
+n_c=sys.argv[1];ca=n_c=='calzoni';fa_=n_c=='farsetto';gia=n_c=='giacca';FM=.100 if gia else .082;c=Capo(n_c);z=np.load(f've/{n_c}_forma.npz');Y=z['v'];f0=z['f'];n0=len(Y);X=c.X;f=c.f;R=2048;HO=Y[:,2].min();ZL=np.linspace(1.315,HO+.034,round((1.281-HO)/.0346)+1);rng=np.random.default_rng(2)
 AV=u(G['polso']-G['gomito']);ab=lambda p:np.c_[np.abs(p[:,0]),p[:,1:]]
 SP=.0026 if ca else .0060 if fa_ else .0030 if gia else .0016;MAT=5 if ca else 3 if fa_ else 0 if gia else 4   # strato del materiale: lana, panno, cuoio, lino
 def nor(x):return norm(x,f)*SgN
@@ -103,9 +103,9 @@ if ca or fa_ or gia:
         AG.append(dict(tipo='cordone',P=lega(P0,24,.008),h=q[:,2],o=np.zeros((k,3)),r=r,n=lati_,s=t,strato=6,osso=np.repeat(cKDTree(X[:n0]).query(P0)[1],lati_),f=np.concatenate([np.c_[np.arange(lati_)+lati_*j,np.roll(np.arange(lati_),-1)+lati_*j,np.roll(np.arange(lati_),-1)+lati_*(j+1),np.arange(lati_)+lati_*(j+1)] for j in range(k-1)]),fine=(P0,)))
         P1=(AG[-1]['P']@X);AG[-1]['o']=np.c_[P0[:,0]-P1[:,0],np.zeros(k),P0[:,2]-P1[:,2]]
     LX=lambda z:.092+.026*np.clip((1.32-z)/.40,0,1)   # riga dei lacci del farsetto, sul fianco sinistro di Wren
-    if fa_:
-        zl=np.linspace(1.315,.900,13)
-        for j in range(12):
+    if fa_:   # incroci ogni 35 mm, fino a 34 mm dall'orlo
+        zl=ZL
+        for j in range(len(zl)-1):
             a,b=zl[j]-.004,zl[j+1]+.004;xa,xb=LX(a),LX(b)
             for sg in((1,-1) if j%2==0 else (1,-1)):cordone([(xa-.0105*sg,a,-.0015),(xa-.0088*sg,a-.0026,.0032),((xa+xb)/2,(a+b)/2,.0034+.0026*(sg>0)),(xb+.0088*sg,b+.0026,.0032),(xb+.0105*sg,b,-.0015)],.0015)
     PUNTI=np.linspace(1.584,1.128,21)
@@ -126,7 +126,8 @@ RIENTRA=np.zeros(len(X))
 if not(ca or fa_):   # sotto il risvolto la manica si ritira, cosi' le sue pieghe non lo attraversano
     s_=FM-(ab(c.P@Y)-G['gomito'])@AV;RIENTRA=.0022*(1-ls((s_-.032)/.012))*ls((c.W[:,col('DEF-forearm','DEF-elbow')].sum(1)-.3)/.3)
 if ca:   # sotto la camicia i calzoni stanno 10 mm piu' dentro (la pelle li' e' tolta): piegando l'anca non la bucano. Non davanti, dove poggiano i lacci
-    RIENTRA=.010*ls((X[:,2]-.855)/.07)*(1-ls((X[:,2]-.985)/.025))*(1-(X[:,1]<0)*(1-ls((np.abs(X[:,0])-.045)/.03)))
+    orlo_f=np.load('ve/farsetto_riposo.npz')['x'][:,2].min() if os.path.exists('ve/farsetto_riposo.npz') else 0;alto_=max(.925,orlo_f+.030)   # si comincia sotto l'orlo del farsetto: piu' in basso il fianco farebbe un gradino a vista
+    RIENTRA=.010*ls((X[:,2]-max(.855,orlo_f-.008))/(alto_-max(.855,orlo_f-.008)))*(1-ls((X[:,2]-.985)/.025))*(1-(X[:,1]<0)*(1-ls((np.abs(X[:,0])-.045)/.03)))
 LIS=np.zeros_like(X)
 if not ca:   # il bordo di colletto e scollo e' una linea pulita: si toglie lo zigzag dei quadrati
     for l in giri:
@@ -248,12 +249,12 @@ elif fa_:
     # grinze di traverso fra una cucitura e l'altra, dove l'imbottitura si accorcia
     H+=np.where(tr_,.55*mm*gonf*np.sin(pz*2*np.pi/.017+2.2*np.sin(pz*31+np.round(w_-.5)*2.1)+np.round(w_-.5)*1.9)*np.clip(.5+np.sin(pz*19+np.round(w_-.5)*4.3),0,1),0)
     an_=np.arctan2(px,-(py-.03))*.08;cucitura(pz-colb,an_,sul&(np.abs(px)<.17)&(pz>1.38),1.3,4*mm)
-    cen=sul&(py<0)&(np.abs(px)<.03)&(pz>.872)&(pz<1.462);cucitura(px,pz,cen,2.2,6*mm,4.2*mm,due=True);usu-=np.where(cen,.55*np.exp(-(px/(1.6*mm))**2),0)   # cucitura in mezzo al petto, fino alla piccola V
-    bd_=np.where((pi.ravel()>0)&sul,1,0).reshape(R,R).astype('u1');db=(cv2.distanceTransform(bd_,cv2.DIST_L2,5)*LATO/R).ravel();vicb=sul&~((np.abs(fi)<.018)&(pz<1.25)&(np.abs(px)>.1));db=np.where(vicb,db,1);H+=1.6*mm*(1-ls((db-9*mm)/(1.5*mm)))*(db<.5);cucitura(db-1*mm,np.where(pz<.9,np.arctan2(px,-py)*.17,pz),vicb&(db<.03),.1,8*mm,3.8*mm)
-    LXv=.092+.026*np.clip((1.32-pz)/.40,0,1);fl=sul&(py<0)&(pz>.872)&(pz<1.338);fv=ls((1.338-pz)/.016)*ls((pz-.872)/.012);dl=np.where(fl,np.abs(px-LXv),1);H-=np.where(fl,fv*3.5*mm*np.exp(-(dl/(3.2*mm))**2),0);usu-=.75*fv*np.exp(-(dl/(3.0*mm))**2);H+=np.where(fl,fv*1.5*mm*(ls((dl-4*mm)/(1.5*mm))*(1-ls((dl-15*mm)/(1.5*mm)))),0);cucitura(dl-13*mm,pz,fl,.05,0,3.6*mm)
-    for zz in np.r_[np.linspace(1.315,.900,13)[:-1]-.004,np.linspace(1.315,.900,13)[1:]+.004]:
+    cen=sul&(py<0)&(np.abs(px)<.03)&(pz>HO+.006)&(pz<1.462);cucitura(px,pz,cen,2.2,6*mm,4.2*mm,due=True);usu-=np.where(cen,.55*np.exp(-(px/(1.6*mm))**2),0)   # cucitura in mezzo al petto, fino alla piccola V
+    bd_=np.where((pi.ravel()>0)&sul,1,0).reshape(R,R).astype('u1');db=(cv2.distanceTransform(bd_,cv2.DIST_L2,5)*LATO/R).ravel();vicb=sul&~((np.abs(fi)<.018)&(pz<1.25)&(np.abs(px)>.1));db=np.where(vicb,db,1);H+=1.6*mm*(1-ls((db-9*mm)/(1.5*mm)))*(db<.5);cucitura(db-1*mm,np.where(pz<HO+.034,np.arctan2(px,-py)*.17,pz),vicb&(db<.03),.1,8*mm,3.8*mm)
+    LXv=.092+.026*np.clip((1.32-pz)/.40,0,1);fl=sul&(py<0)&(pz>HO+.006)&(pz<1.338);fv=ls((1.338-pz)/.016)*ls((pz-HO-.006)/.012);dl=np.where(fl,np.abs(px-LXv),1);H-=np.where(fl,fv*3.5*mm*np.exp(-(dl/(3.2*mm))**2),0);usu-=.75*fv*np.exp(-(dl/(3.0*mm))**2);H+=np.where(fl,fv*1.5*mm*(ls((dl-4*mm)/(1.5*mm))*(1-ls((dl-15*mm)/(1.5*mm)))),0);cucitura(dl-13*mm,pz,fl,.05,0,3.6*mm)
+    for zz in np.r_[ZL[:-1]-.004,ZL[1:]+.004]:
         for sg in(1,-1):d=np.where(fl,np.hypot(px-LXv-sg*.0105,pz-zz),1);H+=.6*mm*np.exp(-((d-2.6*mm)/(.9*mm))**2);H-=1.2*mm*np.exp(-(d/(1.5*mm))**2);usu-=.9*np.exp(-(d/(1.4*mm))**2)
-    usu+=.35*np.exp(-((pz-1.40)/.05)**2)*ls((np.abs(px)-.09)/.05);spo=.30*(1-ls((pz-.866)/.05))+.16*np.exp(-((colb+.04-pz)/.014)**2)*(np.abs(px)<.12);BASE=np.array([82,75,59.]);FILO=np.array([120,110,84.])
+    usu+=.35*np.exp(-((pz-1.40)/.05)**2)*ls((np.abs(px)-.09)/.05);spo=.30*(1-ls((pz-HO)/.05))+.16*np.exp(-((colb+.04-pz)/.014)**2)*(np.abs(px)<.12);BASE=np.array([82,75,59.]);FILO=np.array([120,110,84.])
 elif gia:
     gm=giro(q);fi=fianco(q);ma=gm>0;bm=basso(q);ls_=lsott(q);ct=1.562+.36*(py-.03);col_=sul&(np.abs(px)<.17)&(pz>1.44);an_=np.arctan2(px,-(py-.03))*.09
     bd_=np.concatenate([np.stack([Y[l]*(1-t)+np.roll(Y[l],-1,0)*t for t in np.linspace(0,1,12,endpoint=False)],1).reshape(-1,3) for l in giri if abs(Y[l,0].mean())<.2]);ss_=np.r_[0,np.cumsum(np.linalg.norm(np.diff(bd_,axis=0),axis=1))];db=np.full(R*R,1.);sb=np.zeros(R*R);iq=np.where(sul&(gm<.02))[0];d_,i_=cKDTree(bd_).query(q[iq],workers=4,distance_upper_bound=.05);ok=np.isfinite(d_);db[iq[ok]]=d_[ok];sb[iq[ok]]=ss_[i_[ok]]

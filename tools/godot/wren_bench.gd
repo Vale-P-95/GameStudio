@@ -89,6 +89,8 @@ var _label: Label
 
 
 func _ready() -> void:
+	# The old body and its weapons: with the realistic Wren they are not loaded at all.
+	ProjectSettings.set_setting(RealWren.SETTING, false)
 	process_physics_priority = -100
 	var names: Array = MOVES.keys() + ["poses"]
 	var outfit := "default"

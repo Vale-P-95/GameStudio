@@ -39,9 +39,16 @@ extends Resource
 ## Radius of the ball in flight, metres.
 @export var ball_radius: float = 0.08
 ## Model that flies nose first (-Z) instead of the ball, its origin at the back.
-@export var scene: PackedScene
+@export_file("*.glb", "*.tscn") var scene_path := ""
 ## Length of `scene` from its origin to its point, metres.
 @export var scene_length: float = 0.74
+
+## The models, read from disk only when something shows them (see LazyScene).
+var scene: PackedScene:
+	get:
+		return LazyScene.fetch(scene_path)
+	set(value):
+		scene_path = LazyScene.path_of(value)
 
 
 ## True when shots are counted.

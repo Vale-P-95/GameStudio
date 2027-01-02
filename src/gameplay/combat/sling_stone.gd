@@ -96,13 +96,18 @@ func _on_body_entered(body: Node3D) -> void:
 	if body is SlingTarget:
 		(body as SlingTarget).strike(global_position, velocity)
 	_sound_on(body)
-	if ammo != null and ammo.recoverable and ammo.scene != null and not body is SlingTarget:
+	if (
+		ammo != null
+		and ammo.recoverable
+		and not ammo.scene_path.is_empty()
+		and not body is SlingTarget
+	):
 		SpentArrow.plant(self, global_position, get_parent())
 	queue_free()
 
 
 func _is_arrow() -> bool:
-	return ammo != null and ammo.scene != null
+	return ammo != null and not ammo.scene_path.is_empty()
 
 
 ## What the shot sounds like where it stops.

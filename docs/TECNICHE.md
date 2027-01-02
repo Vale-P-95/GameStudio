@@ -327,10 +327,10 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 7 | 4 | 1 |
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 35 | 9 | 12 |
 | [Piante](#piante) | 20 | 8 | 5 |
-| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 36 | 1 |  |
+| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 37 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
-| [Fluidità e memoria](#fluidità-e-memoria) | 30 | 14 | 6 |
+| [Fluidità e memoria](#fluidità-e-memoria) | 31 | 15 | 6 |
 | [Telecamera](#telecamera) | 5 | 2 | 2 |
 | [Edifici e oggetti](#edifici-e-oggetti) | 32 | 5 | 26 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
@@ -577,6 +577,7 @@ Schede complete: [tecniche/wren.md](tecniche/wren.md)
 | <a id="pieghe-del-corpo-da-carne-simulata"></a>[Pieghe del corpo da carne simulata](tecniche/wren.md#pieghe-del-corpo-da-carne-simulata) | in prova | Fa piegare gomiti, polsi, spalle, ginocchia e anche senza che si schiaccino o si assottiglino. |
 | <a id="testa-e-mani-cucite-al-corpo"></a>[Testa e mani cucite al corpo](tecniche/wren.md#testa-e-mani-cucite-al-corpo) | in prova | Unisce la testa e le mani già approvate al corpo nuovo in una sola pelle, senza riga al collo e ai polsi. |
 | <a id="stivali-cintura-e-bracciale"></a>[Stivali, cintura e bracciale](tecniche/wren.md#stivali-cintura-e-bracciale) | in prova | Mette addosso al corpo nuovo stivali con risvolto, cintura con fibbia, borsa e pendenti, e bracciale allacciato, costruiti come oggetti veri. |
+| <a id="farsetto-accorciato-senza-risimularlo"></a>[Farsetto accorciato senza risimularlo](tecniche/wren.md#farsetto-accorciato-senza-risimularlo) | in prova | alza l'orlo di un capo già approvato senza cambiarne forma, pieghe e trapunta. |
 | <a id="giacca-di-cuoio-sopra-il-farsetto"></a>[Giacca di cuoio sopra il farsetto](tecniche/wren.md#giacca-di-cuoio-sopra-il-farsetto) | in prova | veste il corpo nuovo con la giacca di cuoio aperta, maniche arrotolate e fodera di lino, che segue il busto anche a braccia aperte. |
 | <a id="camicia-e-calzoni-da-stoffa-simulata"></a>[Camicia e calzoni da stoffa simulata](tecniche/wren.md#camicia-e-calzoni-da-stoffa-simulata) | in prova | Veste il corpo nuovo con camicia, calzoni e farsetto separati che cadono con pieghe proprie e seguono ogni posa senza far uscire la pelle. |
 
@@ -669,6 +670,7 @@ Schede complete: [tecniche/fluidita.md](tecniche/fluidita.md)
 | <a id="fsr-2-al-67-e-scheda-prestazioni"></a>[FSR 2 al 67% e scheda Prestazioni](tecniche/fluidita.md#fsr-2-al-67-e-scheda-prestazioni) | in gioco | Disegna il 3D più piccolo e lo ricostruisce alla grandezza dello schermo; chi gioca sceglie quanto dal menu Prestazioni. |
 | <a id="limite-a-30-fotogrammi-al-secondo"></a>[Limite a 30 fotogrammi al secondo](tecniche/fluidita.md#limite-a-30-fotogrammi-al-secondo) | in gioco | Tiene il gioco a 30 fotogrammi regolari, per chi preferisce un ritmo costante. |
 | <a id="piante-piccole-fuori-dallombra-del-cielo-aperto"></a>[Piante piccole fuori dall'ombra del cielo aperto](tecniche/fluidita.md#piante-piccole-fuori-dallombra-del-cielo-aperto) | nel porto di prova | Le piante sotto i 70 cm non entrano nell'ombra della luce del cielo, dove non lasciavano traccia. |
+| <a id="modelli-letti-dal-disco-solo-quando-si-vedono"></a>[Modelli letti dal disco solo quando si vedono](tecniche/fluidita.md#modelli-letti-dal-disco-solo-quando-si-vedono) | in gioco | Le armi, gli oggetti rapidi e i vestiti tengono nei loro dati solo il nome del modello: le immagini entrano in memoria quando qualcosa li mostra ed escono quando nessuno li usa più. |
 
 ### Telecamera
 
@@ -840,6 +842,7 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 | [FSR 2 al 67% e scheda Prestazioni](tecniche/fluidita.md#fsr-2-al-67-e-scheda-prestazioni) | in gioco | Buona, adottata |
 | [Limite a 30 fotogrammi al secondo](tecniche/fluidita.md#limite-a-30-fotogrammi-al-secondo) | in gioco | Buona per chi vuole un ritmo costante |
 | [Piante piccole fuori dall'ombra del cielo aperto](tecniche/fluidita.md#piante-piccole-fuori-dallombra-del-cielo-aperto) | nel porto di prova | Buona, guadagno piccolo |
+| [Modelli letti dal disco solo quando si vedono](tecniche/fluidita.md#modelli-letti-dal-disco-solo-quando-si-vedono) | in gioco | Buona per la memoria |
 | [Ardesie e ceste semplificate da lontano](tecniche/edifici.md#ardesie-e-ceste-semplificate-da-lontano) | nel porto di prova | Buona contro il tremolio; effetto sulla fluidità non misurato |
 | [Un solo lettore audio per tutte le tende](tecniche/suono.md#un-solo-lettore-audio-per-tutte-le-tende) | in gioco | Non ancora giudicabile |
 

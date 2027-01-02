@@ -1,7 +1,7 @@
 """Mette stivali, bracciale e cintura addosso a Wren: pesi, forme correttive, texture e modello. Dalla cartella di lavoro:
 monta.py prepara  -> ve/accessori.pkl e texture/stivali_*, accessori_*
 monta.py unisci <personaggio.glb> <uscita.glb> [leggero]  -> aggiunge i pezzi, accorcia i calzoni dentro lo stivale, toglie i piedi"""
-from pezze import *;from scipy.spatial.transform import Rotation as Ro;import pickle,json,glb;from base import *;from capo import Capo,sotto;import pose
+from pezze import *;from scipy.spatial.transform import Rotation as Ro;import pickle,json,glb;from numba import njit,prange;from base import *;from capo import Capo,sotto;import pose
 FILO=[150,112,72]
 col1=lambda b:B.index(b)
 def vicino(x,k=40,ok=None):
@@ -58,8 +58,52 @@ def borsa_mossa(ci,x,ds,giro,dove=0.):
     """sposta i punti lungo la cintura di ds metri e li gira attorno al cardine sotto la cinghia"""
     def telaio(s):b=ci.q(s,ci.HT,0.);n=u_((ci.q(s,ci.HT,.01)-b)*[1,1,0]);return b,np.array([[-n[1],n[0],0],n,[0,0,1.]])
     b0,_=telaio(ci.SB);r=x-b0;h=ls((.004-r[:,2])/.014)[:,None];y=x+(Ro.from_rotvec(giro).apply(r)-r)*h;b,A=telaio(ci.SB+dove);c,C=telaio(ci.SB+dove+ds);return c+(y-b)@A.T@C
+@njit(parallel=True,cache=True)
+def avvolge(p,t):
+    """quante volte la superficie gira attorno a ogni punto: circa 1 dentro, 0 fuori, anche dove le pieghe si sovrappongono"""
+    o=np.zeros(len(p))
+    for i in prange(len(p)):
+        s=0.
+        for k in range(len(t)):
+            a0,a1,a2=t[k,0,0]-p[i,0],t[k,0,1]-p[i,1],t[k,0,2]-p[i,2];b0,b1,b2=t[k,1,0]-p[i,0],t[k,1,1]-p[i,1],t[k,1,2]-p[i,2];c0,c1,c2=t[k,2,0]-p[i,0],t[k,2,1]-p[i,1],t[k,2,2]-p[i,2]
+            A,B_,C=np.sqrt(a0*a0+a1*a1+a2*a2),np.sqrt(b0*b0+b1*b1+b2*b2),np.sqrt(c0*c0+c1*c1+c2*c2)
+            s+=np.arctan2(a0*(b1*c2-b2*c1)+a1*(b2*c0-b0*c2)+a2*(b0*c1-b1*c0),A*B_*C+(a0*b0+a1*b1+a2*b2)*C+(b0*c0+b1*c1+b2*c2)*A+(c0*a0+c1*a1+c2*a2)*B_)
+        o[i]=s/(2*np.pi)
+    return o
+PASSO=.005
+def solido(c,cz,p,centro,lato=.155):
+    """distanza dal panno (negativa dentro) su una griglia attorno ai pendenti, farsetto e calzoni insieme"""
+    import scipy.ndimage as nd;k=int(2*lato/PASSO);o=centro-lato;g=o+np.stack(np.meshgrid(*[np.arange(k)*PASSO]*3,indexing='ij'),-1).reshape(-1,3);den=np.zeros(len(g),bool)
+    for q_ in(c,cz):
+        y=q_.posa(p,{});f=q_.f0;n0=norm(q_.X,q_.f);sg=np.sign((n0[:,:2]*(q_.X-[0,.02,0])[:,:2]).sum());t=y[np.r_[f[:,[0,1,2]],f[:,[0,2,3]]]];v=cKDTree(y).query(g,distance_upper_bound=.011)[0]<.011;q=np.zeros(len(g),bool);q[v]=avvolge(g[v],t if sg>0 else t[:,::-1])>.5;i=nd.distance_transform_edt(~v.reshape(k,k,k),return_distances=False,return_indices=True);den|=q.reshape(k,k,k)[tuple(i)].ravel()   # lontano dal panno vale la cella vicina al panno piu' prossima
+    den=den.reshape(k,k,k);d=(nd.distance_transform_edt(~den)-nd.distance_transform_edt(den))*PASSO;d-=np.sign(d)*PASSO/2;d=nd.gaussian_filter(d,.8);return o,d,np.stack(np.gradient(d,PASSO),0)
+def fuori(G_,a):
+    import scipy.ndimage as nd;o,d,g=G_;u=((a-o)/PASSO).T;return nd.map_coordinates(d,u,order=1,mode='nearest'),u_(np.stack([nd.map_coordinates(q_,u,order=1,mode='nearest') for q_ in g],1))
+def pendente(c,cz,ci,s0,x,w,dx,forma,G_,nodi=15):
+    """un pendente (anello e linguetta insieme) e' una striscia di cuoio appesa alla staffa: cade per gravita', non si allunga e poggia su cio' che trova, il farsetto o la coscia dei calzoni"""
+    p=pose.di_forma(forma);M=np.einsum('b,bij->ij',w,ossa(p,{}));su=lambda a:a@M[:3,:3].T+M[:3,3]
+    b0=ci.q(s0,x[:,2].max()-ci.Z0,0.);n=u_((ci.q(s0,0.,.01)-ci.q(s0,0.,0.))*[1,1,0]);t=np.array([-n[1],n[0],0]);r=x-b0;lu=-r[:,2];L=lu.max();a=np.linspace(0,L,nodi);r0=np.array([np.min((r@n)[np.abs(lu-v)<.008],initial=9) for v in a]);r0=np.minimum(r0,.006)
+    b=su(b0+n*r0[0]+dx);N,Tl=u_(M[:3,:3]@n),u_(M[:3,:3]@t);l=L/(nodi-1);P=b+np.arange(nodi)[:,None]*l*u_(N+[0,0,.15]);V_=P*0;lar=.011;alta=float(forma[5:].split('+')[0])>=90
+    for _ in range(50):   # dove la falda o la coscia gonfia sotto la cintura, la staffa si scosta fino a 30 mm
+        sd=fuori(G_,np.stack([b+Tl*v for v in(-lar,0,lar)]))[0].min();b=b+(N if alta else u_(N+fuori(G_,b[None])[1][0]))*np.clip(.003-sd,0,.0006)
+    if alta and fuori(G_,b[None])[0][0]<0:b=su(b0+n*r0[0]+dx);P=b-np.arange(nodi)[:,None]*l*u_(N*.55+[0,0,1.]);G_=(G_[0],G_[1]*0+1.,G_[2])   # a coscia alta la piega dell'anca copre anche la cintura: il pendente resta sotto, schiacciato, e non si vede
+    b_=b-su(b0+n*r0[0]+dx);P=b+(P-P[0]);Wl=np.tile(Tl,(nodi,1))
+    def largo():
+        """il verso della larghezza: piatto sul panno che ha sotto"""
+        d=u_(np.gradient(P,axis=0));sd,nn=fuori(G_,P);v=np.cross(nn,d);v*=np.sign(v@Tl)[:,None];k=np.clip((.014-sd)/.008,0,1)[:,None];v=u_(v)*k+Tl*(1-k);v[0]=Tl
+        for _ in range(6):v[1:-1]=.5*v[1:-1]+.25*(v[2:]+v[:-2])
+        v[-1]=v[-2];return u_(v-d*(v*d).sum(1)[:,None])
+    for g in range(500):   # parte in fuori e ricade
+        Wl=u_(.8*Wl+.2*largo());V_=V_*.94+[0,0,-2.2e-5];Q0=P.copy();P=P+V_
+        for _ in range(10):
+            P[1:-1]+=.10*(.5*(P[2:]+P[:-2])-P[1:-1])   # il cuoio grosso non fa pieghe strette
+            for v in(-lar,0,lar):sd,nn=fuori(G_,P+Wl*v);P[1:]+=(nn*np.clip(.0025-sd,0,.002)[:,None])[1:]
+            for i in range(1,nodi):P[0]=b;P[i]=P[i-1]+u_(P[i]-P[i-1])*l   # lunghezza esatta, dalla staffa in giu'
+        P[1:]-=Tl*((P[1:]-b)@Tl)[:,None]*.25;V_=(P-Q0).clip(-.002,.002)
+    d=u_(np.gradient(P,axis=0));W=u_(Wl-d*(Wl*d).sum(1)[:,None]);F_=np.cross(W,d);F_*=np.sign((F_[0]@N) or 1);I=lambda q_:np.stack([np.interp(lu,a,q_[:,i]) for i in range(3)],1)
+    y=I(P)+I(W)*(r@t)[:,None]+I(F_)*(r@n-np.interp(lu,a,r0))[:,None];sd=fuori(G_,y)[0];print('pendente',s0,forma,*(['coperto dalla coscia'] if G_[1].min()==1 else ['entra mm',round(float(max(0,-sd.min())*1e3),1),'punti dentro oltre 2 mm %',round(float((sd<-.002).mean()*100),1),'| staffa fuori mm',round(float(fuori(G_,b[None])[0][0]*1e3),1)]));R_=np.linalg.inv(M[:3,:3]);return (y-M[:3,3])@R_.T-x,R_@b_
 def forme_cintura(c,ci,fa,o,ss,d,i,WA):
-    """la cintura segue le forme correttive del farsetto; borsa e pendenti si aprono sul loro cardine quando la coscia spinge la falda"""
+    """la cintura segue le forme correttive del farsetto; la borsa si apre sul suo cardine, i pendenti ricadono quando la coscia spinge la falda"""
     w=np.exp(-(d/.02)**2);w/=w.sum(1)[:,None];DA={};_,ic=cKDTree(ci.GM).query(c.X[:,:2]);sc=ci.SS[ic];qz=lambda s:(s+ci.LC/2)%ci.LC-ci.LC/2
     for f,D in c.D.items():
         for l,k in(('L',c.lato),('R',1-c.lato)):
@@ -92,17 +136,16 @@ def forme_cintura(c,ci,fa,o,ss,d,i,WA):
                     k=np.array([q.startswith(nomi) for q in no])
                     if k.any():D[k]+=borsa_mossa(ci,x[k],v[0],v[1],{'attacco0':-.031,'attacco1':.031}.get(nomi[0],0.))-x[k]
             m['forme'][f]=D
-        # i pendenti sono cuoio morbido: stanno appoggiati al panno che hanno dietro e lo seguono punto per punto
-        k=np.array([q.startswith(('linguetta','campanella','staffa')) for q in no]);y=x[k].copy();nk=no[k]
-        if not k.any():continue
-        for q in np.unique(nk):
-            if q.startswith('campanella'):y[nk==q]=y[nk==q].mean(0)
-        dd,ii=cKDTree(c.X).query(y,k=48);ww=np.exp(-((dd-dd[:,:1])/.010)**2);ww/=ww.sum(1)[:,None];b_=ls((ci.Z0-y[:,2]-ci.HB-.002)/.020)[:,None];m['w'][k]=quattro_w(m['w'][k]*(1-b_)+np.einsum('ij,ijk->ik',ww,c.W[ii])*b_)
-        for f in c.D:
-            for l,kl in(('L',c.lato),('R',1-c.lato)):
-                v=np.einsum('ij,ijk->ik',ww,(c.D[f]*kl[:,None])[ii]);g_=m['forme'].get(f'{f}_{l}')
-                if g_ is None:continue
-                g_[k]=g_[k]*(1-b_)+v*b_
+    nomi={n:np.array([q.nome for q in fa.p])[o[n]['pez']] for n in('cintura','fibbie')}
+    gri={};dx0={}
+    for g_ in(0,1):   # i pendenti, per ogni forma dell'anca sinistra: linguetta di cuoio e campanella di ferro si muovono insieme
+        k={n:np.isin(a,(f'campanella{g_}',f'linguetta{g_}')) for n,a in nomi.items()};x=np.concatenate([o[n]['x'][k[n]] for n in k]);m=o['cintura'];h=np.where(k['cintura'])[0][0]
+        for f in DA:
+            if not(f.startswith('anca') and f[-1]=='L'):continue
+            
+            if f not in gri:dx0[f]=o['cintura']['forme'][f][h].copy();p=pose.di_forma(f[:-2]);M=np.einsum('b,bij->ij',m['w'][h],ossa(p,{}));gri[f]=solido(c,cz,p,M[:3,:3]@(ci.q(.142,-.045,0.)+m['forme'][f][h])+M[:3,3])
+            D,ds=pendente(c,cz,ci,(.1235,.1600)[g_],x,m['w'][h],dx0[f],f[:-2],gri[f]);z_=0;st=nomi['cintura']==f'staffa{g_}';m['forme'][f][st]+=ls((ci.Z0-ci.HB+.004-m['x'][st][:,2])/.011)[:,None]*ds
+            for n in k:o[n]['forme'][f][k[n]]=D[z_:z_+k[n].sum()];z_+=k[n].sum()
     _a=ci.q(ss,0*ss,0*ss);return dict(WA=WA,DA=DA,GM=ci.GM,SS=ci.SS,LC=ci.LC,Z0=ci.Z0,HB=ci.HB,GA=ci.GA,GB=ci.GB)
 def stretto(e,A,idx,nb):
     """sotto la cintura il farsetto e' stretto dal cuoio: si muove con lei e non la attraversa"""

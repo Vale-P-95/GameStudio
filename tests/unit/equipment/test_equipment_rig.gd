@@ -104,7 +104,9 @@ func test_the_sling_in_the_hand_uses_its_own_model_and_loses_the_stone() -> void
 	scene.pack(root)
 	root.free()
 	var sling: Weapon = (load(SLING) as Weapon).duplicate()
-	sling.hand_scene = scene
+	var path := create_temp_dir("sling").path_join("hand.tscn")
+	ResourceSaver.save(scene, path)
+	sling.hand_scene_path = path
 	_rig.show_sling_in_hand(sling)
 	var held := _hand.find_child(EquipmentRig.SLING_STONE, true, false) as Node3D
 	assert_object(held).is_not_null()
