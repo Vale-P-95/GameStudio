@@ -10,6 +10,8 @@ uniform vec3 secca : source_color = vec3(0.55, 0.36, 0.12);
 uniform float oscilla = 0.09;
 uniform float lucida = 0.28;
 uniform float ruvida = 0.42;
+// Con FSR 2 il motore legge gia' da solo le immagini piu' fini: li' vale 0, altrimenti 1 (ShorePlants).
+global uniform float leaf_sharpness;
 #ifdef DUE_FACCE
 uniform vec3 rame : source_color = vec3(0.68, 0.36, 0.20);
 // di quanto il rame copre l'argento con la brezza ferma: poco, quel tanto che lo fa indovinare
@@ -17,35 +19,34 @@ uniform float rame_minimo = 0.05;
 varying float forza;
 #endif
 
+// Chi include questo file chiede world_vertex_coords: i vertici arrivano gia' nel mondo, come la spinta del vento.
 void vertex() {
 #ifndef LONTANO
-	vec3 mondo = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	vec3 spinta = wind_offset(NODE_POSITION_WORLD, mondo, COLOR.g * COLOR.g, oscilla, TIME);
-	VERTEX += (inverse(MODEL_MATRIX) * vec4(spinta, 0.0)).xyz;
+	VERTEX += wind_offset(NODE_POSITION_WORLD, VERTEX, COLOR.g * COLOR.g, oscilla, TIME);
 #endif
 #ifdef DUE_FACCE
 	// L'onda della raffica corre sulla chioma nel verso del vento: dove passa, le foglie si girano. Il conto e' lo stesso a
 	// ogni distanza, cosi' il cambio di livello non cambia colore.
-	vec3 posto = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	float corsa = dot(posto.xz, wind_field.xy);
-	float onda = sin(corsa * 0.85 - TIME * 2.1 + posto.y * 0.35) * 0.6 + sin(corsa * 2.1 - TIME * 3.7) * 0.25;
+	float corsa = dot(VERTEX.xz, wind_field.xy);
+	float onda = sin(corsa * 0.85 - TIME * 2.1 + VERTEX.y * 0.35) * 0.6 + sin(corsa * 2.1 - TIME * 3.7) * 0.25;
 	float vento = clamp((wind_field.z - 0.75) * 0.62, rame_minimo, 0.85);
 	forza = vento + onda * (0.10 + 0.22 * wind_field.w) * min(wind_field.z, 1.5);
 #endif
 }
 
 void fragment() {
-	vec4 c = texture(colore, UV, -0.6);
+	float nitida = -0.6 * leaf_sharpness;
+	vec4 c = texture(colore, UV, nitida);
 	// da lontano il disegno si assottiglia: il taglio si allarga con il livello di mipmap, e la chioma resta piena
 	vec2 px = UV * vec2(textureSize(colore, 0));
-	float liv = max(-0.6 + 0.5 * log2(max(dot(dFdx(px), dFdx(px)), dot(dFdy(px), dFdy(px)))), 0.0);
+	float liv = max(nitida + 0.5 * log2(max(dot(dFdx(px), dFdx(px)), dot(dFdy(px), dFdy(px)))), 0.0);
 	ALPHA = c.a * (1.0 + liv * 0.14);
 	ALPHA_SCISSOR_THRESHOLD = 0.5;
 #ifdef LONTANO
 	float passa = 0.5;
 	NORMAL = FRONT_FACING ? NORMAL : -NORMAL;
 #else
-	vec4 t = texture(normali, UV, -0.6);
+	vec4 t = texture(normali, UV, nitida);
 	vec2 n = t.xy * 2.0 - 1.0;
 	// la normale e' quella della chioma, uguale sulle due facce: una fronda vista da dietro non diventa scura
 	vec3 chioma = FRONT_FACING ? NORMAL : -NORMAL;
