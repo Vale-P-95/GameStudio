@@ -323,7 +323,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Occlusione letta dalla profondità
 - **Che cosa fa:** Tiene il buio sotto gronde, ai piedi dei muri e fra le piante, senza far disegnare due volte i materiali.
-- **Stato:** nel porto di prova. Approvata da Valerio il 2/1/2027 (D-133).
+- **Stato:** nel porto di prova. Approvata da Valerio il 2/1/2027 (D-134).
 - **Dove sta:** `src/rendering/near_shade.gd` e `.glsl`; banco `tools/godot/harbour_shade.tscn`, elenco `tools/misure/misure_occlusione.json`.
 - **Costo:** PC, QHD, FSR 2 al 67%, c10c59c44 (con la PR 1069): da 4,9 a 8,1 fps medi in più dell'occlusione del motore; costa da 0,8 a 1,5 fps rispetto a non averne nessuna. Senza la PR 1069 (480ea75bc) il guadagno era da 4,1 a 5,6 fps, a memoria invariata.
 - **Fonte:** adattata.
