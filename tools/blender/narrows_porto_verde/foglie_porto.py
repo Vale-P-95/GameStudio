@@ -21,6 +21,12 @@ PEZZI = {  # x0, y0, x1, y1
     "fiore_ginestrone": (256, 1664, 640, 2048), "erica_a": (1024, 1024, 1280, 1792), "erica_b": (1280, 1024, 1536, 1792),
     "petalo": (1024, 1792, 1216, 2048),
     "aghi_a": (1536, 1024, 2048, 1536), "aghi_b": (1536, 1536, 2048, 2048),
+    # fiori del 2/1/2027, nei due spazi rimasti liberi
+    "silene_petalo": (1862, 4, 1950, 196), "silene_calice": (1956, 4, 2044, 196), "silene_foglia": (1862, 202, 1950, 458), "vulneraria_foglia": (1956, 202, 2044, 458),
+    "vulneraria_fiore": (1862, 464, 1950, 656), "raggio": (1956, 464, 2044, 656), "jasione_fili": (1862, 662, 1950, 854), "ombelico_campana": (1956, 662, 2044, 854),
+    "disco": (1862, 860, 1950, 1020), "camomilla_foglia": (1956, 860, 2044, 1020),
+    "ombelico_foglia": (1220, 1798, 1320, 1918), "testa_silene": (1326, 1798, 1426, 1918), "testa_camomilla": (1432, 1798, 1532, 1918),
+    "testa_vulneraria": (1220, 1924, 1320, 2044), "testa_jasione": (1326, 1924, 1426, 2044), "ombelico_spiga": (1432, 1924, 1532, 2044),
     "aghi_lontani": (664, 1672, 984, 2040),  # staccato dai vicini: nelle copie ridotte il petalo rosa ci finiva dentro
 }
 
@@ -291,6 +297,135 @@ def spiga(F, box):
         spina(F, box, q, q + np.array([np.sin(a) * 0.4, 1]) * min(r.uniform(24, 40), H - 6 - q[1]), 5.0, 1.4, c * 0.8, c * 1.15, 3)
 
 
+def pieno(F, box, colore, h, passa):
+    """Pezzo senza ritaglio: la pelle di calici, campanelle e bottoni, che hanno gia' la loro forma."""
+    F.metti(box, np.full(h.shape, -9, np.float32), colore, h, passa)
+
+
+def fiori_2027(F):
+    """Silene marina, vulneraria, camomilla di mare, jasione, ombelico di Venere: da vicino a petali, da lontano a teste intere."""
+    def uv(nome):
+        b = PEZZI[nome]
+        x, y = griglia(b)
+        return b, x, y, x / (b[2] - b[0]) * 2 - 1, y / (b[3] - b[1]), F.medio[b[1]:b[3], b[0]:b[2]], F.fine[b[1]:b[3], b[0]:b[2]]
+
+    bianco = np.array([0.76, 0.77, 0.74])
+    b, x, y, u, t, m, f = uv("silene_petalo")  # diviso in due lobi fino a un terzo
+    w = PchipInterpolator([0, 0.10, 0.35, 0.70, 0.90, 1], [0.12, 0.22, 0.60, 0.94, 0.80, 0.30])(t)
+    tacca = 0.085 * sfuma(t, 0.58, 1.0)
+    fuori = np.maximum(np.maximum(np.abs(u) - w, np.where(t > 0.58, tacca - np.abs(u), -9)) * 44, y - 187 + 20 * (np.abs(u) - 0.45) ** 2)
+    vene = np.exp(-((((u / np.maximum(w, 0.05)) * 3.5) % 1 - 0.5) / 0.12) ** 2) * sfuma(t, 0.1, 0.4)
+    c = bianco * (1 - 0.10 * vene + 0.10 * (m - 0.5))[..., None]
+    c = c + (np.array([0.42, 0.50, 0.22]) - c) * (1 - sfuma(t, 0.04, 0.26))[..., None]
+    F.metti(b, fuori, c, 8 * (1 - np.abs(u)) - 2 * vene, 0.85)
+
+    b, x, y, u, t, m, f = uv("silene_calice")  # gonfio, rosa polvere, con una rete di vene scure
+    rete = np.exp(-(((u * 2.5 + 0.22 * np.sin(t * 19)) % 1 - 0.5) / 0.085) ** 2) + 0.55 * np.exp(-(((t * 6 + 0.25 * np.sin(u * 15.7)) % 1 - 0.5) / 0.07) ** 2) * sfuma(t, 0.2, 0.5)
+    c = np.array([0.33, 0.36, 0.20]) * (1 - t[..., None]) + np.array([0.50, 0.30, 0.29]) * t[..., None]
+    c = (c + (np.array([0.24, 0.075, 0.095]) - c) * np.clip(rete, 0, 1)[..., None] * 0.62) * (0.9 + 0.2 * m)[..., None]
+    pieno(F, b, c, 4 * np.clip(rete, 0, 1), 0.55)
+
+    grigia = ([0.085, 0.125, 0.070], [0.098, 0.140, 0.080], [0.13, 0.10, 0.075])
+    lama(F, PEZZI["silene_foglia"], ([0, 0.12, 0.45, 0.72, 0.93, 1], [0.24, 0.46, 0.88, 0.80, 0.28, 0.04]), grigia, 4, 0.35, 0.06)
+    lama(F, PEZZI["vulneraria_foglia"], ([0, 0.10, 0.45, 0.80, 0.95, 1], [0.16, 0.40, 0.80, 0.74, 0.34, 0.05]), ([0.070, 0.112, 0.040], [0.080, 0.130, 0.045], [0.13, 0.13, 0.05]), 4, 0.40, 0.12)
+
+    b, x, y, u, t, m, f = uv("vulneraria_fiore")  # calice lanoso, poi il fiore giallo con la punta arrossata
+    w = PchipInterpolator([0, 0.08, 0.24, 0.38, 0.48, 0.76, 0.94, 1], [0.20, 0.48, 0.66, 0.54, 0.50, 0.70, 0.42, 0.12])(t)
+    peli = gaussian_filter(np.random.default_rng(81).standard_normal(x.shape).astype(np.float32), (7, 0.7))
+    peli /= peli.std()
+    lana = 1 - sfuma(t + 0.02 * peli, 0.30, 0.42)
+    fuori = np.maximum(np.abs(u) - w - 0.07 * peli * lana, t - 0.985) * 44
+    giallo = np.array([0.76, 0.51, 0.050]) * (1 - 0.30 * np.exp(-(u / 0.10) ** 2))[..., None]
+    giallo = giallo + (np.array([0.50, 0.11, 0.022]) - giallo) * (sfuma(t, 0.70, 0.97) * 0.75)[..., None]
+    c = giallo * (1 - lana[..., None]) + np.array([0.46, 0.42, 0.30]) * (0.86 + 0.16 * peli)[..., None] * lana[..., None]
+    F.metti(b, fuori, c, 9 * np.sqrt(np.clip(1 - (u / np.maximum(w, 0.05)) ** 2, 0, 1)) + peli * lana, 0.55)
+
+    b, x, y, u, t, m, f = uv("raggio")  # linguetta bianca con due solchi e tre dentini
+    w = PchipInterpolator([0, 0.12, 0.5, 0.86, 0.97, 1], [0.34, 0.58, 0.84, 0.78, 0.52, 0.30])(t)
+    solchi = np.exp(-((np.abs(u) - 0.27) / 0.07) ** 2)
+    fuori = np.maximum((np.abs(u) - w) * 44, y - 186 + 5 * solchi)
+    c = bianco * (1.02 - 0.15 * solchi + 0.08 * (m - 0.5))[..., None]
+    c = c + (np.array([0.58, 0.58, 0.30]) - c) * (1 - sfuma(t, 0.0, 0.16))[..., None]
+    F.metti(b, fuori, c, 6 * (1 - u * u) - 4 * solchi, 0.85)
+
+    b = PEZZI["jasione_fili"]  # fiorellini azzurri tagliati in nastri, con lo stilo piu' chiaro che sporge
+    r = np.random.default_rng(83)
+    for i in range(9):
+        p = np.array([44 + r.normal(0, 4), 3 + 60 * (i / 9)])
+        q = np.array([44 + (i * 4 % 9 - 4) * 8.5 + r.normal(0, 2), r.uniform(128, 184)])
+        k = r.uniform(0.75, 1.25)
+        spina(F, b, p, q, 3.6, 5.2 if i % 3 else 2.6, np.array([0.17, 0.18, 0.46]) * k, np.array([0.31, 0.34, 0.72]) * k, 2 + i, 0.8)
+        if i % 3 == 0:
+            spina(F, b, q, q + (q - p) / np.hypot(*(q - p)) * 4, 4.4, 3.5, (0.40, 0.28, 0.55), (0.42, 0.30, 0.58), 12, 0.6)
+
+    b, x, y, u, t, m, f = uv("ombelico_campana")  # cinque coste, verde paglia, orlo piu' chiaro
+    coste = np.abs(((u * 2.5) % 1) - 0.5) * 2
+    c = np.array([0.33, 0.36, 0.12]) * (1 - t[..., None]) + np.array([0.56, 0.54, 0.29]) * t[..., None]
+    c = (c + np.array([0.07, -0.02, -0.02]) * sfuma(t, 0.75, 1)[..., None]) * (0.74 + 0.30 * coste + 0.12 * (m - 0.5))[..., None]
+    pieno(F, b, c, 5 * coste, 0.6)
+
+    b, x, y, u, t, m, f = uv("disco")  # bottone a spirale di fiorellini gialli
+    bolle = np.maximum(np.sin(u * 22 + t * 30), 0) * np.maximum(np.sin(u * 22 - t * 38), 0)
+    c = (np.array([0.50, 0.26, 0.010]) + np.array([0.30, 0.22, 0.012]) * bolle[..., None]) * (0.8 + 0.3 * m + 0.15 * t)[..., None]
+    pieno(F, b, c, 7 * bolle, 0.3)
+
+    b = PEZZI["camomilla_foglia"]  # fili a coppie, ognuno a sua volta diviso
+    verde = lambda k: (np.array([0.050, 0.098, 0.020]) * k, np.array([0.082, 0.145, 0.032]) * k)
+    spina(F, b, (44, 1), (44, 150), 3.0, 2.0, *verde(0.9), 2)
+    for i in range(9):
+        y0, s = 22 + i * 14, (-1, 1)[i % 2]
+        L = 46 * np.sin(np.clip((i + 2) / 10.5, 0, 1) * np.pi) ** 0.6
+        q = np.array([44 + s * L * 0.84, min(y0 + L * 0.62, 156)])
+        spina(F, b, (44, y0), q, 2.5, 1.6, *verde(r.uniform(0.8, 1.2)), 3)
+        for g in (0.45, 0.72):
+            p = np.array([44, y0]) + (q - np.array([44, y0])) * g
+            for v in (-0.5, 0.75):
+                spina(F, b, p, np.clip(p + np.array([s * np.cos(0.64 + v), np.sin(0.64 + v)]) * L * 0.36, 3, (85, 157)), 2.1, 1.4, *verde(r.uniform(0.85, 1.25)), 3)
+
+    b, x, y, u, t, m, f = uv("ombelico_foglia")  # scudo tondo: conca al centro, nervature a raggi, orlo a onde
+    v = t * 2 - 1
+    d, a = np.hypot(u, v), np.arctan2(v, u)
+    raggi = np.exp(-((((a / 6.2832 * 11) % 1) - 0.5) / 0.07) ** 2) * sfuma(d, 0.10, 0.3) * (1 - sfuma(d, 0.6, 0.9))
+    fuori = (d - 0.93 + 0.035 * np.cos(a * 11)) * 50
+    c = np.array([0.090, 0.175, 0.040]) * (0.86 + 0.30 * m + 0.30 * raggi + 0.10 * sfuma(d, 0.6, 0.95))[..., None]
+    c = c + (np.array([0.30, 0.34, 0.14]) - c) * (1 - sfuma(d, 0.04, 0.17))[..., None]
+    F.metti(b, fuori, c, 12 * sfuma(d, 0.0, 0.7) + 2 * raggi, 0.45)
+
+    # teste intere per la media e la lunga distanza: stessi colori dei petali
+    def petali(nome, quanti, larghi, dentro, tinta, tacca=0.0, lungo=0.93):
+        b, x, y, u, t, m, f = uv(nome)
+        v = t * 2 - 1
+        for i in range(quanti):
+            a = i * 6.2832 / quanti + r.normal(0, 0.05)
+            p, q = u * np.cos(a) + v * np.sin(a), -u * np.sin(a) + v * np.cos(a)
+            w = larghi * np.sin(np.clip(p / lungo, 0, 1) ** 0.8 * 2.5) ** 0.7
+            fuori = np.maximum(np.maximum(np.abs(q) - w, np.maximum(p - lungo, dentro - p)), np.where((p > 0.5) & (tacca > 0), tacca * np.clip((p - 0.5) * 2, 0, 1) - np.abs(q), -9)) * 50
+            F.metti(b, fuori, tinta * r.uniform(0.88, 1.03) * (0.90 + 0.12 * p)[..., None], 6 * (1 - np.abs(q)), 0.85)
+        return b, np.hypot(u, v), m
+
+    b, d, m = petali("testa_silene", 5, 0.47, 0.02, bianco, 0.07)
+    F.metti(b, (d - 0.15) * 50, np.broadcast_to(np.array([0.36, 0.40, 0.16]), d.shape + (3,)), 2 + 0 * d, 0.5)
+    b, d, m = petali("testa_camomilla", 14, 0.16, 0.05, bianco)
+    F.metti(b, (d - 0.33) * 50, np.array([0.66, 0.37, 0.014]) * (0.75 + 0.5 * m)[..., None], 14 * (1 - d), 0.3)
+    for nome, tinte, quanti in (("testa_vulneraria", (([0.47, 0.42, 0.28], [0.70, 0.43, 0.040]), ([0.45, 0.38, 0.22], [0.54, 0.19, 0.030])), 46),
+                                ("testa_jasione", (([0.17, 0.18, 0.46], [0.31, 0.34, 0.72]), ([0.20, 0.17, 0.47], [0.40, 0.33, 0.66])), 70)):
+        b = PEZZI[nome]
+        for i in range(quanti):
+            a, k = i * 2.39996, r.uniform(0.8, 1.2)
+            e = np.array([np.cos(a), np.sin(a) * 1.18])
+            fine = 47 * (1 - 0.72 * i / quanti) * r.uniform(0.88, 1.0)
+            c0, c1 = tinte[int(r.random() < 0.25)]
+            spina(F, b, np.array([50, 60]) + e * fine * 0.25, np.array([50, 60]) + e * fine, 4.0, 5.5 if nome[6] == "v" else 2.7, np.array(c0) * k, np.array(c1) * k, 2 + i * 0.1, 0.7)
+    b = PEZZI["ombelico_spiga"]
+    spina(F, b, (50, 0), (50, 116), 5, 3, (0.16, 0.16, 0.06), (0.24, 0.24, 0.09), 1)
+    for i in range(54):  # fiori pendenti: dal gambo in fuori e in giu' (la radice sta in alto nel foglio)
+        y0, s, L = 26 + i * 1.66, r.uniform(-1, 1), 27 * (1.05 - 0.55 * i / 54)
+        k = r.uniform(0.75, 1.15)
+        p = np.array([50 + s * L * 0.75, y0])
+        q = p + np.array([s * L * 0.55, -L * 0.52])
+        spina(F, b, p, (np.clip(q[0], 6, 94), max(q[1], 6)), 4.2, 5.4, np.array([0.33, 0.36, 0.12]) * k, np.array([0.56, 0.54, 0.29]) * k, 3 + i * 0.05, 0.6)
+
+
 if __name__ == "__main__":
     F = Foglio()
     fiore(F, PEZZI["fiore_a"], 1, False)
@@ -315,4 +450,5 @@ if __name__ == "__main__":
     aghi(F, PEZZI["aghi_b"], 71)
     aghi_lontani(F, PEZZI["aghi_lontani"])
     lama(F, PEZZI["petalo"], ([0, 0.12, 0.45, 0.78, 0.94, 1], [0.16, 0.34, 0.80, 0.98, 0.72, 0.40]), ([0.72, 0.42, 0.48], [0.66, 0.13, 0.31], [0.74, 0.24, 0.40]), 3, 0.05, 0.9)
+    fiori_2027(F)
     F.salva(sys.argv[1])
