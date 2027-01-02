@@ -538,7 +538,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Esito in breve:** 73 MB in meno, uguale a occhio a mezzo metro
 - **Problema:** le `_orm` erano in BC7, 16 byte ogni 4 × 4 punti, come i colori.
 - **Come funziona:** BC1 ne usa 8. La ruvidità sta nel verde, il canale che BC1 conserva meglio.
-- **Come si usa:** un'immagine alla volta, solo dopo il confronto. Passa se a 0,5 m, controluce, meno dell'1% dei pixel cambia di oltre 8 su 255, asciutta e bagnata, a mezzogiorno e al tramonto.
+- **Come si usa:** un'immagine alla volta, solo dopo il confronto. Passa se a 0,5 m, controluce, meno dell'1% dei pixel cambia di oltre 8 su 255, asciutta e bagnata, a mezzogiorno e al tramonto, e se nel gioco i riflessi restano uguali a occhio.
 - **Misurato:** cloud, compressore di Godot 4.7.2, 27 immagini in una scena di prova piana, ritaglio al 100% di 2560 × 1440. Nelle sedici scelte la ruvidità si sposta in media di 1,5-3,4 su 255 (BC7 0,0-0,5) e i pixel oltre 8 sono al massimo lo 0,71%. Anche la pietra della banchina bagnata dalla marea, con il suo shader: 0%.
 - **Provato e scartato:** sale grosso (12% dei pixel, chiazze visibili), tessuto grezzo, legno di barca, intonaco, terra dell'orto, ardesia lontana, legno, corteccia, ardesia, corno: fra 1 e 5%, per 12 MB in tutto. Ferro, ferro battuto e vernice: sbaglia il metallo.
 - **Limiti:** luci e cielo di prova, non quelli del porto; materiali senza il loro colore (corda, terracotta, testa di ceppo, stoccafisso, tela) provati su un grigio. Un'immagine con il canale del metallo tutto a zero finirebbe in un altro formato, pesante come BC7.
