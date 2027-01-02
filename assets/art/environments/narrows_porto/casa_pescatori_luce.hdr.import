@@ -2,16 +2,16 @@
 
 importer="2d_array_texture"
 type="CompressedTexture2DArray"
-uid="uid://bftb2fm08ut4s"
-path="res://.godot/imported/casa_pescatori_luce.exr-10eef53921aa27a088ab74b402b609ee.ctexarray"
+uid="uid://dk8uiargjmtp6"
+path="res://.godot/imported/casa_pescatori_luce.hdr-cc6ba6ca71698903befd0aaa5d9f4670.ctexarray"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/environments/narrows_porto/casa_pescatori_luce.exr"
-dest_files=["res://.godot/imported/casa_pescatori_luce.exr-10eef53921aa27a088ab74b402b609ee.ctexarray"]
+source_file="res://assets/art/environments/narrows_porto/casa_pescatori_luce.hdr"
+dest_files=["res://.godot/imported/casa_pescatori_luce.hdr-cc6ba6ca71698903befd0aaa5d9f4670.ctexarray"]
 
 [params]
 
