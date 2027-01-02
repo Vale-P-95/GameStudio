@@ -126,6 +126,18 @@ func test_through_a_row_of_posts() -> void:
 		assert_int(seen["pops"][0]).is_less_equal(2)
 
 
+func test_along_the_racks_of_the_fish() -> void:
+	for x: float in [-5.2, 0.0, 5.2]:
+		for side: float in [-1.8, 1.8]:
+			_box(Vector3(x + side, 0.95, 0.5), Vector3(0.12, 1.9, 0.12))
+		for height: float in [0.94, 1.78]:
+			_box(Vector3(x, height, 0.5), Vector3(3.72, 0.07, 0.08))
+	var seen := await _run(
+		[Vector3(-12.0, 0.0, 0.0), Vector3(12.0, 0.0, 0.0), Vector3(-12.0, 0.0, 0.0)], "racks"
+	)
+	_assert_calm(seen)
+
+
 func test_along_a_narrow_lane_and_around_its_bend() -> void:
 	_box(Vector3(0.0, 2.0, -1.4), Vector3(16.0, 4.0, 1.0))
 	_box(Vector3(-1.4, 2.0, 1.4), Vector3(13.2, 4.0, 1.0))
