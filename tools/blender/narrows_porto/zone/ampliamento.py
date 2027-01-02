@@ -204,6 +204,9 @@ def saline():
         scatola("fascine di ginestrone", "legno", 83.2 + 2.1 * i, SALE, -11.2, 85.0 + 2.1 * i, SALE + 1.25, -9.9, z)
     # sentiero a mare verso la spiaggia
     prisma("sentiero a mare", "roccia", fascia([(77, 2), (66, 4.5), (56, 7.5), (48.3, 9)], -1.7, 1.7), FONDO, lambda x, _z: 0.1 + 1.1 * max(0, min(1, (x - 48) / 28)), z)
+    # la rupe finita e' un guscio: di qua, dove non si arrivava, dietro non c'era niente
+    prisma("rupe di levante", "roccia", [(84.2, -52.5), (94, -52.5), (94, -24), (84.2, -14.5)], -1.5, 27.9, z)
+    prisma("rupe di levante", "roccia", [(84, -68), (94, -68), (94, -52.5), (84, -52.5)], -1.5, 23.8, z)
     # dal portone della pineta: tre rampe con due ripiani, chiuse da muretti su ogni vuoto
     for s in ((90, -58.4, 90.8, -57.6), (90, -62.4, 90.8, -61.6)):
         scatola("portone delle saline", "muro", s[0], 24, s[1], s[2], 28.6, s[3], z)
@@ -242,6 +245,8 @@ SOSTA = 28.5
 
 def ciglio():
     z = "ciglio"
+    # il terreno della brughiera: la rupe finita ha solo l'orlo verso il porto
+    prisma("prato della brughiera", "aiuola", [(31, -90), (97.5, -90), (97.5, -68.3), (59.7, -68.3), (59.7, -56.8), (31, -56.8)], -1.5, ALTO - 0.03, z)
     # rampa tagliata nel fianco, aperta verso la pineta
     prisma("sentiero del ciglio", "roccia", [(66, -68.2), (92, -68.2), (92, -65.6), (66, -65.6)], 20, lambda x, _z: 23 + 11 * (x - 66) / 26, z)
     prisma("arrivo del sentiero", "roccia", [(92, -70), (95.5, -70), (95.5, -65.6), (92, -65.6)], 20, ALTO, z)
@@ -296,6 +301,7 @@ def ciglio():
         scatola("sacchi di grano", "vela", 36.2 + .9 * i, ALTO, -59.6, 36.95 + .9 * i, ALTO + .5, -58.5, z)
     # muro delle api: nicchie a sud, al riparo dal vento
     scatola("muro delle api", "muro", 66, ALTO, -81.4, 78, ALTO + 2.0, -80.5, z)
+    scatola("mensola delle arnie", "muro", 66.5, ALTO, -80.5, 77.5, ALTO + .6, -80.05, z)
     for i in range(6):
         x = 67.3 + 1.9 * i
         scatola("nicchia", "buio", x - .4, ALTO + .6, -80.55, x + .4, ALTO + 1.45, -80.45, z)

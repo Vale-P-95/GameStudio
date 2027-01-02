@@ -66,8 +66,11 @@ func _walk_all(back: bool) -> PackedStringArray:
 			if walk.is_over():
 				continue
 			walk.step()
-			if ticks % 6 == 0 and _is_new(walk.wren.global_position) and not _seen_well(walk.wren):
-				faults["%s: telecamera in %s" % [walk.title, walk.wren.global_position.round()]] = true
+			if ticks % 6 == 0 and _is_new(walk.wren.global_position):
+				var seen := _camera_fault(walk.wren)
+				if seen != "":
+					var where := walk.wren.global_position.round()
+					faults["%s: telecamera in %s, %s" % [walk.title, where, seen]] = true
 		ticks += 1
 		await get_tree().physics_frame
 	for walk: Walks.Walk in walks:
@@ -89,19 +92,23 @@ func _let_through(wren: Player, others: Array) -> void:
 		other.wren.add_collision_exception_with(wren)
 
 
-## The camera is not in a wall, nor on top of her.
-func _seen_well(wren: Player) -> bool:
+## What is wrong with the camera: in a wall, or on top of her. Empty when she is seen well.
+func _camera_fault(wren: Player) -> String:
 	var rig := wren.camera_rig
-	var eye := rig.pcam.global_position
 	var ball := SphereShape3D.new()
 	ball.radius = EYE
 	var query := PhysicsShapeQueryParameters3D.new()
 	query.shape = ball
-	query.transform.origin = eye
+	query.transform.origin = rig.pcam.global_position
 	query.collision_mask = rig.wall_mask
-	if not wren.get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty():
-		return false
-	return _room_behind(wren) > CAMERA_NEAR
+	var hits := wren.get_world_3d().direct_space_state.intersect_shape(query, 1)
+	if not hits.is_empty():
+		var body: CollisionObject3D = hits[0]["collider"]
+		return (
+			"dentro %s" % body.shape_owner_get_owner(body.shape_find_owner(hits[0]["shape"])).name
+		)
+	var room := _room_behind(wren)
+	return "" if room > CAMERA_NEAR else "a %.2f m da lei" % room
 
 
 func _room_behind(wren: Player) -> float:
