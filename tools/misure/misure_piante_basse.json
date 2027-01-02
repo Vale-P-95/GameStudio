@@ -1,0 +1,27 @@
+[
+ {
+  "nome": "piante-basse-qhd",
+  "titolo": "Piante basse della riva voce per voce con FSR 2, QHD",
+  "ramo": "claude/project-thread-kfzyqb",
+  "commit": "HEAD",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_grass.tscn",
+   "--",
+   "{uscita}",
+   "2560x1440"
+  ],
+  "minuti": 60,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 0.3
+ }
+]

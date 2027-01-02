@@ -149,6 +149,11 @@ func _process(delta: float) -> void:
 		lamp.visible = energy > 0.01
 
 
+## The lamps of its lanterns.
+func lanterns() -> Array[OmniLight3D]:
+	return _flames
+
+
 ## How much the lanterns are lit with the sun at this height (sine of it): nobody lights them by
 ## day, all of them burn before it touches the sea.
 static func dusk(height: float) -> float:

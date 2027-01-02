@@ -52,7 +52,7 @@ func _ready() -> void:
 	get_viewport().mesh_lod_threshold *= float(sides[0]) / PLAYED_WIDTH
 	for view in views:
 		await _go(light, SPOTS[view])
-		await _frames(SETTLED)
+		await _settle_lamps()
 		var alone := ""
 		for arg in args:
 			if arg.begins_with("solo="):
@@ -64,6 +64,16 @@ func _ready() -> void:
 		var file := FileAccess.open(_folder.path_join("censimento.json"), FileAccess.WRITE)
 		file.store_string(JSON.stringify(_told, "\t"))
 	get_tree().quit()
+
+
+## Off and on again, one by one: on entering a place the lanterns contend for the shadow map and go
+## on drawing at every frame, which on the PC lasts half a second and here a whole count.
+func _settle_lamps() -> void:
+	for lamp: OmniLight3D in _level.find_children("*", "OmniLight3D", true, false):
+		if not lamp.is_visible_in_tree() or not lamp.shadow_enabled:
+			continue
+		await _without_one(lamp, &"shadow_enabled", lamp.get_parent())
+		await _frames(SETTLED)
 
 
 func _tell_view(view: String, places: bool) -> void:

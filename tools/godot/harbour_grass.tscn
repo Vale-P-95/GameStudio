@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/godot/harbour_grass.gd" id="1_options"]
+
+[node name="HarbourGrass" type="Node"]
+script = ExtResource("1_options")
