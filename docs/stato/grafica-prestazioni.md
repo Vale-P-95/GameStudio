@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Nove pini da sostituire, prova (2/1/2027, da misurare e da approvare):** via i pini 2, 5, 7, 9, 11, 13, 16, 17 e 18 della pianta, al loro posto cinque corbezzoli, un leccio e un Hawserwood, con chiome staccate di almeno 0,5 m e tronchi ad almeno 3,5 m dal ciglio. **Il gioco non li usa:** posti in `semina_alberi.py prova`, file in `tools/godot/nove_pini/`, viste con `nine_pines_shots.tscn`, misura con `tools/misure/misure_nove_pini.json` (promontorio e pineta, mezzogiorno e tramonto). I triangoli restano quasi uguali (pineta 9,96 milioni oggi, 10,04 con il cambio, ombre comprese): un guadagno può venire solo dagli aghi sovrapposti, e lo dice la misura sul PC. Decide Valerio.
 - **Promontorio e pineta alleggeriti (2/1/2027, PR 1069):** ombre dell'erba con la forma del livello lontano, stanze oltre 25 m fuori dall'ombra del sole, pini a bordo netto con FSR 2, vento spento sul livello più lontano. Misurato sul PC (3728e6d001, QHD, FSR 2 al 67%, mediana di tre giri, fps medi e 1% peggiore):
 
   | Vista | Prima | Dopo |

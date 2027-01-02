@@ -5,8 +5,8 @@
 ##   [narrows_noon] [narrows_dusk]
 extends "res://tools/godot/harbour_lighter.gd"
 
-const SWAP := "nove pini sostituiti"
-const FELL := "nove pini tolti e basta"
+const SWAP := "i nove pini (sette alberi al loro posto)"
+const FELL := "i nove pini (niente al loro posto)"
 
 var _nine: NinePines
 
