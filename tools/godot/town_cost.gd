@@ -30,6 +30,11 @@ const TOWN_PLACES: Array[String] = [
 	"Bottai",
 	"Erborista",
 	"Lavatoio",
+	"Dogana",
+	"Cortile della dogana",
+	"Bocca della fogna",
+	"Grotta",
+	"Scala dei giganti",
 ]
 
 

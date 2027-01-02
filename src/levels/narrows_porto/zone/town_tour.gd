@@ -7,7 +7,9 @@
 ## the ribs), ford, ford_low and ford_high (the same with the low and the high water), climb (market
 ## to the high gate), ridge (high gate to the mill), cart (the way of a cart into the square),
 ## crafts (forge, smokehouse, coopers), smoke (the alley behind the smokehouse), herbs (from the
-## ribs up to the herbalist and the wash house).
+## ribs up to the herbalist and the wash house), customs (customs house and its yard), sewer (along
+## the foot of the quay, in from the sea and up into the yard), cave (from the yard down and round),
+## tide (the cave from a still camera, while the sea rises from the low water to the high).
 ## tide: one of HarbourTide.levels. folk: grey figures and a cart, to see the size of things, or a
 ## file of them.
 extends "res://src/levels/narrows_porto/zone/zone_tour.gd"
@@ -27,9 +29,22 @@ const TOWN_PARTS: Dictionary[String, String] = {
 	"smoke": "Vicolo del fumo",
 	"herbs": "Erborista e lavatoio",
 	"cart": "Giro del carretto",
+	"customs": "Dogana: casa, cortile, cancello",
+	"sewer": "Fogna dei contrabbandieri",
+	"cave": "Grotta sotto il mercato",
 }
+const TIDE := "tide"
+## Where the still camera stands in the cave, what it looks at, and for how long the sea rises (s).
+const TIDE_EYE := Vector3(196.9, 3.0, -8.4)
+const TIDE_AT := Vector3(188.5, 0.4, -16.0)
+const TIDE_TIME := 9.0
 
-const TIDES: Dictionary[String, String] = {"ford_low": "bassa media", "ford_high": "alta media"}
+const TIDES: Dictionary[String, String] = {
+	"ford_low": "bassa media",
+	"ford_high": "alta media",
+	"sewer": "bassa media",
+	"cave": "bassa media"
+}
 
 
 func _make_level() -> NarrowsZone:
@@ -44,6 +59,9 @@ func _make_level() -> NarrowsZone:
 
 ## The ground is under her before she is put down.
 func _go_round(title: String) -> bool:
+	if title == TIDE:
+		await _watch_the_tide()
+		return true
 	var first: Array = _level.data["percorsi"][TOWN_PARTS[title]]["punti"][0]
 	var level: NarrowsTown = _level
 	level.set_tide(TIDES.get(title, level.water))
@@ -51,6 +69,31 @@ func _go_round(title: String) -> bool:
 	for i in 2:
 		await get_tree().physics_frame
 	return await super(title)
+
+
+func _watch_the_tide() -> void:
+	var level: NarrowsTown = _level
+	level.town.bring(LevanteTown.State.WHOLE)
+	_wren.global_position = NarrowsPorto.point_of(_level.data["luoghi"]["Grotta"]["punto"])
+	_wren.visible = false
+	var eye := Camera3D.new()
+	eye.fov = 68.0
+	add_child(eye)
+	eye.look_at_from_position(TIDE_EYE, TIDE_AT)
+	eye.make_current()
+	var low := HarbourTide.levels["bassa media"]
+	var high := HarbourTide.levels["alta viva"]
+	level.set_tide("bassa media")
+	await _wait(SETTLE, false)
+	var from := _clock
+	while _clock - from < TIDE_TIME:
+		var gone := clampf((_clock - from) / (TIDE_TIME - 2.0), 0.0, 1.0)
+		level._sea.level = lerpf(low, high, smoothstep(0.0, 1.0, gone))
+		await get_tree().process_frame
+		_clock += get_process_delta_time()
+		_keep_frame()
+	eye.queue_free()
+	_wren.visible = true
 
 
 func _way_of(title: String) -> Array:
