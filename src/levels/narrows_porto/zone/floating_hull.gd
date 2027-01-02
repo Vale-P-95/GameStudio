@@ -4,8 +4,7 @@
 ## these forces; none of them is written by hand.
 ##
 ## It knows nothing of the scene: `surface` and `stream` tell it the sea, `step` moves it. In its
-## own
-## space heights are from under the keel, and the bow and the stern lie along x.
+## own space heights are from under the keel, and the bow and the stern lie along x.
 class_name FloatingHull
 extends RefCounted
 
@@ -43,7 +42,7 @@ var bed := -INF
 var bitts := PackedVector3Array()
 var moorings := PackedVector3Array()
 var lengths := PackedFloat32Array()
-var line_stiff := 9000.0
+var line_stiff := 5000.0
 var line_damp := 900.0
 ## Pull of each line in the last step (N).
 var pulls := PackedFloat32Array()
@@ -147,20 +146,21 @@ func step(delta: float) -> void:
 		wet_area += areas[i]
 		var push := WATER * GRAVITY * areas[i] * deep
 		force.y += push
-		torque += (at - middle).cross(Vector3.UP * push)
+		# It pushes at the middle of the water the column takes the place of.
+		torque += (at + basis.y * deep * 0.5 - middle).cross(Vector3.UP * push)
 	wetted = wet_area / maxf(flat, 0.001)
 	var flow: Vector3 = stream.call(Vector2(middle.x, middle.z))
 	slap = flow.y - speed.y
+	var along := Vector3(basis.x.x, 0.0, basis.x.z).normalized()
+	var across := Vector3(-along.z, 0.0, along.x)
 	# The slope of a wave pushes it as it pushes the water it takes the place of.
 	var gains := (flow - _flow) / delta if _flow.is_finite() else Vector3.ZERO
 	_flow = flow
-	for axis: Array in [[basis.x, DRAGGED.x], [basis.z, DRAGGED.z]]:
+	for axis: Array in [[along, DRAGGED.x], [across, DRAGGED.z]]:
 		var way: Vector3 = axis[0]
 		var goes := Vector3(gains.x, 0.0, gains.z).dot(way)
 		force += way * goes * mass * (1.0 + axis[1]) * wetted
 	# Sideways and ahead it meets the water that moves with the waves.
-	var along := basis.x
-	var across := basis.z
 	var against := Vector3(flow.x, 0.0, flow.z) - Vector3(speed.x, 0.0, speed.z)
 	var ahead := against.dot(along)
 	var beside := against.dot(across)
@@ -198,10 +198,10 @@ func step(delta: float) -> void:
 		force += push
 		torque += (at - middle).cross(push)
 	# What is heavy for the water too.
-	var inside := basis.transposed() * force
-	for axis in 3:
-		inside[axis] /= mass * (1.0 + DRAGGED[axis] * wetted)
-	speed += basis * inside * delta
+	var share := mass * (Vector3.ONE + DRAGGED * wetted)
+	speed.y += force.y / share.y * delta
+	speed += along * force.dot(along) / share.x * delta
+	speed += across * force.dot(across) / share.z * delta
 	turning += _turned(torque) * delta
 	if grounded > 0:
 		var left := exp(-GRIP * delta)

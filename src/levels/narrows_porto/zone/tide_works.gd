@@ -33,12 +33,12 @@ const BOARDS := 0.203
 const RIM := 1.64
 ## Middle of the weight of the boat with its load, from under the keel: a hair toward the sea, so it
 ## always settles on the leg of that side (m).
-const WEIGHT := Vector3(0.0, 0.72, 0.006)
+const WEIGHT := Vector3(0.0, 0.62, 0.006)
 ## Half widths at the waterline, from bow to stern, over the half length (m).
 const BEAMS := [0.42, 0.8, 0.93, 0.8, 0.42]
 const BEAMS_HALF := 2.75
 ## How much higher the bottom lies at the side than at the keel (share of the half width).
-const RISES := 0.28
+const RISES := 0.5
 ## The ends of the keel and the feet of the two legs, which touch the sand (m).
 const KEEL_ENDS := 2.3
 const LEGS_OUT := 1.155
@@ -53,17 +53,30 @@ const STILL := 0.004
 const INSIDE := [0.14, 0.37, 0.58, 0.74, 0.84, 0.89, 0.89, 0.84, 0.74, 0.58, 0.37, 0.14]
 const INSIDE_HALF := 2.75
 const LID := 0.52
-## The bitts its two lines go from, and where they are made fast: the lowest ring in the wall of
-## the quay and a stake in the sand.
-const BITTS: Array[Vector3] = [Vector3(-1.98, 1.49, -0.69), Vector3(1.73, 1.45, -0.77)]
-const FAST: Array[Vector3] = [Vector3(2.86, 1.2, 0.17), Vector3(13.28, 0.92, 2.05)]
+## Where its four lines leave it, two toward the quay and two toward the sea, and where they are
+## made fast: the lowest ring in the wall of the quay and three stakes in the sand. Two alone would
+## let the swell carry it against the wall.
+const BITTS: Array[Vector3] = [
+	Vector3(-1.98, 1.49, -0.69),
+	Vector3(1.73, 1.45, -0.77),
+	Vector3(-1.9, 1.42, 0.7),
+	Vector3(1.8, 1.4, 0.78),
+]
+const FAST: Array[Vector3] = [
+	Vector3(2.86, 1.2, 0.17),
+	Vector3(13.28, 0.92, 2.05),
+	Vector3(3.0, 0.3, 6.6),
+	Vector3(13.0, 0.3, 6.6),
+]
 const STAKE := Vector3(13.2, 0.0, 2.0)
+## The stakes toward the sea are driven in deeper (m).
+const SEA_STAKES := -0.62
 ## Rope left over in them when they are stretched the most (share of it), and its half thickness.
 const SLACK := 0.02
 const LINE_RADIUS := 0.013
 const LINE_PIECES := 14
 ## Rope left over at the highest tide for the boat to move in (m).
-const PLAY := 0.25
+const PLAY := 0.12
 
 ## The deck of the raft over the water, and its casks under the deck (m).
 const RAFT_DECK := 0.6
@@ -171,7 +184,7 @@ func _process(delta: float) -> void:
 	_stones[1].position = _wheels.stone_far
 	var at := _boat.get_global_transform_interpolated()
 	var moved := (at * BITTS[0]).distance_to(_drawn_at * BITTS[0])
-	moved = maxf(moved, (at * BITTS[1]).distance_to(_drawn_at * BITTS[1]))
+	moved = maxf(moved, (at * BITTS[3]).distance_to(_drawn_at * BITTS[3]))
 	if not is_finite(moved) or moved > RaftWorks.MOVED:
 		_drawn_at = at
 		for i in _lines.size():
@@ -426,7 +439,7 @@ func _lid() -> MeshInstance3D:
 	return drawn
 
 
-## Two lines hold the boat when it floats: each is as long as its farthest pose asks.
+## Four lines hold the boat when it floats: each is as long as its farthest pose asks.
 func _build_lines() -> void:
 	var worn: StandardMaterial3D = load(ROPE).duplicate()
 	worn.albedo_color = RaftWorks.HEMP
@@ -444,7 +457,12 @@ func _build_lines() -> void:
 		drawn.visibility_range_end = _raft_works.rope_until
 		drawn.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		add_child(drawn)
-	(find_child("Piolo", true, false) as Node3D).position = STAKE
+	var stake := find_child("Piolo", true, false) as Node3D
+	stake.position = STAKE
+	for i: int in [2, 3]:
+		var other := stake.duplicate() as Node3D
+		stake.get_parent().add_child(other)
+		other.position = Vector3(FAST[i].x, SEA_STAKES, FAST[i].z)
 
 
 func _build_wheels() -> void:

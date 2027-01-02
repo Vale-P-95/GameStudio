@@ -3,7 +3,7 @@
 ##
 ##   godot --path . --fixed-fps 12 --resolution 960x540 \
 ##     res://tools/godot/harbour_tide_film.tscn -- \
-##     <shots.json> <shot,shot|all> <folder> [still] [before]
+##     <shots.json> <shot,shot|all> <folder> [still] [before] [swell=0.5]
 ##
 ## A shot: {"light": "narrows_dusk", "eye": [x,y,z], "at": [x,y,z], "fov": 50, "seconds": 8,
 ## "sea": [from, to], "wren": [[x,z],...], "ride": 2, "far": true, "from": 3}. "ride": after that
@@ -11,7 +11,7 @@
 ## "from" begins that many seconds in. Frames land in <folder>/<shot>/0000.jpg, FPS a second;
 ## with "still" only the first and the last. Frames already there are kept: after a stop for lack of
 ## memory, the same command goes on from where it was. "before": boat, raft and landings do not
-## follow the sea.
+## follow the sea. "swell": half the height of the waves out at sea (m), for a rough day.
 extends Node3D
 
 const LEVEL := preload("res://src/levels/narrows_porto/zone/narrows_zone.tscn")
@@ -49,6 +49,9 @@ func _ready() -> void:
 	var names := PackedStringArray(shots.keys()) if args[1] == "all" else args[1].split(",")
 	_level = LEVEL.instantiate()
 	_level.with_tide = true
+	for arg in args:
+		if arg.begins_with("swell="):
+			_level.get_node("Sea").swell = arg.trim_prefix("swell=").to_float()
 	_lighten()
 	if args.has("before"):
 		_level.get_node("Marea").free()

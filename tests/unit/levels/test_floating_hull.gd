@@ -87,9 +87,11 @@ func test_higher_waves_move_it_more_and_it_never_flies_off() -> void:
 	var swings: Array[float] = []
 	for high: float in [0.05, 0.15, 0.35]:
 		var hull := _hull()
-		hull.bitts = PackedVector3Array([Vector3(-2, 1.4, -0.7), Vector3(2, 1.4, -0.7)])
-		hull.moorings = PackedVector3Array([Vector3(-5, 1.5, -2), Vector3(5, 1.5, -2)])
-		hull.lengths = PackedFloat32Array([3.7, 3.7])
+		for i in TideWorks.BITTS.size():
+			var fast := TideWorks.FAST[i] - Vector3(TideWorks.BOAT.x, 0.27, TideWorks.BOAT.y)
+			hull.bitts.append(TideWorks.BITTS[i])
+			hull.moorings.append(fast)
+			hull.lengths.append(fast.distance_to(TideWorks.BITTS[i]) + TideWorks.PLAY)
 		hull.float_at(TideWorks.DRAUGHT)
 		_wave = high
 		_run(hull, 10.0)
