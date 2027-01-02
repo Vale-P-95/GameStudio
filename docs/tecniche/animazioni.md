@@ -274,7 +274,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Due pose da fermo con la spada
 - **Che cosa fa:** con la spada in mano Wren sta calmo, con la sinistra sul fodero, oppure in allerta, con le ginocchia piegate; passa da una posa all'altra con un passo.
-- **Stato:** in prova. Pose approvate come tavole (D-156); aspetta il parere di Valerio sul video.
+- **Stato:** in gioco. Approvata da Valerio sul video il 2/1/2027 (D-156).
 - **Dove sta:** clip da [`attesa.py`](../../tools/blender/wren/gioco/attesa.py); scelta in `src/gameplay/player/sword_stance.gd` (il comando per i nemici è `player.real_wren.stance.alert = true`), piedi in `src/gameplay/player/stance_steps.gd`; foto, film e misure con `tools/godot/wren_stance.gd`.
 - **Costo:** 1,9 MB di clip; nessuna texture, nessun osso nuovo. Il calcolo dei due passi lavora solo per circa un secondo quando si ferma. Millisecondi sul PC non misurati.
 - **Fonte:** nostra; il riferimento sono le due tavole approvate.
@@ -288,7 +288,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Mano sinistra sul fodero
 - **Che cosa fa:** la sinistra tiene il fodero come una mano vera: palmo sulla faccia esterna, dita attorno al bordo davanti, pollice appoggiato, tutto sotto la bocca.
-- **Stato:** in prova. Corregge un difetto visto da Valerio il 2/1; aspetta il suo parere.
+- **Stato:** in gioco. Corregge un difetto visto da Valerio; approvata il 2/1/2027.
 - **Dove sta:** presa e clip da [`fodero.py`](../../tools/blender/wren/gioco/fodero.py), dati alla voce `fodero` di `wren_impugnatura.json`; nel gioco `src/gameplay/player/sheath_hand.gd`.
 - **Costo:** nessuna texture, nessun osso nuovo; un calcolo del braccio sinistro per fotogramma. Millisecondi sul PC non misurati.
 - **Fonte:** nostra, stesso metodo della presa sulla spada.
