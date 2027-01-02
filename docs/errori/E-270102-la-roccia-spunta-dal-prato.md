@@ -10,8 +10,8 @@
 
 **Impatto:** Solo estetico. Lo stesso controllo su tutta la cava trova altri punti in cui la roccia supera il prato di meno di 5 cm; non è verificato quali si vedano né quali siano voluti
 
-**Soluzione:** Da fare: nello script della cava tenere la roccia almeno 1 cm sotto il prato dove il prato la copre, e riesportare
+**Soluzione:** PR 1096: `prato_sopra.py` abbassa la roccia in 31 punti delle strade della cava (al massimo 34 mm), fra cui questo; la terra non si muove
 
 **Regola nata:** Quando una superficie ne copre un'altra si controlla sulla mesh finita che resti sopra ovunque
 
-**Stato:** Aperto
+**Stato:** Chiuso

@@ -325,13 +325,22 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** Tiene il buio sotto gronde, ai piedi dei muri e fra le piante, senza far disegnare due volte i materiali.
 - **Stato:** in prova. Misurata sul PC: guadagna. Nel porto sul ramo della PR, entra se Valerio approva le immagini.
 - **Dove sta:** `src/rendering/near_shade.gd` e `.glsl`; banco `tools/godot/harbour_shade.tscn`, elenco `tools/misure/misure_occlusione.json`.
-- **Costo:** PC, QHD, FSR 2 al 67%, 480ea75bc, cinque giri: da 4,1 a 5,6 fps medi in più dell'occlusione del motore, memoria invariata. Costa da 0,7 a 1,0 fps rispetto a non averne nessuna. Il ramo misurato non aveva la PR 1069: il guadagno sommato non è misurato.
+- **Costo:** PC, QHD, FSR 2 al 67%, c10c59c44 (con la PR 1069): da 4,9 a 8,1 fps medi in più dell'occlusione del motore; costa da 0,8 a 1,5 fps rispetto a non averne nessuna. Senza la PR 1069 (480ea75bc) il guadagno era da 4,1 a 5,6 fps, a memoria invariata.
 - **Fonte:** adattata.
-- **Esito in breve:** 4-5,6 fps in più sul PC, immagine quasi uguale; aspetta il giudizio di Valerio
+- **Esito in breve:** 4,9-8,1 fps in più sul PC, immagine quasi uguale; aspetta il giudizio di Valerio
 - **Problema:** con l'occlusione del motore accesa il primo passaggio scrive anche le normali: ogni foglia e roccia esegue due volte il suo materiale intero. L'effetto in sé, a qualità media, legge solo 10 punti a metà risoluzione.
 - **Come funziona:** lo stesso calcolo del motore (ASSAO, qualità media, metà risoluzione, due sfocature), ma la pendenza di ogni punto si ricava dalla profondità. Il risultato va al motore al posto del suo, come fa [SkyShade](#luce-del-cielo-che-sa-che-cosa-la-copre).
 - **Come si usa:** `NearShade.take_over(world_environment)` prende raggio, forza e sfumature dall'ambiente e spegne quella del motore; `give_back` rimette tutto com'era. Non insieme a SkyShade.
-- **Misurato:** PC, fps medi (1% peggiore):
+- **Misurato:** PC con la PR 1069 (c10c59c44):
+
+  | Vista, fps medi (1% peggiore) | Motore | Leggera |
+  | --- | --- | --- |
+  | Promontorio, mezzogiorno | 45,9 (43) | 52,1 (48) |
+  | Promontorio, tramonto | 41,8 (39) | 46,7 (43) |
+  | Pineta, mezzogiorno | 47,6 (44) | 55,7 (51) |
+  | Pineta, tramonto | 44,5 (42) | 51,1 (48) |
+
+  Prima, senza la PR 1069 (480ea75bc), fps medi (1% peggiore):
 
   | Vista | Motore | Leggera | Spenta, con le normali | Spenta |
   | --- | --- | --- | --- | --- |
