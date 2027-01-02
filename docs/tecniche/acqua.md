@@ -27,6 +27,16 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Costo:** non misurato.
 - **Fonte:** nostra; scheda ricavata dal codice il 28/12/2026.
 
+### Marea da due onde vere
+- **Che cosa fa:** Fa salire e scendere il mare del porto con le ore, con maree vive e morte.
+- **Stato:** in prova. Solo in una scena grigia a parte, aspetta il giudizio di Valerio.
+- **Dove sta:** `prototypes/maree/`, `tools/blender/narrows_porto/zone/marea.py`.
+- **Costo:** non misurato. Il livello è una formula; pesano onde e bagnato, che oggi valgono per un solo livello.
+- **Fonte:** adattata: ampiezze di luna e sole del mareografo di Lymington ([tavole](https://coastalmonitoring.org/realtimedata/TidePredictions2026.pdf)).
+- **Immagine:** [alta e bassa](../../production/qa/evidence/narrows-porto/marea-video-2027-01-02.jpg)
+- **Come funziona:** due coseni, uno di 12,42 ore e uno di 12, sommati sull'ora assoluta: niente da salvare. [Progetto e piano](../../design/levels/narrows/maree.md).
+- **Limiti:** nella prova il mare è piatto, senza onde né sabbia che asciuga.
+
 ### Distesa scoperta dalla bassa marea
 - **Che cosa fa:** Mostra sabbia bagnata, pozze e rivoli dove il mare si è ritirato.
 - **Stato:** in gioco. Alle Narrows di oggi, non nel porto nuovo.
