@@ -25,6 +25,8 @@ const FLOATS := 16
 const MOST_SENT := 1024
 ## Prints that one square of the map can hold, unless told otherwise. The oldest leave first.
 const MOST_IN_A_TILE := 64
+## Squares looked at in a frame to find one whose prints have grown old.
+const LOOKED_AT := 16
 ## Seconds a print of sand is still moving after the foot left, and after water came over it.
 const SLIDES := 1.5
 const WASHES := 0.8
@@ -85,6 +87,8 @@ var _grounds: Array[Object] = []
 var _homes: Dictionary[Vector2i, Vector2i] = {}
 var _drawn_at: Dictionary[Vector2i, float] = {}
 var _next_slot := 0
+## The window whose squares have all been drawn.
+var _arrived := Rect2i()
 var _drawn_texels := 0
 var _sun: DirectionalLight3D
 var _picture := Texture2DRD.new()
@@ -376,12 +380,21 @@ func _drop(one: Print) -> void:
 
 ## Squares of ground that have just come into the map.
 func _draw_arrivals(window: Rect2i, orders: Array[PackedInt32Array], sent: PackedByteArray) -> void:
+	if window == _arrived:
+		return
+	var all := true
 	for y in range(window.position.y, window.end.y):
 		for x in range(window.position.x, window.end.x):
 			var cell := Vector2i(x, y)
 			var slot := slot_of(cell, window.size.x)
-			if _homes.get(slot) != cell and _draw_cell(cell, orders, sent):
+			if _homes.get(slot) == cell:
+				continue
+			if _draw_cell(cell, orders, sent):
 				_homes[slot] = cell
+			else:
+				all = false
+	if all:
+		_arrived = window
 
 
 ## The feet that are sinking now: only the texels they touch.
@@ -409,7 +422,7 @@ func _draw_fresh(window: Rect2i, orders: Array[PackedInt32Array], sent: PackedBy
 func _draw_aging(window: Rect2i, orders: Array[PackedInt32Array], sent: PackedByteArray) -> void:
 	var left := aging_tiles_per_frame
 	var count := window.get_area()
-	for i in count:
+	for i in mini(LOOKED_AT, count):
 		if left <= 0:
 			return
 		_next_slot = (_next_slot + 1) % count

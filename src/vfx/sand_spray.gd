@@ -4,6 +4,7 @@ class_name SandSpray
 extends Node3D
 
 const SHADER := preload("res://assets/art/shaders/sand_grains.gdshader")
+const FLIGHT := preload("res://assets/art/shaders/sand_flight.gdshader")
 ## Particles kept ready, and the seconds each lasts.
 const GRAINS := 800
 const LIFE := 0.5
@@ -11,7 +12,7 @@ const SIZE := 0.006
 ## Grains of a foot that pushes off with all its strength.
 const MOST := 120
 ## Tone of the sand in the air, dry and damp.
-const DRY := Color(0.4, 0.35, 0.29)
+const DRY := Color(0.42, 0.36, 0.28)
 const DAMP := Color(0.19, 0.165, 0.135)
 
 var _grains: GPUParticles3D
@@ -25,10 +26,8 @@ func _ready() -> void:
 	var card := QuadMesh.new()
 	card.size = Vector2.ONE * SIZE
 	card.material = look
-	var motion := ParticleProcessMaterial.new()
-	motion.gravity = Vector3.DOWN * 9.8
-	motion.damping_min = 0.3
-	motion.damping_max = 1.6
+	var motion := ShaderMaterial.new()
+	motion.shader = FLIGHT
 	_grains = GPUParticles3D.new()
 	_grains.amount = GRAINS
 	_grains.lifetime = LIFE
@@ -60,7 +59,7 @@ func kick(at: Vector3, going: Vector3, way: Vector2, strength: float, damp: floa
 		else:
 			speed = going * _chance.randf_range(0.1, 0.45)
 			speed.y = absf(speed.y) + _chance.randf_range(0.2, 1.1)
-		_throw(at + aside * 0.055 + Vector3.UP * 0.012, speed + aside * 0.45, damp)
+		_throw(at + aside * 0.055 + Vector3.UP * 0.012, speed + aside * 0.45, damp, at.y)
 
 
 ## A foot or a body comes down hard at `at`: a low ring of sand goes out all round.
@@ -70,14 +69,14 @@ func thud(at: Vector3, strength: float, damp: float) -> void:
 		var out := Vector3(cos(turn), 0.0, sin(turn))
 		var speed := out * _chance.randf_range(0.4, 1.5) * (0.5 + strength)
 		speed.y = _chance.randf_range(0.3, 1.2) * (0.5 + strength)
-		_throw(at + out * 0.08 + Vector3.UP * 0.01, speed, damp)
+		_throw(at + out * 0.08 + Vector3.UP * 0.01, speed, damp, at.y)
 
 
 func _spread() -> float:
 	return _chance.randf_range(-1.0, 1.0)
 
 
-func _throw(from: Vector3, way: Vector3, damp: float) -> void:
+func _throw(from: Vector3, way: Vector3, damp: float, ground: float) -> void:
 	# Most are fine, a few are crumbs; damp sand sticks in larger ones.
 	var size := _chance.randf_range(0.45, 0.9) + 1.3 * pow(_chance.randf(), 7.0) + damp * 0.8
 	var tone := DRY.lerp(DAMP, damp) * _chance.randf_range(0.75, 1.25)
@@ -86,11 +85,12 @@ func _throw(from: Vector3, way: Vector3, damp: float) -> void:
 		Transform3D(Basis.from_scale(Vector3.ONE * size), from),
 		way,
 		tone,
-		Color.WHITE,
+		Color(ground, 0.0, 0.0, 0.0),
 		(
 			GPUParticles3D.EMIT_FLAG_POSITION
 			| GPUParticles3D.EMIT_FLAG_ROTATION_SCALE
 			| GPUParticles3D.EMIT_FLAG_VELOCITY
 			| GPUParticles3D.EMIT_FLAG_COLOR
+			| GPUParticles3D.EMIT_FLAG_CUSTOM
 		)
 	)

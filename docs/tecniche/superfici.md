@@ -93,6 +93,18 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** cinque superfici da 1,9 m; increspature e calpestio da un nodo shader di Material Maker; conchiglie e sassolini disegnati in Python. Nel porto lo stato è scelto da quota sul mare e bagnato di `shore_at`; le orme sono mappe di altezza che agiscono solo su normale e colore, quindi geometria e collisioni non si muovono.
 - **Limiti:** un rumore fine sul bordo dell'orma diventa a denti di sega; il bagnato non va dipinto nella texture; la scansione di gusci triti da sola sembrava terra screpolata. Il rosso dei vertici della spiaggia vale «lontano dalle pozze»: ai bordi deve restare 0,5, o contro il fondale compare una riga (E-310).
 
+### Orme scavate nella sabbia, che franano e si bagnano
+- **Che cosa fa:** Gli stivali di Wren scavano la sabbia asciutta: la buca ha fondo, pareti in ombra e bordo rialzato, e quando il piede si alza le pareti franano. Nella sabbia bagnata l'orma è bassa e netta, con la suola leggibile, finché un'onda la cancella.
+- **Stato:** in prova, da far vedere a Valerio. Al suo sì sostituisce le 48 orme disegnate nella sabbia.
+- **Dove sta:** `sand_prints.gdshaderinc`, `sabbia.gdshader` e `harbour_sand.gd` in `src/levels/narrows_porto/`; mappa in `src/rendering/footprint_field.gd` e `.glsl`; piedi e granelli in `src/vfx/treading_feet.gd` e `sand_spray.gd`; affondamento in `foot_planter.gd` (`sink`).
+- **Costo:** circa 8 MB di memoria video per le due mappe. Processore: 0,2 ms per fotogramma con 55 orme e 0,3 con 315, misurati in cloud mentre la macchina faceva altro. Fps da misurare sul PC.
+- **Fonte:** adattata dalla mappa delle orme nella neve già nostra. Riferimento per il comportamento: un video indicato da Valerio il 2/1/2027, visto in fermi immagine.
+- **Problema:** le orme erano un disegno su sabbia piatta, tutte uguali: niente buca, niente movimento, al massimo 48.
+- **Come funziona:** due mappe seguono la telecamera: una fine (10 m, 1 cm per punto) e una larga (31 m, 4 cm). In ogni punto c'è quanto la sabbia è scesa o salita. Lo shader cerca il fondo della buca lungo lo sguardo e poi guarda verso il sole per sapere che cosa fa ombra; nessun vertice si muove. L'orma nasce quando il piede è davvero fermo a terra, letta dalle ossa. Uscito il piede, le pareti scendono sotto i 34 gradi in circa un secondo; correndo la punta spinge indietro un mucchietto. Quota sul mare e bagnato decidono fra asciutto e bagnato, quindi la marea che sale cambia anche le orme.
+- **Limiti:** la buca è scavata alla vista, non nella forma: di profilo, radente, il bordo resta piatto. Le ombre vere (di Wren, dei massi) non scendono nella buca.
+- **Provato e scartato:** bordo alto 5 cm (sembrava un cordolo e faceva ombre false); scurire la parete in ombra e insieme girarla via dal sole (buca nera: l'ombra va contata una volta sola); abbassare tutto il corpo per affondare (i piedi venivano rialzati dall'appoggio: ora scende l'appoggio stesso); granelli con il materiale pronto di Godot (diventavano bianchi, vedi errori).
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/sabbia-viva-2027-01-02.jpg)
+
 ### Sabbia senza i conti che non si vedono
 - **Che cosa fa:** La sabbia salta i sorteggi che non arrivano nell'immagine e cerca le orme solo nel riquadro dove ce ne sono.
 - **Stato:** in gioco
