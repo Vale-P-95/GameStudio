@@ -5,29 +5,30 @@
 ## Che cosa sappiamo (2/1/2027)
 
 - Le versioni attuali pesano circa 20 GB in `main` e 21 GB nel ramo del gioco. Il limite è di 10 GB di traffico al mese ([regole](../../REGOLE.md), §1.15).
-- La [documentazione di Codex](https://learn.chatgpt.com/docs/environments/cloud-environment) non dice se scarica i file LFS. Due utenti hanno scritto nel 2025 che li scarica prima dello script di avvio e che non si riesce a impedirlo ([discussione](https://community.openai.com/t/can-we-disable-git-lfs-for-codex-containers-to-avoid-unnecessary-github-costs/1295801)). Può essere cambiato.
+- La [documentazione di Codex](https://learn.chatgpt.com/docs/environments/cloud-environment) non dice se scarica i file LFS. Due utenti hanno scritto nel 2025 che li scarica prima dello script di avvio e che non si riesce a impedirlo ([discussione](https://community.openai.com/t/can-we-disable-git-lfs-for-codex-containers-to-avoid-unnecessary-github-costs/1295801)). Nella nostra prova il clone automatico non li ha scaricati.
 - Con il piano personale di base la macchina di Codex ha [8 GB di disco](https://learn.chatgpt.com/docs/environments/cloud-environments): con i file veri GameStudio non ci starebbe.
 
-## La prova
+## Che cosa è successo (2/1/2027)
 
-Un repository privato minuscolo con un solo file LFS da 1 MB e due rami: `main`, normale, e `senza-lfs`, che in più ha un file `.lfsconfig` con `fetchexclude = *`. Nel caso peggiore si consuma qualche megabyte.
+Su un repository privato minuscolo, con un solo file LFS da 1 MB:
 
-Testo da incollare in Codex, una volta per ramo:
+| Giro | Esito |
+| --- | --- |
+| 1, senza istruzioni | Il clone automatico lascia il puntatore (132 byte). Poi l'agente che configura l'ambiente attiva LFS da solo e scarica il file |
+| 2, con l'avviso in cima ad `AGENTS.md` e lo script | File non scaricato. Il blocco però valeva solo nella configurazione isolata che l'agente si era creato, non nelle attività normali |
+| 3, con il blocco scritto nel clone e nella macchina | **Riuscito.** In un'attività nuova, su ambiente pubblicato: «BLOCCO ATTIVO», 132 byte, Godot 4.7.2 |
+| GameStudio | **Collegato.** «BLOCCO ATTIVO», nessun file pesante scaricato, configurazione in 16 minuti. Senza `sudo` il blocco vale nel clone e per l'utente, non per tutto il sistema: basta |
+
+Perciò [ambiente.sh](../ambiente.sh) scrive il blocco nel clone e, se può, in tutta la macchina, con un indirizzo LFS finto: anche un `git lfs pull` per nome fallisce senza scaricare. Provato su Linux con la 3.8.1, anche dopo `git lfs install --force`; l'invio di un ramo di solo codice funziona. Vale solo dove si lancia lo script: CI e sessioni di Claude non cambiano.
+
+## Il controllo
 
 ```
 Non modificare nulla. Esegui questi comandi e riportami l'uscita completa:
-git branch --show-current; git log --oneline -3; wc -c prova.bin; git lfs version; git lfs env | grep -i -E "fetch|smudge"; df -h .
+bash docs/gpt/ambiente.sh --controlla; wc -c prova.bin; godot --version
 ```
 
-`prova.bin` da circa 130 byte vuol dire puntatore, cioè non scaricato. Da 1.000.000 byte vuol dire scaricato.
-
-| `main` | `senza-lfs` | Che cosa si fa |
-| --- | --- | --- |
-| puntatore | puntatore | Si collega GameStudio e si passa al compito 1 |
-| scaricato | puntatore | Claude prepara un ramo di partenza con `.lfsconfig`; GameStudio si collega dopo |
-| scaricato | scaricato | GameStudio **non** si collega al cloud: Codex lavora sul PC, in una copia a parte senza file pesanti |
-
-Git LFS si comporta così, provato con la versione 3.8.1: chi clona direttamente il ramo con `.lfsconfig` riceve puntatori; chi clona `main` e poi cambia ramo ha già scaricato tutto.
+Va bene con «BLOCCO ATTIVO» e `prova.bin` da 132 byte. Si ripete in un'attività nuova ogni volta che si crea o si cambia un ambiente. Se il file pesa 1.000.000 byte GameStudio **non** si collega al cloud e si usa la copia sul PC.
 
 ## La copia a parte sul PC, se serve
 

@@ -14,16 +14,18 @@
 ```
 Leggi AGENTS.md e docs/gpt/README.md, poi svolgi il compito docs/gpt/compiti/01-prova-del-giro.md.
 Parti dal ramo claude/project-thread-so3ybj e apri una pull request verso lo stesso ramo.
-Se il ramo è un altro o i file LFS sono stati scaricati davvero, fermati e scrivimelo.
+Prima di tutto esegui: bash docs/gpt/ambiente.sh --controlla
+Se non risponde «BLOCCO ATTIVO» fermati e scrivimelo. Se sei su main passa tu al ramo giusto, come scritto in AGENTS.md.
 ```
 
 ## Che cosa fare
 
 1. **Prima di tutto**, controlla senza scaricare niente:
-   - `git branch --show-current` e `git log --oneline -1`;
+   - `bash docs/gpt/ambiente.sh --controlla`: deve rispondere «BLOCCO ATTIVO», altrimenti ti fermi;
+   - passa al ramo di partenza come scritto in `AGENTS.md`, poi `git branch --show-current` e `git log --oneline -1`;
    - `wc -c addons/terrain_3d/bin/libterrain.linux.debug.x86_64.so`: circa 130 byte è giusto; 4,5 MB vuol dire file scaricati, quindi ti fermi;
    - `du -sh .` e `df -h .`.
-2. Scarica Godot 4.7.2 per Linux dalla [pagina ufficiale](https://github.com/godotengine/godot/releases/tag/4.7.2-stable) fuori dal repository. Se la rete è chiusa scrivilo: si sistema nello script di avvio dell'ambiente.
+2. Godot 4.7.2 è già installato dallo script dell'ambiente: controlla con `godot --version`. Se manca scrivilo.
 3. Scrivi `tests/unit/levels/test_wind_strength.gd`, tre prove su `WindField.strength_at` (`src/levels/atmosphere/wind_field.gd`): con `swing` a zero dà la media; non scende mai sotto zero; resta entro media × (1 ± `swing`). Non modificare `wind_field.gd`.
 4. Eseguile con `tools/ci/progetto_leggero.sh`.
 5. Scrivi `docs/gpt/ambiente-codex.md`, al massimo 30 righe: esiti del punto 1, versioni di Git LFS, Python e Godot, tempo delle prove, che cosa non ha funzionato. Niente nomi di account né percorsi personali.

@@ -30,7 +30,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 | D-104 | 30/12/2026 | Il Wren precedente è archiviato. In tutto (gioco, prove, tavole, animazioni e documenti) si usa solo il Wren nuovo. Le PR 563 e 580, sul corpo precedente, sono chiuse senza unirle | Valerio, chat del progetto del 30/12/2026; [stato](stato/wren.md) | Approvata |
 | D-126 | 01/01/2027 | **Ciò che si modella deve essere funzionale e funzionare anche nella realtà**, nei limiti del possibile | Valerio, chat del progetto, 01/01/2027; [REGOLE §3.17](REGOLE.md#3-3d-e-aspetto) | Approvata |
 | D-154 | 02/01/2027 | GitHub blocca l'unione in `main` e nel ramo del gioco se le prove sono fallite o interrotte | [COORDINATION](COORDINATION.md) §10, regola «Prove obbligatorie» | Approvata |
-| D-157 | 02/01/2027 | **ChatGPT (Codex) come secondo sviluppatore, per un mese di prova:** addon per Blender e Godot e navigazione in barca; Claude assegna, prova e unisce. Regole in [COORDINATION](COORDINATION.md) §11, compiti in [docs/gpt](gpt/README.md) | Proposta di Valerio, chat del progetto, 02/01/2027 | Proposta, non ancora avviata |
+| D-157 | 02/01/2027 | **ChatGPT (Codex) come secondo sviluppatore, per un mese di prova:** addon per Blender e Godot, navigazione in barca, ricerca tecnica (acqua, vento, cielo, meteo) e idee; più compiti insieme se non toccano gli stessi file; Claude assegna, prova e unisce. Regole in [COORDINATION](COORDINATION.md) §11, compiti in [docs/gpt](gpt/README.md) | Valerio, chat del progetto, 02/01/2027 | Approvata, avviata il 02/01/2027 |
 
 ## Stile, mondo e costruzione
 
