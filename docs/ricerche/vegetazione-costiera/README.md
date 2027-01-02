@@ -67,7 +67,7 @@ Sono stime mie, senza una fonte precisa, le misure di ulva, balani, licheni, mus
 
 Armeria e finocchio marino tondi sono stati guardati su [117475733](https://www.inaturalist.org/observations/117475733) (CC BY, Jacek Pietruszewski), [152528189](https://www.inaturalist.org/observations/152528189) (CC BY, allan5519), [93640431](https://www.inaturalist.org/observations/93640431) (CC BY, bogsuckers), [94131934](https://www.inaturalist.org/observations/94131934) (CC BY, Karen Fry). Nessuna foto è nel gioco.
 
-Specie **scelte da Valerio il 2/1/2027 e modellate** in `fiori_porto.glb`, non ancora seminate (foto di iNaturalist; la jasione anche su [360798135](https://www.inaturalist.org/observations/360798135), CC BY, Cheryl Knott):
+Specie **scelte da Valerio il 2/1/2027 e modellate** in `fiori_porto.glb`, seminate il 2/1/2027 con `semina_composta.py` (foto di iNaturalist; la jasione anche su [360798135](https://www.inaturalist.org/observations/360798135), CC BY, Cheryl Knott):
 
 | Specie | Dove nascerebbe | Foto |
 |---|---|---|

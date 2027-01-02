@@ -79,7 +79,7 @@ Si usa solo il Wren nuovo, in gioco, prove, tavole e animazioni; quello preceden
 | Aspetto | Scelta |
 | --- | --- |
 | Chi è | uomo di 20 anni, 1,80 m senza i capelli (D-071, D-080) |
-| Vestito | in rifacimento su un corpo nuovo, modellato senza vestiti (D-113): camicia di lino attillata con le maniche arrotolate, farsetto verde salvia, calzoni, cintura, stivali e bracciale a sinistra (D-123, D-127, D-129, D-131), senza giacca (D-138). Non è ancora nel gioco |
+| Vestito | rifatto su un corpo nuovo, modellato senza vestiti (D-113): camicia di lino attillata con le maniche arrotolate, farsetto verde salvia, calzoni, cintura, stivali e bracciale a sinistra (D-123, D-127, D-129, D-131), senza giacca (D-138). È nel gioco |
 | Arma | spada a foglia, 100,6 cm |
 | Telecamera | terza persona dietro la spalla: 3,2 m al passo, fino a 4,4 m in corsa, massimo 3 m fra i muri (D-077, da confermare) |
 | Movimento | mani libere di norma, l'arma si impugna quando lo decide il giocatore; corsa 6 m/s |

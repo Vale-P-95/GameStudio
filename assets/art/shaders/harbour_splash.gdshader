@@ -10,7 +10,7 @@ uniform float rain : hint_range(0.0, 1.0) = 1.0;
 // Side of the square (m), centre ahead of the eye, seconds between a splash and the next.
 uniform float around = 18.0;
 uniform float every = 0.42;
-uniform float sea_level = -0.3;
+global uniform float sea_level;
 
 global uniform vec3 sky_farside;
 

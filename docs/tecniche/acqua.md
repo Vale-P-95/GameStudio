@@ -29,13 +29,13 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Marea da due onde vere
 - **Che cosa fa:** Fa salire e scendere il mare del porto con le ore, con maree vive e morte.
-- **Stato:** in prova. Solo in una scena grigia a parte; ampiezza scelta da Valerio (D-141).
-- **Dove sta:** `prototypes/maree/`, `tools/blender/narrows_porto/zone/marea.py`.
+- **Stato:** spenta. È nel porto, ferma per ogni luce; si accende con Y o con `tide=1` finché Valerio non approva (D-141).
+- **Dove sta:** `src/levels/narrows_porto/harbour_tide.gd` (quote e formula), `tide_keeper.gd` (chi muove il mare), `harbour_sea.gd` (`level`); prova grigia in `prototypes/maree/`.
 - **Costo:** non misurato. Il livello è una formula; pesano onde e bagnato, che oggi valgono per un solo livello.
 - **Fonte:** adattata: ampiezze di luna e sole del mareografo di Lymington ([tavole](https://coastalmonitoring.org/realtimedata/TidePredictions2026.pdf)).
-- **Immagine:** [alta e bassa](../../production/qa/evidence/narrows-porto/marea-video-2027-01-02.jpg)
-- **Come funziona:** due coseni, uno di 12,42 ore e uno di 12, sommati sull'ora assoluta: niente da salvare. [Progetto e piano](../../design/levels/narrows/maree.md).
-- **Limiti:** nella prova il mare è piatto, senza onde né sabbia che asciuga.
+- **Immagine:** [secca e piena nel porto](../../production/qa/evidence/narrows-porto/marea-nel-gioco-2027-01-02.jpg)
+- **Come funziona:** due coseni, uno di 12,42 ore e uno di 12, sommati sull'ora assoluta: niente da salvare. Il livello è un solo valore globale degli shader, `sea_level`, scritto solo da `HarbourSea`: acqua, sabbia, bagnato e pioggia lo leggono tutti da lì. [Progetto e piano](../../design/levels/narrows/maree.md).
+- **Limiti:** onde e velo bagnato sono ancora calcolati per il mare a -0,30: con la piena la spiaggia ha troppe righe di schiuma, con la secca la sabbia scoperta è subito asciutta.
 
 ### Distesa scoperta dalla bassa marea
 - **Che cosa fa:** Mostra sabbia bagnata, pozze e rivoli dove il mare si è ritirato.
@@ -225,6 +225,19 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Misurato:** PC (GTX 1660 Super, 2560 × 1440), 0 punti diversi in 18 viste, da fermo e in movimento; 0,03 ms in media, fino a 0,25 nella vista della torre ([misure](../ricerche/alleggerimento/dati/giro-2026-12-29-pomeriggio.md)). Cloud: 0 punti diversi.
 - **Limiti:** il guadagno è vicino al rumore tranne dove si vede molto velo.
 - **Verdetto:** **Buona, guadagno trascurabile:** PC, QHD, 0,03 ms in media (fino a 0,25), 0 punti diversi in 18 viste. Full HD non misurato.
+
+### Velo bagnato solo su chi si può bagnare
+- **Che cosa fa:** Il velo d'acqua non si stende più sui pezzi che stanno sopra l'onda più alta del loro punto di riva.
+- **Stato:** scartata. Provata il 2/1/2027, non nel gioco.
+- **Dove sta:** nel commit c476054d della PR 1109, poi annullato (`harbour_sea.gd`, `wet`).
+- **Costo:** nessuno a schermo; un conto solo al caricamento.
+- **Fonte:** nostra.
+- **Esito in breve:** stessa immagine, nessun guadagno sul PC
+- **Problema:** il velo ridisegna per intero i pezzi vicini al mare: 704, 5,33 milioni di triangoli a pieno dettaglio. La regola usava la stessa altezza, 1,4 m, ovunque, anche dove le onde sono basse.
+- **Come funziona:** la mappa del mare dice quanto è alta l'onda in ogni metro. Lo shader non bagna niente sopra quell'altezza più lo spruzzo: i pezzi fermi che stanno tutti più su non ricevono il velo. Ciò che si muove (montacarichi, barche) lo tiene sempre.
+- **Misurato:** cloud, mezzogiorno: pezzi con il velo da 704 a 564. Triangoli nella vista, calcolati: banchina da 3,07 a 2,94 milioni, spiaggia da 3,40 a 3,28, rupi e porta quasi uguali. PC, 2/1/2027, commit 38401804 e c476054d: immagini uguali; in QHD da 0 a 0,3 fps in più, entro il rumore. In Full HD la spiaggia al tramonto è scesa in tutti e tre i giri, da 72,0 a 70,2 fps, per una causa non trovata.
+- **Limiti:** i pezzi tolti erano asciutti, e lì il velo si fermava già da solo prima dei conti pesanti.
+- **Verdetto:** **Scartata:** nessun guadagno misurabile in QHD, codice in più da mantenere.
 
 ### Schiuma e bagnato senza calcoli che si buttano
 - **Che cosa fa:** La schiuma e il bagnato lasciati dal mare (pietra, sabbia, grigio) saltano i conti che non arrivano nell'immagine.

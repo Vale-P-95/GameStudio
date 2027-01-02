@@ -321,17 +321,17 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Argomento | Schede | In gioco | Nel porto di prova |
 |---|---|---|---|
 | [Pioggia e bagnato](#pioggia-e-bagnato) | 6 | 3 | 1 |
-| [Acqua e riva](#acqua-e-riva) | 20 | 8 | 8 |
+| [Acqua e riva](#acqua-e-riva) | 21 | 8 | 8 |
 | [Vento e vita nell'aria](#vento-e-vita-nellaria) | 4 | 4 |  |
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 13 | 8 | 4 |
 | [Luce e ombre](#luce-e-ombre) | 41 | 8 | 21 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 7 | 4 | 1 |
-| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 36 | 11 | 10 |
-| [Piante](#piante) | 23 | 9 | 6 |
-| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 40 | 1 |  |
+| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 37 | 12 | 10 |
+| [Piante](#piante) | 24 | 11 | 6 |
+| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 42 | 4 | 2 |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
-| [Fluidità e memoria](#fluidità-e-memoria) | 42 | 17 | 13 |
+| [Fluidità e memoria](#fluidità-e-memoria) | 47 | 18 | 14 |
 | [Telecamera](#telecamera) | 6 | 2 | 3 |
 | [Edifici e oggetti](#edifici-e-oggetti) | 32 | 5 | 26 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
@@ -360,7 +360,7 @@ Schede complete: [tecniche/acqua.md](tecniche/acqua.md)
 | <a id="onde-del-lago-legate-al-vento"></a>[Onde del lago legate al vento](tecniche/acqua.md#onde-del-lago-legate-al-vento) | in gioco | Muove laghi e mari con tre onde che seguono il vento, e fa salire e scendere le barche ormeggiate. |
 | <a id="cerchi-nellacqua-sotto-i-passi"></a>[Cerchi nell'acqua sotto i passi](tecniche/acqua.md#cerchi-nellacqua-sotto-i-passi) | in gioco | Wren e le creature lasciano cerchi che si allargano dove camminano nell'acqua. |
 | <a id="cascate-arcobaleno-e-gorgo"></a>[Cascate, arcobaleno e gorgo](tecniche/acqua.md#cascate-arcobaleno-e-gorgo) | in gioco | Fa scendere le cascate in fili che accelerano, con schiuma e arcobaleno, e gira il gorgo dello stretto. |
-| <a id="marea-da-due-onde-vere"></a>[Marea da due onde vere](tecniche/acqua.md#marea-da-due-onde-vere) | in prova | Fa salire e scendere il mare del porto con le ore, con maree vive e morte. |
+| <a id="marea-da-due-onde-vere"></a>[Marea da due onde vere](tecniche/acqua.md#marea-da-due-onde-vere) | spenta | Fa salire e scendere il mare del porto con le ore, con maree vive e morte. |
 | <a id="distesa-scoperta-dalla-bassa-marea"></a>[Distesa scoperta dalla bassa marea](tecniche/acqua.md#distesa-scoperta-dalla-bassa-marea) | in gioco | Mostra sabbia bagnata, pozze e rivoli dove il mare si è ritirato. |
 | <a id="riva-ferma-e-acqua-limpida"></a>[Riva ferma e acqua limpida](tecniche/acqua.md#riva-ferma-e-acqua-limpida) | in gioco | Tiene ferma la linea della riva, rende l'acqua bassa trasparente e scioglie il bordo sulla terra. |
 | <a id="acqua-senza-copia-dello-schermo"></a>[Acqua senza copia dello schermo](tecniche/acqua.md#acqua-senza-copia-dello-schermo) | in gioco | Fiumi e sorgenti senza specchio usano un'acqua più leggera, che non copia lo schermo. |
@@ -375,6 +375,7 @@ Schede complete: [tecniche/acqua.md](tecniche/acqua.md)
 | <a id="vasche-dellacqua"></a>[Vasche dell'acqua](tecniche/acqua.md#vasche-dellacqua) | strumento in uso | Mette la nostra acqua sotto cieli fotografati, accanto a quella vera, per vedere che cosa non torna. |
 | <a id="acqua-a-strati-dipinti"></a>[Acqua a strati dipinti](tecniche/acqua.md#acqua-a-strati-dipinti) | scartata | Acqua dipinta a pochi strati di schiuma, come nei disegni animati. |
 | <a id="velo-bagnato-solo-dove-serve"></a>[Velo bagnato solo dove serve](tecniche/acqua.md#velo-bagnato-solo-dove-serve) | nel porto di prova | Il velo d'acqua sopra pietra e legno rinuncia subito ai punti asciutti, senza calcolarne le luci. |
+| <a id="velo-bagnato-solo-su-chi-si-può-bagnare"></a>[Velo bagnato solo su chi si può bagnare](tecniche/acqua.md#velo-bagnato-solo-su-chi-si-può-bagnare) | scartata | Il velo d'acqua non si stende più sui pezzi che stanno sopra l'onda più alta del loro punto di riva. |
 | <a id="schiuma-e-bagnato-senza-calcoli-che-si-buttano"></a>[Schiuma e bagnato senza calcoli che si buttano](tecniche/acqua.md#schiuma-e-bagnato-senza-calcoli-che-si-buttano) | nel porto di prova | La schiuma e il bagnato lasciati dal mare (pietra, sabbia, grigio) saltano i conti che non arrivano nell'immagine. |
 | <a id="getti-e-veli-dacqua-che-cade"></a>[Getti e veli d'acqua che cade](tecniche/acqua.md#getti-e-veli-dacqua-che-cade) | nel porto di prova | Fa cadere l'acqua da scoli, gronde e sorgenti come una corda trasparente che si assottiglia e si spezza, e la fa scorrere aderente alla pietra dove trabocca. |
 
@@ -484,6 +485,7 @@ Schede complete: [tecniche/superfici.md](tecniche/superfici.md)
 | <a id="raccordi-fra-i-fogli-del-terreno"></a>[Raccordi fra i fogli del terreno](tecniche/superfici.md#raccordi-fra-i-fogli-del-terreno) | nel porto di prova | Chiude le fessure fra prati, muri e rupi da cui si vedeva il mare. |
 | <a id="suoli-cuciti-dalle-tavole-approvate"></a>[Suoli cuciti dalle tavole approvate](tecniche/superfici.md#suoli-cuciti-dalle-tavole-approvate) | in gioco | Ricava i terreni che si ripetono dalle tavole approvate, senza giunte visibili. |
 | <a id="sabbia-della-spiaggia-a-cinque-stati-con-orme"></a>[Sabbia della spiaggia a cinque stati, con orme](tecniche/superfici.md#sabbia-della-spiaggia-a-cinque-stati-con-orme) | in gioco | Sabbia asciutta, compatta, increspata, con conchiglie e smossa, con le orme di uno stivale che l'onda cancella. |
+| <a id="orme-scavate-nella-sabbia-che-franano-e-si-bagnano"></a>[Orme scavate nella sabbia, che franano e si bagnano](tecniche/superfici.md#orme-scavate-nella-sabbia-che-franano-e-si-bagnano) | in gioco | Gli stivali di Wren scavano la sabbia asciutta: la buca ha fondo, pareti in ombra e bordo rialzato, e quando il piede si alza le pareti franano. Nella sabbia bagnata l'orma è bassa e netta, con la suola leggibile, finché un'onda la cancella. |
 | <a id="sabbia-senza-i-conti-che-non-si-vedono"></a>[Sabbia senza i conti che non si vedono](tecniche/superfici.md#sabbia-senza-i-conti-che-non-si-vedono) | in gioco | La sabbia salta i sorteggi che non arrivano nell'immagine e cerca le orme solo nel riquadro dove ce ne sono. |
 | <a id="libreria-di-materiali-3d"></a>[Libreria di materiali 3D](tecniche/superfici.md#libreria-di-materiali-3d) | in gioco | Una raccolta di pietre, legni e suoli con rilievo, uguale per tutte le terre. |
 | <a id="superfici-proprie-di-stillmere"></a>[Superfici proprie di Stillmere](tecniche/superfici.md#superfici-proprie-di-stillmere) | in gioco | Dà a Stillmere le sue superfici, diverse da quelle delle altre terre. |
@@ -523,7 +525,8 @@ Schede complete: [tecniche/piante.md](tecniche/piante.md)
 | <a id="radure-morbide-nella-semina"></a>[Radure morbide nella semina](tecniche/piante.md#radure-morbide-nella-semina) | in gioco | Apre una radura attorno a un luogo senza cancellare gli alberi vicini. |
 | <a id="piante-del-porto-muri-rupe-e-pini"></a>[Piante del porto: muri, rupe e pini](tecniche/piante.md#piante-del-porto-muri-rupe-e-pini) | nel porto di prova | Fa crescere dalle fughe del muro armeria, finocchio marino, felce e muschio, e in cima alle rupi festuca, ginestrone, erica e pini quasi dritti. |
 | <a id="fiori-della-scogliera-seminati-per-suolo-vento-e-umidità"></a>[Fiori della scogliera seminati per suolo, vento e umidità](tecniche/piante.md#fiori-della-scogliera-seminati-per-suolo-vento-e-umidità) | in gioco | Porta armeria, finocchio marino, felce e muschio in tutto il porto, ciascuno dove nascerebbe davvero, al posto di una parte dei ciuffi d'erba ripetuti. |
-| <a id="cinque-fiori-di-costa-in-tre-livelli-sullo-stesso-foglio"></a>[Cinque fiori di costa in tre livelli sullo stesso foglio](tecniche/piante.md#cinque-fiori-di-costa-in-tre-livelli-sullo-stesso-foglio) | in prova | Aggiunge silene marina, vulneraria, camomilla di mare, jasione e ombelico di Venere senza texture né materiali nuovi. |
+| <a id="cinque-fiori-di-costa-in-tre-livelli-sullo-stesso-foglio"></a>[Cinque fiori di costa in tre livelli sullo stesso foglio](tecniche/piante.md#cinque-fiori-di-costa-in-tre-livelli-sullo-stesso-foglio) | in gioco | Aggiunge silene marina, vulneraria, camomilla di mare, jasione e ombelico di Venere senza texture né materiali nuovi. |
+| <a id="fiori-composti-dallalto-zona-per-zona"></a>[Fiori composti dall'alto, zona per zona](tecniche/piante.md#fiori-composti-dallalto-zona-per-zona) | in gioco | Distribuisce i fiori del porto secondo un disegno visto dall'alto: un colore per zona, masse fitte, vuoti voluti. |
 | <a id="piante-sempre-a-terra-nel-porto"></a>[Piante sempre a terra nel porto](tecniche/piante.md#piante-sempre-a-terra-nel-porto) | in gioco | Trova nel gioco ogni pianta staccata da terra o a sbalzo e la riporta sul terreno, spostandola il meno possibile. |
 | <a id="mucchio-dalghe-degli-orti"></a>[Mucchio d'alghe degli orti](tecniche/piante.md#mucchio-dalghe-degli-orti) | nel porto di prova | Un cumulo di alghe di spiaggia che si riconosce come concime: nastri di laminaria, ciuffi di fuco, lattuga di mare, una forca piantata dentro. |
 | <a id="alberi-pieni-del-porto-chiome-a-palchi-senza-trasparenza"></a>[Alberi pieni del porto: chiome a palchi senza trasparenza](tecniche/piante.md#alberi-pieni-del-porto-chiome-a-palchi-senza-trasparenza) | in gioco | Dà al porto alberi dalla chioma piena (corbezzolo, leccio, Hawserwood) che sfarfallano meno dei pini. |
@@ -569,6 +572,8 @@ Schede complete: [tecniche/wren.md](tecniche/wren.md)
 | <a id="peli-più-sottili-di-un-pixel"></a>[Peli più sottili di un pixel](tecniche/wren.md#peli-più-sottili-di-un-pixel) | in prova | Tiene leggibili ciglia e sopracciglia più sottili di un punto dello schermo. |
 | <a id="strisce-dei-capelli-ritagliate-sul-dipinto"></a>[Strisce dei capelli ritagliate sul dipinto](tecniche/wren.md#strisce-dei-capelli-ritagliate-sul-dipinto) | in prova | Ritaglia le ciocche sul disegno, così la scheda video non calcola il vuoto. |
 | <a id="versioni-per-la-distanza-con-le-espressioni"></a>[Versioni per la distanza con le espressioni](tecniche/wren.md#versioni-per-la-distanza-con-le-espressioni) | in prova | Tre versioni di Wren per la distanza, che conservano le espressioni. |
+| <a id="solo-le-espressioni-del-viso-che-si-usano"></a>[Solo le espressioni del viso che si usano](tecniche/wren.md#solo-le-espressioni-del-viso-che-si-usano) | nel porto di prova | All'importazione di Wren tiene le espressioni del viso che il gioco muove e lascia fuori dalla memoria le altre. |
+| <a id="immagini-di-spada-e-fodero-a-metà-lato"></a>[Immagini di spada e fodero a metà lato](tecniche/wren.md#immagini-di-spada-e-fodero-a-metà-lato) | nel porto di prova | Le sei immagini di spada e fodero entrano nel gioco a 2048 invece che a 4096. |
 | <a id="capelli-mossi-da-quattro-ossa"></a>[Capelli mossi da quattro ossa](tecniche/wren.md#capelli-mossi-da-quattro-ossa) | in prova | Muove i capelli con quattro ossa, lasciando ferme le radici. |
 | <a id="human-shaders-sul-volto-di-wren"></a>[Human Shaders sul volto di Wren](tecniche/wren.md#human-shaders-sul-volto-di-wren) | in prova | Materiali realistici per pelle, occhi e velo umido, presi da un progetto libero e adattati. |
 | <a id="confronto-con-ottica-lunga"></a>[Confronto con ottica lunga](tecniche/wren.md#confronto-con-ottica-lunga) | strumento in uso | Confronta volto e tavola con un'ottica che non deforma i lineamenti. |
@@ -584,9 +589,9 @@ Schede complete: [tecniche/wren.md](tecniche/wren.md)
 | <a id="pieghe-del-corpo-da-carne-simulata"></a>[Pieghe del corpo da carne simulata](tecniche/wren.md#pieghe-del-corpo-da-carne-simulata) | in prova | Fa piegare gomiti, polsi, spalle, ginocchia e anche senza che si schiaccino o si assottiglino. |
 | <a id="testa-e-mani-cucite-al-corpo"></a>[Testa e mani cucite al corpo](tecniche/wren.md#testa-e-mani-cucite-al-corpo) | in prova | Unisce la testa e le mani già approvate al corpo nuovo in una sola pelle, senza riga al collo e ai polsi. |
 | <a id="stivali-cintura-e-bracciale"></a>[Stivali, cintura e bracciale](tecniche/wren.md#stivali-cintura-e-bracciale) | in prova | Mette addosso al corpo nuovo stivali con risvolto, cintura con fibbia, borsa e pendenti, e bracciale allacciato, costruiti come oggetti veri. |
-| <a id="mosse-portate-su-uno-scheletro-di-misure-diverse"></a>[Mosse portate su uno scheletro di misure diverse](tecniche/wren.md#mosse-portate-su-uno-scheletro-di-misure-diverse) | in prova | fa fare al Wren vestito tutte le mosse già approvate, senza rianimarle. |
-| <a id="materiali-di-un-capo-portati-su-un-capo-nuovo"></a>[Materiali di un capo portati su un capo nuovo](tecniche/wren.md#materiali-di-un-capo-portati-su-un-capo-nuovo) | in prova | dà a giacca, calzoni e stivali nuovi il cuoio e la lana del Wren di prima, con pieghe, cuciture e usura al loro posto. |
-| <a id="camicia-e-farsetto-in-vista-suola-e-fibbia"></a>[Camicia e farsetto in vista, suola e fibbia](tecniche/wren.md#camicia-e-farsetto-in-vista-suola-e-fibbia) | in prova | toglie la giacca e mostra camicia e farsetto interi senza buchi al giro manica; dà a stivali e cintura una suola cucita e una fibbia forgiata. |
+| <a id="mosse-portate-su-uno-scheletro-di-misure-diverse"></a>[Mosse portate su uno scheletro di misure diverse](tecniche/wren.md#mosse-portate-su-uno-scheletro-di-misure-diverse) | in gioco | fa fare al Wren vestito tutte le mosse già approvate, senza rianimarle. |
+| <a id="materiali-di-un-capo-portati-su-un-capo-nuovo"></a>[Materiali di un capo portati su un capo nuovo](tecniche/wren.md#materiali-di-un-capo-portati-su-un-capo-nuovo) | in gioco | dà a giacca, calzoni e stivali nuovi il cuoio e la lana del Wren di prima, con pieghe, cuciture e usura al loro posto. |
+| <a id="camicia-e-farsetto-in-vista-suola-e-fibbia"></a>[Camicia e farsetto in vista, suola e fibbia](tecniche/wren.md#camicia-e-farsetto-in-vista-suola-e-fibbia) | in gioco | toglie la giacca e mostra camicia e farsetto interi senza buchi al giro manica; dà a stivali e cintura una suola cucita e una fibbia forgiata. |
 | <a id="farsetto-accorciato-senza-risimularlo"></a>[Farsetto accorciato senza risimularlo](tecniche/wren.md#farsetto-accorciato-senza-risimularlo) | in prova | alza l'orlo di un capo già approvato senza cambiarne forma, pieghe e trapunta. |
 | <a id="giacca-di-cuoio-sopra-il-farsetto"></a>[Giacca di cuoio sopra il farsetto](tecniche/wren.md#giacca-di-cuoio-sopra-il-farsetto) | in prova | veste il corpo nuovo con la giacca di cuoio aperta, maniche arrotolate e fodera di lino, che segue il busto anche a braccia aperte. |
 | <a id="camicia-e-calzoni-da-stoffa-simulata"></a>[Camicia e calzoni da stoffa simulata](tecniche/wren.md#camicia-e-calzoni-da-stoffa-simulata) | in prova | Veste il corpo nuovo con camicia, calzoni e farsetto separati che cadono con pieghe proprie e seguono ogni posa senza far uscire la pelle. |
@@ -676,6 +681,7 @@ Schede complete: [tecniche/fluidita.md](tecniche/fluidita.md)
 | <a id="il-sole-basso-non-ridisegna-ciò-che-è-già-al-buio"></a>[Il sole basso non ridisegna ciò che è già al buio](tecniche/fluidita.md#il-sole-basso-non-ridisegna-ciò-che-è-già-al-buio) | nel porto di prova | Al tramonto toglie dall'ombra del sole tutto ciò che la rupe e i muri tengono già in ombra, con la stessa immagine. |
 | <a id="copie-per-le-ombre-che-nessuno-legge"></a>[Copie per le ombre che nessuno legge](tecniche/fluidita.md#copie-per-le-ombre-che-nessuno-legge) | nel porto di prova | Toglie dalla memoria video la seconda copia dei modelli quando il motore non può usarla. |
 | <a id="muri-che-nascondono-nel-porto"></a>[Muri che nascondono nel porto](tecniche/fluidita.md#muri-che-nascondono-nel-porto) | nel porto di prova | Quello che sta dietro muri, tetti e rocce non viene disegnato (occlusion culling). |
+| <a id="cittadina-che-si-carica-da-vicino"></a>[Cittadina che si carica da vicino](tecniche/fluidita.md#cittadina-che-si-carica-da-vicino) | nel porto di prova | La cittadina di levante compare intera solo quando Wren ci arriva; da lontano se ne disegna la sagoma. |
 | <a id="ombre-leggere-delle-piante-basse"></a>[Ombre leggere delle piante basse](tecniche/fluidita.md#ombre-leggere-delle-piante-basse) | nel porto di prova | I ciuffi d'erba gettano l'ombra con la forma più semplice, e quelli lontani non ne gettano. |
 | <a id="ombra-del-ciuffo-lontano-sui-ciuffi-a-mezza-distanza"></a>[Ombra del ciuffo lontano sui ciuffi a mezza distanza](tecniche/fluidita.md#ombra-del-ciuffo-lontano-sui-ciuffi-a-mezza-distanza) | nel porto di prova | L'erba fra 8 e 26 m getta l'ombra con la forma del livello lontano. |
 | <a id="piante-ferme-nellombra-delle-lanterne"></a>[Piante ferme nell'ombra delle lanterne](tecniche/fluidita.md#piante-ferme-nellombra-delle-lanterne) | nel porto di prova | Le piante vicine a una lanterna le prestano una sola sagoma ferma: la lanterna disegna le ombre una volta e le tiene, invece di rifarle a ogni fotogramma. |
@@ -683,12 +689,16 @@ Schede complete: [tecniche/fluidita.md](tecniche/fluidita.md)
 | <a id="livelli-di-dettaglio-per-rocce-con-le-uv-spezzate"></a>[Livelli di dettaglio per rocce con le UV spezzate](tecniche/fluidita.md#livelli-di-dettaglio-per-rocce-con-le-uv-spezzate) | scartata | Dà alle rupi e alla secca i livelli lontani che Godot non riusciva a fare. |
 | <a id="vento-spento-sulle-foglie-lontane"></a>[Vento spento sulle foglie lontane](tecniche/fluidita.md#vento-spento-sulle-foglie-lontane) | nel porto di prova | Il livello più lontano di piante basse e pini sta fermo: da lì il vento sposta circa un punto. |
 | <a id="vento-delle-piante-con-lorologio-del-mare"></a>[Vento delle piante con l'orologio del mare](tecniche/fluidita.md#vento-delle-piante-con-lorologio-del-mare) | nel porto di prova | Le piante basse si muovono come prima, ma il tempo del vento lo dà il gioco e non il motore. |
+| <a id="vento-delle-foglie-calcolato-nel-mondo"></a>[Vento delle foglie calcolato nel mondo](tecniche/fluidita.md#vento-delle-foglie-calcolato-nel-mondo) | in prova | La spinta del vento si somma alla foglia già al suo posto nel mondo, senza riportarla prima nel modello. |
+| <a id="foglie-lette-meno-fini-con-fsr-2"></a>[Foglie lette meno fini con FSR 2](tecniche/fluidita.md#foglie-lette-meno-fini-con-fsr-2) | in prova | Con FSR 2 le immagini delle foglie si leggono alla finezza che decide il motore, senza la nitidezza in più chiesta dal nostro shader. |
+| <a id="foglie-senza-rilievo-dal-secondo-livello"></a>[Foglie senza rilievo dal secondo livello](tecniche/fluidita.md#foglie-senza-rilievo-dal-secondo-livello) | in prova | Le piante basse oltre i primi metri (5-8 secondo la pianta) non leggono più il rilievo della singola foglia. |
 | <a id="fili-derba-con-meno-tratti"></a>[Fili d'erba con meno tratti](tecniche/fluidita.md#fili-derba-con-meno-tratti) | nel porto di prova | I ciuffi di festuca hanno fili fatti di meno pezzi. |
 | <a id="regolarità-misurata-camminando"></a>[Regolarità misurata camminando](tecniche/fluidita.md#regolarità-misurata-camminando) | strumento in uso | Misura la durata di ogni fotogramma lungo i percorsi del porto, per trovare gli scatti che le medie nascondono. |
 | <a id="fsr-2-al-67-e-scheda-prestazioni"></a>[FSR 2 al 67% e scheda Prestazioni](tecniche/fluidita.md#fsr-2-al-67-e-scheda-prestazioni) | in gioco | Disegna il 3D più piccolo e lo ricostruisce alla grandezza dello schermo; chi gioca sceglie quanto dal menu Prestazioni. |
 | <a id="limite-a-30-fotogrammi-al-secondo"></a>[Limite a 30 fotogrammi al secondo](tecniche/fluidita.md#limite-a-30-fotogrammi-al-secondo) | in gioco | Tiene il gioco a 30 fotogrammi regolari, per chi preferisce un ritmo costante. |
 | <a id="piante-piccole-fuori-dallombra-del-cielo-aperto"></a>[Piante piccole fuori dall'ombra del cielo aperto](tecniche/fluidita.md#piante-piccole-fuori-dallombra-del-cielo-aperto) | nel porto di prova | Le piante sotto i 70 cm non entrano nell'ombra della luce del cielo, dove non lasciavano traccia. |
 | <a id="luci-delle-stanze-a-metà-memoria-e-tetto-per-il-porto"></a>[Luci delle stanze a metà memoria e tetto per il porto](tecniche/fluidita.md#luci-delle-stanze-a-metà-memoria-e-tetto-per-il-porto) | in gioco | Le quattro stanze occupano meno memoria con la stessa immagine, e GitHub avvisa quando il porto cresce troppo. |
+| <a id="ruvidità-e-occlusione-in-formato-leggero"></a>[Ruvidità e occlusione in formato leggero](tecniche/fluidita.md#ruvidità-e-occlusione-in-formato-leggero) | in gioco | Le immagini che dicono quanto una superficie è ruvida e dove fa ombra occupano metà memoria, a pari risoluzione. |
 | <a id="texture-intere-solo-da-vicino"></a>[Texture intere solo da vicino](tecniche/fluidita.md#texture-intere-solo-da-vicino) | in prova | Un luogo tiene sempre in memoria una copia piccola delle sue texture (512 pixel); quelle intere si leggono dal disco quando la telecamera si avvicina ed escono quando se ne va. Non manca mai niente: se il disco è in ritardo, per un momento un muro è meno nitido. |
 | <a id="stanza-finta-dietro-le-finestre"></a>[Stanza finta dietro le finestre](tecniche/fluidita.md#stanza-finta-dietro-le-finestre) | in gioco | Da lontano una stanza non è in memoria: al suo posto si vedono le sue fotografie, stese sulla sagoma che già serve per le ombre. Hanno la profondità giusta mentre si cammina e la luce dell'ora e del fuoco. La stanza vera entra a 20 m ed esce a 26. |
 | <a id="modelli-letti-dal-disco-solo-quando-si-vedono"></a>[Modelli letti dal disco solo quando si vedono](tecniche/fluidita.md#modelli-letti-dal-disco-solo-quando-si-vedono) | in gioco | Le armi, gli oggetti rapidi e i vestiti tengono nei loro dati solo il nome del modello: le immagini entrano in memoria quando qualcosa li mostra ed escono quando nessuno li usa più. |
@@ -822,6 +832,7 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 |---|---|---|
 | [Acqua senza copia dello schermo](tecniche/acqua.md#acqua-senza-copia-dello-schermo) | in gioco | Non ancora giudicabile |
 | [Velo bagnato solo dove serve](tecniche/acqua.md#velo-bagnato-solo-dove-serve) | nel porto di prova | Buona, guadagno trascurabile |
+| [Velo bagnato solo su chi si può bagnare](tecniche/acqua.md#velo-bagnato-solo-su-chi-si-può-bagnare) | scartata | Scartata |
 | [Schiuma e bagnato senza calcoli che si buttano](tecniche/acqua.md#schiuma-e-bagnato-senza-calcoli-che-si-buttano) | nel porto di prova | Buona, guadagno trascurabile |
 | [Ombra del sole con metà letture](tecniche/luce.md#ombra-del-sole-con-metà-letture) | in gioco | Buona, adottata |
 | [Massi e radici con ombra leggera](tecniche/luce.md#massi-e-radici-con-ombra-leggera) | in gioco | Non buona per la fluidità |
@@ -835,6 +846,8 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 | [Pini a bordo netto con FSR 2](tecniche/piante.md#pini-a-bordo-netto-con-fsr-2) | nel porto di prova | Buona |
 | [Foglie ritagliate sulla forma](tecniche/piante.md#foglie-ritagliate-sulla-forma) | nel porto di prova | Buona |
 | [Versioni per la distanza con le espressioni](tecniche/wren.md#versioni-per-la-distanza-con-le-espressioni) | in prova | Buona con riserva |
+| [Solo le espressioni del viso che si usano](tecniche/wren.md#solo-le-espressioni-del-viso-che-si-usano) | nel porto di prova | Buona |
+| [Immagini di spada e fodero a metà lato](tecniche/wren.md#immagini-di-spada-e-fodero-a-metà-lato) | nel porto di prova | Buona |
 | [Ombra leggera per le lanterne](tecniche/wren.md#ombra-leggera-per-le-lanterne) | in prova | Non ancora giudicabile |
 | [Dissolvenza in lontananza](tecniche/fluidita.md#dissolvenza-in-lontananza) | in gioco | Buona |
 | [Stesso punto di misura per i livelli di dettaglio](tecniche/fluidita.md#stesso-punto-di-misura-per-i-livelli-di-dettaglio) | in gioco | Buona come correzione di un difetto |
@@ -862,6 +875,7 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 | [Il sole basso non ridisegna ciò che è già al buio](tecniche/fluidita.md#il-sole-basso-non-ridisegna-ciò-che-è-già-al-buio) | nel porto di prova | Da tenere |
 | [Copie per le ombre che nessuno legge](tecniche/fluidita.md#copie-per-le-ombre-che-nessuno-legge) | nel porto di prova | Buona |
 | [Muri che nascondono nel porto](tecniche/fluidita.md#muri-che-nascondono-nel-porto) | nel porto di prova | Buona |
+| [Cittadina che si carica da vicino](tecniche/fluidita.md#cittadina-che-si-carica-da-vicino) | nel porto di prova | Buona, in grigio |
 | [Ombre leggere delle piante basse](tecniche/fluidita.md#ombre-leggere-delle-piante-basse) | nel porto di prova | Buona, guadagno piccolo, immagine da guardare |
 | [Ombra del ciuffo lontano sui ciuffi a mezza distanza](tecniche/fluidita.md#ombra-del-ciuffo-lontano-sui-ciuffi-a-mezza-distanza) | nel porto di prova | Buona |
 | [Piante ferme nell'ombra delle lanterne](tecniche/fluidita.md#piante-ferme-nellombra-delle-lanterne) | nel porto di prova | Guadagno piccolo ma misurato |
@@ -874,6 +888,7 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 | [Limite a 30 fotogrammi al secondo](tecniche/fluidita.md#limite-a-30-fotogrammi-al-secondo) | in gioco | Buona per chi vuole un ritmo costante |
 | [Piante piccole fuori dall'ombra del cielo aperto](tecniche/fluidita.md#piante-piccole-fuori-dallombra-del-cielo-aperto) | nel porto di prova | Buona, guadagno piccolo |
 | [Luci delle stanze a metà memoria e tetto per il porto](tecniche/fluidita.md#luci-delle-stanze-a-metà-memoria-e-tetto-per-il-porto) | in gioco | Buona per la memoria, da confermare in fps |
+| [Ruvidità e occlusione in formato leggero](tecniche/fluidita.md#ruvidità-e-occlusione-in-formato-leggero) | in gioco | Buona per la memoria |
 | [Texture intere solo da vicino](tecniche/fluidita.md#texture-intere-solo-da-vicino) | in prova | Da rivedere |
 | [Stanza finta dietro le finestre](tecniche/fluidita.md#stanza-finta-dietro-le-finestre) | in gioco | Da tenere |
 | [Modelli letti dal disco solo quando si vedono](tecniche/fluidita.md#modelli-letti-dal-disco-solo-quando-si-vedono) | in gioco | Buona |
@@ -887,6 +902,7 @@ Non rifarle senza un motivo nuovo: il perché è nella scheda.
 - Gradoni e sponde prefabbricati nel torrente: in [Torrente a pozze e salti](tecniche/acqua.md#torrente-a-pozze-e-salti)
 - Settimo strato di ghiaia nel terreno: in [Torrente a pozze e salti](tecniche/acqua.md#torrente-a-pozze-e-salti)
 - [Acqua a strati dipinti](tecniche/acqua.md#acqua-a-strati-dipinti)
+- [Velo bagnato solo su chi si può bagnare](tecniche/acqua.md#velo-bagnato-solo-su-chi-si-può-bagnare)
 - Striscia di nuvole cotta attorno all'orizzonte: in [Nuvole che vivono](tecniche/cielo.md#nuvole-che-vivono)
 - [Sagome d'ombra con meno triangoli](tecniche/luce.md#sagome-dombra-con-meno-triangoli)
 - Luce in pelle e capelli di Wren, piume e ali: in [Luce che attraversa i materiali](tecniche/luce.md#luce-che-attraversa-i-materiali)

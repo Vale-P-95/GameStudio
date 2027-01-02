@@ -29,7 +29,7 @@ RADICE = Path(__file__).resolve().parents[3]
 TERRENI = [("narrows_riva", "riva_porto")] + [("narrows_porto", n + "_terra") for n in ("cava", "vedetta", "discesa", "corderia", "scaletta")]
 ZONA = "src/levels/narrows_porto/zone/"
 OSPITI = ((0, "vedetta_erba.tres"), (999, "cava_piante.tres"))  # a ponente di x, la lista che prende la pianta
-FISSE = {"WallPlants", "CrackPlants", "CengiaPiante", "Ortaggi", "TrialTrees", "TrialTufts"}
+FISSE = {"WallPlants", "CrackPlants", "Pennyworts", "CengiaPiante", "Ortaggi", "TrialTrees", "TrialTufts"}
 # quanto e' larga la pianta che deve stare sul terreno, e quanto posto vuole intorno (m, a misura 1)
 PIEDE = {"pino": 0.5, "ginestrone": 0.75, "erica": 0.42, "festuca": 0.24, "armeria": 0.2, "finocchio": 0.24}
 POSTO = {"pino": 2.0, "ginestrone": 0.6, "erica": 0.35, "festuca": 0.10, "armeria": 0.15, "finocchio": 0.2}

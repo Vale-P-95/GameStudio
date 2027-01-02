@@ -14,7 +14,7 @@ const HANGING := 0.25
 const FALL := 1.0
 const TREES: Array[String] = ["pino", "gomena", "leccio", "corbezzolo"]
 ## They grow sideways from the cracks of a wall: what is under them says nothing.
-const ON_A_WALL: Array[String] = ["WallPlants", "CrackPlants"]
+const ON_A_WALL: Array[String] = ["WallPlants", "CrackPlants", "Pennyworts"]
 const SHOWN := 12
 
 var _lines: Array[Dictionary] = []

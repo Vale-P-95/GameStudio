@@ -17,6 +17,7 @@ var _ballast: CanvasLayer
 
 
 func _open_level() -> void:
+	_upscaler = GraphicsSettings.Upscaler.TEMPORAL
 	await super()
 	_rebuild(true)
 	_whole_scale = QUALITY_SCALE

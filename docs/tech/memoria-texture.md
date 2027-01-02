@@ -98,3 +98,14 @@ La lente dei costi conta ora anche i triangoli delle ombre che nessuna parte del
 ## Fonti
 
 - [Godot, Importing images](https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_images.html)
+
+## Ruvidità e occlusione in BC1
+
+Eccezione a `high_quality=true` (2/1/2027): sedici `_orm` di `assets/art/environments/narrows_porto/` sono in BC1, metà memoria a pari risoluzione. Gli originali non cambiano; per tornare indietro si rimette `compress/high_quality=true` e si reimporta.
+
+| Dove | Immagini | MB prima → dopo |
+| --- | --- | --- |
+| Esterni | pietra, arenaria, scisto, pietra con licheni, lastra, quercia argentata, stoccafisso, tela di sacco | 34,7 → 17,3 |
+| Stanze | legno chiaro, rovere scuro, intonaco a calce, pietra scalpellata, legno calpestato, corda, terracotta, testa di ceppo | 110,7 → 55,3 |
+
+Le righe delle stanze contano solo con la stanza vicina (`NearTextures`, `RoomSwap`): lontano dalle case il guadagno è quello degli esterni, 17,3 MB. Le altre restano in BC7 perché si vedrebbe o perché hanno il metallo: elenco, numeri e prova da superare nella [scheda](../tecniche/fluidita.md#ruvidità-e-occlusione-in-formato-leggero). Colori e normali restano sempre in BC7.

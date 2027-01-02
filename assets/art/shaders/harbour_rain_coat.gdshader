@@ -22,7 +22,7 @@ uniform float darkening : hint_range(0.0, 1.0) = 0.7;
 // How high standing water comes over the floors of the map (m), where there is the least and the
 // most of it. The slabs lie 11 to 16 mm over them and the joints 3.
 uniform vec2 standing = vec2(-0.004, 0.0165);
-uniform float sea_level = -0.3;
+global uniform float sea_level;
 // Height of the paving of the quay (m), for where a roof hides it from the map.
 uniform float quay = 3.5;
 // Heights (m) between which the beach, that drinks all the water, gives way to stone.
