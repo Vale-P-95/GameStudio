@@ -44,18 +44,33 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Cinque fiori di costa in tre livelli sullo stesso foglio
 - **Che cosa fa:** Aggiunge silene marina, vulneraria, camomilla di mare, jasione e ombelico di Venere senza texture né materiali nuovi.
-- **Stato:** in prova. Modelli pronti dal 2/1/2027, non ancora seminati nel porto.
-- **Dove sta:** `tools/blender/narrows_porto_verde/fiori_porto.py`, `fiori_2027` in `foglie_porto.py`, `assets/art/environments/narrows_riva/fiori_porto.glb`.
-- **Costo:** nessuna texture nuova: petali e foglie stanno nei due spazi che nel foglio erano vuoti. File di 3,2 MB. Triangoli da vicino da 1.400 a 9.900, da 7 m da 160 a 1.480, da 22 m da 38 a 318. Chiamate di disegno e fps si misurano dopo la semina.
+- **Stato:** in gioco dal 2/1/2027 (scelta di Valerio, 00:36 UTC).
+- **Dove sta:** `tools/blender/narrows_porto_verde/fiori_porto.py`, `fiori_2027` in `foglie_porto.py`, `assets/art/environments/narrows_riva/fiori_porto.glb`; semina in `semina_composta.py` (parti comuni in `semina_comune.py`), nodi `Flowers` e `Pennyworts` in `harbour_shore.tscn`, liste `fiori_terra.tres` e `fiori_fughe.tres`.
+- **Costo:** nessuna texture nuova: petali e foglie stanno nei due spazi che nel foglio erano vuoti. File di 3,2 MB. Triangoli da vicino da 1.400 a 9.900, da 7 m da 160 a 1.480, da 22 m da 38 a 318. Su quindici viste uguali, prima e dopo (1280 × 720, disegno software), i triangoli cambiano fra -1,2% e +2,3% e le chiamate di disegno salgono da 1 a 66. Memoria video: circa 2 MB in più (le forme). Sul PC (GTX 1660 Super, FSR 2 al 67%, mediana di 3 giri): in QHD da -1 a 0 fps in 14 viste, in Full HD da -2 a +1; il promontorio al tramonto in Full HD, ripetuto con 12 misure per versione, dà la stessa media (circa 57,5 fps) e un 1% peggiore tra 49 e 55 con i fiori; un calo a 29 è uscito nella versione senza fiori, quindi non viene da loro e la causa non è nota.
 - **Fonte:** inventata, guardando foto vere di ogni specie ([elenco](../ricerche/vegetazione-costiera/README.md)).
-- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/cinque-fiori-modelli-2027-01-02.jpg)
-- **Esito in breve:** cinque specie riconoscibili, zero texture in più
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/cinque-fiori-semina-2027-01-02.jpg)
+- **Esito in breve:** cinque specie riconoscibili, zero texture in più, 1.085 piante al posto di 840 ciuffi
 - **Problema:** nel porto i fiori erano di pochi tipi, e ogni foglio o materiale nuovo costa memoria e chiamate di disegno.
 - **Come funziona:** da vicino ogni petalo, calice e campanella è modellato. Le versioni leggere nascono dalle stesse foglie: ne resta una ogni tre, poi una ogni dieci circa, allargata per coprire la stessa area, e il fiore diventa un disegno intero con gli stessi colori. Nei capolini la luce segue la palla e non il singolo fiorellino, così la testa non diventa scura da vicino e chiara da lontano.
-- **Come si usa:** un nodo `ShorePlants` con questa libreria, materiale `foglie_rupe`, distanze 7, 22 e 120 m.
+- **Dove nascono:** secondo il disegno di [fiori composti dall'alto](#fiori-composti-dallalto-zona-per-zona). La prima semina, una specie per ogni tipo di suolo ma con gruppetti uguali ovunque, è stata scartata: sembrava a caso.
+- **Come si usa:** un nodo `ShorePlants` con questa libreria, materiale `foglie_rupe`, distanze 7, 22 e 120 m (9, 20 e 60 nelle fughe). Per riseminare: liste di prima da git, poi `harbour_plants.tscn`, `ground_faces.tscn` e `semina_composta.py CARTELLA`.
 - **Misurato (banco di prova nel cloud, punti di uno schermo a 1440 righe, versione vicina contro leggera alla distanza del cambio):** nelle quattro specie da terra i punti coperti cambiano fra -15% e +20%, la tinta media al massimo di 19 su 255.
 - **Limiti:** il cambio resta netto, non sfumato: si giudica camminando nel porto. Su un fondo scuro il rovescio delle foglie è quasi nero.
-- **Provato e scartato:** lana del calice fino a metà fiore (la vulneraria pareva una margherita grigia), fiorellini della vulneraria aperti a raggiera (margherite: ora scaglie lanose embricate che chiudono il capolino), steli a strisce in croce (se ne vedeva il rovescio, neri: ora tre facce, stessi triangoli), foglia della camomilla con tredici coppie di fili (da vicino una felce piena), silene con i soli getti (buco in mezzo: ora un tappeto di foglie basse).
+- **Provato e scartato:** ombelico con foglie tutte della stessa luce (all'ombra si fondevano in una macchia verde piatta, come un adesivo: ora la conca è più scura dell'orlo, le foglie contro il muro più scure di quelle davanti, e ogni pianta è girata a modo suo), due forme per specie nella stessa zona (fino a 129 chiamate di disegno in più per vista: ora una forma per specie in ogni parte del porto), jasione sparsa su tutta la cima dei muretti (piante in mezzo a lastre lisce), ombelico sulla rupe curva (la roccia lo inghiotte), lana del calice fino a metà fiore (la vulneraria pareva una margherita grigia), fiorellini della vulneraria aperti a raggiera (margherite: ora scaglie lanose embricate che chiudono il capolino), steli a strisce in croce (se ne vedeva il rovescio, neri: ora tre facce, stessi triangoli), foglia della camomilla con tredici coppie di fili (da vicino una felce piena), silene con i soli getti (buco in mezzo: ora un tappeto di foglie basse).
+
+### Fiori composti dall'alto, zona per zona
+- **Che cosa fa:** Distribuisce i fiori del porto secondo un disegno visto dall'alto: un colore per zona, masse fitte, vuoti voluti.
+- **Stato:** in gioco dal 2/1/2027, scelta da Valerio (D-143); fps sul PC da misurare.
+- **Dove sta:** disegno in `tools/blender/narrows_porto_verde/composizione_fiori.json`, semina in `semina_composta.py`, liste in `src/levels/narrows_porto/riva/` e `zone/`.
+- **Costo:** su sette viste uguali, prima e dopo (1280 × 720, disegno software): chiamate di disegno da -1% a -14%, triangoli da -12% a +5% (il massimo al piede dello scivolo). Sul PC (GTX 1660 Super, QHD con FSR 2 al 67%, tre giri alternati, 12 viste) undici cambiano di meno di 1 fps; lo scivolo dal basso al tramonto va da 70,1 a 69,4. Memoria +2 MB.
+- **Fonte:** inventata, dall'osservazione di Valerio del 2/1/2027.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/fiori-composizione-mappa-2027-01-02.jpg)
+- **Esito in breve:** ogni zona si riconosce dal suo colore, con meno piante di prima
+- **Problema:** ogni specie aveva lo stesso numero di gruppetti e la stessa distanza in tutto il porto: tutte ovunque, nessuna dominante.
+- **Come funziona:** ogni massa è una linea con una larghezza in ogni punto. I posti si cercano a caso dentro la massa, sul prato, fuori da percorsi, cespugli e cubi delle lanterne; la distanza fra le piante cresce verso il bordo e un rumore lo frastaglia. I ciuffi d'erba coperti lasciano il posto. L'armeria dei prati fuori dalle masse torna festuca.
+- **Come si usa:** si cambia il disegno, poi `harbour_plants.tscn`, `ground_faces.tscn` e `semina_composta.py CARTELLA USCITA` partendo dalle liste di 47e99ac3; si copiano in `riva/` e `zone/` le liste di USCITA, e quelle che non ha scritto si lasciano come in 47e99ac3.
+- **Limiti:** jasione e silene si leggono solo da vicino; la massa gialla di levante si vede da pochi punti del percorso.
+- **Provato e scartato:** masse larghe e rade (belle sulla mappa, invisibili camminando), jasione sul prato alto sopra la cava e sotto la strada (troppo pallida da sei metri), misura media delle piante (vulneraria ora 1,28 volte, jasione 1,15).
 
 ### Piante sempre a terra nel porto
 - **Che cosa fa:** Trova nel gioco ogni pianta staccata da terra o a sbalzo e la riporta sul terreno, spostandola il meno possibile.
