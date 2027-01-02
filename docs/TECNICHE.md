@@ -326,7 +326,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 13 | 8 | 4 |
 | [Luce e ombre](#luce-e-ombre) | 41 | 8 | 21 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 7 | 4 | 1 |
-| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 37 | 11 | 10 |
+| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 37 | 12 | 10 |
 | [Piante](#piante) | 24 | 11 | 6 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 42 | 4 | 2 |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
@@ -485,7 +485,7 @@ Schede complete: [tecniche/superfici.md](tecniche/superfici.md)
 | <a id="raccordi-fra-i-fogli-del-terreno"></a>[Raccordi fra i fogli del terreno](tecniche/superfici.md#raccordi-fra-i-fogli-del-terreno) | nel porto di prova | Chiude le fessure fra prati, muri e rupi da cui si vedeva il mare. |
 | <a id="suoli-cuciti-dalle-tavole-approvate"></a>[Suoli cuciti dalle tavole approvate](tecniche/superfici.md#suoli-cuciti-dalle-tavole-approvate) | in gioco | Ricava i terreni che si ripetono dalle tavole approvate, senza giunte visibili. |
 | <a id="sabbia-della-spiaggia-a-cinque-stati-con-orme"></a>[Sabbia della spiaggia a cinque stati, con orme](tecniche/superfici.md#sabbia-della-spiaggia-a-cinque-stati-con-orme) | in gioco | Sabbia asciutta, compatta, increspata, con conchiglie e smossa, con le orme di uno stivale che l'onda cancella. |
-| <a id="orme-scavate-nella-sabbia-che-franano-e-si-bagnano"></a>[Orme scavate nella sabbia, che franano e si bagnano](tecniche/superfici.md#orme-scavate-nella-sabbia-che-franano-e-si-bagnano) | in prova | Gli stivali di Wren scavano la sabbia asciutta: la buca ha fondo, pareti in ombra e bordo rialzato, e quando il piede si alza le pareti franano. Nella sabbia bagnata l'orma è bassa e netta, con la suola leggibile, finché un'onda la cancella. |
+| <a id="orme-scavate-nella-sabbia-che-franano-e-si-bagnano"></a>[Orme scavate nella sabbia, che franano e si bagnano](tecniche/superfici.md#orme-scavate-nella-sabbia-che-franano-e-si-bagnano) | in gioco | Gli stivali di Wren scavano la sabbia asciutta: la buca ha fondo, pareti in ombra e bordo rialzato, e quando il piede si alza le pareti franano. Nella sabbia bagnata l'orma è bassa e netta, con la suola leggibile, finché un'onda la cancella. |
 | <a id="sabbia-senza-i-conti-che-non-si-vedono"></a>[Sabbia senza i conti che non si vedono](tecniche/superfici.md#sabbia-senza-i-conti-che-non-si-vedono) | in gioco | La sabbia salta i sorteggi che non arrivano nell'immagine e cerca le orme solo nel riquadro dove ce ne sono. |
 | <a id="libreria-di-materiali-3d"></a>[Libreria di materiali 3D](tecniche/superfici.md#libreria-di-materiali-3d) | in gioco | Una raccolta di pietre, legni e suoli con rilievo, uguale per tutte le terre. |
 | <a id="superfici-proprie-di-stillmere"></a>[Superfici proprie di Stillmere](tecniche/superfici.md#superfici-proprie-di-stillmere) | in gioco | Dà a Stillmere le sue superfici, diverse da quelle delle altre terre. |
