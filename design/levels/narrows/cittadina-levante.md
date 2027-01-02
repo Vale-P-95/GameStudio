@@ -95,7 +95,7 @@ Controllati con lo script: gli otto percorsi non hanno vuoti né urti; fra le ca
 
 ### Marea
 
-Quote da `maree.md` (proposta, non ancora scelta): alta media +0,42, viva +0,67; bassa media -1,22. Con quelle:
+Quote da `maree.md`, **scelte da Valerio (D-141, marea media)**; durata del giorno e scorrere delle ore sono ancora aperti: alta media +0,42, viva +0,67; bassa media -1,22. Con quelle:
 
 - Il molo a +3,5 resta sempre asciutto.
 - Il guado ha il fondo a -1,1. Oltre 1,2 m d'acqua Wren viene riportata indietro: nei giorni medi si passa per circa il 70% del tempo e si corre per circa il 45%.
@@ -143,7 +143,7 @@ Totale 350 MB, circa 3.015 con il porto. Restano fuori le persone, che non sono 
 ### Come riprendere il passo 1
 
 - **Che cosa fare:** portare nel gioco i volumi di ponte, guado, molo dei pescatori e mercato. `python3 tools/blender/narrows_porto/zone/cittadina.py scrivi` li esporta in `cittadina_grigio.json`. Saline e sentiero servono solo in grigio, per arrivarci.
-- **Prima di cominciare:** controllare se le quote della marea sono state scelte e alzare il sentiero a mare fra spiaggia e saline.
+- **Prima di cominciare:** le quote della marea sono quelle qui sopra (D-141); alzare il sentiero a mare fra spiaggia e saline.
 - **Da provare:** Wren percorre ponte, guado, molo e piazza senza bloccarsi; capriola e scavalco; misura degli fps dalla piazza e dalla porta alta, che in grigio serve anche se è del passo 4.
 - **Finito quando:** c'è un video girato nel gioco con Wren, le misure sono scritte qui e Valerio l'ha visto.
 
