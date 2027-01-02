@@ -132,6 +132,11 @@ func lie_at(at: Transform3D, moves: bool) -> void:
 	_moving = moves
 
 
+## It has been put somewhere else at once: nothing is drawn on the way there.
+func jumped() -> void:
+	_platform.reset_physics_interpolation()
+
+
 ## Hands it over to whoever drives it, or back: then it lies still at the nearer stop.
 func drive(by_other: bool) -> void:
 	driven = by_other

@@ -15,9 +15,9 @@
 ## day; "stiff": the boat only goes up and down with half the wave, as it did before it floated by
 ## its weight.
 ##
-## "haul": "hold" or "wave": she begins at the first corner of "wren", on the raft or on a landing,
+## "haul": "hold" or "wave": she begins at the first corner of "wren", on raft or landing,
 ## and after a second hauls it over, holding the key or tapping it with the waves. The figures of
-## every frame go to <folder>/<shot>/haul.csv: seconds of hauling, speed of the raft (m/s), pull (N),
+## every frame go to <folder>/<shot>/haul.csv: seconds of hauling, speed (m/s), pull (N),
 ## water on her side (-1 to 1), her whole weight in it (0 or 1), metres gone.
 extends Node3D
 

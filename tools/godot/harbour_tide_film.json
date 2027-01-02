@@ -7,10 +7,10 @@
 "onde_calmo": {"light": "narrows_noon", "eye": [13.2, 2.3, 9.4], "at": [8.0, 1.2, 3.2], "fov": 50, "seconds": 11, "sea": [0.667, 0.667]},
 "onde_mosso": {"light": "narrows_noon", "eye": [13.2, 2.3, 9.4], "at": [8.0, 1.2, 3.2], "fov": 50, "seconds": 11, "sea": [0.667, 0.667], "swell": 0.45},
 "onde_wren": {"light": "narrows_noon", "eye": [13.2, 2.6, 8.6], "at": [8.0, 1.3, 3.4], "fov": 50, "seconds": 9, "sea": [0.667, 0.667], "wren": [[8.3, 6.0], [8.3, 3.7]]},
-"tiro_andata_calmo": {"light": "narrows_noon", "eye": [-16.7, 3.2, 14.0], "at": [-16.7, 0.9, 5.5], "fov": 62, "sea": [0.667, 0.667], "from_height": 1.4, "seconds": 12.5, "far": true, "haul": "hold", "wren": [[-10.95, 5.6]]},
-"tiro_ritorno_calmo": {"light": "narrows_noon", "eye": [-16.7, 3.2, 14.0], "at": [-16.7, 0.9, 5.5], "fov": 62, "sea": [0.667, 0.667], "from_height": 1.4, "seconds": 12.5, "haul": "wave", "wren": [[-22.4, 5.6]]},
-"tiro_andata_mosso": {"light": "narrows_noon", "eye": [-16.7, 3.2, 14.0], "at": [-16.7, 0.9, 5.5], "fov": 62, "sea": [0.667, 0.667], "from_height": 1.4, "seconds": 12.5, "swell": 0.45, "far": true, "haul": "hold", "wren": [[-10.95, 5.6]]},
-"tiro_ritorno_mosso": {"light": "narrows_noon", "eye": [-16.7, 3.2, 14.0], "at": [-16.7, 0.9, 5.5], "fov": 62, "sea": [0.667, 0.667], "from_height": 1.4, "seconds": 12.5, "swell": 0.45, "haul": "wave", "wren": [[-22.4, 5.6]]},
-"tiro_richiamo": {"light": "narrows_noon", "eye": [-16.7, 3.2, 14.0], "at": [-16.7, 0.9, 5.5], "fov": 62, "sea": [0.667, 0.667], "from_height": 1.4, "seconds": 12.5, "haul": "hold", "wren": [[-8.15, 5.4]]},
-"tiro_vicino": {"light": "narrows_noon", "eye": [-13.0, 2.7, 8.6], "at": [-16.5, 1.5, 5.0], "fov": 50, "sea": [0.667, 0.667], "from_height": 1.4, "seconds": 8, "from": 2, "far": true, "haul": "wave", "wren": [[-10.95, 5.6]]}
+"tiro_andata_calmo": {"light": "narrows_noon", "eye": [-21.0, 3.2, 15.0], "at": [-16.2, 0.9, 5.0], "fov": 62, "sea": [0.667, 0.667], "from_height": 1.4, "seconds": 12.5, "far": true, "haul": "hold", "wren": [[-10.95, 5.6]]},
+"tiro_ritorno_calmo": {"light": "narrows_noon", "eye": [-21.0, 3.2, 15.0], "at": [-16.2, 0.9, 5.0], "fov": 62, "sea": [0.667, 0.667], "from_height": 1.4, "seconds": 12.5, "haul": "wave", "wren": [[-22.4, 5.6]]},
+"tiro_andata_mosso": {"light": "narrows_noon", "eye": [-21.0, 3.2, 15.0], "at": [-16.2, 0.9, 5.0], "fov": 62, "sea": [0.667, 0.667], "from_height": 1.4, "seconds": 12.5, "swell": 0.45, "far": true, "haul": "hold", "wren": [[-10.95, 5.6]]},
+"tiro_ritorno_mosso": {"light": "narrows_noon", "eye": [-21.0, 3.2, 15.0], "at": [-16.2, 0.9, 5.0], "fov": 62, "sea": [0.667, 0.667], "from_height": 1.4, "seconds": 12.5, "swell": 0.45, "haul": "wave", "wren": [[-22.4, 5.6]]},
+"tiro_richiamo": {"light": "narrows_noon", "eye": [-21.0, 3.2, 15.0], "at": [-16.2, 0.9, 5.0], "fov": 62, "sea": [0.667, 0.667], "from_height": 1.4, "seconds": 12.5, "haul": "hold", "wren": [[-8.15, 5.4]]},
+"tiro_vicino": {"light": "narrows_noon", "eye": [-20.5, 2.7, 9.2], "at": [-16.0, 1.3, 5.0], "fov": 50, "sea": [0.667, 0.667], "from_height": 1.4, "seconds": 8, "from": 2, "far": true, "haul": "wave", "wren": [[-10.95, 5.6]]}
 }

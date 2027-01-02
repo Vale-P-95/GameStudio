@@ -54,17 +54,23 @@ const HANDS_APART := 0.13
 const ARMFUL := 0.36
 ## How far she turns from the rope toward where she goes (degrees).
 const TURNED := 35.0
+## The movement of the crank twists her to the right by this much: she is turned back (degrees).
+const TWISTED := 30.0
 ## Share of an armful in which she hauls; in the rest one hand holds and the other goes ahead.
 const HAULS := 0.75
 ## With how much of a pull that one hand holds.
 const ONE_HAND := 0.25
+## The water that begins to be on her side, and that is so in full (share of the most it can).
+const WITH := Vector2(-0.1, 0.35)
+## The key up for less than this is a tap: she does not stop (s).
+const TAP := 0.2
 
 @export_group("Her pull")
-## Mean pull over an armful (N): steadily, and with her whole weight in it against the water and
-## with it.
-@export var steady := 370.0
-@export var against := 330.0
-@export var with_it := 520.0
+## Mean pull over an armful (N), her feet braced, as a strong rower for ten seconds: steadily, and
+## with her whole weight in it against the water and with it.
+@export var steady := 470.0
+@export var against := 320.0
+@export var with_it := 680.0
 ## Seconds of an armful.
 @export var armful_time := 0.9
 ## Seconds she takes to step up to the rope.
@@ -72,8 +78,8 @@ const ONE_HAND := 0.25
 ## With the key up this long she lets go (s).
 @export var lets_go := 0.45
 ## Her hands stop it with at most this (N), to come in at this speed (m/s).
-@export var brake := 620.0
-@export var lands_at := 0.45
+@export var brake := 700.0
+@export var lands_at := 0.8
 @export_group("Landing")
 ## Nearer than this to a stop and slower than this, the hook of the landing holds it (m, m/s).
 @export var hook_reach := 0.3
@@ -151,7 +157,7 @@ static func make_hull() -> FloatingHull:
 			hull.heights.append(CASK_HIGH)
 	hull.weight_at = WEIGHT
 	hull.gyration = GYRATION
-	hull.turning_damped = Vector3(0.2, 0.2, 0.2)
+	hull.turning_damped = Vector3(0.35, 0.35, 0.35)
 	hull.side = Vector2(FRONT * BLUNT / FloatingHull.AHEAD, 1.0)
 	hull.float_at(DEEP - DECK)
 	return hull
@@ -169,6 +175,7 @@ func moor(at_beach: bool) -> void:
 	raft.place.origin.x = _carrier.far.x if at_beach else _carrier.near.x
 	_carrier._along = 1.0 if at_beach else 0.0
 	start()
+	_carrier.jumped()
 
 
 func middle() -> float:
@@ -305,6 +312,9 @@ func _hauled(delta: float) -> float:
 	if _held_for < step_time:
 		return 0.0
 	_armful += delta
+	# With the wave her hands go ahead at once; otherwise the armful she is in comes to its end.
+	if _pressed and _armful > armful_time * 0.5 and water_with(heading) > WITH.x:
+		_armful = armful_time
 	if _armful >= armful_time:
 		_armful = fmod(_armful, armful_time) if _held_for > step_time + delta else 0.0
 		_begin_armful()
@@ -323,8 +333,8 @@ func _begin_armful() -> void:
 	with_water = water_with(heading)
 	pull = steady
 	if is_heave:
-		pull = lerpf(against, with_it, smoothstep(-0.1, 0.35, with_water))
-	if not _was_held:
+		pull = lerpf(against, with_it, smoothstep(WITH.x, WITH.y, with_water))
+	if _let_for > TAP:
 		pull = 0.0
 
 
@@ -438,9 +448,8 @@ func _hold_her(delta: float) -> void:
 	else:
 		_grip = move_toward(_grip, ARMFUL, ARMFUL * 2.0 / (armful_time * (1.0 - HAULS)) * delta)
 	_round += delta / armful_time * TAU
-	var ahead := MovementMath.yaw_of(
-		Vector3.FORWARD.rotated(Vector3.UP, -goes * deg_to_rad(TURNED))
-	)
+	var faces := Vector3.FORWARD.rotated(Vector3.UP, deg_to_rad(TWISTED - goes * TURNED))
+	var ahead := MovementMath.yaw_of(faces)
 	wren.visual.rotation.y = lerp_angle(_came_facing, ahead, share)
 	wren.work.hold(middle_of + Vector3.RIGHT * goes * _grip, Vector3.LEFT, HANDS_APART, _round)
 
