@@ -74,6 +74,10 @@ func _ready() -> void:
 	herbs.name = "HerbGarden"
 	herbs.setup(player)
 	add_child(herbs)
+	var veil := LensVeil.new()
+	veil.name = "LensVeil"
+	add_child(veil)
+	veil.setup(player, self)
 	_start_playing()
 	audio.hear_ways(carriers, gates)
 

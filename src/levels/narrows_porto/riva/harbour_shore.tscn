@@ -17,6 +17,10 @@
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/riva/harbour_trial_feet.tres" id="set_feet"]
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/riva/harbour_trial_tufts.tres" id="set_tufts"]
 [ext_resource type="Material" path="res://assets/art/environments/narrows_riva/prato.tres" id="mat_prato"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_riva/piante_scogliera.glb" id="lib_piante_scogliera"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_riva/piante_muro.glb" id="lib_piante_muro"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/riva/scogliera_terra.tres" id="set_cliff"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/riva/scogliera_fughe.tres" id="set_cracks"]
 
 [node name="HarbourShore" type="Node3D" node_paths=PackedStringArray("solid_rocks", "trees")]
 script = ExtResource("1_shore")
@@ -75,3 +79,19 @@ script = ExtResource("3_plants")
 library = ExtResource("lib_piante_rupe")
 planting = ExtResource("set_tufts")
 until = PackedFloat32Array(8, 26, 60)
+
+[node name="CliffPlants" type="Node3D" parent="."]
+script = ExtResource("3_plants")
+library = ExtResource("lib_piante_scogliera")
+planting = ExtResource("set_cliff")
+until = PackedFloat32Array(7, 22, 120)
+light_above = 1500
+far_unshaded_under = 0.7
+
+[node name="CrackPlants" type="Node3D" parent="."]
+script = ExtResource("3_plants")
+library = ExtResource("lib_piante_muro")
+planting = ExtResource("set_cracks")
+until = PackedFloat32Array(5, 14, 60)
+light_above = 1500
+far_unshaded_under = 0.7

@@ -84,7 +84,7 @@ func _words_for(point: GatherPoint) -> String:
 ## Wren goes to the plant and takes it; it is hers when the hand closes.
 func _gesture(point: GatherPoint, chew: bool) -> void:
 	_busy = true
-	await PickUp.play(_player, point.grip(), harvest.bind(point, chew), point.look)
+	await PickUp.play(_player, point.grip(), harvest.bind(point, chew), point.in_hand)
 	_busy = false
 
 

@@ -1,8 +1,9 @@
 """Le quattro piante curative degli orti di The Narrows: due esemplari diversi per ciascuna, con la loro zolla.
 
-    python3 piante_orto.py CARTELLA_USCITA
+    python3 piante_orto.py CARTELLA_USCITA [mano]
 
-Scrive gather_orto_{herbs,tidewort,limpetwort,holly}_{a,b}.glb e il foglio di venature (tono e rilievi) che GatherPoint stende
+Scrive gather_orto_{herbs,tidewort,limpetwort,holly}_{a,b}.glb, i mazzetti che Wren coglie (gather_orto_*_mano.glb, i soli con
+`mano`) e il foglio di venature (tono e rilievi) che GatherPoint stende
 su tutte. Disegnate guardando piante vere (piantaggine, cavolo marino, borracina, eringio marittimo) senza usarne i pixel:
 foglie con nervature, spessore, orli mossi e rovinati, foglie vecchie in basso. La radice sta nell'origine, il cielo in alto (z).
 La limpetwort nasce da una fessura: il muro e' dietro (y positivo), in Godot esce verso +Z.
@@ -259,20 +260,25 @@ def herbs(seme):
             a, h, fuori = C.caso(0, 6.28), C.caso(0.16, 0.38) * (0.6 + 0.4 * k), C.caso(0.01, 0.11)
             cima = Vector((cx + math.cos(a) * fuori, cy + math.sin(a) * fuori, h))
             gambo = C.arco((cx, cy, 0.02), cima, C.caso(0.01, 0.04))
-            C.stelo(gambo, 0.004, (0.13, 0.17, 0.065))
-            su = (gambo[-1] - gambo[-2]).normalized()
-            alta, secca = C.caso(0.045, 0.085), C.r.random() < 0.25
-            C.stelo([cima, cima + su * alta], 0.006, (0.20, 0.15, 0.08), fine=0.3)
-            for j in range(70):
-                z, g = j / 70, j * 2.39996
-                raggio = 0.0085 * (1 - 0.55 * z)
-                fuori_ = Vector((math.cos(g), math.sin(g), 0))
-                colore = (0.24, 0.15, 0.07) if secca or z < 0.2 else (0.52, 0.42, 0.30)
-                C.chicco(cima + su * (z * alta) + fuori_ * raggio, fuori_ + su * 0.6, 0.007, 0.0028, colore, (3, 4))
-                if not secca and 0.3 < z < 0.6 and j % 4 == 0:  # gli stami che sporgono
-                    piede = cima + su * (z * alta) + fuori_ * raggio
-                    C.stelo([piede, piede + su * 0.006 + fuori_ * 0.011], 0.0006, (0.55, 0.42, 0.50), lati=3)
+            spiga(C, gambo)
     return C
+
+
+def spiga(C, gambo):
+    """La spiga della piantaggine in cima al suo stelo nudo."""
+    C.stelo(gambo, 0.004, (0.13, 0.17, 0.065))
+    cima, su = gambo[-1], (gambo[-1] - gambo[-2]).normalized()
+    alta, secca = C.caso(0.045, 0.085), C.r.random() < 0.25
+    C.stelo([cima, cima + su * alta], 0.006, (0.20, 0.15, 0.08), fine=0.3)
+    for j in range(70):
+        z, g = j / 70, j * 2.39996
+        raggio = 0.0085 * (1 - 0.55 * z)
+        fuori_ = Vector((math.cos(g), math.sin(g), 0))
+        colore = (0.24, 0.15, 0.07) if secca or z < 0.2 else (0.52, 0.42, 0.30)
+        C.chicco(cima + su * (z * alta) + fuori_ * raggio, fuori_ + su * 0.6, 0.007, 0.0028, colore, (3, 4))
+        if not secca and 0.3 < z < 0.6 and j % 4 == 0:  # gli stami che sporgono
+            piede = cima + su * (z * alta) + fuori_ * raggio
+            C.stelo([piede, piede + su * 0.006 + fuori_ * 0.011], 0.0006, (0.55, 0.42, 0.50), lati=3)
 
 
 def tidewort(seme):
@@ -293,21 +299,27 @@ def tidewort(seme):
         a, fuori, h = giro + i * 1.9 + C.caso(-0.4, 0.4), C.caso(0.05, 0.13), C.caso(0.19, 0.32)
         cima = Vector((math.cos(a) * fuori, math.sin(a) * fuori, h))
         gambo = C.arco((0, 0, 0.05), cima, C.caso(0.02, 0.06))
-        C.stelo(gambo, 0.0065, (0.15, 0.17, 0.11))
-        for _ in range(5):
-            punta = cima + Vector((C.caso(-0.045, 0.045), C.caso(-0.045, 0.045), C.caso(-0.004, 0.038)))
-            C.stelo(C.arco(gambo[-3], punta, 0.008, 4, 0.004), 0.0022, (0.17, 0.16, 0.09), lati=4)
-            for f in range(9):
-                c = punta + Vector((C.caso(-0.017, 0.017), C.caso(-0.017, 0.017), C.caso(-0.006, 0.010)))
-                if f < 6:
-                    g0 = C.caso(0, 6.28)
-                    for k in range(4):
-                        g = g0 + k * math.tau / 4
-                        C.foglia(c, (math.cos(g), math.sin(g), 0.45), 0.0105, 0.0085, (0.30, 0.030, 0.035), GRANA, piega=0.5, conca=0.4, picciolo=0.0, maglia=(4, 3))
-                    C.chicco(c + Vector((0, 0, 0.003)), SU, 0.004, 0.0022, (0.45, 0.27, 0.03), (3, 4))
-                else:
-                    C.chicco(c, SU, 0.008, 0.0036, (0.17, 0.028, 0.040), (4, 4))
+        fiori_di_cavolo(C, gambo)
     return C
+
+
+def fiori_di_cavolo(C, gambo):
+    """Il fusto del cavolo di marea con il suo mazzo di fiorellini rosso cupo."""
+    cima = gambo[-1]
+    C.stelo(gambo, 0.0065, (0.15, 0.17, 0.11))
+    for _ in range(5):
+        punta = cima + Vector((C.caso(-0.045, 0.045), C.caso(-0.045, 0.045), C.caso(-0.004, 0.038)))
+        C.stelo(C.arco(gambo[-3], punta, 0.008, 4, 0.004), 0.0022, (0.17, 0.16, 0.09), lati=4)
+        for f in range(9):
+            c = punta + Vector((C.caso(-0.017, 0.017), C.caso(-0.017, 0.017), C.caso(-0.006, 0.010)))
+            if f < 6:
+                g0 = C.caso(0, 6.28)
+                for k in range(4):
+                    g = g0 + k * math.tau / 4
+                    C.foglia(c, (math.cos(g), math.sin(g), 0.45), 0.0105, 0.0085, (0.30, 0.030, 0.035), GRANA, piega=0.5, conca=0.4, picciolo=0.0, maglia=(4, 3))
+                C.chicco(c + Vector((0, 0, 0.003)), SU, 0.004, 0.0022, (0.45, 0.27, 0.03), (3, 4))
+            else:
+                C.chicco(c, SU, 0.008, 0.0036, (0.17, 0.028, 0.040), (4, 4))
 
 
 def limpetwort(seme):
@@ -340,11 +352,7 @@ def limpetwort(seme):
         asse = asse.normalized()
         a = asse.orthogonal().normalized()
         b = asse.cross(a)
-        rosso = C.r.random() > 0.72
-        for k in range(8):
-            g, t = k * 2.4 + i, k / 7
-            d = (asse * (0.25 + t) + (a * math.cos(g) + b * math.sin(g)) * (1.05 - 0.8 * t)).normalized()
-            C.chicco(p + d * 0.008, d, C.caso(0.013, 0.019), 0.0058, (0.125, 0.165, 0.028), (4, 4), punta=(0.30, 0.085, 0.022) if rosso else (0.36, 0.34, 0.045))
+        rametto_grasso(C, p, asse, i, C.r.random() > 0.72)
         if i % 4 == 0 and p.z > -rz * 0.55:
             f = p + asse * 0.026 + Vector((0, 0, 0.004))
             C.stelo([p + asse * 0.006, f], 0.0014, (0.16, 0.14, 0.03), lati=3)
@@ -385,22 +393,106 @@ def holly(seme):
             C.stelo(C.arco(gambo[5], lato, 0.02, 5, 0.005), 0.004, (0.14, 0.19, 0.18))
             teste.append(lato)
         for k, t in enumerate(teste):
-            grande = C.caso(0.85, 1.15) * (1 - 0.25 * k)
-            for j in range(8):
-                g = j * math.tau / 8 + C.caso(-0.2, 0.2)
-                C.foglia(t - SU * 0.014 * grande, verso(g, C.caso(-0.05, 0.3)), C.caso(0.045, 0.065) * grande, 0.014, spina, ERINGIO, piega=0.1, conca=0.7, denti=0.9,
-                         picciolo=0.0, maglia=(8, 5))
-            C.chicco(t, SU, 0.036 * grande, 0.0175 * grande, (0.075, 0.100, 0.175), (7, 10))
-            for j in range(90):
-                z = 1 - 1.7 * (j + 0.5) / 90
-                q, g = math.sqrt(max(1 - z * z, 0)), j * 2.39996
-                n = Vector((q * math.cos(g), q * math.sin(g), z))
-                C.chicco(t + Vector((n.x * 0.0185, n.y * 0.0185, n.z * 0.018)) * grande, n, 0.0085, 0.0028, (0.070, 0.115, 0.245), (3, 4), punta=(0.26, 0.34, 0.52))
+            testa_spinosa(C, t, C.caso(0.85, 1.15) * (1 - 0.25 * k), spina)
     return C
+
+
+def testa_spinosa(C, t, grande, spina):
+    """La testa blu acciaio dell'eringio con il suo collare di brattee."""
+    for j in range(8):
+        g = j * math.tau / 8 + C.caso(-0.2, 0.2)
+        C.foglia(t - SU * 0.014 * grande, verso(g, C.caso(-0.05, 0.3)), C.caso(0.045, 0.065) * grande, 0.014, spina, ERINGIO, piega=0.1, conca=0.7, denti=0.9,
+                 picciolo=0.0, maglia=(8, 5))
+    C.chicco(t, SU, 0.036 * grande, 0.0175 * grande, (0.075, 0.100, 0.175), (7, 10))
+    for j in range(90):
+        z = 1 - 1.7 * (j + 0.5) / 90
+        q, g = math.sqrt(max(1 - z * z, 0)), j * 2.39996
+        n = Vector((q * math.cos(g), q * math.sin(g), z))
+        C.chicco(t + Vector((n.x * 0.0185, n.y * 0.0185, n.z * 0.018)) * grande, n, 0.0085, 0.0028, (0.070, 0.115, 0.245), (3, 4), punta=(0.26, 0.34, 0.52))
+
+
+def rametto_grasso(C, p, asse, giro, rosso):
+    """Otto foglioline grasse attorno alla punta di un rametto di borracina."""
+    asse = asse.normalized()
+    a = asse.orthogonal().normalized()
+    b = asse.cross(a)
+    for k in range(8):
+        g, t = k * 2.4 + giro, k / 7
+        d = (asse * (0.25 + t) + (a * math.cos(g) + b * math.sin(g)) * (1.05 - 0.8 * t)).normalized()
+        C.chicco(p + d * 0.008, d, C.caso(0.013, 0.019), 0.0058, (0.125, 0.165, 0.028), (4, 4), punta=(0.30, 0.085, 0.022) if rosso else (0.36, 0.34, 0.045))
+
+
+# I mazzetti: cio' che la mano coglie, a grandezza vera e senza la terra. I gambi si stringono nell'origine, dove chiudono le
+# dita. Sono foglie giovani, del colore che le stesse piante hanno al centro del cespo.
+
+
+def herbs_mano(seme):
+    C = Cespo(seme)
+    for i in range(7):
+        a, t = i * 2.4 + C.caso(-0.2, 0.2), i / 6
+        C.foglia((0, 0, -0.03), verso(a, 1.3 + 1.2 * t), C.caso(0.16, 0.21), C.caso(0.050, 0.066), (0.13, 0.235, 0.078), PIANTAGGINE, piega=0.35, conca=0.4,
+                 onda=0.06, picciolo=0.30, rotta=0.3, spessore=0.002)
+    for i in range(3):
+        a = i * 2.1 + 0.6
+        spiga(C, C.arco((0, 0, -0.03), (math.cos(a) * 0.05, math.sin(a) * 0.05, C.caso(0.15, 0.20)), 0.01))
+    return C
+
+
+def tidewort_mano(seme):
+    C = Cespo(seme)
+    for i in range(6):
+        a, t = i * 2.4 + C.caso(-0.2, 0.2), i / 5
+        C.foglia((0, 0, -0.03), verso(a, 1.0 + 1.3 * t), C.caso(0.15, 0.20), C.caso(0.085, 0.110), (0.205, 0.300, 0.245), CAVOLO, piega=0.45 - 0.2 * t, conca=C.caso(0.3, 0.6),
+                 onda=C.caso(0.08, 0.13), spessore=0.005, picciolo=0.28, rotta=0.3, maglia=(21, 11))
+    for i in range(2):
+        a = i * 2.6 + 1.0
+        fiori_di_cavolo(C, C.arco((0, 0, -0.03), (math.cos(a) * 0.04, math.sin(a) * 0.04, 0.17 + 0.03 * i), 0.01))
+    return C
+
+
+def limpetwort_mano(seme):
+    C = Cespo(seme)
+    for i in range(7):
+        a = i * 2.4
+        gambo = C.arco((0, 0, -0.03), (math.cos(a) * C.caso(0.02, 0.06), math.sin(a) * C.caso(0.02, 0.06), C.caso(0.06, 0.12)), 0.006, 6, 0.004)
+        C.stelo(gambo, 0.0028, (0.14, 0.085, 0.040), lati=5)
+        for j, p in enumerate(gambo[2:]):
+            su = (gambo[-1] - gambo[-2]).normalized()
+            for lato in (0.0, 3.1):
+                g = a + j * 1.7 + lato
+                rametto_grasso(C, p, su + Vector((math.cos(g), math.sin(g), 0)) * 0.9, i + j, C.r.random() > 0.72)
+        rametto_grasso(C, gambo[-1], su, i, False)
+        for q in range(5):
+            g = q * math.tau / 5 + i
+            C.foglia(gambo[-1] + su * 0.018, verso(g, 0.35), 0.0125, 0.0062, (0.74, 0.47, 0.015), GRANA, piega=0.0, conca=0.3, picciolo=0.0, maglia=(5, 3))
+    return C
+
+
+def holly_mano(seme):
+    C = Cespo(seme)
+    verde, spina = (0.185, 0.265, 0.195), (0.25, 0.31, 0.26)
+    for i in range(3):
+        a = i * 2.2 + C.caso(-0.2, 0.2)
+        gambo = C.arco((0, 0, -0.03), (math.cos(a) * 0.055, math.sin(a) * 0.055, 0.15 + 0.03 * i), 0.008, 8, 0.004)
+        C.stelo(gambo, 0.0055, (0.17, 0.23, 0.19))
+        for nodo in (3, 5, 6):
+            for j in range(3):
+                C.foglia(gambo[nodo], verso(a + j * 2.1 + nodo, C.caso(0.3, 0.8)), C.caso(0.065, 0.095), 0.052, verde, ERINGIO, piega=0.35, conca=0.5, denti=0.7, onda=0.2,
+                         spessore=0.002, picciolo=0.0, maglia=(11, 7))
+        testa_spinosa(C, gambo[-1], C.caso(0.95, 1.1), spina)
+    for i in range(3):
+        C.foglia((0, 0, -0.02), verso(i * 2.1 + 1.0, 1.0), C.caso(0.13, 0.16), 0.085, verde, ERINGIO, piega=0.4, conca=0.45, onda=0.20, denti=0.55, spessore=0.004, picciolo=0.3,
+                 rotta=0.3)
+    return C
+
 
 
 if __name__ == "__main__":
     cartella = Path(sys.argv[1]).resolve()
+    for nome, fai, seme in (("herbs", herbs_mano, 11), ("tidewort", tidewort_mano, 23), ("limpetwort", limpetwort_mano, 37), ("holly", holly_mano, 51)):
+        fai(seme).salva(f"gather_orto_{nome}_mano", cartella)
+    if "mano" in sys.argv[2:]:
+        sys.exit()
     foglio(cartella)
     for nome, fai, seme in (("herbs", herbs, 11), ("tidewort", tidewort, 23), ("limpetwort", limpetwort, 37), ("holly", holly, 51)):
         for k, lettera in enumerate("ab"):

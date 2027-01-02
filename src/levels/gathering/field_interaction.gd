@@ -161,7 +161,7 @@ func _gather_with_gesture() -> bool:
 	var point := gathering.in_reach(_player) if gathering != null else null
 	if point == null:
 		return false
-	_gesture(point.grip(), gather, point.look)
+	_gesture(point.grip(), gather, point.in_hand)
 	return true
 
 
