@@ -1,7 +1,8 @@
 ## The harbour with its three missing places and, beyond the salt pans, the little town of the
 ## Levante as a greybox to walk in: the bridge and the ford, the fishermen's quay, the market
-## (step 1 of D-142), with the volumes of the next steps around them. The scene of the three
-## places is next door, untouched. The town itself comes and goes by LevanteTown.
+## (step 1 of D-142), the forge, smokehouse, coopers, herbalist and wash house (step 2), with the
+## volumes of the next steps around them. The scene of the three places is next door, untouched.
+## The town itself comes and goes by LevanteTown.
 ## U moves the sea to the next height of HarbourTide: with the high water the ford is shut.
 class_name NarrowsTown
 extends NarrowsWider

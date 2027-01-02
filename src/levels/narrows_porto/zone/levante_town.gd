@@ -18,6 +18,11 @@ const PIECES := "cittadina"
 const ALWAYS := "sempre"
 ## Nobody walks on water: what lies under it holds her.
 const WATER := "acqua"
+## Nor is she stopped by smoke, which is seen through.
+const SMOKE := "fumo"
+## What of the plan hides the rest: boxes smaller than houses and terraces, with an account of their
+## own. The harbour has used up its own (see HarbourOccluders.ALL).
+const SCREENS := "schermi"
 const LOOK_EVERY := 10
 
 ## The whole town is there when she is in one of these, its masses when she is in one of those.
@@ -138,7 +143,15 @@ func _replace(made: Node3D, now: State) -> void:
 
 func _dress(made: Node3D) -> void:
 	for drawn: MeshInstance3D in made.find_children("*", "MeshInstance3D", false, false):
-		drawn.material_override = paint.call(tints.get(drawn.get_meta(&"material"), Color.GRAY))
+		var tint: Color = tints.get(drawn.get_meta(&"material"), Color.GRAY)
+		drawn.material_override = paint.call(tint) if tint.a == 1.0 else _veil(tint)
+
+
+static func _veil(tint: Color) -> StandardMaterial3D:
+	var veil := StandardMaterial3D.new()
+	veil.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	veil.albedo_color = tint
+	return veil
 
 
 static func _is_in(rooms: Array[AABB], at: Vector3, more: float) -> bool:
@@ -156,12 +169,32 @@ func _make(wanted: State) -> void:
 		if wanted == State.MASSES and not piece.has("lontano"):
 			continue
 		var faces := NarrowsPorto._faces_of(piece)
-		if wanted == State.WHOLE and piece.get("materiale", "") != WATER:
+		if wanted == State.WHOLE and not piece.get("materiale", "") in [WATER, SMOKE]:
 			_add_solid(made, bodies, piece, faces)
 		if piece.has("materiale") and not piece.has(ALWAYS):
 			_add_drawn(tools, piece["materiale"], faces)
 	_draw(made, tools)
+	if wanted == State.WHOLE:
+		made.add_child(_screens_of(plan[SCREENS]))
 	_made = made
+
+
+static func _screens_of(boxes: Array) -> OccluderInstance3D:
+	var corners := PackedVector3Array()
+	var faces := PackedInt32Array()
+	for box: Dictionary in boxes:
+		var first := corners.size()
+		var at: Array = box["vertici"]
+		for i in range(0, at.size(), 3):
+			corners.append(Vector3(at[i], at[i + 1], at[i + 2]))
+		for i: int in box["facce"]:
+			faces.append(first + i)
+	var shape := ArrayOccluder3D.new()
+	shape.set_arrays(corners, faces)
+	var screens := OccluderInstance3D.new()
+	screens.name = "Screens"
+	screens.occluder = shape
+	return screens
 
 
 static func _add_drawn(

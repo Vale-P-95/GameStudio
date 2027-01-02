@@ -5,7 +5,9 @@
 ##     [tide=oggi] [light=narrows_noon] [views=FILE] [bench=FILE] [grey=1] [folk=1]
 ## part, one or more with a comma between: bridge (salt pans, bridge, quay, square), market (under
 ## the ribs), ford, ford_low and ford_high (the same with the low and the high water), climb (market
-## to the high gate), ridge (high gate to the mill), cart (the way of a cart into the square).
+## to the high gate), ridge (high gate to the mill), cart (the way of a cart into the square),
+## crafts (forge, smokehouse, coopers), smoke (the alley behind the smokehouse), herbs (from the
+## ribs up to the herbalist and the wash house).
 ## tide: one of HarbourTide.levels. folk: grey figures and a cart, to see the size of things, or a
 ## file of them.
 extends "res://src/levels/narrows_porto/zone/zone_tour.gd"
@@ -21,6 +23,9 @@ const TOWN_PARTS: Dictionary[String, String] = {
 	"ford_high": "Guado e scala del torrente",
 	"climb": "Salita: piazza, scala lunga, scala alta, porta",
 	"ridge": "Cresta: porta alta, brughiera, mulino",
+	"crafts": "Giro delle botteghe",
+	"smoke": "Vicolo del fumo",
+	"herbs": "Erborista e lavatoio",
 	"cart": "Giro del carretto",
 }
 

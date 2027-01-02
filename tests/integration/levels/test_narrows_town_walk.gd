@@ -19,6 +19,8 @@ const CROSSING := 1500
 ## Most triangles of the town drawn from afar, and of its cliffs, which are always there.
 const MASSES_MOST := 9000
 const SKYLINE_MOST := 1200
+## Most triangles of what hides the town from itself, drawn by the processor at every frame.
+const SCREENS_MOST := 2000
 ## How far to the side (m) a street is measured, and by what steps.
 const WIDEST := 20.0
 const STRIDE := 0.05
@@ -140,9 +142,10 @@ func test_the_path_by_the_sea_stays_dry() -> void:
 		assert_float(hit["position"].y).is_greater(HarbourTide.levels["alta viva"])
 
 
-func test_she_vaults_the_bench_of_the_market() -> void:
+## Whether on this way of the plan she gets to the end and does more than walk.
+func _vaults(title: String) -> bool:
 	var climb := Walks.Climb.new()
-	climb.stops = _level.data["prove"]["Mercato: scavalca il banco di pietra"]
+	climb.stops = _level.data["prove"][title]
 	climb.wren = _wren_at(NarrowsPorto.point_of(climb.stops[0]["punto"]))
 	await PhysicsTicks.run(self, 20)
 	var vaulted := false
@@ -151,8 +154,25 @@ func test_she_vaults_the_bench_of_the_market() -> void:
 		vaulted = vaulted or climb.wren.state != Player.State.MOVE
 		await get_tree().physics_frame
 	assert_str(climb.fault).is_empty()
-	assert_bool(vaulted).is_true()
 	climb.wren.free()
+	return vaulted
+
+
+func test_she_vaults_the_bench_of_the_market() -> void:
+	assert_bool(await _vaults("Mercato: scavalca il banco di pietra")).is_true()
+
+
+func test_she_vaults_the_staves_of_the_coopers() -> void:
+	assert_bool(await _vaults("Bottai: scavalca le doghe pronte")).is_true()
+
+
+## The town hides itself behind boxes of its own, away from the account of the harbour.
+func test_the_screens_of_the_town_stay_in_their_account() -> void:
+	var screens: OccluderInstance3D = _level.town.get_node("Whole/Screens")
+	assert_int(screens.occluder.get_indices().size() / 3).is_between(1, SCREENS_MOST)
+	_level.town.bring(LevanteTown.State.MASSES)
+	await PhysicsTicks.run(self, 3)
+	assert_array(_level.town.find_children("*", "OccluderInstance3D", true, false)).is_empty()
 
 
 func test_she_rolls_across_the_square() -> void:
