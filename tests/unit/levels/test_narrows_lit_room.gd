@@ -72,7 +72,7 @@ func test_the_room_takes_the_place_of_pieces_that_exist() -> void:
 func test_every_material_of_the_room_has_its_look() -> void:
 	for scene in ROOMS:
 		var room := _room(scene)
-		var built: Node = auto_free(room.model.instantiate())
+		var built: Node = auto_free((load(room.model) as PackedScene).instantiate())
 		for drawn: MeshInstance3D in built.find_children("*", "MeshInstance3D", true, false):
 			for i in drawn.mesh.get_surface_count():
 				var worn := drawn.mesh.surface_get_material(i).resource_name
@@ -85,7 +85,8 @@ func test_every_material_of_the_room_has_its_look() -> void:
 
 func test_the_bounced_light_has_a_layer_for_each_source() -> void:
 	for scene in ROOMS:
-		assert_int(_room(scene).layers.get_layers()).is_equal(2 + LitRoom.SUN_HOURS.size())
+		var layers := load(_room(scene).layers) as TextureLayered
+		assert_int(layers.get_layers()).is_equal(2 + LitRoom.SUN_HOURS.size())
 
 
 func test_the_shader_looks_at_every_opening_of_the_room() -> void:

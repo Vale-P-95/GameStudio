@@ -26,6 +26,10 @@ const WET_FLOOR := 0.18
 const TEXTURES := "res://assets/art/environments/narrows_porto/%s_%s.webp"
 const SURFACE := preload("res://src/levels/narrows_porto/room_surface.gdshader")
 const CLOTH := preload("res://src/levels/narrows_porto/room_cloth.gdshader")
+const PHOTO := preload("res://src/levels/narrows_porto/room_photo.gdshader")
+## Surfaces of the real room that get their material in one frame, when it takes the place of its
+## pictures.
+const DRESSED_AT_ONCE := 4
 ## Hour of each layer of the sun, the same as ORE_SOLE of cuoci_luce.py.
 const SUN_HOURS: Array[float] = [9.8, 10.9, 12.0, 13.0, 14.1, 15.2]
 ## The first and last hours the sun looks into the openings, which face south.
@@ -39,9 +43,12 @@ const DIRECT_AT_DUSK := 0.9
 ## What is left on the room of the light of the fire at noon, for an eye used to the day.
 const FIRE_AT_NOON := 0.4
 
-@export var model: PackedScene
+## The model, by its path: named as a resource it would be in memory from anywhere in the harbour.
+@export_file("*.glb") var model := ""
 ## The bounced light: sky, fire, then one layer for each of SUN_HOURS.
-@export var layers: TextureLayered
+@export_file("*.hdr") var layers := ""
+## The pictures that stand for the room from afar; without them it is always the real one.
+@export var photo: RoomPhoto
 ## How each material looks, by its name, or by "mesh/material" for one mesh alone.
 @export var looks: Dictionary[String, RoomLook] = {}
 ## The pieces of the grey plan it takes the place of; they stay solid.
@@ -105,25 +112,34 @@ var _materials: Array[ShaderMaterial] = []
 var _shapes: Array[MeshInstance3D] = []
 ## In full only with the eye near: four rooms of them took 350 MB of video memory all the time.
 var _textures := NearTextures.new()
+## Only for a room with a RoomPhoto.
+var _swap: RoomSwap
+var _far: ShaderMaterial
+var _pictures: Array[MeshInstance3D] = []
+## The real room, or null with the eye far; out of the tree until it is all dressed.
+var _built: Node
+var _light: TextureLayered
+var _made: Dictionary[String, ShaderMaterial] = {}
+## Mesh and surface of those still without their material.
+var _undressed: Array[Array] = []
 
 
 func _ready() -> void:
+	var far_too := photo != null and shadow != null
+	if far_too:
+		_swap = RoomSwap.new()
+		_swap.model_path = model
+		_swap.layers_path = layers
+		_swap.box = global_transform * inside
+		_swap.came.connect(_bring)
+		_swap.left.connect(_let_go)
+		_swap.hurried.connect(_finish)
+		add_child(_swap)
 	_textures.box = global_transform * inside
 	add_child(_textures)
-	var built := model.instantiate()
-	add_child(built)
-	var made: Dictionary[String, ShaderMaterial] = {}
-	for drawn: MeshInstance3D in built.find_children("*", "MeshInstance3D", true, false):
-		drawn.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-		drawn.layers = ROOM_LAYER
-		drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		for i in drawn.mesh.get_surface_count():
-			var worn := drawn.mesh.surface_get_material(i).resource_name
-			if looks.has("%s/%s" % [drawn.name, worn]):
-				worn = "%s/%s" % [drawn.name, worn]
-			if not made.has(worn):
-				made[worn] = _wear(worn)
-			drawn.set_surface_override_material(i, made[worn])
+	if not far_too:
+		_bring(load(model), load(layers))
+		_finish()
 	if shadow != null:
 		var thrown := shadow.instantiate()
 		add_child(thrown)
@@ -132,6 +148,8 @@ func _ready() -> void:
 			plain.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 			plain.layers = SHAPE_LAYER | NEAR_LAYER
 			_shapes.append(plain)
+			if far_too:
+				_stand_in(plain)
 	_air = ReflectionProbe.new()
 	_air.position = inside.get_center()
 	_air.size = inside.grow(AIR_EDGE).size
@@ -145,7 +163,21 @@ func _ready() -> void:
 	_process(0.0)
 
 
+func _exit_tree() -> void:
+	if _built != null and not _built.is_inside_tree():
+		_built.free()
+		_built = null
+
+
+## Brings and dresses the real room at once (RoomSwap calls it when there is no time to wait).
+func _finish() -> void:
+	if not is_real():
+		_dress(_undressed.size())
+
+
 func _process(delta: float) -> void:
+	if _built != null and not _built.is_inside_tree():
+		_dress(DRESSED_AT_ONCE)
 	var environment := picture.environment if picture != null else null
 	if environment != null:
 		var sky := sky_light(environment)
@@ -212,8 +244,11 @@ static func _vector(color: Color) -> Vector3:
 func _tell(what: StringName, value: Variant) -> void:
 	if value is Vector3:
 		_lights[what] = value
-	for material in _materials:
-		material.set_shader_parameter(what, value)
+	if _built != null:
+		for material in _materials:
+			material.set_shader_parameter(what, value)
+	if _far != null:
+		_far.set_shader_parameter(what, value)
 
 
 func _show_shape() -> void:
@@ -332,7 +367,6 @@ func _wear(worn: String) -> ShaderMaterial:
 		_textures.wear(material, &"normal_map", TEXTURES % [look.texture, "normali"])
 		if ResourceLoader.exists(TEXTURES % [look.texture, "orm"]):
 			_textures.wear(material, &"orm_map", TEXTURES % [look.texture, "orm"])
-	material.set_shader_parameter(&"layers", layers)
 	material.set_shader_parameter(&"repeats", look.repeats)
 	material.set_shader_parameter(&"turned", look.turned)
 	material.set_shader_parameter(&"gain", look.gain)
@@ -347,6 +381,12 @@ func _wear(worn: String) -> ShaderMaterial:
 	material.set_shader_parameter(&"sea_glints", sea_glints)
 	material.set_shader_parameter(&"wet", wet)
 	material.set_shader_parameter(&"wet_below", to_global(inside.position).y + WET_FLOOR)
+	_tell_openings(material)
+	_materials.append(material)
+	return material
+
+
+func _tell_openings(material: ShaderMaterial) -> void:
 	var middles := PackedVector3Array()
 	for at in opening_at:
 		middles.append(global_transform * at)
@@ -356,5 +396,92 @@ func _wear(worn: String) -> ShaderMaterial:
 		halves.append(Vector2(0.01, 0.01))
 	material.set_shader_parameter(&"opening_at", middles)
 	material.set_shader_parameter(&"opening_half", halves)
-	_materials.append(material)
-	return material
+
+
+## Whether the real room is the one that is drawn.
+func is_real() -> bool:
+	return _built != null and _built.is_inside_tree()
+
+
+## The real room is read: it gets dressed a few surfaces at a time, out of sight.
+func _bring(read: PackedScene, light: TextureLayered) -> void:
+	_built = read.instantiate()
+	_undressed.clear()
+	for drawn: MeshInstance3D in _built.find_children("*", "MeshInstance3D", true, false):
+		drawn.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+		drawn.layers = ROOM_LAYER
+		drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		for i in drawn.mesh.get_surface_count():
+			_undressed.append([drawn, i])
+	_light = light
+	for material in _materials:
+		material.set_shader_parameter(&"layers", light)
+
+
+## Dresses at most `most` surfaces; after the last one the room takes the place of its pictures.
+func _dress(most: int) -> void:
+	for turn in mini(most, _undressed.size()):
+		var next: Array = _undressed.pop_back()
+		var drawn: MeshInstance3D = next[0]
+		var worn := drawn.mesh.surface_get_material(next[1]).resource_name
+		if looks.has("%s/%s" % [drawn.name, worn]):
+			worn = "%s/%s" % [drawn.name, worn]
+		if not _made.has(worn):
+			_made[worn] = _wear(worn)
+			_made[worn].set_shader_parameter(&"layers", _light)
+		drawn.set_surface_override_material(next[1], _made[worn])
+	if _undressed.is_empty():
+		add_child(_built)
+		for picture_of in _pictures:
+			picture_of.visible = false
+
+
+## The pictures take the place of the room, and its model and its light leave the memory.
+func _let_go() -> void:
+	for picture_of in _pictures:
+		picture_of.visible = true
+	_undressed.clear()
+	_built.free()
+	_built = null
+	_light = null
+	for material in _materials:
+		material.set_shader_parameter(&"layers", null)
+
+
+## The pictures of the room laid on `shape`, one of those that throw its shadows.
+func _stand_in(shape: MeshInstance3D) -> void:
+	if _far == null:
+		_far = ShaderMaterial.new()
+		_far.shader = PHOTO
+		_far.set_shader_parameter(&"paint_map", load(photo.paint))
+		_far.set_shader_parameter(&"light_map", load(photo.light))
+		var lenses := PackedVector3Array()
+		for from in photo.fronts:
+			lenses.append(photo.lens(from))
+		_far.set_shader_parameter(&"fronts", global_transform * photo.fronts)
+		_far.set_shader_parameter(&"front_lenses", lenses)
+		_far.set_shader_parameter(&"front_count", photo.fronts.size())
+		_far.set_shader_parameter(&"far", photo.far)
+		_far.set_shader_parameter(&"eye_count", photo.eyes.size())
+		_far.set_shader_parameter(&"eyes", global_transform * photo.eyes)
+		_far.set_shader_parameter(&"direct", direct)
+		_tell_openings(_far)
+		for i in range(0, photo.floors.size(), 2):
+			var boards := PlaneMesh.new()
+			var across := (photo.floors[i + 1] - photo.floors[i]).abs()
+			boards.size = Vector2(across.x, across.z)
+			var middle := (photo.floors[i] + photo.floors[i + 1]) * 0.5
+			_lay(boards, global_transform * Transform3D(Basis.IDENTITY, middle))
+	_lay(shape.mesh, shape.global_transform)
+
+
+func _lay(mesh: Mesh, where: Transform3D) -> void:
+	var seen := MeshInstance3D.new()
+	seen.mesh = mesh
+	seen.material_override = _far
+	seen.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	seen.layers = ROOM_LAYER
+	seen.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(seen)
+	seen.global_transform = where
+	_pictures.append(seen)

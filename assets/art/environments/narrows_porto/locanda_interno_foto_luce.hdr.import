@@ -1,0 +1,29 @@
+[remap]
+
+importer="2d_array_texture"
+type="CompressedTexture2DArray"
+uid="uid://dl5kasglu4dx5"
+path.bptc="res://.godot/imported/locanda_interno_foto_luce.hdr-c3569b67406fd1f21cb8b3f47d0c1ef8.bptc.ctexarray"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+
+[deps]
+
+source_file="res://assets/art/environments/narrows_porto/locanda_interno_foto_luce.hdr"
+dest_files=["res://.godot/imported/locanda_interno_foto_luce.hdr-c3569b67406fd1f21cb8b3f47d0c1ef8.bptc.ctexarray"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=true
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/channel_pack=0
+mipmaps/generate=false
+mipmaps/limit=-1
+slices/horizontal=1
+slices/vertical=135

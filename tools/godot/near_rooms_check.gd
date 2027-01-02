@@ -78,6 +78,10 @@ func _build(hour: float) -> void:
 		room.clock = clock
 		room.picture = picture
 		add_child(room)
+		# Here only the textures come and go: the real rooms stay.
+		for swap: RoomSwap in room.find_children("*", "RoomSwap", false, false):
+			swap.fetch_now()
+			swap.set_process(false)
 		_rooms[title] = room
 	_camera.make_current()
 
