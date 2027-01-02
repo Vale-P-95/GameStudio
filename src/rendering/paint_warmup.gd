@@ -9,6 +9,11 @@ extends Node
 
 ## Long enough for lights, shadows and sky of the land to be on (LevelBlend.WARM_FRAMES).
 const FRAMES := 30
+## Who is in this group is not yet as it should be seen from where Wren is, as long as its
+## is_missing() says so.
+const COMING := &"still_coming"
+## Longer than this (ms) nobody waits for them: a slow disk must not leave the screen dark.
+const PATIENCE := 5000
 ## How far before the camera the specks stand, and their size (m): a tenth of a pixel in QHD.
 const AHEAD := 2.0
 const SIZE := 0.0002
@@ -18,10 +23,25 @@ var _specks: Node3D
 var _signatures: Dictionary[Material, String] = {}
 
 
-## Waits until no speck is left in `land`: until then a screen must cover it.
+## Waits until no speck is left in `land` and all that is near Wren is there: until then a screen
+## must cover it.
 static func over(land: Node) -> void:
 	while is_instance_valid(land) and land.is_inside_tree() and is_at_work(land):
 		await land.get_tree().process_frame
+	var tired := Time.get_ticks_msec() + PATIENCE
+	while (
+		is_instance_valid(land)
+		and land.is_inside_tree()
+		and is_missing_something(land.get_tree())
+		and Time.get_ticks_msec() < tired
+	):
+		await land.get_tree().process_frame
+
+
+static func is_missing_something(tree: SceneTree) -> bool:
+	return tree.get_nodes_in_group(COMING).any(
+		func(one: Node) -> bool: return one.call(&"is_missing")
+	)
 
 
 ## Whether the specks of `land` are still before the camera.
