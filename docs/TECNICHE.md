@@ -325,13 +325,13 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 13 | 8 | 4 |
 | [Luce e ombre](#luce-e-ombre) | 40 | 8 | 20 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 7 | 4 | 1 |
-| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 35 | 9 | 12 |
-| [Piante](#piante) | 21 | 9 | 5 |
+| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 35 | 11 | 10 |
+| [Piante](#piante) | 22 | 9 | 5 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 37 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 32 | 17 | 5 |
-| [Telecamera](#telecamera) | 5 | 2 | 2 |
+| [Telecamera](#telecamera) | 6 | 2 | 3 |
 | [Edifici e oggetti](#edifici-e-oggetti) | 32 | 5 | 26 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
 | [Suono e musica](#suono-e-musica) | 10 | 3 | 3 |
@@ -480,8 +480,8 @@ Schede complete: [tecniche/superfici.md](tecniche/superfici.md)
 | <a id="rive-e-rupi-posate-sul-modello-grigio"></a>[Rive e rupi posate sul modello grigio](tecniche/superfici.md#rive-e-rupi-posate-sul-modello-grigio) | nel porto di prova | Riveste rupi, spiaggia e promontorio del porto grigio senza spostare le misure collaudate a piedi. |
 | <a id="raccordi-fra-i-fogli-del-terreno"></a>[Raccordi fra i fogli del terreno](tecniche/superfici.md#raccordi-fra-i-fogli-del-terreno) | nel porto di prova | Chiude le fessure fra prati, muri e rupi da cui si vedeva il mare. |
 | <a id="suoli-cuciti-dalle-tavole-approvate"></a>[Suoli cuciti dalle tavole approvate](tecniche/superfici.md#suoli-cuciti-dalle-tavole-approvate) | in gioco | Ricava i terreni che si ripetono dalle tavole approvate, senza giunte visibili. |
-| <a id="sabbia-della-spiaggia-a-cinque-stati-con-orme"></a>[Sabbia della spiaggia a cinque stati, con orme](tecniche/superfici.md#sabbia-della-spiaggia-a-cinque-stati-con-orme) | nel porto di prova | Sabbia asciutta, compatta, increspata, con conchiglie e smossa, con le orme di uno stivale che l'onda cancella. |
-| <a id="sabbia-senza-i-conti-che-non-si-vedono"></a>[Sabbia senza i conti che non si vedono](tecniche/superfici.md#sabbia-senza-i-conti-che-non-si-vedono) | nel porto di prova | La sabbia salta i sorteggi che non arrivano nell'immagine e cerca le orme solo nel riquadro dove ce ne sono. |
+| <a id="sabbia-della-spiaggia-a-cinque-stati-con-orme"></a>[Sabbia della spiaggia a cinque stati, con orme](tecniche/superfici.md#sabbia-della-spiaggia-a-cinque-stati-con-orme) | in gioco | Sabbia asciutta, compatta, increspata, con conchiglie e smossa, con le orme di uno stivale che l'onda cancella. |
+| <a id="sabbia-senza-i-conti-che-non-si-vedono"></a>[Sabbia senza i conti che non si vedono](tecniche/superfici.md#sabbia-senza-i-conti-che-non-si-vedono) | in gioco | La sabbia salta i sorteggi che non arrivano nell'immagine e cerca le orme solo nel riquadro dove ce ne sono. |
 | <a id="libreria-di-materiali-3d"></a>[Libreria di materiali 3D](tecniche/superfici.md#libreria-di-materiali-3d) | in gioco | Una raccolta di pietre, legni e suoli con rilievo, uguale per tutte le terre. |
 | <a id="superfici-proprie-di-stillmere"></a>[Superfici proprie di Stillmere](tecniche/superfici.md#superfici-proprie-di-stillmere) | in gioco | Dà a Stillmere le sue superfici, diverse da quelle delle altre terre. |
 | <a id="atlante-con-volume-e-rocce-della-libreria"></a>[Atlante con volume e rocce della libreria](tecniche/superfici.md#atlante-con-volume-e-rocce-della-libreria) | in gioco | Fa sporgere pietre, tavole e tegole delle case e dà grana vera alle rocce, senza toccare i modelli. |
@@ -519,6 +519,7 @@ Schede complete: [tecniche/piante.md](tecniche/piante.md)
 | <a id="radure-morbide-nella-semina"></a>[Radure morbide nella semina](tecniche/piante.md#radure-morbide-nella-semina) | in gioco | Apre una radura attorno a un luogo senza cancellare gli alberi vicini. |
 | <a id="piante-del-porto-muri-rupe-e-pini"></a>[Piante del porto: muri, rupe e pini](tecniche/piante.md#piante-del-porto-muri-rupe-e-pini) | nel porto di prova | Fa crescere dalle fughe del muro armeria, finocchio marino, felce e muschio, e in cima alle rupi festuca, ginestrone, erica e pini quasi dritti. |
 | <a id="fiori-della-scogliera-seminati-per-suolo-vento-e-umidità"></a>[Fiori della scogliera seminati per suolo, vento e umidità](tecniche/piante.md#fiori-della-scogliera-seminati-per-suolo-vento-e-umidità) | in gioco | Porta armeria, finocchio marino, felce e muschio in tutto il porto, ciascuno dove nascerebbe davvero, al posto di una parte dei ciuffi d'erba ripetuti. |
+| <a id="cinque-fiori-di-costa-in-tre-livelli-sullo-stesso-foglio"></a>[Cinque fiori di costa in tre livelli sullo stesso foglio](tecniche/piante.md#cinque-fiori-di-costa-in-tre-livelli-sullo-stesso-foglio) | in prova | Aggiunge silene marina, vulneraria, camomilla di mare, jasione e ombelico di Venere senza texture né materiali nuovi. |
 | <a id="piante-sempre-a-terra-nel-porto"></a>[Piante sempre a terra nel porto](tecniche/piante.md#piante-sempre-a-terra-nel-porto) | in gioco | Trova nel gioco ogni pianta staccata da terra o a sbalzo e la riporta sul terreno, spostandola il meno possibile. |
 | <a id="mucchio-dalghe-degli-orti"></a>[Mucchio d'alghe degli orti](tecniche/piante.md#mucchio-dalghe-degli-orti) | nel porto di prova | Un cumulo di alghe di spiaggia che si riconosce come concime: nastri di laminaria, ciuffi di fuco, lattuga di mare, una forca piantata dentro. |
 | <a id="alberi-pieni-del-porto-chiome-a-palchi-senza-trasparenza"></a>[Alberi pieni del porto: chiome a palchi senza trasparenza](tecniche/piante.md#alberi-pieni-del-porto-chiome-a-palchi-senza-trasparenza) | in gioco | Dà al porto alberi dalla chioma piena (corbezzolo, leccio, Hawserwood) che sfarfallano meno dei pini. |
@@ -682,6 +683,7 @@ Schede complete: [tecniche/telecamera.md](tecniche/telecamera.md)
 |---|---|---|
 | <a id="telecamera-che-prevede-gli-ostacoli"></a>[Telecamera che prevede gli ostacoli](tecniche/telecamera.md#telecamera-che-prevede-gli-ostacoli) | in gioco | La telecamera vede arrivare muri e soffitti e si sposta prima di toccarli. |
 | <a id="dissolvenza-davanti-allobiettivo"></a>[Dissolvenza davanti all'obiettivo](tecniche/telecamera.md#dissolvenza-davanti-allobiettivo) | in gioco | Mobili e lampade si sciolgono quando stanno per coprire Wren. |
+| <a id="pesce-appeso-che-svanisce-davanti-a-wren"></a>[Pesce appeso che svanisce davanti a Wren](tecniche/telecamera.md#pesce-appeso-che-svanisce-davanti-a-wren) | nel porto di prova | Il pesce degli stenditoi svanisce piano dove copre Wren, e torna quando non la copre più. |
 | <a id="telecamera-dietro-la-spalla"></a>[Telecamera dietro la spalla](tecniche/telecamera.md#telecamera-dietro-la-spalla) | nel porto di prova | Tiene Wren sempre nello stesso punto dello schermo e si allarga quando corre. |
 | <a id="telecamera-che-segue-wren-attraverso-le-porte"></a>[Telecamera che segue Wren attraverso le porte](tecniche/telecamera.md#telecamera-che-segue-wren-attraverso-le-porte) | nel porto di prova | Passa per la stessa apertura di Wren invece di saltare oltre il muro. |
 | <a id="più-telecamere-sullo-stesso-percorso"></a>[Più telecamere sullo stesso percorso](tecniche/telecamera.md#più-telecamere-sullo-stesso-percorso) | strumento in uso | Gira lo stesso percorso con telecamere diverse, per sceglierne una a confronto. |
@@ -809,7 +811,7 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 | [Sagome d'ombra con meno triangoli](tecniche/luce.md#sagome-dombra-con-meno-triangoli) | scartata | Non buona |
 | [Forma semplice per l'ombra della stanza](tecniche/luce.md#forma-semplice-per-lombra-della-stanza) | nel porto di prova | Buona |
 | [Ombre del sole un gradino meno morbide di giorno](tecniche/luce.md#ombre-del-sole-un-gradino-meno-morbide-di-giorno) | nel porto di prova | Buona con riserva |
-| [Sabbia senza i conti che non si vedono](tecniche/superfici.md#sabbia-senza-i-conti-che-non-si-vedono) | nel porto di prova | Buona |
+| [Sabbia senza i conti che non si vedono](tecniche/superfici.md#sabbia-senza-i-conti-che-non-si-vedono) | in gioco | Buona |
 | [Erba: meno lavoro per ciò che non si vede](tecniche/piante.md#erba-meno-lavoro-per-ciò-che-non-si-vede) | in gioco | Non ancora giudicabile |
 | [Pini sfumati senza colorare il nascosto](tecniche/piante.md#pini-sfumati-senza-colorare-il-nascosto) | nel porto di prova | Buona |
 | [Foglie ritagliate sulla forma](tecniche/piante.md#foglie-ritagliate-sulla-forma) | nel porto di prova | Buona |

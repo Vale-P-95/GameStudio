@@ -28,7 +28,7 @@ func test_every_plant_has_all_its_levels() -> void:
 
 
 func test_cliff_and_rocks_have_all_their_levels() -> void:
-	for path in ["piante_rupe", "piante_scogliera", "rocce_rupe", "alberi_porto"]:
+	for path in ["piante_rupe", "piante_scogliera", "fiori_porto", "rocce_rupe", "alberi_porto"]:
 		var names := _library_names("res://assets/art/environments/narrows_riva/%s.glb" % path)
 		assert_int(names.size()).is_greater(0)
 		for found in names:
@@ -48,13 +48,27 @@ func test_the_leaves_of_the_cliff_come_cut_from_the_import() -> void:
 
 ## They are laid by the hundred: far away each one has to cost little more than a tuft of grass.
 func test_the_plants_of_the_cliff_are_light_from_afar() -> void:
-	var path := "res://assets/art/environments/narrows_riva/piante_scogliera.glb"
-	var built: Node = auto_free((load(path) as PackedScene).instantiate())
 	var far := "_l%d" % (ShorePlants.LEVELS - 1)
-	for found: MeshInstance3D in built.find_children("*" + far, "MeshInstance3D", true, false):
-		@warning_ignore("integer_division")
-		var triangles := found.mesh.get_faces().size() / 3
-		assert_int(triangles).override_failure_message(String(found.name)).is_less(320)
+	for list: String in ["piante_scogliera", "fiori_porto"]:
+		var path := "res://assets/art/environments/narrows_riva/%s.glb" % list
+		var built: Node = auto_free((load(path) as PackedScene).instantiate())
+		for found: MeshInstance3D in built.find_children("*" + far, "MeshInstance3D", true, false):
+			@warning_ignore("integer_division")
+			var triangles := found.mesh.get_faces().size() / 3
+			assert_int(triangles).override_failure_message(String(found.name)).is_less(320)
+
+
+## Five flowers on one material and one sheet: more kinds must not mean more things to draw apart.
+func test_the_five_flowers_share_the_leaves_of_the_others() -> void:
+	var names := _library_names("res://assets/art/environments/narrows_riva/fiori_porto.glb")
+	for plant: String in ["silene", "vulneraria", "camomilla", "jasione", "ombelico"]:
+		for shape: String in ["a", "b"]:
+			assert_array(names).contains(["%s_%s_l0" % [plant, shape]])
+	var path := "res://assets/art/environments/narrows_riva/fiori_porto.glb"
+	var built: Node = auto_free((load(path) as PackedScene).instantiate())
+	for found: MeshInstance3D in built.find_children("*", "MeshInstance3D", true, false):
+		assert_int(found.mesh.get_surface_count()).is_equal(1)
+		assert_str(found.mesh.surface_get_material(0).resource_name).is_equal("foglie_rupe")
 
 
 func test_the_harbour_has_more_than_grass_heather_and_gorse() -> void:

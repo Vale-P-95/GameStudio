@@ -122,13 +122,13 @@ func _ready() -> void:
 	add_child(player)
 	welcome(player)
 	_sea.welcome(player)
-	($Sand as HarbourSand).walker = player
-	($Sand as HarbourSand).floor_at = ground_floor
 	_start_playing()
 
 
-## Camera, first place, sounds and pause menu, once Wren is in.
+## Camera, first place, prints on the sand, sounds and pause menu, once Wren is in.
 func _start_playing() -> void:
+	($Sand as HarbourSand).walker = player
+	($Sand as HarbourSand).floor_at = ground_floor
 	choose_view(first_view if first_view > 0 else GameSession.camera.view, true)
 	GameSession.camera.view_changed.connect(choose_view)
 	go_to(start_place)
