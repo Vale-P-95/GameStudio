@@ -3,6 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Ricerca di tecniche, terzo giro (2/1/2027):** cinque proposte, nessuna ancora provata ([ricerca](../ricerche/alleggerimento/tecniche-nuove-giro-3-2027-01-02.md)). Le prove di tutti i giri, con ordine e soglie, sono nella [scaletta](../ricerche/alleggerimento/scaletta-prove.md).
 - **Lavori del 2/1/2027 ancora aperti (non sono nel gioco):** occlusione ambientale leggera (PR 1093) e ombra ferma delle piante vicino alle lanterne (PR 1095), approvate da Valerio; piante basse della riva (PR 1089), che aspettano la sua scelta; passaggi morbidi fra i modelli (PR 1099), da alleggerire in pineta; finte stanze (PR 1102); sfumatura del terreno (PR 1100); immagini di 13 materiali ridotte (PR 1103). I numeri sono nelle rispettive PR; prima di riprendere controlla il loro stato.
 - **Memoria video del porto, passi 2 e 5 (2/1/2027, PR 1065):** misurata sul PC (371588ab6 → 6a7468642, FSR 2 al 67%): fps invariati in 15 viste in QHD e Full HD; memoria del gioco 148 MB in meno (QHD da 3751 a 3603 MB, Full HD da 3570 a 3422). Il conto di immagini e modelli sta a 2756 MB su un tetto di 3300 ([come funziona](../tech/memoria-texture.md)).
 - **Fiori della scogliera (PR 1073) e passaggi fra i terreni (PR 1082):** misure sul PC in [Narrows](narrows.md).
