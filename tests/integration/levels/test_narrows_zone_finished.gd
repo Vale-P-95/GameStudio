@@ -127,6 +127,21 @@ func test_what_walls_hide_is_not_drawn_on_the_whole_map() -> void:
 	assert_bool(_level.get_viewport().use_occlusion_culling).is_true()
 
 
+## A gate that opens would go on hiding what is behind it.
+func test_no_gate_hides_what_is_behind_it() -> void:
+	for spec: Dictionary in _level.data["cancelli"]:
+		if not spec.has("modello"):
+			continue
+		for how: String in ["chiuso", "aperto"]:
+			var title: String = FinishedCorner.SHADOW + "_" + str(spec["modello"][how])
+			assert_object(_level.find_child(title, true, false)).is_not_null()
+			(
+				assert_object(_level.get_node("Occluders").get_node_or_null(title))
+				. override_failure_message(title)
+				. is_null()
+			)
+
+
 func test_the_finished_pieces_take_their_place() -> void:
 	var names := {}
 	for piece: Dictionary in _level.data["pezzi"]:
