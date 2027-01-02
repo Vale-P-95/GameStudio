@@ -6,6 +6,9 @@ extends Node3D
 
 const SEAWEED := "alghe_l"
 const SAND := "spiaggia"
+## Seaweed in a strip longer than this (m) counts its distances from its ends, not its middle: the
+## strip along the quay changed under her feet.
+const LONG := 12.0
 ## Thin things that throw no shadow worth its price.
 const NO_SHADOW: Array[String] = ["alghe_l", "prato_", "spiaggia", "lembo_", "pozza_"]
 
@@ -38,6 +41,7 @@ func _ready() -> void:
 		var left_out := built.find_child(title, true, false)
 		if left_out != null:
 			left_out.free()
+	TideCorner.join_seaweed(built)
 	var body := StaticBody3D.new()
 	body.name = "Solids"
 	body.collision_mask = 0
@@ -92,8 +96,10 @@ func _dress(drawn: MeshInstance3D) -> void:
 	if called.begins_with(SEAWEED):
 		var level := called.trim_prefix(SEAWEED).left(1).to_int()
 		var span := TideCorner.level_range(level, seaweed_until)
-		drawn.visibility_range_begin = span.x
-		drawn.visibility_range_end = span.y
+		var length := drawn.get_aabb().get_longest_axis_size()
+		var aside := length * 0.5 if length > LONG else 0.0
+		drawn.visibility_range_begin = span.x + aside if span.x > 0.0 else 0.0
+		drawn.visibility_range_end = span.y + aside if span.y > 0.0 else 0.0
 
 
 ## The shape of a mesh in its place: a scaled shape would not be exact.

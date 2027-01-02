@@ -1,6 +1,9 @@
 // Foglie, fiori e muschio dei muri. Vertici: rosso = meta' del tono, verde = quanto la muove il vento,
 // blu = eta' (0 fresca, 1 secca), alfa = luce che arriva (0 in fondo al cespo).
 #include "res://assets/art/shaders/wind.gdshaderinc"
+#ifndef BORDI_SFUMATI
+#include "res://assets/art/environments/narrows_riva/passaggio.gdshaderinc"
+#endif
 uniform sampler2D colore : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D normali : filter_linear_mipmap_anisotropic, repeat_disable;
 uniform vec3 secca : source_color = vec3(0.50, 0.34, 0.18);
@@ -10,6 +13,9 @@ uniform float lucida = 0.32;
 uniform float infittisce = 0.10;
 
 void vertex() {
+#ifndef BORDI_SFUMATI
+	presenza = passaggio(NODE_POSITION_WORLD, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
+#endif
 	vec3 mondo = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	vec3 spinta = wind_offset(NODE_POSITION_WORLD, mondo, COLOR.g, oscilla, TIME);
 	VERTEX += (inverse(MODEL_MATRIX) * vec4(spinta, 0.0)).xyz;
@@ -31,6 +37,12 @@ void fragment() {
 	ALPHA_TEXTURE_COORDINATE = px;
 #else
 	ALPHA = clamp((c.a * (1.0 + liv * infittisce) - 0.5) / max(fwidth(c.a), 0.0001) + 0.5, 0.0, 1.0);
+#endif
+#ifndef BORDI_SFUMATI
+	// Dopo l'ultima lettura: un punto tolto prima guasterebbe le derivate di quelli accanto.
+	if (manca(FRAGCOORD.xy)) {
+		discard;
+	}
 #endif
 	float fondo = mix(0.22, 1.0, COLOR.a);
 	vec3 tinta = mix(c.rgb, secca * dot(c.rgb, vec3(0.7, 1.3, 0.7)) * 3.2, COLOR.b) * COLOR.r * 2.0 * fondo;

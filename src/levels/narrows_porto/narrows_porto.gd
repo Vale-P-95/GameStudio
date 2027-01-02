@@ -114,6 +114,7 @@ func _ready() -> void:
 	_share_shadow_map()
 	_stand_ladders()
 	_hide_what_walls_cover()
+	_soften_levels()
 	if not with_player:
 		$Overlay.visible = false
 		return
@@ -158,6 +159,13 @@ func _exit_tree() -> void:
 	for quarter in _shares_before.size():
 		get_viewport().set_positional_shadow_atlas_quadrant_subdiv(quarter, _shares_before[quarter])
 	_shares_before.clear()
+
+
+## Near and far models change over a moment, not in one frame.
+func _soften_levels() -> void:
+	var blend := LevelBlend.new()
+	blend.name = "LevelBlend"
+	add_child(blend)
 
 
 ## Occlusion culling: walls, roofs and far rocks, made simple, hide what stands behind them.

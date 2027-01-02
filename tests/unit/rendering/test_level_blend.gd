@@ -3,6 +3,12 @@
 extends GdUnitTestSuite
 
 const BORDER := 20.0
+const SHADERS: Array[String] = [
+	"res://assets/art/shaders/",
+	"res://assets/art/environments/narrows_porto/",
+	"res://assets/art/environments/narrows_riva/",
+	"res://src/levels/narrows_porto/",
+]
 
 var _land: Node3D
 var _camera: Camera3D
@@ -26,6 +32,15 @@ func test_a_border_joins_the_levels_that_share_a_place() -> void:
 	var pairs := found.filter(func(s: LevelBlend.Switch) -> bool: return not s.far.is_empty())
 	assert_int(pairs.size()).is_equal(1)
 	assert_array(pairs[0].near).contains_exactly([near])
+	assert_array(pairs[0].far).contains_exactly([far])
+
+
+func test_a_level_that_begins_a_hand_early_is_still_the_next_one() -> void:
+	var near := _level(0.0, BORDER)
+	var far := _level(BORDER - LevelBlend.OVERLAP + 0.05, 60.0)
+	var found := LevelBlend.switches_of([near, far] as Array[Node])
+	var pairs := found.filter(func(s: LevelBlend.Switch) -> bool: return not s.far.is_empty())
+	assert_int(pairs.size()).is_equal(1)
 	assert_array(pairs[0].far).contains_exactly([far])
 
 
@@ -54,6 +69,15 @@ func test_crossing_a_border_starts_one_change_and_ends_it() -> void:
 	assert_int(_blend._changing.size()).is_equal(1)
 	_blend._go_on(LevelBlend.LARGE_SECONDS)
 	assert_array(_blend._changing).is_empty()
+
+
+func test_a_thing_that_was_carried_away_changes_where_it_is_now() -> void:
+	var levels := _pair()
+	await await_idle_frame()
+	for level in levels:
+		level.position += Vector3.BACK * 5.0
+	await _walk_to(BORDER + 1.5)
+	assert_array(_blend._movers).is_not_empty()
 
 
 func test_standing_on_the_border_does_not_go_back_and_forth() -> void:
@@ -100,20 +124,21 @@ func test_the_nodes_keep_the_numbers_of_their_data() -> void:
 
 
 func test_every_shader_of_the_game_can_leave_out_pixels() -> void:
-	for file in DirAccess.get_files_at("res://assets/art/shaders"):
-		if not file.ends_with(".gdshader"):
-			continue
-		var code := FileAccess.get_file_as_string("res://assets/art/shaders/" + file)
-		if not code.contains("shader_type spatial"):
-			continue
-		var twin := Shader.new()
-		twin.code = TwinCode.with_phase(code)
-		var names := twin.get_shader_uniform_list().size()
-		var shader := load("res://assets/art/shaders/" + file) as Shader
-		assert_int(names).override_failure_message(file).is_equal(
-			shader.get_shader_uniform_list().size()
-		)
-		assert_str(twin.code).override_failure_message(file).contains("discard")
+	for folder: String in SHADERS:
+		for file in DirAccess.get_files_at(folder):
+			if not file.ends_with(".gdshader"):
+				continue
+			var code := FileAccess.get_file_as_string(folder + file)
+			if not code.contains("shader_type spatial"):
+				continue
+			var twin := Shader.new()
+			twin.code = TwinCode.with_phase(code)
+			var names := twin.get_shader_uniform_list().size()
+			var shader := load(folder + file) as Shader
+			assert_int(names).override_failure_message(file).is_equal(
+				shader.get_shader_uniform_list().size()
+			)
+			assert_str(twin.code).override_failure_message(file).contains("discard")
 
 
 ## A pixel that left before a texture was read would spoil its neighbours: too small a mip.

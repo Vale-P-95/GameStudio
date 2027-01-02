@@ -54,6 +54,34 @@ func test_no_gap_between_levels() -> void:
 		assert_float(near.y).is_greater(far.x)
 
 
+func test_low_plants_pass_from_a_level_to_the_next_without_a_hole() -> void:
+	var plants := ShorePlants.new()
+	plants.library = load(LIBRARY)
+	plants.planting = load(PLANTING)
+	add_child(auto_free(plants))
+	var before: MeshInstance3D = null
+	var passed := 0
+	for drawn: MeshInstance3D in plants.find_children("*", "MeshInstance3D", false, false):
+		if (
+			not drawn.has_meta(ShorePlants.ENDS)
+			or drawn.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		):
+			continue
+		var worn := drawn.get_surface_override_material(0) as ShaderMaterial
+		var comes: Vector2 = worn.get_shader_parameter(&"arriva")
+		if comes.y > 0.0:
+			# The same dots, on the same metres, and both drawn all along.
+			var left := before.get_surface_override_material(0) as ShaderMaterial
+			assert_vector(left.get_shader_parameter(&"parte")).is_equal(comes)
+			var aside := (drawn.basis * drawn.custom_aabb.get_center()).length()
+			assert_float(before.visibility_range_end - aside).is_greater_equal(comes.y - 0.001)
+			assert_float(drawn.visibility_range_begin).is_less(comes.x + 0.001)
+			passed += 1
+		before = drawn
+	assert_int(passed).is_greater(0)
+	assert_int(ShorePlants.banded().size()).is_less(40)
+
+
 func test_trial_trees_have_mesh_and_material_at_every_level() -> void:
 	var names := _library_names("res://assets/art/environments/narrows_riva/alberi_porto.glb")
 	var planting := (

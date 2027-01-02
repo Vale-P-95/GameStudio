@@ -12,8 +12,9 @@
 ## reach it.
 ##
 ## Works on whatever has `visibility_range_end` of a level equal to `visibility_range_begin` of
-## the next, measured from the same point (LodBounds), and on whatever ends with no next level
-## and no fade of its own: small things and shadows. Far things draw back with DrawDistance.
+## the next (or a hand more, OVERLAP), measured from the same point (LodBounds), and on whatever
+## ends with no next level and no fade of its own: small things and shadows. Far things draw back
+## with DrawDistance.
 class_name LevelBlend
 extends Node
 
@@ -27,12 +28,17 @@ const STAYS := 0.05
 const STAYS_AT_MOST := 3.0
 ## How far past its border a level still waits for its change (m): the engine never swaps first.
 const SLACK := 4.0
+## How finely the walk of the camera is told (m).
+const STRETCH := 0.1
 ## A step of the camera longer than this is a cut (m): nobody saw the picture before.
 const CUT := 6.0
 ## People and creatures move by themselves: they are looked at this often (s).
 const MOVER_WAIT := 0.1
 ## Two levels whose centres are this close belong to the same thing (m).
 const SAME_PLACE := 0.05
+## A level may begin up to this much before the nearer one ends (m): without this node they overlap
+## for a moment, and there is never none.
+const OVERLAP := 0.35
 
 ## Frames in which every new twin is drawn with none of its pixels left: its pipeline is ready
 ## before the first change needs it. A land takes some of them to put on its light and its effects,
@@ -60,6 +66,8 @@ class Switch:
 	var done := -1.0
 
 
+## Off where the paints are compiled by the processor: hundreds of them fill the memory.
+var warms := true
 ## Off: the engine swaps the levels by itself, as if this node were not there.
 var enabled := true:
 	set(value):
@@ -69,11 +77,12 @@ var enabled := true:
 ## Changes begun since the start, for the checks.
 var changes := 0
 
-## Still switches by the metre of the walk at which they must be looked at again.
+## Still switches by the stretch of the walk at which they must be looked at again: a harbour full
+## of tufts has hundreds of them in every metre, and a frame must not take them all.
 var _due: Dictionary[int, Array] = {}
 var _movers: Array[Switch] = []
 var _changing: Array[Switch] = []
-## Metres walked by the camera, and the metre up to which `_due` is done.
+## Stretches (STRETCH) walked by the camera, and the one up to which `_due` is done.
 var _walked := 0.0
 var _seen_to := 0
 var _eye := Vector3.INF
@@ -129,10 +138,13 @@ func _process(delta: float) -> void:
 	if step > CUT:
 		_look_at_all()
 		return
-	_walked += step
-	for metre in range(_seen_to, int(_walked) + 1):
-		if step > 0.0 or metre > _seen_to:
-			for switch: Switch in _taken(metre):
+	_walked += step / STRETCH
+	for stretch in range(_seen_to, int(_walked) + 1):
+		if step > 0.0 or stretch > _seen_to:
+			for switch: Switch in _taken(stretch):
+				if _has_moved(switch):
+					_movers.append(switch)
+					continue
 				_look(switch, view)
 				_put_off(switch)
 	_seen_to = int(_walked)
@@ -212,10 +224,8 @@ static func _next_levels(
 	var found: Array[GeometryInstance3D] = []
 	for cell in cells:
 		for far: GeometryInstance3D in starting.get(cell, []):
-			if (
-				absf(far.visibility_range_begin - near.visibility_range_end) < 0.01
-				and _centre(far).distance_to(at) < SAME_PLACE
-			):
+			var early := near.visibility_range_end - far.visibility_range_begin
+			if early > -0.01 and early < OVERLAP and _centre(far).distance_to(at) < SAME_PLACE:
 				found.append(far)
 	return found
 
@@ -249,7 +259,7 @@ func _take_in(nodes: Array[Node]) -> void:
 ## make the game stop for a moment while one walks.
 func _warm_up(switches: Array[Switch]) -> void:
 	var camera := get_viewport().get_camera_3d()
-	if camera == null or DisplayServer.get_name() == "headless":
+	if camera == null or not warms or DisplayServer.get_name() == "headless":
 		return
 	var holder := Node3D.new()
 	for switch in switches:
@@ -355,9 +365,9 @@ static func _leaves_at(switch: Switch) -> float:
 	return switch.distance + minf(switch.distance * STAYS, STAYS_AT_MOST)
 
 
-func _taken(metre: int) -> Array:
-	var switches: Array = _due.get(metre, [])
-	_due.erase(metre)
+func _taken(stretch: int) -> Array:
+	var switches: Array = _due.get(stretch, [])
+	_due.erase(stretch)
 	return switches
 
 
@@ -367,10 +377,16 @@ func _put_off(switch: Switch) -> void:
 		return
 	var gap := switch.at.distance_to(_eye)
 	var left := gap - switch.distance if switch.is_far else _leaves_at(switch) - gap
-	var metre := int(_walked + maxf(left, 0.0))
-	if not _due.has(metre):
-		_due[metre] = []
-	_due[metre].append(switch)
+	var stretch := int(_walked + maxf(left, 0.0) / STRETCH)
+	if not _due.has(stretch):
+		_due[stretch] = []
+	_due[stretch].append(switch)
+
+
+## True for a still thing that is not where it was: a raft, the sling of a hoist. From then on it is
+## looked at like people and creatures.
+func _has_moved(switch: Switch) -> bool:
+	return _is_alive(switch) and _centre(switch.near[0]).distance_to(switch.at) > SAME_PLACE
 
 
 func _is_alive(switch: Switch) -> bool:
@@ -425,14 +441,13 @@ func _look_at_all() -> void:
 	while not _changing.is_empty():
 		_end(_changing[-1])
 	var all: Array[Switch] = []
-	for metre in _due:
-		all.append_array(_due[metre])
+	for stretch in _due:
+		all.append_array(_due[stretch])
 	_due.clear()
 	for switch in all + _movers:
 		if not _is_alive(switch):
 			continue
-		if _is_mover(switch.near[0]):
-			switch.at = _centre(switch.near[0])
+		switch.at = _centre(switch.near[0])
 		var beyond := switch.at.distance_to(_eye) >= switch.distance
 		if beyond != switch.is_far:
 			switch.is_far = beyond
@@ -443,8 +458,8 @@ func _look_at_all() -> void:
 
 func _settle_all() -> void:
 	_look_at_all()
-	for metre in _due:
-		for switch: Switch in _due[metre]:
+	for stretch in _due:
+		for switch: Switch in _due[stretch]:
 			_settle(switch)
 	for switch in _movers:
 		if _is_alive(switch):

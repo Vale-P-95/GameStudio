@@ -38,6 +38,7 @@ func _ready() -> void:
 		var left_out := built.find_child(title, true, false)
 		if left_out != null:
 			left_out.free()
+	join_seaweed(built)
 	var body := StaticBody3D.new()
 	body.name = "Solids"
 	body.collision_mask = 0
@@ -52,6 +53,16 @@ func _ready() -> void:
 			shape.shape = drawn.mesh.create_trimesh_shape()
 			body.add_child(shape)
 			shape.global_transform = drawn.global_transform
+
+
+## The levels of each patch of seaweed measure their distance from the same point.
+static func join_seaweed(built: Node3D) -> void:
+	var patches: Dictionary[String, Array] = {}
+	for drawn in built.find_children(SEAWEED + "*", "MeshInstance3D", true, false):
+		var patch := String(drawn.name).trim_prefix(SEAWEED).substr(1)
+		patches.get_or_add(patch, []).append(drawn)
+	for patch in patches:
+		LodBounds.share(built, patches[patch])
 
 
 ## From how far to how far a level of the seaweed is drawn: x begins, y ends (0 = never).

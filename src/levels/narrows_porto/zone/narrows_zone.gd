@@ -60,6 +60,7 @@ func _ready() -> void:
 		_bar_way(spec)
 	for lamp: Array in data["lumi"]:
 		_hang_lantern(point_of(lamp))
+	_soften_levels()
 	if not with_player:
 		$Overlay.visible = false
 		return

@@ -32,7 +32,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Cambio in dissolvenza fra modello vicino e lontano
 - **Che cosa fa:** Quando un oggetto passa dalla versione vicina a quella lontana, le due sfumano l'una nell'altra.
-- **Stato:** in gioco. In tutte le terre, per tutto ciò che non è pianta.
+- **Stato:** in gioco. In tutte le terre e, dal 2/1/2027, nel porto di The Narrows, per tutto ciò che non è pianta bassa.
 - **Dove sta:** `src/rendering/level_blend.gd`, `src/rendering/twin_code.gd`; test `tests/unit/rendering/test_level_blend.gd`. Scheda dalla PR 794.
 - **Costo:** PC, QHD, due giri per versione: Stillmere con i paesani svegli 16,38 → 16,36 ms (p95 18,71 → 19,04), memoria 4290 MB invariata; corsa verso il borgo delle Pianure 18,94 → 18,50 ms (p95 21,7 → 22,0), memoria 3705 → 3725 MB; Cloud, 28 camminate nelle sette terre: triangoli da 0 a 10% in più, oggetti disegnati da 0 a 17% in più, da 0 a 19 MB in più.
 - **Fonte:** inventata.
@@ -45,6 +45,21 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Limiti:** la dissolvenza nasconde il momento del cambio, non le differenze fra i due modelli: dove quello lontano ha meno dettagli, chi guarda fisso li vede sciogliersi in un secondo. Per questo gli edifici cambiano un terzo più lontano di quanto chiede il catalogo (`KitBuilding.LATER` 1,3): 29-34 m. Costo a Narrows, il borgo più fitto: 7-14% di triangoli in più (con 1,5 erano 13-19%); i millisecondi vanno misurati sul PC, e se pesano si riporta a 1. Quelli più pesanti restano a 12-20 m.
 - **Attenzioni:** i punti si scartano alla fine dello shader, altrimenti quelli accanto leggono le immagini alla grandezza sbagliata; un'immagine passata allo shader con il solo numero (`RID`) la conosce soltanto il renderer, e va chiesta a lui.
 - **Verdetto:** **Buona per l'immagine, quasi neutra per i tempi.** PC, QHD: Stillmere 61 → 61 fps (16,38 → 16,36 ms; p95 53 → 53), corsa alle Pianure 53 → 54 fps (18,94 → 18,50 ms; p95 46 → 45). Costa fino al 10% di triangoli e al 17% di oggetti disegnati in più. Full HD non misurato; manca la misura a Narrows, dove i triangoli crescono del 7-14%.
+
+### Ciuffi che sfumano da soli fra un livello e l'altro
+- **Che cosa fa:** Le piante basse del porto passano dal modello ricco a quello leggero sciogliendosi a puntini, senza che nessuno script le segua.
+- **Stato:** in gioco.
+- **Dove sta:** `assets/art/environments/narrows_riva/passaggio.gdshaderinc`, `ShorePlants._band` in `src/levels/narrows_porto/riva/shore_plants.gd`; test `tests/unit/levels/test_shore_plants.gd`.
+- **Costo:** @COSTO@
+- **Fonte:** inventata.
+- **Esito in breve:** migliaia di ciuffi senza scatti e senza lavoro per il processore
+- **Problema:** il porto ha circa 30.000 cambi di ciuffi. Seguiti uno a uno da `LevelBlend` costavano fino a 30 ms in un fotogramma camminando sul promontorio, con 696 cambi insieme.
+- **Come funziona:** il materiale di ogni livello conosce la fascia di metri in cui arriva e quella in cui se ne va (il 15% della distanza, fra 1,2 e 8 m). Nella fascia i due livelli si disegnano insieme e ogni punto dello schermo ne mostra uno solo. La fascia sta prima del vecchio confine, quindi il modello ricco non si disegna mai più lontano di prima.
+- **Come si usa:** agisce da sola per ogni pianta di `ShorePlants` fatta solo di `foglie_porto.gdshader`. Le altre (pini, rocce, mucchi di alghe) restano a `LevelBlend`.
+- **Misurato:** @MISURA@
+- **Limiti:** chi si ferma dentro la fascia vede i due modelli mescolati finché non si sposta.
+- **Attenzioni:** la distanza si misura sempre dalla telecamera del gioco (`MAIN_CAM_INV_VIEW_MATRIX`), altrimenti nel disegno delle ombre conterebbe quella dalla luce (E-170). Il `discard` qui è ammesso perché queste foglie sono già ritagliate.
+- **Verdetto:** @VERDETTO@
 
 ### Scambio di terra con le raccolte svuotate
 - **Che cosa fa:** Viaggiando fra due terre, la prima esce davvero dalla memoria prima che entri la seconda.

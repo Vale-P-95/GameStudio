@@ -17,6 +17,17 @@ const THORNY_LAYER := 1 << 2
 ## The outer twigs give way to who passes by (m).
 const TWIGS := 0.35
 const LEAST_HEART := 0.2
+## Low plants wear this one, and pass from a level to the next by themselves: there are tens of
+## thousands of them, too many for LevelBlend to follow one by one.
+const SELF_BLENDING := preload("res://assets/art/environments/narrows_riva/foglie_porto.gdshader")
+## Share of a distance over which one level gives way to the next, and between how many metres.
+const BAND := 0.15
+const BAND_LIMITS := Vector2(1.2, 8.0)
+## Meta with the distances (m) of a level that blends itself, without the room it takes to do so.
+const ENDS := &"level_ends"
+
+## The leaves of each level with their distances written in, the same for all the plantings.
+static var _banded: Dictionary[Array, Material] = {}
 
 ## All the plants, one mesh for each shape and level: armeria_a_l0, armeria_a_l1 and so on.
 @export var library: PackedScene
@@ -58,19 +69,19 @@ func _ready() -> void:
 			continue
 		if planting.kinds[i].begins_with(THORNY):
 			_stop_at(thorns, mesh_of(planting.kinds[i], LEVELS - 1), planting.places[i])
+		var box := _room_of(planting.kinds[i])
 		for level in LEVELS:
 			var drawn := MeshInstance3D.new()
 			drawn.mesh = mesh_of(planting.kinds[i], level)
 			drawn.transform = planting.places[i]
+			drawn.custom_aabb = box
 			if drawn.mesh.get_aabb().size.y * drawn.basis.get_scale().y < LOW:
 				drawn.layers = LOW_LAYER
 			var reach := TideCorner.level_range(level, until)
 			drawn.visibility_range_begin = reach.x
 			drawn.visibility_range_end = reach.y
-			if level == LEVELS - 1:
-				# Gone little by little, never at once.
-				drawn.visibility_range_end_margin = 8.0
-				drawn.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+			if blends_itself(drawn.mesh):
+				_band(drawn, level)
 			add_child(drawn)
 			if level == 0:
 				_split_shadow(drawn, planting.kinds[i])
@@ -81,6 +92,57 @@ func _ready() -> void:
 	else:
 		thorns.free()
 	_shade()
+
+
+## True for a mesh all of leaves that know how to pass from a level to the next.
+static func blends_itself(mesh: Mesh) -> bool:
+	for i in mesh.get_surface_count():
+		var worn := mesh.surface_get_material(i) as ShaderMaterial
+		if worn == null or worn.shader != SELF_BLENDING:
+			return false
+	return mesh.get_surface_count() > 0
+
+
+## The paints made so far, by [the paint they come from, where they come in, where they go].
+static func banded() -> Dictionary[Array, Material]:
+	return _banded
+
+
+## Where a level begins to give way, and where it is gone (m).
+static func band_at(distance: float) -> Vector2:
+	return Vector2(distance - clampf(distance * BAND, BAND_LIMITS.x, BAND_LIMITS.y), distance)
+
+
+## Lets `drawn` pass into the levels beside it: the next one begins early, and the two share the
+## dots of the screen. The nearer one is never drawn farther than before.
+func _band(drawn: MeshInstance3D, level: int) -> void:
+	var comes := band_at(until[level - 1]) if level > 0 else Vector2.ZERO
+	var goes := band_at(until[level])
+	for i in drawn.mesh.get_surface_count():
+		var worn := drawn.mesh.surface_get_material(i) as ShaderMaterial
+		var key := [worn, comes, goes]
+		if not _banded.has(key):
+			var made := worn.duplicate() as ShaderMaterial
+			made.set_shader_parameter(&"arriva", comes)
+			made.set_shader_parameter(&"parte", goes)
+			_banded[key] = made
+		drawn.set_surface_override_material(i, _banded[key])
+	drawn.set_meta(ENDS, Vector2(comes.y, goes.y))
+	# The engine measures from the middle of the plant, the leaves from its foot.
+	var aside := (drawn.basis * drawn.custom_aabb.get_center()).length()
+	if level > 0:
+		drawn.visibility_range_begin = maxf(comes.x - aside, 0.01)
+	drawn.visibility_range_end = goes.y + aside
+	drawn.set_meta(DrawDistance.DONE, true)
+
+
+## The room all the levels of a shape fill together: they measure their distance from its middle,
+## and LevelBlend knows by it that they are the same plant.
+func _room_of(kind: String) -> AABB:
+	var box := mesh_of(kind, 0).get_aabb()
+	for level in range(1, LEVELS):
+		box = box.merge(mesh_of(kind, level).get_aabb())
+	return box
 
 
 ## True if nothing is planted at `at` any more.
