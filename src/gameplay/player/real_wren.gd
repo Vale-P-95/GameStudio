@@ -113,6 +113,12 @@ const LOWERED := 38.0
 ## the mouth is forward, the point back and a little out, clear of the leg.
 const SHEATH_RING := Vector3(0.192, 0.985, 0.046)
 const SHEATH_POINT := Vector3(0.12, -0.85, -0.53)
+## The points of the sheath and of the blade, in their own axes, and the air they keep from the
+## ground (m). Higher than NEAR_GROUND over her feet nobody asks where the ground is.
+const SHEATH_TIP := Vector3(0.0, 0.7, 0.0)
+const BLADE_TIP := Vector3(0.0, 0.754, 0.0)
+const OFF_GROUND := 0.03
+const NEAR_GROUND := 0.5
 
 var player: Player
 var model: Node3D
@@ -725,10 +731,12 @@ func hold_picked(thing: Node3D) -> void:
 		box = box.merge((copy as MeshInstance3D).mesh.get_aabb())
 	var size := box.get_longest_axis_size() * thing.global_basis.get_scale().x
 	var share := minf(1.0, HANDFUL / maxf(size, 0.01))
+	copy.visible = true
 	hand.add_child(copy)
 	hand.force_update_transform()
 	copy.global_basis = thing.global_basis.scaled(Vector3.ONE * share)
 	copy.position = RealHands.finger_tips(skeleton, _hands.with_left) * 0.85
+	hand.reset_physics_interpolation()
 	_picked = hand
 	_picked_scale = copy.scale
 
@@ -876,6 +884,19 @@ func _carry_sword(delta: float) -> void:
 	if _lowered > 0.0 and axis.length() > 0.05:
 		var turn := minf(deg_to_rad(LOWERED) * _lowered, blade.angle_to(Vector3.DOWN) * 0.7)
 		_hand_sword.global_basis = Basis(axis.normalized(), turn) * _hand_sword.global_basis
+	if in_hand and not blow:
+		_keep_off_ground(_hand_sword, BLADE_TIP)
+
+
+## Tilts `thing` up around where it is held, as the ground does to a sheath when she kneels.
+func _keep_off_ground(thing: Node3D, tip: Vector3) -> void:
+	var at := thing.global_position
+	var end := thing.global_transform * tip
+	var feet := player.global_position.y
+	if end.y > feet + NEAR_GROUND or not player.is_on_floor():
+		return
+	var ground := player.traversal.ground_height(end, feet + NEAR_GROUND, feet)
+	thing.global_basis = RealHands.lift(end - at, ground + OFF_GROUND - at.y) * thing.global_basis
 
 
 ## The left hand tilts the sheath, and the blade slides along it.
@@ -884,6 +905,7 @@ func _place_sheath(delta: float) -> void:
 		_sheathed_sword.transform = _seat
 		var share := 1.0 - exp(-12.0 * delta)
 		_sheath.transform = _sheath.transform.interpolate_with(_sheath_rest, share)
+		_keep_off_ground(_sheath, SHEATH_TIP)
 		return
 	var frames: Array = clip_data(_sword_move)["fodero"]
 	var at := clampf(_sword_time * 60.0, 0.0, frames.size() - 1.0)
