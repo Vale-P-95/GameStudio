@@ -54,7 +54,12 @@ Nello spazio della barca l'asse lungo è **x** e le altezze partono da sotto la 
 
 ### Limiti di oggi
 
-- `strike` divide per la sola massa, mentre `step` conta anche l'acqua trascinata: le tue spinte risultano un po' troppo forti, circa 10% in avanti e fino all'80% di traverso (dai coefficienti `DRAGGED`). Tieni l'applicazione delle forze **in un solo punto**, così si cambia quando Claude aggiungerà un ingresso per le forze continue.
+- `strike` divide per la sola massa, mentre `step` conta anche l'acqua trascinata: le tue spinte danno un'accelerazione troppo forte, circa 10% in avanti e 80% di traverso, e di traverso una velocità a regime più alta di circa il 40% (calcolato con `FloatingHull` il 2/1/2027). Tieni l'applicazione delle forze **in un solo punto**, così si cambia quando Claude aggiungerà un ingresso per le forze continue.
+- Una chiamata a `strike` per ogni forza, mai sommarle prima: due spinte opposte a prua e poppa fanno ruotare lo scafo. `haul` della PR 1140 tiene una forza sola.
+- `stream` si legge in un punto solo, al centro. La corrente va data dal primo passo o fatta crescere piano: se cambia di colpo, lo scafo prende subito la sua velocità.
+- La resistenza laterale agisce nel centro di massa: da sola non fa ruotare lo scafo.
+- In acqua ferma, da 1,5 m/s, la barca scende a 0,4 dopo 30 s e a 0,2 dopo 60: «si ferma» vuol dire questo.
+- `WindField.strength_at` non comprende la tempesta (`storm`), che `WindField` aggiunge a parte.
 - Lo scafo non urta muri e altre barche, non imbarca acqua e non affonda.
 - La resistenza laterale c'è già (`side`, `SIDEWAYS`): la chiglia non va contata due volte.
 - `HarbourSea.pushers` (onde spinte dagli scafi) oggi lo riempie e lo svuota `TideWorks`: lascialo stare.
