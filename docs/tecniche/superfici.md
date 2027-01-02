@@ -85,7 +85,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Sabbia della spiaggia a cinque stati, con orme
 - **Che cosa fa:** Sabbia asciutta, compatta, increspata, con conchiglie e smossa, con le orme di uno stivale che l'onda cancella.
-- **Stato:** nel porto di prova. Materiali e scena di prova in questa cartella di strumenti; il montaggio nel porto è sul ramo del porto.
+- **Stato:** in gioco; le orme dal 2/1/2027 anche sulla mappa intera. Materiali e scena di prova in questa cartella di strumenti; il montaggio nel porto è sul ramo del porto.
 - **Dove sta:** `tools/art/material_maker/sand_surfaces.py`, `sand_beach/`; nel porto `sabbia.gdshader` e `harbour_sand.gd`.
 - **Costo:** 54 MB di memoria video in più. Da 1,0 a 4,0 ms in più secondo la vista, 4,1-5,5 con Wren in acqua ([misure](../ricerche/alleggerimento/dati/prove-acqua-sabbia-2026-12-29.md), GTX 1660 Super, 2560 × 1440, 29/12/2026).
 - **Fonte:** adattata. Scansioni CC0 per grana e colore.
@@ -95,7 +95,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Sabbia senza i conti che non si vedono
 - **Che cosa fa:** La sabbia salta i sorteggi che non arrivano nell'immagine e cerca le orme solo nel riquadro dove ce ne sono.
-- **Stato:** nel porto di prova
+- **Stato:** in gioco
 - **Dove sta:** `src/levels/narrows_porto/sabbia.gdshader`; il riquadro delle orme lo dà `harbour_sand.gd`.
 - **Costo:** nessuno in più.
 - **Fonte:** inventata.
@@ -104,7 +104,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** fuori dal riquadro che contiene le orme il giro si salta; le conchiglie, il calpestio e il pezzo girato si sorteggiano solo dove possono comparire.
 - **Come si usa:** niente da fare, è automatico.
 - **Misurato:** PC (GTX 1660 Super, 2560 × 1440), 0 punti diversi in 18 viste, da fermo e in movimento. Senza orme il guadagno è nullo; 48 orme costavano 0,26 ms in media e fino a 1,06, con questa versione 0,02 ([misure](../ricerche/alleggerimento/dati/giro-2026-12-29-pomeriggio.md)).
-- **Limiti:** misurato con orme lontane: dentro il riquadro delle orme vere il costo resta.
+- **Limiti:** misurato con orme lontane: dentro il riquadro delle orme vere il costo resta. Sul processore 48 orme costano circa 0,05 ms ogni sessantesimo di secondo (misura in cloud, 2/1/2027).
 - **Verdetto:** **Buona:** PC, QHD, con 48 orme il loro costo scende da 0,26 a 0,02 ms in media (massimo 1,06 prima), immagine identica; senza orme non cambia nulla. Manca la prova con le orme vicine.
 
 ### Libreria di materiali 3D
