@@ -77,6 +77,8 @@ La voce 880 è ricavata dalla lente dell'1/1 ed è la meno sicura: il tetto si r
 
 Chi aggiunge cose sotto il tetto aggiorna l'elenco con `--scrivi` nella stessa PR, così la volta dopo si vede solo la crescita nuova.
 
+**Le stanze contano intere.** Le texture che si caricano solo da vicino (`NearTextures`) entrano tutte nel conto, perché il tetto vale per il punto peggiore: il guadagno lontano dalle stanze qui non si vede. Vale anche per le stanze finte (`RoomSwap`): contano la stanza vera e le sue fotografie.
+
 **Limiti del conteggio.** È calcolato dai file, non letto dalla scheda. Le immagini fatte dal codice, le ombre e lo schermo restano fuori. Le immagini estratte dai `.glb` contano come compresse: su una copia dove `import_compresso` non è stato lanciato il consumo vero è più alto. Confronto con la lente sul PC dell'1/1: 3749 MB contro 3747 (senza le luci delle stanze).
 
 ## Le luci delle stanze
@@ -106,4 +108,4 @@ Eccezione a `high_quality=true` (2/1/2027): sedici `_orm` di `assets/art/environ
 | Esterni | pietra, arenaria, scisto, pietra con licheni, lastra, quercia argentata, stoccafisso, tela di sacco | 34,7 → 17,3 |
 | Stanze | legno chiaro, rovere scuro, intonaco a calce, pietra scalpellata, legno calpestato, corda, terracotta, testa di ceppo | 110,7 → 55,3 |
 
-Le altre restano in BC7 perché si vedrebbe o perché hanno il metallo: elenco, numeri e prova da superare nella [scheda](../tecniche/fluidita.md#ruvidità-e-occlusione-in-formato-leggero). Colori e normali restano sempre in BC7.
+Le righe delle stanze contano solo con la stanza vicina (`NearTextures`, `RoomSwap`): lontano dalle case il guadagno è quello degli esterni, 17,3 MB. Le altre restano in BC7 perché si vedrebbe o perché hanno il metallo: elenco, numeri e prova da superare nella [scheda](../tecniche/fluidita.md#ruvidità-e-occlusione-in-formato-leggero). Colori e normali restano sempre in BC7.
