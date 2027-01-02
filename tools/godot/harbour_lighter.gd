@@ -26,6 +26,7 @@ var _done: Dictionary[String, bool] = {}
 
 
 func _open_level() -> void:
+	_upscaler = GraphicsSettings.Upscaler.TEMPORAL
 	await super()
 	_whole_scale = QUALITY_SCALE
 	_rebuild(true)

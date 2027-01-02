@@ -65,7 +65,9 @@ func test_the_five_flowers_share_the_leaves_of_the_others() -> void:
 		for shape: String in ["a", "b"]:
 			assert_array(names).contains(["%s_%s_l0" % [plant, shape]])
 	var path := "res://assets/art/environments/narrows_riva/fiori_porto.glb"
-	var built: Node = auto_free((load(path) as PackedScene).instantiate())
+	# Read anew: the harbour, if a test before this one has opened it, dresses the meshes it shares.
+	var fresh := ResourceLoader.load(path, "PackedScene", ResourceLoader.CACHE_MODE_IGNORE)
+	var built: Node = auto_free((fresh as PackedScene).instantiate())
 	for found: MeshInstance3D in built.find_children("*", "MeshInstance3D", true, false):
 		assert_int(found.mesh.get_surface_count()).is_equal(1)
 		assert_str(found.mesh.surface_get_material(0).resource_name).is_equal("foglie_rupe")
@@ -73,12 +75,15 @@ func test_the_five_flowers_share_the_leaves_of_the_others() -> void:
 
 func test_the_harbour_has_more_than_grass_heather_and_gorse() -> void:
 	var grown := {}
-	for list: String in ["scogliera_terra", "scogliera_fughe"]:
+	var lists: Array[String] = ["scogliera_terra", "scogliera_fughe", "fiori_terra", "fiori_fughe"]
+	for list in lists:
 		var path := "res://src/levels/narrows_porto/riva/%s.tres" % list
 		for kind in (load(path) as ShorePlanting).kinds:
 			var plant := kind.get_slice("_", 0)
 			grown[plant] = grown.get(plant, 0) + 1
-	for plant: String in ["armeria", "finocchio", "felce", "muschio"]:
+	var plants := ["armeria", "finocchio", "felce", "muschio"]
+	plants.append_array(["silene", "vulneraria", "camomilla", "jasione", "ombelico"])
+	for plant: String in plants:
 		assert_int(grown.get(plant, 0)).override_failure_message(plant).is_greater(50)
 
 

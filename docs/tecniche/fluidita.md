@@ -595,6 +595,22 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Limiti:** il conteggio viene dai file, non dalla scheda.
 - **Verdetto:** **Buona per la memoria, da confermare in fps.** Cloud: 138 MB in meno e immagine uguale. Manca la misura sul PC prima e dopo.
 
+### Ruvidità e occlusione in formato leggero
+- **Che cosa fa:** Le immagini che dicono quanto una superficie è ruvida e dove fa ombra occupano metà memoria, a pari risoluzione.
+- **Stato:** in gioco, sedici immagini del porto.
+- **Dove sta:** `compress/high_quality=false` nei `.import` delle `_orm` elencate in [tech/memoria-texture.md](../tech/memoria-texture.md#ruvidità-e-occlusione-in-bc1).
+- **Costo:** fa risparmiare fino a 72,7 MB, calcolati dal formato: 17,3 ovunque (esterni) e altri 55,3 nel punto peggiore, con tutte le stanze vicine. Da quando le texture intere delle stanze si leggono solo da vicino, lontano dalle case restano quasi solo i 17,3. Fps: nessun guadagno atteso.
+- **Fonte:** trovata. Unreal comprime così le maschere dei materiali.
+- **Immagine:** [oggi, leggero e differenza](../../production/qa/evidence/narrows-porto/ruvidita-formato-leggero-2027-01-02.jpg)
+- **Esito in breve:** da 17 a 73 MB in meno secondo il luogo, uguale a occhio a mezzo metro
+- **Problema:** le `_orm` erano in BC7, 16 byte ogni 4 × 4 punti, come i colori.
+- **Come funziona:** BC1 ne usa 8. La ruvidità sta nel verde, il canale che BC1 conserva meglio.
+- **Come si usa:** un'immagine alla volta, solo dopo il confronto. Passa se a 0,5 m, controluce, meno dell'1% dei pixel cambia di oltre 8 su 255, asciutta e bagnata, a mezzogiorno e al tramonto, e se nel gioco i riflessi restano uguali a occhio.
+- **Misurato:** PC, QHD, FSR 2 al 67%, tre giri alternati (24aefde00 e b1a05792b, 2/1/2027): contatore di Godot da 2992 a 2942 MB alla spiaggia e da 3383 a 3310 davanti alla locanda; fps uguali entro 0,4. Riflessi uguali a occhio in 10 coppie di foto senza FSR 2, anche sul bagnato al tramonto; pixel oltre 8 alla locanda 0,12% asciutta e 0,26% bagnata. Cloud, compressore di Godot 4.7.2, 27 immagini in una scena di prova piana, ritaglio al 100% di 2560 × 1440. Nelle sedici scelte la ruvidità si sposta in media di 1,5-3,4 su 255 (BC7 0,0-0,5) e i pixel oltre 8 sono al massimo lo 0,71%. Anche la pietra della banchina bagnata dalla marea, con il suo shader: 0%.
+- **Provato e scartato:** sale grosso (12% dei pixel, chiazze visibili), tessuto grezzo, legno di barca, intonaco, terra dell'orto, ardesia lontana, legno, corteccia, ardesia, corno: fra 1 e 5%, per 12 MB in tutto. Ferro, ferro battuto e vernice: sbaglia il metallo.
+- **Limiti:** sul PC la conta dei pixel vale solo alla locanda: in banchina le nuvole erano in posizioni diverse e sulla spiaggia asciutta la camera era spostata di poco, quindi lì c'è solo il giudizio a occhio. Alla spiaggia il calo (50 MB) è più dei 17 calcolati, motivo non cercato. Nella prova in cloud luci e cielo non sono quelli del porto e i materiali senza il loro colore (corda, terracotta, testa di ceppo, stoccafisso, tela) sono provati su un grigio. Un'immagine con il canale del metallo tutto a zero finirebbe in un altro formato, pesante come BC7.
+- **Verdetto:** **Buona per la memoria.** Sul PC da 50 a 73 MB in meno, stessi fps, riflessi uguali a occhio.
+
 ### Texture intere solo da vicino
 - **Che cosa fa:** Un luogo tiene sempre in memoria una copia piccola delle sue texture (512 pixel); quelle intere si leggono dal disco quando la telecamera si avvicina ed escono quando se ne va. Non manca mai niente: se il disco è in ritardo, per un momento un muro è meno nitido.
 - **Stato:** in prova, nelle quattro stanze del porto.
