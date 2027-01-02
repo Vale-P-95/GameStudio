@@ -331,7 +331,7 @@ func _dress(mesh: Mesh, far: bool) -> void:
 		if not worn.resource_name.is_empty():
 			worn = load(TideCorner.MATERIALS % worn.resource_name) as Material
 			if far:
-				worn = _still_of(worn)
+				worn = still_of(worn)
 			mesh.surface_set_material(i, worn)
 		var leaves := worn as ShaderMaterial
 		if leaves != null and leaves.get_meta(NEEDLES, leaves.shader == FADED_NEEDLES):
@@ -340,7 +340,7 @@ func _dress(mesh: Mesh, far: bool) -> void:
 
 
 ## What `worn` becomes where the wind is too small to be seen, or itself if it is not of leaves.
-static func _still_of(worn: Material) -> Material:
+static func still_of(worn: Material) -> Material:
 	var leaves := worn as ShaderMaterial
 	if leaves == null or leaves.shader not in [LEAVES, FADED_NEEDLES]:
 		return worn
