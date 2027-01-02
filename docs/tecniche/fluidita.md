@@ -387,6 +387,20 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Limiti:** controllata con immagini ferme: in movimento va guardata. Nelle Pianure non dava guadagno (E-74). Non nasconde le ombre.
 - **Verdetto:** **Buona:** 0,5-1,4 ms di scheda video in meno vicino ai muri (QHD), nulla sulla rupe, immagine identica in 16 viste ferme. Nel giro per interventi la media è 0,53 ms. Manca il controllo in movimento e la misura in Full HD.
 
+### Cittadina che si carica da vicino
+- **Che cosa fa:** La cittadina di levante compare intera solo quando Wren ci arriva; da lontano se ne disegna la sagoma.
+- **Stato:** nel porto di prova, scena a parte (`narrows_town.tscn`).
+- **Dove sta:** `src/levels/narrows_porto/zone/levante_town.gd`, `levante_town.tscn` (le stanze da cui si vede e da cui si carica).
+- **Costo:** dal porto di oggi 828 triangoli, oppure 8.252 dove il mare è aperto; nella cittadina 17.384. Fps da misurare sul PC.
+- **Fonte:** pratica comune (caricare il mondo a zone); scritta da noi.
+- **Esito in breve:** nel cloud il terreno è pronto prima che Wren arrivi; manca la misura sul PC
+- **Problema:** una zona in più, sempre in memoria, peserebbe anche sul porto da cui non si vede.
+- **Come funziona:** tre stati (niente, sagoma, tutta) scelti da stanze invisibili. I volumi si leggono e si costruiscono in un altro filo del processore, poi si scambiano in un solo fotogramma. Le rupi all'orizzonte restano sempre. Se Wren arrivasse prima del terreno, il gioco lo aspetta.
+- **Come si usa:** da solo nella scena. Le stanze si spostano nell'editor; `test_narrows_town_walk.gd` controlla che da nessun luogo si veda qualcosa che non c'è.
+- **Misurato:** cloud: di corsa dalle saline, la cittadina è intera prima del ponte. PC: da fare con `tools/godot/town_cost.tscn`.
+- **Limiti:** prova sui volumi in grigio; con i modelli veri il tempo di caricamento e la memoria vanno rimisurati. Il passaggio fra sagoma e cittadina intera non è stato guardato in movimento.
+- **Verdetto:** **Da misurare.** Funziona nelle prove automatiche; gli fps e l'assenza di scatti si sanno solo sul PC.
+
 ### Ombre leggere delle piante basse
 - **Che cosa fa:** I ciuffi d'erba gettano l'ombra con la forma più semplice, e quelli lontani non ne gettano.
 - **Stato:** nel porto di prova.
