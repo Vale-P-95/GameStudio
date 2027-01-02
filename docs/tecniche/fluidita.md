@@ -447,31 +447,31 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Vento delle piante con l'orologio del mare
 - **Che cosa fa:** Le piante basse si muovono come prima, ma il tempo del vento lo dà il gioco e non il motore.
-- **Stato:** nel porto di prova. In attesa della seconda misura sul PC (PR 1089).
+- **Stato:** nel porto di prova. PR 1089, da unire.
 - **Dove sta:** `assets/art/environments/narrows_riva/foglie_porto.gdshader` (`OROLOGIO`), `foglie_porto.gdshaderinc`; il tempo è `water_time`, che porta avanti `harbour_sea.gd`.
-- **Costo:** nessuno. Come prova sul banco fa guadagnare 2,0-3,8 fps (PC, QHD, FSR 2 al 67%, 2/1/2027).
+- **Costo:** nessuno. Fa guadagnare 1,1-1,9 fps da solo (PC, QHD, FSR 2 al 67%, 2/1/2027).
 - **Fonte:** inventata, leggendo il codice di Godot 4.7.2.
-- **Esito in breve:** 2,0-3,8 fps in più, stessa immagine
+- **Esito in breve:** 1,1-1,9 fps in più, stessa immagine
 - **Problema:** con `TIME` nello shader il motore calcola due volte ogni vertice e disegna le foglie in una passata a parte, per dire a FSR 2 di quanto si sono mosse.
 - **Come funziona:** la formula del vento è la stessa. FSR 2 vede le foglie come ferme: in un fotogramma si spostano di meno di un quinto di punto, e non lasciano scie.
 - **Come si usa:** solo per movimenti così piccoli, e solo dove c'è `HarbourSea`: senza, le foglie stanno ferme. Gli aghi dei pini usano ancora `TIME`.
-- **Misurato:** cloud, scena ridotta con FSR 2 al 67% e camera ferma: nessuna scia ingrandendo; i punti che cambiano fra i due orologi (5,2%) sono quanti ne cambiano fra due riprese con `TIME` (4,9%), nitidezza 25,5 e 25,4. PC: promontorio +2,4 di giorno e +2,0 al tramonto, rupe A +3,8 e +3,5, quanto togliere del tutto il vento.
+- **Misurato:** cloud, scena ridotta con FSR 2 al 67% e camera ferma: nessuna scia ingrandendo; i punti che cambiano fra i due orologi (5,2%) sono quanti ne cambiano fra due riprese con `TIME` (4,9%), nitidezza 25,5 e 25,4. PC: nel gioco già alleggerito 1,1-1,9 fps, quanto togliere del tutto il vento; con l'erba di prima erano 2,0-3,8.
 - **Limiti:** non provato a 30 fotogrammi al secondo né con la camera in movimento.
-- **Verdetto:** **Buona alla prova sul banco:** PC, QHD, FSR 2 al 67%, 2/1/2027: +2,0-3,8 fps. Da confermare nel gioco.
+- **Verdetto:** **Buona:** PC, QHD, FSR 2 al 67%, 2/1/2027: 1,1-1,9 fps da solo nel gioco alleggerito, senza differenze visibili da fermi.
 
 ### Fili d'erba con meno tratti
-- **Che cosa fa:** I ciuffi di festuca hanno fili fatti di meno pezzi e passano prima alla versione leggera.
-- **Stato:** nel porto di prova. In attesa della seconda misura sul PC e del giudizio di Valerio sulle immagini (PR 1089).
-- **Dove sta:** `src/levels/narrows_porto/riva/fescue_blades.gd`, `cliff_import.gd`, `shore_plants.gd` (`TUFT_NEAR`); test `tests/unit/levels/test_fescue_blades.gd`.
-- **Costo:** nessuno. Come prove sul banco: +1,7-2,7 fps i fili, +1,9-2,8 il cambio a 5 m (PC, QHD, FSR 2 al 67%, 2/1/2027).
+- **Che cosa fa:** I ciuffi di festuca hanno fili fatti di meno pezzi.
+- **Stato:** nel porto di prova. PR 1089, da unire.
+- **Dove sta:** `src/levels/narrows_porto/riva/fescue_blades.gd`, `cliff_import.gd`; test `tests/unit/levels/test_fescue_blades.gd`.
+- **Costo:** nessuno. Fa guadagnare 0,7-1,0 fps da solo (PC, QHD, FSR 2 al 67%, 2/1/2027).
 - **Fonte:** pratica comune (fili d'erba con meno segmenti da lontano).
 - **Esito in breve:** circa un terzo di triangoli in meno nei ciuffi vicini
 - **Problema:** la festuca da sola vale 11-15 fps. Al promontorio sono 2,5 milioni di triangoli entro 26 m, con fili spesso più sottili di un punto.
-- **Come funziona:** all'importazione il filo vicino passa da 5 tratti a 3, quello a mezza distanza da 3 a 2 e diventa largo 1,3 volte, per non far sembrare il ciuffo più rado. Il primo livello arriva a 5 m invece di 8. Spighe e cespugli non cambiano.
-- **Misurato:** cloud, triangoli per ciuffo: festuca a 2.700 → 1.760 da vicino e 552 → 408 a mezza distanza, b 3.780 → 2.520 e 774 → 588, c 1.700 → 1.020 e 342 → 228. PC, con l'orologio del mare: promontorio da 45,2 a 50,3 fps di giorno e da 41,5 a 46,2 al tramonto, rupe A da 54,2 a 61,5 e da 49,7 a 56,3.
-- **Limiti:** la misura sul PC è delle prove sul banco, con i fili a mezza distanza ancora stretti.
-- **Provato e scartato:** disegnare il secondo e il terzo livello senza ritagliare la sagoma: 0,1-0,3 fps, nel rumore.
-- **Verdetto:** **Buona alla prova sul banco**, immagine da giudicare. Da confermare nel gioco.
+- **Come funziona:** all'importazione il filo vicino passa da 5 tratti a 3, quello a mezza distanza da 3 a 2 e diventa largo 1,3 volte, per non far sembrare il ciuffo più rado. Spighe e cespugli non cambiano.
+- **Misurato:** cloud, triangoli per ciuffo: festuca a 2.700 → 1.760 da vicino e 552 → 408 a mezza distanza, b 3.780 → 2.520 e 774 → 588, c 1.700 → 1.020 e 342 → 228. PC, con l'orologio del mare e i ciuffi dettagliati solo fino a 5 m: promontorio da 45,8 a 50,1 fps di giorno e da 42,2 a 46,2 al tramonto, rupe A da 54,8 a 60,4 e da 50,4 a 55,6.
+- **Limiti:** i fili larghi, visti a meno di 8 m, fanno sembrare il ciuffo più grezzo.
+- **Provato e scartato:** disegnare il secondo e il terzo livello senza ritagliare la sagoma: 0,1-0,3 fps, nel rumore. Luce calcolata sui vertici: da -0,4 a +0,4 fps. **In attesa di Valerio:** ciuffi dettagliati solo fino a 5 m, 0,9-1,6 fps, con foglie visibilmente più larghe fra 5 e 8 m ([confronto](../../production/qa/evidence/narrows-porto/ciuffi-5-metri-prima-dopo-2027-01-02.jpg)).
+- **Verdetto:** **Buona**, guadagno piccolo: PC, QHD, FSR 2 al 67%, 2/1/2027: 0,7-1,0 fps da sola.
 
 ### Regolarità misurata camminando
 - **Che cosa fa:** Misura la durata di ogni fotogramma lungo i percorsi del porto, per trovare gli scatti che le medie nascondono.

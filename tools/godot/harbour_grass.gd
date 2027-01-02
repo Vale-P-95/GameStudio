@@ -37,7 +37,7 @@ func _find_voices() -> void:
 	var every: Array[MeshInstance3D] = []
 	for drawn: MeshInstance3D in _plants.find_children("*", "MeshInstance3D", false, false):
 		every.append(drawn)
-		(grass if _kind_of[drawn.mesh].begins_with(FESCUE) else bushes).append(drawn)
+		(grass if _is_fescue(drawn) else bushes).append(drawn)
 		if drawn.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:
 			_shades.append(drawn)
 		else:
@@ -89,13 +89,11 @@ func _say_before() -> void:
 	moved.assign(_levels[0] + _levels[1])
 	var wind := _paint(moved, timed)
 	var whole := _whole_plants()
-	var near := _near_until(_plants.until[0])
 	var blades := _swap(0, whole) + _swap(1, whole)
 	_say("COM'ERA vento con TIME", wind)
-	_say("COM'ERA ciuffi vicini fino a 8 m", near)
 	_say("COM'ERA fili con tutti i tratti", blades)
-	_say("COM'ERA tutto", wind + near + blades)
-	_old_tufts = near + blades
+	_say("COM'ERA tutto", wind + blades)
+	_old_tufts = blades
 
 
 ## Lighter light on the leaves: its look is still to be judged.
@@ -113,6 +111,7 @@ func _say_trials() -> void:
 	_say("PROVA senza rilievo dal secondo livello", _light_by(clock + flat, still + flat, ""))
 	var by_corner := _light_by(clock, still, ", vertex_lighting")
 	_say("PROVA luce sui vertici dal secondo livello", by_corner)
+	_say("PROVA ciuffi vicini fino a 5 m", _tufts_until(5.0))
 
 
 ## The middle and the far level, each with its own changes to the shader.
@@ -166,11 +165,15 @@ func _swap(level: int, meshes: Dictionary[String, Mesh]) -> Array:
 	return changes
 
 
-func _near_until(far: float) -> Array:
+func _is_fescue(drawn: MeshInstance3D) -> bool:
+	return _kind_of[drawn.mesh].begins_with(FESCUE)
+
+
+func _tufts_until(far: float) -> Array:
 	var near: Array[MeshInstance3D] = []
 	var middle: Array[MeshInstance3D] = []
-	near.assign(_levels[0])
-	middle.assign(_levels[1])
+	near.assign(_levels[0].filter(_is_fescue))
+	middle.assign(_levels[1].filter(_is_fescue))
 	return (
 		_set_all(near, &"visibility_range_end", far + TideCorner.OVERLAP)
 		+ _set_all(middle, &"visibility_range_begin", far)

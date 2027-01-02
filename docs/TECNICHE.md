@@ -676,7 +676,7 @@ Schede complete: [tecniche/fluidita.md](tecniche/fluidita.md)
 | <a id="livelli-di-dettaglio-per-rocce-con-le-uv-spezzate"></a>[Livelli di dettaglio per rocce con le UV spezzate](tecniche/fluidita.md#livelli-di-dettaglio-per-rocce-con-le-uv-spezzate) | scartata | Dà alle rupi e alla secca i livelli lontani che Godot non riusciva a fare. |
 | <a id="vento-spento-sulle-foglie-lontane"></a>[Vento spento sulle foglie lontane](tecniche/fluidita.md#vento-spento-sulle-foglie-lontane) | nel porto di prova | Il livello più lontano di piante basse e pini sta fermo: da lì il vento sposta circa un punto. |
 | <a id="vento-delle-piante-con-lorologio-del-mare"></a>[Vento delle piante con l'orologio del mare](tecniche/fluidita.md#vento-delle-piante-con-lorologio-del-mare) | nel porto di prova | Le piante basse si muovono come prima, ma il tempo del vento lo dà il gioco e non il motore. |
-| <a id="fili-derba-con-meno-tratti"></a>[Fili d'erba con meno tratti](tecniche/fluidita.md#fili-derba-con-meno-tratti) | nel porto di prova | I ciuffi di festuca hanno fili fatti di meno pezzi e passano prima alla versione leggera. |
+| <a id="fili-derba-con-meno-tratti"></a>[Fili d'erba con meno tratti](tecniche/fluidita.md#fili-derba-con-meno-tratti) | nel porto di prova | I ciuffi di festuca hanno fili fatti di meno pezzi. |
 | <a id="regolarità-misurata-camminando"></a>[Regolarità misurata camminando](tecniche/fluidita.md#regolarità-misurata-camminando) | strumento in uso | Misura la durata di ogni fotogramma lungo i percorsi del porto, per trovare gli scatti che le medie nascondono. |
 | <a id="fsr-2-al-67-e-scheda-prestazioni"></a>[FSR 2 al 67% e scheda Prestazioni](tecniche/fluidita.md#fsr-2-al-67-e-scheda-prestazioni) | in gioco | Disegna il 3D più piccolo e lo ricostruisce alla grandezza dello schermo; chi gioca sceglie quanto dal menu Prestazioni. |
 | <a id="limite-a-30-fotogrammi-al-secondo"></a>[Limite a 30 fotogrammi al secondo](tecniche/fluidita.md#limite-a-30-fotogrammi-al-secondo) | in gioco | Tiene il gioco a 30 fotogrammi regolari, per chi preferisce un ritmo costante. |
@@ -858,8 +858,8 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 | [Stanze lontane fuori dall'ombra del sole](tecniche/fluidita.md#stanze-lontane-fuori-dallombra-del-sole) | nel porto di prova | Buona |
 | [Livelli di dettaglio per rocce con le UV spezzate](tecniche/fluidita.md#livelli-di-dettaglio-per-rocce-con-le-uv-spezzate) | scartata | Non buona |
 | [Vento spento sulle foglie lontane](tecniche/fluidita.md#vento-spento-sulle-foglie-lontane) | nel porto di prova | Buona, ma piccola |
-| [Vento delle piante con l'orologio del mare](tecniche/fluidita.md#vento-delle-piante-con-lorologio-del-mare) | nel porto di prova | Buona alla prova sul banco |
-| [Fili d'erba con meno tratti](tecniche/fluidita.md#fili-derba-con-meno-tratti) | nel porto di prova | Buona alla prova sul banco |
+| [Vento delle piante con l'orologio del mare](tecniche/fluidita.md#vento-delle-piante-con-lorologio-del-mare) | nel porto di prova | Buona |
+| [Fili d'erba con meno tratti](tecniche/fluidita.md#fili-derba-con-meno-tratti) | nel porto di prova | Buona |
 | [FSR 2 al 67% e scheda Prestazioni](tecniche/fluidita.md#fsr-2-al-67-e-scheda-prestazioni) | in gioco | Buona, adottata |
 | [Limite a 30 fotogrammi al secondo](tecniche/fluidita.md#limite-a-30-fotogrammi-al-secondo) | in gioco | Buona per chi vuole un ritmo costante |
 | [Piante piccole fuori dall'ombra del cielo aperto](tecniche/fluidita.md#piante-piccole-fuori-dallombra-del-cielo-aperto) | nel porto di prova | Buona, guadagno piccolo |
