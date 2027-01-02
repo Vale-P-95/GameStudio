@@ -294,6 +294,10 @@ reflections/reflection_atlas/reflection_count=8
 
 [shader_globals]
 
+leaf_sharpness={
+"type": "float",
+"value": 1.0
+}
 sky_farside={
 "type": "vec3",
 "value": Vector3(0.2, 0.22, 0.3)
