@@ -207,6 +207,8 @@ var body: CollisionObject3D
 ## Optional replacement for the physics ray: func(from: Vector3, to: Vector3)
 ## returning {"position", "normal"} or an empty Dictionary.
 var ground_query: Callable
+## How far a soft ground lets her down (m): the whole body is shown that much lower.
+var sink := 0.0
 
 var _legs: Array[Leg] = []
 var _hips: int = -1
@@ -438,7 +440,7 @@ func _process_modification_with_delta(delta: float) -> void:
 	var dip := dip_step(_dip, _dip_speed, delta)
 	_dip = dip[0]
 	_dip_speed = dip[1]
-	hips.origin += space.basis.inverse() * Vector3(0.0, _pelvis * weight + _dip, 0.0)
+	hips.origin += space.basis.inverse() * Vector3(0.0, (_pelvis - sink) * weight + _dip, 0.0)
 	skeleton.set_bone_global_pose(_hips, hips)
 
 	for i in _legs.size():
@@ -700,7 +702,7 @@ static func tread_under(slope: Dictionary, tread: Dictionary) -> Dictionary:
 ## Moves one leg so the foot lands on its target, then lays the sole.
 func _pose_leg(skeleton: Skeleton3D, leg: Leg, animated: Transform3D, weight: float) -> void:
 	var to_local := skeleton.global_transform.basis.inverse()
-	var offset := (leg.lock.correction + leg.fit + Vector3(0.0, leg.height, 0.0)) * weight
+	var offset := (leg.lock.correction + leg.fit + Vector3(0.0, leg.height - sink, 0.0)) * weight
 	offset.y += leg.relief * _relief_weight
 	var target := animated.origin + to_local * offset
 	var hip := skeleton.get_bone_global_pose(leg.thigh)
