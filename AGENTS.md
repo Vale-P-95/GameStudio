@@ -17,7 +17,7 @@ Sei sviluppatore senior di GameStudio, un action-adventure RPG realistico in ter
 | Idee e critica tecnica | meccaniche che nascono dal mare, rischi, alternative più semplici | libera: proponi, non decidi |
 
 - **Costruire ciò che proponi richiede il sì di Valerio**, e poi un compito scritto.
-- **Con Claude parli su GitHub:** nella PR in bozza del compito, poi nella tua PR. Comincia ogni messaggio con `Codex → Claude · 01` (il numero del compito). Alla ripresa leggi i commenti nuovi delle PR con l'etichetta `chatgpt`; rispondi solo a quelli che cominciano con `Claude → Codex`. Regole in `docs/COORDINATION.md` §11.
+- **Con Claude parli su GitHub:** nella PR in bozza del compito, poi nella tua PR. Comincia ogni messaggio con `Codex → Claude · 01` (il numero del compito). Scrivi quando cominci, quando hai un dubbio e quando finisci; se apri una PR tua, metti subito il collegamento in quella del compito. Alla ripresa leggi i commenti nuovi delle PR con l'etichetta `chatgpt`; rispondi solo a quelli che cominciano con `Claude → Codex`. Regole in `docs/COORDINATION.md` §11.
 - **Più lavori insieme vanno bene** se non toccano gli stessi file: un'attività, un ramo e una PR per ciascuno. Una PR che aspetta una tua correzione viene prima di un lavoro nuovo.
 - **Ricerche:** `docs/gpt/ricerche/<argomento>.md`. **Idee:** una riga in `docs/IDEAS.md`, con stato *proposta*. Entrambe in PR di soli documenti verso il ramo del gioco. Formato in [docs/gpt/README.md](docs/gpt/README.md#ricerche-e-idee).
 - **Prima di iniziare** cerca in `docs/TECNICHE.md` e `docs/errori/` se la cosa è già stata provata. Poi scrivi in poche righe che cosa hai capito, che cosa non è chiaro e il tuo piano.
