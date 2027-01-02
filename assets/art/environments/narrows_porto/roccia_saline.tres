@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/art/environments/narrows_porto/pietra_saline.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/roccia_viva_ca.webp" id="2_ca"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/roccia_viva_nr.webp" id="3_nr"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/grana_pietra.webp" id="4_grana"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/macchie.webp" id="5_macchie"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/balani_colore.webp" id="6_balani"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/balani_normali.webp" id="7_balani"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/licheni_colore.webp" id="8_licheni"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/licheni_normali.webp" id="9_licheni"]
+
+[resource]
+resource_name = "roccia_saline"
+shader = ExtResource("1_shader")
+shader_parameter/ca = ExtResource("2_ca")
+shader_parameter/nr = ExtResource("3_nr")
+shader_parameter/grana = ExtResource("4_grana")
+shader_parameter/macchie = ExtResource("5_macchie")
+shader_parameter/balani_colore = ExtResource("6_balani")
+shader_parameter/balani_normali = ExtResource("7_balani")
+shader_parameter/licheni_colore = ExtResource("8_licheni")
+shader_parameter/licheni_normali = ExtResource("9_licheni")
+shader_parameter/quota_muro = 0.72
+shader_parameter/quota_massi = 0.72
+shader_parameter/licheni_quanti = 0.6
+shader_parameter/stesa = 2.6
+shader_parameter/chiaro = 1.28
+shader_parameter/grigia = 0.55
+shader_parameter/crepe = 1.0
