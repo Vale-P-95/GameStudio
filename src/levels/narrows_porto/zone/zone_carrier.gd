@@ -28,6 +28,8 @@ var far := Vector3.ZERO
 var freed := false
 ## On the bed at low water: it does not leave.
 var aground := false
+## True while something else moves it (RaftFerry): it neither leaves nor stops by itself.
+var driven := false
 
 var _moving := false
 var _along := 0.0
@@ -100,6 +102,11 @@ func place() -> Vector3:
 	return to_local(_platform.get_global_transform_interpolated().origin)
 
 
+## The same with how it leans.
+func lies() -> Transform3D:
+	return global_transform.affine_inverse() * _platform.get_global_transform_interpolated()
+
+
 ## The height of it.
 func height() -> float:
 	return place().y
@@ -115,6 +122,26 @@ func float_at(near_height: float, far_height: float) -> void:
 		_fence.position = _platform.position
 
 
+## Whoever drives it has put it there: the middle of where she stands, and how it leans. Call from a
+## physics tick.
+func lie_at(at: Transform3D, moves: bool) -> void:
+	_platform.transform = at
+	if _fence != null:
+		_fence.transform = at
+	_along = clampf((at.origin.x - near.x) / (far.x - near.x), 0.0, 1.0)
+	_moving = moves
+
+
+## Hands it over to whoever drives it, or back: then it lies still at the nearer stop.
+func drive(by_other: bool) -> void:
+	driven = by_other
+	_moving = false
+	_along = roundf(_along)
+	_platform.basis = Basis.IDENTITY
+	if _fence != null:
+		_fence.basis = Basis.IDENTITY
+
+
 func is_moving() -> bool:
 	return _moving
 
@@ -128,6 +155,8 @@ func carries(at: Vector3) -> bool:
 
 
 func _physics_process(delta: float) -> void:
+	if driven:
+		return
 	if is_moving():
 		_travel(delta)
 		return

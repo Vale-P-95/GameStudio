@@ -3251,6 +3251,9 @@ msgstr "Il riparo del faro"
 msgid "UI.NARROWS.CRANE"
 msgstr "Afferra la manovella della gru [{key}]"
 
+msgid "UI.NARROWS.RAFT"
+msgstr "Tieni premuto per tirare la fune, ripremi con l'onda [{key}]"
+
 msgid "UI.MACHINE.BRIDGE"
 msgstr "Aziona la leva del ponte [{key}]"
 

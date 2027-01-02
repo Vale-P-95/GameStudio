@@ -80,14 +80,8 @@ const LINE_PIECES := 14
 ## Rope left over at the highest tide for the boat to move in (m).
 const PLAY := 0.12
 
-## The deck of the raft over the water, and its casks under the deck (m).
-const RAFT_DECK := 0.6
-const RAFT_DEEP := 0.98
-## The ends of its casks from its middle (m).
-const RAFT_CASKS := Vector2(1.39, 1.03)
 ## It floats all the way across from here up (m): under it, the ford is open.
 const RAFT_SAILS := -0.45
-const RAFT_TAKES := 0.35
 const WHEEL_HEIGHT := 1.4
 ## How far under the wheels the stones hang with the raft at its deck of today (m).
 const STONES := 0.55
@@ -100,6 +94,8 @@ const RISE := 0.2
 
 ## The boat as the water moves it.
 var hull: FloatingHull
+## The raft, hauled by hand along its rope.
+var ferry: RaftFerry
 
 var _level: NarrowsPorto
 var _sea: HarbourSea
@@ -143,6 +139,10 @@ func serve(level: NarrowsPorto) -> void:
 	_make_hull()
 	_build_wheels()
 	_build_landings()
+	ferry = RaftFerry.new()
+	ferry.name = "Ferry"
+	add_child(ferry)
+	ferry.serve(level, _raft, _raft_works)
 	for title in LANDINGS:
 		_hidden.append(level.get_node(title))
 	for shape: CollisionShape3D in level.get_node("Collisions").get_children():
@@ -161,23 +161,28 @@ func _switch(on: bool) -> void:
 	for shape in _without:
 		shape.set_deferred(&"disabled", on)
 	_raft_works.run_over(_wheels if on else null)
+	_raft.drive(on)
 	set_physics_process(on)
 	# Without lamps a finished corner rests: the lines and the stones would never be drawn.
 	set_process(on)
 	_sea.pushers.clear()
 	if on:
 		_start()
+		ferry.start()
 		_settle()
 		return
 	_crane.boat_lies(_crane_before[0], _crane_before[1], _crane_before[2])
 	_raft.aground = false
+	ferry.let_go()
 	_raft.float_at(_raft_before.x, _raft_before.y)
 	_raft_works.guard_at(_raft_before.x)
 
 
 func _physics_process(delta: float) -> void:
+	_sea.pushers.clear()
 	_sail(delta)
 	_settle()
+	ferry.sail(delta)
 
 
 func _process(delta: float) -> void:
@@ -207,10 +212,6 @@ func _settle() -> void:
 		at.origin.y + RIM + leans * BOAT_HALF.y
 	)
 	_boat.transform = at
-	_raft.aground = _sea.level < RAFT_SAILS
-	var bob := _wave(Vector2(_raft.place().x, _raft.place().z)) * RAFT_TAKES
-	_raft.float_at(_raft_deck(_raft.near, bob), _raft_deck(_raft.far, bob))
-	_raft_works.guard_at(_raft.height())
 
 
 ## The boat where the still sea of now leaves it, before the waves begin to move it.
@@ -234,7 +235,6 @@ func _sail(delta: float) -> void:
 		if _resting_at != _sea.level:
 			_start()
 			_resting_at = _sea.level
-		_sea.pushers.clear()
 		return
 	_level_before = _sea.level
 	var aboard := _weigh_wren()
@@ -244,7 +244,6 @@ func _sail(delta: float) -> void:
 	_resting_at = INF
 	_look_under(false)
 	hull.step(delta)
-	_sea.pushers.clear()
 	if hull.wetted > 0.0:
 		var push := HarbourSwell.push_of(hull.slap)
 		for to: float in [-1.0, 1.0]:
@@ -294,25 +293,33 @@ func _look_under(all: bool) -> void:
 func _look_along() -> void:
 	var at := Vector2(hull.place.origin.x, hull.place.origin.z)
 	_under[-1] = _sea.sea_at(at)
+	_way = way_of_swell(_sea, at)
+
+
+## The way the swell takes at a spot: to where it comes later.
+static func way_of_swell(sea: HarbourSea, at: Vector2) -> Vector2:
 	var late := Vector2(
-		_sea.sea_at(at + Vector2.RIGHT).r - _sea.sea_at(at + Vector2.LEFT).r,
-		_sea.sea_at(at + Vector2.DOWN).r - _sea.sea_at(at + Vector2.UP).r
+		sea.sea_at(at + Vector2.RIGHT).r - sea.sea_at(at + Vector2.LEFT).r,
+		sea.sea_at(at + Vector2.DOWN).r - sea.sea_at(at + Vector2.UP).r
 	)
-	_way = late.normalized()
+	return late.normalized()
 
 
 func _water_over(column: int, at: Vector2) -> float:
 	return _sea.level + _sea.waves_over(at, _under[column], _sea.time, _wind)
 
 
-## How the water moves with the swell where the boat is (m/s): in the shallows it all goes to and
-## fro, as fast as the wave is high.
 func _water_goes(at: Vector2) -> Vector3:
-	var here := _under[-1]
-	var now := HarbourSwell.height(at, here, _sea.time, _sea.level, _sea.swell)
-	var then := HarbourSwell.height(at, here, _sea.time + 0.05, _sea.level, _sea.swell)
-	var deep := maxf(_sea.level - here.a, 0.3)
-	var goes := _way * clampf(now, -deep, deep) * sqrt(FloatingHull.GRAVITY / deep)
+	return water_goes(_sea, at, _under[-1], _way)
+
+
+## How the water moves with the swell at a spot (m/s), with the map `here` and the `way` the swell
+## takes: in the shallows it all goes to and fro, as fast as the wave is high.
+static func water_goes(sea: HarbourSea, at: Vector2, here: Color, way: Vector2) -> Vector3:
+	var now := HarbourSwell.height(at, here, sea.time, sea.level, sea.swell)
+	var then := HarbourSwell.height(at, here, sea.time + 0.05, sea.level, sea.swell)
+	var deep := maxf(sea.level - here.a, 0.3)
+	var goes := way * clampf(now, -deep, deep) * sqrt(FloatingHull.GRAVITY / deep)
 	return Vector3(goes.x, (then - now) / 0.05, goes.y)
 
 
@@ -333,10 +340,6 @@ func _make_hull() -> void:
 	hull.bed = SAND + hull.mass * FloatingHull.GRAVITY / (FloatingHull.SAND_STIFF * 3.0)
 	hull.surface = _water_over
 	hull.stream = _water_goes
-
-
-func _wave(at: Vector2) -> float:
-	return _sea.waves_at(at, _sea.time)
 
 
 ## How much of the boat the sea carries at `level`: 0 on the sand, 1 afloat.
@@ -366,16 +369,6 @@ static func line_of(from: Vector3, to: Vector3, length: float) -> PackedVector3A
 
 func _boat_at(pose: Vector2, bob: float) -> Transform3D:
 	return Transform3D(Basis(Vector3.RIGHT, pose.y), Vector3(BOAT.x, pose.x + bob, BOAT.y))
-
-
-## The deck of the raft at a stop: on the water, or on the bed under its casks.
-func _raft_deck(stop: Vector3, bob: float) -> float:
-	var bed := -INF
-	for x: float in [-1.0, 1.0]:
-		for z: float in [-1.0, 1.0]:
-			var cask := Vector2(stop.x, stop.z) + Vector2(x, z) * RAFT_CASKS
-			bed = maxf(bed, _sea.sea_at(cask).a)
-	return maxf(_sea.level + RAFT_DECK + bob, bed + RAFT_DEEP)
 
 
 func _build_boat() -> void:

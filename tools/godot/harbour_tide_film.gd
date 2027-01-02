@@ -14,6 +14,11 @@
 ## follow the sea. In a shot "swell" is half the height of the waves out at sea (m), for a rough
 ## day; "stiff": the boat only goes up and down with half the wave, as it did before it floated by
 ## its weight.
+##
+## "haul": "hold" or "wave": she begins at the first corner of "wren", on the raft or on a landing,
+## and after a second hauls it over, holding the key or tapping it with the waves. The figures of
+## every frame go to <folder>/<shot>/haul.csv: seconds of hauling, speed of the raft (m/s), pull (N),
+## water on her side (-1 to 1), her whole weight in it (0 or 1), metres gone.
 extends Node3D
 
 const LEVEL := preload("res://src/levels/narrows_porto/zone/narrows_zone.tscn")
@@ -27,6 +32,8 @@ const WARMS := 3
 const RESTS := 0.8
 const HELD := 12
 const PRESS_EVERY := 9
+## Seconds before she takes the rope.
+const STANDS := 1.0
 ## Left out, behind walls or out of the picture: the whole harbour takes more memory than the cloud
 ## has without a graphics card (docs/errori/E-270102-il-porto-in-forward-su.md).
 const UNSEEN: Array[NodePath] = [
@@ -40,6 +47,9 @@ var _shot: Dictionary
 var _next := 1
 var _held := 0
 var _nearest := INF
+var _ferry: RaftFerry
+var _hauled_for := 0.0
+var _began_at := 0.0
 
 
 func _ready() -> void:
@@ -85,11 +95,15 @@ func _film(folder: String, still: bool) -> void:
 	_eye.look_at_from_position(_point("eye"), _point("at"))
 	_eye.make_current()
 	_level.carriers[1].freed = true
-	_level.carriers[1]._along = 1.0 if _shot.get("far", false) else 0.0
+	_ferry = null
+	if _level.has_node("Marea"):
+		_ferry = _level.get_node("Marea").ferry
+		_ferry.moor(_shot.get("far", false))
 	_next = 1
 	_nearest = INF
 	if _shot.has("wren"):
-		_level._put(_corner(0), MovementMath.yaw_of(_corner(1) - _corner(0)))
+		var faces := _corner(mini(1, _shot["wren"].size() - 1)) - _corner(0)
+		_level._put(_corner(0), MovementMath.yaw_of(faces) if faces != Vector3.ZERO else 0.0)
 	else:
 		_level.go_to(_level.start_place)
 	_eye.make_current()
@@ -102,10 +116,15 @@ func _film(folder: String, still: bool) -> void:
 	var every := int(float(TICKS) / FPS)
 	var last := int(seconds * TICKS)
 	var saved := 0
+	var figures := PackedStringArray()
+	_hauled_for = 0.0
+	_level.player.input.interact_held = false
 	for tick in last + 1:
 		var share := clampf((float(tick) / TICKS - RESTS) / (seconds - RESTS * 2.0), 0.0, 1.0)
 		_sea().level = lerpf(_shot["sea"][0], _shot["sea"][1], smoothstep(0.0, 1.0, share))
-		if _shot.has("wren"):
+		if _shot.has("haul"):
+			_haul(tick)
+		elif _shot.has("wren"):
 			_step()
 		if _shot.get("stiff", false):
 			_hold_stiff()
@@ -115,11 +134,15 @@ func _film(folder: String, still: bool) -> void:
 			continue
 		var file := "%s/%04d.jpg" % [folder, saved]
 		saved += 1
+		if _shot.has("haul"):
+			figures.append(_figures())
 		if FileAccess.file_exists(file):
 			continue
 		await _draw()
 		get_viewport().get_texture().get_image().save_jpg(file, 0.93)
 		print(file.get_basename().right(20), " at ", Time.get_ticks_msec() / 1000, " s")
+	if not figures.is_empty():
+		FileAccess.open(folder + "/haul.csv", FileAccess.WRITE).store_string("\n".join(figures))
 
 
 func _roughen(swell: float) -> void:
@@ -132,7 +155,7 @@ func _roughen(swell: float) -> void:
 
 func _hold_stiff() -> void:
 	var works: TideWorks = _level.get_node("Marea")
-	var bob := works._wave(TideWorks.BOAT) * 0.5
+	var bob := _sea().waves_at(TideWorks.BOAT, _sea().time) * 0.5
 	works.hull.place = works._boat_at(TideWorks.boat_pose(_sea().level), bob)
 	works.hull.speed = Vector3.ZERO
 	works.hull.turning = Vector3.ZERO
@@ -177,6 +200,36 @@ func _step() -> void:
 	_held = 0 if way.length() < _nearest - 0.02 else _held + 1
 	_nearest = minf(_nearest, way.length())
 	wren.input.jump_pressed = _held > HELD and _held % PRESS_EVERY == 0
+
+
+## Her key, as who plays would press it.
+func _haul(tick: int) -> void:
+	var wren := _level.player
+	wren.input.move = Vector2.ZERO
+	if tick < int(STANDS * TICKS):
+		_began_at = _ferry.middle()
+		return
+	if _ferry.is_hauled:
+		_hauled_for += 1.0 / TICKS
+	elif _hauled_for > 0.0:
+		wren.input.interact_held = false
+		return
+	var taps: bool = _shot["haul"] == "wave" and _ferry.water_with(_ferry.heading) > 0.0
+	wren.input.interact_held = not (_ferry.is_hauled and taps and tick % 20 < 3)
+
+
+func _figures() -> String:
+	return (
+		"%.2f,%.2f,%.0f,%.2f,%d,%.2f"
+		% [
+			_hauled_for,
+			absf(_ferry.raft.speed.x),
+			_ferry.pull if _ferry.is_hauled else 0.0,
+			_ferry.water_with(_ferry.heading),
+			int(_ferry.is_heave and _ferry.is_hauled),
+			absf(_ferry.middle() - _began_at),
+		]
+	)
 
 
 func _sea() -> HarbourSea:

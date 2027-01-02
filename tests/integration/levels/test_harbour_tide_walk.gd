@@ -130,11 +130,14 @@ func test_at_full_water_the_raft_takes_her_across() -> void:
 	var leaves_near := raft.place().distance_to(raft.near) < 1.0
 	var left := INF
 	_level._put(raft.place(), 0.0)
+	await PhysicsTicks.run(self, 20)
+	wren.input.interact_held = true
 	for tick in LONGEST:
 		await get_tree().physics_frame
 		left = raft.place().distance_to(raft.far if leaves_near else raft.near)
 		if not raft.is_moving() and left < 0.1:
 			break
+	wren.input.interact_held = false
 	assert_float(left).is_less(0.1)
 	assert_float(raft.height()).is_greater(_sea().level)
 	assert_bool(raft.carries(wren.global_position)).is_true()

@@ -53,6 +53,9 @@ var stream := Callable()
 ## Who stands on it: where (in the world) and how heavy (kg).
 var load_at := Vector3.ZERO
 var load_mass := 0.0
+## A pull from outside (N), and where it takes hold (in the world): who hauls it along a rope.
+var haul := Vector3.ZERO
+var haul_at := Vector3.ZERO
 
 var place := Transform3D.IDENTITY
 var speed := Vector3.ZERO
@@ -181,6 +184,9 @@ func step(delta: float) -> void:
 		var weighs := Vector3.DOWN * load_mass * GRAVITY
 		force += weighs
 		torque += (load_at - middle).cross(weighs)
+	if haul != Vector3.ZERO:
+		force += haul
+		torque += (haul_at - middle).cross(haul)
 	for i in lengths.size():
 		var from := place * bitts[i]
 		var pull := _line(i, from, from - middle)
