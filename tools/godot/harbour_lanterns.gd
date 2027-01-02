@@ -1,11 +1,13 @@
 ## Who throws a shadow by the lanterns of the harbour at dusk, and how heavy it is. When somebody
 ## moves within reach of a lantern the engine draws all of them again, at every frame.
 ##
-##   godot --headless --path . res://tools/godot/harbour_lanterns.tscn -- <folder>
+##   godot --headless --path . res://tools/godot/harbour_lanterns.tscn -- <folder> [zona]
+## With `zona` it looks at the wider harbour, the one that is played.
 ## lanterne.json: for each lantern the shapes within reach, with triangles, the heaviest first.
 extends Node
 
-const LEVEL := preload("res://src/levels/narrows_porto/narrows_porto.tscn")
+const LEVEL := "res://src/levels/narrows_porto/narrows_porto.tscn"
+const ZONE := "res://src/levels/narrows_porto/zone/narrows_zone.tscn"
 const DUSK := "narrows_dusk"
 const SETTLE := 30
 const KEPT := 40
@@ -14,7 +16,9 @@ const KEPT := 40
 func _ready() -> void:
 	var folder := OS.get_cmdline_user_args()[0]
 	DirAccess.make_dir_recursive_absolute(folder)
-	var level: NarrowsPorto = LEVEL.instantiate()
+	var level: NarrowsPorto = (
+		load(ZONE if OS.get_cmdline_user_args().has("zona") else LEVEL).instantiate()
+	)
 	add_child(level)
 	level.show_light(DUSK)
 	for i in SETTLE:

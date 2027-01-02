@@ -1,5 +1,7 @@
 # Wren: modello, animazioni, armi
 
+> **Oggi (2/1/2027):** nel gioco c'è il Wren realistico con il vestito di prima. Il corpo nuovo vestito non è ancora nel gioco (PR 1075 e 1087 aperte) e il vestito si sta ancora rifinendo. Delle mosse nuove è nel gioco il passo furtivo.
+
 > **Dal 27/12/2026 Wren si rifà da capo** (D-071, D-072, D-076): uomo di 20 anni, un solo vestito e una sola spada. Il modello descritto qui sotto è quello ancora nel gioco.
 > - **Fatto (PR 890, non nel gioco):** modello completo in Blender con scheletro da 98 ossa, approvato da Valerio il 28/12; altezza 1,80 m (D-080); materiali dei vestiti (PR 901) montati.
 > - **Fatto, non ancora nel gioco:** volto e corpo definitivi per Godot, approvati da Valerio il 28/12, in [`assets/art/3d/characters/wren/definitivo/`](../../assets/art/3d/characters/wren/definitivo/LEGGIMI.md): materiali, tre versioni per la distanza, ombra leggera per le lanterne. Gli occhi non si toccano più.

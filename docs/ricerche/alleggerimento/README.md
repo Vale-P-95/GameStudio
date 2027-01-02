@@ -9,7 +9,9 @@ Non ripete [ottimizzazione](../../tech/ottimizzazione-godot-gtx1660.md), [tecnic
 
 Il [piano del 1/1/2027, approvato](piano-2027-01-01.md), quello [del 29/12/2026](piano-2026-12-29.md), il [registro delle misure](../../misure/REGISTRO.md) e le altre pagine: [vegetazione fitta e fotogrammi stabili](vegetazione-e-stabilita.md) (29/12: studi, fattibilità in Godot 4.7, proposte per la rupe) e [classifica dei costi](classifica-costi-porto.md).
 
-**Da provare, 2/1/2027:** [altre tecniche degli studi](tecniche-nuove-2027-01-02.md), sette proposte in ordine e quelle scartate.
+**Sprechi del porto, 2/1/2027:** [setaccio di memoria, calcoli e disco](setaccio-2027-01-02.md), in ordine di guadagno. [Terzo giro](setaccio-terzo-giro-2027-01-02.md), con orme, laccio, lampo e immagini.
+
+**Da provare, 2/1/2027:** [altre tecniche degli studi](tecniche-nuove-2027-01-02.md), sette proposte in ordine e quelle scartate. [Secondo giro](tecniche-nuove-giro-2-2027-01-02.md): cinque proposte nuove e l'esito delle prime sette.
 
 ## In breve
 

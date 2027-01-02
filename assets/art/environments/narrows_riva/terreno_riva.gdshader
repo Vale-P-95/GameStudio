@@ -21,7 +21,8 @@ void fragment() {
 	vec4 m1 = texture(macchie, p / 3.7);
 	vec4 m2 = texture(macchie, p / 0.9);
 	float bagnato = clamp(COLOR.g + (m1.g - 0.5) * 0.35, 0.0, 1.0);
-	vec3 sab = texture(sabbia_colore, p / 1.9).rgb * vec3(0.62, 0.66, 0.70) * mix(0.85, 1.12, m1.r);
+	vec3 sab = texture(sabbia_colore, p / 1.9).rgb * (// asciutta e' chiara come la spiaggia, bagnata e' scura
+		mix(vec3(2.10, 2.20, 2.70), vec3(0.62, 0.66, 0.70), smoothstep(0.27, 0.52, bagnato))) * mix(0.85, 1.12, m1.r);
 	vec3 sn = texture(sabbia_normali, p / 1.9).xyz;
 	// ghiaietta e gusci triti: a chiazze, più fitta ai piedi delle pietre (blu dei vertici)
 	float gh = smoothstep(0.50, 0.68, COLOR.b * 0.75 + m1.g * 0.50 + (m2.b - 0.5) * 0.35);
