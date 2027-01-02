@@ -5,7 +5,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 **Come si legge.** Cerca per parola o per numero (`grep -n "acqua" docs/DECISIONS.md`), non leggere il file intero.
 **Come si scrive.** Chi applica una decisione di Valerio aggiunge la riga nella stessa PR, sotto il suo gruppo. Una decisione non si cancella: se cambia idea si aggiunge una riga e la vecchia diventa *Sostituita*. Prima di prendere un numero controlla `main` e le PR aperte. Stato: *Approvata*, *Provvisoria*, *Sostituita*.
 
-**Prossimo numero libero: D-145.**
+**Prossimo numero libero: D-150.**
 
 ## Progetto e processo
 
@@ -110,6 +110,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 | D-144 | 02/01/2027 | **Wren da fermo tiene le braccia distese:** il gomito piega come nel corpo di prima (19 e 24 gradi) nella posa da fermo e nei tre gesti da fermo. Le altre mosse non cambiano | Valerio, scheda nel thread «Rifinire il vestito di Wren», 02/01/2027, 12:59 UTC: «Sì, usa le braccia distese»; [oggi, prima e dopo](../production/qa/evidence/wren-vestiti/19-braccia-distese.jpg) |
 | D-145 | 02/01/2027 | **Sabbia che si scava, frana e si bagna:** le orme scavate prendono il posto delle 48 disegnate; granelli discreti, del colore della sabbia. Si unisce con i controlli a posto e dopo la misura sul PC | Valerio, scheda di scelta, 02/01/2027, 13:58 UTC: «Sì, mettila nel gioco» | PR 1122 |
 | D-148 | 02/01/2027 | **Altezze della marea nel porto:** secca a mezzogiorno (-1,47 m) e piena al tramonto (+0,67 m), come nelle immagini del passo 2. Il sì riguarda le altezze: accenderla nel gioco si chiede a Valerio quando barche, schiuma e bagnato sono a posto | Valerio, chat del progetto, 02/01/2027, 14:28 UTC: «Ok per le altezze delle maree»; [immagini](../production/qa/evidence/narrows-porto/marea-nel-gioco-2027-01-02.jpg) | Approvate le altezze; la marea resta spenta |
+| D-149 | 02/01/2027 | **Aspetto del mare e della sabbia con la marea:** con la piena l'acqua copre la spiaggia quasi calma, senza le tante righe di schiuma; con la secca la sabbia appena scoperta è umida e increspata. Accendere la marea nel gioco si chiede a parte, quando galleggiano anche barche e pontiletto | Valerio, chat del progetto, 02/01/2027, 15:05 UTC: «Si vabene la marea», in risposta a «Ti convince, soprattutto il mare così calmo?»; [prima e dopo](../production/qa/evidence/narrows-porto/marea-onde-bagnato-2027-01-02.jpg) | PR 1127; la marea resta spenta |
 
 ## Proposte aperte
 

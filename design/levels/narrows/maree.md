@@ -173,7 +173,7 @@ Dalle immagini, per i passi dopo: con la piena la barca sotto la gru e il pontil
 
 ## Passo 4: onde e bagnato
 
-Fatto per la spiaggia di oggi, sempre con la marea spenta ([prima e dopo, con i riferimenti veri](../../../production/qa/evidence/narrows-porto/marea-onde-bagnato-2027-01-02.jpg)). Altezze approvate da Valerio (D-148).
+Fatto per la spiaggia di oggi, sempre con la marea spenta ([prima e dopo, con i riferimenti veri](../../../production/qa/evidence/narrows-porto/marea-onde-bagnato-2027-01-02.jpg)). Altezze approvate da Valerio (D-148), aspetto di mare e sabbia pure (D-149).
 
 - **Righe di schiuma con la piena, causa confermata:** la mappa delle onde era calcolata per il mare a -0,30. Con quella, sulla spiaggia coperta da 60 cm d'acqua le onde andavano piano come nel velo della riva (creste fitte) e frangevano tutte. Rifatta alla quota giusta, corrono più svelte, stanno più distanti e frangono solo sugli scogli e sui bassi fondali.
 - **Mappe:** `zone_mare_bassa_viva.bin` e `zone_mare_alta_viva.bin` accanto a `zone_mare.bin`, 512 KB l'una. `HarbourSea` mette nell'immagine delle onde quella del livello di adesso, o la via di mezzo fra le due più vicine; Wren, barche e suoni leggono la stessa. Per la scheda video è sempre una sola immagine. **Dopo ogni modifica a `zone_mare.bin`:** `python3 tools/blender/narrows_porto/zone/zone.py maree`.
