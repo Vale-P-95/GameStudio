@@ -5,6 +5,11 @@ extends GdUnitTestSuite
 const SETTLE := 40
 ## A plank in the middle of the rope bridge, clear of the grass at both ends.
 const BRIDGE := Vector3(-5.2, 22.4, -52.0)
+## Sand of the reef between the rocks, too high for the prints unless the ground is asked, how far
+## she walks on it (m) and the ticks she has.
+const REEF_SAND := Vector3(-32.9, 0.6, -6.8)
+const WALK := 2.5
+const WALK_TICKS := 110
 
 
 func _tidy(level: Node) -> void:
@@ -24,6 +29,7 @@ func test_the_menu_opens_a_harbour_that_can_be_played() -> void:
 	assert_int(level.views.size()).is_equal(CameraSettings.VIEWS.size())
 	_hears_its_ground(level)
 	_changes_camera(level)
+	await _leaves_prints(level)
 	await _rests_at_the_inn(level)
 	await _tidy(level)
 
@@ -57,6 +63,26 @@ func _changes_camera(level: NarrowsZone) -> void:
 	assert_str(level.view.label).is_equal(level.views[1].label)
 	GameSession.camera.path = kept
 	GameSession.camera.view = was
+
+
+## Nobody here tells the sand who walks: the level has to.
+func _leaves_prints(level: NarrowsZone) -> void:
+	var wren := level.player
+	var sand := level.get_node("Sand") as HarbourSand
+	wren.read_device_input = false
+	wren.global_position = REEF_SAND
+	for tick in SETTLE:
+		await get_tree().physics_frame
+	var before_it := sand.prints_left()
+	for tick in WALK_TICKS:
+		if wren.global_position.distance_to(REEF_SAND) > WALK:
+			break
+		wren.camera_rig.yaw = MovementMath.yaw_of(Vector3.RIGHT)
+		wren.input.move = Vector2(0.0, -1.0)
+		await get_tree().physics_frame
+	wren.input.move = Vector2.ZERO
+	wren.read_device_input = true
+	assert_int(sand.prints_left() - before_it).is_greater(1)
 
 
 func _rests_at_the_inn(level: NarrowsZone) -> void:
