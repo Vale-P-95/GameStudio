@@ -5,7 +5,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 **Come si legge.** Cerca per parola o per numero (`grep -n "acqua" docs/DECISIONS.md`), non leggere il file intero.
 **Come si scrive.** Chi applica una decisione di Valerio aggiunge la riga nella stessa PR, sotto il suo gruppo. Una decisione non si cancella: se cambia idea si aggiunge una riga e la vecchia diventa *Sostituita*. Prima di prendere un numero controlla `main` e le PR aperte. Stato: *Approvata*, *Provvisoria*, *Sostituita*.
 
-**Prossimo numero libero: D-155.**
+**Prossimo numero libero: D-156.**
 
 ## Progetto e processo
 
@@ -116,8 +116,8 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 | D-147 | 02/01/2027 | **Cittadina di levante: mercato un po' più grande e più respiro alle strade.** Le larghezze si misurano su gente che si incrocia, carretti, banchi con i clienti davanti, combattimento e telecamera; qualche vicolo stretto resta, per contrasto. I numeri (piazza 12 m, via 5,5, corsia fra i banchi 5, scala 4,5, porta 4, vicolo 2) li ha proposti Claude | Valerio, chat del progetto, 02/01/2027, 14:28 UTC: «farei solo il mercato un po' più grande mi sembra piccolo come ambiente. Dai respiro agli ambienti che sembrano quasi a prova di un solo uomo che corre»; [larghezze e fonti](../design/levels/narrows/cittadina-levante.md#larghezze) | Approvata; risultato in grigio approvato da Valerio il 02/01/2027, 15:05 UTC, scheda di scelta: «Sì, va bene così» |
 | D-148 | 02/01/2027 | **Altezze della marea nel porto:** secca a mezzogiorno (-1,47 m) e piena al tramonto (+0,67 m), come nelle immagini del passo 2. Il sì riguarda le altezze: accenderla nel gioco si chiede a Valerio quando barche, schiuma e bagnato sono a posto | Valerio, chat del progetto, 02/01/2027, 14:28 UTC: «Ok per le altezze delle maree»; [immagini](../production/qa/evidence/narrows-porto/marea-nel-gioco-2027-01-02.jpg) | Approvate le altezze; la marea resta spenta |
 | D-150 | 02/01/2027 | **Foglie del porto un po' meno nitide con FSR 2:** si leggono alla finezza che decide il motore. Gli aghi perdono circa il 4% di nitidezza; in pineta da 58,6 a 60,1 fps di giorno e da 53,8 a 55,2 al tramonto. Senza FSR 2 le foglie restano come prima | Valerio, 02/01/2027, scheda di scelta nella conversazione «Alleggerire il disegno delle foglie»: «Sì, tienile meno nitide»; PR 1121; [prima e dopo](../production/qa/evidence/narrows-porto/foglie-lettura-pc-2027-01-02.jpg) | Approvata |
-| D-153 | 02/01/2027 | **Il gesto della giacca esce dal gioco:** Wren non la porta più (D-138), quindi da fermo restano gli altri gesti. La clip rimane nel file | Valerio, 02/01/2027, «Ok invece per rimuovere l'animazione della giacca» |
-| D-155 | 02/01/2027 | **Presa della spada di Wren approvata, a una mano e a due:** manico in diagonale nel palmo, pollice sull'indice, polsi e gomiti dei due colpi rifatti attorno alla presa | Valerio, 02/01/2027, scelta «Sì, mettila nel gioco» |
+| D-153 | 02/01/2027 | **Il gesto della giacca esce dal gioco:** Wren non la porta più (D-138), quindi da fermo restano gli altri gesti. La clip rimane nel file | Valerio, 02/01/2027, «Ok invece per rimuovere l'animazione della giacca» | Approvata |
+| D-155 | 02/01/2027 | **Presa della spada di Wren approvata, a una mano e a due:** manico in diagonale nel palmo, pollice sull'indice, polsi e gomiti dei due colpi rifatti attorno alla presa | Valerio, 02/01/2027, scelta «Sì, mettila nel gioco» | Approvata |
 
 ## Proposte aperte
 
