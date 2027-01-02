@@ -49,3 +49,29 @@ func test_who_goes_in_the_shade_changes_layer_and_comes_back() -> void:
 		assert_int(hidden & (1 | ShorePlants.LOW_LAYER)).is_equal(0)
 		assert_int(SunShade.layers_in(hidden, true)).is_equal(hidden)
 		assert_int(SunShade.layers_in(hidden, false)).is_equal(layers)
+
+
+func test_a_thing_is_hidden_in_its_own_stretches() -> void:
+	var map := _map()
+	map.ways.append_array([Vector3.UP, Vector3(0.1, 1.0, 0.0).normalized()])
+	for i in 9:
+		map.things.append(100 + i)
+	# The ninth thing in the first stretch, the second in the other one.
+	var bits: PackedByteArray = [0, 1, 0b10, 0]
+	map.packed_things = bits.compress(FileAccess.COMPRESSION_DEFLATE)
+	assert_bool(map.hides(map.place_of(108), 0)).is_true()
+	assert_bool(map.hides(map.place_of(108), 1)).is_false()
+	assert_bool(map.hides(map.place_of(101), 0)).is_false()
+	assert_bool(map.hides(map.place_of(101), 1)).is_true()
+	assert_bool(map.hides(map.place_of(7), 0)).is_false()
+	assert_bool(map.hides(map.place_of(108), -1)).is_false()
+
+
+func test_a_thing_that_moves_or_changes_is_not_known_any_more() -> void:
+	var box := AABB(Vector3(1.0, 2.0, 3.0), Vector3.ONE)
+	var key := SunShadeMap.thing_key(box, 12)
+	assert_int(SunShadeMap.thing_key(box, 12)).is_equal(key)
+	assert_int(SunShadeMap.thing_key(box, 13)).is_not_equal(key)
+	assert_int(SunShadeMap.thing_key(AABB(Vector3(1.1, 2.0, 3.0), Vector3.ONE), 12)).is_not_equal(
+		key
+	)
