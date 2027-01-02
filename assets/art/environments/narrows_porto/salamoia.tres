@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/art/environments/narrows_porto/salamoia.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_riva/macchie.webp" id="2_macchie"]
+
+[resource]
+resource_name = "salamoia"
+shader = ExtResource("1_shader")
+shader_parameter/macchie = ExtResource("2_macchie")
