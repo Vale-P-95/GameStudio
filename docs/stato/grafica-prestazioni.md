@@ -4,7 +4,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 
 ## Stato
 - **Finte stanze dietro le finestre, in prova (2/1/2027):** lontano da casa dei pescatori e locanda si vedono le loro fotografie, con profondità e luce giuste; fino a 87 MB in meno contati dai file, 63 in media dai 16 luoghi del porto, in più rispetto alle superfici da vicino ([scheda](../TECNICHE.md#stanza-finta-dietro-le-finestre)). Aspetta il giudizio di Valerio e la misura sul PC.
-- **Superfici delle stanze solo da vicino (2/1/2027):** le texture intere dei quattro interni si caricano a 20 m ed escono a 26; da lontano resta una copia piccola, senza differenze visibili ([scheda](../TECNICHE.md#texture-intere-solo-da-vicino)). Nella prova 372 MB in meno, circa 295 stimati nel porto perché la calce serve anche fuori. Da misurare sul PC: memoria, 1% peggiore e scatto entrando. Luci e modelli delle stanze (circa 190 MB) restano caricati: prossimo passo la stanza finta dietro le finestre (interior mapping, proposta di Valerio).
+- **Superfici delle stanze solo da vicino (2/1/2027, PR 1077, non unita):** misurata sul PC in QHD: 168 MB in meno solo alla rupe A, massimo della scheda e fps medi invariati, 1% peggiore in loggia da 63 a 55. Nessun doppio caricamento trovato ([scheda](../TECNICHE.md#texture-intere-solo-da-vicino)). Da decidere se tenerla con le stanze finte (PR 1090).
 - **Promontorio e pineta alleggeriti (2/1/2027, PR 1069):** ombre dell'erba con la forma del livello lontano, stanze oltre 25 m fuori dall'ombra del sole, pini a bordo netto con FSR 2, vento spento sul livello più lontano. Misurato sul PC (3728e6d001, QHD, FSR 2 al 67%, mediana di tre giri, fps medi e 1% peggiore):
 
   | Vista | Prima | Dopo |
