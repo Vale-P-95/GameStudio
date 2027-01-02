@@ -424,3 +424,18 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Misurato:** lente della memoria sul PC dell'1/1/2027, prima della modifica: vecchio Wren 345 MB, armi 372 MB, superfici delle armi 224 MB, oggetti rapidi 64 MB. Dopo, nessuno di questi file è più collegato alla scena del porto né resta in memoria con Wren in scena. Prova sul PC in QHD con 768 MB occupati apposta: 34-44 fps con quelle immagini caricate, 49-71 senza. Immagini di Wren (fodero, mano, colpo, corsa) identiche pixel per pixel, in una scena di prova con texture ridotte.
 - **Limiti:** basta un `preload` o un collegamento in una scena per riportare tutto in memoria: il test segue i collegamenti dal giocatore e dice chi li ha rimessi.
 - **Verdetto:** **Buona per la memoria**, da misurare per la fluidità.
+
+### Copie per le ombre che nessuno legge
+- **Che cosa fa:** Toglie dalla memoria video la seconda copia dei modelli quando il motore non può usarla.
+- **Stato:** nel porto di prova.
+- **Dove sta:** [shadow_twins.gd](../../src/levels/narrows_porto/shadow_twins.gd), chiamato alla fine della costruzione da [narrows_zone.gd](../../src/levels/narrows_porto/zone/narrows_zone.gd); test `tests/unit/levels/test_shadow_twins.gd`.
+- **Costo:** nessuno a schermo; un controllo solo al caricamento (0,22 s in cloud).
+- **Fonte:** adattata. Regola `uses_shared_shadow_material()` di Godot 4.7.2.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/copie-per-ombre-prima-dopo-2027-01-02.jpg)
+- **Esito in breve:** 33 MB di memoria video in meno, stessa immagine
+- **Problema:** l'importazione aggiunge a ogni modello una copia della forma per ombre e profondità. Nel porto sono 1.203 copie, 190 MB. Con foglie che si muovono, stoffe a due facce e bordi ritagliati il motore disegna sempre il modello intero, e la copia resta inutile.
+- **Come funziona:** a porto costruito guarda i materiali di chi mostra ogni modello. Se nessuno può leggere la copia, la toglie. Basta un solo uso possibile per tenerla.
+- **Come si usa:** chi cambia la regola del motore (nuova versione di Godot) ricontrolla `uses_shared_shadow_material()` in `scene_shader_forward_clustered.h`.
+- **Misurato:** cloud, porto con le PR 1064, 1065 e 1068: buffer da 887,8 a 855,0 MB, 383 modelli. Su 375 di quei modelli, disegnati insieme con il sole e le ombre, zero pixel diversi; spegnendo le ombre ne cambiano molti, quindi la prova le vede.
+- **Limiti:** altri modelli hanno superfici miste: la loro copia serve in parte e resta. Una vernice che diventa piena dopo il caricamento farebbe ombra dal modello intero: stessa immagine, ombra un poco più lenta.
+- **Verdetto:** **Buona**, guadagno piccolo e invisibile. Memoria sul PC da confermare.
