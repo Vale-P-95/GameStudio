@@ -273,6 +273,21 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Limiti:** un nome non elencato in `USED` non muove niente. Il giorno dei dialoghi una parte di questi MB torna.
 - **Verdetto:** **Buona:** 41 MB in meno sul PC, stessa immagine.
 
+### Immagini di spada e fodero a metà lato
+- **Che cosa fa:** Le sei immagini di spada e fodero entrano nel gioco a 2048 invece che a 4096.
+- **Stato:** nel porto di prova.
+- **Dove sta:** `process/size_limit=2048` nei sei `.png.import` di `assets/art/3d/characters/wren/definitivo/spada/`.
+- **Costo:** nessuno.
+- **Fonte:** pratica comune.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/spada-fodero-dimezzate-vicino-2027-01-02.jpg)
+- **Esito in breve:** 96 MB di immagini in meno sul PC; a distanza di gioco non si nota
+- **Problema:** due oggetti piccoli occupavano 134 MB, più del necessario alla distanza da cui si guardano.
+- **Come funziona:** l'importazione riduce l'immagine; l'originale resta a piena misura.
+- **Come si usa:** per tornare indietro si rimette `process/size_limit=0`.
+- **Misurato:** PC, GTX 1660 Super, QHD, 2/1/2027, commit 37794059, una misura per versione: immagini nel contatore di Godot da 3.234,5 a 3.138,5 MB. L'intera scheda resta a 3.960 MB, perché la sua memoria cresce a blocchi. Cloud: a 5 m cambiano 1-2 punti, a 50 cm circa 3.000 su 921.600 ([conti](../ricerche/alleggerimento/setaccio-quarto-giro-2027-01-02.md)).
+- **Limiti:** a mezzo metro cuoio, cuciture e lama sono un po' meno nitidi.
+- **Verdetto:** **Buona:** scelta da Valerio con il confronto davanti (D-140).
+
 ### Capelli mossi da quattro ossa
 - **Che cosa fa:** Muove i capelli con quattro ossa, lasciando ferme le radici.
 - **Stato:** in prova.

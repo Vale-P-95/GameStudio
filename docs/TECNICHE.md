@@ -327,7 +327,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 7 | 4 | 1 |
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 36 | 11 | 10 |
 | [Piante](#piante) | 23 | 9 | 6 |
-| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 41 | 1 | 1 |
+| [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 42 | 1 | 2 |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 40 | 16 | 13 |
@@ -569,6 +569,7 @@ Schede complete: [tecniche/wren.md](tecniche/wren.md)
 | <a id="strisce-dei-capelli-ritagliate-sul-dipinto"></a>[Strisce dei capelli ritagliate sul dipinto](tecniche/wren.md#strisce-dei-capelli-ritagliate-sul-dipinto) | in prova | Ritaglia le ciocche sul disegno, così la scheda video non calcola il vuoto. |
 | <a id="versioni-per-la-distanza-con-le-espressioni"></a>[Versioni per la distanza con le espressioni](tecniche/wren.md#versioni-per-la-distanza-con-le-espressioni) | in prova | Tre versioni di Wren per la distanza, che conservano le espressioni. |
 | <a id="solo-le-espressioni-del-viso-che-si-usano"></a>[Solo le espressioni del viso che si usano](tecniche/wren.md#solo-le-espressioni-del-viso-che-si-usano) | nel porto di prova | All'importazione di Wren tiene le espressioni del viso che il gioco muove e lascia fuori dalla memoria le altre. |
+| <a id="immagini-di-spada-e-fodero-a-metà-lato"></a>[Immagini di spada e fodero a metà lato](tecniche/wren.md#immagini-di-spada-e-fodero-a-metà-lato) | nel porto di prova | Le sei immagini di spada e fodero entrano nel gioco a 2048 invece che a 4096. |
 | <a id="capelli-mossi-da-quattro-ossa"></a>[Capelli mossi da quattro ossa](tecniche/wren.md#capelli-mossi-da-quattro-ossa) | in prova | Muove i capelli con quattro ossa, lasciando ferme le radici. |
 | <a id="human-shaders-sul-volto-di-wren"></a>[Human Shaders sul volto di Wren](tecniche/wren.md#human-shaders-sul-volto-di-wren) | in prova | Materiali realistici per pelle, occhi e velo umido, presi da un progetto libero e adattati. |
 | <a id="confronto-con-ottica-lunga"></a>[Confronto con ottica lunga](tecniche/wren.md#confronto-con-ottica-lunga) | strumento in uso | Confronta volto e tavola con un'ottica che non deforma i lineamenti. |
@@ -835,6 +836,7 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 | [Foglie ritagliate sulla forma](tecniche/piante.md#foglie-ritagliate-sulla-forma) | nel porto di prova | Buona |
 | [Versioni per la distanza con le espressioni](tecniche/wren.md#versioni-per-la-distanza-con-le-espressioni) | in prova | Buona con riserva |
 | [Solo le espressioni del viso che si usano](tecniche/wren.md#solo-le-espressioni-del-viso-che-si-usano) | nel porto di prova | Buona |
+| [Immagini di spada e fodero a metà lato](tecniche/wren.md#immagini-di-spada-e-fodero-a-metà-lato) | nel porto di prova | Buona |
 | [Ombra leggera per le lanterne](tecniche/wren.md#ombra-leggera-per-le-lanterne) | in prova | Non ancora giudicabile |
 | [Dissolvenza in lontananza](tecniche/fluidita.md#dissolvenza-in-lontananza) | in gioco | Buona |
 | [Stesso punto di misura per i livelli di dettaglio](tecniche/fluidita.md#stesso-punto-di-misura-per-i-livelli-di-dettaglio) | in gioco | Buona come correzione di un difetto |

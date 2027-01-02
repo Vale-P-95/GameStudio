@@ -1,6 +1,6 @@
 # Quarto giro in cerca di sprechi nel porto (2/1/2027)
 
-Chiesto da Valerio. Numeri presi in cloud sulla mappa intera, salvo dove è scritto PC. Spada e fodero sono ancora da misurare sul PC.
+Chiesto da Valerio. Numeri presi in cloud sulla mappa intera, salvo dove è scritto PC.
 
 | Cosa | Trovato | Esito |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ Chiesto da Valerio. Numeri presi in cloud sulla mappa intera, salvo dove è scri
 | Terre, creature e personaggi vecchi | il porto non li carica, tranne due uccelli e un'immagine piccola | niente da togliere |
 | Immagini del fumo, circa 50 MB | le usa la torre | niente da togliere |
 | Mani di Wren | immagini di ruvidità uguali fra loro, 5,6 MB | da fare quando la cartella di Wren è libera |
-| Spada e fodero | sei immagini da 4096, 134 MB | dimezzate con il sì di Valerio (D-140): circa 100 MB in meno |
+| Spada e fodero | sei immagini da 4096, 134 MB | dimezzate con il sì di Valerio (D-140); PC: 96 MB in meno ([scheda](../../TECNICHE.md#immagini-di-spada-e-fodero-a-metà-lato)) |
 
 Togliere il velo del tutto farebbe scendere i triangoli nella vista da 3,07 a 2,29 milioni alla banchina e da 3,40 a 2,85 alla spiaggia: è il massimo che si può
 guadagnare da questa strada, e costerebbe il bagnato.
