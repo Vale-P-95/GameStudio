@@ -2,8 +2,6 @@
 
 [ext_resource type="Script" path="res://src/levels/narrows_porto/lit_room.gd" id="1_room"]
 [ext_resource type="Script" path="res://src/levels/narrows_porto/room_fire.gd" id="2_fire"]
-[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/rimessa_interno.glb" id="3_model"]
-[ext_resource type="CompressedTexture2DArray" path="res://assets/art/environments/narrows_porto/rimessa_interno_luce.hdr" id="4_layers"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/rimessa_interno_ombra.glb" id="6_shadow"]
 [ext_resource type="Script" path="res://src/data/room_look.gd" id="5_look"]
 
@@ -63,8 +61,8 @@ metallic = 0.45
 
 [node name="RimessaInterno" type="Node3D" node_paths=PackedStringArray("fire")]
 script = ExtResource("1_room")
-model = ExtResource("3_model")
-layers = ExtResource("4_layers")
+model = "res://assets/art/environments/narrows_porto/rimessa_interno.glb"
+layers = "res://assets/art/environments/narrows_porto/rimessa_interno_luce.hdr"
 looks = Dictionary[String, ExtResource("5_look")]({
 "pietra": SubResource("Look_pietra"),
 "legno": SubResource("Look_legno"),
