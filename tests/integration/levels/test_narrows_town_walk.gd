@@ -43,6 +43,8 @@ func _ways() -> Array:
 
 
 func _walk_all(back: bool) -> PackedStringArray:
+	# Shut, it is for test_narrows_town_high.gd.
+	_level.high_gate.open()
 	var walks: Array = []
 	for title: String in _ways():
 		var walk := Walks.Walk.new()
@@ -199,6 +201,8 @@ func test_the_streets_have_room_for_people_and_carts() -> void:
 	var space := _level.get_world_3d().direct_space_state
 	var plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(NarrowsTown.TOWN))
 	assert_int(plan["larghezze"].size()).is_greater(0)
+	_level.high_gate.open()
+	await PhysicsTicks.run(self, 2)
 	for place: Dictionary in plan["larghezze"]:
 		var turn := deg_to_rad(place["gradi"])
 		var aside := Vector3(-sin(turn), 0.0, cos(turn))

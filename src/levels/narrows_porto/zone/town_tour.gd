@@ -9,7 +9,10 @@
 ## crafts (forge, smokehouse, coopers), smoke (the alley behind the smokehouse), herbs (from the
 ## ribs up to the herbalist and the wash house), customs (customs house and its yard), sewer (along
 ## the foot of the quay, in from the sea and up into the yard), cave (from the yard down and round),
-## tide (the cave from a still camera, while the sea rises from the low water to the high).
+## tide (the cave from a still camera, while the sea rises from the low water to the high), yard (the
+## guards' yard), keeper (through the house of the tide, past its pipes), terrace (round the high
+## houses), court (behind the high gate, to its lookout), basket (the signal of the tide from the
+## ford, while the sea rises).
 ## tide: one of HarbourTide.levels. folk: grey figures and a cart, to see the size of things, or a
 ## file of them.
 extends "res://src/levels/narrows_porto/zone/zone_tour.gd"
@@ -32,12 +35,20 @@ const TOWN_PARTS: Dictionary[String, String] = {
 	"customs": "Dogana: casa, cortile, cancello",
 	"sewer": "Fogna dei contrabbandieri",
 	"cave": "Grotta sotto il mercato",
+	"yard": "Cortile d'armi",
+	"keeper": "Casa della marea",
+	"terrace": "Giro della terrazza alta",
+	"court": "Corte della porta e belvedere",
 }
 const TIDE := "tide"
+const BASKET := "basket"
 ## Where the still camera stands in the cave, what it looks at, and for how long the sea rises (s).
 const TIDE_EYE := Vector3(196.9, 3.0, -8.4)
 const TIDE_AT := Vector3(188.5, 0.4, -16.0)
 const TIDE_TIME := 9.0
+## The same for the basket of the house of the tide, from the bank where the ford begins.
+const BASKET_EYE := Vector3(114.0, 3.4, -41.5)
+const BASKET_AT := Vector3(131.0, 20.0, -66.0)
 
 const TIDES: Dictionary[String, String] = {
 	"ford_low": "bassa media",
@@ -59,8 +70,8 @@ func _make_level() -> NarrowsZone:
 
 ## The ground is under her before she is put down.
 func _go_round(title: String) -> bool:
-	if title == TIDE:
-		await _watch_the_tide()
+	if title in [TIDE, BASKET]:
+		await _watch_the_tide(title == BASKET)
 		return true
 	var first: Array = _level.data["percorsi"][TOWN_PARTS[title]]["punti"][0]
 	var level: NarrowsTown = _level
@@ -71,7 +82,7 @@ func _go_round(title: String) -> bool:
 	return await super(title)
 
 
-func _watch_the_tide() -> void:
+func _watch_the_tide(from_the_ford: bool) -> void:
 	var level: NarrowsTown = _level
 	level.town.bring(LevanteTown.State.WHOLE)
 	_wren.global_position = NarrowsPorto.point_of(_level.data["luoghi"]["Grotta"]["punto"])
@@ -79,7 +90,10 @@ func _watch_the_tide() -> void:
 	var eye := Camera3D.new()
 	eye.fov = 68.0
 	add_child(eye)
-	eye.look_at_from_position(TIDE_EYE, TIDE_AT)
+	if from_the_ford:
+		eye.look_at_from_position(BASKET_EYE, BASKET_AT)
+	else:
+		eye.look_at_from_position(TIDE_EYE, TIDE_AT)
 	eye.make_current()
 	var low := HarbourTide.levels["bassa media"]
 	var high := HarbourTide.levels["alta viva"]

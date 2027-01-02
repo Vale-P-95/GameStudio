@@ -18,12 +18,14 @@ var _shut: Array[Node3D] = []
 var _ajar: Array[Node3D] = []
 ## Boxes of the open leaves, two corners each: they stop her like the shut ones did.
 var _leaves: Array = []
+var _planks: Material
 
 
 ## Raises it from an entry of "cancelli" in the layout, painted with `material`. Call once.
 func build(spec: Dictionary, material: Material) -> void:
 	name = spec["nome"]
 	_leaves = spec.get("ante_aperte", [])
+	_planks = material
 	collision_layer = LAYER_WORLD
 	var size: Vector3
 	var from: Vector3
@@ -69,7 +71,10 @@ func open() -> void:
 	for leaf: Array in _leaves:
 		var low := NarrowsPorto.point_of(leaf.slice(0, 3))
 		var size := NarrowsPorto.point_of(leaf.slice(3, 6)) - low
-		_stop(size.abs(), transform.affine_inverse() * (low + size * 0.5))
+		var at := transform.affine_inverse() * (low + size * 0.5)
+		_stop(size.abs(), at)
+		if _ajar.is_empty():
+			_draw(size.abs(), at, _planks)
 	for piece in _shut:
 		piece.visible = false
 	for piece in _ajar:

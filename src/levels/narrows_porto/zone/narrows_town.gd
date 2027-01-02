@@ -1,8 +1,9 @@
 ## The harbour with its three missing places and, beyond the salt pans, the little town of the
 ## Levante as a greybox to walk in: the bridge and the ford, the fishermen's quay, the market
 ## (step 1 of D-142), the forge, smokehouse, coopers, herbalist and wash house (step 2), the
-## customs house with its sewer and sea cave, and the giants' stair (step 3), with the volumes of
-## the last step around them. The scene of the three places is next door, untouched.
+## customs house with its sewer and sea cave, and the giants' stair (step 3), the yard of the
+## guards, the house of the tide and the high gate (step 4). The scene of the three places is next
+## door, untouched.
 ## The town itself comes and goes by LevanteTown.
 ## U moves the sea to the next height of HarbourTide: with the high water the ford is shut.
 class_name NarrowsTown
@@ -15,6 +16,13 @@ const TOWN := "res://src/levels/narrows_porto/data/cittadina_grigio.json"
 
 ## What of the town floats: there only while all of it is.
 var rafts: Array[TideRaft] = []
+## The rest of it that moves, there as long as the rafts.
+var posts: Array[StrawPost] = []
+var tide_signs: TideSigns
+var high_gate: ZoneGate
+
+## Once cleared from inside, the high gate stays open when the town goes and comes back.
+var _gate_is_open := false
 
 @onready var town: LevanteTown = $LevanteTown
 
@@ -33,7 +41,8 @@ func _extend() -> void:
 	var plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(TOWN))
 	_join(plan)
 	data["guado"] = plan["guado"]
-	data["zattere"] = plan["zattere"]
+	for part: String in ["zattere", "bersagli", "porta_alta", "segni_della_marea"]:
+		data[part] = plan[part]
 	town.raise_skyline(plan[LevanteTown.PIECES])
 
 
@@ -72,13 +81,47 @@ func _launch(state: LevanteTown.State) -> void:
 	for raft in rafts:
 		raft.queue_free()
 	rafts.clear()
+	for post in posts:
+		post.queue_free()
+	posts.clear()
+	if tide_signs != null:
+		tide_signs.queue_free()
+		high_gate.queue_free()
+		tide_signs = null
+		high_gate = null
 	if state != LevanteTown.State.WHOLE:
 		return
+	var still_sea := func() -> float: return _sea.level
 	for spec: Dictionary in data["zattere"]:
 		var raft := TideRaft.new()
-		raft.build(spec, _town_surface(town.tints["legno"]), func() -> float: return _sea.level)
+		raft.build(spec, _tinted("legno"), still_sea)
 		add_child(raft)
 		rafts.append(raft)
+	for at: Array in data["bersagli"]:
+		var post := StrawPost.new()
+		post.build(_tinted("legno"), _tinted("vela"))
+		post.position = point_of(at)
+		add_child(post)
+		posts.append(post)
+	tide_signs = TideSigns.new()
+	tide_signs.build(
+		data["segni_della_marea"], {"alga": _tinted("alga"), "corda": _tinted("corda")}, still_sea
+	)
+	add_child(tide_signs)
+	_hang_gate()
+
+
+func _hang_gate() -> void:
+	high_gate = ZoneGate.new()
+	high_gate.build(data["porta_alta"], _tinted("legno"))
+	add_child(high_gate)
+	high_gate.opened.connect(func() -> void: _gate_is_open = true)
+	if _gate_is_open:
+		high_gate.open()
+
+
+func _tinted(material: String) -> ShaderMaterial:
+	return _town_surface(town.tints[material])
 
 
 func _town_surface(tint: Color) -> ShaderMaterial:

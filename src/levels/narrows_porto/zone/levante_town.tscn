@@ -20,6 +20,7 @@ tints = Dictionary[String, Color]({
 "legno": Color(0.42, 0.3, 0.19, 1),
 "muro": Color(0.6, 0.55, 0.47, 1),
 "osso": Color(0.83, 0.78, 0.66, 1),
+"sabbia": Color(0.7, 0.6, 0.42, 1),
 "piano": Color(0.55, 0.51, 0.44, 1),
 "roccia": Color(0.37, 0.36, 0.34, 1),
 "tetto": Color(0.25, 0.29, 0.35, 1),

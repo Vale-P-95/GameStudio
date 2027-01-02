@@ -24,7 +24,6 @@ MOLO, MERCATO, MEZZO, ALTA, CRESTA, SALE = 3.5, 6.0, 13.0, 21.0, 34.0, A.SALE
 MAREA = json.loads((A.DATI / "harbour_tide.json").read_text())  # l'unico posto dove e' scritta la marea
 BASSA, ALTA_VIVA = MAREA["middle"] - MAREA["moon"], MAREA["middle"] + MAREA["moon"] + MAREA["sun"]  # bassa media e alta viva
 GUADO = round(BASSA + .12, 2)  # un palmo d'acqua sotto i piedi solo nelle basse piu' alte
-ASCIUTTO = round(ALTA_VIVA + .25, 2)  # dove comincia il sentiero che non va mai sotto
 CORSA = 6.0
 MOLO_BORDO = [(131, -10), (137, -10), (137, -8), (200, -8), (200, 11.5), (150, 14), (131, 14)]
 # Larghezze libere (D-147), fra muri, banchi e parapetti, in metri. Un corpo occupa 0,6, chi si ferma a un banco 0,8,
@@ -47,6 +46,15 @@ SALA = box(187.5, -8.6, 199, 1.8)
 GROTTA = Polygon([(186.2, -8.5), (184.4, -12.5), (185.6, -18), (190, -20.4), (195.5, -19.6), (199, -15.5), (199, -8.5)])
 POZZO = box(194.4, -8, 198.9, -1.9)  # lo scolo del cortile: da' luce alla grotta e ci scende la scala
 SCAFO = (190.9, -13.9, 4.2, 3.4)  # zattera dei contrabbandieri: centro x e z, misure
+# Passo 4. Il guado si chiude con 1,2 m d'acqua sul fondo: il cesto sale un po' prima, cosi' chi lo vede alto non parte
+CHIUSO = round(GUADO + 1.2, 2)
+AVVISO = round(CHIUSO - .25, 2)
+BERSAGLI = [(197.2, -53.4), (197.4, -50.4), (197.4, -48.4)]  # uno da solo per i colpi dritti, due vicini per la spada a giro
+CERCHIO = (187.6, -49.6, 5.0)  # sabbia del cortile d'armi: centro x e z, raggio
+VARCO = (140.3, -96, 4.6)  # porta alta: x del muro, z del centro, larghezza fra i pilastri
+MURO_ALTO = 4.2  # Wren sale di 3,4 m con salto e appiglio: il muro della porta non si scavalca
+SEGNO = 2.9  # sulla tavola della marea, altezza sopra il pavimento che vale zero: un metro di mare e' un metro di tavola
+ALBERO, CIMA = (134.9, -73.6), 11.0  # albero del cesto: x e z, e quanto sale il cesto sopra la terrazza
 ingombri = []  # (poligono, sotto, sopra(x, z)): per provare i percorsi
 case = []
 rigidi = []  # (poligono, perno x, perno z, giro): chi ci sta dentro segue l'edificio e non la curva
@@ -334,9 +342,6 @@ def suoli():
     scala("rampa della porta", (164.5, -96), (151.5, -96), 5.2, 27.5, CRESTA, 18)
     blocco("ripiano della cresta", "piano", 147.5, 18, -98.8, 151.5, CRESTA, -93.4)
     blocco("piede della porta", "piano", 146, 18, -93.4, 151.5, ALTA, -87.9)
-    for x in (147.2, 152.4):
-        blocco("porta alta", "muro", x - .5, CRESTA, -103, x + .5, CRESTA + 3.9, -101.8)
-    A.scatola("porta alta", "muro", 146.7, CRESTA + 3.3, -103, 152.9, CRESTA + 4.3, -101.8, Z)
     A.muretto("muretto della cresta", [(131.3, -88.35), (145.8, -88.35), (145.8, -93.6), (151.3, -93.6)], -.2, .2, 30, CRESTA, Z)
     A.muretto("muretto della cresta", [(170.2, -88.35), (200, -88.35)], -.2, .2, 30, CRESTA, Z)
     for a, b, y in (((137.3, -41.8), (157.3, -41.8), MEZZO), ((162.7, -41.8), (200, -41.8), MEZZO), ((137.2, -66.2), (181, -66.2), ALTA), ((186.4, -66.2), (200, -66.2), ALTA), ((131.3, -66.2), (137.2, -66.2), ALTA), ((137.3, -7.8), (151.3, -7.8), MERCATO), ((159.7, -7.8), (190.2, -7.8), MERCATO), ((193.1, -7.8), (199.8, -7.8), MERCATO)):
@@ -412,18 +417,13 @@ def edifici():
     casa("House 5", 170.4, -65.3, 180.4, -58.8, H, 5.6, 1, "x")
     casa("Guardhouse", 188, -65.3, 197.5, -59.6, H, 4.8, 0, "x", "muro")
     lavatoio(H)
-    for x0, z0, x1, z1 in ((178, -55.4, 178.4, -53.6), (178, -51.4, 178.4, -43), (187, -56.6, 199.6, -56.2)):
-        blocco("muro del cortile d'armi", "muro", x0, H, z0, x1, H + 1.5, z1)
-    for x, z in ((194, -54), (196, -50), (194, -46)):
-        A.trave("bersaglio di paglia", "vela", (x, H, z), (x, H + 1.8, z), .45, Z)
-        ingombri.append((Point(x, z).buffer(.3), H, lambda _x, _z: H + 1.8, "bersaglio"))
+    cortile_d_armi(H)
     # terrazza alta
-    casa("Tide house", 138.5, -84.5, 147.5, -76, U, 6.4, 0, "z", "muro", 3.4)
-    for i in range(7):
-        A.trave("canne della marea", "vaso", (132.6 + .75 * i, U - 1, -69.5), (132.6 + .75 * i, U + 2.2 + .55 * i, -69.5), .42, Z)
+    casa_della_marea(U)
     casa("House 6", 152.5, -77.6, 161.5, -69.4, U, 4.8, 2, "x")
     casa("House 7", 164.5, -77.6, 173.5, -69.4, U, 5.2, -2, "z")
     casa("House 8", 189.5, -79, 198, -69.6, U, 5, 1, "x")
+    porta_alta(CRESTA)
     for x in (176, 179):
         for z in (-85.5, -77, -71.5):
             A.tronco("melo", "verde", x, z, .5, 1.6, U + 1.6, U + 3.8, Z, 9)
@@ -676,6 +676,82 @@ def fogna():
         A.trave("grata dello scolo", "ferro", (193, MOLO + .05, -7.3 + .6 * k), (194.3, MOLO + .05, -7.3 + .6 * k), .06, Z)
 
 
+def cortile_d_armi(y):
+    """Dove si allenano le guardie della dogana: devono fermare chi non paga, a terra e a bordo. Cerchio di sabbia per i duelli, bersagli di
+    paglia lungo la rupe, una murata finta per provare l'abbordaggio, tettoia con le armi di legno e l'acqua. L'angolo di ponente e' aperto
+    sulla strada: chi passa guarda, e chi va alla scala alta non deve girarci attorno."""
+    blocco("muro del cortile d'armi", "muro", 178, y, -51, 178.4, y + 1.5, -43)
+    for x0, x1 in ((186, 189.2), (193.8, 199.6)):  # in mezzo il varco davanti al corpo di guardia
+        blocco("muro del cortile d'armi", "muro", x0, y, -56.6, x1, y + 1.5, -56.2)
+    x, z, r = CERCHIO
+    A.prisma("sabbia del cerchio", "sabbia", [(x + r * math.cos(math.pi * k / 12), z + r * math.sin(math.pi * k / 12)) for k in range(24)], y - .1, y + .03, Z)
+    # tettoia contro il muro di ponente, aperta verso il cerchio
+    for q in (-50.6, -43.6):
+        A.trave("palo della tettoia d'armi", "legno", (180.7, y, q), (180.7, y + 2.7, q), .2, Z)
+        ingombri.append((Point(180.7, q).buffer(.14), y, lambda _x, _z: y + 2.7, "palo della tettoia d'armi"))
+    falda("tettoia d'armi", "tetto", (181.1, y + 2.6, -51), (181.1, y + 2.6, -43.2), (178, y + 3.5, -43.2), (178, y + 3.5, -51), .14)
+    blocco("rastrelliera", "legno", 178.4, y + .5, -48.6, 178.7, y + .65, -45.6)
+    for k in range(6):  # spade e scudi di legno: pesano come quelli veri e non tagliano
+        A.trave("spada di legno", "legno", (178.85, y, -48.3 + .5 * k), (178.62, y + 1.25, -48.3 + .5 * k), .07, Z)
+    blocco("panca delle guardie", "legno", 178.4, y, -50.6, 178.9, y + .45, -48.9)
+    A.tronco("botte d'acqua", "legno", 179, -44.4, .4, .4, y, y + .95, Z, 10)
+    ingombri.append((Point(179, -44.4).buffer(.4), y, lambda _x, _z: y + .95, "botte d'acqua"))
+    # murata finta: la cassa si scavalca, il ponte si prende con salto e appiglio
+    blocco("cassa d'abbordaggio", "legno", 193.3, y, -45.4, 194.7, y + 1.05, -43)
+    blocco("murata d'abbordaggio", "legno", 194.7, y, -46.6, 199.6, y + 2.9, -42.2)
+    A.trave("albero finto", "legno", (198.6, y + 2.9, -44.4), (198.6, y + 6.4, -44.4), .26, Z)
+    ingombri.append((Point(198.6, -44.4).buffer(.2), y, lambda _x, _z: y + 6.4, "albero finto"))
+
+
+def casa_della_marea(y):
+    """Chi la abita dice a barche, salinai e carrettieri quando il guado e' aperto. Un pozzo scende nella grotta che da' fiato alle canne:
+    il galleggiante sale con il mare e la sua fune porta un segno lungo una tavola. Da fuori lo stesso avviso lo da' un cesto sull'albero."""
+    gx, gz = 143, -82.6
+    def arredo():
+        for x0, z0, x1, z1 in ((gx - 1, gz - 1, gx + 1, gz - .75), (gx - 1, gz + .75, gx + 1, gz + 1), (gx - 1, gz - .75, gx - .75, gz + .75), (gx + .75, gz - .75, gx + 1, gz + .75)):
+            blocco("pozzo della marea", "muro", x0, y, z0, x1, y + .9, z1)
+        buio("fondo del pozzo", gx - .75, y + .02, gz - .75, gx + .75, y + .06, gz + .75)
+        blocco("tavola della marea", "legno", gx - .55, y + .9, gz - 1.1, gx + .55, y + 4.6, gz - .95)
+        A.trave("carrucola del pozzo", "legno", (gx - .3, y + 4.5, gz - 1.1), (gx - .3, y + 4.5, gz + .1), .14, Z)
+        for quota, mat, largo in ((BASSA, "buio", .35), (FOGNA + 1.2, "ferro", .5), (CHIUSO, "vela", .9), (MAREA["middle"] + MAREA["moon"], "buio", .35), (ALTA_VIVA, "buio", .35)):
+            q = y + SEGNO + quota
+            A.scatola("tacca della marea", mat, gx - largo / 2, q - .03, gz - .95, gx + largo / 2, q + .03, gz - .9, Z)
+        blocco("tavolo delle maree", "legno", 139.1, y, -83.6, 140.2, y + .8, -81.4)
+        blocco("cassettiera dei registri", "legno", 145.3, y, -84, 146.9, y + 1.3, -83.4)
+        blocco("camino della marea", "muro", 142, y, -77, 144, y + 1.6, -76.5)
+        blocco("camino della marea", "muro", 142.4, y + 1.6, -77, 143.6, y + 10.4, -76.5)
+        blocco("letto del custode", "legno", 139.1, y, -78.6, 141.2, y + .5, -76.6)
+    bottega("Tide house", 138.5, -84.5, 147.5, -76, y, 6.4, {"e": [(-81.3, -79, 2.5)], "w": [(-81.3, -79, 2.5)]}, "muro", "z", 3.4, None, arredo)
+    # canne della marea: l'aria spinta dal mare esce qui, sul bordo che guarda il guado
+    blocco("cassa d'aria delle canne", "muro", 132.5, y, -70, 137.4, y + .7, -69)
+    for i in range(7):
+        A.trave("canne della marea", "vaso", (132.8 + .72 * i, y + .7, -69.5), (132.8 + .72 * i, y + 2.6 + .55 * i, -69.5), .42, Z)
+    x, z = ALBERO
+    A.trave("albero del segnale", "legno", (x, y, z), (x, y + CIMA + .8, z), .3, Z)
+    A.trave("albero del segnale, braccio", "legno", (x - 1.3, y + CIMA + .6, z), (x + .3, y + CIMA + .6, z), .18, Z)
+    blocco("piede dell'albero", "muro", x - .5, y, z - .5, x + .5, y + .5, z + .5)
+
+
+def porta_alta(y):
+    """Via asciutta verso mulino e locanda. Il muro chiude la cresta fin sul vuoto, quindi la prima volta si passa solo da dentro; chi arriva
+    dalla brughiera e la trova sbarrata scende dalla scala dei giganti. Dentro, una corte da cui si vede tutta la cittadina fino al mare."""
+    x, zc, largo = VARCO
+    a, b, s, alto = zc - largo / 2, zc + largo / 2, .35, y + MURO_ALTO
+    for x0, z0, x1, z1 in ((x - s, -105.8, x + s, a), (x - s, b, x + s, -87.3), (x - s, -105.8, 158.4, -105.1), (157.7, -105.8, 158.4, -99.2), (157.7, -99.9, 171.4, -99.2), (170.7, -99.9, 171.4, -87.3)):
+        blocco("muro della porta alta", "muro", x0, y - 1, z0, x1, alto, z1)
+    primo = len(A.pezzi)
+    for z0, z1 in ((a - 1.1, a), (b, b + 1.1)):
+        blocco("porta alta", "muro", x - .7, y - .5, z0, x + .7, y + 5, z1)
+    A.scatola("porta alta", "muro", x - .7, y + 3.9, a, x + .7, y + 5, b, Z)
+    rigido(primo, x, zc, 0)
+    casa("Gatehouse", 152, -104.7, 157.2, -100.2, y, 3, 0, "x", "muro", 1.9)
+    blocco("panca della porta", "legno", 147.4, y, -105.1, 150.4, y + .45, -104.6)
+    A.tronco("braciere della porta", "ferro", 141.8, -104.3, .38, .3, y, y + .8, Z, 8)
+    ingombri.append((Point(141.8, -104.3).buffer(.38), y, lambda _x, _z: y + .8, "braciere"))
+    A.muretto("muretto della cresta", [(151.6, -99), (157.7, -99)], -.2, .2, 30, y, Z)
+    lume(141.6, -99.8, y)
+
+
 def schermi_dei_livelli():
     """I terrapieni nascondono le case dei livelli sotto: piu' piccoli del vero di quaranta centimetri."""
     for x0, z0, x1, z1, y in ((137.4, -41.6, 151.1, -8.4, MERCATO), (159.9, -41.6, 183.8, -8.4, MERCATO), (183.8, -41.6, 199.6, -21, MERCATO), (137.4, -65.6, 157.1, -42.4, MEZZO), (162.9, -65.6, 199.6, -42.4, MEZZO), (131.4, -87.6, 180.8, -66.4, ALTA), (186.6, -87.6, 199.6, -66.4, ALTA)):
@@ -731,13 +807,16 @@ def barca(x, z, g):
 PERCORSI = {
     "Arrivo dal ponte: saline, molo, piazza": [(106, 1.2, -6), (110, 1.2, -6), (123, 4.7, -6), (131, 3.5, -6), (135, 3.5, -4.5), (139.5, 3.5, 4), (152, 3.5, 5), (155.5, 3.5, 1), (155.5, 3.5, -7.9), (155.5, 6, -12.9), (155.5, 6, -17)],
     "Guado e scala del torrente": [(116, 1.2, -38), (120.3, 1.2, -39.4), (120.3, -1.1, -33), (127, -1.1, -34.8), (129.3, -1.1, -34.8), (129.3, 5.58, -19.7), (134, 5.5, -19.5)],
-    "Salita: piazza, scala lunga, scala alta, porta": [(155.5, 6, -17), (149.2, 6, -22), (149.2, 6, -38.6), (160, 6, -39.4), (160, 13, -55.2), (183.7, 13, -57), (183.7, 21, -80.8), (183.7, 21, -83), (153.8, 21, -84.5), (148.8, 21, -87), (148.8, 21, -90.6), (167.2, 27.5, -90.6), (167.2, 27.5, -96), (149.8, 34, -96), (149.8, 34, -104.8)],
-    "Cresta: porta alta, brughiera, mulino": [(149.8, 34, -104.8), (143, 34, -104.4), (130, 34, -98), (104, 34, -86), (99.5, 34, -79.6), (94.5, 34, -79.6), (90, 34, -76)],
+    "Salita: piazza, scala lunga, scala alta, porta": [(155.5, 6, -17), (149.2, 6, -22), (149.2, 6, -38.6), (160, 6, -39.4), (160, 13, -55.2), (183.7, 13, -57), (183.7, 21, -80.8), (183.7, 21, -83), (153.8, 21, -84.5), (148.8, 21, -87), (148.8, 21, -90.6), (167.2, 27.5, -90.6), (167.2, 27.5, -96), (149.8, 34, -96), (145.6, 34, -96)],
+    "Cresta: porta alta, brughiera, mulino": [(145.6, 34, -96), (140.3, 34, -96), (134, 34, -96), (104, 34, -86), (99.5, 34, -79.6), (94.5, 34, -79.6), (90, 34, -76)],
     "Via dei carri": [(134, 3.5, -4), (134, 3.5, -9.6), (134, 6, -22), (134, 6, -26), (134, 13, -60), (137, 13, -57.5), (140, 13, -55), (157, 13, -55)],
     "Piazza verso forgia, bottai, affumicatoio": [(148.4, 6, -32), (149.2, 6, -24), (155.5, 6, -17), (181.5, 6, -18), (181, 6, -34)],
     "Mercato: sotto le costole": [(155.5, 6, -17), (149.6, 6, -23), (149.6, 6, -30.4), (179.4, 6, -30.4), (179.4, 6, -18), (166, 6, -16)],
     "Giro del carretto": [(123, 4.7, -6), (131, 3.5, -6), (134, 3.5, -9.6), (134, 6, -22), (135, 6, -23.6), (141, 6, -22.6), (155.5, 6, -17), (180, 6, -17)],
-    "Cortile d'armi": [(174.5, 13, -56.4), (177, 13, -52.5), (180, 13, -52.5), (188, 13, -50)],
+    "Cortile d'armi": [(174.5, 13, -56.4), (180.5, 13, -54), (184, 13, -49.6), (187.6, 13, -45), (191.2, 13, -49), (195, 13, -49.4), (191.5, 13, -54), (191.5, 13, -58.1), (184, 13, -58.1), (174.5, 13, -56.4)],
+    "Casa della marea": [(157, 21, -83), (150.4, 21, -80.6), (147, 21, -80.1), (141, 21, -79.8), (138.6, 21, -80.1), (135.4, 21, -79.6), (135.6, 21, -76), (137, 21, -72.4), (143, 21, -72.4), (150, 21, -73.4), (150, 21, -80.6), (157, 21, -83)],
+    "Giro della terrazza alta": [(157, 21, -83), (150, 21, -80), (150, 21, -70.5), (151.6, 21, -68), (163, 21, -68), (174.6, 21, -68), (177.5, 21, -70), (177.5, 21, -81), (170, 21, -83), (157, 21, -83)],
+    "Corte della porta e belvedere": [(145.6, 34, -96), (146, 34, -101.6), (150.4, 34, -102.4), (145, 34, -99), (143.4, 34, -95), (143.4, 34, -89.6)],
     "Giro delle botteghe": [(155.5, 6, -17), (149.6, 6, -24), (149.6, 6, -31.4), (144, 6, -31.6), (144, 6, -36.2), (149.4, 6, -36.8), (150, 6, -39.6), (178.5, 6, -39.2), (184.6, 6, -35.25), (188.2, 6, -35.25), (196.3, 6, -35.25), (198.4, 6, -35), (198.4, 6, -29.7), (185, 6, -29.5), (183.6, 6, -25), (187.2, 6, -25), (191.4, 6, -24.6), (194.6, 6, -23.6), (195.2, 6, -19), (194.6, 6, -12.8), (192, 6, -13.6), (191.8, 6, -19), (184, 6, -19.4), (181.5, 6, -17)],
     "Vicolo del fumo": [(181.4, 6, -34), (182, 6, -40.4), (190, 6, -40.5), (198.2, 6, -40.3), (198.3, 6, -36), (198.4, 6, -29.7)],
     "Erborista e lavatoio": [(160, 6, -39.4), (160, 13, -55.2), (157, 13, -56.4), (145, 13, -56.6), (138, 13, -57.4), (134.6, 13, -59.4), (134.6, 13, -63), (135.4, 13, -59), (142.6, 13, -56.9), (156, 13, -56), (163.5, 13, -58.6), (168.4, 13, -59.2), (171, 13, -57), (174.5, 13, -56.4)],
@@ -755,12 +834,13 @@ PROVE = {
     "Dogana: dal mercato giu' nel cortile": [(192.4, 6, -11.4), (192.3, 3.5, -5.4)],
     "Dogana: dal cortile su al mercato": [(191.2, 3.5, -4), (191.2, 6, -9)],
     "Grotta: dal pontile al ripiano nascosto": [(197.2, ASCIUTTA, -13.9), (190.9, round(MAREA["middle"] + MAREA["moon"] + .1, 2), -13.9, "salta"), (187.4, NASCOSTO, -13.9)],
+    "Cortile d'armi: l'abbordaggio": [(190.6, 13, -44.2), (194, 14.05, -44.2), (196.4, 15.9, -44.2)],
     "Molo: dai gradini del pesce alla piazza": [(160, 3.5, 12.4), (157.5, 3.5, 5), (155.5, 3.5, -1), (155.5, 6, -13.6)],
 }
 LUOGHI = {  # punto e verso che guarda (dx, dz)
     "Ponte del torrente": ((112, 1.66, -6), (1, 0)), "Guado": ((116, 1.2, -38), (1, .5)), "Molo dei pescatori": ((149, MOLO, 4.6), (1, .1)),
     "Piazza del mercato": ((151.5, MERCATO, -16), (.7, -.7)), "Forgia": ((147.6, MERCATO, -30.6), (-1, -.35)), "Affumicatoio": ((181.6, MERCATO, -33.6), (1, -.15)), "Bottai": ((191.5, MERCATO, -14), (.1, -1)),
-    "Erborista": ((138.6, MEZZO, -56.4), (.35, -1)), "Lavatoio": ((160.4, MEZZO, -57.2), (.5, -1)), "Costole": ((154.4, MERCATO, -30.4), (1, 0)), "Dogana": ((180, MOLO, 7.2), (0, -1)), "Cortile della dogana": ((189.8, MOLO, -.4), (.5, -1)), "Bocca della fogna": ((188.5, FOGNA, 14.4), (1, -.3)), "Grotta": ((196.6, ASCIUTTA, -9.4), (-.9, -.6)), "Scala dei giganti": ((113.5, SALE, -40.4), (0, -1)), "Terrazza alta": ((174, ALTA, -85), (-.4, 1)), "Porta alta": ((149.8, CRESTA, -100.2), (.15, 1)),
+    "Erborista": ((138.6, MEZZO, -56.4), (.35, -1)), "Lavatoio": ((160.4, MEZZO, -57.2), (.5, -1)), "Costole": ((154.4, MERCATO, -30.4), (1, 0)), "Dogana": ((180, MOLO, 7.2), (0, -1)), "Cortile della dogana": ((189.8, MOLO, -.4), (.5, -1)), "Bocca della fogna": ((188.5, FOGNA, 14.4), (1, -.3)), "Grotta": ((196.6, ASCIUTTA, -9.4), (-.9, -.6)), "Scala dei giganti": ((113.5, SALE, -40.4), (0, -1)), "Terrazza alta": ((174, ALTA, -85), (-.4, 1)), "Cortile d'armi": ((181.6, MEZZO, -54.2), (1, .6)), "Casa della marea": ((145.9, ALTA, -79.6), (-1, -.9)), "Canne della marea": ((136, ALTA, -77.4), (-.35, 1)), "Porta alta": ((143.4, CRESTA, -91), (.12, 1)), "Porta alta, da fuori": ((134, CRESTA, -96), (1, 0)),
 }
 # Dove si misura la larghezza: nome, regola, punto e direzione di chi cammina. La verifica anche il gioco
 MISURE = [
@@ -768,7 +848,9 @@ MISURE = [
     ("gradini della piazza", "via", (155.5, MOLO, -4), (0, 1)), ("via dei carri, bassa", "via", (134, 4.8, -16), (0, 1)), ("via dei carri, alta", "via", (134, 9.5, -42), (0, 1)),
     ("piazza, in largo", "piazza", (162, MERCATO, -17), (1, 0)), ("piazza, in lungo", "piazza", (165, MERCATO, -17), (0, 1)), ("corsia delle costole", "corsia", (163.15, MERCATO, -30.4), (1, 0)), ("fra forgia e costole", "via", (149.2, MERCATO, -32), (0, 1)),
     ("fra costole e affumicatoio", "via", (180, MERCATO, -34), (0, 1)), ("scala lunga", "scala", (160, 9.5, -48), (0, 1)), ("strada di mezzo", "via", (152, MEZZO, -55), (1, 0)), ("scala alta", "scala", (183.7, 17, -73), (0, 1)),
-    ("strada alta", "via", (157, ALTA, -83), (1, 0)), ("rampa della porta", "porta", (158, 24.3, -90.6), (1, 0)), ("porta alta", "porta", (149.8, CRESTA, -102.4), (0, 1)), ("scala del guado", "vicolo", (129.3, 2.2, -26), (0, 1)),
+    ("strada alta", "via", (157, ALTA, -83), (1, 0)), ("rampa della porta", "porta", (158, 24.3, -90.6), (1, 0)), ("porta alta", "porta", (140.3, CRESTA, -96), (1, 0)), ("corte della porta", "piazza", (144, CRESTA, -97), (1, 0)), ("belvedere della porta", "corsia", (143.4, CRESTA, -90.6), (0, 1)),
+    ("cerchio d'armi, in lungo", "piazza", (187.6, MEZZO, -49.6), (0, 1)), ("cerchio d'armi, in largo", "piazza", (187.6, MEZZO, -49.6), (1, 0)), ("entrata del cortile d'armi", "via", (182, MEZZO, -53.5), (.8, .6)), ("varco del corpo di guardia", "porta", (191.5, MEZZO, -56.4), (0, 1)),
+    ("strada davanti al corpo di guardia", "vicolo", (194, MEZZO, -58.1), (1, 0)), ("casa della marea, stanza", "bottega", (143.2, ALTA, -79.4), (1, 0)), ("canne della marea", "bottega", (135.4, ALTA, -76.4), (0, 1)), ("fra casa della marea e case", "bottega", (150, ALTA, -73), (0, 1)), ("dietro le case alte", "vicolo", (157, ALTA, -68), (1, 0)), ("frutteto", "vicolo", (177.5, ALTA, -79), (0, 1)), ("scala del guado", "vicolo", (129.3, 2.2, -26), (0, 1)),
     ("vicolo fra le case", "vicolo", (148.2, MEZZO, -47), (0, 1)), ("vicolo dei bottai", "vicolo", (191, MERCATO, -29.8), (1, 0)), ("forgia, fra fuoco e piazza", "bottega", (144, MERCATO, -33.6), (1, 0)), ("davanti alla forgia", "via", (149.4, MERCATO, -37.4), (0, 1)),
     ("affumicatoio, corsia fra i fuochi", "vicolo", (192.2, MERCATO, -35.25), (1, 0)), ("vicolo del fumo", "vicolo", (191, MERCATO, -40.5), (1, 0)), ("sotto la rupe", "vicolo", (198.2, MERCATO, -37.5), (0, 1)),
     ("bottega dei bottai", "bottega", (191.4, MERCATO, -24.2), (1, 0)), ("cortile dei bottai", "via", (193.5, MERCATO, -15.6), (0, 1)), ("davanti all'erborista", "via", (142.6, MEZZO, -56), (1, 0)), ("orto dell'erborista", "vicolo", (134.6, MEZZO, -62.5), (0, 1)),
@@ -790,6 +872,8 @@ SAGOME = {
         ((160.6, 13, -61.8), (0, -1)), ((162.2, 13, -61.9), (.1, -1)), ((164.6, 13, -61.8), (0, -1)), ((166.4, 13, -61.9), (-.1, -1)), ((166.9, 13, -58), (1, .2)), ((168, 13, -57.8), (-1, -.2)),
         ((171.2, 6, -20.4), (1, .3)), ((172.3, 6, -20), (-1, -.3)), ((147.6, 6, -18.6), (-1, .6)), ((147, 6, -33.4), (-1, 0)),
         ((144, 3.5, 1.6), (0, -1)), ((147, 3.5, 11.6), (0, 1)), ((148.1, 3.5, 11.9), (-.3, 1)), ((168, 3.5, 7.4), (.6, -1)), ((166.9, 3.5, 7), (1, -.6)), ((163, 3.5, 1.4), (0, -1)), ((172.8, 3.5, 5.6), (-1, -.3)), ((170.4, 3.5, 6.4), (.5, -1)),
+        # passo 4: due in guardia nel cerchio, una al bersaglio, due sotto la tettoia, una di ronda; il custode al pozzo; due alla porta
+        ((186.2, 13, -49.8), (1, 0)), ((189.2, 13, -49.5), (-1, 0)), ((196, 13, -53.4), (1, 0)), ((179.6, 13, -46.8), (-1, 0)), ((179.3, 13, -49.8), (1, 0)), ((143.4, 21, -80.9), (0, -1)), ((147.6, 34, -103.9), (0, 1)), ((142, 34, -92.4), (.2, 1)),
         # dogana (passo 3): doganiere al banco, chi paga, chi aspetta; una guardia nel cortile e una al cancello
         ((177.6, 3.5, -4), (0, 1)), ((178, 3.5, -2.1), (0, -1)), ((176.4, 3.5, -1), (1, -.5)), ((187.4, 3.5, -5.2), (1, .4)), ((192.6, 3.5, 3.6), (-.3, 1)),
     ],
@@ -802,24 +886,18 @@ SAGOME = {
     ],
     "carretto": [(135.3, 3.5, -2), (135.3, 3.5, -9.9), (135.3, 6, -22), (136.6, 6, -23.4), (145, 6, -21.9), (178, 6, -21.9)],
 }
-TOGLIE = [["sentiero a mare", 62, 5.5], ["muretto del ciglio", 96.5, -79.5], ["ferma al parapetto", 96.5, -79.5]]  # pezzi delle altre zone che lasciano il passo
+TOGLIE = [["muretto del ciglio", 96.5, -79.5], ["ferma al parapetto", 96.5, -79.5]]  # pezzi delle altre zone che lasciano il passo
 
 
 def raccordi():
-    """Pezzi che stanno sempre nella scena: il sentiero a mare alzato sopra l'alta viva e il varco fra ciglio e cresta."""
-    asse, z = [(77, 2), (66, 4.5), (56, 7.5), (53, 8.1), (48.3, 9)], "raccordi"
-    def piano(x, _z):
-        return max(.1, min(.1 + (ASCIUTTO - .1) * (x - 48) / 5, ASCIUTTO + (SALE - ASCIUTTO) * max(0, x - 54) / 22, SALE))
-    bordo = A.fascia(asse, -1.7, 1.7)
-    for k in range(len(asse) - 1):  # un tratto per volta: in un pezzo solo i triangoli lunghi taglierebbero la salita
-        A.prisma("sentiero a mare", "roccia", [bordo[k], bordo[k + 1], bordo[-k - 2], bordo[-k - 1]], FONDO, piano, z)
+    """Pezzi che stanno sempre nella scena: il varco fra ciglio e cresta."""
     for a, b in ((-71, -78.2), (-81, -88)):
-        A.muretto("muretto del ciglio", [(96.5, a), (96.5, b)], -.25, .25, CRESTA - 1, CRESTA, z)
+        A.muretto("muretto del ciglio", [(96.5, a), (96.5, b)], -.25, .25, CRESTA - 1, CRESTA, "raccordi")
 
 
 # Cio' che si vede da molo vecchio, saline e brughiera: le masse. Il resto arriva con la versione intera
 LONTANO = ("molo della cittadina", "piazza del mercato", "terrazza", "cresta", "rupe di chiusura", "via dei carri", "ponte del torrente", "pila del ponte", "riva del torrente", "colonna di basalto", "cascata",
-           "costola", "tetto del mercato", "canale di legno", "acqua che cade", "porta alta", "muro del cortile", "canne della marea", "letto", "volta", "fondo della fogna", "piede del molo", "muro fra scolo")
+           "costola", "tetto del mercato", "canale di legno", "acqua che cade", "porta alta", "muro della porta", "muro del cortile", "canne della marea", "cassa d'aria", "albero del segnale", "letto", "volta", "fondo della fogna", "piede del molo", "muro fra scolo")
 
 
 SEMPRE = ("cresta", "rupe di chiusura")  # l'orizzonte: si vede dal porto di oggi, resta disegnato sempre
@@ -1122,6 +1200,7 @@ if __name__ == "__main__":
             return [round(piega(p[0], p[2])[0], 3), p[1], round(piega(p[0], p[2])[1], 3)]
         for titolo, tappe in (("Scala dei giganti: su", via), ("Scala dei giganti: giu'", via[::-1])):
             PROVE[titolo] = tappe
+        largo, (qx, qz) = VARCO[2], curva(*VARCO[:2])
         dati = {
             "generato_da": "tools/blender/narrows_porto/zone/cittadina.py",
             "toglie": TOGLIE,
@@ -1134,6 +1213,10 @@ if __name__ == "__main__":
             "guado": [[round(c, 3) for c in t] for t in incurva_via(PERCORSI["Guado e scala del torrente"])],
             "scala_dei_giganti": via,
             "zattere": [{"punto": dove((SCAFO[0], FOGNA, SCAFO[1])), "misure": SCAFO[2:], "gradi": round(-math.degrees(gradi_curva(*SCAFO[:2])), 1)}],
+            "bersagli": [dove((x, MEZZO, z)) for x, z in BERSAGLI],
+            "porta_alta": {"nome": "Porta alta", "scatola": [round(c, 3) for c in (qx - .12, CRESTA, qz - largo / 2, qx + .12, CRESTA + 3.9, qz + largo / 2)], "apre": [2.4, 0.0],
+                           "ante_aperte": [[round(c, 3) for c in (qx + .72, CRESTA, qz + q, qx + .88, CRESTA + 3.7, qz + q + largo / 2 - .1)] for q in (-largo + .05, largo / 2 + .05)]},
+            "segni_della_marea": {"indice": [*dove((143 - .3, 0, -82.6 - .82))[::2], ALTA + SEGNO], "cesto": [dove((ALBERO[0] - 1.1, ALTA + q, ALBERO[1])) for q in (.9, CIMA)], "avviso": AVVISO},
             "larghezze": [{"nome": n, "minimo": LARGHEZZE[q], "punto": dove(p), "gradi": round(math.degrees(math.atan2(dz, dx) + giro_di(p[0], p[2])), 1)} for n, q, p, (dx, dz) in MISURE],
         }
         sagome = {"fermi": [[*dove(p), round(math.degrees(math.atan2(-dx, -dz)), 1)] for p, (dx, dz) in SAGOME["fermi"]], "vanno": [[dove(p) for p in v] for v in SAGOME["vanno"]], "carretto": [dove(p) for p in SAGOME["carretto"]]}
