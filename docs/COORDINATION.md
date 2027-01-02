@@ -116,3 +116,13 @@ Un documento della fase superata non ha alcun livello: non fa testo. Se il codic
 - Sul PC si fa ciò che richiede il PC: Godot con la scheda video, Blender pesante, misure. Le misure di fluidità si concordano e si fanno a PC libero ([REGOLE](REGOLE.md) §6). **[V]**
 - Cancellare cartelle, installare programmi o comprare richiede il suo sì. **[V]**
 - Versioni degli strumenti: Godot 4.7.x, Blender 5.3; chi le cambia aggiorna `docs/SETUP_PC.md` e apre una riga in DECISIONS.md.
+
+## 10. Protezione dei rami
+
+In `main` e nel ramo del gioco GitHub non lascia unire una PR se il controllo **Via libera** non è verde. È la regola «Prove obbligatorie» ([impostazioni](https://github.com/Vale-P-95/GameStudio/settings/rules/31103406)), senza eccezioni; la cambia solo Valerio.
+
+- **Via libera** è l'ultimo job di `.github/workflows/godot-ci.yml`: è rosso se una prova fallisce o viene interrotta. Una prova nuova va aggiunta fra i suoi `needs`, altrimenti non blocca nulla.
+- `godot-ci.yml` non deve avere filtri `paths`: un controllo che non parte lascia la PR in attesa per sempre.
+- In questi due rami si entra solo con una PR, mai con un push diretto.
+- Se il controllo manca (PR aperta prima del 02/01/2027, o conflitti) si porta il ramo di base nel ramo della PR e si aspettano le prove.
+- La regola non vale sulle PR aperte sopra altri rami: lì le prove si guardano a mano.
