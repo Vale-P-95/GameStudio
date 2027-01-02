@@ -5,7 +5,6 @@
 [ext_resource type="Resource" path="res://src/resources/weapons/parts/head_hunting_arrow.tres" id="3"]
 [ext_resource type="Resource" path="res://src/resources/weapons/parts/haft_cedar_limbs.tres" id="4"]
 [ext_resource type="Resource" path="res://src/resources/weapons/parts/binding_iron_bands.tres" id="5"]
-[ext_resource type="PackedScene" path="res://src/gameplay/player/equipment/regional/vales_dark_bow.tscn" id="6"]
 
 [resource]
 script = ExtResource("1")
@@ -14,7 +13,7 @@ family = ExtResource("2")
 head = ExtResource("3")
 haft = ExtResource("4")
 binding = ExtResource("5")
-hero_scene = ExtResource("6")
+hero_scene_path = "res://src/gameplay/player/equipment/regional/vales_dark_bow.tscn"
 hero_head = ExtResource("3")
 hero_haft = ExtResource("4")
 hero_binding = ExtResource("5")

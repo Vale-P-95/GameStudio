@@ -30,7 +30,9 @@ func setup(land: String, paths: Dictionary, player: Player, log_book: TravelLog)
 
 func _ready() -> void:
 	add_to_group("road_walker")
-	# No faster until Wren has a run made for that speed.
+	# No faster until Wren has a run made for that speed; the realistic one turns hers to any.
+	if RealWren.enabled():
+		_player.road_speed = config.road_speed
 	for node in _player.find_children("*", "PlayerAnimator", true, false):
 		if (node as PlayerAnimator).has_road_run():
 			_player.road_speed = config.road_speed

@@ -206,11 +206,18 @@ def weapon(land, kind):
     if family in CARRIED:
         uses.append(("PackedScene", HOLDER % land, "stow_holder"))
     lines = ['[gd_resource type="Resource" script_class="Weapon" format=3]', ""]
+    # Models go by path, so that the numbers do not pull the textures in memory (LazyScene).
     for i, (kind_, path, _) in enumerate(uses, 1):
         assert os.path.exists(path), path
+        if kind_ == "PackedScene":
+            continue
         lines.append('[ext_resource type="%s" path="res://%s" id="%d"]' % (kind_, path, i))
     lines += ["", "[resource]", 'script = ExtResource("1")', 'display_name = "%s %s"' % ({**LANDS, **CACHE_LANDS}[land], label)]
-    lines += ['%s = ExtResource("%d")' % (key, i) for i, (_, _, key) in enumerate(uses, 1) if key]
+    for i, (kind_, path, key) in enumerate(uses, 1):
+        if kind_ == "PackedScene":
+            lines.append('%s_path = "res://%s"' % (key, path))
+        elif key:
+            lines.append('%s = ExtResource("%d")' % (key, i))
     # The bench rebuilds the weapon from its parts once one of them changes.
     lines += ['hero_%s = ExtResource("%d")' % (key, i) for i, key in ((3, "head"), (4, "haft"), (5, "binding"))]
     if trail:

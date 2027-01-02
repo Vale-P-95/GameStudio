@@ -4,6 +4,10 @@ extends GdUnitTestSuite
 const AnimationEdits := preload("res://src/gameplay/player/animation_edits.gd")
 
 
+func after_test() -> void:
+	OldWren.restore()
+
+
 func test_the_end_of_a_loop_meets_its_start() -> void:
 	var clip := Animation.new()
 	clip.length = 2.0
@@ -23,6 +27,7 @@ func test_the_end_of_a_loop_meets_its_start() -> void:
 
 
 func test_wren_does_not_jump_at_every_turn_of_her_climb() -> void:
+	OldWren.use()
 	var player := (
 		auto_free((load("res://src/gameplay/player/player.tscn") as PackedScene).instantiate())
 		as Player
