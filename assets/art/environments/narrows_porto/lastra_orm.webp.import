@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2puj65on8d1b"
-path.bptc="res://.godot/imported/lastra_orm.webp-81cda9878b1c37063cbce285c26d9846.bptc.ctex"
+path.s3tc="res://.godot/imported/lastra_orm.webp-81cda9878b1c37063cbce285c26d9846.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,12 +12,12 @@ metadata={
 [deps]
 
 source_file="res://assets/art/environments/narrows_porto/lastra_orm.webp"
-dest_files=["res://.godot/imported/lastra_orm.webp-81cda9878b1c37063cbce285c26d9846.bptc.ctex"]
+dest_files=["res://.godot/imported/lastra_orm.webp-81cda9878b1c37063cbce285c26d9846.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
