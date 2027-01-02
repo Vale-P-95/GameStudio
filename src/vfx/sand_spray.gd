@@ -39,6 +39,8 @@ func _ready() -> void:
 	_grains.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_grains.custom_aabb = AABB(Vector3.ONE * -200.0, Vector3.ONE * 400.0)
 	add_child(_grains)
+	# One grain out of sight, so that the first step finds the grains already built.
+	_throw(Vector3.DOWN * 60.0, Vector3.ZERO, 0.0, -100.0)
 
 
 ## How many grains a foot throws: `strength` 0..1, `damp` 0 dry to 1 wet. Pure.
