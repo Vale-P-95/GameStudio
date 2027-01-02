@@ -134,7 +134,7 @@ Pesi calcolati da misure e materiali, da rivedere con gli oggetti veri del porto
 
 [Mappa e foto della disposizione](../../../production/qa/evidence/narrows-porto/oggetti-in-mare-2027-01-02.jpg).
 
-**Stato: proposta da far vedere a Valerio, spenta.** Si accende con l'acqua viva (`HarbourSea.alive`, oppure `acqua_viva` dopo `--`). Dati: `src/levels/narrows_porto/data/cose_in_mare.json`; codice: `water/harbour_afloat.gd`, `water/sea_net.gd`.
+**Stato: disposizione approvata da Valerio (D-160), spenta.** Si accende con l'acqua viva (`HarbourSea.alive`, oppure `acqua_viva` dopo `--`). Dati: `src/levels/narrows_porto/data/cose_in_mare.json`; codice: `water/harbour_afloat.gd`, `water/sea_net.gd`.
 
 | Cosa | Dove (x, z) | Perché sta lì | Che cosa la tiene |
 | --- | --- | --- | --- |

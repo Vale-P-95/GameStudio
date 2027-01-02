@@ -5,7 +5,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 **Come si legge.** Cerca per parola o per numero (`grep -n "acqua" docs/DECISIONS.md`), non leggere il file intero.
 **Come si scrive.** Chi applica una decisione di Valerio aggiunge la riga nella stessa PR, sotto il suo gruppo. Una decisione non si cancella: se cambia idea si aggiunge una riga e la vecchia diventa *Sostituita*. Prima di prendere un numero controlla `main` e le PR aperte. Stato: *Approvata*, *Provvisoria*, *Sostituita*.
 
-**Prossimo numero libero: D-160** (da D-151 a D-158 nelle PR aperte).
+**Prossimo numero libero: D-161** (da D-151 a D-158 nelle PR aperte).
 
 ## Progetto e processo
 
@@ -116,6 +116,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 | D-150 | 02/01/2027 | **Foglie del porto un po' meno nitide con FSR 2:** si leggono alla finezza che decide il motore. Gli aghi perdono circa il 4% di nitidezza; in pineta da 58,6 a 60,1 fps di giorno e da 53,8 a 55,2 al tramonto. Senza FSR 2 le foglie restano come prima | Valerio, 02/01/2027, scheda di scelta nella conversazione «Alleggerire il disegno delle foglie»: «Sì, tienile meno nitide»; PR 1121; [prima e dopo](../production/qa/evidence/narrows-porto/foglie-lettura-pc-2027-01-02.jpg) | Approvata |
 | D-152 | 02/01/2027 | La zattera fra spiaggia e secca si muove con la **fune tirata a mano da Wren**, ma la traversata non dura 15-20 secondi: «diventerebbe noioso». Obiettivo proposto 8-10 secondi, da provare e far giudicare. [Confronto e numeri](../design/levels/narrows/mare-vivo.md) | Valerio, 2/1/2027 16:20 UTC | Approvata; tempo da provare |
 | D-159 | 02/01/2027 | **Oggetti e Wren nell'acqua viva approvati, ma Wren meno lenta** del calcolo vero: con un metro d'acqua circa 1,75 m/s invece di 1,1. Resta spenta finché non si misurano gli fps sul PC | Valerio, 02/01/2027, 17:56 UTC, scheda di scelta nella conversazione sulla fisica dell'acqua, «Sì, ma Wren meno lenta» | Approvata |
+| D-160 | 02/01/2027 | **Disposizione di oggetti e reti nell'acqua del porto approvata:** due botti, due gavitelli, cassa vivaio, asse e trave del relitto, rete a pali e rete calata ([dove e perché](../design/levels/narrows/mare-vivo.md#che-cosa-galleggia-nel-porto-e-perché)). Resta spenta con l'acqua viva; si unisce dopo la PR 1142 e la misura degli fps | Valerio, 02/01/2027, 19:10 UTC, scheda di scelta nella conversazione sugli oggetti nell'acqua del porto, «Sì, va bene così» | Approvata |
 
 ## Proposte aperte
 
