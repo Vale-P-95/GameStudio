@@ -13,34 +13,17 @@ void vertex() {
 	faccia = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 }
 
-vec2 girato(vec2 p) {
-	return vec2(p.x * 0.80 - p.y * 0.60, p.x * 0.60 + p.y * 0.80);
-}
-
-float chiaro(vec3 feltro) {
-	return dot(feltro, vec3(0.33)) / 0.42;
-}
-
-// Le quattro letture che bastano a sapere quanto e' alto il feltro: la grana decide dove la terra resta e dove si vede
-// sotto, i fili e i sassi chiari coprono per ultimi.
-float grana(out vec4 m1, out vec4 m2, out vec3 feltro) {
+void zolla(float battuto, float verde_qui, float orlo, out vec3 colore, out vec3 nel_mondo, out float ombra, out float alto) {
 	vec2 p = posto.xz;
-	m1 = texture(macchie, p / 5.3);
-	m2 = texture(macchie, p / 1.1 + 0.3);
+	vec4 m1 = texture(macchie, p / 5.3);
+	vec4 m2 = texture(macchie, p / 1.1 + 0.3);
 	// lo stesso foglio due volte, girato e a un'altra misura: la ripetizione non si legge
-	feltro = mix(texture(prato_colore, p / 1.7).rgb, texture(prato_colore, girato(p) / 2.6 + 0.4).rgb, smoothstep(0.35, 0.65, m1.g));
-	return (m2.g - 0.5) * 0.9 + (m1.b - 0.5) * 0.5 + (0.5 - chiaro(feltro)) * 0.25;
-}
-
-// Le altre sei, con cio' che ha letto grana().
-void zolla(float battuto, float verde_qui, float orlo, vec4 m1, vec4 m2, vec3 feltro, out vec3 colore, out vec3 nel_mondo, out float ombra) {
-	vec2 p = posto.xz;
-	vec2 g = girato(p);
-	vec3 er = feltro;
+	vec2 g = vec2(p.x * 0.80 - p.y * 0.60, p.x * 0.60 + p.y * 0.80);
+	vec3 er = mix(texture(prato_colore, p / 1.7).rgb, texture(prato_colore, g / 2.6 + 0.4).rgb, smoothstep(0.35, 0.65, m1.g));
 	vec3 en = texture(prato_normali, p / 1.7).xyz;
 	vec3 te = mix(texture(sentiero_colore, p / 1.9).rgb, texture(sentiero_colore, g / 3.1).rgb, smoothstep(0.4, 0.6, m1.b)) * vec3(0.72, 0.66, 0.58);
 	vec3 tn = texture(sentiero_normali, p / 1.9).xyz;
-	float chiara = chiaro(feltro);
+	float chiara = dot(er, vec3(0.33)) / 0.42;
 	// ogni filo ha la sua eta': verdi in basso, paglia sopra, a macchie grandi e piccole
 	float fili = texture(prato_colore, g / 0.93 + 0.7).g;
 	float verde = clamp(verde_qui * 0.75 - 0.12 + (m1.r - 0.5) * 0.55 + (m2.b - 0.5) * 0.6, 0.0, 1.0);
@@ -61,4 +44,6 @@ void zolla(float battuto, float verde_qui, float orlo, vec4 m1, vec4 m2, vec3 fe
 	colore = mix(er, te, b);
 	nel_mondo = normalize(normalize(faccia) + vec3(s.x, 0.0, -s.y));
 	ombra = n.z;
+	// la grana decide dove la terra resta e dove si vede sotto: i fili e i sassi chiari coprono per ultimi
+	alto = (m2.g - 0.5) * 0.9 + (m1.b - 0.5) * 0.5 + (0.5 - chiara) * 0.25;
 }
