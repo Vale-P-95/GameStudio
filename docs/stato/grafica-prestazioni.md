@@ -3,7 +3,6 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
-- **Terzo giro in cerca di sprechi (2/1/2027):** il porto non prepara più il laccio delle Hollow Plains (circa 26 MB) e la luce del lampo è accesa solo durante il lampo; tutto ciò che è stato guardato è nella [pagina del giro](../ricerche/alleggerimento/setaccio-terzo-giro-2027-01-02.md). Da misurare sul PC.
 - **Promontorio e pineta alleggeriti (2/1/2027, PR 1069):** ombre dell'erba con la forma del livello lontano, stanze oltre 25 m fuori dall'ombra del sole, pini a bordo netto con FSR 2, vento spento sul livello più lontano. Misurato sul PC (3728e6d001, QHD, FSR 2 al 67%, mediana di tre giri, fps medi e 1% peggiore):
 
   | Vista | Prima | Dopo |
@@ -47,6 +46,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
   | Sera, con FSR 2 al 67% | 48-88 fps | 67-129 fps |
 
   Con FSR 2 al 67% (D-096) tutte le viste in Full HD e 5 su 8 in QHD stanno sopra i 60. Restano sopra i 16,7 ms (D-086) la rupe A, 18,2 di giorno e 20,7 al tramonto, e la porta al tramonto, 18,7. A risoluzione piena la rupe al tramonto è a 29,5. Alleggeriti a parità di immagine pini, piante basse, sabbia, schiuma e bagnato; ombre meno morbide solo di giorno (D-092). Scartate le sagome d'ombra semplici. **Prossimo passo:** pulizia del PC, poi lo stesso giro con `tools/misure/misure_confronto.json` (la temperatura della CPU è rimandata); guardare FSR 2 nelle altre terre. Tutte le prove, con classifica e confronti, nel [registro delle misure](../misure/REGISTRO.md); il piano con gli esiti è [qui](../ricerche/alleggerimento/piano-2026-12-29.md).
+- **Setaccio degli sprechi nel porto (2/1/2027):** [elenco per guadagno](../ricerche/alleggerimento/setaccio-2027-01-02.md). Tolte le copie per le ombre che il motore non usa: 33 MB, stessa immagine ([scheda](../TECNICHE.md#copie-per-le-ombre-che-nessuno-legge)). Riaccesi sulla mappa intera i muri che nascondono: circa un quinto di oggetti disegnati in meno; escluse 23 sagome troppo grandi, in QHD a mezzogiorno banchina da 69 a 72 fps, porta da 72 a 75, fondo della cava da 58 a 59, nessuna vista peggiora; memoria del gioco 30 MB in meno ([scheda](../TECNICHE.md#muri-che-nascondono-nel-porto)). Lo spreco più grande rimasto sono gli interni, circa 590 MB caricati anche quando Wren è fuori.
 - **Superfici con volume nelle sette terre (26/12):** atlanti degli edifici con altezza vera, rupi, massi e dieci terreni rifatti ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)). Millisecondi in QHD da misurare sul PC.
 - Nuvole e sfondi lontani cotti con la luce in tutte le terre (26/12): meno conti nello shader del cielo, circa 11 MB in più per terra, 69 in meno a Eight Vales. Millisecondi in QHD da misurare sul PC.
 - Acqua di tutte le terre rifatta nell'aspetto (26/12): rive ferme e bagnate, fondali visibili, riflessi veri ([scheda](../TECNICHE.md#riva-ferma-e-acqua-limpida)). Costo in QHD da misurare. Dopo viene il movimento: onde nelle altre terre, scie, spruzzi, nuoto di Wren.
@@ -59,6 +59,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Tavolozza per terra, luce d'ombra dal cielo e sfumature senza bande: accese in cinque terre, costo in QHD da misurare (si confronta con `--no-land-grade`).
 - Chiome e foglie più piene e dettagliate da vicino: 53 piante e 6 pezzi dei villaggi nelle sette terre; +5,6 MB di texture ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
 - Ombre del sole morbide e ferme: il sole gira a ogni fotogramma con la griglia delle ombre agganciata (`SteadySun`), la penombra sfuma tra i due toni finiti. Accese in tutte le terre, costo in QHD sul PC nullo (27/12, Stillmere vista peggiore, 6 giri alternati: 18,40 → 18,30 ms, scheda video 17,92 → 17,84, memoria video uguale a 4284 MB) ([tecnica](../TECNICHE.md#ombre-morbide-che-non-tremano)).
+- **Terzo giro in cerca di sprechi (2/1/2027):** il porto non prepara più il laccio delle Hollow Plains (circa 26 MB) e la luce del lampo è accesa solo durante il lampo; tutto ciò che è stato guardato è nella [pagina del giro](../ricerche/alleggerimento/setaccio-terzo-giro-2027-01-02.md). Da misurare sul PC.
 
 ## Decisioni e perché
 - **Traguardo di progetto (Valerio, 28/12/2026, D-086):** 60 fotogrammi al secondo stabili a 2560 × 1440, cioè 16,7 ms anche nei punti peggiori, sulla GTX 1660 Super con la grafica voluta; memoria video sotto il tetto con Wren e armi in scena.
