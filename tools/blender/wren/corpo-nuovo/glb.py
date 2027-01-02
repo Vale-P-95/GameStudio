@@ -34,6 +34,15 @@ class Scrivi:
         if norm:a['normalized']=True
         if tipo=='VEC3':a['min'],a['max']=x.min(0).tolist(),x.max(0).tolist()
         s.d+=x.tobytes();s.j['accessors'].append(a);return len(s.j['accessors'])-1
+    def sparso(s,x):
+        """una forma che sposta pochi punti: si scrivono solo quelli, il file pesa molto meno"""
+        i=np.where(np.abs(x).max(1)>1e-6)[0]
+        if len(i)>.7*len(x) or not len(i):return s.acc(x,'VEC3',34962)
+        v=[]
+        for y in(i.astype(np.uint32),x[i]):
+            while len(s.d)%4:s.d.append(0)
+            s.j['bufferViews'].append(dict(buffer=0,byteOffset=len(s.d),byteLength=y.nbytes));s.d+=np.ascontiguousarray(y).tobytes();v.append(len(s.j['bufferViews'])-1)
+        s.j['accessors'].append(dict(componentType=5126,count=len(x),type='VEC3',min=x.min(0).tolist(),max=x.max(0).tolist(),sparse=dict(count=len(i),indices=dict(bufferView=v[0],componentType=5125),values=dict(bufferView=v[1]))));return len(s.j['accessors'])-1
     def scheletro(s,ossa):
         """ossa: lista (nome, padre o None, matrice 4x4 a riposo in assi glTF)"""
         s.nomi=[o[0] for o in ossa];M={o[0]:np.asarray(o[2],float) for o in ossa};b0=len(s.j['nodes'])
@@ -54,7 +63,7 @@ class Scrivi:
             m=e.get('materiale','m');ms=[q['name'] for q in s.j['materials']]
             if m not in ms:s.j['materials'].append(dict(name=m));ms.append(m)
             q=dict(attributes=a,indices=s.acc(e['i'].astype(np.uint32).ravel()[:,None],'SCALAR',34963),material=ms.index(m))
-            if no:q['targets']=[{k:s.acc(np.asarray(x,'f'),'VEC3',34962) for k,x in e['forme'][f].items()} for f in no]
+            if no:q['targets']=[{k:s.sparso(np.asarray(x,'f')) for k,x in e['forme'][f].items()} for f in no]
             pr.append(q)
         m=dict(name=nome,primitives=pr)
         if no:m['extras']=dict(targetNames=no);m['weights']=[0.]*len(no)
