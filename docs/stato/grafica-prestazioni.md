@@ -53,6 +53,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Difetti di posizionamento ancora aperti (ambienti/oggetti-sospesi nella cartella condivisa).
 
 ## Prossimo passo
+- **Memoria del porto (passi 2 e 5):** luci e modelli delle quattro stanze alleggeriti di 138 MB a parità di immagine; immagini e modelli contati sono 2756 MB insieme alla PR 1064, tetto automatico 3300 ([come funziona](../tech/memoria-texture.md)). Da misurare sul PC in QHD.
 - **Porto, 1/1/2027:** in QHD gli fps sono crollati (27-36 camminando), quasi certamente per la memoria video piena. Passi da 1 a 5 approvati (D-128), si parte dal vecchio Wren: [piano del 1/1/2027](../ricerche/alleggerimento/piano-2027-01-01.md).
 
 - **Da provare, 2/1/2027:** sette tecniche nuove in ordine, nessuna ancora misurata: [altre tecniche degli studi](../ricerche/alleggerimento/tecniche-nuove-2027-01-02.md).
