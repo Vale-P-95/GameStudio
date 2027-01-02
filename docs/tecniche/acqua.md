@@ -267,3 +267,17 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Misurato:** cloud, 960 × 540, tre filmati da 36 fotogrammi, accanto a un video vero (Mixkit 51968, solo riferimento): stesse strozzature, orlo scuro e centro chiaro. PC: da misurare.
 - **Limiti:** il getto legge lo schermo, quindi dove non c'è altra acqua con lo specchio si paga la copia del fotogramma (E-160). Un getto davanti a una vasca non vede l'acqua della vasca dietro di sé.
 - **Provato e scartato:** getti troppo sottili (sparivano sul muro chiaro), gocce bianche e piene (parevano chicchi di riso), schiuma a punti (coriandoli), velo solo trasparente agli orti (non si vedeva: ora porta un po' d'aria, `velo_vasca`), increspature fitte e lucide sul velo (parevano lustrini), strozzature oltre 15 al secondo (a 30 fotogrammi sembrerebbero ferme).
+
+### Zattera che sale e scende con la marea
+- **Che cosa fa:** Fa da ascensore lento: con la bassa sta sul fondo, con l'alta porta Wren dove prima non arrivava.
+- **Stato:** nel porto di prova
+- **Dove sta:** `src/levels/narrows_porto/zone/tide_raft.gd`, posata da `narrows_town.gd` con i dati `zattere` di `cittadina_grigio.json`; prove in `test_narrows_town_tide.gd`.
+- **Costo:** un corpo e sette travi; nessun calcolo d'acqua. PC non misurato.
+- **Fonte:** inventata.
+- **Esito in breve:** stessa grotta, due percorsi diversi secondo la marea; aspetta il giudizio di Valerio
+- **Problema:** la marea apriva e chiudeva i passaggi, ma l'alta serviva solo a dire di no.
+- **Come funziona:** il ponte sta al livello fermo del mare meno il pescaggio, mai sotto il fondo. Il ripiano si mette a più di 3,3 m dal ponte con il mare di oggi e a meno con l'alta media: 3,3 m è quanto Wren arriva a prendere saltando.
+- **Come si usa:** una voce in `zattere` (punto, misure, gradi); chi mette un ripiano controlla la distanza dal ponte a tutte le maree e anche il salto di corsa dalla riva.
+- **Misurato:** cloud, prove nel gioco: ripiano raggiunto con alta media e viva, fuori portata con bassa media e mare di oggi.
+- **Limiti:** segue il livello, non le onde; non si inclina sotto il peso. Le barche del porto seguono la marea con un altro sistema (PR 1126).
+- **Verdetto:** **Da giudicare.** Funziona nel grigio; manca il parere di Valerio.

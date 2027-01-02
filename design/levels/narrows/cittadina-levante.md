@@ -1,6 +1,6 @@
 # Cittadina di levante: piano di ampliamento
 
-2/1/2027. Chiesta da Valerio (chat del progetto, 11:56 UTC): che cosa manca rispetto alle vecchie tavole, quali zone aggiungere e perché, una piccola cittadina con il mercato, qualche elemento fantasy, mappa dall'alto. **Stato: piano approvato, un passo alla volta (D-142, 2/1/2027). Il passo 1 in grigio è nel gioco, in una scena a parte** (`narrows_town.tscn`; il gioco apre ancora quella di prima): Wren percorre ponte, guado, molo e mercato. Allargato e approvato da Valerio (D-147). Gli fps sul PC in grigio vanno bene. **Passo 2, le botteghe: in grigio nel gioco, approvate da Valerio (D-151)**; mancano gli fps sul PC ([che cosa c'è](#passo-2-in-grigio-le-botteghe)).
+2/1/2027. Chiesta da Valerio (chat del progetto, 11:56 UTC): che cosa manca rispetto alle vecchie tavole, quali zone aggiungere e perché, una piccola cittadina con il mercato, qualche elemento fantasy, mappa dall'alto. **Stato: piano approvato, un passo alla volta (D-142, 2/1/2027). Il passo 1 in grigio è nel gioco, in una scena a parte** (`narrows_town.tscn`; il gioco apre ancora quella di prima): Wren percorre ponte, guado, molo e mercato. Allargato e approvato da Valerio (D-147). Gli fps sul PC in grigio vanno bene. **Passo 3, dogana, fogna e scala dei giganti: in grigio nel gioco, aspetta il giudizio di Valerio** ([che cosa c'è](#passo-3-in-grigio-dogana-fogna-e-scala-dei-giganti)). **Passo 2, le botteghe: in grigio nel gioco, approvate da Valerio (D-151)**; mancano gli fps sul PC ([che cosa c'è](#passo-2-in-grigio-le-botteghe)).
 
 **In breve:** una cittadina di 17 edifici a levante delle saline, su quattro livelli, costruita in quattro passi. Chiude il giro fra saline e mulino. Dalle strade e dalle case del porto di oggi non si vede; dalla spiaggia, dalla torre, dalla zattera e dal ponte del relitto se ne vede la sagoma oltre il mare.
 
@@ -39,7 +39,7 @@ I numeri sono quelli della mappa.
 | --- | --- | --- | --- | --- |
 | 1 | Ponte e guado | Il torrente porta acqua dolce e divide saline e cittadina | Il ponte è sempre aperto; il guado è più corto per chi sale al torrente, ma si chiude con l'alta | Leggere la marea |
 | 2 | Molo dei pescatori | Gradini larghi dove le barche scaricano; bottega delle corde, magazzino del pesce | Arrivo, primo sguardo sulla piazza | Raccolta |
-| 3 | Dogana e bilancia pubblica | Chi sbarca pesa la merce e paga; quella non pagata resta nel cortile | Tre modi per entrare: cancello, muro dal mercato, fogna | Passo furtivo |
+| 3 | Dogana e bilancia pubblica | Chi sbarca pesa la merce e paga; quella non pagata resta nel cortile | Quattro modi per entrare: casa, cancello, muro dal mercato, fogna | Passo furtivo |
 | 4 | Fogna dei contrabbandieri | Scolo del cortile, usato per evitare la dogana | Ingresso nascosto che si riempie con l'alta | Marea e furtività insieme |
 | 5 | Mercato delle costole | Piazza coperta, sette banchi, pozzo | Cuore della cittadina, punto di riferimento | Commercio, ascoltare |
 | 6 | Forgia | Ancore, chiodi, ferri per le barche | Affilare e riparare la spada | Cura dell'arma |
@@ -90,9 +90,9 @@ Regola del progetto: il fantasy viene da una natura grandiosa e dall'ingegno deg
 | Dalla piazza alla porta alta | 194 m, 32 s |
 | Dalla porta alta al mulino | 68 m, 11 s |
 | Via dei carri, molo - mezzo | pendenza 12 gradi: la fa un carro |
-| Scala dei giganti | 51 pietre; il passo più alto è 1,29 m, quindi un solo appiglio o poco più (Wren scavalca fino a 1,2 m e si appende fino a 2,2 m) |
+| Scala dei giganti | 47 pietre e due soste larghe; il passo più alto è 1,30 m (Wren scavalca fino a 1,2 m; con il salto si appende fino a circa 3,3 m, misurato nel gioco) |
 
-Controllati con lo script: i dieci percorsi non hanno vuoti né urti. **Nel gioco Wren ne percorre nove, andata e ritorno,** senza fermarsi e con la telecamera sempre oltre 1,2 m da lei (`test_narrows_town_walk.gd`); la fogna è del passo 3 e aspetta la scala a pioli.
+Controllati con lo script: i dieci percorsi non hanno vuoti né urti. **Nel gioco Wren li percorre tutti, andata e ritorno,** senza fermarsi e con la telecamera sempre oltre 1,2 m da lei (`test_narrows_town_walk.gd`).
 
 ### Larghezze
 
@@ -139,7 +139,7 @@ Quote da `maree.md`, **scelte da Valerio (D-141, marea media)**; durata del gior
 
 - Il molo a +3,5 resta sempre asciutto. Allargandolo di 10 m al largo, guado, foce e sentiero a mare non si sono spostati; dal molo vecchio restano più di 80 m, anche con lo spostamento di D-146.
 - Il guado ha il fondo a -1,1. Oltre 1,2 m d'acqua Wren viene riportata indietro: nei giorni medi si passa per circa il 70% del tempo e si corre per circa il 45%.
-- La fogna ha il fondo a -1,3: si passa per circa il 60% del tempo.
+- La fogna ha il fondo a -1,3: si passa per circa il 62% del tempo. Il ripiano nascosto della grotta si raggiunge per circa il 35%, intorno all'alta ([passo 3](#passo-3-in-grigio-dogana-fogna-e-scala-dei-giganti)).
 - **Sentiero a mare, alzato:** sale da +0,1 sulla spiaggia a +0,92 in cinque metri e poi resta 25 cm sopra l'alta viva. Si bagna solo l'attacco sulla spiaggia.
 
 Le quote stanno solo in `src/levels/narrows_porto/data/harbour_tide.json`: le leggono il gioco (`HarbourTide`) e lo script della cittadina, che ne ricava guado e sentiero. Se cambiano, si cambia quel file e si rilancia lo script. Nella scena il tasto U passa da una marea all'altra; Y accende la marea di ogni luce, come nel porto ([maree](maree.md)).
@@ -241,6 +241,44 @@ Totale 350 MB, circa 3.015 con il porto. Restano fuori le persone, che non sono 
 - **Giudizio di Valerio:** sì, 2/1/2027, canale compreso (D-151).
 - **Mancano:** gli fps sul PC (`town_cost.tscn` ora misura anche i cinque posti nuovi). Il fumo è un segnaposto trasparente; nascondersi nel fumo, affilare la spada, consegnare le erbe e portare il lume non funzionano ancora.
 - **Spazio lasciato, niente costruito:** persone, commercio e guardie.
+
+### Passo 3 in grigio: dogana, fogna e scala dei giganti
+
+**Stato: in grigio nel gioco, aspetta il giudizio di Valerio.** [Mappa aggiornata](../../../production/qa/evidence/narrows-porto/cittadina-passo-3-mappa-2027-01-02.jpg), [fotogrammi dal gioco](../../../production/qa/evidence/narrows-porto/cittadina-passo-3-2027-01-02.jpg), video con Wren `/mnt/project-files/porto-narrows/cittadina/passo-3-dogana-fogna-scala-2027-01-02.mp4`. Nel gioco: tasto N, luoghi Dogana, Cortile della dogana, Bocca della fogna, Grotta, Scala dei giganti; tasto U per la marea.
+
+| Zona | Come funziona davvero | Che cosa serve nel gioco |
+| --- | --- | --- |
+| **Dogana** | Chi sbarca pesa sulla bilancia del molo, entra, paga al banco. Dietro stanno registri, scrivania e cassa; una porta dà sul cortile murato con la merce non pagata | Casa e cancello sono le vie facili. Dal mercato si salta nel cortile dove manca il parapetto, e si risale dalla cassa appoggiata al muro. I muri sono alti 3,6 m: più di quanto Wren arrivi a prendere |
+| **Fogna** | È lo scolo del cortile, aperto sul mare. Ci si arriva dai gradini del pesce, lungo la roccia su cui poggia il molo | Con la bassa si cammina fino alla bocca; con l'alta il mare la chiude e riporta Wren a riva |
+| **Grotta sotto il mercato** | Grotta di mare più vecchia della piazza, alta quasi 7 m. I contrabbandieri ci hanno lasciato una banchina, una zattera e un ripiano | Vedi sotto: la marea fa da porta e da ascensore |
+| **Scala dei giganti** | Colonne di basalto accanto alla cascata, 33 m | Scavalco e appiglio. Due soste larghe circa 5 m: una verso il guado e il mare, una verso la cascata |
+
+**La marea come meccanica.** Le due vie si aprono in momenti opposti, quindi conviene conoscere gli orari:
+
+| Mare | Bocca della fogna | Zattera | Ripiano nascosto |
+| --- | --- | --- | --- |
+| Basso (-1,22) e di oggi (-0,30) | aperta | sul fondo, o troppo bassa | fuori portata |
+| Alto (+0,42 e +0,67) | chiusa | sale con il mare | ci si arriva dalla zattera |
+
+- Chi è dentro quando il mare sale non resta bloccato: la banchina è 15 cm sopra l'alta viva e la scala porta nel cortile.
+- Si può anche fare al contrario: entrare dalla dogana con l'alta, prendere la roba dal ripiano e uscire dal mare quando si abbassa.
+- Una riga di alghe sui muri dice fin dove arriva l'acqua, anche all'asciutto.
+- L'acqua è quella del porto, al livello unico del mare (`HarbourTide`): qui non c'è una fisica nuova. La zattera (`tide_raft.gd`) segue il livello, non le onde.
+
+**Respiro (D-147).** Cortile 7,5 m liberi, cancello 4,3, galleria 4,4, grotta 15 x 12 m. Strettoie volute, sempre da 2 m in su: il varco nell'inferriata, la scala dello scolo, il passaggio dietro le merci.
+
+**Aggiunte non previste dal piano, da approvare:**
+
+1. **La grotta sotto il mercato**, con zattera e ripiano nascosto. Il piano aveva solo un condotto largo 2,4 m sotto il cortile.
+2. **Il piede del molo:** la roccia che la bassa scopre, e i gradini del pesce più lunghi per arrivarci. Senza, la bocca si raggiungeva solo a nuoto.
+3. **Lo scolo aperto**, 4,5 x 6 m, con una scala dritta al posto dei pioli: con i pioli la telecamera finiva a 30 cm da Wren.
+4. **Le due soste** sulla scala dei giganti.
+5. **La casa della dogana si visita**, e il vicolo dietro è chiuso: prima si entrava nel cortile girandole attorno.
+
+- **Elemento fantasy di questo passo:** la scala dei giganti (D), già approvata. Nella grotta ci sono due lumi d'alga (B).
+- **Provato nel gioco:** percorsi nei due sensi, larghezze, bocca aperta e chiusa, uscita con l'alta viva, ripiano raggiungibile solo con l'alta (anche provando a saltare di corsa dal pontile), muro del cortile, scala dei giganti su e giù (`test_narrows_town_walk.gd`, `test_narrows_town_tide.gd`).
+- **Senza fonte:** misure di dogana, fogna e grotta sono ragionamento nostro.
+- **Mancano:** giudizio di Valerio; fps sul PC (`town_cost.tscn` misura anche i cinque posti nuovi); la prova con il mare che si muove davvero, perché lo scorrere delle ore è ancora aperto. Le onde dentro la grotta sono quelle del mare aperto. Guardie, passo furtivo nella dogana e oggetti da prendere non funzionano ancora.
 
 ## Che cosa va deciso prima di riempirla
 
