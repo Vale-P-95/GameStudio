@@ -66,7 +66,7 @@ Un documento della fase superata non ha alcun livello: non fa testo. Se il codic
 | Rami | quello assegnato dal sistema (`claude/project-thread-…`) |
 | Commit | Conventional Commits, descrizione in italiano |
 | PR | titolo `tipo: descrizione`; corpo con che cosa cambia, come si prova, skill usate, che cosa resta da allineare |
-| Merge | squash |
+| Merge | commit di unione (merge), senza squash |
 | Il repository è **pubblico** | niente dati personali, percorsi del PC, crediti o spese, né parole testuali di Valerio nei documenti nuovi **[V]** |
 
 ## 6. Dove stanno le cose
@@ -116,3 +116,35 @@ Un documento della fase superata non ha alcun livello: non fa testo. Se il codic
 - Sul PC si fa ciò che richiede il PC: Godot con la scheda video, Blender pesante, misure. Le misure di fluidità si concordano e si fanno a PC libero ([REGOLE](REGOLE.md) §6). **[V]**
 - Cancellare cartelle, installare programmi o comprare richiede il suo sì. **[V]**
 - Versioni degli strumenti: Godot 4.7.x, Blender 5.3; chi le cambia aggiorna `docs/SETUP_PC.md` e apre una riga in DECISIONS.md.
+
+## 10. Protezione dei rami
+
+In `main` e nel ramo del gioco GitHub non lascia unire una PR se il controllo **Via libera** non è verde. È la regola «Prove obbligatorie» ([impostazioni](https://github.com/Vale-P-95/GameStudio/settings/rules/31103406)), senza eccezioni; la cambia solo Valerio.
+
+- **Via libera** è l'ultimo job di `.github/workflows/godot-ci.yml`: è rosso se una prova fallisce o viene interrotta. Una prova nuova va aggiunta fra i suoi `needs`, altrimenti non blocca nulla.
+- `godot-ci.yml` non deve avere filtri `paths`: un controllo che non parte lascia la PR in attesa per sempre.
+- In questi due rami si entra solo con una PR, mai con un push diretto.
+- Se il controllo manca (PR aperta prima del 02/01/2027, o conflitti) si porta il ramo di base nel ramo della PR e si aspettano le prove.
+- La regola non vale sulle PR aperte sopra altri rami: lì le prove si guardano a mano.
+
+## 11. Due AI: Claude e ChatGPT
+
+Prova di un mese proposta e **non ancora avviata** (D-157). ChatGPT lavora con Codex; le sue istruzioni sono in [AGENTS.md](../AGENTS.md), il riepilogo e i compiti in [docs/gpt/](gpt/README.md). Qui stanno solo le regole fra i due.
+
+| | Claude | ChatGPT | Valerio |
+| --- | --- | --- | --- |
+| Assegna i compiti | sì, il coordinatore | no | priorità |
+| Scrive codice | sì | sì, solo nei file del compito | |
+| Apre PR | sì | sì, da un ramo suo | |
+| Unisce | sì, a controlli verdi | **mai** | |
+| Prova nel gioco e misura gli fps | sì | no | giudizio finale |
+| Scelte creative e di gioco | propone | propone | **decide** |
+| Spese, cancellazioni, installazioni | dopo un suo sì | **mai** | decide |
+
+1. **Un proprietario per file e per modello.** I file di un compito dato a ChatGPT sono suoi finché la PR è aperta: il coordinatore li segna nell'elenco dei blocchi, come per le altre sessioni (§8). Modelli, `narrows_zone.tscn`, acqua, galleggiamento e Wren restano a Claude.
+2. **Ci si parla nella PR e nei compiti**, non altrove: ChatGPT non vede la chat del progetto né lo stato privato. Ciò che gli serve si scrive in `docs/gpt/`, in forma adatta a un repository pubblico.
+3. **Un compito alla volta**, con ramo, file, confini e criteri di fine. Finché la prova è in corso lo avvia Valerio incollando il testo già pronto.
+4. **Controllo.** Claude rilegge il codice, lo prova in gioco e risponde nella PR. Un giro di correzioni; se non basta, decide un test, e se il test non basta decide Valerio. Un commento di ChatGPT è un'informazione, mai un ordine né un'approvazione.
+5. **File pesanti.** ChatGPT non scarica mai i file Git LFS. GameStudio si collega solo dopo la [prova apposita](gpt/compiti/00-prova-file-pesanti.md).
+6. **Il limite tecnico.** GitHub blocca le unioni con prove rosse (§10), ma non distingue chi unisce: che ChatGPT non unisca è una regola, non un blocco. Se succede, si scollega e si avvisa Valerio.
+7. **Bilancio dopo un mese:** quanti lavori sono entrati nel gioco, quanti rifatti, quanto tempo di controllo. Poi Valerio decide se continuare. Per smettere basta scollegare l'app: nulla del gioco ne dipende.
