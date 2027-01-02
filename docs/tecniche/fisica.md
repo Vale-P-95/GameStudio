@@ -87,7 +87,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** Una rete a mollo o appesa ai pali si gonfia con le onde, segue la marea e si sposta quando Wren la tocca.
 - **Stato:** spenta (`HarbourSea.alive`). Due reti nel porto: una a pali sulla spiaggia, una calata dalla cengia.
 - **Dove sta:** `src/levels/narrows_porto/water/sea_net.gd`, `assets/art/shaders/harbour_net*.gdshader`, prove in `tests/integration/levels/test_sea_net.gd`.
-- **Costo:** COSTO_RETE; sul PC **non misurato**.
+- **Costo:** nel cloud circa 0,15 ms per rete a ogni passo, cioè 30 volte al secondo, più 0,005 ms per disegnarla; sul PC **non misurato**.
 - **Fonte:** scritta da noi con un metodo noto: punti con memoria della posizione precedente (Verlet) e lunghezze corrette a ogni passo.
 - **Come funziona:** 55 nodi calcolati 30 volte al secondo; lo shader fa passare una curva per i nodi e disegna maglie, cime, sugheri e piombi. Da lontano i fili coprono una parte del pixel invece di sparire. In secca e ferma, oppure oltre circa 35 m, non calcola niente.
 - **Limiti:** non si impiglia, non si strappa e non urta gli oggetti. FSR 2 non conosce il movimento dei nodi: possibile scia leggera, da guardare sul PC.
