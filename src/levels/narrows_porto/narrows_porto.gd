@@ -13,6 +13,7 @@ extends Node3D
 signal rested(poi_id: String, preset_name: String)
 
 const HarbourOccluders := preload("harbour_occluders.gd")
+const ShapePieces := preload("shape_pieces.gd")
 const PLAYER := preload("res://src/gameplay/player/player.tscn")
 const LAYOUT := "res://src/levels/narrows_porto/data/porto_grigio.json"
 const SURFACE := preload("res://src/levels/narrows_porto/greybox.gdshader")
@@ -165,7 +166,15 @@ func _hide_what_walls_cover() -> void:
 	var holder := Node3D.new()
 	holder.name = "Occluders"
 	add_child(holder)
-	occluded = HarbourOccluders.add(holder, _solid_meshes())
+	var solid := _solid_meshes()
+	var in_pieces := solid.filter(
+		func(drawn: MeshInstance3D) -> bool: return drawn.has_meta(ShapePieces.FACES)
+	)
+	for shape: MeshInstance3D in in_pieces:
+		shape.mesh = ShapePieces.whole_of(shape)
+	occluded = HarbourOccluders.add(holder, solid)
+	for shape: MeshInstance3D in in_pieces:
+		shape.mesh = null
 	get_viewport().use_occlusion_culling = true
 
 
@@ -178,6 +187,8 @@ func _solid_meshes() -> Array:
 	makers.append_array(find_children("*", "LitRoom", false, false))
 	for maker: Node in makers:
 		for drawn: MeshInstance3D in maker.find_children("*", "MeshInstance3D", true, false):
+			if drawn.name.begins_with(ShapePieces.PIECE):
+				continue
 			if drawn.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:
 				meshes.append(drawn)
 	var rocks := get_node_or_null("HarbourShore/Rocks")

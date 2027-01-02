@@ -325,12 +325,12 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 13 | 8 | 4 |
 | [Luce e ombre](#luce-e-ombre) | 41 | 8 | 20 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 7 | 4 | 1 |
-| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 35 | 11 | 10 |
+| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 36 | 11 | 10 |
 | [Piante](#piante) | 23 | 9 | 6 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 37 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
-| [Fluidità e memoria](#fluidità-e-memoria) | 36 | 16 | 9 |
+| [Fluidità e memoria](#fluidità-e-memoria) | 37 | 16 | 10 |
 | [Telecamera](#telecamera) | 6 | 2 | 3 |
 | [Edifici e oggetti](#edifici-e-oggetti) | 32 | 5 | 26 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
@@ -502,6 +502,7 @@ Schede complete: [tecniche/superfici.md](tecniche/superfici.md)
 | <a id="sabbie-della-spiaggia-e-orme"></a>[Sabbie della spiaggia e orme](tecniche/superfici.md#sabbie-della-spiaggia-e-orme) | in prova | Cinque sabbie che si ripetono (asciutta, compatta, increspata, con conchiglie, smossa) e le orme di Wren sull'asciutto e sul bagnato. |
 | <a id="superfici-realistiche-degli-interni-un-nodo-shader-dentro-material-maker"></a>[Superfici realistiche degli interni: un nodo shader dentro Material Maker](tecniche/superfici.md#superfici-realistiche-degli-interni-un-nodo-shader-dentro-material-maker) | in prova | Crea legno, pietra e intonaco realistici per gli interni, con l'usura regolabile. |
 | <a id="superfici-degli-interni-dalle-scansioni-cc0"></a>[Superfici degli interni dalle scansioni CC0](tecniche/superfici.md#superfici-degli-interni-dalle-scansioni-cc0) | in prova | Parte da fotografie misurate di materiali veri per le superfici degli interni. |
+| <a id="terra-che-sfuma-sui-confini-e-cuori-dei-muretti"></a>[Terra che sfuma sui confini e cuori dei muretti](tecniche/superfici.md#terra-che-sfuma-sui-confini-e-cuori-dei-muretti) | in prova | toglie i tagli netti fra un terreno e l'altro e chiude le fessure dei muretti, su tutta la mappa. |
 | <a id="geometria-che-si-infittisce-da-vicino"></a>[Geometria che si infittisce da vicino](tecniche/superfici.md#geometria-che-si-infittisce-da-vicino) | in prova | Aggiunge forma vera a suolo e scaglie solo quando si è vicini. |
 | <a id="contatto-col-suolo-per-le-rocce"></a>[Contatto col suolo per le rocce](tecniche/superfici.md#contatto-col-suolo-per-le-rocce) | in prova | Fa passare gradualmente la base della roccia nel terreno. |
 | <a id="impronte-su-neve-e-fango"></a>[Impronte su neve e fango](tecniche/superfici.md#impronte-su-neve-e-fango) | spenta | Lascia le impronte dei passi su neve e fango. |
@@ -667,6 +668,7 @@ Schede complete: [tecniche/fluidita.md](tecniche/fluidita.md)
 | <a id="altre-prove-di-alleggerimento"></a>[Altre prove di alleggerimento](tecniche/fluidita.md#altre-prove-di-alleggerimento) | scartata | Quattro prove per disegnare meno: oggetti coperti, ombre più corte, celle più piccole, letture condivise. |
 | <a id="passare-a-godot-48-per-il-caricamento-delle-texture"></a>[Passare a Godot 4.8 per il caricamento delle texture](tecniche/fluidita.md#passare-a-godot-48-per-il-caricamento-delle-texture) | scartata | Passare a una versione più nuova del motore per caricare le texture a pezzi. |
 | <a id="ombre-leggere-delle-stanze"></a>[Ombre leggere delle stanze](tecniche/fluidita.md#ombre-leggere-delle-stanze) | nel porto di prova | Le ombre di fuoco, cielo e sole ridisegnano solo ciò che possono mostrare, con la stessa immagine. |
+| <a id="il-sole-basso-non-ridisegna-ciò-che-è-già-al-buio"></a>[Il sole basso non ridisegna ciò che è già al buio](tecniche/fluidita.md#il-sole-basso-non-ridisegna-ciò-che-è-già-al-buio) | nel porto di prova | Al tramonto toglie dall'ombra del sole tutto ciò che la rupe e i muri tengono già in ombra, con la stessa immagine. |
 | <a id="copie-per-le-ombre-che-nessuno-legge"></a>[Copie per le ombre che nessuno legge](tecniche/fluidita.md#copie-per-le-ombre-che-nessuno-legge) | nel porto di prova | Toglie dalla memoria video la seconda copia dei modelli quando il motore non può usarla. |
 | <a id="muri-che-nascondono-nel-porto"></a>[Muri che nascondono nel porto](tecniche/fluidita.md#muri-che-nascondono-nel-porto) | nel porto di prova | Quello che sta dietro muri, tetti e rocce non viene disegnato (occlusion culling). |
 | <a id="ombre-leggere-delle-piante-basse"></a>[Ombre leggere delle piante basse](tecniche/fluidita.md#ombre-leggere-delle-piante-basse) | nel porto di prova | I ciuffi d'erba gettano l'ombra con la forma più semplice, e quelli lontani non ne gettano. |
@@ -847,6 +849,7 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 | [Altre prove di alleggerimento](tecniche/fluidita.md#altre-prove-di-alleggerimento) | scartata | Non buone |
 | [Passare a Godot 4.8 per il caricamento delle texture](tecniche/fluidita.md#passare-a-godot-48-per-il-caricamento-delle-texture) | scartata | Non buona per ora |
 | [Ombre leggere delle stanze](tecniche/fluidita.md#ombre-leggere-delle-stanze) | nel porto di prova | Buona sui triangoli, da confermare in fps |
+| [Il sole basso non ridisegna ciò che è già al buio](tecniche/fluidita.md#il-sole-basso-non-ridisegna-ciò-che-è-già-al-buio) | nel porto di prova | Da tenere |
 | [Copie per le ombre che nessuno legge](tecniche/fluidita.md#copie-per-le-ombre-che-nessuno-legge) | nel porto di prova | Buona |
 | [Muri che nascondono nel porto](tecniche/fluidita.md#muri-che-nascondono-nel-porto) | nel porto di prova | Buona |
 | [Ombre leggere delle piante basse](tecniche/fluidita.md#ombre-leggere-delle-piante-basse) | nel porto di prova | Buona, guadagno piccolo, immagine da guardare |
