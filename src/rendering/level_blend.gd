@@ -32,6 +32,8 @@ const SLACK := 4.0
 const STRETCH := 0.1
 ## A step of the camera longer than this is a cut (m): nobody saw the picture before.
 const CUT := 6.0
+## Meta of a twin: the shader its paint wore when it was made.
+const CODE_OF := &"code_of"
 ## People and creatures move by themselves: they are looked at this often (s).
 const MOVER_WAIT := 0.1
 ## Two levels whose centres are this close belong to the same thing (m).
@@ -613,10 +615,17 @@ func twin_of(material: Material) -> Material:
 	if not TwinCode.can_write(material):
 		return material
 	var twin: ShaderMaterial = _twins.get(material)
+	# The needles of the pines change shader with the way the picture is rebuilt.
+	var code_of := (material as ShaderMaterial).shader if material is ShaderMaterial else null
+	if twin != null and code_of != null and twin.get_meta(CODE_OF, code_of) != code_of:
+		twin.shader = _shader_of(material)
+		twin.set_meta(CODE_OF, code_of)
 	if twin == null:
 		twin = ShaderMaterial.new()
 		twin.shader = _shader_of(material)
 		_twins[material] = twin
+		if code_of != null:
+			twin.set_meta(CODE_OF, code_of)
 		twin.render_priority = material.render_priority
 		if material.next_pass != null:
 			twin.next_pass = twin_of(material.next_pass)

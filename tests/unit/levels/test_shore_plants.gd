@@ -162,3 +162,19 @@ func test_height_of_a_foot_is_read_between_the_points() -> void:
 	var slope := PackedFloat32Array([0.0, 1.0, 0.0, 1.0])
 	assert_float(feet.height(slope, Vector2.ZERO)).is_equal_approx(0.5, 0.001)
 	assert_float(feet.height(slope, Vector2(5.0, 0.0))).is_equal_approx(1.0, 0.001)
+
+
+func test_the_far_leaves_told_to_the_tools_are_those_that_are_worn() -> void:
+	var plants := ShorePlants.new()
+	plants.library = load(LIBRARY)
+	plants.planting = load(PLANTING)
+	add_child(auto_free(plants))
+	var told := ShorePlants.still_leaves()
+	var worn := 0
+	for drawn: MeshInstance3D in plants.find_children("*", "MeshInstance3D", false, false):
+		if drawn.has_meta(ShorePlants.ENDS):
+			var paint := drawn.get_surface_override_material(0) as ShaderMaterial
+			if paint.shader == ShorePlants.STILL_LEAVES:
+				assert_array(told).contains([paint])
+				worn += 1
+	assert_int(worn).is_greater(0)

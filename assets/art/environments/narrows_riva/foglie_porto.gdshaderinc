@@ -2,7 +2,11 @@
 // blu = eta' (0 fresca, 1 secca), alfa = luce che arriva (0 in fondo al cespo).
 #include "res://assets/art/shaders/wind.gdshaderinc"
 #ifndef BORDI_SFUMATI
+#ifndef AGHI
+// I pini sono pochi: li segue LevelBlend, uno a uno.
+#define PASSA
 #include "res://assets/art/environments/narrows_riva/passaggio.gdshaderinc"
+#endif
 #endif
 uniform sampler2D colore : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D normali : filter_linear_mipmap_anisotropic, repeat_disable;
@@ -11,13 +15,27 @@ uniform float oscilla = 0.014;
 uniform float lucida = 0.32;
 // quanto il ritaglio si allarga da lontano: poco per aghi e spine, che altrimenti diventano una paletta piena
 uniform float infittisce = 0.10;
+#ifdef AGHI
+// Fra gli opachi la luce diffusa del cielo sugli aghi passa anche per l'occlusione calcolata sullo schermo, che conta ogni
+// fessura della chioma e la scurisce di quasi meta'. Queste due la riportano al tono che aveva fra i trasparenti, misurato
+// sulle immagini della pineta: quanto si schiarisce il cielo, e quanto il sole.
+uniform float cielo = 1.2;
+uniform float sole = 1.0;
+varying float riparo;
+#endif
 
 void vertex() {
-#ifndef BORDI_SFUMATI
+#ifdef PASSA
 	presenza = passaggio(NODE_POSITION_WORLD, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
 #endif
 	vec3 mondo = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	vec3 spinta = wind_offset(NODE_POSITION_WORLD, mondo, COLOR.g, oscilla, TIME);
+#ifdef FERME
+	// Pendono come col vento fermo a un istante: senza TIME il motore le disegna una volta sola, e da qui lo scarto e' un punto.
+	const float ora = 0.0;
+#else
+	float ora = TIME;
+#endif
+	vec3 spinta = wind_offset(NODE_POSITION_WORLD, mondo, COLOR.g, oscilla, ora);
 	VERTEX += (inverse(MODEL_MATRIX) * vec4(spinta, 0.0)).xyz;
 }
 
@@ -38,7 +56,7 @@ void fragment() {
 #else
 	ALPHA = clamp((c.a * (1.0 + liv * infittisce) - 0.5) / max(fwidth(c.a), 0.0001) + 0.5, 0.0, 1.0);
 #endif
-#ifndef BORDI_SFUMATI
+#ifdef PASSA
 	// Dopo l'ultima lettura: un punto tolto prima guasterebbe le derivate di quelli accanto.
 	if (manca(FRAGCOORD.xy)) {
 		discard;
@@ -56,5 +74,36 @@ void fragment() {
 	SPECULAR = lucida * fondo * (1.0 - 0.9 * petalo);
 	BACKLIGHT = tinta * t.z * 0.70 * (1.0 - 0.6 * COLOR.b);
 	AO = fondo;
+#ifdef AGHI
+	ALBEDO *= cielo;
+	riparo = mix(1.0, fondo, 0.45);
+#else
 	AO_LIGHT_AFFECT = 0.45;
+#endif
 }
+
+#ifdef AGHI
+float schlick(float u) {
+	float m = 1.0 - u;
+	return m * m * m * m * m;
+}
+
+// La luce di Godot (Burley, GGX e controluce), senza lo schiarimento dato al cielo.
+void light() {
+	vec3 h = normalize(VIEW + LIGHT);
+	float nl = clamp(dot(NORMAL, LIGHT), 0.0, 1.0);
+	float nv = max(dot(NORMAL, VIEW), 0.0001);
+	float nh = clamp(dot(NORMAL, h), 0.0, 1.0);
+	float lh = clamp(dot(LIGHT, h), 0.0, 1.0);
+	float f90 = 2.0 * lh * lh * ROUGHNESS - 0.5;
+	float diffusa = (1.0 + f90 * schlick(nv)) * (1.0 + f90 * schlick(nl)) * nl / PI;
+	vec3 arriva = LIGHT_COLOR * ATTENUATION * riparo * sole;
+	DIFFUSE_LIGHT += arriva * (diffusa + (1.0 / PI - diffusa) * BACKLIGHT) / cielo;
+	float a = ROUGHNESS * ROUGHNESS;
+	float q = (nh * a - nh) * nh + 1.0;
+	float d = a * a / (PI * q * q);
+	float g = 0.5 / mix(2.0 * nl * nv, nl + nv, a);
+	float f0 = 0.16 * lucida * lucida;
+	SPECULAR_LIGHT += arriva * nl * d * g * (f0 + (clamp(f0 * 16.5, 0.0, 1.0) - f0) * schlick(lh)) * SPECULAR_AMOUNT;
+}
+#endif

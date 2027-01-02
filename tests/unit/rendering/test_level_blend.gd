@@ -213,3 +213,12 @@ func test_shapes_made_by_the_engine_have_a_kind_of_vertices_too() -> void:
 	var built := ArrayMesh.new()
 	built.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, QuadMesh.new().get_mesh_arrays())
 	assert_str(LevelBlend.vertex_kind(built)).is_not_empty()
+
+
+func test_a_twin_follows_the_shader_of_its_paint() -> void:
+	var blend: LevelBlend = auto_free(LevelBlend.new())
+	var paint := ShaderMaterial.new()
+	paint.shader = ShorePlants.FADED_NEEDLES
+	var first := (blend.twin_of(paint) as ShaderMaterial).shader
+	paint.shader = ShorePlants.SHARP_NEEDLES
+	assert_object((blend.twin_of(paint) as ShaderMaterial).shader).is_not_same(first)
