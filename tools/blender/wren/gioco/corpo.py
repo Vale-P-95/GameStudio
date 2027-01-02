@@ -12,6 +12,7 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(QUI, "../corpo-nuovo"))
 import glb
 import cintura
+import dettagli
 
 # il pacchetto Python non dichiara i tipi di questa funzione: senza, un decimale non passa
 from meshoptimizer.simplifier import lib
@@ -22,11 +23,14 @@ lib.meshopt_simplifyWithAttributes.restype = _n
 
 SUOLA = 0.010  # metri: la suola sta sotto il piede nudo, che nel modello era a quota zero
 TESTA = glb.gira(np.array([0, 0.019, -0.015]))  # dove 16_gioco.py ha messo la testa approvata
-COPERTI = ("wren_camicia_sotto", "wren_camicia_maniche", "wren_farsetto_sotto", "wren_calzoni_laccio", "wren_giacca_laccio")
+# con la giacca si coprono le maniche della camicia e le spalle del farsetto; senza (D-132, il vestito di adesso) restano in vista e si toglie lei
+GIACCA = os.environ.get("GIACCA") == "1"
+COPERTI = ("wren_camicia_sotto", "wren_calzoni_laccio", "wren_giacca_laccio") + (("wren_camicia_maniche", "wren_farsetto_sotto") if GIACCA else ("wren_giacca",))
+GIRO = 0.035  # metri di camicia che restano sotto il farsetto attorno al giro manica: senza, dal giro si vede il vuoto
 SPOSTA = 1e-3  # una forma che in un pezzo muove meno di un millimetro non serve
 # quota di triangoli da 14 metri in poi; i pezzi che mancano li' non si vedono
 LONTANO = {"wren_testa": 0.10, "wren_mano": 0.10, "wren_giacca": 0.16, "wren_farsetto": 0.16, "wren_calzoni": 0.18, "wren_stivale": 0.14,
-           "wren_corpo": 0.35, "wren_bracciale": 0.14, "wren_cintura": 0.16, "wren_camicia": 0.6}
+           "wren_corpo": 0.35, "wren_bracciale": 0.14, "wren_cintura": 0.16, "wren_camicia": 0.18}
 OMBRA = 0.14
 VOLTO = 0.36
 # foglio -> (pezzi che lo usano, canali, quadrato)
@@ -63,6 +67,51 @@ def intero(e):
     x = e["POSITION"][e["i"]]
     vivo = np.linalg.norm(np.cross(x[:, 1] - x[:, 0], x[:, 2] - x[:, 0]), axis=1) > 1e-12
     return e if vivo.all() else usa(e, e["i"][vivo])
+
+
+def giro_manica(P):
+    """la camicia coperta dal farsetto torna in vista solo attorno alle maniche"""
+    from scipy.spatial import cKDTree
+    vista = cKDTree(np.concatenate([e["POSITION"] for n in ("wren_camicia", "wren_camicia_maniche") for e in P[n]["parti"]]))
+    for e in P["wren_camicia_sotto"]["parti"]:
+        vicino = vista.query(e["POSITION"])[0] < GIRO
+        P["wren_camicia_maniche"]["parti"].append(usa(e, e["i"][vicino[e["i"]].all(1)]))
+    unisci(P["wren_camicia_maniche"])
+    # sotto il farsetto la camicia si muove come lui, cosi' non lo buca quando le spalle salgono; fuori dal giro torna se stessa
+    q = P["wren_camicia_maniche"]
+    e, ossa = q["parti"][0], q["ossa"]
+    far = [(f, P[n]["ossa"]) for n in ("wren_farsetto", "wren_farsetto_sotto") for f in P[n]["parti"]]
+    assert all(o == ossa for _, o in far)
+    d, j = cKDTree(np.concatenate([f["POSITION"] for f, _ in far])).query(e["POSITION"], 6)
+    k = 1 / (d + 1e-4) ** 2
+    k /= k.sum(1, keepdims=True)
+    w = 1 - np.clip((d[:, 0] - 0.007) / 0.020, 0, 1)
+    w = (w * w * (3 - 2 * w))[:, None]
+
+    def denso(f):
+        m = np.zeros((len(f["POSITION"]), len(ossa)))
+        for c in range(4):
+            np.add.at(m, (np.arange(len(m)), f["JOINTS_0"][:, c].astype(int)), f["WEIGHTS_0"][:, c])
+        return m
+    F = np.concatenate([denso(f) for f, _ in far])
+    m = w * np.einsum("vk,vkb->vb", k, F[j]) + (1 - w) * denso(e)
+    e["JOINTS_0"] = np.argsort(-m, 1)[:, :4].astype(e["JOINTS_0"].dtype)
+    p = np.take_along_axis(m, e["JOINTS_0"].astype(int), 1)
+    e["WEIGHTS_0"] = (p / p.sum(1, keepdims=True)).astype("f")
+    zero = lambda f: {c: np.zeros((len(f["POSITION"]), 3), "f") for c in ("POSITION", "NORMAL")}
+    for n in dict.fromkeys(list(e["forme"]) + [n for f, _ in far for n in f["forme"]]):
+        v, mia = {c: np.concatenate([f["forme"].get(n, zero(f))[c] for f, _ in far]) for c in ("POSITION", "NORMAL")}, e["forme"].get(n, zero(e))
+        e["forme"][n] = {c: (w * np.einsum("vk,vkb->vb", k, v[c][j]) + (1 - w) * mia[c]).astype("f") for c in v}
+
+
+def unisci(q):
+    """le parti di un pezzo in una sola: stesso materiale, una chiamata di disegno"""
+    L = q["parti"]
+    base = np.cumsum([0] + [len(e["POSITION"]) for e in L])
+    o = {k: np.concatenate([e[k] for e in L]) for k in L[0] if k not in ("i", "forme", "materiale")}
+    forme = {n: {c: np.concatenate([e["forme"][n][c] if n in e["forme"] else np.zeros((len(e["POSITION"]), 3), "f") for e in L]) for c in ("POSITION", "NORMAL")}
+             for n in dict.fromkeys(n for e in L for n in e["forme"])}
+    q["parti"] = [{**o, "i": np.concatenate([e["i"] + b for e, b in zip(L, base)]), "materiale": L[0].get("materiale", "m"), "forme": forme}]
 
 
 def snellisci(e):
@@ -160,14 +209,23 @@ def main():
         ossa.append((nodi[i]["name"], nodi[padre[i]]["name"] if padre.get(i) in giunti else None, m))
     nomi = [o[0] for o in ossa]
     tutti = glb.pezzi(vestito)
+    dettagli.fogli(tex, uscita + "/fogli")
+    tex = uscita + "/fogli"
+    for n in ("wren_stivale_sx", "wren_stivale_dx"):
+        tutti[n]["parti"] = [dettagli.suola(e) for e in tutti[n]["parti"]]
+    dettagli.fibbia(tutti)
     if len(sys.argv) > 5:
         cintura.sistema(tutti, sys.argv[5])
+    if not GIACCA:
+        giro_manica(tutti)
     P = {n: [snellisci(intero(e)) for e in q["parti"]] for n, q in tutti.items() if n not in COPERTI}
     for n, parti in P.items():
         for e in parti:
             e["materiale"] = "stoffa" if "TEXCOORD_1" in e else "pelle" if n.startswith(("wren_corpo", "wren_mano", "wren_testa")) else "m"
             e["POSITION"] = e["POSITION"] + np.array([0, SUOLA, 0], "f")
     for nome, (chi, canali, quadrato) in FOGLI.items():
+        if not any(n.startswith(chi) for n in P):
+            continue
         k = ritaglia(nome, [e for n, parti in P.items() if n.startswith(chi) for e in parti], canali, quadrato, tex, uscita + "/texture")
         if nome == "corpo":
             print("scala dei pori del corpo", round(110 * k, 2))
