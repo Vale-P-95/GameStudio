@@ -1,6 +1,6 @@
 # Cittadina di levante: piano di ampliamento
 
-2/1/2027. Chiesta da Valerio (chat del progetto, 11:56 UTC): che cosa manca rispetto alle vecchie tavole, quali zone aggiungere e perché, una piccola cittadina con il mercato, qualche elemento fantasy, mappa dall'alto. **Stato: piano approvato, un passo alla volta (D-142, 2/1/2027). Il passo 1 in grigio è nel gioco, in una scena a parte** (`narrows_town.tscn`; il gioco apre ancora quella di prima): Wren percorre ponte, guado, molo e mercato. Allargato e approvato da Valerio (D-147). **Mancano** gli fps sul PC.
+2/1/2027. Chiesta da Valerio (chat del progetto, 11:56 UTC): che cosa manca rispetto alle vecchie tavole, quali zone aggiungere e perché, una piccola cittadina con il mercato, qualche elemento fantasy, mappa dall'alto. **Stato: piano approvato, un passo alla volta (D-142, 2/1/2027). Il passo 1 in grigio è nel gioco, in una scena a parte** (`narrows_town.tscn`; il gioco apre ancora quella di prima): Wren percorre ponte, guado, molo e mercato. Allargato e approvato da Valerio (D-147). Gli fps sul PC in grigio vanno bene.
 
 **In breve:** una cittadina di 17 edifici a levante delle saline, su quattro livelli, costruita in quattro passi. Chiude il giro fra saline e mulino. Dalle strade e dalle case del porto di oggi non si vede; dalla spiaggia, dalla torre, dalla zattera e dal ponte del relitto se ne vede la sagoma oltre il mare.
 
@@ -201,8 +201,23 @@ Totale 350 MB, circa 3.015 con il porto. Restano fuori le persone, che non sono 
 - **Banco e piazza:** scavalca il banco di pietra del mercato e fa la capriola in piazza.
 - **Cambiato provando:** piedi della scala del guado e della porta alta più larghi, via dei carri in piano due metri e mezzo prima, perché lì la telecamera le finiva addosso.
 - **Mare a levante:** la mappa delle onde finisce a x = 106. Più in là il mare usa i valori del bordo: onde e guado in quella zona sono approssimati.
-- **Manca:** fps sul PC, con e senza la cittadina: `godot --path . --disable-vsync res://tools/godot/town_cost.tscn -- <cartella> 2560x1440 insieme`, e lo stesso con `prima` in fondo. Cinque posti del porto devono costare uguale; cinque sono nella cittadina, compresi piazza e porta alta.
-- **Giudizio di Valerio:** sì, 2/1/2027 (D-147). Il passo 2 comincia dopo la misura.
+- **Fps sul PC, misurati il 2/1/2027** (commit 3817ace72, GTX 1660 Super, QHD a risoluzione piena, **senza FSR 2**: non si confrontano col quadro al 67%; un avvio per scena, 4 misure per vista). Strumento: `tools/godot/town_cost.tscn`, con e senza `prima`.
+
+| Posto | Giorno, senza → con | Tramonto, senza → con |
+| --- | --- | --- |
+| Banchina | 58,9 → 59,6 | 48,6 → 48,9 |
+| Ponte della locanda | 46,4 → 46,9 | 38,7 → 39,0 |
+| Testa del molo vecchio | 88,4 → 88,4 | 72,2 → 71,8 |
+| Saline | 102,4 → 109,7 | 88,9 → 92,8 |
+| Mulino | 116,9 → 117,5 | 103,3 → 102,3 |
+| Ponte del torrente | 121,7 | 103,0 |
+| Molo dei pescatori | 110,3 | 93,1 |
+| Piazza del mercato | 114,4 | 95,9 |
+| Costole | 116,1 | 97,7 |
+| Porta alta | 110,4 | 94,2 |
+
+  Dal porto di oggi la cittadina non toglie fps. Il guadagno alle saline non ha una causa trovata: con un solo avvio per scena può essere variazione fra un avvio e l'altro. **Limite:** sono volumi in grigio; materiali, case vere e luci costeranno di più. Manca la prova degli scatti di corsa dalle saline al ponte.
+- **Giudizio di Valerio:** sì, 2/1/2027 (D-147). Il passo 2 è cominciato su un ramo a parte.
 
 ## Che cosa va deciso prima di riempirla
 
