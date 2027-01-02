@@ -345,7 +345,11 @@ Richiesta di Valerio. Dettagli, fonti e prove piccole in [altre tecniche degli s
 | I-167 | Pini con ritaglio netto quando c'è FSR 2 | Lettura del codice di Godot | I bordi sfumati servivano all'MSAA, che con FSR 2 è spento | Prestazioni, Piante | Media | proposta |
 | I-168 | Le ombre delle lanterne restano ferme: niente piante col vento, Wren solo dalla più vicina | Cyberpunk 2077 | Strati separati per chi fa ombra a ogni lanterna | Prestazioni, Luci | Media | proposta |
 | I-169 | Una lettura di texture a caso al posto di molte, mediata nel tempo | NVIDIA, 2024 | Un solo materiale di prova con FSR 2 | Prestazioni | Bassa | proposta |
-| I-170 | Stanze finte dietro le finestre, al posto di quelle vere quando si è lontani | Marvel's Spider-Man (PS5), proposta di Valerio, 02/01/2027 | Fotografie delle nostre stanze vere stese sulla sagoma delle ombre, con la luce dell'ora; da vicino entra la stanza vera ([scheda](TECNICHE.md#stanza-finta-dietro-le-finestre)) | Prestazioni | Alta | in prova su casa dei pescatori e locanda |
+| I-170 | Ombre con metà letture e bordo largo uguale | Call of Duty: Advanced Warfare, citato da Bevy | Otto letture invece di sedici e sfumatura allargata di 1,5 volte, con FSR 2. [Secondo giro](ricerche/alleggerimento/tecniche-nuove-giro-2-2027-01-02.md) | Prestazioni | Alta | proposta |
+| I-171 | Vento delle foglie calcolato nel mondo | Lettura del codice di Godot | Toglie a ogni vertice un conto che si annulla. [Secondo giro](ricerche/alleggerimento/tecniche-nuove-giro-2-2027-01-02.md) | Prestazioni | Alta | proposta |
+| I-172 | Ombra del cielo aperto tenuta ferma | Unity HDRP, ombre in memoria | Un faretto lontano al posto della seconda luce direzionale; prima si misura quanto vale. [Secondo giro](ricerche/alleggerimento/tecniche-nuove-giro-2-2027-01-02.md) | Prestazioni | Media | proposta |
+| I-173 | Immagini di servizio dei materiali in DXT1 | Unreal, impostazione "Masks" | Metà memoria a pari risoluzione, ferro e vernice esclusi. [Secondo giro](ricerche/alleggerimento/tecniche-nuove-giro-2-2027-01-02.md) | Prestazioni | Media | proposta |
+| I-174 | Stanze finte dietro le finestre, al posto di quelle vere quando si è lontani | Marvel's Spider-Man (PS5), proposta di Valerio, 02/01/2027 | Fotografie delle nostre stanze vere stese sulla sagoma delle ombre, con la luce dell'ora; da vicino entra la stanza vera ([scheda](TECNICHE.md#stanza-finta-dietro-le-finestre)) | Prestazioni | Alta | in prova su casa dei pescatori e locanda |
 
 ## Schede per gioco di riferimento
 
