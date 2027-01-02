@@ -8,8 +8,9 @@
 
 layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
 
-// r = height over the untouched ground, in units of DEEPEST. gb = slope along world x and z, in
-// units of STEEPEST. a = how trodden (0..1): above zero in snow, below zero in mud. Zero is the byte
+// r = height over the untouched ground, in units of `deepest`. gb = slope along world x and z, in
+// units of `steepest`. a = how trodden (0..1): above zero in snow and dry sand, below zero in mud
+// and wet sand. Zero is the byte
 // 128: the engine does not show scripts a format with a sign.
 layout(set = 0, binding = 0, rgba8) uniform restrict writeonly image2D prints_map;
 
@@ -21,8 +22,12 @@ struct Print {
 	float life; // seconds, 0 = for ever
 	float depth; // (m)
 	float kind; // 0 boot, 1 paw, 2 hoof, 3 furrow; negative (-1 - kind) for a left foot
-	float surface; // 0 snow, 1 mud
+	float surface; // 0 snow, 1 mud, 2 dry sand to 3 wet sand
 	float seed;
+	float lifted; // when the foot left and when the water came: below zero, not yet
+	float washed;
+	float push; // 0..1 how hard the foot pushed off
+	float spare;
 };
 
 layout(set = 0, binding = 1, std430) restrict readonly buffer Prints {
@@ -37,13 +42,11 @@ layout(push_constant, std430) uniform Order {
 	float texel; // (m)
 	float now;
 	float press_seconds;
-	float spare_0;
-	float spare_1;
-	float spare_2;
+	float deepest; // what fills a channel of the map
+	float steepest;
+	float wash_seconds;
 } order;
 
-const float DEEPEST = 0.25;
-const float STEEPEST = 2.5;
 // By surface, snow then mud: half width of a fresh wall, of an old one, width of the raised edge
 // (m), height of that edge as a share of the depth.
 const vec4 GROUND[2] = vec4[2](vec4(0.016, 0.060, 0.036, 0.20), vec4(0.011, 0.042, 0.022, 0.42));
@@ -114,6 +117,59 @@ vec2 furrow(vec2 p, vec2 size) {
 	return vec2(length(vec2(p.x, past)) - size.x * 0.5, 0.75 - 0.5 * p.y / size.y);
 }
 
+// A boot in sand. Damp, it is cut clean and keeps the bars of the sole. Dry, it stands only while the
+// foot is in it: then every bit of wall lets go in its own moment, until no slope is steeper than
+// sand can hold (about 34 degrees), and the bottom fills with what came down.
+void sand_boot(Print one, vec2 at, vec2 p, float age, inout float height, inout float tread) {
+	float wet = clamp(one.surface - 2.0, 0.0, 1.0);
+	float along = p.y / one.size.y;
+	// The heel comes first and the toes after it.
+	float left = smoothstep(0.0, order.press_seconds, age - clamp(along + 0.5, 0.0, 1.0) * 0.05);
+	float old = one.life > 0.0 ? clamp(age / one.life, 0.0, 1.0) : 0.0;
+	float washed = one.washed < 0.0 ? 0.0 : clamp((order.now - one.washed) / order.wash_seconds, 0.0, 1.0);
+	left *= one.washed < 0.0 ? 1.0 - smoothstep(0.55, 1.0, old) : 1.0 - washed;
+
+	float slid = 0.0;
+	if (one.lifted >= 0.0) {
+		float waits = noise(at * 41.0 + one.seed * 50.0) * 0.32 + noise(at * 9.0) * 0.14;
+		slid = smoothstep(0.0, 1.0, (order.now - one.lifted - waits) / 0.5);
+	}
+	slid = max(slid * mix(1.0, 0.06, wet), washed);
+	float push = one.push * (one.lifted < 0.0 ? 0.0 : 1.0) * (1.0 - wet * 0.6);
+
+	float fine = 1.0 - smoothstep(0.012, 0.030, order.texel);
+	vec2 shape = boot(p, one.size, wet * fine * (1.0 - old));
+	// Sand does not keep a smooth outline: the drier and the looser, the more it is broken.
+	float torn = (noise(at * 31.0 + 7.0) - 0.5) * 0.7 + (noise(at * 73.0 + 19.0) - 0.5) * 0.5;
+	shape.x += torn * mix(mix(0.008, 0.020, slid), 0.004, wet);
+	// The toes dig in as they leave, and throw what they take behind them.
+	float depth = one.depth * (1.0 + (one.seed - 0.5) * 0.3);
+	float toes = smoothstep(0.02, 0.34, along);
+	depth *= mix(shape.y, 1.0, slid * 0.7) * (1.0 + push * (0.55 * toes - 0.20 * (1.0 - toes)));
+	depth *= 1.0 - 0.24 * slid;
+
+	float wall = mix(mix(0.018, max(depth * 1.25, 0.018), slid), 0.007, wet);
+	wall = max(wall, order.texel * 0.75);
+	float press = 1.0 - smoothstep(-wall, wall * 0.9, shape.x);
+
+	float lump = noise(at * 15.0 + one.seed * 9.0);
+	float edge = mix(mix(0.022, 0.036, slid), 0.010, wet) + wall * 0.4;
+	float past_edge = (shape.x - edge) / edge;
+	float rim = exp(-past_edge * past_edge) * mix(mix(0.42, 0.30, slid), 0.22, wet) * one.depth;
+	rim *= 0.55 + 0.9 * lump;
+	rim *= 1.0 - (0.22 + 0.45 * push) * clamp(along * 2.0, -1.0, 1.0);
+	// The little heap behind the toes of who runs.
+	vec2 heap = (p - vec2(0.0, -0.62) * one.size) / (one.size * vec2(0.62, 0.20));
+	rim += push * 0.5 * one.depth * exp(-dot(heap, heap)) * (0.5 + lump);
+
+	height += rim * left * (1.0 - press) * step(-0.006, height);
+	height = mix(height, min(height, -depth * left), press);
+	float mark = left * max(press, 0.35 * clamp(rim / max(one.depth * 0.4, 0.001), 0.0, 1.0));
+	if (mark > abs(tread)) {
+		tread = wet > 0.5 ? -mark : mark;
+	}
+}
+
 // Height (m) and tread at a place of the ground.
 vec2 ground_at(vec2 at) {
 	float height = 0.0;
@@ -131,6 +187,12 @@ vec2 ground_at(vec2 at) {
 			continue;
 		}
 		int kind = int(one.kind < 0.0 ? -1.0 - one.kind : one.kind);
+		if (one.surface > 1.5) {
+			vec2 q = vec2(dot(off, vec2(-one.way.y, one.way.x)), dot(off, one.way));
+			q.x *= one.kind < 0.0 ? -1.0 : 1.0;
+			sand_boot(one, at, q, age, height, tread);
+			continue;
+		}
 		vec4 soil = GROUND[one.surface > 0.5 ? 1 : 0];
 		// A print loses its edges soon and its depth slowly; the last part of its life fills it.
 		float old = one.life > 0.0 ? clamp(age / one.life, 0.0, 1.0) : 0.12;
@@ -192,7 +254,7 @@ void main() {
 		vec2 north = ground_at(at - vec2(0.0, reach));
 		vec2 mean = (east + west + south + north) * 0.25;
 		vec2 slope = vec2(east.x - west.x, south.x - north.x) / order.texel;
-		kept = clamp(vec4(mean.x / DEEPEST, slope / STEEPEST, mean.y), -1.0, 1.0);
+		kept = clamp(vec4(mean.x / order.deepest, slope / order.steepest, mean.y), -1.0, 1.0);
 	}
 	imageStore(prints_map, slot, (round(kept * 127.0) + 128.0) / 255.0);
 }
