@@ -73,12 +73,15 @@ func test_the_five_flowers_share_the_leaves_of_the_others() -> void:
 
 func test_the_harbour_has_more_than_grass_heather_and_gorse() -> void:
 	var grown := {}
-	for list: String in ["scogliera_terra", "scogliera_fughe"]:
+	var lists: Array[String] = ["scogliera_terra", "scogliera_fughe", "fiori_terra", "fiori_fughe"]
+	for list in lists:
 		var path := "res://src/levels/narrows_porto/riva/%s.tres" % list
 		for kind in (load(path) as ShorePlanting).kinds:
 			var plant := kind.get_slice("_", 0)
 			grown[plant] = grown.get(plant, 0) + 1
-	for plant: String in ["armeria", "finocchio", "felce", "muschio"]:
+	var plants := ["armeria", "finocchio", "felce", "muschio"]
+	plants.append_array(["silene", "vulneraria", "camomilla", "jasione", "ombelico"])
+	for plant: String in plants:
 		assert_int(grown.get(plant, 0)).override_failure_message(plant).is_greater(50)
 
 
