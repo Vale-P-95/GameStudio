@@ -24,7 +24,9 @@ const CLOSE := {
 ## Distance of the close camera (m), and all it sees of her: her side and the pouch would hide
 ## the fingers.
 const AWAY := 0.85
-const ARM: Array[String] = ["wren_mano_dx", "wren_corpo_braccio_dx", "wren_mano_sx"]
+const ARM: Array[String] = [
+	"wren_mano_dx", "wren_corpo_braccio_dx", "wren_mano_sx", "wren_corpo_braccio_sx"
+]
 ## How much lower on the hilt the other hand is (m), and the word that asks for it.
 const LOWER := 0.135
 const OTHER := "other_"
