@@ -5,9 +5,6 @@
 [ext_resource type="Resource" path="res://src/resources/weapons/parts/head_threshing_bar.tres" id="3"]
 [ext_resource type="Resource" path="res://src/resources/weapons/parts/haft_hemp_rope.tres" id="4"]
 [ext_resource type="Resource" path="res://src/resources/weapons/parts/binding_sinew_twist.tres" id="5"]
-[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/regional/wpn_floe_netted_stone.glb" id="6"]
-[ext_resource type="PackedScene" path="res://src/gameplay/player/equipment/regional/floe_netted_stone_hand.tscn" id="7"]
-[ext_resource type="PackedScene" path="res://assets/art/3d/weapons/regional/wpn_floe_stow_frog.glb" id="8"]
 
 [resource]
 script = ExtResource("1")
@@ -16,9 +13,9 @@ family = ExtResource("2")
 head = ExtResource("3")
 haft = ExtResource("4")
 binding = ExtResource("5")
-hero_scene = ExtResource("6")
-hand_scene = ExtResource("7")
-stow_holder = ExtResource("8")
+hero_scene_path = "res://assets/art/3d/weapons/regional/wpn_floe_netted_stone.glb"
+hand_scene_path = "res://src/gameplay/player/equipment/regional/floe_netted_stone_hand.tscn"
+stow_holder_path = "res://assets/art/3d/weapons/regional/wpn_floe_stow_frog.glb"
 hero_head = ExtResource("3")
 hero_haft = ExtResource("4")
 hero_binding = ExtResource("5")

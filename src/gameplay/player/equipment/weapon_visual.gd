@@ -21,7 +21,7 @@ const GROUP := &"weapon_visual"
 const HERO_BASIS := Basis(Vector3.RIGHT, -PI / 2.0)
 ## Gives the painted hero models bare metal with scratches (weapon_hero.gdshader).
 const HERO_SHADER := preload("res://assets/art/shaders/weapon_hero.gdshader")
-const HERO_STEEL := preload("res://assets/art/3d/weapons/surfaces/srf_steel_detail.webp")
+const HERO_STEEL := "res://assets/art/3d/weapons/surfaces/srf_steel_detail.webp"
 
 ## Imported material -> its hero version, so weapons built twice share it.
 static var _hero_materials: Dictionary[StandardMaterial3D, ShaderMaterial] = {}
@@ -111,7 +111,7 @@ static func _hero_material(painted: StandardMaterial3D) -> ShaderMaterial:
 	made.set_shader_parameter(&"orm_map", painted.roughness_texture)
 	made.set_shader_parameter(&"colour", painted.albedo_color)
 	made.set_shader_parameter(&"normal_depth", painted.normal_scale)
-	made.set_shader_parameter(&"steel_detail", HERO_STEEL)
+	made.set_shader_parameter(&"steel_detail", load(HERO_STEEL))
 	_hero_materials[painted] = made
 	return made
 

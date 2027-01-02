@@ -20,6 +20,10 @@ func before_test() -> void:
 	await PhysicsTicks.run(self, 20)
 
 
+func after_test() -> void:
+	OldWren.restore()
+
+
 func test_a_tap_throws_one_quick_stone_after_its_windup() -> void:
 	_player.input.sling_pressed = true
 	await PhysicsTicks.run(self, 2)
@@ -82,6 +86,10 @@ func test_letting_go_after_a_click_does_not_throw_again() -> void:
 
 
 func test_wren_whirls_the_sling_again_after_a_click_shot() -> void:
+	# PAUSED MOVE: the clips are the old body's, loaded only with it.
+	_runner.scene().free()
+	OldWren.use()
+	await before_test()
 	var animator: PlayerAnimator = _player.find_children("*", "PlayerAnimator", true, false)[0]
 	await _hold_sling(30)
 	_player.input.attack_light_pressed = true
