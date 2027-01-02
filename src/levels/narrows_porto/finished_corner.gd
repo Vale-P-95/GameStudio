@@ -11,8 +11,8 @@ const SHADOW := "Ombra"
 const SUN_ONLY_LAYER := 1 << 10
 ## How the name of a mesh for far away begins; what follows is the name of the mesh it stands for.
 const FAR := "Lontano_"
-## The far mesh comes this much before the near one goes (m), so that there is never none. They
-## change at once: a mesh fading in dots can be seen through.
+## The far mesh comes this much before the near one goes (m), so that there is never none.
+## LevelBlend passes from one to the other over a moment, each dot of the screen to one of the two.
 const FAR_OVERLAP := 0.1
 ## Where the light of a lantern starts to fade, and its shadow (m).
 const FLAME_FADE := 70.0
@@ -200,6 +200,7 @@ func _split_by_distance(built: Node) -> void:
 			shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 			far.add_sibling(shadow)
 		far.visibility_range_begin = far_from[title] - FAR_OVERLAP
+		LodBounds.share(built, [near, far])
 
 
 ## How much light the paving in front (+Z) gives back, with the light coming from `to_light`: all of

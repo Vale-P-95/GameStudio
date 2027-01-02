@@ -3,6 +3,12 @@
 extends GdUnitTestSuite
 
 const BORDER := 20.0
+const SHADERS: Array[String] = [
+	"res://assets/art/shaders/",
+	"res://assets/art/environments/narrows_porto/",
+	"res://assets/art/environments/narrows_riva/",
+	"res://src/levels/narrows_porto/",
+]
 
 var _land: Node3D
 var _camera: Camera3D
@@ -26,6 +32,15 @@ func test_a_border_joins_the_levels_that_share_a_place() -> void:
 	var pairs := found.filter(func(s: LevelBlend.Switch) -> bool: return not s.far.is_empty())
 	assert_int(pairs.size()).is_equal(1)
 	assert_array(pairs[0].near).contains_exactly([near])
+	assert_array(pairs[0].far).contains_exactly([far])
+
+
+func test_a_level_that_begins_a_hand_early_is_still_the_next_one() -> void:
+	var near := _level(0.0, BORDER)
+	var far := _level(BORDER - LevelBlend.OVERLAP + 0.05, 60.0)
+	var found := LevelBlend.switches_of([near, far] as Array[Node])
+	var pairs := found.filter(func(s: LevelBlend.Switch) -> bool: return not s.far.is_empty())
+	assert_int(pairs.size()).is_equal(1)
 	assert_array(pairs[0].far).contains_exactly([far])
 
 
@@ -54,6 +69,15 @@ func test_crossing_a_border_starts_one_change_and_ends_it() -> void:
 	assert_int(_blend._changing.size()).is_equal(1)
 	_blend._go_on(LevelBlend.LARGE_SECONDS)
 	assert_array(_blend._changing).is_empty()
+
+
+func test_a_thing_that_was_carried_away_changes_where_it_is_now() -> void:
+	var levels := _pair()
+	await await_idle_frame()
+	for level in levels:
+		level.position += Vector3.BACK * 5.0
+	await _walk_to(BORDER + 1.5)
+	assert_array(_blend._movers).is_not_empty()
 
 
 func test_standing_on_the_border_does_not_go_back_and_forth() -> void:
@@ -100,20 +124,21 @@ func test_the_nodes_keep_the_numbers_of_their_data() -> void:
 
 
 func test_every_shader_of_the_game_can_leave_out_pixels() -> void:
-	for file in DirAccess.get_files_at("res://assets/art/shaders"):
-		if not file.ends_with(".gdshader"):
-			continue
-		var code := FileAccess.get_file_as_string("res://assets/art/shaders/" + file)
-		if not code.contains("shader_type spatial"):
-			continue
-		var twin := Shader.new()
-		twin.code = TwinCode.with_phase(code)
-		var names := twin.get_shader_uniform_list().size()
-		var shader := load("res://assets/art/shaders/" + file) as Shader
-		assert_int(names).override_failure_message(file).is_equal(
-			shader.get_shader_uniform_list().size()
-		)
-		assert_str(twin.code).override_failure_message(file).contains("discard")
+	for folder: String in SHADERS:
+		for file in DirAccess.get_files_at(folder):
+			if not file.ends_with(".gdshader"):
+				continue
+			var code := FileAccess.get_file_as_string(folder + file)
+			if not code.contains("shader_type spatial"):
+				continue
+			var twin := Shader.new()
+			twin.code = TwinCode.with_phase(code)
+			var names := twin.get_shader_uniform_list().size()
+			var shader := load(folder + file) as Shader
+			assert_int(names).override_failure_message(file).is_equal(
+				shader.get_shader_uniform_list().size()
+			)
+			assert_str(twin.code).override_failure_message(file).contains("discard")
 
 
 ## A pixel that left before a texture was read would spoil its neighbours: too small a mip.
@@ -188,3 +213,42 @@ func test_shapes_made_by_the_engine_have_a_kind_of_vertices_too() -> void:
 	var built := ArrayMesh.new()
 	built.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, QuadMesh.new().get_mesh_arrays())
 	assert_str(LevelBlend.vertex_kind(built)).is_not_empty()
+
+
+func test_a_twin_follows_the_shader_of_its_paint() -> void:
+	var blend: LevelBlend = auto_free(LevelBlend.new())
+	var paint := ShaderMaterial.new()
+	paint.shader = ShorePlants.FADED_NEEDLES
+	var first := (blend.twin_of(paint) as ShaderMaterial).shader
+	paint.shader = ShorePlants.SHARP_NEEDLES
+	assert_object((blend.twin_of(paint) as ShaderMaterial).shader).is_not_same(first)
+
+
+## The twins were prepared while the land opened; then FSR 2 came on, and every first change stopped
+## the game for the time of a new program.
+func test_twins_are_prepared_again_when_the_picture_is_made_another_way() -> void:
+	var view: SubViewport = auto_free(SubViewport.new())
+	add_child(view)
+	var land := Node3D.new()
+	view.add_child(land)
+	var near := _level(0.0, BORDER)
+	near.material_override = StandardMaterial3D.new()
+	near.reparent(land)
+	_blend = LevelBlend.new()
+	land.add_child(_blend)
+	var found := LevelBlend.switches_of([near] as Array[Node])
+	assert_int(_samples(found)).is_equal(1)
+	assert_int(_samples(found)).is_equal(0)
+	view.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2
+	assert_int(_samples(found)).is_equal(1)
+	view.msaa_3d = Viewport.MSAA_2X
+	assert_int(_samples(found)).is_equal(1)
+	# Back to one already seen: nothing to make.
+	view.msaa_3d = Viewport.MSAA_DISABLED
+	view.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+	assert_int(_samples(found)).is_equal(0)
+
+
+func _samples(switches: Array[LevelBlend.Switch]) -> int:
+	var holder: Node3D = auto_free(_blend._samples_of(switches))
+	return holder.get_child_count()

@@ -46,9 +46,27 @@ const WITHOUT_WIND: Dictionary[Shader, Shader] = {
 ## read every picture finer already: more than that only shimmers.
 const SHARPNESS := &"leaf_sharpness"
 
+## Low plants wear these, and pass from a level to the next by themselves: there are tens of
+## thousands of them, too many for LevelBlend to follow one by one.
+const SELF_BLENDING: Array[Shader] = [LEAVES, STILL_LEAVES, FLAT_LEAVES, STILL_FLAT_LEAVES]
+## Metres over which one level gives way to the next. Both are drawn there, so it is no wider than
+## the eye needs: a quarter of a second at her walk, near or far.
+const BAND := 1.2
+## The same for what only throws a shadow. The sun draws it several times, and a soft spot on the
+## ground needs less; at once it is seen.
+const SHADE_BAND := 0.6
+## Share of its last distance over which a plant vanishes, and at most how many metres. Nothing is
+## drawn twice there.
+const VANISH := 0.15
+const VANISH_AT_MOST := 8.0
+## Meta with the distances (m) of a level that blends itself, without the band.
+const ENDS := &"level_ends"
+
 ## The material of the farthest leaves for each of the near ones, the same for all
 ## the plantings.
 static var _still: Dictionary[Material, Material] = {}
+## The leaves of each level with their distances written in, the same for all the plantings.
+static var _banded: Dictionary[Array, Material] = {}
 ## The same without the relief of the leaves, for the middle level.
 static var _flat: Dictionary[Material, Material] = {}
 
@@ -113,19 +131,19 @@ func _ready() -> void:
 			continue
 		if planting.kinds[i].begins_with(THORNY):
 			_stop_at(thorns, mesh_of(planting.kinds[i], LEVELS - 1), planting.places[i])
+		var box := _room_of(planting.kinds[i])
 		for level in LEVELS:
 			var drawn := MeshInstance3D.new()
 			drawn.mesh = mesh_of(planting.kinds[i], level)
 			drawn.transform = planting.places[i]
+			drawn.custom_aabb = box
 			if drawn.mesh.get_aabb().size.y * drawn.basis.get_scale().y < LOW:
 				drawn.layers = LOW_LAYER
 			var reach := TideCorner.level_range(level, until)
 			drawn.visibility_range_begin = reach.x
 			drawn.visibility_range_end = reach.y
-			if level == LEVELS - 1:
-				# Gone little by little, never at once.
-				drawn.visibility_range_end_margin = 8.0
-				drawn.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+			if blends_itself(drawn.mesh):
+				_band(drawn, level)
 			add_child(drawn)
 			if level == 0:
 				_split_shadow(drawn, planting.kinds[i])
@@ -134,7 +152,9 @@ func _ready() -> void:
 				and light_above > 0
 				and _triangles_of(planting.kinds[i], 1) > MIDDLE_ABOVE
 			):
-				_middle.append([drawn, _shade_with(drawn, mesh_of(planting.kinds[i], LEVELS - 1))])
+				_middle.append(
+					[drawn, _shade_with(drawn, mesh_of(planting.kinds[i], LEVELS - 1), 1)]
+				)
 			elif level == LEVELS - 1 and drawn.mesh.get_aabb().size.y < far_unshaded_under:
 				_far.append(drawn)
 	if thorns.get_child_count() > 0:
@@ -168,7 +188,70 @@ static func sharpness_for(mode: int) -> float:
 
 ## The materials of leaves that stand still because they are far, needles aside.
 static func still_leaves() -> Array[Material]:
-	return _still.values().filter(func(worn: Material) -> bool: return not worn.has_meta(NEEDLES))
+	var far: Array = _still.values()
+	# Those that pass from a level to the next by themselves wear a copy.
+	for key in _banded:
+		if key[0] in _still.values():
+			far.append(_banded[key])
+	return far.filter(func(worn: Material) -> bool: return not worn.has_meta(NEEDLES))
+
+
+## True for a mesh all of leaves that know how to pass from a level to the next.
+static func blends_itself(mesh: Mesh) -> bool:
+	for i in mesh.get_surface_count():
+		var worn := mesh.surface_get_material(i) as ShaderMaterial
+		if worn == null or worn.shader not in SELF_BLENDING:
+			return false
+	return mesh.get_surface_count() > 0
+
+
+## The paints made so far, by [the paint they come from, where they come in, where they go].
+static func banded() -> Dictionary[Array, Material]:
+	return _banded
+
+
+## Where a level begins to give way to the next, or to nothing, and where it is gone (m).
+static func band_at(distance: float, vanishes := false, band := BAND) -> Vector2:
+	var wide := minf(distance * VANISH, VANISH_AT_MOST) if vanishes else band
+	return Vector2(distance - wide, distance)
+
+
+## Lets `drawn` pass into the levels beside it: the next one begins early, and the two share the
+## dots of the screen. The nearer one is never drawn farther than before.
+func _band(drawn: MeshInstance3D, level: int, band := BAND) -> void:
+	var comes := band_at(until[level - 1], false, band) if level > 0 else Vector2.ZERO
+	var goes := band_at(until[level], level == LEVELS - 1, band)
+	for i in drawn.mesh.get_surface_count():
+		var worn := drawn.mesh.surface_get_material(i) as ShaderMaterial
+		var key := [worn, comes, goes]
+		if not _banded.has(key):
+			var made := worn.duplicate() as ShaderMaterial
+			made.set_shader_parameter(&"arriva", comes)
+			made.set_shader_parameter(&"parte", goes)
+			_banded[key] = made
+		drawn.set_surface_override_material(i, _banded[key])
+	drawn.set_meta(ENDS, Vector2(comes.y, goes.y))
+	# The engine measures from the middle of the box, the leaves from the foot of the plant.
+	drawn.custom_aabb = around_foot(drawn.custom_aabb)
+	if level > 0:
+		drawn.visibility_range_begin = maxf(comes.x, 0.01)
+	drawn.visibility_range_end = goes.y
+	drawn.set_meta(DrawDistance.DONE, true)
+
+
+## The smallest box that holds `box` and has its middle at the foot of the plant.
+static func around_foot(box: AABB) -> AABB:
+	var reach := box.position.abs().max(box.end.abs())
+	return AABB(-reach, reach * 2.0)
+
+
+## The room all the levels of a shape fill together: they measure their distance from its middle,
+## and LevelBlend knows by it that they are the same plant.
+func _room_of(kind: String) -> AABB:
+	var box := mesh_of(kind, 0).get_aabb()
+	for level in range(1, LEVELS):
+		box = box.merge(mesh_of(kind, level).get_aabb())
+	return box
 
 
 ## True if nothing is planted at `at` any more.
@@ -200,17 +283,19 @@ func _split_shadow(drawn: MeshInstance3D, kind: String) -> void:
 	var light := light_above > 0 and triangles > light_above and triangles <= heavy
 	if triangles <= heavy and not light:
 		return
-	var shade := _shade_with(drawn, mesh_of(kind, 1))
+	var shade := _shade_with(drawn, mesh_of(kind, 1), 0)
 	drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if light:
 		_pairs.append([drawn, shade])
 
 
 ## Adds what throws the shadow of `drawn` with the shape of `mesh`, where and as far as it is seen.
-func _shade_with(drawn: MeshInstance3D, mesh: Mesh) -> MeshInstance3D:
+func _shade_with(drawn: MeshInstance3D, mesh: Mesh, level: int) -> MeshInstance3D:
 	var shade := drawn.duplicate() as MeshInstance3D
 	shade.mesh = mesh
 	shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	if drawn.has_meta(ENDS):
+		_band(shade, level, SHADE_BAND)
 	add_child(shade)
 	return shade
 

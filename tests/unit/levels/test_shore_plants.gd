@@ -95,6 +95,73 @@ func test_no_gap_between_levels() -> void:
 		assert_float(near.y).is_greater(far.x)
 
 
+func test_low_plants_pass_from_a_level_to_the_next_without_a_hole() -> void:
+	var plants := ShorePlants.new()
+	plants.library = load(LIBRARY)
+	plants.planting = load(PLANTING)
+	add_child(auto_free(plants))
+	var before: MeshInstance3D = null
+	var passed := 0
+	for drawn: MeshInstance3D in plants.find_children("*", "MeshInstance3D", false, false):
+		if (
+			not drawn.has_meta(ShorePlants.ENDS)
+			or drawn.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		):
+			continue
+		var worn := drawn.get_surface_override_material(0) as ShaderMaterial
+		var comes: Vector2 = worn.get_shader_parameter(&"arriva")
+		if comes.y > 0.0:
+			# The same dots, on the same metres, and both drawn all along.
+			var left := before.get_surface_override_material(0) as ShaderMaterial
+			assert_vector(left.get_shader_parameter(&"parte")).is_equal(comes)
+			# The engine and the leaves measure from the same point: none is drawn for nothing.
+			assert_vector(drawn.custom_aabb.get_center()).is_equal_approx(
+				Vector3.ZERO, Vector3.ONE * 0.001
+			)
+			assert_bool(drawn.custom_aabb.grow(0.001).encloses(drawn.mesh.get_aabb())).is_true()
+			assert_float(before.visibility_range_end).is_equal_approx(comes.y, 0.001)
+			assert_float(drawn.visibility_range_begin).is_less(comes.x + 0.001)
+			passed += 1
+		before = drawn
+	assert_int(passed).is_greater(0)
+	assert_int(ShorePlants.banded().size()).is_less(40)
+
+
+## The sun draws them several times: fewer metres in which two are drawn, but never at once.
+func test_what_only_throws_a_shadow_changes_in_fewer_metres() -> void:
+	var plants := ShorePlants.new()
+	plants.library = load(LIBRARY)
+	plants.planting = load(PLANTING)
+	plants.light_above = 1
+	add_child(auto_free(plants))
+	var found := 0
+	for shade: MeshInstance3D in plants.find_children("*", "MeshInstance3D", false, false):
+		if (
+			not shade.has_meta(ShorePlants.ENDS)
+			or shade.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		):
+			continue
+		var worn := shade.get_surface_override_material(0) as ShaderMaterial
+		var goes: Vector2 = worn.get_shader_parameter(&"parte")
+		assert_float(goes.y - goes.x).is_equal_approx(ShorePlants.SHADE_BAND, 0.001)
+		assert_float(shade.visibility_range_end).is_equal_approx(goes.y, 0.001)
+		found += 1
+	assert_int(found).is_greater(0)
+	# There are tens of thousands of them: nobody follows them one by one.
+	for switch in LevelBlend.switches_of(plants.get_children()):
+		for node in switch.near + switch.far:
+			assert_bool(node.has_meta(ShorePlants.ENDS)).is_false()
+
+
+func test_two_levels_are_drawn_together_for_as_few_metres_far_away_as_near() -> void:
+	for distance: float in [5.0, 8.0, 26.0]:
+		var band := ShorePlants.band_at(distance)
+		assert_float(band.y - band.x).is_equal_approx(ShorePlants.BAND, 0.001)
+	# Alone, with nothing drawn twice, a plant may take longer to vanish.
+	var last := ShorePlants.band_at(140.0, true)
+	assert_float(last.y - last.x).is_equal_approx(ShorePlants.VANISH_AT_MOST, 0.001)
+
+
 func test_trial_trees_have_mesh_and_material_at_every_level() -> void:
 	var names := _library_names("res://assets/art/environments/narrows_riva/alberi_porto.glb")
 	var planting := (
@@ -139,6 +206,22 @@ func test_height_of_a_foot_is_read_between_the_points() -> void:
 	var slope := PackedFloat32Array([0.0, 1.0, 0.0, 1.0])
 	assert_float(feet.height(slope, Vector2.ZERO)).is_equal_approx(0.5, 0.001)
 	assert_float(feet.height(slope, Vector2(5.0, 0.0))).is_equal_approx(1.0, 0.001)
+
+
+func test_the_far_leaves_told_to_the_tools_are_those_that_are_worn() -> void:
+	var plants := ShorePlants.new()
+	plants.library = load(LIBRARY)
+	plants.planting = load(PLANTING)
+	add_child(auto_free(plants))
+	var told := ShorePlants.still_leaves()
+	var worn := 0
+	for drawn: MeshInstance3D in plants.find_children("*", "MeshInstance3D", false, false):
+		if drawn.has_meta(ShorePlants.ENDS):
+			var paint := drawn.get_surface_override_material(0) as ShaderMaterial
+			if paint.shader == ShorePlants.STILL_FLAT_LEAVES:
+				assert_array(told).contains([paint])
+				worn += 1
+	assert_int(worn).is_greater(0)
 
 
 ## The relief of a leaf is smaller than a dot of the screen from the second level on.

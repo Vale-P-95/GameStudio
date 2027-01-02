@@ -64,6 +64,7 @@ func _ready() -> void:
 	LanternShade.settle(self)
 	_share_shadow_map()
 	_hide_what_walls_cover()
+	_soften_levels()
 	if not with_player:
 		$Overlay.visible = false
 		return

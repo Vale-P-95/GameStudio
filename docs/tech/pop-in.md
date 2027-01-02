@@ -47,3 +47,15 @@ Valgono per le terre esistenti e per quelle nuove. Il lavoro lo fa da solo `Draw
    `apply_preset`, che cambia tutto in un fotogramma.
 12. **Controllo filmato**: `tools/godot/popin_walk.tscn` lungo un percorso della terra, filmato a 1080p
    (vedi `misure-prestazioni.md`), prima di unire.
+10. **Piante a migliaia**: non passano da `LevelBlend`, che le segue una a una. Il cambio fra i livelli lo
+    fa lo shader con `passaggio.gdshaderinc`, come in `ShorePlants`. È l'unico caso in cui `discard` è
+    ammesso: le foglie sono già ritagliate.
+11. **Strisce lunghe in un pezzo solo** (le alghe del molo, 26 m): la distanza parte dal centro, quindi si
+    aggiunge mezza lunghezza a ogni confine, altrimenti cambiano sotto i piedi.
+12. **Più macchie nello stesso modello**: `LodBounds.share` si chiama per ogni macchia, mai su tutte insieme.
+
+## Come si misura
+
+- `tools/godot/harbour_levels.tscn` elenca ogni cambio del porto (`censimento`), dice quanto costa al
+  processore (`costo`) e riprende un tratto a piedi senza cambi, con i cambi di colpo e in dissolvenza (`film=`).
+- `python3 tools/misure/salti_livelli.py <cartella>` dice quanti punti dello schermo saltano in un fotogramma.

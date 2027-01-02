@@ -1,6 +1,15 @@
 // Foglie, fiori e muschio dei muri. Vertici: rosso = meta' del tono, verde = quanto la muove il vento,
 // blu = eta' (0 fresca, 1 secca), alfa = luce che arriva (0 in fondo al cespo).
 #include "res://assets/art/shaders/wind.gdshaderinc"
+#ifndef BORDI_SFUMATI
+#ifndef AGHI
+#ifndef INTERE
+// I pini sono pochi: li segue LevelBlend, uno a uno.
+#define PASSA
+#include "res://assets/art/environments/narrows_riva/passaggio.gdshaderinc"
+#endif
+#endif
+#endif
 uniform sampler2D colore : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D normali : filter_linear_mipmap_anisotropic, repeat_disable;
 uniform vec3 secca : source_color = vec3(0.50, 0.34, 0.18);
@@ -26,6 +35,9 @@ varying float riparo;
 // Chi include questo file chiede world_vertex_coords: i vertici arrivano gia' nel mondo, e la spinta del vento si somma senza
 // riportarla nel modello con una matrice inversa per ogni vertice.
 void vertex() {
+#ifdef PASSA
+	presenza = passaggio(NODE_POSITION_WORLD, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
+#endif
 #ifdef FERME
 	// Pendono come col vento fermo a un istante: senza TIME il motore le disegna una volta sola, e da qui lo scarto e' un punto.
 	const float ora = 0.0;
@@ -62,6 +74,12 @@ void fragment() {
 	ALPHA_TEXTURE_COORDINATE = px;
 #else
 	ALPHA = clamp((c.a * (1.0 + liv * infittisce) - 0.5) / max(fwidth(c.a), 0.0001) + 0.5, 0.0, 1.0);
+#endif
+#ifdef PASSA
+	// Dopo l'ultima lettura: un punto tolto prima guasterebbe le derivate di quelli accanto.
+	if (manca(FRAGCOORD.xy)) {
+		discard;
+	}
 #endif
 	float fondo = mix(0.22, 1.0, COLOR.a);
 	vec3 tinta = mix(c.rgb, secca * dot(c.rgb, vec3(0.7, 1.3, 0.7)) * 3.2, COLOR.b) * COLOR.r * 2.0 * fondo;

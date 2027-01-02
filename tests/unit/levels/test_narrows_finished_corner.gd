@@ -85,6 +85,38 @@ func test_far_meshes_take_over_where_the_near_ones_end() -> void:
 	assert_int(seen).is_greater(2)
 
 
+## Left out of LevelBlend, a mesh would jump to its far one in a single frame.
+func test_every_level_of_the_harbour_changes_over_a_moment() -> void:
+	var level := _level(false)
+	assert_object(level.get_node_or_null("LevelBlend")).is_not_null()
+	var joined: Dictionary[Node, bool] = {}
+	# Twigs and needles of the trees end before their level does: nothing takes their place.
+	var ending: Dictionary[Node, bool] = {}
+	for switch in LevelBlend.switches_of(
+		level.find_children("*", "GeometryInstance3D", true, false)
+	):
+		for node in switch.near:
+			(ending if switch.far.is_empty() else joined)[node] = true
+	for corner: FinishedCorner in _corners(level):
+		for title in corner.far_from:
+			(
+				assert_bool(joined.has(corner.find_child(title, true, false)))
+				. override_failure_message("%s: %s cambia di colpo" % [corner.name, title])
+				. is_true()
+			)
+	for plants: ShorePlants in level.find_children("*", "ShorePlants", true, false):
+		for drawn: MeshInstance3D in plants.find_children("*", "MeshInstance3D", false, false):
+			if drawn.has_meta(ShorePlants.ENDS):
+				continue
+			var end := drawn.visibility_range_end
+			if end > 0.0 and end < plants.until[-1]:
+				var is_level := range(ShorePlants.LEVELS).any(
+					func(i: int) -> bool:
+						return is_equal_approx(TideCorner.level_range(i, plants.until).y, end)
+				)
+				assert_bool((joined if is_level else ending).has(drawn)).is_true()
+
+
 func test_lanterns_burn_at_sunset_and_not_at_noon() -> void:
 	assert_float(FinishedCorner.dusk(sin(deg_to_rad(47.0)))).is_equal(0.0)
 	assert_float(FinishedCorner.dusk(sin(deg_to_rad(2.0)))).is_equal(1.0)

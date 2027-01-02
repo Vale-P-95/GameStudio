@@ -1,3 +1,3 @@
 shader_type spatial;
 render_mode cull_back;
-#include "stoccafisso.gdshaderinc"
+#include "res://assets/art/environments/narrows_porto/stoccafisso.gdshaderinc"

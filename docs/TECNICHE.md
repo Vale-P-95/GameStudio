@@ -331,7 +331,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 42 | 4 | 2 |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
-| [Fluidità e memoria](#fluidità-e-memoria) | 47 | 18 | 14 |
+| [Fluidità e memoria](#fluidità-e-memoria) | 48 | 19 | 14 |
 | [Telecamera](#telecamera) | 6 | 2 | 3 |
 | [Edifici e oggetti](#edifici-e-oggetti) | 32 | 5 | 26 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
@@ -658,6 +658,7 @@ Schede complete: [tecniche/fluidita.md](tecniche/fluidita.md)
 | <a id="dissolvenza-in-lontananza"></a>[Dissolvenza in lontananza](tecniche/fluidita.md#dissolvenza-in-lontananza) | in gioco | Le cose lontane appaiono e spariscono sfumando, invece di comparire a blocchi. |
 | <a id="stesso-punto-di-misura-per-i-livelli-di-dettaglio"></a>[Stesso punto di misura per i livelli di dettaglio](tecniche/fluidita.md#stesso-punto-di-misura-per-i-livelli-di-dettaglio) | in gioco | Tutti i pezzi di una casa cambiano versione alla stessa distanza, così nessuno sparisce correndo. |
 | <a id="cambio-in-dissolvenza-fra-modello-vicino-e-lontano"></a>[Cambio in dissolvenza fra modello vicino e lontano](tecniche/fluidita.md#cambio-in-dissolvenza-fra-modello-vicino-e-lontano) | in gioco | Quando un oggetto passa dalla versione vicina a quella lontana, le due sfumano l'una nell'altra. |
+| <a id="ciuffi-che-sfumano-da-soli-fra-un-livello-e-laltro"></a>[Ciuffi che sfumano da soli fra un livello e l'altro](tecniche/fluidita.md#ciuffi-che-sfumano-da-soli-fra-un-livello-e-laltro) | in gioco | Le piante basse del porto passano dal modello ricco a quello leggero sciogliendosi a puntini, senza che nessuno script le segua. |
 | <a id="scambio-di-terra-con-le-raccolte-svuotate"></a>[Scambio di terra con le raccolte svuotate](tecniche/fluidita.md#scambio-di-terra-con-le-raccolte-svuotate) | in gioco | Viaggiando fra due terre, la prima esce davvero dalla memoria prima che entri la seconda. |
 | <a id="vernici-di-una-terra-preparate-in-caricamento"></a>[Vernici di una terra preparate in caricamento](tecniche/fluidita.md#vernici-di-una-terra-preparate-in-caricamento) | in gioco | Prepara tutti i materiali di una terra durante il caricamento, per non avere fermi camminando. |
 | <a id="effetti-preparati-in-caricamento"></a>[Effetti preparati in caricamento](tecniche/fluidita.md#effetti-preparati-in-caricamento) | in gioco | Prepara in caricamento scintille, colpi e altri effetti, così il primo non fa scattare il gioco. |
@@ -852,6 +853,7 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 | [Dissolvenza in lontananza](tecniche/fluidita.md#dissolvenza-in-lontananza) | in gioco | Buona |
 | [Stesso punto di misura per i livelli di dettaglio](tecniche/fluidita.md#stesso-punto-di-misura-per-i-livelli-di-dettaglio) | in gioco | Buona come correzione di un difetto |
 | [Cambio in dissolvenza fra modello vicino e lontano](tecniche/fluidita.md#cambio-in-dissolvenza-fra-modello-vicino-e-lontano) | in gioco | Buona per l'immagine, quasi neutra per i tempi |
+| [Ciuffi che sfumano da soli fra un livello e l'altro](tecniche/fluidita.md#ciuffi-che-sfumano-da-soli-fra-un-livello-e-laltro) | in gioco | Buona per l'immagine e per il processore, costa in pineta |
 | [Scambio di terra con le raccolte svuotate](tecniche/fluidita.md#scambio-di-terra-con-le-raccolte-svuotate) | in gioco | Buona per i file in memoria, da confermare sul PC |
 | [Vernici di una terra preparate in caricamento](tecniche/fluidita.md#vernici-di-una-terra-preparate-in-caricamento) | in gioco | Buona per le vernici preparate in gioco |
 | [Effetti preparati in caricamento](tecniche/fluidita.md#effetti-preparati-in-caricamento) | in gioco | Non ancora giudicabile |
