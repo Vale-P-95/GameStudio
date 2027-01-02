@@ -7,6 +7,8 @@
 [ext_resource type="Script" path="res://src/levels/narrows_porto/riva/shore_plants.gd" id="5_plants"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_riva/massi_riva.glb" id="6_boulders"]
 [ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/molo_scogliera.tres" id="7_armour"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/zone/salt_pans.gd" id="8_pans"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/saline.glb" id="9_pans"]
 
 [node name="NarrowsWider" instance=ExtResource("1_zone")]
 script = ExtResource("2_wider")
@@ -73,3 +75,22 @@ script = ExtResource("5_plants")
 library = ExtResource("6_boulders")
 planting = ExtResource("7_armour")
 until = PackedFloat32Array(7, 22, 260)
+
+[node name="Saline" type="Node3D" parent="." node_paths=PackedStringArray("sea")]
+script = ExtResource("8_pans")
+sea = NodePath("../Sea")
+model = ExtResource("9_pans")
+casters = PackedStringArray("RocciaNord", "RocciaSud", "RocciaSentiero")
+replaces = PackedStringArray("piattaforma delle saline", "piano delle saline", "sentiero a mare", "fondo della vasca", "cordolo della vasca", "chiusa", "bocca del pozzo di mare", "forca del bilanciere", "pertica del bilanciere", "contrappeso", "corda del secchio", "canale di legno", "mucchio di sale", "uovo della salamoia")
+far_from = Dictionary[String, float]({
+"Bilanciere": 18.0,
+"Canale": 16.0,
+"Chiuse": 20.0,
+"Mucchi": 18.0,
+"Pozzo": 16.0,
+"Vasca0": 19.0,
+"Vasca1": 19.0,
+"Vasca2": 19.0,
+"Vasca3": 19.0
+})
+far_shadows = true

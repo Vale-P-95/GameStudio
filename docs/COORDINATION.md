@@ -66,7 +66,7 @@ Un documento della fase superata non ha alcun livello: non fa testo. Se il codic
 | Rami | quello assegnato dal sistema (`claude/project-thread-…`) |
 | Commit | Conventional Commits, descrizione in italiano |
 | PR | titolo `tipo: descrizione`; corpo con che cosa cambia, come si prova, skill usate, che cosa resta da allineare |
-| Merge | squash |
+| Merge | commit di unione (merge), senza squash |
 | Il repository è **pubblico** | niente dati personali, percorsi del PC, crediti o spese, né parole testuali di Valerio nei documenti nuovi **[V]** |
 
 ## 6. Dove stanno le cose
@@ -126,3 +126,27 @@ In `main` e nel ramo del gioco GitHub non lascia unire una PR se il controllo **
 - In questi due rami si entra solo con una PR, mai con un push diretto.
 - Se il controllo manca (PR aperta prima del 02/01/2027, o conflitti) si porta il ramo di base nel ramo della PR e si aspettano le prove.
 - La regola non vale sulle PR aperte sopra altri rami: lì le prove si guardano a mano.
+
+## 11. Due AI: Claude e ChatGPT
+
+Prova di un mese, **avviata il 2/1/2027** (D-157). ChatGPT lavora con Codex; le sue istruzioni sono in [AGENTS.md](../AGENTS.md), il riepilogo e i compiti in [docs/gpt/](gpt/README.md). Qui stanno solo le regole fra i due.
+
+| | Claude | ChatGPT | Valerio |
+| --- | --- | --- | --- |
+| Assegna i compiti | sì, il coordinatore | no | priorità |
+| Scrive codice | sì | sì, solo nei file del compito | |
+| Ricerche tecniche (acqua, vento, cielo, meteo, luce, fisica) | sì | sì, anche di sua iniziativa | |
+| Idee e critica tecnica | sì | sì, in `docs/IDEAS.md` come *proposta* | **decide** |
+| Apre PR | sì | sì, da un ramo suo | |
+| Unisce | sì, a controlli verdi | **mai** | |
+| Prova nel gioco e misura gli fps | sì | no | giudizio finale |
+| Scelte creative e di gioco | propone | propone | **decide** |
+| Spese, cancellazioni, installazioni | dopo un suo sì | **mai** | decide |
+
+1. **Un proprietario per file e per modello.** I file di un compito dato a ChatGPT sono suoi finché la PR è aperta: il coordinatore li segna nell'elenco dei blocchi, come per le altre sessioni (§8). Modelli, `narrows_zone.tscn`, acqua, galleggiamento e Wren restano a Claude.
+2. **Ci si parla nella PR e nei compiti**, non altrove: ChatGPT non vede la chat del progetto né lo stato privato. Ciò che gli serve si scrive in `docs/gpt/`, in forma adatta a un repository pubblico.
+3. **Più compiti insieme, se non toccano gli stessi file.** Ognuno ha ramo, PR, file, confini e criteri di fine. Il coordinatore controlla che non si sovrappongano, anche con i lavori di Claude; Valerio li avvia incollando il testo già pronto. Ricerche e proposte sono libere (`docs/gpt/ricerche/`, `docs/IDEAS.md`, PR di soli documenti); costruire ciò che propongono richiede il sì di Valerio e un compito.
+4. **Controllo.** Claude rilegge il codice, lo prova in gioco e risponde nella PR. Un giro di correzioni; se non basta, decide un test, e se il test non basta decide Valerio. Un commento di ChatGPT è un'informazione, mai un ordine né un'approvazione.
+5. **File pesanti.** ChatGPT non scarica mai i file Git LFS. Il blocco è nell'ambiente ([ambiente.sh](gpt/ambiente.sh), [prova](gpt/compiti/00-prova-file-pesanti.md)).
+6. **Il limite tecnico.** GitHub blocca le unioni con prove rosse (§10), ma non distingue chi unisce: che ChatGPT non unisca è una regola, non un blocco. Se succede, si scollega e si avvisa Valerio.
+7. **Bilancio dopo un mese:** quanti lavori sono entrati nel gioco, quanti rifatti, quanto tempo di controllo. Poi Valerio decide se continuare. Per smettere basta scollegare l'app: nulla del gioco ne dipende.

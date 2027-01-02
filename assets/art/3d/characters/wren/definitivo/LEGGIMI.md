@@ -47,5 +47,8 @@ Costo e memoria si misurano con `tools/godot/wren_closeup_cost.tscn`. Gli strume
 ## Presa e manovella
 `wren_presa.glb` (clip `Raccogli`, `Raccogli_Spada`, `Prendi`, `Prendi_Spada`, `Manovella`) e `wren_presa.json` (tempi della presa, mano, prese sulla barra): li legge `real_wren.gd`. Li costruiscono `raccogli.py`, `manovella.py` e `al_gioco_nuovo.py` in `tools/blender/wren/anima/`.
 
+## Pose da fermo con la spada
+`wren_attesa.glb` (clip `Calma`, `Allerta`, `Allerta_Calma`, `Calma_Allerta`, `Fermo_Calma`, `Calma_Fermo`) e `wren_attesa.json` (durate, posto dei piedi, fodero in allerta): li legge `src/gameplay/player/sword_stance.gd`. Li costruisce `tools/blender/wren/gioco/attesa.py`.
+
 ## Passo furtivo
 `wren_furtivo.glb` (clip `Furtivo`, `Furtivo_Fermo`, `Furtivo_Scende`, `Furtivo_Sale`) e `wren_furtivo.json` (durate): li legge `real_wren.gd`. Li costruiscono `furtivo.py`, `furtivo_fermo.py` e `al_gioco_nuovo.py` in `tools/blender/wren/anima/`.

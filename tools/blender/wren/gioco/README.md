@@ -10,6 +10,10 @@ Dal personaggio montato da [accessori](../accessori/README.md) ai file in `asset
 | `mosse.py <wren_intero.glb del 28/12> <wren_intero.glb nuovo> <mosse di prima> <uscita>` | porta le mosse sullo scheletro nuovo, con elsa e manovella |
 | `impugna.py <cartella definitivo> <uscita.json>` | calcola la presa della spada sulla pelle vera, mano destra e mano sinistra (circa 45 s; vuole scipy, trimesh, rtree). Scrive `wren_impugnatura.json` |
 | `polsi.py <wren_intero.glb> <cartella delle clip di prima> <wren_impugnatura.json> <uscita>` | rifà spalla, gomito, avambraccio e polso di colpi, estrazione e rinfodero attorno a quella presa, con la spada ferma dov'era (circa 40 s). Riscrive `wren_mosse.glb` e `wren_spada.glb` |
+| `fodero.py presa\|clip <cartella definitivo>` | `presa` (circa 40 s) calcola la sinistra attorno al fodero e la aggiunge a `wren_impugnatura.json`, quindi dopo `impugna.py`; `clip` (circa 5 s) rifà il braccio sinistro di `Estrae` e `Rinfodera`, dopo `polsi.py` |
+| `fodero.py misura <cartella definitivo> <pose.json>` | quanto la mano entra nel fodero in ogni fotogramma scritto da `wren_stance.gd` |
+| `attesa.py <cartella definitivo> <uscita>` | costruisce le due pose da fermo con la spada e i passaggi fra loro (circa 5 s; vuole scipy). Scrive `wren_attesa.glb` e `wren_attesa.json`; da rilanciare se cambiano `impugna.py`, `fodero.py` o `Fermo` |
+| `godot --fixed-fps 60 --path <progetto> -s tools/godot/wren_stance.gd -- <uscita> <nome> <pixel> <viste> <da-a/ogni> <comandi>` | foto, film e misure di Wren mentre esegue una lista di comandi; con 0 pixel solo numeri |
 | `godot --fixed-fps 60 --path <progetto> -s tools/godot/sword_grip.gd -- <uscita> <pixel> <scena:istanti:viste>` | foto e pose della mano sulla spada nel gioco vero |
 | `presa.py` | misura quanto la pelle entra in manico e guardia nelle pose scritte dal comando sopra |
 | `misura_presa.py <wren_intero.glb> <cartella delle pose>` | angoli di polso e avambraccio e pelle tirata del pollice lungo una mossa intera |

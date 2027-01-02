@@ -85,7 +85,7 @@ Controllati tutti i modelli finiti e le piante seminate fra il mare di oggi e l'
 ### Zone ancora da costruire
 
 - **Molo:** piano a +2,6 m, sempre asciutto. All'attracco il fondo è a -4,9 m e sulla rotta a -4,5: una nave che pesca 3,5 m entra per il 79% del tempo e deve aspettare l'acqua nelle basse, come nei porti veri. All'attracco con la bassa viva restano 3,43 m: **scavare 30 cm in più**, prima dei modelli.
-- **Saline:** le vasche sono a +1,2 m, sopra ogni alta. L'acqua entra con l'alta viva in un bacino con la chiusa a circa +0,4 m e si solleva con il bilanciere già previsto. La marea dà senso a chiuse e bilanciere.
+- **Saline:** le vasche sono a +1,2 m, sopra ogni alta. L'acqua entra con l'alta viva in un bacino con la chiusa a circa +0,4 m e si solleva con il bilanciere già previsto. La marea dà senso a chiuse e bilanciere. **Fatto il 2/1/2027:** il pozzo segue il mare sopra la soglia a +0,40 m e ne trattiene quando scende; il sentiero dalla spiaggia è stato alzato a +0,92 m.
 - **Mulino:** nessun effetto.
 
 ## Le ore del giorno

@@ -177,6 +177,34 @@ def scosta(O, G, S, cerniera):
     return b, b.risolvi(M, np.zeros(T), np.zeros((T, 3))), M
 
 
+def metti(O, G, L, conti):
+    """le braccia trovate, nelle pose locali"""
+    zero = lambda a: np.repeat(a[None], len(G["DEF-hand.R"]), 0)
+    for lato, (b, r, H) in conti.items():
+        A = (r["C"] @ zero(O.loc[b.a]))
+        A[:, :3, :3] = r["U"]
+        F = zero(np.eye(4))
+        F[:, :3, :3], F[:, :3, 3] = r["F"], (A @ zero(O.loc[b.f]))[:, :3, 3]
+        M = F @ zero(O.loc[b.h])
+        M[:, :3, :3] = H[:, :3, :3]
+        L[b.c] = inv(G[O.padre[b.c]]) @ r["C"]
+        L[b.a], L[b.f], L[b.h] = inv(r["C"]) @ A, inv(A) @ F, inv(F) @ M
+
+
+def riscrivi(j, d, q, L, lati=(".R", ".L")):
+    """stessi tempi, stessi canali: si riscrivono i numeri al loro posto"""
+    for c in q["channels"]:
+        n = j["nodes"][c["target"]["node"]]["name"]
+        if c["target"]["path"] != "rotation" or not n.endswith(lati) or not n.startswith(("DEF-shoulder", "DEF-upper_arm", "DEF-forearm", "DEF-hand", "DEF-f_", "DEF-thumb")):
+            continue
+        w = Ro.from_matrix(L[n][:, :3, :3]).as_quat()
+        w *= np.cumprod(np.r_[1, np.where((w[1:] * w[:-1]).sum(1) < 0, -1, 1)])[:, None]
+        acc = j["accessors"][q["samplers"][c["sampler"]]["output"]]
+        assert acc["count"] == len(w) and acc["componentType"] == 5126, n
+        o = j["bufferViews"][acc["bufferView"]].get("byteOffset", 0) + acc.get("byteOffset", 0)
+        d[o:o + w.size * 4] = w.astype("<f4").tobytes()
+
+
 def correggi(O, nome, L, presa, spada, cerniera, esce=None):
     """L: pose locali della mossa; le cambia sul posto. esce: fotogramma in cui la lama si vede nella mano invece che nel fodero"""
     _, taglio, due = MOSSE[nome]
@@ -220,15 +248,7 @@ def correggi(O, nome, L, presa, spada, cerniera, esce=None):
         misura(nome + " sinistra, dopo", r)
         for o, q in presa["sinistra"]["dita"].items():
             L[o][:, :3, :3] = Ro.from_quat(q).as_matrix()
-    for lato, (b, r, H) in conti.items():
-        A = (r["C"] @ zero(O.loc[b.a]))
-        A[:, :3, :3] = r["U"]
-        F = zero(np.eye(4))
-        F[:, :3, :3], F[:, :3, 3] = r["F"], (A @ zero(O.loc[b.f]))[:, :3, 3]
-        M = F @ zero(O.loc[b.h])
-        M[:, :3, :3] = H[:, :3, :3]
-        L[b.c] = inv(G[O.padre[b.c]]) @ r["C"]
-        L[b.a], L[b.f], L[b.h] = inv(r["C"]) @ A, inv(A) @ F, inv(F) @ M
+    metti(O, G, L, conti)
     return conti
 
 
@@ -249,16 +269,7 @@ def main():
             _, L = mosse.leggi(j, bytes(d), q, O)
             dentro = fodero[q["name"]]["dentro"] if q["name"] in fodero else None
             correggi(O, q["name"], L, presa, spada, cerniera, dentro and 60 * dentro[1 if q["name"] == "Estrae" else 0])
-            for c in q["channels"]:  # stessi tempi, stessi canali: si riscrivono i numeri al loro posto
-                n = j["nodes"][c["target"]["node"]]["name"]
-                if c["target"]["path"] != "rotation" or not n.endswith((".R", ".L")) or not n.startswith(("DEF-shoulder", "DEF-upper_arm", "DEF-forearm", "DEF-hand", "DEF-f_", "DEF-thumb")):
-                    continue
-                w = Ro.from_matrix(L[n][:, :3, :3]).as_quat()
-                w *= np.cumprod(np.r_[1, np.where((w[1:] * w[:-1]).sum(1) < 0, -1, 1)])[:, None]
-                acc = j["accessors"][q["samplers"][c["sampler"]]["output"]]
-                assert acc["count"] == len(w) and acc["componentType"] == 5126, n
-                o = j["bufferViews"][acc["bufferView"]].get("byteOffset", 0) + acc.get("byteOffset", 0)
-                d[o:o + w.size * 4] = w.astype("<f4").tobytes()
+            riscrivi(j, d, q, L)
         t = open(f"{da}/{file}.glb", "rb").read()
         open(f"{a}/{file}.glb", "wb").write(t[:len(t) - len(d)] + bytes(d))
     if os.path.abspath(da) != os.path.abspath(a):

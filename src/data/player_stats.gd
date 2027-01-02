@@ -107,6 +107,10 @@ extends Resource
 @export var input_buffer: float = 0.2
 ## Last part of a light attack's recovery that moving the stick cuts short.
 @export_range(0.0, 1.0) var move_cancel_fraction: float = 0.34
+## Seconds on guard after the last blow, with no enemy near; then she stands at ease.
+@export_range(0.0, 30.0) var sword_guard_time: float = 4.0
+## Seconds at ease with the sword in hand before it goes back to its sheath.
+@export_range(0.0, 60.0) var sword_sheathe_time: float = 3.0
 ## Forward push during an attack's windup, metres per second.
 @export var attack_lunge: float = 2.5
 @export var sling_projectile_speed: float = 28.0
