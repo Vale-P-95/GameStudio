@@ -6,20 +6,19 @@ Scrive wren_attesa.glb e wren_attesa.json: `Calma` (tranquillo, mano sinistra su
 davanti), due cicli di respiro e peso; `Allerta_Calma`, `Calma_Allerta`, `Fermo_Calma`, `Calma_Fermo`, un solo passo del piede destro.
 Il piede sinistro non si sposta mai: nessun piede scivola da una posa all'altra.
 Si decide dove stanno bacino, busto, testa, piedi e spada; gomiti e ginocchia si ricavano. La mano destra e' quella della presa approvata
-(wren_impugnatura.json), la sinistra sul fodero quella di `Rinfodera`. Stampa gli angoli dei polsi e le distanze da terra."""
+(wren_impugnatura.json), la sinistra sul fodero quella di fodero.py. Stampa gli angoli dei polsi e le distanze da terra."""
 import json, os, sys
 import numpy as np
 from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation as Ro
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import mosse, polsi
+import fodero, mosse, polsi
 from mosse import glb, inv, u
 
 SCALA = 1.0594  # SWORD_SCALE in real_wren.gd
 # dove il fodero pende dalla cintura: SHEATH_RING e SHEATH_POINT in real_wren.gd
 FODERO_PUNTA = np.array([.12, -.85, -.53])
-TIENE_FODERO = .8  # secondo di Rinfodera in cui la sinistra e' chiusa sul fodero
 SCHIENA = ("DEF-spine.001", "DEF-spine.002", "DEF-spine.003")
 DITA = ("DEF-f_", "DEF-thumb")
 g2r = np.radians
@@ -64,7 +63,6 @@ class Wren:
         zone = json.load(open(f"{cartella}/wren_correttive.json"))["zones"]
         s.cerniera = next(z for z in zone if z["zone"] == "gomito")["axis"]
         s.fermo = s.posa(cartella, "wren_mosse", "Fermo", 0)
-        s.rinfodera = s.posa(cartella, "wren_spada", "Rinfodera", round(TIENE_FODERO * 60))
         s.G0 = {n: m[0] for n, m in s.O.mondo(s.fermo).items()}
         s.torce = {}
         d = s.G0["DEF-toe.R"][:3, 3] - s.G0["DEF-foot.R"][:3, 3]
@@ -74,13 +72,12 @@ class Wren:
         for n in [a + l for a in ("DEF-thigh", "DEF-shin") for l in (".L", ".R")]:
             d = Ro.from_matrix(s.G0[n][:3, :3] @ G[n][0, :3, :3].T).as_rotvec()
             s.torce[n] = float(d @ s.G0[n][:3, 1])
-        GR = {n: m[0] for n, m in s.O.mondo(s.rinfodera).items()}
         fotogrammi = json.load(open(f"{cartella}/wren_spada.json"))["Rinfodera"]["fodero"]
         s.tesa = 0
         q = lambda v: sposta(Ro.from_quat(v[:4]).as_matrix()[None], np.array([v[4:7]]))[0]
         bacino = s.O.glo["DEF-hips"]
         s.fodero = inv(bacino) @ q(fotogrammi[0])  # nello spazio del bacino, come _sheath_rest
-        s.mano_fodero = inv(q(fotogrammi[round(TIENE_FODERO * 60)])) @ bacino @ inv(GR["DEF-hips"]) @ GR["DEF-hand.L"]
+        s.mano_fodero = np.diag([SCALA] * 3 + [1]) @ inv(np.array(s.presa["fodero"]["fodero"]))  # fodero.py
         s.tiene = inv(np.array(s.presa["destra"]["spada"]))
 
     def posa(s, cartella, file, nome, k):
@@ -202,14 +199,16 @@ class Wren:
             F = bacino @ s.fodero
 
             def mano(x):
-                return F @ sposta(Ro.from_rotvec([0, x[0] * .5, 0]).as_matrix()[None], np.array([[0, .03 + x[1] * .05, 0]]))[0] @ s.mano_fodero
-            libero, peso, telaio = 2, lambda x: x * [1.2, 2], bacino
+                return F @ s.mano_fodero
+            libero, peso, telaio = 0, lambda x: [0.0], bacino
         r, H, cl = s.scegli(G, L, ".L", q["gomito_s"], mano, libero, peso)
         polsi.misura(nome + " sinistra", r)
         o["sinistra"], o["gomito_s"], o["spalla_s"] = inv(bacino) @ H, (inv(busto) @ np.r_[r["E"][0], 1])[:3], cl
         o["sinistra_busto"] = inv(busto) @ H
-        fonte = s.fermo if "mano" in q else s.rinfodera
-        o["dita_s"] = {n: fonte[n][0] for n in fonte if n.startswith(DITA) and n.endswith(".L")}
+        o["dita_s"] = {n: s.fermo[n][0].copy() for n in s.fermo if n.startswith(DITA) and n.endswith(".L")}
+        if "mano" not in q:
+            for n, v in s.presa["fodero"]["dita"].items():
+                o["dita_s"][n][:3, :3] = Ro.from_quat(v).as_matrix()
         o["appesa"] = 1.0 if "mano" in q else 0.0  # 1: la sinistra segue il busto, 0: sta sul fodero e segue il bacino
         return o
 
@@ -303,10 +302,11 @@ def liscia(x):
     return x * x * x * (x * (6 * x - 15) + 10)
 
 
-# Passaggi: durata e, in parti di essa, quando si muovono peso, piede destro, busto, braccio destro, sinistro, dita e testa
+# Passaggi: durata e, in parti di essa, quando si muovono peso, piede destro, busto, braccio destro e testa; mano: quando la
+# sinistra e' libera e quando stringe il fodero
 PASSAGGI = {
-    ("Allerta", "Calma"): dict(dura=1.3, alza=.055, peso=(0, .8), piede=(.2, .68), busto=(.08, .88), destra=(.12, .95), sinistra=(.1, .9), dita=(.5, .9), testa=(0, .7)),
-    ("Calma", "Allerta"): dict(dura=.55, alza=.05, peso=(0, .95), piede=(.08, .8), busto=(.05, .95), destra=(.08, 1), sinistra=(0, .95), dita=(0, .4), testa=(0, .6)),
+    ("Allerta", "Calma"): dict(dura=1.3, alza=.055, peso=(0, .8), piede=(.2, .68), busto=(.08, .88), destra=(.12, .95), mano=(.1, .95), testa=(0, .7)),
+    ("Calma", "Allerta"): dict(dura=.55, alza=.05, peso=(0, .95), piede=(.08, .8), busto=(.05, .95), destra=(.08, 1), mano=(1, 0), testa=(0, .6)),
 }
 # dalla posa senza spada, mentre le braccia estraggono o rinfoderano: un passo corto
 GAMBE = {("Fermo", "Calma"): dict(dura=.7, alza=.03), ("Calma", "Fermo"): dict(dura=.7, alza=.03)}
@@ -325,6 +325,8 @@ def passo(da, a, t, c):
 def passaggio(w, A, B, c):
     t = np.arange(round(c["dura"] * 60) + 1) / 60
     s = {k: liscia((t / c["dura"] - v[0]) / (v[1] - v[0])) for k, v in c.items() if isinstance(v, tuple)}
+    p = np.clip((t / c["dura"] - c["mano"][0]) / (c["mano"][1] - c["mano"][0]), 0, 1)
+    libera, dita = (A if A.q["appesa"] else B), {}
     ta, tb = t, t - c["dura"]  # B arriva all'istante zero del suo ciclo
     a, b = A.corpo(ta), B.corpo(tb)
     P = {k: a[k] + (b[k] - a[k]) * s[q][:, None] for k, q in (("bacino", "peso"), ("gira", "peso"), ("busto", "busto"), ("testa", "testa"))}
@@ -336,17 +338,16 @@ def passaggio(w, A, B, c):
         x, y = A.braccia(ta, G), B.braccia(tb, G)
         busto = G[SCHIENA[2]]
         o = {}
-        for lato, k in ((".R", "destra"), (".L", "sinistra")):
-            i, v = inv(busto), s[k]
-            H = busto @ fra(i @ x[lato][0], i @ y[lato][0], v)
-            if lato == ".L":  # gira al largo del fianco e dell'elsa del fodero
-                arco = np.sin(np.pi * v) ** 2
-                H[:, :3, 3] += np.einsum("tij,j->ti", busto[:, :3, :3], np.array([.045, .0, .02])) * arco[:, None]
-            o[lato] = (H,) + tuple(x[lato][n] + (y[lato][n] - x[lato][n]) * v[:, None] for n in (1, 2))
+        v, i = s["destra"], inv(busto)
+        o[".R"] = (busto @ fra(i @ x[".R"][0], i @ y[".R"][0], v),) + tuple(x[".R"][n] + (y[".R"][n] - x[".R"][n]) * v[:, None] for n in (1, 2))
+        x, y = (x, y) if libera is A else (y, x)
+        v = fodero.sfuma(p, 0, .8)
+        sue = {n: np.repeat(m[None], len(t), 0) for n, m in libera.q["dita_s"].items()}
+        F = G["DEF-hips"] @ w.fodero
+        o[".L"] = (fodero.accosta(p, x[".L"][0], F, w.mano_fodero, w.presa["fodero"], sue, dita),) + tuple(x[".L"][n] + (y[".L"][n] - x[".L"][n]) * v[:, None] for n in (1, 2))
         return o
     L = w.completa(P, braccia)
-    for n in A.q["dita_s"]:
-        L[n] = fra(np.repeat(A.q["dita_s"][n][None], len(t), 0), np.repeat(B.q["dita_s"][n][None], len(t), 0), s["dita"])
+    L.update(dita)
     return t, L
 
 

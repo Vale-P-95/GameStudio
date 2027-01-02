@@ -162,6 +162,7 @@ var _picked: Node3D
 var _picked_scale := Vector3.ONE
 var _hands: RealHands
 var _grip: SwordGrip
+var _sheath_hand: SheathHand
 var _faces: Array[MeshInstance3D] = []
 var _phase := 0.0
 var _still_time := 0.0
@@ -640,6 +641,9 @@ func _add_modifiers() -> void:
 	_grip = SwordGrip.new()
 	_grip.name = "SwordGrip"
 	skeleton.add_child(_grip)
+	_sheath_hand = SheathHand.new()
+	_sheath_hand.name = "SheathHand"
+	skeleton.add_child(_sheath_hand)
 	# Last: they round the joints of whatever pose the others have left.
 	LimbHelpers.attach(skeleton)
 	LimbCorrectives.attach(skeleton, CORRECTIVES.data)
@@ -912,6 +916,11 @@ func _carry_sword(delta: float) -> void:
 	_hand_sword.visible = in_hand
 	_sheathed_sword.visible = not in_hand
 	_place_sheath(delta)
+	var near := _sword_move != &"" or _library_of(clip) == "stand/"
+	_sheath_hand.sheath = _sheath.transform
+	_sheath_hand.hold_share = move_toward(
+		_sheath_hand.hold_share, 1.0 if near else 0.0, delta * 8.0
+	)
 	var blow := clip in [&"Colpo_Leggero", &"Colpo_Pesante"]
 	# Low, the hand is at the knee: a lowered point would go into the ground.
 	var raised := player.crouch.is_low

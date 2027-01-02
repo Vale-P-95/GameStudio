@@ -106,3 +106,31 @@ func test_sheathing_from_the_guard_the_feet_do_not_slide() -> void:
 	await PhysicsTicks.run(self, 90)
 	assert_str(String(_wren.clip)).is_equal(String(SwordStance.AT_REST))
 	assert_float(_slid).is_less(0.03)
+
+
+func test_at_ease_the_left_hand_holds_the_sheath_and_on_guard_it_leaves_it() -> void:
+	var hand := _wren.skeleton.get_node(^"SheathHand") as SheathHand
+	_player.weapon_drawn = true
+	assert_bool(await _wait_clip(SwordStance.AT_EASE, 90)).is_true()
+	for tick in 60:
+		await PhysicsTicks.run(self, 1)
+		assert_float(hand.away).is_less(0.003)
+	_wren.stance.alert = true
+	assert_bool(await _wait_clip(SwordStance.ON_GUARD, 60)).is_true()
+	assert_float(hand.away).is_greater(0.08)
+
+
+func test_sheathing_from_at_ease_the_left_hand_stays_on_the_sheath_until_the_blade_is_in() -> void:
+	var hand := _wren.skeleton.get_node(^"SheathHand") as SheathHand
+	_player.weapon_drawn = true
+	assert_bool(await _wait_clip(SwordStance.AT_EASE, 90)).is_true()
+	await PhysicsTicks.run(self, 30)
+	_player.weapon_drawn = false
+	await PhysicsTicks.run(self, 1)
+	var most := 0.0
+	while _wren._hand_sword.visible:
+		most = maxf(most, hand.away)
+		await PhysicsTicks.run(self, 1)
+	assert_float(most).is_less(0.003)
+	await PhysicsTicks.run(self, 90)
+	assert_float(hand.away).is_greater(0.05)

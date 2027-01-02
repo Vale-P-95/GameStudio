@@ -6,7 +6,8 @@
 ## command = key (draw or sheathe), light, heavy, walk, run, stop, alert, calm, low
 ## ticks = 60ths of a second
 ## view = degrees around her from the front (0 front, 90 her left, 180 back, 270 her right), or
-## hand, palm, thumb (close on the right hand), other (the left one), feet
+## hand, palm, thumb (close on the right hand), other, other_front, other_back, other_in (the left
+## one), feet
 ## Writes <name>_<tick>_<view>.png and <name>.json with bones, sword and clip at every tick.
 ## With 0 pixels it writes only the .json, and works with --headless.
 extends SceneTree
@@ -135,10 +136,10 @@ func _photograph(id: String, views: PackedStringArray) -> void:
 				at = (_poses["DEF-hand.R"] as Transform3D).origin
 				wide = 0.5
 				turn = -60.0
-			"other":
+			"other", "other_front", "other_back", "other_in":
 				at = (_poses["DEF-hand.L"] as Transform3D).origin
-				wide = 0.5
-				turn = 50.0
+				wide = 0.5 if view == "other" else 0.34
+				turn = {"other": 50.0, "other_front": 0.0, "other_back": 110.0}.get(view, -45.0)
 			"palm", "thumb":
 				at = (_poses["DEF-hand.R"] as Transform3D).origin
 				wide = 0.5

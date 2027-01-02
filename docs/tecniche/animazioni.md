@@ -282,9 +282,22 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Problema:** da fermo la spada era un'aggiunta alla posa di sempre: braccia lungo i fianchi e nessuna differenza fra quiete e pericolo.
 - **Come funziona:** si decide dove stanno bacino, busto, testa, piedi e spada, poi gomiti e ginocchia si ricavano cercando il polso più comodo. Respiro (15 al minuto da calmo, 25 in allerta), peso e sguardo sono onde che tornano al punto di partenza. Il piede sinistro è nello stesso punto in tutte le pose, quindi fra una e l'altra basta un passo del destro. Dopo un colpo, una camminata o una corsa i piedi sono altrove: `StanceSteps` li tiene dove sono e li porta al posto uno alla volta.
 - **Quando:** allerta se `stance.alert` è acceso, se una creatura ha Wren come bersaglio, o per 4 s dopo un colpo (`sword_guard_time`); poi calmo. I 3 s del rinfodero (`sword_sheathe_time`) partono quando è arrivato nella posa calma: dall'ultimo colpo al rinfodero passano circa 8 s invece di 3. Estratta con il suo tasto, la spada resta fuori.
-- **Misurato (2/1/2027, cloud, nel gioco, ogni fotogramma):** piedi che scivolano entrando in posa: al massimo 11 mm, contro 262 della posa di prima. Polso destro 27 gradi da calmo e 15 in allerta, 35 nel passaggio; sinistro 21 e 35. Punta ad almeno 25 cm da terra.
+- **Misurato (2/1/2027, cloud, nel gioco, ogni fotogramma):** piedi che scivolano entrando in posa: al massimo 11 mm, contro 262 della posa di prima. Polso destro 27 gradi da calmo e 15 in allerta, 35 nel passaggio; sinistro 8 e 35. Punta ad almeno 25 cm da terra. Mano sinistra dentro il fodero: 3 mm al massimo da calmo, mentre estrae e mentre rinfodera (la pelle che cede), contro 8,9 di prima.
 - **Trappole:** coscia e stinco girati di mezzo giro sembrano quasi giusti nelle foto da ferme, ma nei passaggi i piedi volano: confrontare le ossa con una clip buona. Un passaggio che finisce dove comincia il ciclo non vuole un'altra fusione, che farebbe scattare la mano mentre estrae. In allerta la coscia alzata entra nel fodero: lì pende 17 gradi più in fuori.
-- **Limiti:** estrazione e rinfodero sono quelli di prima, si rifanno a parte. Camminata e corsa con la spada non cambiano. Da accovacciato le due pose non ci sono.
+- **Limiti:** estrazione e rinfodero si rifanno a parte: qui è cambiato solo il braccio sinistro. Nei distacchi più veloci (un colpo, l'inizio di una camminata, l'estrazione affrettata) un dito può ancora sfiorare l'interno del fodero per 1-3 fotogrammi. Camminata e corsa con la spada non cambiano. Da accovacciato le due pose non ci sono.
+
+### Mano sinistra sul fodero
+- **Che cosa fa:** la sinistra tiene il fodero come una mano vera: palmo sulla faccia esterna, dita attorno al bordo davanti, pollice appoggiato, tutto sotto la bocca.
+- **Stato:** in prova. Corregge un difetto visto da Valerio il 2/1; aspetta il suo parere.
+- **Dove sta:** presa e clip da [`fodero.py`](../../tools/blender/wren/gioco/fodero.py), dati alla voce `fodero` di `wren_impugnatura.json`; nel gioco `src/gameplay/player/sheath_hand.gd`.
+- **Costo:** nessuna texture, nessun osso nuovo; un calcolo del braccio sinistro per fotogramma. Millisecondi sul PC non misurati.
+- **Fonte:** nostra, stesso metodo della presa sulla spada.
+- **Immagine:** [prima e dopo](../../production/qa/evidence/wren-posa-spada/2-mano-sul-fodero.jpg)
+- **Problema:** il pugno era quello di un manico tondo e il fodero, piatto, lo attraversava.
+- **Come funziona:** si cercano insieme il posto del fodero nella mano e le dita, con limiti umani e il fodero trattato come pieno. Le clip avvicinano la mano da fuori con le dita distese, posano il palmo e poi chiudono. Nel gioco `SheathHand` tiene la mano ferma sulla pelle fra una clip e l'altra e nel respiro; quando va via prima apre le dita, poi si stacca; in cammino e in corsa scosta la mano se le dita incrociano il fodero.
+- **Misurato (2/1/2027, cloud, ogni fotogramma del gioco, `fodero.py misura`):** pelle dentro al massimo 3 mm con la mano sul fodero, prima 8,9. Polso 8 gradi da calmo, prima 21; 31 al massimo mentre estrae e rinfodera. La spada in mano non arriva mai a meno di 3 cm dalla sinistra mentre rientra.
+- **Trappole:** con il fodero pieno e una distanza semplice il pollice resta intrappolato a metà spessore: palmo e pollice devono poter stare solo fuori, le ultime falangi solo dentro. `fodero.py clip` parte da clip già passate da `polsi.py`.
+- **Limiti:** nei distacchi più veloci un dito può sfiorare il fodero per 1-3 fotogrammi.
 
 ### Estrazione e rinfodero della spada
 - **Che cosa fa:** Wren tira fuori la spada dal fodero e ce la rimette, anche mentre cammina o corre.
