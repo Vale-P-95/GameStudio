@@ -142,6 +142,18 @@ func test_no_gate_hides_what_is_behind_it() -> void:
 			)
 
 
+## Full shapes, or with narrow gaps: the fire of the tower went out for a frame, and the pines seen
+## between the leaves of the quarry gate vanished.
+func test_what_one_sees_through_does_not_hide() -> void:
+	for title: String in ["Ombra_TorreFuoco", "Ombra_Portone", "Ombra_PonteTavolato"]:
+		(
+			assert_object(_level.find_child(title, true, false))
+			. override_failure_message(title)
+			. is_not_null()
+		)
+		assert_object(_level.get_node("Occluders").get_node_or_null(title)).is_null()
+
+
 func test_the_finished_pieces_take_their_place() -> void:
 	var names := {}
 	for piece: Dictionary in _level.data["pezzi"]:

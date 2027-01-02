@@ -20,12 +20,21 @@ func test_a_full_wall_comes_before_a_longer_railing() -> void:
 	var meshes: Array = []
 	@warning_ignore("integer_division")
 	for i in HarbourOccluders.ALL / 12 + 1:
-		meshes.append(_box("Railing%d" % i, Vector3(30.0, 0.1, 0.1)))
+		meshes.append(_box("Railing%d" % i, Vector3(30.0, 0.5, 0.1)))
 	meshes.append(_box("Wall", Vector3(6.0, 4.0, 0.3)))
 	var told := HarbourOccluders.add(holder, meshes)
 	assert_int(told["triangoli"]).is_less_equal(HarbourOccluders.ALL)
 	assert_int(told["lasciati_fuori"]).is_greater(0)
 	assert_str(str(holder.get_child(0).name)).is_equal("Wall")
+
+
+## Between small shapes there are gaps too narrow for the engine: what one saw there vanished.
+func test_a_small_shape_hides_nothing() -> void:
+	var holder: Node3D = auto_free(Node3D.new())
+	add_child(holder)
+	var told := HarbourOccluders.add(holder, [_box("Crate", Vector3(3.0, 3.0, 3.0))])
+	assert_int(told["occlusori"]).is_equal(0)
+	assert_int(told["lasciati_fuori"]).is_equal(1)
 
 
 func test_what_a_shape_covers_is_its_widest_side() -> void:
@@ -44,6 +53,8 @@ func test_what_stands_on_a_moving_body_hides_nothing() -> void:
 	add_child(holder)
 	var house: AnimatableBody3D = auto_free(AnimatableBody3D.new())
 	add_child(house)
-	var meshes := [_box("Roof", Vector3(4.0, 4.0, 4.0), house), _box("Wall", Vector3.ONE)]
+	var meshes := [
+		_box("Roof", Vector3(4.0, 4.0, 4.0), house), _box("Wall", Vector3(4.0, 4.0, 0.3))
+	]
 	assert_int(HarbourOccluders.add(holder, meshes)["occlusori"]).is_equal(1)
 	assert_str(str(holder.get_child(0).name)).is_equal("Wall")

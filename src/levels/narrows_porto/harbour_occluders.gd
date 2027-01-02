@@ -7,39 +7,67 @@ const HEAVIEST := 1500
 ## And all of them together. In the cloud even 320,000 took the processor no longer: what costs is
 ## the risk, since every shape more may hide something in sight.
 const ALL := 80000
+## What one occluder must cover at least (m2). Small ones hide little, and between them they leave
+## gaps narrower than the rays of the engine, where what one sees through vanished.
+const SMALLEST := 10.0
 ## Shapes fuller than what is seen: they stand in front of gaps and hid what shows through them.
-## Found by `tools/godot/harbour_occluder_check.tscn`, which looks from all the routes.
+## Found by `tools/godot/harbour_occluder_walk.tscn`, which walks all the routes.
 const LOOSE: Array[StringName] = [
 	&"Ombra",
 	&"Ombra_Albero",
+	&"Ombra_Arredo",
 	&"Ombra_Bompresso",
 	&"Ombra_CalceLevante",
+	&"Ombra_CalceSpecchio",
 	&"Ombra_Case",
+	&"Ombra_Cassero",
 	&"Ombra_CordaSacco0",
 	&"Ombra_Corde",
 	&"Ombra_CosteLevante",
 	&"Ombra_FinestreSud",
+	&"Ombra_Fodera",
 	&"Ombra_Grotta",
 	&"Ombra_GruBase",
 	&"Ombra_Guide",
+	&"Ombra_Intagli",
+	&"Ombra_Lastre",
 	&"Ombra_MurettoAlto",
+	&"Ombra_MurettoBasso",
+	&"Ombra_Muri",
+	&"Ombra_Pannelli",
 	&"Ombra_Panni",
+	&"Ombra_Parapetto7",
 	&"Ombra_ParapettoZona22",
+	&"Ombra_PareteCabina",
+	&"Ombra_PiloniLevante",
+	&"Ombra_PiloniPonente",
 	&"Ombra_PonteArredo",
+	&"Ombra_PontePoppa",
+	&"Ombra_PonteTavolato",
 	&"Ombra_PoppaLevante",
+	&"Ombra_Portone",
 	&"Ombra_PruaScafo",
+	&"Ombra_RampaPonte",
 	&"Ombra_RetiTerrazza",
+	&"Ombra_RivaScala",
 	&"Ombra_RivaScivolo",
 	&"Ombra_RivaSpalle",
 	&"Ombra_Rupe",
+	&"Ombra_Sbalzo",
+	&"Ombra_ScaleAlteTerra",
+	&"Ombra_Specchio",
 	&"Ombra_StesaVeleria",
 	&"Ombra_TorreBase",
 	&"Ombra_TorreBaseMare",
+	&"Ombra_TorreFuoco",
 	&"Ombra_TorreGiro",
 	&"Ombra_TorreMuro",
 	&"Ombra_TorreMuroAlto",
+	&"Ombra_TorreRipiano",
 	&"Ombra_TorreTetto",
 	&"Ombra_VeleriaTetto",
+	&"Ombra_VeleriaVela",
+	&"Ombra_Vite",
 ]
 
 ## What a gate shows closed and what it shows open: one of the two is never there, and hid what one
@@ -58,8 +86,8 @@ const OPENING: Array[StringName] = [
 
 ## One OccluderInstance3D under `holder` for each of `meshes`, where it stands, made simpler when it
 ## is heavy. What hides the most for its triangles comes first; what goes past ALL is left out, and
-## so is what cannot be made simple enough. Returns how many were made, their triangles and how many
-## were left out.
+## so is what covers little or cannot be made simple enough. Returns how many were made, their
+## triangles and how many were left out.
 static func add(holder: Node3D, meshes: Array) -> Dictionary:
 	var made := 0
 	var triangles := 0
@@ -78,7 +106,11 @@ static func add(holder: Node3D, meshes: Array) -> Dictionary:
 		if shape == null:
 			left_out += 1
 			continue
-		worths[drawn] = covered_by(shape, drawn.global_transform) / _count_of(shape)
+		var covers := covered_by(shape, drawn.global_transform)
+		if covers < SMALLEST:
+			left_out += 1
+			continue
+		worths[drawn] = covers / _count_of(shape)
 	var best: Array[MeshInstance3D] = worths.keys()
 	best.sort_custom(
 		func(a: MeshInstance3D, b: MeshInstance3D) -> bool: return worths[a] > worths[b]
