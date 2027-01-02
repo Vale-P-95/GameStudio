@@ -3,7 +3,7 @@
 ##
 ##   godot --path . --fixed-fps 12 --resolution 960x540 \
 ##     res://tools/godot/harbour_tide_film.tscn -- \
-##     <shots.json> <shot,shot|all> <folder> [still] [before] [swell=0.5]
+##     <shots.json> <shot,shot|all> <folder> [still] [before]
 ##
 ## A shot: {"light": "narrows_dusk", "eye": [x,y,z], "at": [x,y,z], "fov": 50, "seconds": 8,
 ## "sea": [from, to], "wren": [[x,z],...], "ride": 2, "far": true, "from": 3}. "ride": after that
@@ -11,7 +11,9 @@
 ## "from" begins that many seconds in. Frames land in <folder>/<shot>/0000.jpg, FPS a second;
 ## with "still" only the first and the last. Frames already there are kept: after a stop for lack of
 ## memory, the same command goes on from where it was. "before": boat, raft and landings do not
-## follow the sea. "swell": half the height of the waves out at sea (m), for a rough day.
+## follow the sea. In a shot "swell" is half the height of the waves out at sea (m), for a rough
+## day; "stiff": the boat only goes up and down with half the wave, as it did before it floated by
+## its weight.
 extends Node3D
 
 const LEVEL := preload("res://src/levels/narrows_porto/zone/narrows_zone.tscn")
@@ -49,9 +51,6 @@ func _ready() -> void:
 	var names := PackedStringArray(shots.keys()) if args[1] == "all" else args[1].split(",")
 	_level = LEVEL.instantiate()
 	_level.with_tide = true
-	for arg in args:
-		if arg.begins_with("swell="):
-			_level.get_node("Sea").swell = arg.trim_prefix("swell=").to_float()
 	_lighten()
 	if args.has("before"):
 		_level.get_node("Marea").free()
@@ -81,6 +80,7 @@ func _film(folder: String, still: bool) -> void:
 	DirAccess.make_dir_recursive_absolute(folder)
 	_level.show_light(_shot["light"])
 	_sea().level = _shot["sea"][0]
+	_roughen(_shot.get("swell", 0.22))
 	_eye.fov = _shot.get("fov", 50.0)
 	_eye.look_at_from_position(_point("eye"), _point("at"))
 	_eye.make_current()
@@ -107,6 +107,8 @@ func _film(folder: String, still: bool) -> void:
 		_sea().level = lerpf(_shot["sea"][0], _shot["sea"][1], smoothstep(0.0, 1.0, share))
 		if _shot.has("wren"):
 			_step()
+		if _shot.get("stiff", false):
+			_hold_stiff()
 		await get_tree().physics_frame
 		var kept := tick in [0, last] if still else tick >= begins and tick % every == 0
 		if not kept:
@@ -118,6 +120,22 @@ func _film(folder: String, still: bool) -> void:
 		await _draw()
 		get_viewport().get_texture().get_image().save_jpg(file, 0.93)
 		print(file.get_basename().right(20), " at ", Time.get_ticks_msec() / 1000, " s")
+
+
+func _roughen(swell: float) -> void:
+	_sea().swell = swell
+	for drawn: MeshInstance3D in _level.find_children("*", "MeshInstance3D", true, false):
+		for paint: Material in [drawn.material_override, drawn.material_overlay]:
+			if paint is ShaderMaterial and paint.get_shader_parameter(&"sea_map") != null:
+				paint.set_shader_parameter(&"swell", swell)
+
+
+func _hold_stiff() -> void:
+	var works: TideWorks = _level.get_node("Marea")
+	var bob := works._wave(TideWorks.BOAT) * 0.5
+	works.hull.place = works._boat_at(TideWorks.boat_pose(_sea().level), bob)
+	works.hull.speed = Vector3.ZERO
+	works.hull.turning = Vector3.ZERO
 
 
 func _draw() -> void:

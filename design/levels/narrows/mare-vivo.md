@@ -77,4 +77,14 @@ Costi **stimati** in millisecondi di processore sul PC, salvo dove scritto; la s
 - **Fondo:** chiglia e due gambe toccano la sabbia. In secca si corica da sola di circa 6 gradi verso il mare.
 - **Wren:** 62 kg dove sta in piedi. Sul fianco la barca si inclina di circa 2 gradi; se salta dentro, riceve il colpo.
 - **Risparmio:** in secca e ferma non calcola niente; oltre 110 m dalla telecamera sta dove la metterebbe il mare fermo.
+- **Misurato nel porto con la piena** (40 secondi simulati nel cloud, onde di [maree.md](maree.md) passo 4):
+
+  | Mare | Su e giù | Beccheggio | Rollio | Tiro più forte di una cima |
+  | --- | --- | --- | --- | --- |
+  | Di oggi (onda di 22 cm al largo) | 25 cm | da -3 a +4 gradi | da -4 a +3 gradi | circa 210 kg |
+  | Mosso (45 cm) | 46 cm | da -10 a +7 gradi | da -9 a +9 gradi | circa 250 kg; negli incavi la chiglia tocca la sabbia |
+
+- **Costo:** 0,034 ms per passo di fisica nel cloud; sul PC non misurato.
+- **Prove:** `tests/unit/levels/test_floating_hull.gd` e `tests/integration/levels/test_tide_works.gd`: Wren sale, resta a bordo 10 secondi con il mare mosso e scende.
+- **Non fatto:** la barca non imbarca acqua, non affonda e non urta i muri. Le onde alte della prova «mosso» non sono un tempo del gioco: servono a vedere la differenza.
 - **Codice:** `zone/floating_hull.gd` (i conti, senza scena) e `zone/tide_works.gd`. Lo stesso scafo servirà per zattera, botti e barca della cantina.

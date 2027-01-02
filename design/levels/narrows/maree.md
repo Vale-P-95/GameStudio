@@ -173,6 +173,8 @@ Dalle immagini, per i passi dopo: con la piena la barca sotto la gru e il pontil
 
 ## Passo 3: che cosa segue l'acqua
 
+**Dal 2/1/2027 la barca galleggia con il suo peso e quattro cime:** [mare-vivo.md](mare-vivo.md).
+
 Si accende con la marea (Y, oppure `tide=1`); spenta, il porto è quello di sempre, con la barca sui cavalletti e gli approdi bassi. Codice in `zone/tide_works.gd`, modelli da `zone/marea_pezzi.py`.
 
 | Cosa | Con la secca | Con la piena |

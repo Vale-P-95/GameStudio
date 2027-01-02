@@ -65,7 +65,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** Una barca sale, rolla, beccheggia e si sposta secondo le onde, il suo peso, le cime, il fondo e chi sale a bordo.
 - **Stato:** spenta. Barca sotto la gru del porto, con la marea (Y).
 - **Dove sta:** `src/levels/narrows_porto/zone/floating_hull.gd`, `src/levels/narrows_porto/zone/tide_works.gd`, [mare vivo](../../design/levels/narrows/mare-vivo.md).
-- **Costo:** sul PC **non misurato**.
+- **Costo:** 0,034 ms per passo nel cloud; sul PC **non misurato**.
 - **Fonte:** adattata: spinta sulle parti immerse ([Kerner](https://gamedeveloper.com/programming/water-interaction-model-for-boats-in-video-games)); colonne al posto dei triangoli.
 - **Problema:** la barca andava solo su e giù e le cime erano disegno.
 - **Come funziona:** dieci colonne, due per fetta, messe a 1/√3 della mezza larghezza: così rollano come lo scafo intero. Ognuna spinge quanto l'acqua che sposta; la pendenza dell'onda e l'acqua che va e viene la portano; le cime tirano solo da tese; i piedi toccano la sabbia. La mappa del mare sotto le colonne si rilegge una per volta.

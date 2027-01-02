@@ -214,6 +214,8 @@ func test_the_boat_rides_the_waves_and_rougher_seas_move_it_more() -> void:
 	assert_float(calm.y).is_greater(0.005)
 	assert_float(rough.x).is_greater(calm.x * 1.3)
 	assert_float(rough.length()).is_less(1.2)
+	for line in _works._lines:
+		assert_int(line.get_surface_count()).is_equal(1)
 	var off := _works.hull.place.origin - Vector3(TideWorks.BOAT.x, 0.0, TideWorks.BOAT.y)
 	assert_float(Vector2(off.x, off.z).length()).is_less(1.5)
 

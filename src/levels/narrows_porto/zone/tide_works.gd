@@ -162,6 +162,8 @@ func _switch(on: bool) -> void:
 		shape.set_deferred(&"disabled", on)
 	_raft_works.run_over(_wheels if on else null)
 	set_physics_process(on)
+	# Without lamps a finished corner rests: the lines and the stones would never be drawn.
+	set_process(on)
 	_sea.pushers.clear()
 	if on:
 		_start()
