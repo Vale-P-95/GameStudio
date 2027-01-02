@@ -340,8 +340,8 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
   | Pineta, mezzogiorno | 41,3 (39) | 46,9 (44) | 41,6 | 47,7 |
   | Pineta, tramonto | 38,1 (36) | 42,6 (40) | 38,5 | 43,6 |
 
-  Le normali scritte dal motore erano quasi tutto il costo. Nel confronto del PC ridotto a 960 × 540 per foto la luminosità media cambia di 0,03-0,42 su 255 e di 2 al massimo in una zona (1/16 × 1/9 dell'immagine). Cloud, scena di prova con FSR 2: differenza media 0,6 su 255 dall'occlusione del motore. Toglie la riga scura che quella del motore lascia sul bordo basso dell'immagine.
-- **Limiti:** non vede il rilievo finto delle texture né le normali piegate delle chiome. A risoluzione piena con MSAA nel cloud non si vede nessuna delle due occlusioni: da guardare sul PC. Nelle stanze con un ambiente proprio si fa da parte.
+  Le normali scritte dal motore erano quasi tutto il costo. Nelle 16 foto QHD del PC la luminosità media cambia di 0,04-0,45 su 255; stivali, erba, sassi e piedi dei muri a occhio sono uguali. Cambia di più un gruppo di foglie dietro il tronco della gomena, al promontorio: fino a 26-35 su 255 più chiaro in un riquadro di 40 pixel, perché questa non legge le normali piegate delle chiome. Cloud, scena di prova con FSR 2: differenza media 0,6 su 255 dall'occlusione del motore. Toglie la riga scura che quella del motore lascia sul bordo basso dell'immagine.
+- **Limiti:** non vede il rilievo finto delle texture né le normali piegate delle chiome. A risoluzione piena con MSAA nel cloud non si vede nessuna delle due; sul PC anche lì le due immagini sono quasi uguali. Nelle stanze con un ambiente proprio si fa da parte.
 
 ### Ombre d'orizzonte
 - **Che cosa fa:** Dà alle cose lontane l'ombra di colline e case senza ridisegnarle tutte.
