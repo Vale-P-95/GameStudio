@@ -494,7 +494,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Foglie lette meno fini con FSR 2
 - **Che cosa fa:** Con FSR 2 le immagini delle foglie si leggono alla finezza che decide il motore, senza la nitidezza in più chiesta dal nostro shader.
-- **Stato:** in prova: misurata sul PC, supera la soglia; aspetta la scelta di Valerio perché toglie un po' di nitidezza.
+- **Stato:** in prova: misurata sul PC, resta per scelta di Valerio (D-150); entra con la PR 1121.
 - **Dove sta:** variabile globale `leaf_sharpness` (`project.godot`), letta da `foglie_porto.gdshaderinc` e `chiome_alberi.gdshaderinc`; la imposta `shore_plants.gd` (`sharpness_for`).
 - **Costo:** un po' di nitidezza. Fa guadagnare fino a 0,58 ms.
 - **Fonte:** codice di Godot 4.7.2 ([ricerca](../ricerche/alleggerimento/tecniche-nuove-giro-2-2027-01-02.md), n. 5).
@@ -503,7 +503,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** vale 0 con FSR 2 e 1 senza: a risoluzione piena le foglie restano come prima.
 - **Come si usa:** confronto con `tools/godot/harbour_leaves.tscn`, voce "immagini lette più fini", e `tools/misure/foglie_confronto.py`.
 - **Misurato:** cloud, scena ridotta, 640 × 360 con FSR 2 al 67%, camera ferma: cambia il 5% dei punti; nitidezza -2,5% sulle piante basse e -6% su pini e alberi; luce della scena quasi uguale (-0,1 e +0,5 su 255). In movimento il brulichio non cambia, ma quella ripresa è a bassa risoluzione. PC (a5ff1a1df, QHD, FSR 2 al 67%, 2/1/2027, un solo avvio, tolta dalla versione nuova): fino a 0,58 ms; cambia il 3-10% dei punti, nitidezza -1,3-2%, aghi di pino al tramonto un po' più chiari; in movimento sfarfallio uguale entro lo 0,3%, in pineta al tramonto +2%.
-- **Limiti:** le ottimizzazioni non devono ridurre i dettagli: senza il sì di Valerio non entra.
+- **Limiti:** toglie circa il 4% di nitidezza agli aghi (QHD, pineta): Valerio l'ha vista e accettata.
 
 ### Foglie senza rilievo dal secondo livello
 - **Che cosa fa:** Le piante basse oltre i primi metri (5-8 secondo la pianta) non leggono più il rilievo della singola foglia.
