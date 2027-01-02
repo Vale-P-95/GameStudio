@@ -86,6 +86,8 @@ func _set_stage() -> void:
 	shape.position.y = -FLOOR.y * 0.5
 	ground.add_child(shape)
 	_stage.add_child(ground)
+	# The old body and its weapons: with the realistic Wren they are not loaded at all.
+	ProjectSettings.set_setting(RealWren.SETTING, false)
 	_player = (load(PLAYER) as PackedScene).instantiate()
 	_player.read_device_input = false
 	_stage.add_child(_player)

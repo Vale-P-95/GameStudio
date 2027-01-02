@@ -334,6 +334,18 @@ Richiesta di Valerio. Sedici idee numerate (creature, personaggi, ambienti, ogge
 | I-163 | Pennellata d'inchiostro sulle parti veloci durante i colpi | Smear frames dell'animazione disegnata (conoscenza generale) | Seconda copia della mesh tirata indietro, del colore della creatura che asciuga in seppia. Provata nel prototipo `prototypes/anim_viva` | Animazione, Technical art | Media | scartata (Valerio, 25/12/2026): si legge come una macchia nera che si sposta sul corpo |
 | I-164 | Il giocatore sceglie la visuale dalle opzioni | Valerio, 27/12/2026 | Voce «Visuale» con Proposta, Vicina, Media, Lontana e Quasi al centro: stesso sistema, valori diversi. «Molto a sinistra» esclusa finché dà scatti vicino ai muri. [Filmati](https://claude.ai/artifact/UMM1y9DJW9cMjE4Y89w7Vn) | UI/UX, Animazione | Media | proposta, per il futuro |
 
+### Ottimizzazione dagli altri studi (02/01/2027)
+
+Richiesta di Valerio. Dettagli, fonti e prove piccole in [altre tecniche degli studi](ricerche/alleggerimento/tecniche-nuove-2027-01-02.md). Nessuna è provata.
+
+| ID | Idea | Fonte | Come la adattiamo | Destinataria | Priorità | Stato |
+| --- | --- | --- | --- | --- | --- | --- |
+| I-165 | A memoria piena restano sulla scheda le immagini di lavoro dello schermo, non le texture | Libreria di memoria di AMD; ARK: Survival Ascended | Prima si prova Direct3D 12 con la zavorra; poi si decide se cambiare driver o modificare Godot | Prestazioni | Alta | proposta |
+| I-166 | Niente vento sulle piante lontane | Fortnite, Horizon Zero Dawn | Materiale fermo per il terzo livello delle piante basse, come negli alberi nuovi | Prestazioni, Piante | Alta | proposta |
+| I-167 | Pini con ritaglio netto quando c'è FSR 2 | Lettura del codice di Godot | I bordi sfumati servivano all'MSAA, che con FSR 2 è spento | Prestazioni, Piante | Media | proposta |
+| I-168 | Le ombre delle lanterne restano ferme: niente piante col vento, Wren solo dalla più vicina | Cyberpunk 2077 | Strati separati per chi fa ombra a ogni lanterna | Prestazioni, Luci | Media | proposta |
+| I-169 | Una lettura di texture a caso al posto di molte, mediata nel tempo | NVIDIA, 2024 | Un solo materiale di prova con FSR 2 | Prestazioni | Bassa | proposta |
+
 ## Schede per gioco di riferimento
 
 | Gioco | Cosa funziona e perché | Cosa evitare | Idee |

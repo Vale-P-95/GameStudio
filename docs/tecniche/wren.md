@@ -433,10 +433,35 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Normali delle forme correttive:** si calcolano nella posa finita e si riportano indietro attraverso le ossa. Calcolate a riposo lasciavano segni scuri dove le ossa si mescolano molto.
 - **Limiti:** sulla nuca, sotto i capelli, da molto vicino resta una lieve differenza di tono; di schiena la vista approvata è più arancione del modello. Mancano le versioni per la distanza.
 
+### Stivali, cintura e bracciale
+- **Che cosa fa:** Mette addosso al corpo nuovo stivali con risvolto, cintura con fibbia, borsa e pendenti, e bracciale allacciato, costruiti come oggetti veri.
+- **Stato:** in prova. Approvati da Valerio (D-129); non sono nel gioco.
+- **Dove sta:** [script](../../tools/blender/wren/accessori/README.md).
+- **Costo:** 27.978 triangoli (stivali 15.006, bracciale 3.764, cintura e borsa 6.776, ferri 2.432), due fogli di texture da 2048. Tolti i piedi e i calzoni dentro lo stivale, il personaggio ne perde circa 23 mila. Millisecondi sul PC non misurati.
+- **Fonte:** nostra.
+- **Immagine:** [figura intera](../../production/qa/evidence/wren-vestiti/13-tavola-intero.jpg), [pezzi da vicino](../../production/qa/evidence/wren-vestiti/13-tavola-pezzi.jpg), [pose](../../production/qa/evidence/wren-vestiti/13-tavola-pose.jpg)
+- **Problema:** gli accessori vecchi erano tagliati dal modello generato, fusi con il vestito e senza chiusure vere.
+- **Come funziona:** ogni pezzo è una griglia regolare con misure in metri, così cuciture, fori e punti si disegnano in millimetri. Lo stivale nasce dalle sezioni di piede e polpaccio; le pieghe vengono da cuoio più lungo dello spazio che ha, lasciato assestare una volta sola sopra la gamba. La cintura si scrive in coordinate proprie (lungo il giro, in altezza, in fuori). Il farsetto sotto la cintura prende i suoi stessi pesi e le sue stesse forme correttive. I pendenti sono una striscia di nodi che cade per gravità, non si allunga e poggia su farsetto e coscia, calcolata una volta per ogni forma dell'anca (`pendente` in `monta.py`); a coscia alta quello davanti resta coperto dalla piega dell'anca. La borsa è rigida: quando la coscia sale si apre in fuori e scorre lungo la cintura fino a 8 cm. I calzoni si stringono piano da metà coscia alla bocca dello stivale, tenendo le loro pieghe. La pelle sotto il bracciale rientra di 4,8 mm.
+- **Colore:** mediana in Godot contro tavola indossata, differenza ΔE00: risvolto 0,5, gambale 2,0, borsa 2,4, bracciale 1,8, cintura 2,6.
+- **Limiti:** il contatto fra pelle, panno e cuoio è stata controllato solo a occhio nelle pose di prova, non misurato. La borsa contro farsetto e calzoni, calcolata con il farsetto corto: 4 mm al massimo da accosciato, 12 mm in un punto con la coscia a 90° (prima circa 25). La suola porta il terreno 10 mm sotto il piede nudo. Nessuna versione per la distanza.
+- **Provato e scartato:** pendenti rigidi su un cardine (E-270101-pendenti-cintura-wren-rigidi-coscia); stringere i calzoni solo sotto il ginocchio: restava uno scalino (E-270101-scalino-calzoni-wren-ginocchio).
+
+### Farsetto accorciato senza risimularlo
+- **Che cosa fa:** alza l'orlo di un capo già approvato senza cambiarne forma, pieghe e trapunta.
+- **Stato:** in prova. Approvato da Valerio (D-131); non è nel gioco.
+- **Dove sta:** `03c_accorcia.py` in [vestiti](../../tools/blender/wren/vestiti/README.md).
+- **Costo:** farsetto da 13.660 a 13.144 triangoli, stesse 30 forme. Millisecondi sul PC non misurati.
+- **Fonte:** nostra.
+- **Immagine:** [riferimento, prima e dopo](../../production/qa/evidence/wren-vestiti/14-farsetto-corto.jpg), [due lunghezze](../../production/qa/evidence/wren-vestiti/14-farsetto-due-lunghezze.jpg), [pose](../../production/qa/evidence/wren-vestiti/14-farsetto-pose.jpg)
+- **Problema:** togliere le file di quadrati in basso lascia un orlo a scalini; schiacciare la falda deforma la trapunta; risimulare cambia un capo approvato.
+- **Come funziona:** la rete di quadrati scorre in su lungo la stoffa di prima. Ogni punto prende posizione, pesi e forme correttive dal punto di stoffa su cui arriva. Orlo, laccio e cuciture si ridisegnano alla quota nuova. I calzoni restano accesi fino a 55 mm sopra l'orlo, perché a braccia alzate il farsetto sale, e il loro rientro comincia sotto l'orlo, altrimenti sul fianco si vede un gradino.
+- **Misurato:** sulla tavola 3 l'orlo sta a 94-96 cm, sul modello era a 86: la differenza è 8 cm, non i 5 stimati prima. Ora è a 94.
+- **Limiti:** sotto l'orlo si vede l'allacciatura dei calzoni, che nella tavola è una patta cucita. Le pose di corsa sono di prova, non l'animazione del gioco.
+
 ### Giacca di cuoio sopra il farsetto
 
 - **Che cosa fa:** veste il corpo nuovo con la giacca di cuoio aperta, maniche arrotolate e fodera di lino, che segue il busto anche a braccia aperte.
-- **Stato:** in prova. Approvata da Valerio (D-128); non è ancora nel gioco.
+- **Stato:** in prova. Approvata da Valerio (D-130); non è ancora nel gioco.
 - **Dove sta:** [script](../../tools/blender/wren/vestiti/README.md), capo `giacca`.
 - **Costo:** 14.992 triangoli e 38 forme correttive; con gli altri tre capi circa 61 mila sugli 84 mila previsti. Maniche e busto della camicia e il dietro del farsetto si spengono sotto la giacca. Millisecondi e memoria sul PC non misurati.
 - **Fonte:** nostra.

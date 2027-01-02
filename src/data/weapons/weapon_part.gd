@@ -20,7 +20,7 @@ enum Slot { HEAD, HAFT, BINDING }
 ## Model of the part (a GLB). A Haft's origin is the grip and it carries the
 ## HeadSocket and BindingSocket markers; Heads and Bindings grow along -Z
 ## from their origin. Null shows nothing for this part (see WeaponVisual).
-@export var visual: PackedScene
+@export_file("*.glb", "*.tscn") var visual_path := ""
 
 @export_group("Head")
 @export var damage: float = 10.0
@@ -38,6 +38,13 @@ enum Slot { HEAD, HAFT, BINDING }
 @export var posture: float = 10.0
 ## Fraction of damage a block stops, 0..1.
 @export_range(0.0, 1.0) var guard: float = 0.7
+
+## The models, read from disk only when something shows them (see LazyScene).
+var visual: PackedScene:
+	get:
+		return LazyScene.fetch(visual_path)
+	set(value):
+		visual_path = LazyScene.path_of(value)
 
 
 ## True if the part can go on a weapon of `family_id`.

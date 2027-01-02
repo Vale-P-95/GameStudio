@@ -84,7 +84,7 @@ python assets/art/3d/weapons/scripts/link_weapon_materials.py   # dalla radice, 
 
 ## Armi intere dai concept (`hero/`, 21/12/2026)
 
-Un modello intero per famiglia, fatto dal concept Higgsfield con il metodo delle creature (riferimento pulito, Hunyuan 3D v3, `tools/creature_pipeline` con texture 4K). `scripts/prepare_hero_weapon.py -- <in.glb> <out.glb> --length L --grip G` mette l'impugnatura all'origine e la testa su +Y. Se un'arma ha `hero_scene`, `WeaponVisual` usa il modello intero al posto dei tre pezzi e lo gira di 90°, così la testa guarda -Z come i pezzi (E-27). `hero_roll_degrees` lo ruota sul proprio asse se il filo sta dal lato sbagliato rispetto al colpo; `trail_span` dice dove inizia e finisce la scia.
+Un modello intero per famiglia, fatto dal concept Higgsfield con il metodo delle creature (riferimento pulito, Hunyuan 3D v3, `tools/creature_pipeline` con texture 4K). `scripts/prepare_hero_weapon.py -- <in.glb> <out.glb> --length L --grip G` mette l'impugnatura all'origine e la testa su +Y. Se un'arma ha `hero_scene_path`, `WeaponVisual` usa il modello intero al posto dei tre pezzi e lo gira di 90°, così la testa guarda -Z come i pezzi (E-27). `hero_roll_degrees` lo ruota sul proprio asse se il filo sta dal lato sbagliato rispetto al colpo; `trail_span` dice dove inizia e finisce la scia.
 
 | File | Lunghezza | Impugnatura (frazione dal fondo) | In uso |
 | --- | --- | --- | --- |
@@ -143,7 +143,7 @@ Armi intere costruite in Blender senza crediti: ogni arma nelle finiture di tre 
 | Mazzafrusti (con ossa per l'oscillazione) | `bell_flail`, `netted_stone`, `spiked_ball`, `threshing_bar`, `triple_sticks` | come sopra |
 | Ganci | `anchor`, `bone_hook`, `chain_hook`, `harpoon`, `reel_grapnel` | come sopra |
 | Gemelle | `awl`, `binding_knife`, `chisel`, `corded_knife`, `cutter`, `needle`, `pruning_hook`, `twin_sickle` | come sopra |
-| Cinghia per portarle | `stow_frog` | `Weapon.stow_holder` |
+| Cinghia per portarle | `stow_frog` | `Weapon.stow_holder_path` |
 | Balestre e dardi | `carved_crossbow`, `crank_crossbow`, `hunting_crossbow`, `lever_crossbow`, `light_crossbow`, `linden_crossbow`, `bolt` | come sopra |
 
 - **In mano e riposte.** I mazzafrusti usano `*_hand.tscn` con `SlingSwing`, le balestre `CrossbowVisual` (corda e dardo). `stow_frog` (`scripts/regional_holder.py`) è la cinghia che tiene l'arma sulla schiena.
@@ -165,7 +165,7 @@ Confronti con le tavole: `production/qa/evidence/armi-regionali/`.
 `cedar_marking_maul`, `plains_coulter_blade`, `narrows_line_caster` (con `narrows_bolt`), `scrivenhold_parted_dividers` (e `_off`, la metà della mano sinistra), dalle tavole in `assets/art/concept/weapons/`. Li disegna `scripts/land_uniques.py`.
 
 - **Nome della terra in una parola** (`cedar`, `plains`): gli script dividono il nome al primo `_`.
-- **Gemelle diverse**: `Weapon.off_hand_scene` è il modello della seconda metà; senza, la mano sinistra porta la stessa arma.
+- **Gemelle diverse**: `Weapon.off_hand_scene_path` è il modello della seconda metà; senza, la mano sinistra porta la stessa arma.
 - **Materiali**: 19 nuovi in `src/resources/weapons/surfaces/`, tutti sulle superfici 4K già condivise.
 - **Guardarle in gioco**: `tools/godot/weapon_sheet.tscn` (da ferme e in mano, in guardia, sulla schiena, nei colpi). Prove 13-15 in `production/qa/evidence/armi-regionali/`.
 
