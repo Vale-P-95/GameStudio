@@ -258,6 +258,19 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Controllo:** `tests/unit/player/test_wren_moves.gd` e `tests/integration/player/test_traversal.gd`. [Fotogrammi in Godot](../../production/qa/evidence/wren-definitivo/mosse-nel-gioco-godot.jpg).
 - **Limite:** la scala a pioli usa ancora le clip vecchie. Di lato in parete si ripete la salita. Accovacciato sul bordo l'asta della lancia sfiora la testa. Le mani si agganciano al muro, non alle singole pietre.
 
+### Presa della spada nel gioco
+- **Che cosa fa:** tiene le dita di Wren chiuse sull'impugnatura, sia con la spada ferma nei colpi sia con la spada abbassata.
+- **Stato:** in prova; aspetta il sì di Valerio.
+- **Dove sta:** `src/gameplay/player/sword_grip.gd`, con i dati `wren_impugnatura.json` calcolati da `impugna.py`; misura con `presa.py`, foto con `tools/godot/sword_grip.gd` ([gioco](../../tools/blender/wren/gioco/README.md)).
+- **Costo:** 15 ossa girate e una lettura della posa a fotogramma, nessuna texture. Millisecondi sul PC non misurati.
+- **Fonte:** nostra; il riferimento è la tavola approvata della presa a una mano.
+- **Immagine:** [riferimento, prima e dopo](../../production/qa/evidence/wren-impugnatura/0-riferimento-prima-dopo.jpg), [dita](../../production/qa/evidence/wren-impugnatura/1-dita.jpg), [dorso](../../production/qa/evidence/wren-impugnatura/2-dorso.jpg), [figura intera](../../production/qa/evidence/wren-impugnatura/3-figura.jpg)
+- **Problema:** da fermo e in cammino il gioco abbassava la spada di 38 gradi dentro un pugno chiuso, e le dita restavano ferme. La mano entrava nella guardia anche nei colpi.
+- **Come funziona:** due prese calcolate sulla pelle vera, una ferma e una con la spada bassa, in cui le dita toccano il manico senza entrarci e il pollice si posa su indice e medio. Nel gioco un modificatore dello scheletro passa dall'una all'altra insieme alla spada, e lascia libera la mano quando la mossa la apre. Con la spada bassa il polso aiuta di 12 gradi. Busto, braccia e gambe restano quelli delle mosse approvate.
+- **Misurato (2/1/2027, cloud):** spada bassa: pelle dentro il manico da circa 15 a 3,9 mm, dentro la guardia da 17-18 a 2,5 mm. Nei colpi: da 5,4 a 3,1 mm e da 14,6 a 2,4 mm. La lama nei colpi ha la stessa direzione di prima. In estrazione e rinfodero la mano si scostava dalla spada fino a 47 mm, ora al massimo 7.
+- **Trappole:** le pose lette fuori dal segnale `skeleton_updated` non hanno i modificatori. La spada nel fodero va letta allo stesso istante della mano.
+- **Limiti:** nel colpo leggero, verso un terzo di secondo, la mano sinistra attraversa spada e mano destra di 1-2 cm. Era già così: spostarla chiede fino a 9 cm, cioè cambiare un colpo approvato. Spada e fodero vanno ricontrollati quando cambiano forma, non quando cambiano solo le texture.
+
 ### Estrazione e rinfodero della spada
 - **Che cosa fa:** Wren tira fuori la spada dal fodero e ce la rimette, anche mentre cammina o corre.
 - **Stato:** in prova. Montata il 30/12; aspetta il parere di Valerio con il gioco in mano.

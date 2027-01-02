@@ -8,6 +8,9 @@ Dal personaggio montato da [accessori](../accessori/README.md) ai file in `asset
 | `godot --headless --path <progetto> -s ossa.gd -- <vestito.glb> <correttive.json> <ossa.json>` | matrici delle ossa nelle pose su cui sono nate le forme di spalla e anca; serve a `corpo.py` |
 | `corpo.py <vestito.glb> <wren_intero.glb del 28/12> <texture> <uscita> [ossa.json]` | toglie i pezzi sempre coperti, alza di 10 mm per la suola, versioni per la distanza, ombra leggera, fogli ritagliati. Con `ossa.json` sistema anche borsa, pendagli, vita e pieghe a punta (`cintura.py`). Stampa `PORI_CORPO`, da riportare in `wren_materiali.gd` |
 | `mosse.py <wren_intero.glb del 28/12> <wren_intero.glb nuovo> <mosse di prima> <uscita>` | porta le mosse sullo scheletro nuovo, con elsa e manovella |
+| `impugna.py <cartella definitivo> <uscita.json>` | calcola le due prese della spada, ferma e bassa, sulla pelle vera (circa 25 s; vuole scipy, trimesh, rtree). Scrive `wren_impugnatura.json` |
+| `godot --fixed-fps 60 --path <progetto> -s tools/godot/sword_grip.gd -- <uscita> <pixel> <scena:istanti:viste>` | foto e pose della mano sulla spada nel gioco vero |
+| `presa.py` | misura quanto la pelle entra in manico e guardia nelle pose scritte dal comando sopra |
 | `orecchio.py <volto_colore.png> <uscita.png>` | pelle pulita dietro le orecchie. Una volta sola |
 
 Senza giacca (D-138) è il modo normale; `GIACCA=1 python corpo.py …` la rimonta e copre maniche della camicia e spalle del farsetto. `dettagli.py`, chiamato da `corpo.py`, rifà suola, tacco e fibbia e li disegna nei fogli.

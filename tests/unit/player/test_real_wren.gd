@@ -101,3 +101,17 @@ func test_a_point_in_the_ground_is_lifted_just_out_of_it() -> void:
 		Vector2(arm.x, arm.z).angle(), 0.001
 	)
 	assert_vector(RealHands.lift(arm, -0.7) * arm).is_equal_approx(arm, Vector3.ONE * 0.001)
+
+
+func test_the_grip_lets_go_of_an_open_hand() -> void:
+	var fist := Quaternion(Vector3.RIGHT, 1.5)
+	assert_float(SwordGrip.closeness(fist, fist)).is_equal_approx(1.0, 0.001)
+	assert_float(SwordGrip.closeness(Quaternion(Vector3.RIGHT, 0.4), fist)).is_equal(0.0)
+
+
+func test_both_grips_move_the_same_fingers() -> void:
+	var data := SwordGrip.DATA.data as Dictionary
+	assert_int((data["ferma"]["dita"] as Dictionary).size()).is_equal(15)
+	assert_array(data["bassa"]["dita"].keys()).contains_exactly_in_any_order(
+		data["ferma"]["dita"].keys()
+	)

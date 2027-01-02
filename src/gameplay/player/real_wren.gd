@@ -112,8 +112,8 @@ const BLENDS := {
 	&"Furtivo_Sale": 0.15,
 	&"Furtivo_Fermo": 0.35,
 }
-## Degrees the point sinks in the loose fist when no blow is under way.
-const LOWERED := 38.0
+## Seconds in which the sheath slides under the left hand, to meet the sword as the right holds it.
+const SLIP := 0.2
 ## Where the two rings of the sheath hang from the belt, in the space of the model at rest:
 ## the mouth is forward, the point back and a little out, clear of the leg.
 const SHEATH_RING := Vector3(0.192, 0.985, 0.046)
@@ -146,6 +146,8 @@ var _seat: Transform3D
 ## DRAW, SHEATHE or nothing, its second, and the blow that waits for the sword.
 var _sword_move: StringName
 var _sword_time := 0.0
+## The second of it the arms are showing: the pose asked on a tick is seen on the next one.
+var _shown_time := 0.0
 var _waiting: StringName
 ## Drawn with its own key and not used yet: it stays out until she asks again.
 var _kept_out := false
@@ -156,6 +158,7 @@ var _pick_at := Vector3.ZERO
 var _picked: Node3D
 var _picked_scale := Vector3.ONE
 var _hands: RealHands
+var _grip: SwordGrip
 var _faces: Array[MeshInstance3D] = []
 var _phase := 0.0
 var _still_time := 0.0
@@ -163,7 +166,10 @@ var _gesture: StringName
 var _next_gesture := 0
 var _state_time := 0.0
 var _calm := 0.0
+## The sword in the hand of the clips, where the sheath of a draw waits for it, and from there,
+## in its own axes (m), to where the fingers really hold it.
 var _sword_grip: Transform3D
+var _sword_slip := Vector3.ZERO
 var _lowered := 0.0
 var _air_time := 0.0
 var _jump: StringName
@@ -612,6 +618,9 @@ func _add_modifiers() -> void:
 	_hands.player = player
 	_hands.fit(clip_data(CRANK)["prese"])
 	skeleton.add_child(_hands)
+	_grip = SwordGrip.new()
+	_grip.name = "SwordGrip"
+	skeleton.add_child(_grip)
 	# Last: they round the joints of whatever pose the others have left.
 	LimbHelpers.attach(skeleton)
 	LimbCorrectives.attach(skeleton, CORRECTIVES.data)
@@ -653,6 +662,7 @@ func _mount_sword() -> void:
 	var rest := skeleton.get_bone_global_rest(skeleton.find_bone("DEF-hand.R"))
 	_hand_sword.transform = rest.affine_inverse() * at_rest
 	_sword_grip = _hand_sword.transform
+	_sword_slip = _sword_grip.affine_inverse() * _grip.firm.origin
 	hand.add_child(_hand_sword)
 	# The trail and the effects follow the pivot, which points along -Z.
 	player.weapon_pivot.visible = false
@@ -829,6 +839,7 @@ func _on_weapon_drawn_changed(drawn: bool) -> void:
 			start = second_at(clip_data(wanted), float(frame[7]))
 	_sword_move = wanted
 	_sword_time = start
+	_shown_time = start
 	_sword_clip.animation = StringName("sword/" + wanted)
 	_blend.request(0.16)
 
@@ -854,6 +865,7 @@ func _end_sword() -> void:
 func _run_sword(delta: float) -> void:
 	if _sword_move == &"":
 		return
+	_shown_time = _sword_time
 	_sword_time += delta * (HURRY if _waiting != &"" else 1.0)
 	if _sword_time >= float(clip_data(_sword_move)["dura"]):
 		_end_sword()
@@ -869,7 +881,7 @@ func _carry_sword(delta: float) -> void:
 		player.weapon_drawn = false
 	var in_hand := player.weapon_drawn and not clip in [&"Climb_Up", &"Ledge_Pull"]
 	if _sword_move != &"":
-		in_hand = not is_sheathed_at(_sword_move, clip_data(_sword_move), _sword_time)
+		in_hand = not is_sheathed_at(_sword_move, clip_data(_sword_move), _shown_time)
 	_hand_sword.visible = in_hand
 	_sheathed_sword.visible = not in_hand
 	_place_sheath(delta)
@@ -880,12 +892,9 @@ func _carry_sword(delta: float) -> void:
 	if _sword_move == DRAW:
 		firm = _sword_time < float(clip_data(DRAW)["dura"]) - 0.25
 	_lowered = move_toward(_lowered, 0.0 if firm else 1.0, delta * (9.0 if blow else 4.0))
-	_hand_sword.transform = _sword_grip
-	var blade := _hand_sword.global_basis.y.normalized()
-	var axis := blade.cross(Vector3.DOWN)
-	if _lowered > 0.0 and axis.length() > 0.05:
-		var turn := minf(deg_to_rad(LOWERED) * _lowered, blade.angle_to(Vector3.DOWN) * 0.7)
-		_hand_sword.global_basis = Basis(axis.normalized(), turn) * _hand_sword.global_basis
+	_hand_sword.transform = _grip.sword_at(_lowered)
+	_grip.lowered = _lowered
+	_grip.held = 1.0 if in_hand or _sword_move != &"" else 0.0
 	if in_hand and not blow:
 		_keep_off_ground(_hand_sword, BLADE_TIP)
 
@@ -910,13 +919,26 @@ func _place_sheath(delta: float) -> void:
 		_keep_off_ground(_sheath, SHEATH_TIP)
 		return
 	var frames: Array = clip_data(_sword_move)["fodero"]
-	var at := clampf(_sword_time * 60.0, 0.0, frames.size() - 1.0)
+	var at := clampf(_shown_time * 60.0, 0.0, frames.size() - 1.0)
 	var a: Array = frames[floori(at)]
 	var b: Array = frames[ceili(at)]
 	var part := at - floorf(at)
 	var turn := Quaternion(a[0], a[1], a[2], a[3]).slerp(Quaternion(b[0], b[1], b[2], b[3]), part)
 	var mouth := Vector3(a[4], a[5], a[6]).lerp(Vector3(b[4], b[5], b[6]), part)
 	var basis := Basis(turn).scaled(Vector3.ONE * SWORD_SCALE)
+	mouth += basis * _seat.basis * _sword_slip * _slip()
 	_sheath.transform = _hips_rest * Transform3D(basis, mouth)
 	var out := lerpf(a[7], b[7], part) / SWORD_SCALE
 	_sheathed_sword.transform = Transform3D(_seat.basis, Vector3.DOWN * out)
+
+
+## How much the sheath gives way to the sword as it is held: all of it with the blade inside and
+## the hand closed on the hilt, nothing when one of the two is over.
+func _slip() -> float:
+	var span: Array = clip_data(_sword_move)["dentro"]
+	if is_sheathed_at(_sword_move, clip_data(_sword_move), _shown_time):
+		return _grip.closed
+	var gap := _shown_time - float(span[1])
+	if _sword_move == SHEATHE:
+		gap = float(span[0]) - _shown_time
+	return 1.0 - smoothstep(0.0, SLIP, gap)
