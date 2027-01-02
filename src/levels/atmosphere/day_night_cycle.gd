@@ -701,14 +701,14 @@ func _light_rooms(sun: DirectionalLight3D) -> void:
 
 
 ## Cloud shadows need a sun, and dawn and dusk bloom more than noon.
-func _apply_weather_light(env: Environment, sun_height: float, coverage: float) -> void:
+func _apply_weather_light(env: Environment, sun_up: float, coverage: float) -> void:
 	if _clouds != null:
 		_clouds.set_sky(
-			minf(sun_height * _shadow_weight, 1.3), clampf(coverage + _shadow_clouds, 0.0, 1.0)
+			minf(sun_up * _shadow_weight, 1.3), clampf(coverage + _shadow_clouds, 0.0, 1.0)
 		)
 	if env.glow_enabled:
-		env.glow_intensity = lerpf(0.55, 0.35, sun_height)
-		env.glow_hdr_threshold = lerpf(0.85, 1.0, sun_height)
+		env.glow_intensity = lerpf(0.55, 0.35, sun_up)
+		env.glow_hdr_threshold = lerpf(0.85, 1.0, sun_up)
 
 
 ## Rain, stronger wind and no sunbeams while a shower passes.
