@@ -236,6 +236,19 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Limiti:** il guadagno è vicino al rumore tranne dove si vede molto velo.
 - **Verdetto:** **Buona, guadagno trascurabile:** PC, QHD, 0,03 ms in media (fino a 0,25), 0 punti diversi in 18 viste. Full HD non misurato.
 
+### Velo bagnato solo su chi si può bagnare
+- **Che cosa fa:** Il velo d'acqua non si stende più sui pezzi che stanno sopra l'onda più alta del loro punto di riva.
+- **Stato:** scartata. Provata il 2/1/2027, non nel gioco.
+- **Dove sta:** nel commit c476054d della PR 1109, poi annullato (`harbour_sea.gd`, `wet`).
+- **Costo:** nessuno a schermo; un conto solo al caricamento.
+- **Fonte:** nostra.
+- **Esito in breve:** stessa immagine, nessun guadagno sul PC
+- **Problema:** il velo ridisegna per intero i pezzi vicini al mare: 704, 5,33 milioni di triangoli a pieno dettaglio. La regola usava la stessa altezza, 1,4 m, ovunque, anche dove le onde sono basse.
+- **Come funziona:** la mappa del mare dice quanto è alta l'onda in ogni metro. Lo shader non bagna niente sopra quell'altezza più lo spruzzo: i pezzi fermi che stanno tutti più su non ricevono il velo. Ciò che si muove (montacarichi, barche) lo tiene sempre.
+- **Misurato:** cloud, mezzogiorno: pezzi con il velo da 704 a 564. Triangoli nella vista, calcolati: banchina da 3,07 a 2,94 milioni, spiaggia da 3,40 a 3,28, rupi e porta quasi uguali. PC, 2/1/2027, commit 38401804 e c476054d: immagini uguali; in QHD da 0 a 0,3 fps in più, entro il rumore. In Full HD la spiaggia al tramonto è scesa in tutti e tre i giri, da 72,0 a 70,2 fps, per una causa non trovata.
+- **Limiti:** i pezzi tolti erano asciutti, e lì il velo si fermava già da solo prima dei conti pesanti.
+- **Verdetto:** **Scartata:** nessun guadagno misurabile in QHD, codice in più da mantenere.
+
 ### Schiuma e bagnato senza calcoli che si buttano
 - **Che cosa fa:** La schiuma e il bagnato lasciati dal mare (pietra, sabbia, grigio) saltano i conti che non arrivano nell'immagine.
 - **Stato:** nel porto di prova
