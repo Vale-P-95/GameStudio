@@ -250,8 +250,20 @@ func _sail(delta: float) -> void:
 		for to: float in [-1.0, 1.0]:
 			var end := hull.place * Vector3(to * 1.3, 0.0, 0.0)
 			_sea.pushers.append(Vector4(end.x, end.z, 0.85, push * hull.wetted))
+		_stir()
 	elif hull.speed.length() < STILL and hull.turning.length() < STILL:
 		_resting_at = _sea.level
+
+
+## The waves the boat makes, and those it stops, where the sea works them out.
+func _stir() -> void:
+	if _sea.stirred == null:
+		return
+	var at := hull.place.origin
+	var top := _water_over(0, Vector2(at.x, at.z))
+	var yaw := atan2(-hull.place.basis.x.z, hull.place.basis.x.x)
+	var half := Vector2(BEAMS_HALF, BOAT_HALF.y)
+	_sea.stirred.press(1, at, yaw, half, clampf(top - at.y, 0.0, RIM), _water_goes(BOAT))
 
 
 ## Her weight where she stands, and the blow when she jumps in. True if she is aboard.

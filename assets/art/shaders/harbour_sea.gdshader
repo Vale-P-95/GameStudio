@@ -42,6 +42,11 @@ uniform int ripple_count = 0;
 // Things afloat that rock and push the water away: x, z, radius (m), how hard they push.
 uniform vec4 floats[4];
 uniform int float_count = 0;
+// Waves made by what moves in the water near who plays (StirredWater): slope, height, foam, with the
+// first corner (x, z) and the side (m) of that square; side 0: there are none.
+uniform sampler2D stirred : filter_linear, repeat_disable, hint_default_black;
+uniform vec2 stirred_corner = vec2(0.0);
+uniform float stirred_side = 0.0;
 // How hard it rains on the water.
 uniform float rain : hint_range(0.0, 1.0) = 0.0;
 
@@ -99,6 +104,14 @@ vec3 rings_at(vec2 at) {
 		sum.z += ring.w * smoothstep(0.2 + ring.z * 0.16, 0.02, far) * exp(-ring.z * 2.4);
 	}
 	return sum;
+}
+
+vec4 stirred_at(vec2 at) {
+	vec2 inside = (at - stirred_corner) / max(stirred_side, 0.001);
+	if (stirred_side <= 0.0 || any(lessThan(inside, vec2(0.0))) || any(greaterThan(inside, vec2(1.0)))) {
+		return vec4(0.0);
+	}
+	return textureLod(stirred, inside, 0.0);
 }
 
 vec2 floats_at(vec2 at) {
@@ -183,6 +196,7 @@ void vertex() {
 	float turns;
 	vec2 slope;
 	lifted = swell_height(at_rest, here, turns) + chop(at_rest, chop_share(here), slope);
+	lifted += stirred_at(at_rest).z;
 	VERTEX.y += lifted;
 }
 
@@ -317,8 +331,10 @@ void fragment() {
 	vec2 broad = slope + fine * ripple * 0.4;
 	slope += fine * ripple;
 	vec3 rings = ripple_count > 0 && away < 45.0 ? rings_at(at_rest) : vec3(0.0);
-	slope += rings.xy * 0.55;
-	broad += rings.xy * 0.55;
+	vec4 moved = stirred_at(at_rest);
+	rings = vec3(rings.xy * 0.55 + moved.xy, max(rings.z, moved.w));
+	slope += rings.xy;
+	broad += rings.xy;
 	if (float_count > 0) {
 		vec2 pushed = floats_at(at_rest);
 		slope += pushed;

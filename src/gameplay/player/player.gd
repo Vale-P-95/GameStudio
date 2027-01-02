@@ -68,6 +68,7 @@ var environment_speed_scale := 1.0
 var sprint_allowed := true
 ## Set by the level: height of the water surface under Wren, NAN on dry ground.
 var water_surface_y := NAN
+var water := PlayerWater.new()
 ## Set by the level: true on a road Wren has walked before (D-062).
 var on_known_road := false
 ## Sprint speed on a known road (m/s) and seconds to reach it, set by the level.
@@ -298,7 +299,7 @@ func _physics_process(delta: float) -> void:
 		_apply_gravity(delta)
 		var fall_speed := -velocity.y
 		PlayerStepUp.apply(self, delta)
-		move_and_slide()
+		water.slide(self)
 		_check_landing(fall_speed)
 	_update_lean(delta)
 	if camera_rig != null:
@@ -876,10 +877,10 @@ func _fit_hitbox(attack: AttackData) -> void:
 
 
 func _apply_gravity(delta: float) -> void:
-	if state == State.CLIMB or (is_on_floor() and velocity.y <= 0.0):
+	if state == State.CLIMB or water.rests(self):
 		return
 	var scale := stats.fall_gravity_scale if velocity.y < 0.0 else 1.0
-	velocity.y -= _gravity * scale * delta
+	velocity.y -= _gravity * water.weighs(scale) * delta
 
 
 func _set_state(new_state: State) -> void:

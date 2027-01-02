@@ -210,7 +210,8 @@ func _solid_meshes() -> Array:
 func _physics_process(delta: float) -> void:
 	if player == null:
 		return
-	if player.global_position.y < _sea.level - DROWNS:
+	# Where the water holds her up she swims.
+	if player.global_position.y < _sea.level - DROWNS and not _sea.alive:
 		_put(_firm.origin, player.visual.rotation.y)
 		_hide_jump()
 	elif player.is_on_floor() and player.state == Player.State.MOVE and _is_firm():

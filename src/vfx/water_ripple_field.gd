@@ -4,6 +4,9 @@
 class_name WaterRippleField
 extends Node
 
+## A ring began, drawn here or not.
+signal added(at: Vector3, strength: float)
+
 const GROUP := &"water_ripple_field"
 ## Rings alive at once; the same number as the array in `storybook_water.gdshader`.
 const MAX_RIPPLES := 12
@@ -55,6 +58,7 @@ func add(at: Vector3, strength: float = 1.0) -> void:
 	if _rings.size() >= MAX_RIPPLES:
 		_rings.pop_front()
 	_rings.append(Vector4(at.x, at.z, 0.0, strength))
+	added.emit(at, strength)
 
 
 ## Follows a wader by its feet and adds a ring every [constant CREATURE_STRIDE] metres.
