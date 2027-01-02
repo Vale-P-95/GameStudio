@@ -16,7 +16,8 @@ Su un repository privato minuscolo, con un solo file LFS da 1 MB:
 | --- | --- |
 | 1, senza istruzioni | Il clone automatico lascia il puntatore (132 byte). Poi l'agente che configura l'ambiente attiva LFS da solo e scarica il file |
 | 2, con l'avviso in cima ad `AGENTS.md` e lo script | File non scaricato. Il blocco però valeva solo nella configurazione isolata che l'agente si era creato, non nelle attività normali |
-| 3, con il blocco scritto nel clone e nella macchina | **Riuscito.** In un'attività nuova, su ambiente pubblicato: «BLOCCO ATTIVO», 132 byte, Godot 4.7.2. GameStudio si può collegare |
+| 3, con il blocco scritto nel clone e nella macchina | **Riuscito.** In un'attività nuova, su ambiente pubblicato: «BLOCCO ATTIVO», 132 byte, Godot 4.7.2 |
+| GameStudio | **Collegato.** «BLOCCO ATTIVO», nessun file pesante scaricato, configurazione in 16 minuti. Senza `sudo` il blocco vale nel clone e per l'utente, non per tutto il sistema: basta |
 
 Perciò [ambiente.sh](../ambiente.sh) scrive il blocco nel clone e, se può, in tutta la macchina, con un indirizzo LFS finto: anche un `git lfs pull` per nome fallisce senza scaricare. Provato su Linux con la 3.8.1, anche dopo `git lfs install --force`; l'invio di un ramo di solo codice funziona. Vale solo dove si lancia lo script: CI e sessioni di Claude non cambiano.
 

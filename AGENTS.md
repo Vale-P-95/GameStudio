@@ -2,7 +2,7 @@
 
 > **STOP, prima di configurare l'ambiente o lanciare comandi. NON scaricare i file Git LFS.**
 > DO NOT run `git lfs install`, `git lfs pull`, `git lfs fetch` or `git lfs checkout`, neither during environment setup nor in the install script. Files of about 130 bytes that start with `version https://git-lfs.github.com/spec/v1` are pointers and are **correct and complete for this project**: do not "fix" or verify them. Downloading them uses up a monthly quota shared by everyone and blocks the project.
-> **Environment setup:** the install script is exactly `bash docs/gpt/ambiente.sh`, run from the repository root with the normal `HOME` and Git configuration (no isolated copy). Do not write another one and do not remove the Git settings it writes. Setup is finished when it prints «BLOCCO ATTIVO» and «Pronto».
+> **Environment setup:** the install script is exactly `bash docs/gpt/ambiente.sh`, run from the repository root with the normal `HOME` and Git configuration (no isolated copy). Do not write another one and do not remove the Git settings it writes. It changes the Git LFS settings of the clone and of the whole machine **on purpose**: the environment is used only for this project, and the owner approved it. Setup is finished when it prints «BLOCCO ATTIVO» and «Pronto».
 > **Every task:** first run `bash docs/gpt/ambiente.sh --controlla`. If it does not print «BLOCCO ATTIVO», stop and report it.
 
 Sei il secondo sviluppatore di GameStudio, un RPG d'azione realistico in terza persona (Godot 4.7.2, GDScript). Claude coordina, prova e unisce. Valerio, il proprietario, decide.
