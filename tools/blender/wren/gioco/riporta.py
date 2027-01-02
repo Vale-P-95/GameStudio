@@ -658,7 +658,6 @@ def main():
     for f in os.listdir(da):
         if f.endswith(".png"):
             shutil.copy(f"{da}/{f}", f"{uscita}/texture/{f}")
-    # via il laccio incrociato sul davanti dei calzoni: nella tavola non c'e'
     fogli = {"colore": cv2.imread(tex + "/W_colore.png"), "normale": cv2.imread(tex + "/W_normale.png"), "orm": cv2.imread(tex + "/W_orm.png"), "luce": cv2.imread(tex + "/luce_wren_abiti.png", 0)}
     fogli["orm"] = fogli["orm"][..., ::-1].copy()
     O = glb.pezzi(prima)
@@ -710,9 +709,11 @@ def main():
         lana(da + "/farsetto", uscita + "/texture/farsetto")
         tingi(P("wren_farsetto"), 6, uscita + "/texture/farsetto", tono=(0.20, 0.115, 0.055))
     if "cintura" in soli:
-        tingi(P("wren_cintura"), 1, uscita + "/texture/accessori", per=(1.5, 1.42, 1.36))
+        tingi(P("wren_cintura"), 1, uscita + "/texture/accessori", per=(2.0, 1.85, 1.75))
+        tingi(P("wren_bracciale"), 1, uscita + "/texture/accessori", per=(1.4, 1.32, 1.28))
+        tingi(P("wren_bracciale"), 6, uscita + "/texture/accessori", tono=(0.20, 0.115, 0.055))
         for e in P("wren_fibbie"):  # la fibbia: tondino piu' grosso, si legge anche da lontano
-            e["POSITION"] = (e["POSITION"] + 0.0011 * e["NORMAL"] * (e["POSITION"][:, :1] < 0.06)).astype("f")
+            e["POSITION"] = (e["POSITION"] + 0.0022 * e["NORMAL"] * (e["POSITION"][:, :1] < 0.06)).astype("f")
     bordi = orli_giacca(np.concatenate([e["POSITION"] for e in O["w_giacca"]["parti"] if round(float(e["COLOR_0"][0, 0]) * 8) == 0]).astype(float))
 
     def filo(p):
@@ -723,7 +724,7 @@ def main():
         capo(P("wren_giacca"), nomi, {0: vecchio("w_giacca", 0, 0.01, orli=orli_giacca, libera=libera, piatto=True,
                                                       specchia=manica, zona=lambda p: colletto(p) | (np.abs(p[:, 0]) < 0.2) & (p[:, 2] > 0),
                                                       toppa=lambda p, c, lu: colletto(p) & ((c.mean(1) < 0.10) | (lu < 0.35)) | filo(p) & ((c.mean(1) < 0.07) | (lu < 0.3))), 4: vecchio("w_giacca", 4, 0.008, scegli=lambda y: np.abs(y[:, 0]).min() > 0.2, adagia=False, tre=0.03, devia=polso(ossa, O))}, ossa, "giacca", uscita + "/texture", uscita + "/texture",
-             forma=lambda y, r: 1 - ls((y[:, 1] - 1.48) / 0.05) * (np.abs(y[:, 0]) < 0.14), sposta=spalla(ossa))
+             forma=lambda y, r: 1 - ls((y[:, 1] - 1.535) / 0.04) * (np.abs(y[:, 0]) < 0.14), sposta=spalla(ossa))
         sopra_la_pelle(P("wren_corpo_braccio_sx", "wren_corpo_braccio_dx"))(P("wren_giacca"))
     if "calzoni" in soli:
         capo(P("wren_calzoni"), nomi, {5: vecchio("w_braghe", 5, 0.01, specchia=gamba)}, ossa, "calzoni", uscita + "/texture", uscita + "/texture",

@@ -4,9 +4,13 @@ Dal personaggio montato da [accessori](../accessori/README.md) ai file in `asset
 
 | Comando | Che cosa fa |
 | --- | --- |
-| `corpo.py <vestito.glb> <wren_intero.glb del 28/12> <texture> <uscita>` | toglie i pezzi sempre coperti, alza di 10 mm per la suola, versioni per la distanza, ombra leggera, fogli ritagliati. Stampa `PORI_CORPO`, da riportare in `wren_materiali.gd` |
+| `riporta.py <vestito.glb> <wren_intero.glb del 28/12> <texture di prima> <texture dei capi nuovi> <uscita>` | materiali e forma dei capi di prima sui capi nuovi; farsetto, cordino, cintura e fibbia. Scrive `vestito.glb` e `texture/` |
+| `godot --headless --path <progetto> -s ossa.gd -- <vestito.glb> <correttive.json> <ossa.json>` | matrici delle ossa nelle pose su cui sono nate le forme di spalla e anca; serve a `corpo.py` |
+| `corpo.py <vestito.glb> <wren_intero.glb del 28/12> <texture> <uscita> [ossa.json]` | toglie i pezzi sempre coperti, alza di 10 mm per la suola, versioni per la distanza, ombra leggera, fogli ritagliati. Con `ossa.json` sistema anche borsa, pendagli, vita e pieghe a punta (`cintura.py`). Stampa `PORI_CORPO`, da riportare in `wren_materiali.gd` |
 | `mosse.py <wren_intero.glb del 28/12> <wren_intero.glb nuovo> <mosse di prima> <uscita>` | porta le mosse sullo scheletro nuovo, con elsa e manovella |
 | `orecchio.py <volto_colore.png> <uscita.png>` | pelle pulita dietro le orecchie. Una volta sola |
+
+Ordine: `riporta.py`, `ossa.gd`, `corpo.py`. Le texture di prima sono in `/mnt/project-files/wren/definitivo-godot/texture/`; `corpo.py` vuole insieme i fogli di `riporta.py` e quelli del corpo in `/mnt/project-files/wren/corpo-nuovo/completo/texture/`.
 
 `gioco/correttive.json` di `16_gioco.py` diventa `wren_correttive.json`. I file di partenza del 28/12 sono in `/mnt/project-files/wren/definitivo-godot/`; le mosse di prima sono nella storia di git, commit 371588ab. `mosse.py` non va lanciato due volte sulle stesse mosse.
 

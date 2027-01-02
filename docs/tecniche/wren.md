@@ -458,6 +458,19 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Misurato:** 28 mosse; l'unico arto che non arriva è nella risalita sul bordo, di 1 mm.
 - **Limiti:** ogni mossa nuova fatta sullo scheletro di prima va passata da `mosse.py`. Impugnatura della spada uguale a prima: le dita chiudono, ma la mano resta addosso alla guardia.
 
+### Materiali di un capo portati su un capo nuovo
+- **Che cosa fa:** dà a giacca, calzoni e stivali nuovi il cuoio e la lana del Wren di prima, con pieghe, cuciture e usura al loro posto.
+- **Stato:** in prova. Montato nel gioco in attesa del sì di Valerio.
+- **Dove sta:** `riporta.py`, `cintura.py` e `ossa.gd` in [gioco](../../tools/blender/wren/gioco/README.md).
+- **Costo:** nessun foglio in più. Ombre cotte a metà misura: texture da 263 a circa 246 MiB (calcolate dalle misure dei fogli). Modello da 275.619 a 273.446 triangoli. Millisecondi sul PC non misurati.
+- **Fonte:** nostra; colori e rilievi sono quelli ricavati dalla tavola 3 per il Wren del 28/12.
+- **Immagine:** [tavola, oggi e nuovo](../../production/qa/evidence/wren-vestiti/16-fermo.jpg), [da vicino](../../production/qa/evidence/wren-vestiti/16-vicino.jpg), [mosse](../../production/qa/evidence/wren-vestiti/16-mosse.jpg), [contorno delle spalle](../../production/qa/evidence/wren-vestiti/16-spalle.jpg)
+- **Problema:** i capi nuovi avevano cuoio liscio o a macchie; i fogli di prima sono disegnati per un'altra maglia e un altro corpo.
+- **Come funziona:** il capo nuovo, portato alle misure del corpo di prima, si adagia sul capo di prima restando liscio. Ogni punto del suo foglio legge da lì, con un raggio, colore, rilievo, ruvidità e ombra. La forma adagiata resta anche al modello, così pieghe dipinte e pieghe vere coincidono. Le zone che prima stavano coperte (fondo manica, orlo e vita dei calzoni) prendono, specchiata, la stoffa accanto. Il farsetto tiene la sua trapunta e prende solo la grana della lana. Borsa e pendagli sono rigidi e girano attorno alla cintura del minimo che serve per non entrare nella coscia.
+- **Misurato:** distanza tra capo nuovo e capo di prima 0,3-0,4 mm a metà dei punti. Spalle sulla tavola 3: mezza larghezza a 1,40 m 24,2 cm, tavola 25,1, prima della correzione 27,5. Borsa con la coscia a 45 gradi: gira di 21 gradi; prima la forma correttiva la spostava fino a 15 cm.
+- **Limiti:** al gomito la manica resta 3-4 cm più in fuori della tavola, perché l'osso del braccio nuovo è più in fuori: si cambia solo cambiando il corpo. Colletto della giacca senza la cucitura doppia di prima. Fibbia e suola meno scolpite di prima. Con la coscia oltre 110 gradi borsa e pendagli entrano nella coscia fino a 3 cm.
+- **Provato e scartato:** leggere anche il farsetto dal capo di prima: sotto giacca e cintura quel foglio è vuoto.
+
 ### Farsetto accorciato senza risimularlo
 - **Che cosa fa:** alza l'orlo di un capo già approvato senza cambiarne forma, pieghe e trapunta.
 - **Stato:** in prova. Approvato da Valerio (D-131); non è nel gioco.

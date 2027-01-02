@@ -5,7 +5,7 @@ portavano dietro la cintura di 4 cm. Qui borsa e pendagli sono rigidi, girano at
 nella coscia, e in vita le braccia non tirano piu'. Lo usa corpo.py; le matrici delle ossa vengono da ossa.gd."""
 import json
 import numpy as np
-from scipy.sparse import coo_matrix
+from scipy.sparse import coo_matrix, diags
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
@@ -48,10 +48,61 @@ def gira(asse, a):
     return np.eye(3) + np.sin(a) * K + (1 - np.cos(a)) * K @ K
 
 
+def normali(x, t):
+    f = np.cross(x[t[:, 1]] - x[t[:, 0]], x[t[:, 2]] - x[t[:, 0]])
+    n = np.zeros_like(x)
+    for a in range(3):
+        np.add.at(n, t[:, a], f)
+    return un(n)
+
+
+def punte(P, posa, nome, inizio, soglia=0.0035, giri=24):
+    """dove una forma correttiva lascia una piega a punta (ascella, inguine) la stoffa si distende li' attorno, e solo li'"""
+    ossa = P[nome]["ossa"]
+    for e in P[nome]["parti"]:
+        k = np.unique((np.c_[e["POSITION"], e["NORMAL"] * 0] * 1e5).round().astype(np.int64), axis=0, return_inverse=True)[1].ravel()
+        t, n = k[e["i"]], k.max() + 1
+        A = coo_matrix((np.ones(len(t) * 6), (t[:, [0, 1, 2, 1, 2, 0]].ravel(), t[:, [1, 2, 0, 0, 1, 2]].ravel())), (n, n)).tocsr()
+        A.data[:] = 1
+        L = diags(1 / np.maximum(np.asarray(A.sum(1)).ravel(), 1)) @ A
+        primo = np.zeros(n, int)
+        primo[k] = np.arange(len(k))
+        x0 = e["POSITION"][primo].astype(float)
+        curva0 = np.linalg.norm(x0 - L @ x0, axis=1)
+        for p in [q for q in posa if q.startswith(inizio)]:
+            y0 = posato(e, ossa, posa[p])[0][primo]
+            y = y0.copy()
+            tocco = np.zeros(n)
+            for _ in range(giri):
+                c = L @ y - y
+                m = ls((np.linalg.norm(c, axis=1) - curva0 - soglia) / 0.004)
+                if m.max() < 0.05:
+                    break
+                for _ in range(3):
+                    m = np.maximum(m, 0.85 * (L @ m))
+                tocco = np.maximum(tocco, m)
+                y += 0.6 * m[:, None] * c
+            if not tocco.any():
+                continue
+            M = pelle(e, ossa, posa[p])
+            inv = np.linalg.inv(M[:, :, :3])
+            d = np.einsum("vij,vj->vi", inv, (y - y0)[k])
+            dn = np.einsum("vji,vj->vi", M[:, :, :3], (normali(y, t) - normali(y0, t))[k])
+            print(f"   {nome} {p}: pieghe a punta distese, spostamento massimo {np.linalg.norm(d, axis=1).max() * 1e3:.0f} mm su {int((tocco > 0.05).sum())} punti")
+            for lato, g in (("L", 1), ("R", -1)):
+                f = e["forme"].get(f"cor_{p}_{lato}")
+                if f:
+                    q = (e["POSITION"][:, :1] * g > 0) * (tocco[k][:, None] > 0.02)
+                    f["POSITION"] = (f["POSITION"] + d * q).astype("f")
+                    f["NORMAL"] = (f["NORMAL"] + dn * q).astype("f")
+
+
 def sistema(P, dati):
     """P: nome -> {parti, ossa}, com'escono da glb.pezzi. Cambia sul posto"""
     posa = json.load(open(dati))
     ossa = P["wren_cintura"]["ossa"]
+    punte(P, posa, "wren_giacca", "spalla")
+    punte(P, posa, "wren_calzoni", "anca")
     vicini = [e for n in ("wren_cintura", "wren_fibbie") for e in P[n]["parti"]]
     for n in ("wren_cintura", "wren_fibbie", "wren_farsetto", "wren_farsetto_sotto", "wren_calzoni"):
         for e in P[n]["parti"]:
@@ -108,7 +159,7 @@ def sistema(P, dati):
         perno -= fuori * ((perno - x[alto]) @ fuori).max()  # sul dorso, contro la cintura
         q = ls((perno_y - x[:, 1]) / 0.015)[:, None]
         riferimento = None
-        for p in ["riposo"] + [k for k in posa if k != "riposo"]:
+        for p in ["riposo"] + [k for k in posa if k.startswith("anca")]:
             A = np.einsum("k,kij->ij", p4, np.stack([np.array(posa[p]["ossa"][ossa[k]]).reshape(3, 4) for k in o4]))
             muri = [posato(e, ossa, posa[p]) for k in ("wren_calzoni", "wren_farsetto") for e in P[k]["parti"]]
             mx, mn = np.concatenate([a for a, _ in muri]), np.concatenate([b for _, b in muri])

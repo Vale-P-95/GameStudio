@@ -35,5 +35,26 @@ func _initialize() -> void:
 			for i in m.get_blend_shape_count():
 				f[String(m.mesh.get_blend_shape_name(i))] = m.get_blend_shape_value(i)
 		fuori[n] = {"ossa": ora.duplicate(), "forme": f}
+	# braccia: le stesse direzioni su cui sono nate le forme della spalla (a riposo la prima)
+	var zone: Array = JSON.parse_string(FileAccess.get_file_as_string(a[1]))["zones"]
+	for z: Dictionary in zone:
+		if z["zone"] != "spalla":
+			continue
+		for k in (z["shapes"] as Array).size():
+			sk.reset_bone_poses()
+			for lato: int in [1, -1]:
+				var i := sk.find_bone("DEF-upper_arm" + (".L" if lato == 1 else ".R"))
+				var g := sk.get_bone_global_rest(i).basis.get_rotation_quaternion()
+				var da := Vector3(z["along"][0] * lato, z["along"][1], z["along"][2]).normalized()
+				var c: Array = z["centres"][k + (z["centres"] as Array).size() - (z["shapes"] as Array).size()]
+				var r := Quaternion(da, Vector3(c[0] * lato, c[1], c[2]).normalized())
+				sk.set_bone_pose_rotation(i, sk.get_bone_rest(i).basis.get_rotation_quaternion() * (g.inverse() * r * g))
+			for i in 3:
+				await process_frame
+			var f := {}
+			for m: MeshInstance3D in w.find_children("*", "MeshInstance3D", true, false):
+				for i in m.get_blend_shape_count():
+					f[String(m.mesh.get_blend_shape_name(i))] = m.get_blend_shape_value(i)
+			fuori[String(z["shapes"][k]).trim_prefix("cor_")] = {"ossa": ora.duplicate(), "forme": f}
 	FileAccess.open(a[2], FileAccess.WRITE).store_string(JSON.stringify(fuori))
 	quit()
