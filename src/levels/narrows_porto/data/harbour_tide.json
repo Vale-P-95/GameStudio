@@ -1,0 +1,7 @@
+{
+	"about": "The tide of the harbour (m), the only place it is written: read by harbour_tide.gd and by cittadina.py. Proposed in design/levels/narrows/maree.md, not chosen yet. After a change: python3 tools/blender/narrows_porto/zone/cittadina.py scrivi",
+	"today": -0.3,
+	"middle": -0.4,
+	"moon": 0.822,
+	"sun": 0.245
+}
