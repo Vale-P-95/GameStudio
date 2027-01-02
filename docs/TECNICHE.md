@@ -321,7 +321,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Argomento | Schede | In gioco | Nel porto di prova |
 |---|---|---|---|
 | [Pioggia e bagnato](#pioggia-e-bagnato) | 6 | 3 | 1 |
-| [Acqua e riva](#acqua-e-riva) | 22 | 8 | 8 |
+| [Acqua e riva](#acqua-e-riva) | 23 | 8 | 8 |
 | [Vento e vita nell'aria](#vento-e-vita-nellaria) | 4 | 4 |  |
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 13 | 8 | 4 |
 | [Luce e ombre](#luce-e-ombre) | 41 | 8 | 21 |
@@ -330,7 +330,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Piante](#piante) | 24 | 11 | 6 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 42 | 4 | 2 |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
-| [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 10 | 4 | 2 |
+| [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 12 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 47 | 18 | 14 |
 | [Telecamera](#telecamera) | 6 | 2 | 3 |
 | [Edifici e oggetti](#edifici-e-oggetti) | 32 | 5 | 26 |
@@ -361,6 +361,7 @@ Schede complete: [tecniche/acqua.md](tecniche/acqua.md)
 | <a id="cerchi-nellacqua-sotto-i-passi"></a>[Cerchi nell'acqua sotto i passi](tecniche/acqua.md#cerchi-nellacqua-sotto-i-passi) | in gioco | Wren e le creature lasciano cerchi che si allargano dove camminano nell'acqua. |
 | <a id="cascate-arcobaleno-e-gorgo"></a>[Cascate, arcobaleno e gorgo](tecniche/acqua.md#cascate-arcobaleno-e-gorgo) | in gioco | Fa scendere le cascate in fili che accelerano, con schiuma e arcobaleno, e gira il gorgo dello stretto. |
 | <a id="marea-da-due-onde-vere"></a>[Marea da due onde vere](tecniche/acqua.md#marea-da-due-onde-vere) | spenta | Fa salire e scendere il mare del porto con le ore, con maree vive e morte. |
+| <a id="onde-di-chi-si-muove-nellacqua"></a>[Onde di chi si muove nell'acqua](tecniche/acqua.md#onde-di-chi-si-muove-nellacqua) | spenta | Wren, barca e oggetti fanno scia e cerchi veri: si allargano, girano attorno ai pali e tornano indietro da muri e scogli. |
 | <a id="barche-e-zattera-che-salgono-con-la-marea"></a>[Barche e zattera che salgono con la marea](tecniche/acqua.md#barche-e-zattera-che-salgono-con-la-marea) | spenta | La barca galleggia o si corica sulla sabbia, la zattera sale con la sua fune sempre tesa. |
 | <a id="distesa-scoperta-dalla-bassa-marea"></a>[Distesa scoperta dalla bassa marea](tecniche/acqua.md#distesa-scoperta-dalla-bassa-marea) | in gioco | Mostra sabbia bagnata, pozze e rivoli dove il mare si è ritirato. |
 | <a id="riva-ferma-e-acqua-limpida"></a>[Riva ferma e acqua limpida](tecniche/acqua.md#riva-ferma-e-acqua-limpida) | in gioco | Tiene ferma la linea della riva, rende l'acqua bassa trasparente e scioglie il bordo sulla terra. |
@@ -647,6 +648,8 @@ Schede complete: [tecniche/fisica.md](tecniche/fisica.md)
 | <a id="scale-lisce-per-il-corpo-e-gradini-veri-per-i-piedi"></a>[Scale lisce per il corpo e gradini veri per i piedi](tecniche/fisica.md#scale-lisce-per-il-corpo-e-gradini-veri-per-i-piedi) | nel porto di prova | Il corpo sale su un piano invisibile e i piedi si posano sui gradini. |
 | <a id="luce-nelle-stoffe"></a>[Luce nelle stoffe](tecniche/fisica.md#luce-nelle-stoffe) | in prova | Fa passare la luce attraverso tende, vele e panni. |
 | <a id="scafo-che-galleggia-per-colonne"></a>[Scafo che galleggia per colonne](tecniche/fisica.md#scafo-che-galleggia-per-colonne) | spenta | Una barca sale, rolla, beccheggia e si sposta secondo le onde, il suo peso, le cime, il fondo e chi sale a bordo. |
+| <a id="oggetti-presi-dal-mare"></a>[Oggetti presi dal mare](tecniche/fisica.md#oggetti-presi-dal-mare) | spenta | Botti, casse, assi, travi e sacchi galleggiano o affondano secondo peso e materiale, si urtano, vanno con onde e corrente e restano in secca. |
+| <a id="acqua-che-spinge-e-sostiene-wren"></a>[Acqua che spinge e sostiene Wren](tecniche/fisica.md#acqua-che-spinge-e-sostiene-wren) | spenta | Più l'acqua è alta, più Wren va piano; le onde la spingono, la corrente la porta e dove non tocca galleggia. |
 | <a id="galleggiamento-degli-oggetti"></a>[Galleggiamento degli oggetti](tecniche/fisica.md#galleggiamento-degli-oggetti) | spenta | Fa galleggiare casse, barche e tronchi secondo il loro peso, seguendo le onde. |
 | <a id="corda-a-punti"></a>[Corda a punti](tecniche/fisica.md#corda-a-punti) | solo studiata | Farebbe muovere una corda tesa fra due pali con il vento e con chi la tocca. |
 | <a id="gru-a-ruota-mossa-da-una-manovella"></a>[Gru a ruota mossa da una manovella](tecniche/fisica.md#gru-a-ruota-mossa-da-una-manovella) | nel porto di prova | Wren, in piedi accanto alla ruota, gira la manovella a due mani e alza o cala il carico; spinge il timone e gira tutta la gru dalla riva alla banchina. |
