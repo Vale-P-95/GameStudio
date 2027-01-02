@@ -17,7 +17,21 @@ const STRATO_CORPO := 1 << 18
 const STRATO_OMBRA := 1 << 19
 const MASCHERA_SOLE := 0xFFFFF & ~STRATO_OMBRA
 const MASCHERA_LANTERNE := 0xFFFFF & ~STRATO_CORPO
-const CENTRO_TESTA := Vector3(0.0, 1.679, -0.021)
+const CENTRO_TESTA := Vector3(0.0, 1.674, -0.002)
+## Il foglio del corpo e' ritagliato a cio' che si vede: i pori ripetono meno volte sulla stessa misura di pelle.
+const PORI_CORPO := 41.25
+## Capo -> foglio di texture. Le maglie lontane hanno lo stesso nome con `_l2` in fondo.
+const CAPI := {
+	"wren_camicia": "camicia",
+	"wren_calzoni": "calzoni",
+	"wren_farsetto": "farsetto",
+	"wren_giacca": "giacca",
+	"wren_stivale": "stivali",
+	"wren_bracciale": "accessori",
+	"wren_cintura": "accessori",
+}
+## Lana e lino hanno una peluria che schiarisce il bordo in controluce; il cuoio no.
+const PELURIA := {"camicia": 0.15, "calzoni": 0.45, "farsetto": 0.45}
 const SENZA_OMBRA: PackedStringArray = ["wren_ciglia", "wren_cornea", "wren_sopracciglia", "wren_umido", "wren_occhio"]
 
 var _cartella: String
@@ -30,6 +44,7 @@ var _capelli: Array[ShaderMaterial] = []
 var _scheletro: Skeleton3D
 var _osso: int = -1
 var _ombra: MeshInstance3D
+var _con_l1 := {}  # pezzi che da 4 metri passano alla versione `_l1`; gli altri restano interi fino a 14
 var _livello := ""
 var _vicino := -1
 
@@ -67,6 +82,8 @@ func vesti(wren: Node) -> void:
 		for k: String in SENZA_OMBRA:
 			if nome.begins_with(k):
 				m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if nome.ends_with("_l1"):
+			_con_l1[nome.trim_suffix("_l1")] = true
 	segui(0.0)
 
 
@@ -137,7 +154,9 @@ func _scegli_livello(livello: String) -> void:
 	for m in _pezzi:
 		var nome := String(m.name)
 		var suo := nome.right(2) if nome.ends_with("_l1") or nome.ends_with("_l2") else "l0"
-		m.visible = suo == livello
+		m.visible = suo == livello or livello == "l1" and suo == "l0" and not _con_l1.has(nome)
+		# senza copia leggera: Godot sfoltisce i triangoli un po' prima, sugli stessi punti
+		m.lod_bias = 0.5 if livello == "l1" and suo == "l0" else 1.0
 
 
 func _scegli_pelle(vicino: bool) -> void:
@@ -160,8 +179,8 @@ func _prepara() -> Dictionary:
 	_pelle["wren_collo"] = _pelle["wren_testa"]
 	for lato: String in ["dx", "sx"]:
 		var mano := {
-			"colore": _tex("mano_%s_colore" % lato), "normale": _tex("mano_%s_normale" % lato), "rugosita": _tex("mano_%s_rugosita" % lato),
-			"mappe": _tex("mano_%s_mappe" % lato), "pori": _tex("skin_micro_nrm_ao"), "luce_vertici": true,
+			"colore": _tex("mano_dx_colore"), "normale": _tex("mano_dx_normale"), "rugosita": _tex("mano_dx_rugosita"),
+			"mappe": _tex("mano_dx_mappe"), "pori": _tex("skin_micro_nrm_ao"), "luce_vertici": true,
 			"forza_pori": 0.15, "scala_pori": 45.0, "lucido": 1.0,
 		}
 		_pelle["wren_mano_" + lato] = [_sh("wren_pelle_viva", mano), _sh("wren_pelle_lontana", mano)]
@@ -191,22 +210,35 @@ func _prepara() -> Dictionary:
 	t["wren_bocca"] = [
 		_sh("wren_bocca", {"tinta": Color(0.48, 0.44, 0.39), "ruvido": 0.3}), _sh("wren_bocca", {"tinta": Color(0.65, 0.37, 0.34), "ruvido": 0.3})
 	]
-	var stoffe := {
-		"colore": _tex("W_colore"), "normale": _tex("W_normale"), "orm": _tex("W_orm"), "luce": _tex("luce_wren_abiti"),
-		"dettaglio": _strati("dettaglio"), "rilievo": _strati("normali"),
+	var pelle := {
+		"colore": _tex("corpo_colore"), "normale": _tex("corpo_normale"), "rugosita": _tex("corpo_rugosita"),
+		"mappe": _tex("corpo_mappe"), "pori": _tex("skin_micro_nrm_ao"), "forza_pori": 0.35, "scala_pori": PORI_CORPO,
+		"rilievo": 1.0, "lucido": 1.0,
 	}
-	t["w_"] = [_sh("wren_abiti", stoffe)]
-	var cuoio := _std(Color.WHITE, 0.7)
-	cuoio.albedo_texture = _tex("A_colore")
-	cuoio.normal_enabled = true
-	cuoio.normal_texture = _tex("A_normale")
-	cuoio.ao_enabled = true
-	cuoio.ao_texture = _tex("luce_wren_accessori")
-	cuoio.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
-	var ferro := _std(Color(0.30, 0.29, 0.28), 0.45)
+	_pelle["wren_corpo"] = [_sh("wren_pelle_viva", pelle), _sh("wren_pelle_lontana", pelle)]
+	t["wren_corpo"] = [_pelle["wren_corpo"][0]]
+	var fogli := {}
+	for capo: String in CAPI:
+		var foglio: String = CAPI[capo]
+		if not fogli.has(foglio):
+			fogli[foglio] = _sh("wren_abiti", {
+				"colore": _tex(foglio + "_colore"), "normale": _tex(foglio + "_normale"), "orm": _tex(foglio + "_orm"),
+				"luce": _tex(foglio + "_luce"), "dettaglio": _strati("dettaglio"), "rilievo": _strati("normali"),
+				"peluria": PELURIA.get(foglio, 0.0), "forza": 0.7 if foglio in ["stivali", "accessori"] else 1.0,
+			})
+		t[capo] = [fogli[foglio]]
+	# fibbia, ardiglione e anelli: stesso foglio della cintura, ma sono ferro
+	var ferro := _std(Color.WHITE, 1.0)
+	ferro.albedo_texture = _tex("accessori_colore")
+	ferro.normal_enabled = true
+	ferro.normal_texture = _tex("accessori_normale")
+	ferro.roughness_texture = _tex("accessori_orm")
+	ferro.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
 	ferro.metallic = 1.0
-	t["w_borsa"] = [cuoio, ferro, _std(Color(0.35, 0.24, 0.15), 0.6)]
-	t["w_pendente"] = t["w_borsa"]
+	ferro.metallic_texture = _tex("accessori_orm")
+	ferro.metallic_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_BLUE
+	ferro.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	t["wren_fibbie"] = [ferro]
 	return t
 
 
