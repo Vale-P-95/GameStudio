@@ -452,7 +452,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Vento delle piante con l'orologio del mare
 - **Che cosa fa:** Le piante basse si muovono come prima, ma il tempo del vento lo dà il gioco e non il motore.
-- **Stato:** nel porto di prova. PR 1089, da unire.
+- **Stato:** nel porto di prova. PR 1089.
 - **Dove sta:** `assets/art/environments/narrows_riva/foglie_porto.gdshader` (`OROLOGIO`), `foglie_porto.gdshaderinc`; il tempo è `water_time`, che porta avanti `harbour_sea.gd`.
 - **Costo:** nessuno. Fa guadagnare 1,1-1,9 fps da solo (PC, QHD, FSR 2 al 67%, 2/1/2027).
 - **Fonte:** inventata, leggendo il codice di Godot 4.7.2.
@@ -466,7 +466,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Fili d'erba con meno tratti
 - **Che cosa fa:** I ciuffi di festuca hanno fili fatti di meno pezzi.
-- **Stato:** nel porto di prova. PR 1089, da unire.
+- **Stato:** nel porto di prova. PR 1089.
 - **Dove sta:** `src/levels/narrows_porto/riva/fescue_blades.gd`, `cliff_import.gd`; test `tests/unit/levels/test_fescue_blades.gd`.
 - **Costo:** nessuno. Fa guadagnare 0,7-1,0 fps da solo (PC, QHD, FSR 2 al 67%, 2/1/2027).
 - **Fonte:** pratica comune (fili d'erba con meno segmenti da lontano).
@@ -475,7 +475,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** all'importazione il filo vicino passa da 5 tratti a 3, quello a mezza distanza da 3 a 2 e diventa largo 1,3 volte, per non far sembrare il ciuffo più rado. Spighe e cespugli non cambiano.
 - **Misurato:** cloud, triangoli per ciuffo: festuca a 2.700 → 1.760 da vicino e 552 → 408 a mezza distanza, b 3.780 → 2.520 e 774 → 588, c 1.700 → 1.020 e 342 → 228. PC, con l'orologio del mare e i ciuffi dettagliati solo fino a 5 m: promontorio da 45,8 a 50,1 fps di giorno e da 42,2 a 46,2 al tramonto, rupe A da 54,8 a 60,4 e da 50,4 a 55,6.
 - **Limiti:** i fili larghi, visti a meno di 8 m, fanno sembrare il ciuffo più grezzo.
-- **Provato e scartato:** disegnare il secondo e il terzo livello senza ritagliare la sagoma: 0,1-0,3 fps, nel rumore. Luce calcolata sui vertici: da -0,4 a +0,4 fps. **In attesa di Valerio:** ciuffi dettagliati solo fino a 5 m, 0,9-1,6 fps, con foglie visibilmente più larghe fra 5 e 8 m ([confronto](../../production/qa/evidence/narrows-porto/ciuffi-5-metri-prima-dopo-2027-01-02.jpg)).
+- **Provato e scartato:** disegnare il secondo e il terzo livello senza ritagliare la sagoma: 0,1-0,3 fps, nel rumore. Luce calcolata sui vertici: da -0,4 a +0,4 fps. Ciuffi dettagliati solo fino a 5 m: 0,9-1,6 fps, scartato da Valerio (D-137) per le foglie visibilmente più larghe fra 5 e 8 m ([confronto](../../production/qa/evidence/narrows-porto/ciuffi-5-metri-prima-dopo-2027-01-02.jpg)).
 - **Verdetto:** **Buona**, guadagno piccolo: PC, QHD, FSR 2 al 67%, 2/1/2027: 0,7-1,0 fps da sola.
 
 ### Regolarità misurata camminando
