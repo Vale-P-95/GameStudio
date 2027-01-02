@@ -13,7 +13,9 @@
 ## memory, the same command goes on from where it was. "before": boat, raft and landings do not
 ## follow the sea. In a shot "swell" is half the height of the waves out at sea (m), for a rough
 ## day; "stiff": the boat only goes up and down with half the wave, as it did before it floated by
-## its weight.
+## its weight. "alive": the water moves Wren and what floats; "things": [[kind, x, z, height over
+## the sea, turned by (deg)],...] of data/galleggianti.json; "pace": share of her steps she takes,
+## one for each corner after the first; 0 and she stands there to the end.
 extends Node3D
 
 const LEVEL := preload("res://src/levels/narrows_porto/zone/narrows_zone.tscn")
@@ -81,6 +83,8 @@ func _film(folder: String, still: bool) -> void:
 	_level.show_light(_shot["light"])
 	_sea().level = _shot["sea"][0]
 	_roughen(_shot.get("swell", 0.22))
+	_sea().alive = _shot.get("alive", false)
+	_throw_things()
 	_eye.fov = _shot.get("fov", 50.0)
 	_eye.look_at_from_position(_point("eye"), _point("at"))
 	_eye.make_current()
@@ -120,6 +124,22 @@ func _film(folder: String, still: bool) -> void:
 		await _draw()
 		get_viewport().get_texture().get_image().save_jpg(file, 0.93)
 		print(file.get_basename().right(20), " at ", Time.get_ticks_msec() / 1000, " s")
+
+
+func _throw_things() -> void:
+	var old := _sea().get_node_or_null("Drift")
+	if old != null:
+		old.free()
+	if not _shot.has("things"):
+		return
+	var drift := SeaDrift.new()
+	drift.name = "Drift"
+	drift.set_up(_sea(), _sea().stream)
+	drift.wren = _level.player
+	_sea().add_child(drift)
+	for spec: Array in _shot["things"]:
+		var at := Vector3(spec[1], _sea().level + float(spec[3]), spec[2])
+		drift.drop(spec[0], Transform3D(Basis(Vector3.UP, deg_to_rad(spec[4])), at), true)
 
 
 func _roughen(swell: float) -> void:
@@ -173,10 +193,10 @@ func _step() -> void:
 		_nearest = INF
 		return
 	wren.camera_rig.yaw = MovementMath.yaw_of(way)
-	wren.input.move = Vector2(0.0, -1.0)
+	wren.input.move = Vector2(0.0, -_shot["pace"][_next - 1] if _shot.has("pace") else -1.0)
 	_held = 0 if way.length() < _nearest - 0.02 else _held + 1
 	_nearest = minf(_nearest, way.length())
-	wren.input.jump_pressed = _held > HELD and _held % PRESS_EVERY == 0
+	wren.input.jump_pressed = not _shot.has("pace") and _held > HELD and _held % PRESS_EVERY == 0
 
 
 func _sea() -> HarbourSea:

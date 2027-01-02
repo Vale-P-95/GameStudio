@@ -37,6 +37,16 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** due coseni, uno di 12,42 ore e uno di 12, sommati sull'ora assoluta: niente da salvare. Il livello è un solo valore globale degli shader, `sea_level`, scritto solo da `HarbourSea`: acqua, sabbia, bagnato e pioggia lo leggono tutti da lì. [Progetto e piano](../../design/levels/narrows/maree.md).
 - **Limiti:** onde e velo bagnato sono ancora calcolati per il mare a -0,30: con la piena la spiaggia ha troppe righe di schiuma, con la secca la sabbia scoperta è subito asciutta.
 
+### Onde di chi si muove nell'acqua
+- **Che cosa fa:** Wren, barca e oggetti fanno scia e cerchi veri: si allargano, girano attorno ai pali e tornano indietro da muri e scogli.
+- **Stato:** spenta (`HarbourSea.alive`).
+- **Dove sta:** `src/levels/narrows_porto/water/stirred_water.glsl`, `stirred_water.gd`, `assets/art/shaders/harbour_sea.gdshader`.
+- **Costo:** sul PC **non misurato**. Nove passaggi su 256 × 256 caselle per passo di fisica; in cambio lo shader del mare non disegna più i cerchi dipinti. Si ferma dopo 8 secondi senza movimento.
+- **Fonte:** scritta da noi: equazione delle onde su una griglia, con le onde lunghe più veloci di quelle corte.
+- **Come funziona:** un quadrato di 20 m segue chi gioca. Ogni corpo sposta l'acqua che occupa, rispetto all'acqua che già si muove con l'onda. Fondo e bordi vengono dalle mappe del porto: nei bassi fondali le onde rallentano, sulla pietra rimbalzano.
+- **Limiti:** serve la scheda video: nei test senza schermo non c'è. Le onde grandi del mare non rimbalzano qui: resta il disegno contro i muri.
+- **Imparato:** se il calcolo riparte dal risultato del passo prima, le onde crescono senza fine; ripartendo ogni volta da zero è stabile. Provato prima in Python, poi sulla scheda video.
+
 ### Barche e zattera che salgono con la marea
 - **Che cosa fa:** La barca galleggia o si corica sulla sabbia, la zattera sale con la sua fune sempre tesa.
 - **Stato:** spenta. Si accende con la marea, finché Valerio non approva (D-141).

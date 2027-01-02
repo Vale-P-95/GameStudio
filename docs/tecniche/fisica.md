@@ -72,6 +72,25 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Limiti:** scafi piccoli ormeggiati; non imbarca acqua e non affonda; nessun urto con i muri, la tengono le cime.
 - **Imparato:** la spinta va applicata a metà dell'acqua spostata, non sul fondo della colonna: sul fondo la barca si rovesciava con Wren a bordo. Con due cime dallo stesso lato le onde la portano sempre verso quel lato. Le forze orizzontali si calcolano sugli assi orizzontali, non su quelli inclinati dello scafo.
 
+### Oggetti presi dal mare
+- **Che cosa fa:** Botti, casse, assi, travi e sacchi galleggiano o affondano secondo peso e materiale, si urtano, vanno con onde e corrente e restano in secca.
+- **Stato:** spenta. Si prova solo nei filmati e nei test: nel porto non c'è ancora nessun oggetto.
+- **Dove sta:** `src/levels/narrows_porto/water/` (`drifting_body.gd`, `sea_drift.gd`, `sea_stream.gd`), pesi in `data/galleggianti.json`, prove in `tests/integration/levels/test_sea_drift.gd`.
+- **Costo:** circa 0,009 ms per oggetto sveglio a ogni passo nel cloud, senza gli urti; sul PC **non misurato**.
+- **Fonte:** scritta da noi: spinta di Archimede a punti; corrente lungo la spiaggia da Longuet-Higgins (1970), a memoria.
+- **Come funziona:** gli urti sono di Jolt, acqua e peso si calcolano a ogni passo. Una cassa a listelli si riempie e si abbassa. Al massimo 8 oggetti per volta, entro 22 m, hanno il calcolo intero; gli altri seguono solo le onde; ciò che è fermo dorme finché l'acqua non basta a muoverlo.
+- **Limiti:** le reti mancano. Le onde di scia non spingono gli oggetti: le calcola la scheda video e il gioco non le rilegge. Il vento non li sposta.
+- **Imparato:** la velocità per capire se un oggetto è fermo va letta prima di aggiungere il peso, o non dorme mai. Jolt addormenta anche da solo: va controllato `sleeping`, non solo il nostro stato. L'orologio del mare deve avanzare con la fisica e l'acqua va disegnata in ritardo come i corpi, o gli oggetti sembrano staccati dall'acqua. Su una spiaggia in pendenza una botte rotola per sempre senza l'attrito della sabbia.
+
+### Acqua che spinge e sostiene Wren
+- **Che cosa fa:** Più l'acqua è alta, più Wren va piano; le onde la spingono, la corrente la porta e dove non tocca galleggia.
+- **Stato:** spenta (`HarbourSea.alive`).
+- **Dove sta:** `src/levels/narrows_porto/water/wader_forces.gd`, `src/gameplay/player/player_water.gd`, `tests/unit/levels/test_wader_forces.gd`.
+- **Costo:** circa 0,003 ms per passo nel cloud; sul PC **non misurato**.
+- **Fonte:** scritta da noi: resistenza dell'acqua, peso tolto dai piedi, presa delle suole. Misure del corpo stimate.
+- **Come funziona:** i piedi tengono quanto il peso che resta su di loro. Se l'onda spinge di più, Wren si sposta. La spinta resta separata dai suoi passi, così non la frena come se fosse sua.
+- **Limiti:** in acqua alta non c'è un movimento di nuoto: resta la posa di chi è in aria.
+
 ### Galleggiamento degli oggetti
 - **Che cosa fa:** Fa galleggiare casse, barche e tronchi secondo il loro peso, seguendo le onde.
 - **Stato:** spenta. Scritta e coperta da un test, ma nessuna terra la usa.

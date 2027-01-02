@@ -42,6 +42,8 @@ const DROWNS := 1.2
 const FIRM_DEPTH := 0.6
 ## After "--" on the command line it turns the tide on, for whatever tool opens the harbour.
 const TIDE_WORD := "tide=1"
+## The same for the water that moves her and what floats (HarbourSea.alive).
+const ALIVE_WORD := "acqua_viva"
 ## She is not put in a place with more water than this over it (m): her feet wet, no more.
 const WET_FEET := 0.2
 ## A place is reached within this distance (m).
@@ -210,7 +212,8 @@ func _solid_meshes() -> Array:
 func _physics_process(delta: float) -> void:
 	if player == null:
 		return
-	if player.global_position.y < _sea.level - DROWNS:
+	# Where the water holds her up she swims.
+	if player.global_position.y < _sea.level - DROWNS and not _sea.alive:
 		_put(_firm.origin, player.visual.rotation.y)
 		_hide_jump()
 	elif player.is_on_floor() and player.state == Player.State.MOVE and _is_firm():
@@ -444,6 +447,7 @@ func _fill_sea() -> void:
 	add_child(tide)
 	tide.set_up(_sea, current_preset)
 	tide.active = with_tide or TIDE_WORD in OS.get_cmdline_user_args()
+	_sea.alive = ALIVE_WORD in OS.get_cmdline_user_args()
 
 
 func _surface(material: String) -> ShaderMaterial:

@@ -246,3 +246,31 @@ func test_she_stays_aboard_and_the_boat_leans_under_her() -> void:
 	assert_float(absf(at.x)).is_less(TideWorks.BOAT_HALF.x)
 	assert_float(absf(at.z)).is_less(TideWorks.BOAT_HALF.y)
 	assert_float(at.y).is_between(0.0, 1.0)
+
+
+## With the living water: to the thighs she goes at about six tenths of her pace, where she does not
+## touch she floats and is not put back on the sand, and out of it nothing is left on her.
+func test_the_living_water_slows_her_and_holds_her_up() -> void:
+	var sea := _sea()
+	var wren := _level.player
+	sea.level = 0.5
+	sea.alive = true
+	_level._put(Vector3(-1.0, 0.0, 9.0), 0.0)
+	await PhysicsTicks.run(self, 40)
+	var from := wren.global_position
+	wren.camera_rig.yaw = MovementMath.yaw_of(Vector3.LEFT)
+	wren.input.move = Vector2(0.0, -1.0)
+	await PhysicsTicks.run(self, 90)
+	var pace := (from.x - wren.global_position.x) / 1.5
+	assert_float(pace).is_between(0.5, wren.stats.walk_speed * 0.7)
+	wren.input.move = Vector2.ZERO
+	_level._put(Vector3(-22.0, -1.0, 12.0), 0.0)
+	await PhysicsTicks.run(self, 240)
+	assert_float(wren.global_position.x).is_less(-15.0)
+	assert_float(sea.level - wren.global_position.y).is_between(1.2, 2.0)
+	assert_float(wren.water.buoyed).is_greater(0.7)
+	_level._put(Vector3(9.0, 2.0, -6.0), 0.0)
+	await PhysicsTicks.run(self, 60)
+	sea.alive = false
+	assert_vector(wren.water.carried).is_equal(Vector3.ZERO)
+	assert_float(wren.water.buoyed).is_equal(0.0)

@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://bpwhwwfvados8"
+path="res://.godot/imported/stirred_water.glsl-d5e17af311c760b090bda225b5bcb53b.res"
+
+[deps]
+
+source_file="res://src/levels/narrows_porto/water/stirred_water.glsl"
+dest_files=["res://.godot/imported/stirred_water.glsl-d5e17af311c760b090bda225b5bcb53b.res"]
+
+[params]
+

@@ -1,6 +1,6 @@
 # Mare vivo: la fisica dell'acqua con barche, zattera, oggetti e Wren
 
-2/1/2027. Chiesto da Valerio (chat del progetto, 15:47 UTC): galleggiamento realistico secondo frequenza e intensità delle onde, meccanismo della zattera, acqua che agisce su Wren, oggetti e barche. Il mare è il punto cruciale del gioco. **Stato: piano da approvare; il passo 1 (barca sotto la gru) è scritto e resta spento insieme alla marea.**
+2/1/2027. Chiesto da Valerio (chat del progetto, 15:47 UTC): galleggiamento realistico secondo frequenza e intensità delle onde, meccanismo della zattera, acqua che agisce su Wren, oggetti e barche. Il mare è il punto cruciale del gioco. **Stato: piano da approvare; barca sotto la gru, oggetti, Wren in acqua e scia sono scritti e restano spenti.**
 
 Si appoggia su [maree.md](maree.md) e sulle schede [acqua](../../../docs/tecniche/acqua.md) e [fisica](../../../docs/tecniche/fisica.md).
 
@@ -67,10 +67,10 @@ Costi **stimati** in millisecondi di processore sul PC, salvo dove scritto; la s
 | Passo | Che cosa | Costo |
 | --- | --- | --- |
 | 1. **Scritto, spento** | Barca sotto la gru: galleggiamento, cime, fondo, peso di Wren | vedi sotto |
-| 2. **Prossimo** | Zattera tirata a mano in 8-10 secondi, che beccheggia e sente le onde | 0,05 |
-| 3 | Wren in acqua: le onde la spingono e la trattengono | 0,02 |
-| 4 | Oggetti che galleggiano o affondano (botti, casse, remi): al massimo 8 svegli insieme | 0,2 |
-| 5 | L'acqua risponde: scia e onde di barche e oggetti su una griglia vicino a Wren | 0,3-0,5 di scheda video: il più caro, prima una prova |
+| 2. In un lavoro a parte | Zattera tirata a mano in 8-10 secondi, che beccheggia e sente le onde | 0,05 |
+| 3. **Scritto, spento** | Wren in acqua: le onde la spingono e la trattengono | nel cloud 0,003 |
+| 4. **Scritto, spento; mancano le reti** | Oggetti che galleggiano o affondano: al massimo 8 svegli insieme | nel cloud circa 0,08 per 8, senza gli urti |
+| 5. **Scritto, spento** | L'acqua risponde: scia e onde di barche e oggetti su una griglia vicino a Wren | scheda video, da misurare sul PC |
 | 6 | Nuotare, aggrapparsi, risalire a bordo | animazioni, non calcolo |
 | 7 | Prima meccanica scelta fra le idee | da stimare |
 
@@ -94,3 +94,38 @@ Costi **stimati** in millisecondi di processore sul PC, salvo dove scritto; la s
 - **Prove:** `tests/unit/levels/test_floating_hull.gd` e `tests/integration/levels/test_tide_works.gd`: Wren sale, resta a bordo 10 secondi con il mare mosso e scende.
 - **Non fatto:** la barca non imbarca acqua, non affonda e non urta i muri. Le onde alte della prova «mosso» non sono un tempo del gioco: servono a vedere la differenza.
 - **Codice:** `zone/floating_hull.gd` (i conti, senza scena) e `zone/tide_works.gd`. Lo stesso scafo servirà per zattera, botti e barca della cantina.
+
+## Passi 3, 4 e 5: oggetti, Wren e acqua che risponde
+
+**Che cosa si vede nel gioco, quando è acceso:**
+
+| Cosa | Peso | Che cosa fa |
+| --- | --- | --- |
+| Botte vuota | 48 kg | Galleggia alta, rotola, va a riva |
+| Botte sfondata | 48 kg | Si riempie in circa 20 secondi e resta a filo d'acqua |
+| Botte di vino | 273 kg | Quasi tutta sotto |
+| Botte di pesce salato, sacco di sale | 318 e 75 kg | Affondano |
+| Cassa vuota | 19 kg | L'acqua entra fra i listelli e la abbassa |
+| Cassa di chiodi | 140 kg | Affonda quando si riempie |
+| Asse e trave | 15 e 78 kg | Piatte sull'acqua |
+
+Pesi calcolati da misure e materiali, da rivedere con gli oggetti veri del porto.
+
+**Wren, velocità massima con il solo passo (a terra 4,5 m/s):**
+
+| Acqua | 10 cm | 30 cm | 50 cm | 80 cm | 100 cm | 120 cm | 140 cm |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Calcolo vero | 4,5 | 2,7 | 2,1 | 1,5 | 1,1 | 0,8 | 0,6 |
+| Nel gioco (D-159) | 4,5 | 4,1 | 3,2 | 2,3 | 1,8 | 1,3 | 0,9 |
+
+- **Ginocchia:** un'onda da 0,9 m/s non la sposta. **Petto:** la stessa acqua la porta via piano. **Dove non tocca:** galleggia con la testa fuori e va con la corrente.
+- **Meno lenta del vero (D-159):** la velocità calcolata è moltiplicata per 1,55 (`EASE` in `wader_forces.gd`). Senza acqua viva, con un metro d'acqua va al 55% della velocità di terra.
+- **Non torna più indietro da sola:** con l'acqua viva accesa, in acqua alta non viene riportata all'asciutto.
+
+**Corrente:** va e viene con l'onda, porta verso riva dove l'onda rompe, corre lungo la spiaggia se l'onda arriva di traverso, entra ed esce con la marea.
+
+**Non fatto:** reti; oggetti messi davvero nel porto (quali e dove: da scegliere); vento sugli oggetti; movimento di nuoto; misura sul PC.
+
+**Per accenderla nelle prove:** parola `acqua_viva` dopo `--` nell'avvio, come per la marea.
+
+**Prove:** `tests/unit/levels/test_wader_forces.gd`, `tests/integration/levels/test_sea_drift.gd`. **Filmati:** `tools/godot/harbour_tide_film.tscn` con `harbour_water_film.json`.

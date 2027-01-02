@@ -42,6 +42,11 @@ uniform int ripple_count = 0;
 // Things afloat that rock and push the water away: x, z, radius (m), how hard they push.
 uniform vec4 floats[4];
 uniform int float_count = 0;
+// Waves made by what moves in the water near who plays (StirredWater): slope, height, foam, with the
+// first corner (x, z) and the side (m) of that square; side 0: there are none.
+uniform sampler2D stirred : filter_linear, repeat_disable, hint_default_black;
+uniform vec2 stirred_corner = vec2(0.0);
+uniform float stirred_side = 0.0;
 // How hard it rains on the water.
 uniform float rain : hint_range(0.0, 1.0) = 0.0;
 
@@ -99,6 +104,14 @@ vec3 rings_at(vec2 at) {
 		sum.z += ring.w * smoothstep(0.2 + ring.z * 0.16, 0.02, far) * exp(-ring.z * 2.4);
 	}
 	return sum;
+}
+
+vec4 stirred_at(vec2 at) {
+	vec2 inside = (at - stirred_corner) / max(stirred_side, 0.001);
+	if (stirred_side <= 0.0 || any(lessThan(inside, vec2(0.0))) || any(greaterThan(inside, vec2(1.0)))) {
+		return vec4(0.0);
+	}
+	return textureLod(stirred, inside, 0.0);
 }
 
 vec2 floats_at(vec2 at) {
@@ -183,6 +196,7 @@ void vertex() {
 	float turns;
 	vec2 slope;
 	lifted = swell_height(at_rest, here, turns) + chop(at_rest, chop_share(here), slope);
+	lifted += stirred_at(at_rest).z;
 	VERTEX.y += lifted;
 }
 
@@ -317,8 +331,10 @@ void fragment() {
 	vec2 broad = slope + fine * ripple * 0.4;
 	slope += fine * ripple;
 	vec3 rings = ripple_count > 0 && away < 45.0 ? rings_at(at_rest) : vec3(0.0);
-	slope += rings.xy * 0.55;
-	broad += rings.xy * 0.55;
+	vec4 moved = stirred_at(at_rest);
+	rings.xy = rings.xy * 0.55 + moved.xy;
+	slope += rings.xy;
+	broad += rings.xy;
 	if (float_count > 0) {
 		vec2 pushed = floats_at(at_rest);
 		slope += pushed;
@@ -416,9 +432,16 @@ void fragment() {
 	// Only on a beach: against a wall or a post it would be a chalk line that never moves.
 	hem *= 1.0 - smoothstep(0.15, 0.4, sea_level - here.a);
 	// White water where a foot went in: bubbles that part and are gone in a second.
-	float stirred = clamp(rings.z, 0.0, 1.0);
+	float churned = clamp(rings.z, 0.0, 1.0);
 	float fizz = texture(lace, at_rest * 1.6 + fine * 0.08).r * 0.6 + bubbles * 0.5;
-	foam = max(foam, smoothstep(1.0 - stirred, 1.35 - stirred * 0.6, fizz) * 0.85);
+	foam = max(foam, smoothstep(1.0 - churned, 1.35 - churned * 0.6, fizz) * 0.85);
+	// Where something goes through the water, finer: bubbles, and threads between them as they part.
+	float churn = clamp(moved.w, 0.0, 1.0);
+	if (churn > 0.02) {
+		float fine_lace = texture(lace, at_rest * 4.3 + fine * 0.12).r * 0.45 + texture(lace, at_rest.yx * 1.9 - fine * 0.1).r * 0.25
+				+ bubbles * 0.4;
+		foam = max(foam, smoothstep(0.95 - churn * 0.65, 1.3 - churn * 0.55, fine_lace) * 0.65);
+	}
 	// Against a wall: froth that comes with the crest and is gone before the next.
 	float froth = texture(lace, at_rest * 1.9 + fine * 0.1).r * 0.5 + bubbles * 0.5;
 	foam = max(foam, smoothstep(0.92 - lap.z * 0.55, 1.12 - lap.z * 0.4, froth) * 0.7);

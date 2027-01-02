@@ -31,6 +31,12 @@ const TOO_DEEP_TO_RUN := 0.55
 const NEVER_WET := 1.4
 ## Things afloat the shader has room for: the size of its array.
 const MAX_FLOATS := 4
+## Half her body across the water (m), turned as she is, and how much of its depth her legs push
+## aside.
+const BODY := Vector2(0.22, 0.15)
+const DISPLACES := 0.4
+## The square of worked out waves goes this far before her (m).
+const AHEAD := 4.0
 ## Room her legs take in the water (m from the middle).
 const LEGS := 0.16
 
@@ -57,6 +63,7 @@ const LEGS := 0.16
 ## without a hole the bed would show through its pools as dry sand (x, z, width, depth).
 @export var own_ground: Array[Rect2] = [Rect2(11.5, -1.0, 13.0, 9.0)]
 
+## Goes on with the steps of the physics, that move what floats.
 var time := 0.0
 var map: Image
 var chart: ImageTexture
@@ -68,19 +75,34 @@ var splash: WaterSplash
 var feet: WadingFeet
 ## Who the water holds back.
 var wader: Player
+## The water that moves everything in it: what it does to her, and what it carries. Off until
+## Valerio approves it, the water only slows her down (design/levels/narrows/mare-vivo.md).
+var alive := false:
+	set(value):
+		alive = value
+		_stir()
+		if not alive and wader != null:
+			wader.water.clear()
+var stream := SeaStream.new(self)
+var forces := WaderForces.new()
+## The waves of what moves in the water, or null where there is no graphics card.
+var stirred: StirredWater
 ## What floats by itself and pushes the water: (x, z, radius, how hard), written by who moves it.
 var pushers: Array[Vector4] = []
 
 ## The level it was built at: the one of the maps of waves and edges, and of the wet coat.
 var _built_at := -0.3
 var _paint: ShaderMaterial
+var _tick := 0.0
 var _afloat: Array[Node3D] = []
 var _afloat_size: PackedVector2Array = []
 
 
-func _process(delta: float) -> void:
-	time += delta
-	RenderingServer.global_shader_parameter_set(&"water_time", time)
+func _process(_delta: float) -> void:
+	# Drawn as late as the bodies are, that go smoothly from one step to the next: or what floats
+	# would hang over a falling wave.
+	var late := (1.0 - Engine.get_physics_interpolation_fraction()) * _tick
+	RenderingServer.global_shader_parameter_set(&"water_time", time - late)
 	if water == null:
 		return
 	_rock()
@@ -95,17 +117,77 @@ func _process(delta: float) -> void:
 	water.position.z = snappedf(camera.global_position.z, step)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	time += delta
+	_tick = delta
+	if alive:
+		stream.watch(delta)
+		if stirred != null:
+			stirred.centre = _watched()
 	if wader == null:
 		return
 	var at := wader.global_position
 	wader.water_surface_y = surface_at(at)
+	if alive:
+		_press_wader(at, delta)
+		return
 	# By the still level: the swell must not hold her and let her go at every crest.
 	var depth := level - at.y if not is_nan(wader.water_surface_y) else 0.0
 	wader.environment_speed_scale = lerpf(
 		1.0, SLOWEST, smoothstep(HOLDS_BACK.x, HOLDS_BACK.y, depth)
 	)
 	wader.sprint_allowed = depth < TOO_DEEP_TO_RUN
+
+
+## The waves and the currents on her, where she is.
+func _press_wader(at: Vector3, delta: float) -> void:
+	var top := wader.water_surface_y
+	var depth := maxf(top - at.y, 0.0) if not is_nan(top) else 0.0
+	var spot := Vector2(at.x, at.z)
+	var flow := stream.at(spot, sea_at(spot), 0.5) if depth > 0.0 else Vector3.ZERO
+	var grounded := wader.is_on_floor()
+	forces.step(depth, flow, wader.velocity, grounded, delta)
+	wader.water.carried = forces.carried
+	wader.water.buoyed = forces.buoyed
+	if depth > 0.0 and not grounded:
+		wader.velocity.y = forces.bob(wader.velocity.y, depth, flow.y, delta)
+	wader.environment_speed_scale = minf(forces.fastest / wader.stats.walk_speed, 1.0)
+	wader.sprint_allowed = depth < TOO_DEEP_TO_RUN and forces.fastest > wader.stats.walk_speed
+	if stirred == null:
+		return
+	if depth > FILM:
+		var half := Vector2(LEGS, LEGS) if depth < WaderForces.HIPS else BODY
+		stirred.press(0, at, wader.visual.rotation.y, half, minf(depth, 0.9) * DISPLACES, flow)
+	else:
+		stirred.leave(0)
+
+
+## Where the waves of things are worth working out: around her, more before the eye than behind.
+func _watched() -> Vector3:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return wader.global_position if wader != null else Vector3.ZERO
+	var looks := -camera.global_basis.z * Vector3(1.0, 0.0, 1.0)
+	var from := wader.global_position if wader != null else camera.global_position
+	return from + looks.normalized() * AHEAD
+
+
+## Waves of their own for what moves in the water, in place of the painted rings.
+func _stir() -> void:
+	if _paint == null:
+		return
+	if alive and stirred == null:
+		stirred = StirredWater.make(self, _paint)
+		if stirred == null:
+			return
+		add_child(stirred)
+		rings.material = null
+		rings.added.connect(stirred.poke)
+		_paint.set_shader_parameter(&"ripple_count", 0)
+	elif not alive and stirred != null:
+		stirred.queue_free()
+		stirred = null
+		rings.material = _paint
 
 
 ## Rings, splashes and slower steps for `who` when she walks in.
@@ -134,6 +216,9 @@ func carry(thing: Node3D, radius: float, out := 0.1) -> void:
 
 
 func _rock() -> void:
+	if stirred != null:
+		_paint.set_shader_parameter(&"float_count", 0)
+		return
 	var said := PackedVector4Array()
 	for i in _afloat.size():
 		var thing := _afloat[i]
