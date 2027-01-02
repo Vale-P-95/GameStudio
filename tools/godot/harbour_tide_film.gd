@@ -172,6 +172,9 @@ func _lighten() -> void:
 		if not SHOWN.has(String(plants.name)) and plants.get_parent() is not HarbourShore:
 			plants.free()
 	for path in UNSEEN:
+		# In sight, and the cloud has room for it: "wreck" after the other words.
+		if path == ^"Relitto" and OS.get_cmdline_user_args().has("wreck"):
+			continue
 		if _level.has_node(path):
 			_level.get_node(path).free()
 

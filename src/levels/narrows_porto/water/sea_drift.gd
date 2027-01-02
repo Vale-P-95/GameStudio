@@ -16,11 +16,16 @@ const SHOVE := 220.0
 const WREN := 62.0
 ## Blow (m/s) that throws the most water.
 const SPLASHES := 4.0
+## How hard the water turns things away from a place to keep clear (m/s), and from how far (m).
+const STEERS := 0.45
+const STEERS_FROM := 1.2
 
 var sea: HarbourSea
 var stream: SeaStream
 var things: Array[DriftingBody] = []
 var wren: Player
+## Places where they would be in the way (x, z): the water turns what floats away from them.
+var clear: Array[Rect2] = []
 
 var _kinds: Dictionary
 var _look_left := 0.0
@@ -78,6 +83,7 @@ func _choose() -> void:
 	var awake := 0
 	for thing: DriftingBody in near:
 		var far := thing.global_position.distance_to(_eye)
+		thing.steered = _steer(thing.global_position)
 		# The engine puts to sleep by itself what hardly moves; what others strike, it wakes.
 		if thing.way == DriftingBody.Way.ASLEEP or thing.sleeping:
 			if thing.sleeping and (far > SEEN or not thing.is_called()):
@@ -89,6 +95,29 @@ func _choose() -> void:
 				thing.wake()
 		elif thing.way == DriftingBody.Way.FREE and (thing.is_afloat() or far > SEEN):
 			thing.begin_ride()
+
+
+## The shortest way out of the places to keep clear, as a speed.
+func _steer(at: Vector3) -> Vector3:
+	var spot := Vector2(at.x, at.z)
+	for place in clear:
+		var room := place.grow(STEERS_FROM)
+		if not room.has_point(spot):
+			continue
+		var outs: Array[Vector2] = [
+			Vector2(spot.x - room.position.x, 0.0),
+			Vector2(spot.x - room.end.x, 0.0),
+			Vector2(0.0, spot.y - room.position.y),
+			Vector2(0.0, spot.y - room.end.y),
+		]
+		var best := outs[0]
+		for out in outs:
+			# Never toward a wall: there the bed stands higher than the sea.
+			var to := spot - out - out.normalized()
+			if out.length() < best.length() and sea.bed_at(to) < sea.level:
+				best = out
+		return Vector3(-best.x, 0.0, -best.y).normalized() * STEERS
+	return Vector3.ZERO
 
 
 func _watcher() -> Vector3:

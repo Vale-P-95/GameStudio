@@ -330,7 +330,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Piante](#piante) | 24 | 11 | 6 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 42 | 4 | 2 |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
-| [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 12 | 4 | 2 |
+| [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 13 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 47 | 18 | 14 |
 | [Telecamera](#telecamera) | 6 | 2 | 3 |
 | [Edifici e oggetti](#edifici-e-oggetti) | 32 | 5 | 26 |
@@ -649,6 +649,7 @@ Schede complete: [tecniche/fisica.md](tecniche/fisica.md)
 | <a id="luce-nelle-stoffe"></a>[Luce nelle stoffe](tecniche/fisica.md#luce-nelle-stoffe) | in prova | Fa passare la luce attraverso tende, vele e panni. |
 | <a id="scafo-che-galleggia-per-colonne"></a>[Scafo che galleggia per colonne](tecniche/fisica.md#scafo-che-galleggia-per-colonne) | spenta | Una barca sale, rolla, beccheggia e si sposta secondo le onde, il suo peso, le cime, il fondo e chi sale a bordo. |
 | <a id="oggetti-presi-dal-mare"></a>[Oggetti presi dal mare](tecniche/fisica.md#oggetti-presi-dal-mare) | spenta | Botti, casse, assi, travi e sacchi galleggiano o affondano secondo peso e materiale, si urtano, vanno con onde e corrente e restano in secca. |
+| <a id="reti-da-pesca-mosse-dallacqua"></a>[Reti da pesca mosse dall'acqua](tecniche/fisica.md#reti-da-pesca-mosse-dallacqua) | spenta | Una rete a mollo o appesa ai pali si gonfia con le onde, segue la marea e si sposta quando Wren la tocca. |
 | <a id="acqua-che-spinge-e-sostiene-wren"></a>[Acqua che spinge e sostiene Wren](tecniche/fisica.md#acqua-che-spinge-e-sostiene-wren) | spenta | Più l'acqua è alta, più Wren va piano; le onde la spingono, la corrente la porta e dove non tocca galleggia. |
 | <a id="galleggiamento-degli-oggetti"></a>[Galleggiamento degli oggetti](tecniche/fisica.md#galleggiamento-degli-oggetti) | spenta | Fa galleggiare casse, barche e tronchi secondo il loro peso, seguendo le onde. |
 | <a id="corda-a-punti"></a>[Corda a punti](tecniche/fisica.md#corda-a-punti) | solo studiata | Farebbe muovere una corda tesa fra due pali con il vento e con chi la tocca. |
