@@ -216,6 +216,20 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Limiti:** il guadagno è vicino al rumore tranne dove si vede molto velo.
 - **Verdetto:** **Buona, guadagno trascurabile:** PC, QHD, 0,03 ms in media (fino a 0,25), 0 punti diversi in 18 viste. Full HD non misurato.
 
+### Velo bagnato solo su chi si può bagnare
+- **Che cosa fa:** Il velo d'acqua non si stende più sui pezzi che stanno sopra l'onda più alta del loro punto di riva.
+- **Stato:** in prova, in attesa della misura sul PC.
+- **Dove sta:** [harbour_sea.gd](../../src/levels/narrows_porto/harbour_sea.gd) (`wet`, `_reach_of_the_water`).
+- **Costo:** nessuno a schermo; un conto solo al caricamento.
+- **Fonte:** nostra.
+- **Esito in breve:** 140 pezzi in meno con il velo su 704; guadagno atteso piccolo
+- **Problema:** il velo ridisegna per intero i pezzi vicini al mare: 704, 5,33 milioni di triangoli a pieno dettaglio. La regola usava la stessa altezza, 1,4 m, ovunque, anche dove le onde sono basse.
+- **Come funziona:** la mappa del mare dice quanto è alta l'onda in ogni metro. Lo shader non bagna niente sopra quell'altezza più lo spruzzo: i pezzi fermi che stanno tutti più su non ricevono il velo. Ciò che si muove (montacarichi, barche) lo tiene sempre.
+- **Come si usa:** automatico. Se cambia lo spruzzo in `harbour_shore.gdshaderinc` un test avvisa di aggiornare `LONGEST_JUMP`.
+- **Misurato:** cloud, mezzogiorno: pezzi con il velo da 704 a 564. Triangoli nella vista, calcolati: banchina da 3,07 a 2,94 milioni, spiaggia da 3,40 a 3,28, rupi e porta quasi uguali.
+- **Limiti:** nessun confronto d'immagine ancora: in cloud la scena intera disegnata supera la memoria. L'uguaglianza viene dalla formula dello shader. Le onde cambiate a partita aperta (oggi non succede) chiedono di rifare `wet`.
+- **Verdetto:** **In attesa:** resta solo se il PC mostra un guadagno, altrimenti si toglie.
+
 ### Schiuma e bagnato senza calcoli che si buttano
 - **Che cosa fa:** La schiuma e il bagnato lasciati dal mare (pietra, sabbia, grigio) saltano i conti che non arrivano nell'immagine.
 - **Stato:** nel porto di prova

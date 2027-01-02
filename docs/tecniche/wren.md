@@ -258,6 +258,21 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Lezione:** Blender crea le espressioni nuove già accese: senza azzerarle il volto è deformato.
 - **Verdetto:** **Buona con riserva:** PC, 1920 × 1080, dialogo 3,55 → 2,65 ms, gioco 1,10 → 0,91, lontano 0,61 → 0,48. Misurata in scena vuota, QHD no, e non è nel gioco.
 
+### Solo le espressioni del viso che si usano
+- **Che cosa fa:** All'importazione di Wren tiene le espressioni del viso che il gioco muove e lascia fuori dalla memoria le altre.
+- **Stato:** nel porto di prova.
+- **Dove sta:** [face_shapes_import.gd](../../src/gameplay/player/face_shapes_import.gd), indicato in `wren_intero.glb.import`; test `tests/unit/player/test_face_shapes_import.gd`.
+- **Costo:** nessuno a schermo.
+- **Fonte:** nostra.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/volto-espressioni-prima-dopo-2027-01-02.jpg)
+- **Esito in breve:** 43 MB di memoria in meno, stessa immagine
+- **Problema:** il viso porta 52 espressioni per pelle, ciglia e sopracciglia, e il gioco ne muove due, le palpebre. Ognuna tiene in memoria una copia dei punti.
+- **Come funziona:** toglie dai dati importati i blocchi delle espressioni non usate e non tocca nient'altro. Il file di Blender le conserva tutte. Le forme che non sono del viso, come le correzioni del vestito, restano.
+- **Come si usa:** quando serve un'altra espressione (bocca per i dialoghi, sopracciglia) si aggiunge il suo nome a `USED` e si reimporta.
+- **Misurato:** cloud: espressioni da 45,8 a 2,6 MB, file importato da 57,9 a 19,2 MB. Gli altri dati dei 74 pezzi sono identici byte per byte. Zero pixel diversi a 640 × 640 con occhi aperti, a metà e chiusi, davanti e dietro; fra occhi aperti e chiusi i pixel cambiano, quindi la prova vede il movimento.
+- **Limiti:** un nome non elencato in `USED` non muove niente. Il giorno dei dialoghi una parte di questi MB torna.
+- **Verdetto:** **Buona**, da confermare sul PC.
+
 ### Capelli mossi da quattro ossa
 - **Che cosa fa:** Muove i capelli con quattro ossa, lasciando ferme le radici.
 - **Stato:** in prova.
