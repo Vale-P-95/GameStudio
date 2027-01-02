@@ -30,7 +30,7 @@ Da fare sul modello grigio, prima di modellare. Seguono i passi del piano approv
 | Ord. | Prova | Giro | Dove e con quali viste | Si tiene se | Dipende da | A che punto è |
 |---|---|---|---|---|---|---|
 | A | Una casa con i materiali del porto più una sola fascia nuova | 3, n. 1 | accanto alla tavola, a 1 m e a 5 m; memoria | al massimo due materiali nuovi in tutta la cittadina e Valerio la trova varia | grigio approvato | da fare |
-| B | Sagome che nascondono, con tetto separato dal porto | 3, n. 4 | piazza, vie, porta alta; numero di sagome lasciate fuori | nessuna sagoma del porto esclusa, niente che sparisce, almeno 0,3 ms nelle vie | grigio nel gioco | da fare; prima contare quanto del tetto è già usato |
+| B | Sagome che nascondono, con tetto separato dal porto | 3, n. 4 | piazza, vie, porta alta; numero di sagome lasciate fuori | nessuna sagoma del porto esclusa, niente che sparisce, almeno 0,3 ms nelle vie | modelli divisi per casa | sagome pronte nel grigio (2/1/2027): 20, 632 triangoli, conto separato, nessuna esclusa; il tetto del porto è pieno. Il guadagno si misura con i modelli, perché nel grigio ogni materiale è un pezzo solo |
 | C | Visibilità calcolata prima, per zona | 28/12, n. 6 (R-022) | le stesse viste di B, ombre comprese | rende almeno 0,3 ms oltre a B | prova B | da fare solo se B non basta |
 | D | Folla a tre livelli, con figure provvisorie | 3, n. 2 | piazza con 10, 20 e 40 figure | si sa quante persone stanno nei 16,7 ms | Valerio decide se e quante persone | aspetta la scelta |
 
