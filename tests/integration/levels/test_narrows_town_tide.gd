@@ -7,6 +7,7 @@ const SEWER := "Fogna dei contrabbandieri"
 const SHELF := "Grotta: dal pontile al ripiano nascosto"
 ## Ticks the raft is given to come to the new level of the sea.
 const AFLOAT := 240
+const CAMERA_NEAR := 1.2
 
 var _visit: Visit
 var _level: NarrowsTown
@@ -80,7 +81,11 @@ func _gets_to_the_shelf(tide: String, at_once := false) -> bool:
 	else:
 		stops[1]["punto"][1] = _level.rafts[0].position.y
 	var climb := await _visit.climb_along(stops, at_once)
-	return climb.fault == ""
+	if climb.fault != "":
+		return false
+	# Under the vault the camera has to stay out of her hair.
+	assert_float(climb.eye).is_greater(CAMERA_NEAR)
+	return true
 
 
 func test_only_the_high_water_lifts_her_to_the_hidden_shelf() -> void:

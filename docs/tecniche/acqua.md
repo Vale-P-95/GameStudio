@@ -276,7 +276,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** inventata.
 - **Esito in breve:** stessa grotta, due percorsi diversi secondo la marea; aspetta il giudizio di Valerio
 - **Problema:** la marea apriva e chiudeva i passaggi, ma l'alta serviva solo a dire di no.
-- **Come funziona:** il ponte sta al livello fermo del mare meno il pescaggio, mai sotto il fondo. Il ripiano si mette a più di 3,3 m dal ponte con il mare di oggi e a meno con l'alta media: 3,3 m è quanto Wren arriva a prendere saltando.
+- **Come funziona:** il ponte sta al livello fermo del mare meno il pescaggio, mai sotto il fondo. Il ripiano si mette a quasi 3,6 m sopra il ponte con il mare di oggi e a meno di 3 con l'alta media: saltando e appendendosi Wren sale di circa 3,4 m. Sopra il ripiano servono quasi 2,5 m liberi, per la telecamera.
 - **Come si usa:** una voce in `zattere` (punto, misure, gradi); chi mette un ripiano controlla la distanza dal ponte a tutte le maree e anche il salto di corsa dalla riva.
 - **Misurato:** cloud, prove nel gioco: ripiano raggiunto con alta media e viva, fuori portata con bassa media e mare di oggi.
 - **Limiti:** segue il livello, non le onde; non si inclina sotto il peso. Le barche del porto seguono la marea con un altro sistema (PR 1126).

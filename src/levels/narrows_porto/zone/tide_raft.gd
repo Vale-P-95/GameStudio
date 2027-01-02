@@ -5,7 +5,7 @@ extends AnimatableBody3D
 
 ## How thick it is (m), and how much of that is under the water when it floats.
 const THICK := 0.5
-const DRAUGHT := 0.15
+const DRAUGHT := 0.4
 ## How fast it comes to a new level when the sea jumps there (m/s): the tide itself is far slower.
 const PACE := 1.0
 ## Width of a log (m).

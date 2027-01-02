@@ -41,7 +41,7 @@ LARGHEZZE = {
 # Dogana, fogna e grotta (passo 3). Il vuoto sta sotto il cortile e sotto la piazza: dal mare, galleria, sala dello scolo, grotta.
 FOGNA = -1.3  # fondo: si passa finche' il mare sta sotto -0,1
 ASCIUTTA = round(ALTA_VIVA + .15, 2)  # banchina della grotta: nemmeno l'alta viva la copre
-NASCOSTO = 3.6  # ripiano dei contrabbandieri: dalla zattera ci si arriva solo con l'alta (Wren salta 1,1 e si appende a 2,2: 3,3 in tutto)
+NASCOSTO = 3.38  # ripiano dei contrabbandieri: dalla zattera ci si arriva solo con l'alta. Saltando e appendendosi Wren sale di 3,4 m: con il mare di oggi gliene servono 3,58
 GALLERIA = Polygon([(192.4, 1.7), (196.8, 1.7), (196.8, 9.6), (198.2, 11.6), (198.2, 14.5), (190, 14.5), (190, 12), (192.4, 9.6)])  # si svasa verso il mare
 SALA = box(187.5, -8.6, 199, 1.8)
 GROTTA = Polygon([(186.2, -8.5), (184.4, -12.5), (185.6, -18), (190, -20.4), (195.5, -19.6), (199, -15.5), (199, -8.5)])
@@ -647,7 +647,7 @@ def fogna():
     blocco("muro fra scolo e grotta", "muro", 187.5, 3.25, -8.6, 195.2, MERCATO, -8)
     blocco("muro fra scolo e grotta", "muro", 195.2, 5.3, -8.6, 199, MERCATO, -8)  # sopra la banchina un arco alto: la luce del cortile entra nella grotta
     g = GROTTA.union(box(187.5, -8.6, 199, -8.5)).difference(box(180, -8.6, 200, 0))
-    soffitto("volta della grotta", "roccia", g, 5.6, MERCATO)
+    soffitto("volta della grotta", "roccia", g, 5.85, MERCATO)  # sopra il ripiano servono quasi 2,5 m: con 2 la telecamera finiva addosso a Wren
     for x, z in ((189, -3.4),):
         A.tronco("pilastro dello scolo", "muro", x, z, .4, .4, FOGNA, 3.25, Z, 8)
         ingombri.append((Point(x, z).buffer(.4), FOGNA, lambda _x, _z: 3.25, "pilastro dello scolo"))
@@ -754,7 +754,7 @@ PROVE = {
     "Bottai: scavalca le doghe pronte": [(188.8, 6, -13), (188.8, 6, -19.3)],
     "Dogana: dal mercato giu' nel cortile": [(192.4, 6, -11.4), (192.3, 3.5, -5.4)],
     "Dogana: dal cortile su al mercato": [(191.2, 3.5, -4), (191.2, 6, -9)],
-    "Grotta: dal pontile al ripiano nascosto": [(197.2, ASCIUTTA, -13.9), (190.9, round(MAREA["middle"] + MAREA["moon"] + .35, 2), -13.9, "salta"), (187.4, NASCOSTO, -13.9)],
+    "Grotta: dal pontile al ripiano nascosto": [(197.2, ASCIUTTA, -13.9), (190.9, round(MAREA["middle"] + MAREA["moon"] + .1, 2), -13.9, "salta"), (187.4, NASCOSTO, -13.9)],
     "Molo: dai gradini del pesce alla piazza": [(160, 3.5, 12.4), (157.5, 3.5, 5), (155.5, 3.5, -1), (155.5, 6, -13.6)],
 }
 LUOGHI = {  # punto e verso che guarda (dx, dz)

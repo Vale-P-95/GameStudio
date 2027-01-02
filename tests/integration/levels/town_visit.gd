@@ -18,6 +18,8 @@ class Outcome:
 	var given_back := 0
 	## Whether she did more than walk.
 	var vaulted := false
+	## Nearest the camera came to her head (m).
+	var eye := INF
 
 
 var level: NarrowsTown
@@ -77,6 +79,9 @@ func climb_along(stops: Array, sprints := false) -> Outcome:
 		way.step()
 		outcome.vaulted = outcome.vaulted or way.wren.state != Player.State.MOVE
 		await _suite.get_tree().physics_frame
+		var head := way.wren.global_position + Vector3.UP * 1.5
+		var eye := way.wren.camera_rig.pcam.global_position.distance_to(head)
+		outcome.eye = minf(outcome.eye, eye)
 	outcome.fault = way.fault
 	way.wren.free()
 	return outcome
