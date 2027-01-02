@@ -528,6 +528,22 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Limiti:** il conteggio viene dai file, non dalla scheda.
 - **Verdetto:** **Buona per la memoria, da confermare in fps.** Cloud: 138 MB in meno e immagine uguale. Manca la misura sul PC prima e dopo.
 
+### Ruvidità e occlusione in formato leggero
+- **Che cosa fa:** Le immagini che dicono quanto una superficie è ruvida e dove fa ombra occupano metà memoria, a pari risoluzione.
+- **Stato:** in prova. Sedici immagini del porto; fps e memoria sul PC da misurare.
+- **Dove sta:** `compress/high_quality=false` nei `.import` delle `_orm` elencate in [tech/memoria-texture.md](../tech/memoria-texture.md#ruvidità-e-occlusione-in-bc1).
+- **Costo:** fa risparmiare 72,7 MB, calcolati dal formato. Fps: nessun guadagno atteso.
+- **Fonte:** trovata. Unreal comprime così le maschere dei materiali.
+- **Immagine:** [oggi, leggero e differenza](../../production/qa/evidence/narrows-porto/ruvidita-formato-leggero-2027-01-02.jpg)
+- **Esito in breve:** 73 MB in meno, uguale a occhio a mezzo metro
+- **Problema:** le `_orm` erano in BC7, 16 byte ogni 4 × 4 punti, come i colori.
+- **Come funziona:** BC1 ne usa 8. La ruvidità sta nel verde, il canale che BC1 conserva meglio.
+- **Come si usa:** un'immagine alla volta, solo dopo il confronto. Passa se a 0,5 m, controluce, meno dell'1% dei pixel cambia di oltre 8 su 255, asciutta e bagnata, a mezzogiorno e al tramonto.
+- **Misurato:** cloud, compressore di Godot 4.7.2, 27 immagini in una scena di prova piana, ritaglio al 100% di 2560 × 1440. Nelle sedici scelte la ruvidità si sposta in media di 1,5-3,4 su 255 (BC7 0,0-0,5) e i pixel oltre 8 sono al massimo lo 0,71%. Anche la pietra della banchina bagnata dalla marea, con il suo shader: 0%.
+- **Provato e scartato:** sale grosso (12% dei pixel, chiazze visibili), tessuto grezzo, legno di barca, intonaco, terra dell'orto, ardesia lontana, legno, corteccia, ardesia, corno: fra 1 e 5%, per 12 MB in tutto. Ferro, ferro battuto e vernice: sbaglia il metallo.
+- **Limiti:** luci e cielo di prova, non quelli del porto; materiali senza il loro colore (corda, terracotta, testa di ceppo, stoccafisso, tela) provati su un grigio. Un'immagine con il canale del metallo tutto a zero finirebbe in un altro formato, pesante come BC7.
+- **Verdetto:** **Buona per la memoria.** Da confermare sul PC.
+
 ### Modelli letti dal disco solo quando si vedono
 - **Che cosa fa:** Le armi, gli oggetti rapidi e i vestiti tengono nei loro dati solo il nome del modello: le immagini entrano in memoria quando qualcosa li mostra ed escono quando nessuno li usa più.
 - **Stato:** in gioco.
