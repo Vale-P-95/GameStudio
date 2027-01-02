@@ -42,6 +42,21 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Limiti:** percorsi e pareti con appigli restano liberi. Se cambia il terreno si usa `riappoggia.py`; le piante nelle fughe non si riappoggiano, si riseminano.
 - **Provato e scartato:** semina decisa solo da suolo e vento (finiva quasi tutta sull'orlo della cava, dove nessuno passa), forme da muro posate sul prato (mezze piante viste da dietro), tre forme e muschio specchiato nelle fughe (più chiamate di disegno senza differenza visibile: ora due forme, mai specchiate).
 
+### Cinque fiori di costa in tre livelli sullo stesso foglio
+- **Che cosa fa:** Aggiunge silene marina, vulneraria, camomilla di mare, jasione e ombelico di Venere senza texture né materiali nuovi.
+- **Stato:** in prova. Modelli pronti dal 2/1/2027, non ancora seminati nel porto.
+- **Dove sta:** `tools/blender/narrows_porto_verde/fiori_porto.py`, `fiori_2027` in `foglie_porto.py`, `assets/art/environments/narrows_riva/fiori_porto.glb`.
+- **Costo:** nessuna texture nuova: petali e foglie stanno nei due spazi che nel foglio erano vuoti. File di 3,2 MB. Triangoli da vicino da 1.400 a 9.900, da 7 m da 160 a 1.480, da 22 m da 38 a 318. Chiamate di disegno e fps si misurano dopo la semina.
+- **Fonte:** inventata, guardando foto vere di ogni specie ([elenco](../ricerche/vegetazione-costiera/README.md)).
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/cinque-fiori-modelli-2027-01-02.jpg)
+- **Esito in breve:** cinque specie riconoscibili, zero texture in più
+- **Problema:** nel porto i fiori erano di pochi tipi, e ogni foglio o materiale nuovo costa memoria e chiamate di disegno.
+- **Come funziona:** da vicino ogni petalo, calice e campanella è modellato. Le versioni leggere nascono dalle stesse foglie: ne resta una ogni tre, poi una ogni dieci circa, allargata per coprire la stessa area, e il fiore diventa un disegno intero con gli stessi colori. Nei capolini la luce segue la palla e non il singolo fiorellino, così la testa non diventa scura da vicino e chiara da lontano.
+- **Come si usa:** un nodo `ShorePlants` con questa libreria, materiale `foglie_rupe`, distanze 7, 22 e 120 m.
+- **Misurato (banco di prova nel cloud, punti di uno schermo a 1440 righe, versione vicina contro leggera alla distanza del cambio):** nelle quattro specie da terra i punti coperti cambiano fra -15% e +20%, la tinta media al massimo di 19 su 255.
+- **Limiti:** il cambio resta netto, non sfumato: si giudica camminando nel porto. Su un fondo scuro il rovescio delle foglie è quasi nero.
+- **Provato e scartato:** lana del calice fino a metà fiore (la vulneraria pareva una margherita grigia), fiorellini della vulneraria aperti a raggiera (margherite: ora scaglie lanose embricate che chiudono il capolino), steli a strisce in croce (se ne vedeva il rovescio, neri: ora tre facce, stessi triangoli), foglia della camomilla con tredici coppie di fili (da vicino una felce piena), silene con i soli getti (buco in mezzo: ora un tappeto di foglie basse).
+
 ### Piante sempre a terra nel porto
 - **Che cosa fa:** Trova nel gioco ogni pianta staccata da terra o a sbalzo e la riporta sul terreno, spostandola il meno possibile.
 - **Stato:** in gioco dal 1/1/2027, dopo la segnalazione di Valerio del 31/12 (E-296).
