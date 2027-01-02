@@ -1,6 +1,6 @@
 # Mare vivo: la fisica dell'acqua con barche, zattera, oggetti e Wren
 
-2/1/2027. Chiesto da Valerio (chat del progetto, 15:47 UTC): galleggiamento realistico secondo frequenza e intensità delle onde, meccanismo della zattera, acqua che agisce su Wren, oggetti e barche. Il mare è il punto cruciale del gioco. **Stato: piano da approvare; il passo 1 (barca sotto la gru) è scritto e resta spento insieme alla marea.**
+2/1/2027. Chiesto da Valerio (chat del progetto, 15:47 UTC): galleggiamento realistico secondo frequenza e intensità delle onde, meccanismo della zattera, acqua che agisce su Wren, oggetti e barche. Il mare è il punto cruciale del gioco. **Stato: piano da approvare; i passi 1 (barca sotto la gru) e 2 (zattera tirata a mano) sono scritti e restano spenti insieme alla marea.**
 
 Si appoggia su [maree.md](maree.md) e sulle schede [acqua](../../../docs/tecniche/acqua.md) e [fisica](../../../docs/tecniche/fisica.md).
 
@@ -54,9 +54,7 @@ Oggi nessuno la tira: parte da sola e fa 11,45 m a 2 m/s. Con circa 0,8 m² di b
 
 **Scelta di Valerio: A, ma più veloce (D-152):** 15-20 secondi sarebbero noiosi. Obiettivo 8-10 secondi, da provare.
 
-- **Che cosa costa al realismo:** 11,45 m in 9 secondi sono 1,27 m/s. Con le botti di traverso servono circa 660 N (67 kg), troppo per una persona; messe per il lungo, con coefficiente 0,5, circa 330 N (34 kg): uno sforzo forte ma credibile per pochi secondi. Il resto lo danno le onde a favore. Coefficienti stimati.
-- **Che cosa fa chi gioca (proposta):** tiene premuto per tirare; un colpo a tempo con l'onda che spinge dà più velocità, l'onda contraria frena; se molla, la zattera scivola e rallenta. Chi non va a tempo arriva lo stesso.
-- **Richiamo:** dall'altra riva Wren tira la stessa fune e la zattera le viene incontro, con gli stessi tempi.
+[Com'è fatta, comandi, forze e tempi misurati](#passo-2-la-zattera-tirata-a-mano).
 
 C resta una buona idea per un traghetto più grande nel canale aperto dei Narrows, se un giorno la corrente ci sarà.
 
@@ -67,12 +65,55 @@ Costi **stimati** in millisecondi di processore sul PC, salvo dove scritto; la s
 | Passo | Che cosa | Costo |
 | --- | --- | --- |
 | 1. **Scritto, spento** | Barca sotto la gru: galleggiamento, cime, fondo, peso di Wren | vedi sotto |
-| 2. **Prossimo** | Zattera tirata a mano in 8-10 secondi, che beccheggia e sente le onde | 0,05 |
+| 2. **Scritto, spento** | Zattera tirata a mano in 8-10 secondi, che beccheggia e sente le onde | 0,035 nel cloud; sul PC non misurato |
 | 3 | Wren in acqua: le onde la spingono e la trattengono | 0,02 |
 | 4 | Oggetti che galleggiano o affondano (botti, casse, remi): al massimo 8 svegli insieme | 0,2 |
 | 5 | L'acqua risponde: scia e onde di barche e oggetti su una griglia vicino a Wren | 0,3-0,5 di scheda video: il più caro, prima una prova |
 | 6 | Nuotare, aggrapparsi, risalire a bordo | animazioni, non calcolo |
 | 7 | Prima meccanica scelta fra le idee | da stimare |
+
+## Passo 2: la zattera tirata a mano
+
+Scritta e **spenta con la marea**: senza marea la zattera si muove ancora come prima. Scheda breve (D-152). **Movimento e tempi approvati da Valerio sul video il 2/1/2027 (17:43 UTC);** mancano gli fps sul PC, i suoni e il gesto vero delle braccia.
+
+**Che cosa fa chi gioca**
+
+| Dove | Comando | Che cosa succede |
+| --- | --- | --- |
+| A bordo | Tenere premuto il tasto d'azione | Wren va alla fune e tira una bracciata dopo l'altra verso l'altra riva. Arriva sempre |
+| A bordo | Ripremere mentre l'onda spinge | La bracciata dopo è con tutto il peso: vale di più. Contro l'onda vale meno di quella normale |
+| A bordo | Lasciare | La zattera scivola, rallenta e resta dov'è, in balia delle onde. Wren è libera; se riprende, riparte verso dove guarda |
+| Dalla riva | Tenere premuto in testa all'approdo | La tira a sé con una cima più sottile, legata alla zattera e girata attorno al palo. Stessi comandi |
+| Ovunque | Saltare o schivare | Lascia la fune |
+
+**Come è fatta**
+
+- **Le botti sono già per il lungo** (controllato sul modello: due file da 2,78 m lungo la fune). Non serve cambiare il modello approvato.
+- **Peso:** 790 kg vuota, quelli dell'acqua che sposta; con Wren pesca 2 cm in più e si inclina verso di lei di circa 1 grado.
+- **Acqua:** davanti oppone 0,385 m², coefficiente 0,8 (stimato dai cilindri lunghi). Onde e acqua che va e viene la alzano, la inclinano, la spingono e la frenano: è lo stesso calcolo della barca (`FloatingHull`).
+- **Tiro di Wren** (valori medi di una bracciata di 0,9 s, modificabili in `raft_ferry.gd`): normale 470 N (48 kg), a tempo fino a 680 N (69 kg, più del suo peso: dura una bracciata), contro l'onda 320 N (33 kg).
+- **Arrivo:** le mani frenano la fune (al massimo 700 N), poi un gancio la tiene all'approdo.
+
+**Quanto è vero.** La stima precedente (34 kg per 9 secondi) contava solo la velocità media, non lo sforzo per mettere in moto 850 kg. Per stare in 8-10 secondi servono circa 48 kg di media: il tiro di una persona molto forte con i piedi puntati, credibile per dieci secondi e non per un minuto (stima, nessuna misura di tiro trovata o cercata). Con 30 kg la traversata dura circa 12 secondi.
+
+**Tempi misurati** nel porto con la piena (nel cloud, otto traversate per riga, metà per verso, in momenti diversi dell'onda; secondi dalla presa della fune all'arrivo):
+
+| Mare | Che cosa fa chi gioca | Più veloce | Media | Più lenta |
+| --- | --- | --- | --- | --- |
+| Di oggi (onda di 22 cm al largo) | Tiene premuto | 9,2 | **9,6** | 10,0 |
+| Di oggi | A tempo con l'onda | 7,8 | **8,8** | 9,5 |
+| Di oggi | Richiamo dalla riva, tiene premuto | 8,9 | 9,6 | 10,0 |
+| Mosso (45 cm) | Tiene premuto | 7,4 | 9,3 | 10,6 |
+| Mosso | A tempo con l'onda | 6,8 | 8,8 | 9,4 |
+| Mosso | Richiamo dalla riva, tiene premuto | 8,0 | 9,3 | 10,8 |
+
+Premere di continuo senza guardare l'onda sta nel mezzo (8,3-10,1 secondi in otto traversate con valori quasi uguali): le bracciate contro valgono meno. **Il richiamo dura quanto una traversata:** chi trova la zattera dall'altra parte tira due volte.
+
+**Segnaposto:** il corpo di Wren usa il movimento della manovella della gru, con le mani portate sulla fune. Le braccia che si alternano sulla fune chiedono un video vero (costo e sì a parte).
+
+**Non fatto:** suono proprio della fune nell'acqua e dell'urto all'approdo (oggi lo stesso scricchiolio di prima); la cima di richiamo avanzata non fa un mucchio sul pontile.
+
+**Codice:** `zone/raft_ferry.gd`; `ZoneCarrier` resta uguale per il montacarichi e ha solo un modo in più, `driven`. **Prove:** `tests/unit/levels/test_raft_ferry.gd`, `tests/integration/levels/test_tide_works.gd`. **Ripresa:** `harbour_tide_film.json`, riprese `tiro_*`.
 
 ## Passo 1: come è fatta la barca
 

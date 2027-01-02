@@ -304,7 +304,7 @@ func _physics_process(delta: float) -> void:
 	_run_sword(delta)
 	_run_pick(delta)
 	_hands.work(player.state == Player.State.WORK and player.work.is_held, delta)
-	model.position = player.body.position
+	model.position = player.body.position + Vector3.DOWN * player.work.step_down * _hands.weight
 	model.rotation = player.body.rotation
 	var speed := Vector2(player.velocity.x, player.velocity.z).length()
 	_watch_air(speed, delta)

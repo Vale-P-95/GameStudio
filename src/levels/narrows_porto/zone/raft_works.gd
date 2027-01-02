@@ -67,7 +67,7 @@ func serve(carrier: ZoneCarrier) -> void:
 	drawn.visibility_range_end = rope_until
 	drawn.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	add_child(drawn)
-	_draw_at(carrier.place())
+	_draw_at(carrier.lies())
 	set_process(true)
 
 
@@ -75,14 +75,15 @@ func _process(delta: float) -> void:
 	if sun != null:
 		super(delta)
 	if _carrier != null:
-		_draw_at(_carrier.place())
+		_draw_at(_carrier.lies())
 
 
-## The line of the rope with the raft at `at`: from post to ring, from ring to ring, to the post.
-func way(at: Vector3) -> PackedVector3Array:
+## The line of the rope with the raft at `at`, leaning by `leans`: from post to ring, from ring to
+## ring, to the post.
+func way(at: Vector3, leans := Basis.IDENTITY) -> PackedVector3Array:
 	var held: Array[Vector3] = [fast_near]
 	for to: float in [-1.0, 1.0]:
-		held.append(at + Vector3(to * RING_ALONG, RING.x, RING.y))
+		held.append(at + leans * Vector3(to * RING_ALONG, RING.x, RING.y))
 	held.append(fast_far)
 	var line := PackedVector3Array([fast_near])
 	for i in range(1, held.size()):
@@ -95,18 +96,20 @@ func way(at: Vector3) -> PackedVector3Array:
 	return line
 
 
-func _draw_at(at: Vector3) -> void:
-	if at.distance_to(_shown) < MOVED:
+func _draw_at(at: Transform3D) -> void:
+	var ring := at * Vector3(RING_ALONG, RING.x, RING.y)
+	if ring.distance_to(_shown) < MOVED:
 		return
-	_shown = at
-	lay(_rope, _wheels.over(way(at)) if _wheels != null else way(at), radius)
+	_shown = ring
+	var line := way(at.origin, at.basis)
+	lay(_rope, _wheels.over(line) if _wheels != null else line, radius)
 
 
 ## From now on the rope runs over `wheels`, or is made fast to the posts with null.
 func run_over(wheels: TideWheels) -> void:
 	_wheels = wheels
 	_shown = Vector3.INF
-	_draw_at(_carrier.place())
+	_draw_at(_carrier.lies())
 	guard_at(_carrier.place().y)
 
 

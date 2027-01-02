@@ -3023,6 +3023,9 @@ msgstr "The beacon shelter"
 msgid "UI.NARROWS.CRANE"
 msgstr "Take the crane crank [{key}]"
 
+msgid "UI.NARROWS.RAFT"
+msgstr "Hold to haul the rope, tap with the wave [{key}]"
+
 msgid "UI.MACHINE.BRIDGE"
 msgstr "Pull the bridge lever [{key}]"
 
