@@ -1,7 +1,7 @@
 ## Films boat, raft and landings with the tide, in the real harbour: a still camera while the sea
 ## goes from one height to another, or Wren walking and riding the raft.
 ##
-##   godot --path . --fixed-fps 60 --resolution 960x540 \
+##   godot --path . --fixed-fps 12 --resolution 960x540 \
 ##     res://tools/godot/harbour_tide_film.tscn -- <shots.json> <shot,shot|all> <folder> [still]
 ##
 ## A shot: {"light": "narrows_dusk", "eye": [x,y,z], "at": [x,y,z], "fov": 50, "seconds": 8,
@@ -39,7 +39,8 @@ var _nearest := INF
 
 
 func _ready() -> void:
-	# Without a graphics card only the frames that are kept are drawn. It needs --fixed-fps.
+	# Without a graphics card only the frames that are kept are drawn. What is not
+	# drawn piles up in memory: --fixed-fps must be FPS, so that hardly anything is left out.
 	RenderingServer.render_loop_enabled = false
 	var args := OS.get_cmdline_user_args()
 	var shots: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(args[0]))
@@ -53,7 +54,6 @@ func _ready() -> void:
 	# The welcome card would hold the game still, and would be in the picture.
 	for screen: PresetScreen in get_tree().root.find_children("*", "PresetScreen", true, false):
 		screen.queue_free()
-	get_tree().paused = false
 	for layer: CanvasLayer in get_tree().root.find_children("*", "CanvasLayer", true, false):
 		layer.visible = false
 	# Frames are far apart in time: what blends one with the next would leave trails.
@@ -80,6 +80,8 @@ func _film(folder: String, still: bool) -> void:
 	_level.carriers[1]._along = 1.0 if _shot.get("far", false) else 0.0
 	_next = 1
 	_nearest = INF
+	# Where nothing moves the harbour may sleep: awake it takes 4 GB more here.
+	get_tree().paused = not _shot.has("wren") and _shot["sea"][0] == _shot["sea"][1]
 	if _shot.has("wren"):
 		_level._put(_corner(0), MovementMath.yaw_of(_corner(1) - _corner(0)))
 	else:
