@@ -14,7 +14,7 @@ const WITH := "res://src/levels/narrows_porto/zone/narrows_town.tscn"
 const SHARED: Array[Vector4] = [
 	QUAY_SPOT,
 	Vector4(-12.0, 23.4, -52.0, PI / 2.0),
-	Vector4(5.0, 2.6, 47.0, -PI / 2.0),
+	Vector4(5.0, 2.6, 59.0, -PI / 2.0),
 	Vector4(99.0, 1.25, -2.0, -PI / 2.0),
 	Vector4(84.0, 34.0, -75.5, -PI / 2.0),
 ]
