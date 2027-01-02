@@ -11,7 +11,9 @@ Il [piano del 1/1/2027, approvato](piano-2027-01-01.md), quello [del 29/12/2026]
 
 **Sprechi del porto, 2/1/2027:** [setaccio di memoria, calcoli e disco](setaccio-2027-01-02.md), in ordine di guadagno. [Terzo giro](setaccio-terzo-giro-2027-01-02.md), con orme, laccio, lampo e immagini.
 
-**Da provare, 2/1/2027:** [altre tecniche degli studi](tecniche-nuove-2027-01-02.md), sette proposte in ordine e quelle scartate. [Secondo giro](tecniche-nuove-giro-2-2027-01-02.md): cinque proposte nuove e l'esito delle prime sette.
+**Da provare, 2/1/2027:** [altre tecniche degli studi](tecniche-nuove-2027-01-02.md), sette proposte in ordine e quelle scartate. [Secondo giro](tecniche-nuove-giro-2-2027-01-02.md): cinque proposte nuove e l'esito delle prime sette. [Terzo giro](tecniche-nuove-giro-3-2027-01-02.md): cinque proposte, quasi tutte per la cittadina.
+
+**Che cosa provare e in che ordine:** [scaletta delle prove](scaletta-prove.md), unica per tutti i giri.
 
 ## In breve
 

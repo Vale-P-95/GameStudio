@@ -30,7 +30,8 @@ func is_busy() -> bool:
 	return _busy
 
 
-## Covers the screen, calls `covered`, then uncovers it. Ignored while busy.
+## Covers the screen, calls `covered`, then uncovers it when the place is all there. Ignored while
+## busy.
 func sweep(covered: Callable) -> void:
 	if _busy:
 		return
@@ -42,6 +43,9 @@ func sweep(covered: Callable) -> void:
 	)
 	tween.tween_callback(covered)
 	tween.tween_interval(0.12)
+	await tween.finished
+	await PaintWarmup.over(get_tree().current_scene)
+	tween = create_tween()
 	tween.tween_method(_set_cover, 1.0, 0.0, reveal_time).set_ease(Tween.EASE_OUT).set_trans(
 		Tween.TRANS_SINE
 	)
