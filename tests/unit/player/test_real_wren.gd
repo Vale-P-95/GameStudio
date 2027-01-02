@@ -56,10 +56,20 @@ func test_sword_leaves_and_enters_the_sheath_once() -> void:
 	)
 
 
-func test_a_move_taken_back_halfway_goes_on_from_the_same_depth() -> void:
-	var data := RealWren.clip_data(RealWren.SHEATHE)
-	var second := RealWren.second_at(data, 0.35)
-	assert_float(data["fodero"][roundi(second * 60.0)][7]).is_equal_approx(0.35, 0.04)
+func test_a_draw_on_guard_bares_the_blade_as_fast_as_the_other() -> void:
+	var calm := RealWren.clip_data(RealWren.DRAW)
+	var guard := RealWren.clip_data(RealWren.DRAW_ON_GUARD)
+	assert_array(guard["dentro"]).is_equal(calm["dentro"])
+	assert_float(guard["colpo"]).is_equal(calm["colpo"])
+	# A blow asked with the sword in its sheath waits this long, and no longer.
+	assert_float(calm["colpo"]).is_less_equal(0.667)
+
+
+func test_the_sheath_hangs_where_it_was_before_and_after_a_move() -> void:
+	for move: StringName in [RealWren.DRAW, RealWren.SHEATHE]:
+		var frames: Array = RealWren.clip_data(move)["fodero"]
+		for i in 7:
+			assert_float(frames[0][i]).is_equal_approx(frames[-1][i], 0.002)
 
 
 func test_low_things_are_picked_bending_and_high_ones_standing() -> void:

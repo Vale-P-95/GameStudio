@@ -1,7 +1,6 @@
 """Chiude la mano sinistra di Wren attorno al fodero, da fuori e sotto la bocca, sulla pelle e sul fodero veri del gioco.
 
 python fodero.py presa <cartella definitivo>      (circa 30 s) scrive "fodero" in wren_impugnatura.json
-python fodero.py clip <cartella definitivo>       (circa 20 s) riscrive il braccio sinistro di Estrae e Rinfodera attorno a quella presa
 python fodero.py misura <cartella definitivo> <pose.json>      quanto la pelle entra nel fodero nel gioco, in ogni fotogramma
 
 Il fodero e' piatto: il palmo sta sulla faccia esterna, le dita girano attorno al bordo davanti e si chiudono su quella interna, il pollice si
@@ -15,7 +14,7 @@ from scipy.spatial import ConvexHull, cKDTree
 from scipy.spatial.transform import Rotation as Ro
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import impugna, mosse, polsi, presa
+import impugna, polsi
 from impugna import ALTO, BASSO, DITA, RAGGIO, SCALA, glb, inv
 
 BOCCA = .024  # fin qui c'e' la ghiera della bocca: le dita stanno sotto (m, lungo il fodero)
@@ -149,42 +148,11 @@ def accosta(p, H, F, tiene, dita, libere, posa):
 
 
 ARIA = .035  # quanto la mano passa al largo della faccia esterna prima di appoggiarsi (m)
-# mossa: fotogrammi in cui la mano arriva sul fodero e in cui lo lascia; estraendo arriva in `Calma`, che lo tiene, e rinfoderando parte da li'
-TIENE = {"Estrae": ((0, 17), None), "Rinfodera": (None, (82, 106))}
 
 
 def sfuma(f, a, b):
     x = np.clip((f - a) / (b - a), 0, 1)
     return x * x * (3 - 2 * x)
-
-
-def scrivi_clip(cartella):
-    O, pr = mosse.Ossa(cartella + "/wren_intero.glb"), json.load(open(cartella + "/wren_impugnatura.json"))["fodero"]
-    zone = json.load(open(cartella + "/wren_correttive.json"))["zones"]
-    cerniera = next(z for z in zone if z["zone"] == "gomito")["axis"]
-    tiene = np.diag([SCALA] * 3 + [1]) @ inv(np.array(pr["fodero"]))
-    dati = json.load(open(cartella + "/wren_spada.json"))
-    file = cartella + "/wren_spada.glb"
-    j, d = glb.apri(file)
-    d = bytearray(d)
-    for q in j["animations"]:
-        arriva, lascia = TIENE[q["name"]]
-        _, L = mosse.leggi(j, bytes(d), q, O)
-        G, v = O.mondo(L), np.array(dati[q["name"]]["fodero"])
-        F = np.repeat(np.eye(4)[None], len(v), 0)
-        F[:, :3, :3], F[:, :3, 3] = Ro.from_quat(v[:, :4]).as_matrix(), v[:, 4:7]
-        F = G["DEF-hips"] @ inv(O.glo["DEF-hips"]) @ F
-        f = np.arange(len(v))
-        p = np.clip((f - arriva[0]) / (arriva[1] - arriva[0]) if arriva else (lascia[1] - f) / (lascia[1] - lascia[0]), 0, 1)
-        libere = {n: np.repeat(L[n][-1 if lascia else 0][None], len(f), 0) for n in pr["dita"]}
-        b = polsi.Braccio(O, G, ".L", cerniera)
-        H = accosta(p, G[b.h], F, tiene, pr, libere, L)
-        r, _ = polsi.sistema(b, lambda a: H, len(f), np.zeros(1), lambda a: a[:, None] * 0)
-        polsi.misura(q["name"] + " sinistra", r)
-        polsi.metti(O, G, L, {".L": (b, r, H)})
-        polsi.riscrivi(j, d, q, L, ".L")
-    t = open(file, "rb").read()
-    open(file, "wb").write(t[:len(t) - len(d)] + bytes(d))
 
 
 def misura(cartella, file):
@@ -214,7 +182,5 @@ def misura(cartella, file):
 if __name__ == "__main__":
     if sys.argv[1] == "presa":
         scrivi_presa(sys.argv[2], 0)
-    elif sys.argv[1] == "clip":
-        scrivi_clip(sys.argv[2])
     else:
         misura(*sys.argv[2:4])

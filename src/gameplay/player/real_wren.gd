@@ -50,6 +50,8 @@ const HANDFUL := 0.2
 ## Part of a blow after which its whoosh is heard: the one tuned on the blows in use.
 const STRIKE_AT := 0.3875
 const DRAW := &"Estrae"
+## The same draw when danger is near: it ends on guard.
+const DRAW_ON_GUARD := &"Estrae_Allerta"
 const SHEATHE := &"Rinfodera"
 ## Bones that draw and sheathe: the legs go on with what they were doing.
 const UPPER := [
@@ -97,6 +99,8 @@ const GESTURE_AFTER := 7.0
 ## Seconds in which her arms leave a stance to sheathe, and reach one after drawing.
 const ARMS_IN := 0.4
 const ARMS_OUT := 0.35
+## The arms leave what they were doing within this, to be on the hilt in time (s).
+const ARMS_BLEND := 0.16
 const BLEND := 0.25
 const BLENDS := {
 	&"Colpo_Leggero": 0.1,
@@ -149,6 +153,11 @@ var _seat: Transform3D
 ## DRAW, SHEATHE or nothing, its second, and the blow that waits for the sword.
 var _sword_move: StringName
 var _sword_time := 0.0
+## The numbers of the clip that shows it.
+var _sword_data := {}
+## 1, or -1 when she changes her mind with the blade half out: the same move goes back.
+var _sword_way := 1.0
+var _arm_limits: Dictionary[int, float] = {}
 ## The second of it the arms are showing: the pose asked on a tick is seen on the next one.
 var _shown_time := 0.0
 var _waiting: StringName
@@ -236,20 +245,6 @@ static func pick_clip(height: float, armed: bool) -> StringName:
 static func pick_lead(second: float, closes: float) -> float:
 	var out := smoothstep(closes - LEAD_IN, closes - 0.03, second)
 	return out * (1.0 - smoothstep(closes + 0.08, closes + 0.08 + LEAD_OUT, second))
-
-
-## Second of a sword move in which the blade is as far out as [param out] metres. Pure.
-static func second_at(data: Dictionary, out: float) -> float:
-	var frames: Array = data["fodero"]
-	var span: Array = data["dentro"]
-	var best := float(span[0])
-	var nearest := INF
-	for at in range(ceili(float(span[0]) * 60.0), floori(float(span[1]) * 60.0) + 1):
-		var gap := absf(float(frames[at][7]) - out)
-		if gap < nearest:
-			nearest = gap
-			best = at / 60.0
-	return best
 
 
 ## True while the blade is still, or again, in the sheath at [param second]. Pure.
@@ -588,6 +583,7 @@ func _build_tree() -> void:
 		var bone_name := skeleton.get_bone_name(bone)
 		if UPPER.any(func(part: String) -> bool: return bone_name.begins_with("DEF-" + part)):
 			arms.set_filter_path(NodePath(base + ":" + bone_name), true)
+			_arm_limits[bone] = ARMS_BLEND
 	root.connect_node(&"output", 0, &"arms")
 	tree = AnimationTree.new()
 	tree.name = "RealTree"
@@ -815,7 +811,9 @@ func _drop_picked() -> void:
 func hold_blow(input: PlayerInput) -> void:
 	var ready_to_strike := player.weapon_drawn and _sword_move == &""
 	if _sword_move == DRAW:
-		ready_to_strike = _sword_time >= float(clip_data(DRAW)["colpo"])
+		ready_to_strike = _sword_way > 0.0 and _sword_time >= float(_sword_data["colpo"])
+	elif _sword_move == SHEATHE:
+		ready_to_strike = _sword_way < 0.0 and _sword_time <= float(_sword_data["colpo"])
 	if _waiting != &"" and ready_to_strike and player.is_on_floor():
 		input.attack_light_pressed = _waiting == &"light"
 		input.attack_heavy_pressed = _waiting == &"heavy"
@@ -840,27 +838,31 @@ func _on_weapon_drawn_changed(drawn: bool) -> void:
 		_end_sword()
 		return
 	var wanted := DRAW if drawn else SHEATHE
-	var start := 0.0
 	if _sword_move != &"":
-		var data := clip_data(_sword_move)
-		var span: Array = data["dentro"]
+		var span: Array = _sword_data["dentro"]
 		if _sword_time < float(span[0]):  # not begun yet: the sword is already where she wants it
 			_end_sword()
 			return
 		if _sword_time <= float(span[1]):
-			var frame: Array = data["fodero"][roundi(_sword_time * 60.0)]
-			start = second_at(clip_data(wanted), float(frame[7]))
+			_sword_way = 1.0 if wanted == _sword_move else -1.0
+			return
+	var shown := DRAW_ON_GUARD if drawn and stance.is_on_guard() else wanted
 	_sword_move = wanted
-	_sword_time = start
-	_shown_time = start
-	_sword_clip.animation = StringName("sword/" + wanted)
-	_blend.request(0.16)
+	_sword_way = 1.0
+	_sword_data = clip_data(shown)
+	_sword_time = 0.0
+	_shown_time = 0.0
+	_sword_clip.animation = StringName("sword/" + shown)
+	_blend.limits = _arm_limits
+	_blend.request(ARMS_BLEND)
 
 
 ## Seconds until the blade rings on the sheath: halfway out, or home.
 func sword_wait(drawn: bool) -> float:
 	if player.state != Player.State.MOVE:
 		return 0.0
+	if _sword_way < 0.0 and _sword_move != &"":  # the blade goes back where it came from
+		return maxf(_sword_time - float(_sword_data["dentro"][0]), 0.0)
 	var data := clip_data(DRAW if drawn else SHEATHE)
 	var span: Array = data["dentro"]
 	if not drawn:
@@ -872,6 +874,7 @@ func _end_sword() -> void:
 	if _sword_move == &"":
 		return
 	_sword_move = &""
+	_blend.limits = {}
 	_blend.request(0.2)
 
 
@@ -879,8 +882,8 @@ func _run_sword(delta: float) -> void:
 	if _sword_move == &"":
 		return
 	_shown_time = _sword_time
-	_sword_time += delta * (HURRY if _waiting != &"" else 1.0)
-	if _sword_time >= float(clip_data(_sword_move)["dura"]):
+	_sword_time += delta * _sword_way * (HURRY if _waiting != &"" else 1.0)
+	if _sword_time >= float(_sword_data["dura"]) or _sword_time <= 0.0:
 		_end_sword()
 
 
@@ -891,7 +894,7 @@ func _arms_share() -> float:
 		return 0.0
 	if _sword_move == SHEATHE:
 		return smoothstep(0.0, ARMS_IN, _sword_time)
-	var left := float(clip_data(DRAW)["dura"]) - _sword_time
+	var left := float(_sword_data["dura"]) - _sword_time
 	return 1.0 if _waiting != &"" else smoothstep(0.0, ARMS_OUT, left)
 
 
@@ -912,7 +915,7 @@ func _carry_sword(delta: float) -> void:
 		player.weapon_drawn = false
 	var in_hand := player.weapon_drawn and not clip in [&"Climb_Up", &"Ledge_Pull"]
 	if _sword_move != &"":
-		in_hand = not is_sheathed_at(_sword_move, clip_data(_sword_move), _shown_time)
+		in_hand = not is_sheathed_at(_sword_move, _sword_data, _shown_time)
 	_hand_sword.visible = in_hand
 	_sheathed_sword.visible = not in_hand
 	_place_sheath(delta)
@@ -928,7 +931,7 @@ func _carry_sword(delta: float) -> void:
 	# These clips carry the arm that goes with the hold.
 	var made := blow or _sword_move == SHEATHE or _library_of(clip) == "stand/"
 	if _sword_move == DRAW and not made:
-		made = _sword_time < float(clip_data(DRAW)["dura"]) - 0.25
+		made = _sword_time < float(_sword_data["dura"]) - 0.25
 	var wanted := 0.0 if made else (-1.0 if raised else 1.0)
 	_lowered = move_toward(_lowered, wanted, delta * (9.0 if blow else 4.0))
 	_hand_sword.transform = _grip.sword
@@ -967,7 +970,7 @@ func _place_sheath(delta: float) -> void:
 		_sheath.transform = _sheath.transform.interpolate_with(_sheath_hang(), share)
 		_keep_off_ground(_sheath, SHEATH_TIP)
 		return
-	var frames: Array = clip_data(_sword_move)["fodero"]
+	var frames: Array = _sword_data["fodero"]
 	var at := clampf(_shown_time * 60.0, 0.0, frames.size() - 1.0)
 	var a: Array = frames[floori(at)]
 	var b: Array = frames[ceili(at)]

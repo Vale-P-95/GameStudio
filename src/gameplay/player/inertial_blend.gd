@@ -54,6 +54,10 @@ class Channel:
 		return InertialBlend.offset_at(x0, v0, duration, elapsed)
 
 
+## Bones that may not keep an offset longer than this (s), whatever is asked: a hand that has to
+## take hold of something cannot be late.
+var limits: Dictionary[int, float] = {}
+
 var _rotations: Array[Channel] = []
 var _positions: Dictionary[int, Channel] = {}
 var _out_rotation: Array[Quaternion] = []
@@ -134,7 +138,8 @@ func _blend_rotation(
 	var channel := _rotations[bone]
 	if capture:
 		var offset := rotation_vector(_out_rotation[bone] * target.inverse())
-		_start(channel, offset, _spin[bone], _pending, max_bulge_angle)
+		var lasts := minf(_pending, limits.get(bone, INF))
+		_start(channel, offset, _spin[bone], lasts, max_bulge_angle)
 	elif correct and channel.elapsed < channel.duration:
 		var turn := rotation_vector(target * _target_rotation[bone].inverse()) / delta
 		var left := channel.duration - channel.elapsed
