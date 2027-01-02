@@ -12,6 +12,9 @@
 ## for ever, `colpo` lets the engine swap them, `dissolve` uses LevelBlend.
 ## `salti=<route>@<metre>@<metres>;...` stands there and brings every border nearer instead, always
 ## `spoglio` and without FSR: what changes between two frames is the swap of the levels alone.
+## `voci=<route>@<metres between two looks>` takes away one part of the soft change at a time and
+## tells what it weighs: triangles and things drawn, in view and in the shadows, and the time of
+## the graphics card. Shadows and effects stay on. Writes voci.json.
 ## `spoglio` leaves out shadows, mist and ambient occlusion: without a video card a frame takes a
 ## tenth of the time. Wind, water and hours
 ## stand still. The jumps are counted by tools/misure/salti_livelli.py.
@@ -23,6 +26,25 @@ const WARM := 8
 const HIGH_UP := 30.0
 const HALF_VIEW := 45.0
 const FSR := 0.67
+## What `voci=` takes away, one at a time.
+const PARTS: Array[String] = [
+	"tutto",
+	"meta' fascia",
+	"fascia",
+	"fascia e vernice",
+	"fascia delle ombre",
+	"alberi e oggetti",
+	"niente",
+]
+const PASSES := {
+	"vista": RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE,
+	"ombre": RenderingServer.VIEWPORT_RENDER_INFO_TYPE_SHADOW,
+}
+const COUNTS := {
+	"triangoli": RenderingServer.VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME,
+	"disegni": RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME,
+	"oggetti": RenderingServer.VIEWPORT_RENDER_INFO_OBJECTS_IN_FRAME,
+}
 
 
 ## Brings every border of the harbour nearer, a little at a time.
@@ -117,6 +139,8 @@ func _ready() -> void:
 		await get_tree().physics_frame
 	if _told.has("costo"):
 		await _cost(folder)
+	elif _told.has("voci"):
+		await _parts(folder)
 	elif _told.has("salti"):
 		await _jumps(folder)
 	elif _told.has("censimento"):
@@ -165,6 +189,110 @@ func _cost(folder: String) -> void:
 	}
 	_save(folder.path_join("costo.json"), told)
 	await get_tree().process_frame
+
+
+## What each part of the soft change weighs along a route.
+func _parts(folder: String) -> void:
+	_still()
+	_level.show_light(_told.get("luce", "narrows_noon"))
+	var view := get_viewport()
+	view.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2
+	view.scaling_3d_scale = FSR
+	# The meshes thin out by the dots of the screen: a small window must ask for those of QHD.
+	view.mesh_lod_threshold *= DisplayServer.window_get_size().x / 2560.0
+	RenderingServer.viewport_set_measure_render_time(view.get_viewport_rid(), true)
+	RenderingServer.render_loop_enabled = true
+	var told := (_told["voci"] as String).split("@")
+	var places := Walk.places_along(_level.data["percorsi"][told[0]], float(told[1]))
+	var looks := int(_told.get("sguardi", "1"))
+	var plain := _without_band()
+	var rows: Array[Dictionary] = []
+	for place in places:
+		var feet := _ground(place)
+		_stand(Vector4(feet.x, feet.y + 1.6, feet.z, place.w))
+		for part in PARTS:
+			_take_away(part, plain)
+			for i in 3:
+				await get_tree().process_frame
+			var spent: Array[float] = []
+			for i in looks:
+				await RenderingServer.frame_post_draw
+				spent.append(
+					RenderingServer.viewport_get_measured_render_time_gpu(view.get_viewport_rid())
+				)
+			spent.sort()
+			var row := {"x": feet.x, "z": feet.z, "voce": part, "ms": spent[looks / 2]}
+			row.merge(_weight_by_pass(view))
+			rows.append(row)
+		_save(folder.path_join("voci.json"), {"righe": rows})
+	print("LIVELLI|voci|%d punti" % places.size())
+
+
+## For each material that blends itself, the same one with a shader that cannot.
+func _without_band() -> Dictionary[Material, Material]:
+	var made: Dictionary[Material, Material] = {}
+	var shaders: Dictionary[Shader, Shader] = {}
+	for key: Array in ShorePlants.banded():
+		var worn := key[0] as ShaderMaterial
+		if not shaders.has(worn.shader):
+			var shader := Shader.new()
+			shader.code = worn.shader.code.replace("#include", "#define INTERE\n#include")
+			shaders[worn.shader] = shader
+		var plain := worn.duplicate() as ShaderMaterial
+		plain.shader = shaders[worn.shader]
+		made[ShorePlants.banded()[key]] = plain
+	return made
+
+
+## `tutto` is the game as it is; `fascia` changes the low plants at once, still with the shader that
+## could blend them, and `fascia e vernice` also takes that away from the shader.
+func _take_away(part: String, plain: Dictionary[Material, Material]) -> void:
+	_blend.enabled = part not in ["alberi e oggetti", "niente"]
+	# The metres by which the next level comes later.
+	var later := ShorePlants.BAND * 0.5 if part == "meta' fascia" else 0.0
+	for key: Array in ShorePlants.banded():
+		var paint := ShorePlants.banded()[key] as ShaderMaterial
+		var comes: Vector2 = key[1]
+		var goes: Vector2 = key[2]
+		if comes.y > 0.0:
+			comes.x += later
+		if is_equal_approx(goes.y - goes.x, ShorePlants.BAND):
+			goes.x += later
+		paint.set_shader_parameter(&"arriva", comes)
+		paint.set_shader_parameter(&"parte", goes)
+	for node: GeometryInstance3D in _level.find_children("*", "MeshInstance3D", true, false):
+		if not node.has_meta(ShorePlants.ENDS):
+			continue
+		var drawn := node as MeshInstance3D
+		var only_shadow := (
+			drawn.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		)
+		var bare := part in ["fascia e vernice", "niente"]
+		var at_once := bare or part == "fascia" or part == "fascia delle ombre" and only_shadow
+		var ends: Vector2 = drawn.get_meta(ShorePlants.ENDS)
+		if not at_once:
+			ends = Vector2(drawn.visibility_range_begin, drawn.visibility_range_end)
+			if ends.x > 0.0:
+				ends.x += later
+		Shift._range(drawn, ends.x, ends.y)
+		for i in drawn.mesh.get_surface_count():
+			var worn := drawn.get_surface_override_material(i)
+			if at_once:
+				worn = plain[worn] if bare else drawn.mesh.surface_get_material(i)
+			RenderingServer.instance_set_surface_override_material(
+				drawn.get_instance(), i, worn.get_rid()
+			)
+
+
+## Triangles and things drawn in view and in the shadows.
+static func _weight_by_pass(view: Viewport) -> Dictionary:
+	var told := {}
+	for pass_name: String in PASSES:
+		for what: String in COUNTS:
+			told[pass_name + " " + what] = RenderingServer.viewport_get_render_info(
+				view.get_viewport_rid(), PASSES[pass_name], COUNTS[what]
+			)
+	return told
 
 
 func _census() -> Dictionary:

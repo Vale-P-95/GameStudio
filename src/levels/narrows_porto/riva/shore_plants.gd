@@ -35,10 +35,14 @@ const FADED_NEEDLES := preload("res://assets/art/environments/narrows_riva/chiom
 ## Low plants wear these, and pass from a level to the next by themselves: there are tens of
 ## thousands of them, too many for LevelBlend to follow one by one.
 const SELF_BLENDING: Array[Shader] = [LEAVES, STILL_LEAVES]
-## Share of a distance over which one level gives way to the next, and between how many metres.
-const BAND := 0.15
-const BAND_LIMITS := Vector2(1.2, 8.0)
-## Meta with the distances (m) of a level that blends itself, without the room it takes to do so.
+## Metres over which one level gives way to the next. Both are drawn there, so it is no wider than
+## the eye needs: a quarter of a second at her walk, near or far.
+const BAND := 1.2
+## Share of its last distance over which a plant vanishes, and at most how many metres. Nothing is
+## drawn twice there.
+const VANISH := 0.15
+const VANISH_AT_MOST := 8.0
+## Meta with the distances (m) of a level that blends itself, without the band.
 const ENDS := &"level_ends"
 
 ## The material of the farthest leaves for each of the near ones, the same for all
@@ -181,16 +185,17 @@ static func banded() -> Dictionary[Array, Material]:
 	return _banded
 
 
-## Where a level begins to give way, and where it is gone (m).
-static func band_at(distance: float) -> Vector2:
-	return Vector2(distance - clampf(distance * BAND, BAND_LIMITS.x, BAND_LIMITS.y), distance)
+## Where a level begins to give way to the next, or to nothing, and where it is gone (m).
+static func band_at(distance: float, vanishes := false) -> Vector2:
+	var wide := minf(distance * VANISH, VANISH_AT_MOST) if vanishes else BAND
+	return Vector2(distance - wide, distance)
 
 
 ## Lets `drawn` pass into the levels beside it: the next one begins early, and the two share the
 ## dots of the screen. The nearer one is never drawn farther than before.
 func _band(drawn: MeshInstance3D, level: int) -> void:
 	var comes := band_at(until[level - 1]) if level > 0 else Vector2.ZERO
-	var goes := band_at(until[level])
+	var goes := band_at(until[level], level == LEVELS - 1)
 	for i in drawn.mesh.get_surface_count():
 		var worn := drawn.mesh.surface_get_material(i) as ShaderMaterial
 		var key := [worn, comes, goes]
@@ -201,12 +206,18 @@ func _band(drawn: MeshInstance3D, level: int) -> void:
 			_banded[key] = made
 		drawn.set_surface_override_material(i, _banded[key])
 	drawn.set_meta(ENDS, Vector2(comes.y, goes.y))
-	# The engine measures from the middle of the plant, the leaves from its foot.
-	var aside := (drawn.basis * drawn.custom_aabb.get_center()).length()
+	# The engine measures from the middle of the box, the leaves from the foot of the plant.
+	drawn.custom_aabb = around_foot(drawn.custom_aabb)
 	if level > 0:
-		drawn.visibility_range_begin = maxf(comes.x - aside, 0.01)
-	drawn.visibility_range_end = goes.y + aside
+		drawn.visibility_range_begin = maxf(comes.x, 0.01)
+	drawn.visibility_range_end = goes.y
 	drawn.set_meta(DrawDistance.DONE, true)
+
+
+## The smallest box that holds `box` and has its middle at the foot of the plant.
+static func around_foot(box: AABB) -> AABB:
+	var reach := box.position.abs().max(box.end.abs())
+	return AABB(-reach, reach * 2.0)
 
 
 ## The room all the levels of a shape fill together: they measure their distance from its middle,

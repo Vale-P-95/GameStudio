@@ -10,8 +10,8 @@
 
 **Impatto:** Un fermo al primo cambio di ogni tipo di vernice. Riprodotto in una scena di prova nel cloud: circa 500 ms e due programmi creati al momento per ogni primo cambio
 
-**Soluzione:** `LevelBlend` ripete la preparazione quando cambia il modo di fare l'immagine (`picture_of`: MSAA, TAA o FSR 2), dopo che le piante hanno cambiato aghi. Stessa scena di prova: da 508 a 21 ms, nessun programma creato durante il cambio. Nel porto sul PC da misurare
+**Soluzione:** `LevelBlend` ripete la preparazione quando cambia il modo di fare l'immagine (`picture_of`: MSAA, TAA o FSR 2), dopo che le piante hanno cambiato aghi. Stessa scena di prova: da 508 a 21 ms, nessun programma creato durante il cambio. Nel porto sul PC (2/1/2027, QHD, FSR 2 al 67%): da 130-147 ms a nessun fermo, peggiore di 60 passaggi 32 ms. Il lavoro si sposta al momento in cui FSR 2 si accende: lì il primo arrivo in pineta, da fermi, dura circa 0,45 s in più
 
 **Regola nata:** Chi prepara vernici che non sono in scena le riprepara quando cambiano MSAA, TAA o FSR 2. Si controlla con i contatori `PIPELINE_COMPILATIONS_DRAW` e `_SURFACE`, che durante il cammino devono restare fermi
 
-**Stato:** corretto, da confermare sul PC
+**Stato:** risolto, confermato sul PC

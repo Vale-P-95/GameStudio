@@ -109,13 +109,26 @@ func test_low_plants_pass_from_a_level_to_the_next_without_a_hole() -> void:
 			# The same dots, on the same metres, and both drawn all along.
 			var left := before.get_surface_override_material(0) as ShaderMaterial
 			assert_vector(left.get_shader_parameter(&"parte")).is_equal(comes)
-			var aside := (drawn.basis * drawn.custom_aabb.get_center()).length()
-			assert_float(before.visibility_range_end - aside).is_greater_equal(comes.y - 0.001)
+			# The engine and the leaves measure from the same point: none is drawn for nothing.
+			assert_vector(drawn.custom_aabb.get_center()).is_equal_approx(
+				Vector3.ZERO, Vector3.ONE * 0.001
+			)
+			assert_bool(drawn.custom_aabb.grow(0.001).encloses(drawn.mesh.get_aabb())).is_true()
+			assert_float(before.visibility_range_end).is_equal_approx(comes.y, 0.001)
 			assert_float(drawn.visibility_range_begin).is_less(comes.x + 0.001)
 			passed += 1
 		before = drawn
 	assert_int(passed).is_greater(0)
 	assert_int(ShorePlants.banded().size()).is_less(40)
+
+
+func test_two_levels_are_drawn_together_for_as_few_metres_far_away_as_near() -> void:
+	for distance: float in [5.0, 8.0, 26.0]:
+		var band := ShorePlants.band_at(distance)
+		assert_float(band.y - band.x).is_equal_approx(ShorePlants.BAND, 0.001)
+	# Alone, with nothing drawn twice, a plant may take longer to vanish.
+	var last := ShorePlants.band_at(140.0, true)
+	assert_float(last.y - last.x).is_equal_approx(ShorePlants.VANISH_AT_MOST, 0.001)
 
 
 func test_trial_trees_have_mesh_and_material_at_every_level() -> void:

@@ -3,9 +3,11 @@
 #include "res://assets/art/shaders/wind.gdshaderinc"
 #ifndef BORDI_SFUMATI
 #ifndef AGHI
+#ifndef INTERE
 // I pini sono pochi: li segue LevelBlend, uno a uno.
 #define PASSA
 #include "res://assets/art/environments/narrows_riva/passaggio.gdshaderinc"
+#endif
 #endif
 #endif
 uniform sampler2D colore : source_color, filter_linear_mipmap_anisotropic, repeat_disable;

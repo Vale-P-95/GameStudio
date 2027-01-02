@@ -5,8 +5,9 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 ## Stato
 - **Passaggi morbidi nel porto (2/1/2027, PR 1083):** edifici, rocce, pini, alghe e ciuffi sfumano fra modello vicino e
   lontano invece di cambiare di colpo ([scheda](../tecniche/fluidita.md)). Gli scatti nella pineta scendono di dieci volte.
-  Sul PC (QHD, FSR 2 al 67%) la pineta perde 5 fps di giorno e 3 al tramonto, altrove 1-2: **da ridurre prima di unire**.
-  I due fermi da 130 ms venivano dalle vernici preparate prima di accendere FSR 2: corretti, **da rimisurare sul PC**; le distanze di pini, erba e rocce lontane si rivedono dopo la PR 1068.
+  Sul PC (QHD, FSR 2 al 67%) la pineta perdeva 4,4 fps di giorno e 3 al tramonto, case-veleria niente. Veniva dai ciuffi disegnati
+  due volte nella fascia di passaggio: fascia stretta, costo in triangoli circa dimezzato, **da rimisurare sul PC prima di unire**.
+  I due fermi da 130 ms sono spariti, confermato sul PC; le distanze di pini, erba e rocce lontane si rivedono dopo la PR 1068.
 - **Promontorio e pineta alleggeriti (2/1/2027, PR 1069):** ombre dell'erba con la forma del livello lontano, stanze oltre 25 m fuori dall'ombra del sole, pini a bordo netto con FSR 2, vento spento sul livello più lontano. Misurato sul PC (3728e6d001, QHD, FSR 2 al 67%, mediana di tre giri, fps medi e 1% peggiore):
 
   | Vista | Prima | Dopo |
