@@ -1,12 +1,12 @@
 # Quarto giro in cerca di sprechi nel porto (2/1/2027)
 
-Chiesto da Valerio. Numeri presi in cloud sulla mappa intera; sul PC non è ancora stato misurato niente.
+Chiesto da Valerio. Numeri presi in cloud sulla mappa intera, salvo dove è scritto PC. Spada e fodero sono ancora da misurare sul PC.
 
 | Cosa | Trovato | Esito |
 | --- | --- | --- |
-| Memoria all'avvio | 50 espressioni del viso di Wren su 52 non si usano mai: 43 MB | tolte all'importazione, stessa immagine ([scheda](../../TECNICHE.md#solo-le-espressioni-del-viso-che-si-usano)) |
-| Errore `uniform_set is null` | lo provocava il banco di misura, che accendeva FSR 2 a porto aperto: le scintille dei camini restavano con un riferimento vecchio | banco corretto, zero errori ([errore](../../errori/E-270102-il-banco-di-misura-accende.md)). Non spiega il crollo in QHD |
-| Velo d'acqua | 140 pezzi su 704 lo portano senza potersi bagnare | tolto in prova; guadagno atteso sotto 1 fps, decide il PC ([scheda](../../TECNICHE.md#velo-bagnato-solo-su-chi-si-può-bagnare)) |
+| Memoria all'avvio | 50 espressioni del viso di Wren su 52 non si usano mai: 43 MB | tolte all'importazione, stessa immagine; PC: 41 MB in meno ([scheda](../../TECNICHE.md#solo-le-espressioni-del-viso-che-si-usano)) |
+| Errore `uniform_set is null` | lo provocava il banco di misura, che accendeva FSR 2 a porto aperto: le scintille dei camini restavano con un riferimento vecchio | banco corretto, zero errori anche sul PC ([errore](../../errori/E-270102-il-banco-di-misura-accende.md)). Non spiega il crollo in QHD |
+| Velo d'acqua | 140 pezzi su 704 lo portano senza potersi bagnare | provato e scartato: nessun guadagno sul PC ([scheda](../../TECNICHE.md#velo-bagnato-solo-su-chi-si-può-bagnare)) |
 | Altre trasparenze | mare 100.000 triangoli, ciglia di Wren 17.000, orli del terreno fino a 42.000 | niente da togliere |
 | Terre, creature e personaggi vecchi | il porto non li carica, tranne due uccelli e un'immagine piccola | niente da togliere |
 | Immagini del fumo, circa 50 MB | le usa la torre | niente da togliere |

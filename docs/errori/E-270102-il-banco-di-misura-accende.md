@@ -14,4 +14,4 @@
 
 **Regola nata:** Un banco di misura apre il livello con le impostazioni del gioco, non le cambia dopo
 
-**Stato:** Corretto nel banco; da confermare nel registro della prossima camminata sul PC
+**Stato:** Risolto: zero volte in quattro camminate sul PC, 2/1/2027

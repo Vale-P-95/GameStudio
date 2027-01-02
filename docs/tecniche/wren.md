@@ -269,9 +269,9 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Problema:** il viso porta 52 espressioni per pelle, ciglia e sopracciglia, e il gioco ne muove due, le palpebre. Ognuna tiene in memoria una copia dei punti.
 - **Come funziona:** toglie dai dati importati i blocchi delle espressioni non usate e non tocca nient'altro. Il file di Blender le conserva tutte. Le forme che non sono del viso, come le correzioni del vestito, restano.
 - **Come si usa:** quando serve un'altra espressione (bocca per i dialoghi, sopracciglia) si aggiunge il suo nome a `USED` e si reimporta.
-- **Misurato:** cloud: espressioni da 45,8 a 2,6 MB, file importato da 57,9 a 19,2 MB. Gli altri dati dei 74 pezzi sono identici byte per byte. Zero pixel diversi a 640 × 640 con occhi aperti, a metà e chiusi, davanti e dietro; fra occhi aperti e chiusi i pixel cambiano, quindi la prova vede il movimento.
+- **Misurato:** cloud: espressioni da 45,8 a 2,6 MB, file importato da 57,9 a 19,2 MB. Gli altri dati dei 74 pezzi sono identici byte per byte. Zero pixel diversi a 640 × 640 con occhi aperti, a metà e chiusi, davanti e dietro; fra occhi aperti e chiusi i pixel cambiano, quindi la prova vede il movimento. PC, 2/1/2027, commit c6f2df00 e 38401804: memoria di Godot da 3.543,9 a 3.502,5 MB, 41 in meno; battito di ciglia come prima.
 - **Limiti:** un nome non elencato in `USED` non muove niente. Il giorno dei dialoghi una parte di questi MB torna.
-- **Verdetto:** **Buona**, da confermare sul PC.
+- **Verdetto:** **Buona:** 41 MB in meno sul PC, stessa immagine.
 
 ### Capelli mossi da quattro ossa
 - **Che cosa fa:** Muove i capelli con quattro ossa, lasciando ferme le radici.

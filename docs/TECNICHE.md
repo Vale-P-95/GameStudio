@@ -373,7 +373,7 @@ Schede complete: [tecniche/acqua.md](tecniche/acqua.md)
 | <a id="vasche-dellacqua"></a>[Vasche dell'acqua](tecniche/acqua.md#vasche-dellacqua) | strumento in uso | Mette la nostra acqua sotto cieli fotografati, accanto a quella vera, per vedere che cosa non torna. |
 | <a id="acqua-a-strati-dipinti"></a>[Acqua a strati dipinti](tecniche/acqua.md#acqua-a-strati-dipinti) | scartata | Acqua dipinta a pochi strati di schiuma, come nei disegni animati. |
 | <a id="velo-bagnato-solo-dove-serve"></a>[Velo bagnato solo dove serve](tecniche/acqua.md#velo-bagnato-solo-dove-serve) | nel porto di prova | Il velo d'acqua sopra pietra e legno rinuncia subito ai punti asciutti, senza calcolarne le luci. |
-| <a id="velo-bagnato-solo-su-chi-si-può-bagnare"></a>[Velo bagnato solo su chi si può bagnare](tecniche/acqua.md#velo-bagnato-solo-su-chi-si-può-bagnare) | in prova | Il velo d'acqua non si stende più sui pezzi che stanno sopra l'onda più alta del loro punto di riva. |
+| <a id="velo-bagnato-solo-su-chi-si-può-bagnare"></a>[Velo bagnato solo su chi si può bagnare](tecniche/acqua.md#velo-bagnato-solo-su-chi-si-può-bagnare) | scartata | Il velo d'acqua non si stende più sui pezzi che stanno sopra l'onda più alta del loro punto di riva. |
 | <a id="schiuma-e-bagnato-senza-calcoli-che-si-buttano"></a>[Schiuma e bagnato senza calcoli che si buttano](tecniche/acqua.md#schiuma-e-bagnato-senza-calcoli-che-si-buttano) | nel porto di prova | La schiuma e il bagnato lasciati dal mare (pietra, sabbia, grigio) saltano i conti che non arrivano nell'immagine. |
 | <a id="getti-e-veli-dacqua-che-cade"></a>[Getti e veli d'acqua che cade](tecniche/acqua.md#getti-e-veli-dacqua-che-cade) | nel porto di prova | Fa cadere l'acqua da scoli, gronde e sorgenti come una corda trasparente che si assottiglia e si spezza, e la fa scorrere aderente alla pietra dove trabocca. |
 
@@ -820,7 +820,7 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 |---|---|---|
 | [Acqua senza copia dello schermo](tecniche/acqua.md#acqua-senza-copia-dello-schermo) | in gioco | Non ancora giudicabile |
 | [Velo bagnato solo dove serve](tecniche/acqua.md#velo-bagnato-solo-dove-serve) | nel porto di prova | Buona, guadagno trascurabile |
-| [Velo bagnato solo su chi si può bagnare](tecniche/acqua.md#velo-bagnato-solo-su-chi-si-può-bagnare) | in prova | In attesa |
+| [Velo bagnato solo su chi si può bagnare](tecniche/acqua.md#velo-bagnato-solo-su-chi-si-può-bagnare) | scartata | Scartata |
 | [Schiuma e bagnato senza calcoli che si buttano](tecniche/acqua.md#schiuma-e-bagnato-senza-calcoli-che-si-buttano) | nel porto di prova | Buona, guadagno trascurabile |
 | [Ombra del sole con metà letture](tecniche/luce.md#ombra-del-sole-con-metà-letture) | in gioco | Buona, adottata |
 | [Massi e radici con ombra leggera](tecniche/luce.md#massi-e-radici-con-ombra-leggera) | in gioco | Non buona per la fluidità |
@@ -885,6 +885,7 @@ Non rifarle senza un motivo nuovo: il perché è nella scheda.
 - Gradoni e sponde prefabbricati nel torrente: in [Torrente a pozze e salti](tecniche/acqua.md#torrente-a-pozze-e-salti)
 - Settimo strato di ghiaia nel terreno: in [Torrente a pozze e salti](tecniche/acqua.md#torrente-a-pozze-e-salti)
 - [Acqua a strati dipinti](tecniche/acqua.md#acqua-a-strati-dipinti)
+- [Velo bagnato solo su chi si può bagnare](tecniche/acqua.md#velo-bagnato-solo-su-chi-si-può-bagnare)
 - Striscia di nuvole cotta attorno all'orizzonte: in [Nuvole che vivono](tecniche/cielo.md#nuvole-che-vivono)
 - [Sagome d'ombra con meno triangoli](tecniche/luce.md#sagome-dombra-con-meno-triangoli)
 - Luce in pelle e capelli di Wren, piume e ali: in [Luce che attraversa i materiali](tecniche/luce.md#luce-che-attraversa-i-materiali)

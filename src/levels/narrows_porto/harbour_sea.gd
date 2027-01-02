@@ -26,11 +26,6 @@ const SLOWEST := 0.55
 const TOO_DEEP_TO_RUN := 0.55
 ## Higher than this over the still sea no wave wets a wall (m): NEVER_WET in the shore shader.
 const NEVER_WET := 1.4
-## The highest a wave jumps up a wall, in heights of that wave over itself: `spray_up` times the
-## longest jump, as in the shore shader.
-const LONGEST_JUMP := 1.1 * 1.9
-## How far over the wave the water creeps by fingers, and some room for the rounding (m).
-const CREEPS := 0.03
 ## Things afloat the shader has room for: the size of its array.
 const MAX_FLOATS := 4
 ## Room her legs take in the water (m from the middle).
@@ -262,40 +257,23 @@ func wet(root: Node) -> int:
 		var room := drawn.global_transform * drawn.get_aabb()
 		if room.position.y > level + NEVER_WET or room.end.y < level - 0.3:
 			continue
-		var reach := _reach_of_the_water(room)
-		if reach <= 0.0:
-			continue
-		# What moves may come lower than it stands now: for the rest the waves of this very place tell.
-		if room.position.y > level + reach and not _moves(drawn, root):
+		if not _by_the_water(room):
 			continue
 		drawn.material_overlay = coat
 		count += 1
 	return count
 
 
-## How high over the still sea the waves may wet what stands in a box (m), with the cells round it:
-## 0 when there is no bed under the still water within a metre of it, and the sea never comes there.
-func _reach_of_the_water(room: AABB) -> float:
+## Whether the sea comes up to a box: some bed under the still water within a metre of it.
+func _by_the_water(room: AABB) -> bool:
 	var from := Vector2i((Vector2(room.position.x, room.position.z) - CORNER).floor())
 	var to := Vector2i((Vector2(room.end.x, room.end.z) - CORNER).floor())
 	from = (from - Vector2i.ONE).clamp(Vector2i.ZERO, Vector2i.ONE * (SIDE - 1))
 	to = (to + Vector2i.ONE).clamp(Vector2i.ZERO, Vector2i.ONE * (SIDE - 1))
-	var near := false
-	var highest := 0.0
 	for j in range(from.y, to.y + 1):
 		for i in range(from.x, to.x + 1):
-			var here := map.get_pixel(i, j)
-			near = near or here[BED] < level
-			highest = maxf(highest, here.g)
-	return minf(highest * swell * (1.0 + LONGEST_JUMP) + CREEPS, NEVER_WET) if near else 0.0
-
-
-## Whether `drawn` rides something that goes up and down: a lift, a boat on the waves.
-func _moves(drawn: Node, root: Node) -> bool:
-	while drawn != null and drawn != root:
-		if drawn is AnimatableBody3D or drawn in _afloat:
-			return true
-		drawn = drawn.get_parent()
+			if map.get_pixel(i, j)[BED] < level:
+				return true
 	return false
 
 

@@ -193,31 +193,6 @@ func test_only_finished_pieces_by_the_water_get_the_wet_coat() -> void:
 	assert_object(inland.material_overlay).is_null()
 
 
-func test_the_highest_jump_of_a_wave_is_the_one_of_the_shore_shader() -> void:
-	var said := FileAccess.get_file_as_string("res://assets/art/shaders/harbour_shore.gdshaderinc")
-	assert_str(said).contains("spray_up : hint_range(0.0, 3.0) = 1.1;")
-	assert_str(said).contains("here.g * swell * (1.0 + wall * spray_up * 1.9)")
-	assert_float(HarbourSea.LONGEST_JUMP).is_equal_approx(1.1 * 1.9, 0.0001)
-
-
-func test_a_still_piece_over_the_waves_of_its_place_has_no_coat_but_a_lift_has() -> void:
-	var land: Node3D = auto_free(Node3D.new())
-	add_child(land)
-	var sea := HarbourSea.new()
-	land.add_child(sea)
-	sea.build(ShaderMaterial.new(), 1)
-	# Flat water: no wave gets half a metre up here.
-	sea.swell = 0.01
-	var over := Vector3(OPEN_SEA.x, sea.level + 1.0, OPEN_SEA.y)
-	var still := _block(land, over)
-	var lift := AnimatableBody3D.new()
-	land.add_child(lift)
-	var riding := _block(lift, over)
-	assert_int(sea.wet(land)).is_equal(1)
-	assert_object(still.material_overlay).is_null()
-	assert_object(riding.material_overlay).is_not_null()
-
-
 func _block(under: Node3D, at: Vector3) -> MeshInstance3D:
 	var block := MeshInstance3D.new()
 	block.mesh = BoxMesh.new()
