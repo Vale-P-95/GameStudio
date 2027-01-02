@@ -632,10 +632,12 @@ func _rebuild(on: bool) -> void:
 		viewport.msaa_3d = Viewport.MSAA_DISABLED
 		viewport.scaling_3d_scale = QUALITY_SCALE
 		viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2
+		viewport.mesh_lod_threshold = GraphicsSettings.detail_for(QUALITY_SCALE)
 	else:
 		viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
 		viewport.scaling_3d_scale = 1.0
 		viewport.msaa_3d = Viewport.MSAA_2X
+		viewport.mesh_lod_threshold = GraphicsSettings.WHOLE_DETAIL
 
 
 func _take(light: String, spot: Vector4, how: String) -> void:

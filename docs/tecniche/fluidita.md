@@ -454,6 +454,20 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Limiti:** guadagno piccolo dove la roccia è vicina.
 - **Verdetto:** **Non buona:** PC, QHD, FSR 2 al 67%, 2/1/2027: promontorio +0,2 e 0,0 fps, pineta +0,4 e +0,3, con 0,5 di rumore fra i giri. Scartata.
 
+### Dettaglio dei modelli scelto sui punti disegnati
+- **Che cosa fa:** Con FSR 2 i modelli lontani usano il livello adatto ai punti disegnati davvero, non a quelli dello schermo.
+- **Stato:** in prova. Ramo `claude/project-thread-nd8mwt`, acceso; nel gioco solo dopo la misura sul PC e, se si vede, il sì di Valerio.
+- **Dove sta:** `src/core/settings/graphics_settings.gd` (`detail_by_drawn_dots`, `detail_for`); test `tests/unit/core/test_auto_graphics.gd`; banco `tools/godot/harbour_far_detail.tscn`, elenco `tools/misure/misure_dettaglio_lontano.json`.
+- **Costo:** sul PC non misurato.
+- **Fonte:** adattata. Il principio è quello di Nanite (errore sotto il punto disegnato); l'applicazione a FSR 2 è nostra ([terzo giro di ricerca](https://github.com/Vale-P-95/GameStudio/pull/1113)).
+- **Immagine:** [prima e dopo nel cloud, a materiali grigi](../../production/qa/evidence/narrows-porto/dettaglio-lontano-cloud-2027-01-02.jpg).
+- **Problema:** Godot accetta in un livello più leggero un errore di 1 punto dello schermo. Con FSR 2 al 67% i punti disegnati sono meno, e si paga un dettaglio più fine di quanto si disegni.
+- **Come funziona:** la soglia (`mesh_lod_threshold`) diventa 1 diviso la scala, al massimo 1,5: al 67% è 1,49. Senza FSR 2 resta 1. Vale anche per le ombre.
+- **Come si usa:** da sola. `GameSession.graphics.detail_by_drawn_dots = false`, poi `apply_picture`, rimette com'era. Non è nel menu.
+- **Misurato:** solo triangoli, nel cloud, livelli di QHD, senza Wren. Fondo cava a mezzogiorno: da 10,0 a 9,1 milioni. Media di 51 viste: da 6,1 a 5,7 milioni, il 7% in meno; con soglia 1,25 il 3%. In alcune viste la camera della prova sta dentro un muro. Forme al fondo cava: muri e oggetti uguali, foglie lontane un po' meno fitte.
+- **Limiti:** agisce solo sui modelli con i livelli automatici di Godot, non sulle distanze fatte a mano né sui passaggi morbidi della PR 1108: un livello automatico cambia ancora di colpo. `InstanceSieve`, spento nel porto, conta già la scala: se si accende va tolta una delle due correzioni.
+- **Verdetto:** **Da decidere sul PC.** Escono meno triangoli della stima (1-2 milioni). Si tiene con almeno 0,3 ms in meno al fondo cava e nessun cambio visibile, anche camminando.
+
 ### Vento spento sulle foglie lontane
 - **Che cosa fa:** Il livello più lontano di piante basse e pini sta fermo: da lì il vento sposta circa un punto.
 - **Stato:** nel porto di prova.

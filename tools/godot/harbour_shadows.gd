@@ -132,7 +132,9 @@ func _draw_at(share: float) -> void:
 		viewport.msaa_3d = Viewport.MSAA_DISABLED
 		viewport.scaling_3d_scale = share
 		viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2
+		viewport.mesh_lod_threshold = GraphicsSettings.detail_for(share)
 	else:
 		viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
 		viewport.scaling_3d_scale = 1.0
 		viewport.msaa_3d = Viewport.MSAA_2X
+		viewport.mesh_lod_threshold = GraphicsSettings.WHOLE_DETAIL

@@ -1,0 +1,52 @@
+[
+ {
+  "nome": "dettaglio-lontano-qhd",
+  "titolo": "Modelli lontani scelti sui punti disegnati (FSR 2, QHD)",
+  "ramo": "claude/project-thread-nd8mwt",
+  "commit": "HEAD",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_far_detail.tscn",
+   "--",
+   "{uscita}",
+   "2560x1440"
+  ],
+  "minuti": 42,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 1.2
+ },
+ {
+  "nome": "dettaglio-lontano-fhd",
+  "titolo": "Modelli lontani scelti sui punti disegnati (FSR 2, Full HD)",
+  "ramo": "claude/project-thread-nd8mwt",
+  "commit": "HEAD",
+  "comando": [
+   "{godot}",
+   "--path",
+   "{copia}",
+   "--rendering-method",
+   "forward_plus",
+   "--disable-vsync",
+   "res://tools/godot/harbour_far_detail.tscn",
+   "--",
+   "{uscita}",
+   "1920x1080"
+  ],
+  "minuti": 42,
+  "attesi": [
+   "costi.md",
+   "costi.json"
+  ],
+  "pagina": "costi.md",
+  "spazio_gb": 1.0
+ }
+]

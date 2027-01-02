@@ -95,6 +95,34 @@ func test_the_game_starts_at_two_thirds_rebuilt_over_time() -> void:
 	assert_int(viewport.msaa_3d).is_equal(Viewport.MSAA_DISABLED)
 
 
+func test_lighter_levels_follow_the_dots_really_drawn() -> void:
+	var settings := GraphicsSettings.new()
+	var viewport: SubViewport = auto_free(SubViewport.new())
+	add_child(viewport)
+	settings.apply_picture(viewport)
+	assert_float(viewport.mesh_lod_threshold).is_equal_approx(1.0 / 0.67, 0.001)
+	settings.render_scale = GraphicsSettings.SCALES.find(0.5)
+	settings.apply_picture(viewport)
+	assert_float(viewport.mesh_lod_threshold).is_equal(GraphicsSettings.LEAST_DETAIL)
+	settings.render_scale = 0
+	settings.apply_picture(viewport)
+	assert_float(viewport.mesh_lod_threshold).is_equal(1.0)
+
+
+func test_lighter_levels_are_only_for_fsr_2_and_can_be_switched_off() -> void:
+	var settings := GraphicsSettings.new()
+	var viewport: SubViewport = auto_free(SubViewport.new())
+	add_child(viewport)
+	settings.apply_picture(viewport)
+	settings.detail_by_drawn_dots = false
+	settings.apply_picture(viewport)
+	assert_float(viewport.mesh_lod_threshold).is_equal(1.0)
+	settings.detail_by_drawn_dots = true
+	settings.upscaler = GraphicsSettings.Upscaler.SHARP
+	settings.apply_picture(viewport)
+	assert_float(viewport.mesh_lod_threshold).is_equal(1.0)
+
+
 func test_at_full_size_the_picture_is_left_as_it_was() -> void:
 	var settings := GraphicsSettings.new()
 	settings.render_scale = 0
