@@ -1,6 +1,6 @@
 # Maree del porto: misure e piano
 
-2/1/2027. Chiesto da Valerio (chat del progetto, 11:44, 11:46 e 11:52 UTC): progettare le maree durante la giornata, con video in grigio, mappe e misure; verificare che cosa finisce sott'acqua; calcolare l'entità in modo realistico. **Stato: proposta. Nel gioco non è cambiato niente.** D-079 dice ancora «marea ferma»: cambia solo con il sì di Valerio.
+2/1/2027. Chiesto da Valerio (chat del progetto, 11:44, 11:46 e 11:52 UTC): progettare le maree durante la giornata, con video in grigio, mappe e misure; verificare che cosa finisce sott'acqua; calcolare l'entità in modo realistico. **Stato: ampiezza media (2,1 m) scelta da Valerio il 2/1/2027 alle 12:42 UTC, D-141. Nel gioco non è ancora cambiato niente:** ogni passo entra spento finché Valerio non lo approva.
 
 **In breve:** marea di 2,1 m nei giorni di marea viva e 1,2 m in quelli di marea morta, misurata su uno stretto vero. Il porto la regge quasi com'è: vanno spostate poche cose, nessuna stanza finita si allaga.
 
@@ -141,14 +141,14 @@ Il livello da solo non costa. Gli fps vanno misurati alla spiaggia e alla secca 
 
 Ogni passo si può fermare lì, e il gioco resta intero.
 
-1. **Giudizio di Valerio** sui video e sull'ampiezza.
-2. **Livello unico e marea ferma per ogni luce**, spenta finché non è approvata: mezzogiorno in secca, tramonto pieno. Caduta, guado, piogge e suoni seguono il livello. Prove: un passaggio sempre aperto fra spiaggia e nave, cantina e stiva asciutte, nessun luogo di partenza sott'acqua.
+1. **Ampiezza:** scelta, D-141. Fatto.
+2. **Prossimo passo. Livello unico e marea ferma per ogni luce**, spenta finché non è approvata: mezzogiorno in secca, tramonto pieno. Caduta, guado, piogge e suoni seguono il livello. Prove: un passaggio sempre aperto fra spiaggia e nave, cantina e stiva asciutte, nessun luogo di partenza sott'acqua.
 3. **Cose che galleggiano e approdi:** barca abbassata, zattera, barca della cantina, pontiletto e approdo più alti, sacchi di sale su un'asse.
 4. **Onde e bagnato a ogni livello:** cinque mappe, mano d'acqua solo dove serve, sabbia che asciuga piano. Confronto con foto vere di una riva in secca. Misura sul PC prima e dopo: se gli fps calano si alleggerisce prima di andare avanti.
 5. **Marea che si muove:** con le ore, oppure con il riposo, secondo la scelta sul giorno e la notte.
 6. **Segni di vita:** rivoli, granchi e uccelli sulla secca, pescatori che lavorano con la bassa, saline e navi che seguono l'acqua.
 
-I passi 2 e 3 sono lavori piccoli, il 4 è il più grande. Lo scavo dell'attracco va deciso **prima** dei modelli del molo.
+I passi 2 e 3 sono lavori piccoli, il 4 è il più grande. Lo scavo di 30 cm all'attracco va fatto **prima** dei modelli del molo.
 
 ## Non verificato
 

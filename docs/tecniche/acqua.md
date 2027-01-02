@@ -29,7 +29,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Marea da due onde vere
 - **Che cosa fa:** Fa salire e scendere il mare del porto con le ore, con maree vive e morte.
-- **Stato:** in prova. Solo in una scena grigia a parte, aspetta il giudizio di Valerio.
+- **Stato:** in prova. Solo in una scena grigia a parte; ampiezza scelta da Valerio (D-141).
 - **Dove sta:** `prototypes/maree/`, `tools/blender/narrows_porto/zone/marea.py`.
 - **Costo:** non misurato. Il livello è una formula; pesano onde e bagnato, che oggi valgono per un solo livello.
 - **Fonte:** adattata: ampiezze di luna e sole del mareografo di Lymington ([tavole](https://coastalmonitoring.org/realtimedata/TidePredictions2026.pdf)).
