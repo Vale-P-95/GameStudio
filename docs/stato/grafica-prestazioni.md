@@ -3,6 +3,9 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
+- **Lavori del 2/1/2027 ancora aperti (non sono nel gioco):** occlusione ambientale leggera (PR 1093) e ombra ferma delle piante vicino alle lanterne (PR 1095), approvate da Valerio; piante basse della riva (PR 1089), che aspettano la sua scelta; passaggi morbidi fra i modelli (PR 1099), da alleggerire in pineta; finte stanze (PR 1102); sfumatura del terreno (PR 1100); immagini di 13 materiali ridotte (PR 1103). I numeri sono nelle rispettive PR; prima di riprendere controlla il loro stato.
+- **Memoria video del porto, passi 2 e 5 (2/1/2027, PR 1065):** misurata sul PC (371588ab6 → 6a7468642, FSR 2 al 67%): fps invariati in 15 viste in QHD e Full HD; memoria del gioco 148 MB in meno (QHD da 3751 a 3603 MB, Full HD da 3570 a 3422). Il conto di immagini e modelli sta a 2756 MB su un tetto di 3300 ([come funziona](../tech/memoria-texture.md)).
+- **Fiori della scogliera (PR 1073) e passaggi fra i terreni (PR 1082):** misure sul PC in [Narrows](narrows.md).
 - **Promontorio e pineta alleggeriti (2/1/2027, PR 1069):** ombre dell'erba con la forma del livello lontano, stanze oltre 25 m fuori dall'ombra del sole, pini a bordo netto con FSR 2, vento spento sul livello più lontano. Misurato sul PC (3728e6d001, QHD, FSR 2 al 67%, mediana di tre giri, fps medi e 1% peggiore):
 
   | Vista | Prima | Dopo |
@@ -59,6 +62,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Geometria da vicino: sassi e foglie veri nelle Pianure, scaglie del Tarantasio. Prototipi pronti, fermi in attesa della misura in QHD ([stato](../../prototypes/geometria-fitta/STATO.md)).
 - Tavolozza per terra, luce d'ombra dal cielo e sfumature senza bande: accese in cinque terre, costo in QHD da misurare (si confronta con `--no-land-grade`).
 - Chiome e foglie più piene e dettagliate da vicino: 53 piante e 6 pezzi dei villaggi nelle sette terre; +5,6 MB di texture ([scheda](../TECNICHE.md#chiome-a-rametti-dal-bordo-ritagliato), 26/12). Millisecondi da misurare sul PC.
+- **Lanterne che ridisegnavano sempre (2/1/2027):** i 4 milioni di triangoli in più alla banchina al tramonto venivano dalle felci della PR 1073: mosse dal vento vicino alle lanterne, facevano rifare l'ombra di muri e stanze a ogni fotogramma. Con una sagoma ferma, sul PC in QHD al tramonto: porta da 53 a 55 fps, banchina da 63 a 64; in Full HD da 76 a 78 e da 90 a 94 ([scheda](../TECNICHE.md#piante-ferme-nellombra-delle-lanterne)). Approvata da Valerio (D-133). **Prossimo passo:** l'ombra del sole alla porta, 8,7 milioni su 9,8: la secca della nave, a 70 m, ne fa 1,2.
 - Ombre del sole morbide e ferme: il sole gira a ogni fotogramma con la griglia delle ombre agganciata (`SteadySun`), la penombra sfuma tra i due toni finiti. Accese in tutte le terre, costo in QHD sul PC nullo (27/12, Stillmere vista peggiore, 6 giri alternati: 18,40 → 18,30 ms, scheda video 17,92 → 17,84, memoria video uguale a 4284 MB) ([tecnica](../TECNICHE.md#ombre-morbide-che-non-tremano)).
 - **Terzo giro in cerca di sprechi (2/1/2027):** il porto non prepara più il laccio delle Hollow Plains (circa 26 MB) e la luce del lampo è accesa solo durante il lampo; tutto ciò che è stato guardato è nella [pagina del giro](../ricerche/alleggerimento/setaccio-terzo-giro-2027-01-02.md). Ridotte anche le immagini di 13 materiali, 281 MB in meno contati all'importazione (D-135). Da misurare sul PC.
 
@@ -79,10 +83,10 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 - Difetti di posizionamento ancora aperti (ambienti/oggetti-sospesi nella cartella condivisa).
 
 ## Prossimo passo
-- **Memoria del porto (passi 2 e 5):** luci e modelli delle quattro stanze alleggeriti di 138 MB a parità di immagine; immagini e modelli contati sono 2756 MB insieme alla PR 1064, tetto automatico 3300 ([come funziona](../tech/memoria-texture.md)). Da misurare sul PC in QHD.
 - **Porto, 1/1/2027:** in QHD gli fps sono crollati (27-36 camminando), quasi certamente per la memoria video piena. Passi da 1 a 5 approvati (D-128), si parte dal vecchio Wren: [piano del 1/1/2027](../ricerche/alleggerimento/piano-2027-01-01.md).
 
-- **Da provare, 2/1/2027:** sette tecniche nuove in ordine, nessuna ancora misurata: [altre tecniche degli studi](../ricerche/alleggerimento/tecniche-nuove-2027-01-02.md).
+- **Da provare, 2/1/2027:** cinque tecniche nuove in ordine, nessuna ancora misurata, con l'esito delle sette di prima: [secondo giro](../ricerche/alleggerimento/tecniche-nuove-giro-2-2027-01-02.md). Prima: ombre con metà letture e stesso bordo.
+- **Sette tecniche nuove, esito al 2/1/2027:** la 2 (niente vento oltre 26 m) e la 3 (pini a ritaglio netto con FSR 2) sono nel gioco con la PR 1069; la 4 (lanterna e piante) è approvata e aspetta l'unione (PR 1095); la 1 (Direct3D 12) è in coda sul PC; la 5, la 6 e la 7 non sono provate: [altre tecniche degli studi](../ricerche/alleggerimento/tecniche-nuove-2027-01-02.md).
 
 Un giro unico di misure sul PC, poi decidere quali tecniche accendere.
 
