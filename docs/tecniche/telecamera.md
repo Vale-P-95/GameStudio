@@ -14,7 +14,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Aste e stenditoi (2/1/2027):** una scatola con i due lati corti entro 26 cm (`ROD`) è un'asta e non ferma la vista, anche se è lunga; davanti a una cosa sottile la telecamera passa solo se resta almeno 1,2 m da Wren (`LEAST_BEFORE_THIN`), altrimenti le resta dietro. Negli orti, 2.088 viste misurate: sotto 1 m da 55 a 4, sotto 1,5 m da 110 a 43. [Prima e dopo](../../production/qa/evidence/narrows-porto/camera-orti-piante-in-mano-2027-01-02.jpg).
 - **Come si usa:** da sola. Chi sposta Wren di colpo chiama `reset_physics_interpolation()` e `camera_rig.snap()`. Una terra con l'acqua assegna `camera_rig.water`. I valori da regolare sono negli export di `player_camera.gd` e nelle costanti di `camera_arm.gd`.
 - **Misurato:** cloud, 143 minuti di gioco in 7 terre, stanze e Sentina, stesso giro prima e dopo: scatti gravi da 3518 a 265, critici da 1793 a 15, secondi dentro il corpo di Wren da 291 a 12, sott'acqua da 41 a 14. Costo 0,09-0,18 ms per fotogramma sul processore del cloud; PC non misurato. Tabella ed elenco dei difetti in `production/qa/telecamera-2026-12-25.md`.
-- **Limiti:** sotto un metro di spazio (stanze minuscole, sottoscala) resta addosso a Wren. Non rende trasparenti gli oggetti: chiome grandi, mobili alti e il pesce appeso agli stenditoi possono coprirla. Un giro della vista partito di scatto accanto allo stipite di una porta accorcia ancora la distanza in fretta.
+- **Limiti:** sotto un metro di spazio (stanze minuscole, sottoscala) resta addosso a Wren. Non rende trasparenti gli oggetti: chiome grandi, mobili alti possono coprirla. Un giro della vista partito di scatto accanto allo stipite di una porta accorcia ancora la distanza in fretta.
 
 ### Dissolvenza davanti all'obiettivo
 - **Che cosa fa:** Mobili e lampade si sciolgono quando stanno per coprire Wren.
@@ -29,6 +29,19 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come si usa:** da sola: `InteriorRoom.dress` dà `interior_kit_near.tres` a tutto ciò che non si chiama `Wall*` o `Ceiling*`. Chi cambia un valore in `interior_kit.tres` lo cambia anche nell'altro (lo controlla `test_camera_walls.gd`).
 - **Misurato:** solo a vista, sullo stesso giro prima e dopo (`production/qa/evidence/telecamera/casa-tonda-cedar-deep.jpg`). Il costo sulla scheda video del PC non è misurato: per questo la dissolvenza non è negli shader usati all'aperto.
 - **Limiti:** un `discard` fa eseguire la superficie anche nel passaggio di profondità. Gli oggetti della Sentina non l'hanno ancora.
+
+### Pesce appeso che svanisce davanti a Wren
+- **Che cosa fa:** Il pesce degli stenditoi svanisce piano dove copre Wren, e torna quando non la copre più.
+- **Stato:** nel porto di prova, da far vedere a Valerio.
+- **Dove sta:** `src/levels/narrows_porto/lens_veil.gd`, `assets/art/shaders/wren_veil.gdshaderinc`, `stoccafisso.gdshaderinc` e `stoccafisso_velo.gdshader` in `assets/art/environments/narrows_porto/`; prove in `tests/unit/levels/test_lens_veil.gd`.
+- **Costo:** a riposo nessun disegno in più, solo un `discard` nel materiale del pesce; mentre svanisce il pesce si disegna una seconda volta (circa 8 mila triangoli per stenditoio). Ms sul PC non misurati.
+- **Fonte:** nostra.
+- **Immagine:** [prima, dopo e con FSR 2](../../production/qa/evidence/narrows-porto/pesce-che-svanisce-2027-01-02.jpg)
+- **Problema:** con la telecamera che resta dietro lo stenditoio, il pesce appeso copriva busto e testa di Wren.
+- **Come funziona:** `LensVeil` guarda se uno stenditoio sta fra l'obiettivo e Wren e in 0,25 s porta il velo da 0 a 1. Lo shader calcola una sagoma morbida attorno al suo corpo, vista dall'obiettivo: lì il materiale pieno non disegna e un secondo passaggio (`next_pass`) disegna lo stesso pesce in trasparenza vera. Traversa, pali e legature restano; l'ombra a terra resta intera.
+- **Come si usa:** per un'altra cosa appesa si include `wren_veil.gdshaderinc` nel suo materiale e si aggiunge il passaggio trasparente.
+- **Misurato:** tre viste dietro gli stenditoi, e otto fotogrammi con FSR 2 al 67% mentre svanisce e mentre la camera gira: nessuna grana nella parte che svanisce.
+- **Limiti:** la grana di pixel della scheda «Dissolvenza davanti all'obiettivo» qui non va bene, perché con FSR 2 si vedrebbe.
 
 ### Telecamera dietro la spalla
 - **Che cosa fa:** Tiene Wren sempre nello stesso punto dello schermo e si allarga quando corre.

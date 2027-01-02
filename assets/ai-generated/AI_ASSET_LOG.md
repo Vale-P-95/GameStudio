@@ -1267,3 +1267,9 @@ ACTION: he walks with the same short, even steps, one every 0.7 seconds. Two ste
 - Video 1: job bb7978fa-720a-4146-bfb3-41dc0673f67d, camminata-1.mp4. Testo come sopra, più "seven steps in total" e "is still inside it at the end".
 - Video 2: job 75dd5119-96ea-4cc3-bda5-0e6be39bdfff, ostacolo-1.mp4. Testo del video 1 con l'azione del video 2 e questo blocco: "OBSTACLE: the grey square seen in the air is the end of a horizontal wooden beam that runs away from the camera, across his path, 1.35 m above the floor. It is fixed and never moves, changes or falls."
 - Fotogrammi iniziali: video-inizio-1.png e video-inizio-2.png (1080p, figura della tavola 1, 357 pixel al metro, pavimento a y 900).
+
+## Tavole delle zone mancanti: molo vecchio, saline, ciglio e mulino (2/1/2027)
+
+Sei tavole `gpt_image_2_6` a 4K (3,25 crediti l'una) e due correzioni a 2K, 23,5 crediti in tutto: luoghi `be19360d`, `1d022c38`, `7c218fb4`; correzioni `9fcc9d25` e `d3a4de67`; oggetti, superfici e flora `d479ec36`, `50d6fa6d`, `89e42fcc`. File `assets/art/concept/environments/env_narrows_{molo,saline,ciglio}_*_01.jpg`. Modifiche a mano: le due correzioni montate nelle tavole. Approvate da Valerio il 2/1/2027 (D-132). Prompt, job completi e foto vere: [scheda](prompts/zone-mancanti-porto-2027-01-02.md).
+
+Settima tavola, quattro elementi con un compito (massi alle botti, alga che si accende, uova della salamoia, mulino che canta): `4c64796e`, 3,25 crediti, file `env_narrows_zone_elementi_01.jpg`, nessuna modifica a mano. Stessa scheda.
