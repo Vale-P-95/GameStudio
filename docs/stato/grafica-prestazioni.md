@@ -3,7 +3,7 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
-- **Occlusione ambientale del porto (2/1/2027, PR 1093):** la versione leggera dà sul PC da 4,9 a 8,1 fps medi in più, insieme agli alleggerimenti della PR 1069 ([scheda](../TECNICHE.md#occlusione-letta-dalla-profondità)). Aspetta il giudizio di Valerio sulle immagini. Misura su c10c59c44, QHD, FSR 2 al 67%:
+- **Occlusione ambientale del porto (2/1/2027, PR 1093):** la versione leggera dà sul PC da 4,9 a 8,1 fps medi in più, insieme agli alleggerimenti della PR 1069 ([scheda](../TECNICHE.md#occlusione-letta-dalla-profondità)). Approvata da Valerio (D-133). Misura su c10c59c44, QHD, FSR 2 al 67%:
 
   | Vista, fps medi (1% peggiore) | Motore | Leggera |
   | --- | --- | --- |

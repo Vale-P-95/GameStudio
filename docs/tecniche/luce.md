@@ -323,11 +323,12 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Occlusione letta dalla profondità
 - **Che cosa fa:** Tiene il buio sotto gronde, ai piedi dei muri e fra le piante, senza far disegnare due volte i materiali.
-- **Stato:** in prova. Misurata sul PC: guadagna. Nel porto sul ramo della PR, entra se Valerio approva le immagini.
+- **Stato:** nel porto di prova. Approvata da Valerio il 2/1/2027 (D-133).
 - **Dove sta:** `src/rendering/near_shade.gd` e `.glsl`; banco `tools/godot/harbour_shade.tscn`, elenco `tools/misure/misure_occlusione.json`.
 - **Costo:** PC, QHD, FSR 2 al 67%, c10c59c44 (con la PR 1069): da 4,9 a 8,1 fps medi in più dell'occlusione del motore; costa da 0,8 a 1,5 fps rispetto a non averne nessuna. Senza la PR 1069 (480ea75bc) il guadagno era da 4,1 a 5,6 fps, a memoria invariata.
 - **Fonte:** adattata.
-- **Esito in breve:** 4,9-8,1 fps in più sul PC, immagine quasi uguale; aspetta il giudizio di Valerio
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/occlusione-leggera-2027-01-02.jpg)
+- **Esito in breve:** 4,9-8,1 fps in più sul PC, immagine quasi uguale; approvata
 - **Problema:** con l'occlusione del motore accesa il primo passaggio scrive anche le normali: ogni foglia e roccia esegue due volte il suo materiale intero. L'effetto in sé, a qualità media, legge solo 10 punti a metà risoluzione.
 - **Come funziona:** lo stesso calcolo del motore (ASSAO, qualità media, metà risoluzione, due sfocature), ma la pendenza di ogni punto si ricava dalla profondità. Il risultato va al motore al posto del suo, come fa [SkyShade](#luce-del-cielo-che-sa-che-cosa-la-copre).
 - **Come si usa:** `NearShade.take_over(world_environment)` prende raggio, forza e sfumature dall'ambiente e spegne quella del motore; `give_back` rimette tutto com'era. Non insieme a SkyShade.

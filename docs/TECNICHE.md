@@ -323,7 +323,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Acqua e riva](#acqua-e-riva) | 19 | 8 | 8 |
 | [Vento e vita nell'aria](#vento-e-vita-nellaria) | 4 | 4 |  |
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 13 | 8 | 4 |
-| [Luce e ombre](#luce-e-ombre) | 41 | 8 | 20 |
+| [Luce e ombre](#luce-e-ombre) | 41 | 8 | 21 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 7 | 4 | 1 |
 | [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 36 | 11 | 10 |
 | [Piante](#piante) | 23 | 9 | 6 |
@@ -440,7 +440,7 @@ Schede complete: [tecniche/luce.md](tecniche/luce.md)
 | <a id="trapianto-della-luce-cotta"></a>[Trapianto della luce cotta](tecniche/luce.md#trapianto-della-luce-cotta) | nel porto di prova | Dopo un ritocco piccolo riusa la luce già calcolata. |
 | <a id="ombre-di-contatto"></a>[Ombre di contatto](tecniche/luce.md#ombre-di-contatto) | spenta | Aggiunge l'ombra sottile dove un oggetto tocca terra. |
 | <a id="luce-del-cielo-che-sa-che-cosa-la-copre"></a>[Luce del cielo che sa che cosa la copre](tecniche/luce.md#luce-del-cielo-che-sa-che-cosa-la-copre) | spenta | Scurisce la luce del cielo sotto chiome, tetti e pareti. |
-| <a id="occlusione-letta-dalla-profondità"></a>[Occlusione letta dalla profondità](tecniche/luce.md#occlusione-letta-dalla-profondità) | in prova | Tiene il buio sotto gronde, ai piedi dei muri e fra le piante, senza far disegnare due volte i materiali. |
+| <a id="occlusione-letta-dalla-profondità"></a>[Occlusione letta dalla profondità](tecniche/luce.md#occlusione-letta-dalla-profondità) | nel porto di prova | Tiene il buio sotto gronde, ai piedi dei muri e fra le piante, senza far disegnare due volte i materiali. |
 | <a id="ombre-dorizzonte"></a>[Ombre d'orizzonte](tecniche/luce.md#ombre-dorizzonte) | spenta | Dà alle cose lontane l'ombra di colline e case senza ridisegnarle tutte. |
 | <a id="luce-che-attraversa-i-materiali"></a>[Luce che attraversa i materiali](tecniche/luce.md#luce-che-attraversa-i-materiali) | spenta | Fa passare la luce attraverso foglie, erba e altri materiali sottili. |
 | <a id="luce-di-cycles-nei-vertici-per-i-modelli-grigi"></a>[Luce di Cycles nei vertici per i modelli grigi](tecniche/luce.md#luce-di-cycles-nei-vertici-per-i-modelli-grigi) | strumento in uso | Calcola la luce una volta negli angoli delle superfici, per girare video di prova del porto grigio. |
