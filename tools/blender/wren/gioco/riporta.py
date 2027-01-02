@@ -678,12 +678,12 @@ def main():
         o[r, 1] = np.where(p[r, 1] > 0.335, np.maximum(0.67 - p[r, 1], 0.28), p[r, 1])
         return o, n
 
-    def gamba(p, piega=0.49):
-        """l'orlo dei calzoni, prima chiuso nello stivale"""
+    def gamba(p, piega=0.49, vita=0.945):
+        """l'orlo dei calzoni, prima chiuso nello stivale, e la vita, prima sotto il farsetto"""
         g = np.sign(p[:, 0])
         a = np.arctan2(p[:, 0] - g * 0.125, p[:, 2] + 0.045) * 0.06
-        y = np.where(p[:, 1] < piega, 2 * piega - p[:, 1], p[:, 1])
-        return np.c_[a, p[:, 1], g], np.c_[a, y, g], p[:, 1] < piega
+        y = np.where(p[:, 1] < piega, 2 * piega - p[:, 1], np.minimum(p[:, 1], np.maximum(2 * vita - p[:, 1], 0.90)))
+        return np.c_[a, p[:, 1], g], np.c_[a, y, g], (p[:, 1] < piega) | (p[:, 1] > vita)
 
     def manica(p):
         """il fondo della manica, prima sotto il risvolto di lino"""
@@ -731,6 +731,11 @@ def main():
     if "stivali" in soli:
         capo(P("wren_stivale_sx", "wren_stivale_dx"), nomi, {2: vecchio("w_stivali", 2, 0.01, scegli=lambda y: np.ptp(y[:, 1]) > 0.3, avvia=piede, devia=risvolto, tre=0.012, solo=lambda y: np.ptp(y[:, 1]) > 0.06)}, ossa, "stivali", uscita + "/texture", uscita + "/texture",
              forma=lambda y, r: r * ls((y[:, 1] - 0.02) / 0.05) * (1 - ls((y[:, 1] - 0.36) / 0.04)))
+    for f in sorted(os.listdir(uscita + "/texture")):
+        if f.endswith("_luce.png"):  # l'ombra e' morbida: a meta' misura non cambia e libera memoria
+            i = cv2.imread(f"{uscita}/texture/{f}", 0)
+            if i.shape[0] == 2048:
+                cv2.imwrite(f"{uscita}/texture/{f}", cv2.resize(i, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA))
     riscrivi(nuovo, N, uscita + "/vestito.glb")
 
 

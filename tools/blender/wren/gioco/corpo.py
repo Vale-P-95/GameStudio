@@ -1,7 +1,7 @@
 """Dal personaggio vestito (accessori/monta.py unisci) al file del gioco: toglie i pezzi sempre coperti, alza tutto di 10 mm per la suola,
 toglie le forme correttive che in un pezzo non spostano nulla, aggiunge le versioni per la distanza e l'ombra leggera, ritaglia le texture.
 
-python corpo.py <vestito.glb> <wren_intero.glb approvato> <cartella texture> <uscita>
+python corpo.py <vestito.glb> <wren_intero.glb approvato> <cartella texture> <uscita> [ossa.json di ossa.gd]
 Scrive <uscita>/wren_intero.glb e <uscita>/texture/."""
 import ctypes, json, os, sys
 import numpy as np
@@ -11,6 +11,7 @@ import meshoptimizer as mo
 QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(QUI, "../corpo-nuovo"))
 import glb
+import cintura
 
 # il pacchetto Python non dichiara i tipi di questa funzione: senza, un decimale non passa
 from meshoptimizer.simplifier import lib
@@ -21,7 +22,7 @@ lib.meshopt_simplifyWithAttributes.restype = _n
 
 SUOLA = 0.010  # metri: la suola sta sotto il piede nudo, che nel modello era a quota zero
 TESTA = glb.gira(np.array([0, 0.019, -0.015]))  # dove 16_gioco.py ha messo la testa approvata
-COPERTI = ("wren_camicia_sotto", "wren_camicia_maniche", "wren_farsetto_sotto", "wren_calzoni_laccio")
+COPERTI = ("wren_camicia_sotto", "wren_camicia_maniche", "wren_farsetto_sotto", "wren_calzoni_laccio", "wren_giacca_laccio")
 SPOSTA = 1e-3  # una forma che in un pezzo muove meno di un millimetro non serve
 # quota di triangoli da 14 metri in poi; i pezzi che mancano li' non si vedono
 LONTANO = {"wren_testa": 0.10, "wren_mano": 0.10, "wren_giacca": 0.16, "wren_farsetto": 0.16, "wren_calzoni": 0.18, "wren_stivale": 0.14,
@@ -55,6 +56,13 @@ def riduci(e, quota, errore=0.02):
     d = np.zeros_like(i)
     k = mo.simplify_with_attributes(d, i, p, n, np.array([0.5, 0.5, 0.5, 0.2, 0.2], "f"), target_index_count=int(len(i) * quota) // 3 * 3, target_error=errore)
     return usa(e, d[:k].reshape(-1, 3).astype(np.int64))
+
+
+def intero(e):
+    """senza i triangoli ridotti a un punto (riporta.py schiaccia cosi' i pezzi tolti)"""
+    x = e["POSITION"][e["i"]]
+    vivo = np.linalg.norm(np.cross(x[:, 1] - x[:, 0], x[:, 2] - x[:, 0]), axis=1) > 1e-12
+    return e if vivo.all() else usa(e, e["i"][vivo])
 
 
 def snellisci(e):
@@ -151,7 +159,10 @@ def main():
         m[1, 3] += SUOLA if nodi[i]["name"] != "root" else 0
         ossa.append((nodi[i]["name"], nodi[padre[i]]["name"] if padre.get(i) in giunti else None, m))
     nomi = [o[0] for o in ossa]
-    P = {n: [snellisci(e) for e in q["parti"]] for n, q in glb.pezzi(vestito).items() if n not in COPERTI}
+    tutti = glb.pezzi(vestito)
+    if len(sys.argv) > 5:
+        cintura.sistema(tutti, sys.argv[5])
+    P = {n: [snellisci(intero(e)) for e in q["parti"]] for n, q in tutti.items() if n not in COPERTI}
     for n, parti in P.items():
         for e in parti:
             e["materiale"] = "stoffa" if "TEXCOORD_1" in e else "pelle" if n.startswith(("wren_corpo", "wren_mano", "wren_testa")) else "m"
