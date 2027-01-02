@@ -497,7 +497,8 @@ func _dress(most: int) -> void:
 			picture_of.visible = false
 
 
-## The pictures take the place of the room, and its model and its light leave the memory.
+## The pictures take the place of the room, and its model, its light and all it wears, the small
+## textures too, leave the memory.
 func _let_go() -> void:
 	for picture_of in _pictures:
 		picture_of.visible = true
@@ -506,8 +507,9 @@ func _let_go() -> void:
 	_built.free()
 	_built = null
 	_light = null
-	for material in _materials:
-		material.set_shader_parameter(&"layers", null)
+	_made.clear()
+	_materials.clear()
+	_textures.forget()
 
 
 ## The pictures of the room laid on `shape`, one of those that throw its shadows.

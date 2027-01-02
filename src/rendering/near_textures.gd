@@ -83,6 +83,12 @@ func wear(material: ShaderMaterial, parameter: StringName, path: String) -> void
 	material.set_shader_parameter(parameter, worn.far)
 
 
+## Lets go of all it was given, the small copies too: who wore them is gone. What the disk is still
+## reading is thrown away when it comes.
+func forget() -> void:
+	_worn.clear()
+
+
 ## How many textures are held in full, and how many could be.
 func held() -> Vector2i:
 	var full := 0

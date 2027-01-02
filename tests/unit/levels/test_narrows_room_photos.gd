@@ -132,6 +132,10 @@ func _held(room: LitRoom) -> Array[WeakRef]:
 		held.append(weakref(drawn.mesh))
 		var worn := drawn.get_surface_override_material(0) as ShaderMaterial
 		held.append(weakref(worn.get_shader_parameter(&"layers")))
+		held.append(weakref(worn))
+		var small: Variant = worn.get_shader_parameter(&"albedo_map")
+		if small != null:
+			held.append(weakref(small))
 	return held
 
 
