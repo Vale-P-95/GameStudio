@@ -414,13 +414,14 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Dove sta:** `src/levels/narrows_porto/lantern_shade.gd`, chiamata da `NarrowsZone` e `NarrowsPorto`; test `tests/integration/levels/test_narrows_lantern_shade.gd`.
 - **Costo:** un oggetto in più, solo ombra, per ogni pianta vicina a una lanterna.
 - **Fonte:** inventata, dal codice di Godot 4.7.2 (`renderer_scene_cull.cpp`, `material_is_animated`).
-- **Esito in breve:** 3,5 milioni di triangoli in meno alla porta al tramonto, 2,6 alla banchina
+- **Esito in breve:** da 1 a 4 fps in più al tramonto, 1,6-2,1 milioni di triangoli in meno
 - **Problema:** Godot tiene l'ombra di una lampada finché lì dentro non si muove niente, ma un materiale con `TIME` per lui si muove sempre. Bastava una felce nel raggio e la lanterna ridisegnava muri, tetti e stanze a ogni fotogramma, sei volte. In più le lampade ignorano la distanza di visibilità: tutti i livelli di ogni pianta finivano nell'ombra insieme.
 - **Come funziona:** la pianta vera passa su uno strato che le lanterne saltano e il sole no; una copia che fa solo ombra, con le foglie senza vento, sta su uno strato che solo lanterne e fuochi disegnano.
 - **Come si usa:** niente da fare per le piante di `ShorePlants`. Un oggetto con `TIME` nel materiale vicino a una lanterna va escluso dalla sua ombra o reso fermo. Si conta con `tools/godot/harbour_shadow_census.tscn`.
-- **Misurato:** triangoli contati in cloud, tramonto, vista più ombre, con la PR 1068: porta 15,8 → 12,3 milioni, banchina 11,1 → 8,5. Senza la 1068: porta 23,8 → 17,9, banchina 14,2 → 9,7. Di giorno le lanterne sono spente e non cambia nulla. [Immagine](../../production/qa/evidence/narrows-porto/lanterne-ferme/felci-prima-dopo.jpg) con texture ridotte.
-- **Limiti:** l'ombra fatta dalla lanterna non oscilla più con la pianta. Se Wren è vicina la lanterna ridisegna comunque, perché si muove lei.
-- **Verdetto:** **Da confermare.** Mancano gli fps sul PC e il sì di Valerio sull'ombra ferma.
+- **Misurato sul PC** (f08e8324 → e2dbcb55, GTX 1660 Super, FSR 2 al 67%, tre giri alternati, mediana; fps medi e 1% peggiore): in QHD porta al tramonto 53 (49) → 55 (50), banchina al tramonto 63 (57) → 64 (58), banchina di giorno 72 uguale; in Full HD 76 (66) → 78 (69), 90 (78) → 94 (81), di giorno 106 → 107. Triangoli in QHD al tramonto: porta 16,5 → 14,9 milioni, banchina 11,2 → 9,3. Processore 0,4-0,6 ms in meno, memoria uguale.
+- **Contato in cloud:** triangoli, tramonto, vista più ombre, con la PR 1068: porta 15,8 → 12,3 milioni, banchina 11,1 → 8,5. Senza la 1068: porta 23,8 → 17,9, banchina 14,2 → 9,7. Di giorno le lanterne sono spente e non cambia nulla. [Immagine](../../production/qa/evidence/narrows-porto/lanterne-ferme/felci-prima-dopo.jpg) con texture ridotte.
+- **Limiti:** l'ombra fatta dalla lanterna non oscilla più con la pianta. Se Wren è vicina la lanterna ridisegna comunque, perché si muove lei: nel conto in cloud era ferma, e per questo sul PC si guadagna meno. Con una sagoma che si muove al suo posto tornano 1,9 milioni alla porta (tre lanterne e il fuoco della rimessa) e 0,4 alla banchina.
+- **Verdetto:** **Guadagno piccolo ma misurato.** Manca il sì di Valerio sull'ombra ferma.
 
 ### Stanze lontane fuori dall'ombra del sole
 - **Che cosa fa:** Oltre 25 m la sagoma di una stanza non entra più nell'ombra del sole e i suoi arredi passano prima ai livelli leggeri.
