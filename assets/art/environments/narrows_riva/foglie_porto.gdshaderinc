@@ -12,7 +12,7 @@ uniform float infittisce = 0.10;
 // Fra gli opachi la luce diffusa del cielo sugli aghi passa anche per l'occlusione calcolata sullo schermo, che conta ogni
 // fessura della chioma e la scurisce di quasi meta'. Queste due la riportano al tono che aveva fra i trasparenti, misurato
 // sulle immagini della pineta: quanto si schiarisce il cielo, e quanto il sole.
-uniform float cielo = 1.2;
+uniform float cielo = 1.4;
 uniform float sole = 1.0;
 varying float riparo;
 #endif
