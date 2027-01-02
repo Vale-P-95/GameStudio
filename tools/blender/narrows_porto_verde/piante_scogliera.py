@@ -12,24 +12,10 @@ import bpy
 import numpy as np
 from mathutils import Vector
 
-from pianta_viva import SU, Pianta, a_caso, curva, esporta
+from pianta_viva import LIBERA, SU, Pianta, a_caso, curva, esporta, sfera, tessera
 
 USCITA = sys.argv[1]
 bpy.ops.wm.read_factory_settings(use_empty=True)
-LIBERA = -1e9  # nessuna parete dietro
-
-
-def sfera(i, quanti, basso=1.0):
-    """Direzione i-esima su una cupola: i = 0 in cima, l'ultima all'orlo."""
-    z = 1 - basso * (i + 0.5) / quanti
-    q, a = math.sqrt(max(1 - z * z, 0)), i * 2.39996
-    return Vector((q * math.cos(a), q * math.sin(a), z))
-
-
-def tessera(P, k, c, n, h, r, pezzo, tono, eta, vento, luce):
-    lato = n.cross(a_caso(r)).normalized()
-    alto = m = n.cross(lato)
-    P.foglia(k, [(c - m * h / 2, (n - alto * 0.3).normalized(), lato), (c + m * h / 2, (n + alto * 0.3).normalized(), lato)], h, pezzo, tono, eta, vento, luce)
 
 
 def armeria(nome, seme, R, rosette, fiori):
