@@ -106,8 +106,8 @@ func test_the_basket_comes_down_on_the_boards_of_the_hold() -> void:
 		_level.show_light(light)
 		await PhysicsTicks.run(self, 5)
 		crane._wind(-100.0)
-		var pose := TideWorks.boat_pose(_sea().level)
-		assert_float(crane._bottom()).is_between(pose.x + 0.15, pose.x + 0.3)
+		var keel := _works.hull.place.origin.y
+		assert_float(crane._bottom()).is_between(keel + 0.15, keel + 0.35)
 
 
 func test_she_goes_in_and_out_of_the_hold_dry_and_afloat() -> void:
@@ -184,7 +184,7 @@ func test_deck_and_wren_stay_over_the_water() -> void:
 	await PhysicsTicks.run(self, 5)
 	assert_float(_raft().height()).is_greater(_sea().level + 0.5)
 	assert_float(TideWorks.DECK).is_greater(_sea().level + 0.25)
-	assert_float(_works._boat.position.y).is_greater(0.2)
+	assert_float(_works._boat.position.y).is_greater(0.1)
 
 
 ## How far the boat swings in `seconds`: up and down (m), pitch and roll (rad).

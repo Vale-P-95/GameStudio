@@ -48,6 +48,8 @@ const SEEN := 110.0
 const WREN := 62.0
 ## Slower than this (m/s and rad/s) on dry sand it is still.
 const STILL := 0.004
+## The sea that changes by more than this in one step has not risen: another hour was chosen (m).
+const ANOTHER_HOUR := 0.1
 ## Half the inside of the hull at the height of LID, every half metre from the bow (m): no water
 ## is drawn inside it.
 const INSIDE := [0.14, 0.37, 0.58, 0.74, 0.84, 0.89, 0.89, 0.84, 0.74, 0.58, 0.37, 0.14]
@@ -115,6 +117,7 @@ var _wind := Vector2.ZERO
 var _way := Vector2.ZERO
 var _fell := 0.0
 var _resting_at := INF
+var _level_before := INF
 var _lines: Array[ArrayMesh] = []
 var _lengths := PackedFloat32Array()
 var _drawn_at := Transform3D(Basis.IDENTITY, Vector3.INF)
@@ -215,11 +218,14 @@ func _start() -> void:
 	hull.speed = Vector3.ZERO
 	hull.turning = Vector3.ZERO
 	_resting_at = INF
+	_level_before = _sea.level
 	_look_under(true)
 
 
 ## One step of the boat on the water.
 func _sail(delta: float) -> void:
+	if absf(_sea.level - _level_before) > ANOTHER_HOUR:
+		_start()
 	var camera := get_viewport().get_camera_3d()
 	if camera != null and camera.global_position.distance_to(hull.place.origin) > SEEN:
 		# Too far to be seen moving: where the still sea would have it.
@@ -228,6 +234,7 @@ func _sail(delta: float) -> void:
 			_resting_at = _sea.level
 		_sea.pushers.clear()
 		return
+	_level_before = _sea.level
 	var aboard := _weigh_wren()
 	# Dry and still, with the sea where it was: nothing to work out.
 	if _resting_at == _sea.level and not aboard:
