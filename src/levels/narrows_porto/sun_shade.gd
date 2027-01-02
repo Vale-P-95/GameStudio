@@ -1,7 +1,8 @@
 ## Leaves out of the shadow of the sun what already stands in the shade of the cliff and of the
 ## walls. At dusk the sun is two degrees over the sea, behind the cliff: nearly all it drew in its
 ## shadow was in the dark already, and every shadow was there without it. What throws the shade
-## (SunShadeMap.walls) is always drawn, so the picture is the same, point by point.
+## (SunShadeMap.walls) is drawn, but for the walls that stand in the shade of other walls, so the
+## picture is the same, point by point.
 ##
 ## Nothing is switched off: a mesh in the shade moves to a layer that only the sun leaves out, and
 ## lanterns, fires and open sky still draw it.
@@ -38,6 +39,10 @@ var turns := 0
 var _land: Node3D
 var _still: Array[GeometryInstance3D] = []
 var _boxes: Array[AABB] = []
+## The place of each in SunShadeMap.things, or -1.
+var _places: PackedInt32Array = []
+## The walls of the map come last in _still: only as things known one by one they can be left out.
+var _first_wall := 0
 var _stretch := -1
 ## Past the middle of a stretch, what the next one lights comes back into the shadow in good time.
 var _ahead := false
@@ -98,6 +103,20 @@ func is_shaded(box: AABB) -> bool:
 	)
 
 
+## The same for one of the things of the map: see place_of().
+func is_hidden(place: int) -> bool:
+	return (
+		active
+		and map.hides(place, _stretch)
+		and (not _ahead or _stretch + 1 >= map.stretches() or map.hides(place, _stretch + 1))
+	)
+
+
+## The place of `drawn`, whose box (of the land) is `box`, among the things of the map, or -1.
+func place_of(drawn: GeometryInstance3D, box: AABB) -> int:
+	return map.place_of(SunShadeMap.thing_key(box, SunShadeMap.triangles_of(drawn)))
+
+
 ## The layers of `drawn` once it is in the shade, or out of it.
 static func layers_in(layers: int, shaded: bool) -> int:
 	for pair: Vector2i in [
@@ -119,7 +138,9 @@ func _look_at_all() -> void:
 func _look_at(which: int) -> void:
 	var drawn := _still[which]
 	if is_instance_valid(drawn):
-		var wanted := layers_in(drawn.layers, is_shaded(_boxes[which]))
+		var shaded := is_hidden(_places[which])
+		shaded = shaded or (which < _first_wall and is_shaded(_boxes[which]))
+		var wanted := layers_in(drawn.layers, shaded)
 		if wanted != drawn.layers:
 			drawn.layers = wanted
 
@@ -136,27 +157,38 @@ func _walls_stand() -> bool:
 	return true
 
 
-## What throws a shadow and never moves, but for the walls of the map.
 func _gather() -> void:
-	var walls: Dictionary[Node, bool] = {}
+	var walls: Dictionary[GeometryInstance3D, bool] = {}
 	for wall in map.walls:
-		walls[_land.get_node(NodePath(wall))] = true
+		walls[_land.get_node(NodePath(wall)) as GeometryInstance3D] = true
+	for drawn in still_things(_land, sun.shadow_caster_mask):
+		if not walls.has(drawn):
+			_still.append(drawn)
+	_first_wall = _still.size()
+	_still.append_array(walls.keys())
 	var into := _land.global_transform.affine_inverse()
-	var open: Array[Node] = [_land]
+	for drawn in _still:
+		_boxes.append(into * drawn.global_transform * drawn.get_aabb())
+		_places.append(place_of(drawn, _boxes[-1]))
+
+
+## What throws a shadow in a light with the caster mask `seen` and never moves.
+static func still_things(land: Node, seen: int) -> Array[GeometryInstance3D]:
+	var still: Array[GeometryInstance3D] = []
+	var open: Array[Node] = [land]
 	while not open.is_empty():
 		var node: Node = open.pop_back()
 		if _may_move(node):
 			continue
 		open.append_array(node.get_children())
 		var drawn := node as GeometryInstance3D
-		if drawn == null or walls.has(drawn) or drawn.layers & sun.shadow_caster_mask == 0:
+		if drawn == null or drawn.layers & seen == 0:
 			continue
 		if drawn.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
 			continue
-		if drawn.layers != PLAIN_LAYER and drawn.layers != ShorePlants.LOW_LAYER:
-			continue
-		_still.append(drawn)
-		_boxes.append(into * drawn.global_transform * drawn.get_aabb())
+		if drawn.layers == PLAIN_LAYER or drawn.layers == ShorePlants.LOW_LAYER:
+			still.append(drawn)
+	return still
 
 
 ## Whether what hangs from `node` may change place: bodies that move, works of the harbour, birds.
