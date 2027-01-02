@@ -74,7 +74,7 @@ Costi **stimati** in millisecondi di processore sul PC, salvo dove scritto; la s
 
 ## Passo 2: la zattera tirata a mano
 
-Scritta e **spenta con la marea**: senza marea la zattera si muove ancora come prima. Scheda breve (D-152), da far giudicare a Valerio.
+Scritta e **spenta con la marea**: senza marea la zattera si muove ancora come prima. Scheda breve (D-152). **Movimento e tempi approvati da Valerio sul video il 2/1/2027 (17:43 UTC);** mancano gli fps sul PC, i suoni e il gesto vero delle braccia.
 
 **Che cosa fa chi gioca**
 
