@@ -38,13 +38,50 @@ Chiede BC7 per le immagini dei modelli: quelle estratte dai `.glb`, anche senza 
 
 ## Il limite e i controlli (25/12/2026, E-134)
 
-- Picco per terra, con Wren e le armi, a 1080p: 4500 MB su una scheda da 6 GB.
+- Picco per terra, con Wren e le armi, a 1080p: 4500 MB su una scheda da 6 GB (limite del 25/12). Per il porto vale il tetto qui sotto.
 - In un solo comando, dalla radice del progetto, dopo ogni aggiornamento: `tools/godot/memory_lens/import_compresso.bat` (Windows) o `.sh`. La prima volta dura diverse ore sul PC (Wren e armi, 451 immagini, circa due ore): si lancia di notte, mai a sorpresa prima di giocare. Wren e le armi vanno per prime.
 - Sulla scheda video: `godot --path . --resolution 1920x1080 res://tools/godot/verify_vram.tscn -- <terra>` esce con errore sopra il limite o se restano immagini dei modelli non compresse. Con `--headless` conta solo le immagini.
 - In CI: `tools/ci/check_texture_memory.py` blocca le texture 3D versionate non compresse. Le immagini estratte non sono in git e la CI non ha una scheda video: per quelle e per il picco vale `verify_vram` sul PC, a ogni giro di controllo notturno.
 - Le texture versionate nuove si salvano con `compress/mode=2`, `compress/high_quality=true`; le piccole mappe lette come dati stanno in `tools/ci/texture_data_maps.txt`.
 
 - Lo stesso strumento accende i mipmap dove mancano (maschere comprese: senza, sfarfallano da lontano) e, sulle copie nuove, fa reimportare i modelli che Godot ha importato prima delle loro immagini: quelle restano chiuse nella scena, non compresse (cinque armi, da 98 a 2,6 MB su disco con texture ridotte).
+
+## Il tetto del porto (1/1/2027, D-128 passo 5)
+
+A ogni PR la CI conta quanto pesano sulla scheda le immagini e i modelli che la scena del porto carica. Sopra **3300 MB** la prova non passa, e il riepilogo elenca le voci cresciute o nuove, dalla più pesante.
+
+```sh
+godot --headless --path . res://tools/ci/scene_memory.tscn -- \
+  res://src/levels/narrows_porto/zone/narrows_zone.tscn caricati.json
+python3 tools/ci/scene_memory.py caricati.json            # confronta con tools/ci/scene_memory.json
+python3 tools/ci/scene_memory.py caricati.json --scrivi   # salva il nuovo elenco
+```
+
+**Perché 3300.** La scheda ha 6144 MB. Il 30/12 il picco era 5486 e gli fps andavano bene; l'1/1 era 5786 e sono crollati: il totale deve stare sotto i 5450 circa.
+
+| Voce | MB |
+| --- | --- |
+| Totale prudente sulla scheda | 5450 |
+| Windows, altri programmi e driver (misurati 520-710, più margine) | -1050 |
+| Immagini dello schermo in QHD, mappe delle ombre e ciò che l'elenco non vede | -880 |
+| Resta per immagini e modelli | 3520 |
+| **Tetto, con circa 200 MB di riserva** | **3300** |
+
+La voce 880 è ricavata dalla lente dell'1/1 ed è la meno sicura: il tetto si ricontrolla dopo la prossima misura in QHD.
+
+**Con il tetto superato:**
+
+1. Si guarda la prima voce dell'elenco: è doppia, non compressa o caricata senza che si veda? Un modello che si vede solo a volte si tiene per percorso (`LazyScene`).
+2. Un modello che non fa ombra, o che è già la sagoma per le ombre, ha `meshes/create_shadow_meshes=false` nel suo `.import`.
+3. Abbassare la risoluzione di una texture o alzare il tetto lo decide Valerio.
+
+Chi aggiunge cose sotto il tetto aggiorna l'elenco con `--scrivi` nella stessa PR, così la volta dopo si vede solo la crescita nuova.
+
+**Limiti del conteggio.** È calcolato dai file, non letto dalla scheda. Le immagini fatte dal codice, le ombre e lo schermo restano fuori. Le immagini estratte dai `.glb` contano come compresse: su una copia dove `import_compresso` non è stato lanciato il consumo vero è più alto. Confronto con la lente sul PC dell'1/1: 3749 MB contro 3747 (senza le luci delle stanze).
+
+## Le luci delle stanze
+
+I quattro `*_luce.hdr` non sono immagini normali: lo shader legge un punto per ogni vertice, quindi non si possono comprimere a blocchi né rimpicciolire. Si salvano in RGBE (`.hdr`), che Godot tiene a 4 byte per punto invece degli 8 dell'`.exr`: da 133 a 66 MB. Errore massimo dello 0,39% sul singolo valore. BC6H è scartato: errore medio del 6-10%, con punte oltre il 50%. Le scrive `tools/blender/narrows_porto/cuoci_luce.py`.
 
 ## Limiti e punti aperti
 
