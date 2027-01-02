@@ -1,6 +1,6 @@
 # Cittadina di levante: piano di ampliamento
 
-2/1/2027. Chiesta da Valerio (chat del progetto, 11:56 UTC): che cosa manca rispetto alle vecchie tavole, quali zone aggiungere e perché, una piccola cittadina con il mercato, qualche elemento fantasy, mappa dall'alto. **Stato: piano approvato, un passo alla volta (D-142, 2/1/2027). Il passo 1 in grigio è nel gioco, in una scena a parte** (`narrows_town.tscn`; il gioco apre ancora quella di prima): Wren percorre ponte, guado, molo e mercato. Allargato e approvato da Valerio (D-147). Gli fps sul PC in grigio vanno bene. **Passo 3, dogana, fogna e scala dei giganti: in grigio nel gioco, aspetta il giudizio di Valerio** ([che cosa c'è](#passo-3-in-grigio-dogana-fogna-e-scala-dei-giganti)). **Passo 2, le botteghe: in grigio nel gioco, approvate da Valerio (D-151)**; mancano gli fps sul PC ([che cosa c'è](#passo-2-in-grigio-le-botteghe)).
+2/1/2027. Chiesta da Valerio (chat del progetto, 11:56 UTC): che cosa manca rispetto alle vecchie tavole, quali zone aggiungere e perché, una piccola cittadina con il mercato, qualche elemento fantasy, mappa dall'alto. **Stato: piano approvato, un passo alla volta (D-142, 2/1/2027). Il passo 1 in grigio è nel gioco, in una scena a parte** (`narrows_town.tscn`; il gioco apre ancora quella di prima): Wren percorre ponte, guado, molo e mercato. Allargato e approvato da Valerio (D-147). Gli fps sul PC in grigio vanno bene. **Passo 3, dogana, fogna e scala dei giganti: in grigio nel gioco, approvate da Valerio (D-161)**; mancano gli fps sul PC ([che cosa c'è](#passo-3-in-grigio-dogana-fogna-e-scala-dei-giganti)). **Passo 2, le botteghe: in grigio nel gioco, approvate da Valerio (D-151)**; mancano gli fps sul PC ([che cosa c'è](#passo-2-in-grigio-le-botteghe)).
 
 **In breve:** una cittadina di 17 edifici a levante delle saline, su quattro livelli, costruita in quattro passi. Chiude il giro fra saline e mulino. Dalle strade e dalle case del porto di oggi non si vede; dalla spiaggia, dalla torre, dalla zattera e dal ponte del relitto se ne vede la sagoma oltre il mare.
 
@@ -244,7 +244,7 @@ Totale 350 MB, circa 3.015 con il porto. Restano fuori le persone, che non sono 
 
 ### Passo 3 in grigio: dogana, fogna e scala dei giganti
 
-**Stato: in grigio nel gioco, aspetta il giudizio di Valerio.** [Mappa aggiornata](../../../production/qa/evidence/narrows-porto/cittadina-passo-3-mappa-2027-01-02.jpg), [fotogrammi dal gioco](../../../production/qa/evidence/narrows-porto/cittadina-passo-3-2027-01-02.jpg), video con Wren `/mnt/project-files/porto-narrows/cittadina/passo-3-dogana-fogna-scala-2027-01-02.mp4`. Nel gioco: tasto N, luoghi Dogana, Cortile della dogana, Bocca della fogna, Grotta, Scala dei giganti; tasto U per la marea.
+**Stato: in grigio nel gioco, approvato da Valerio il 2/1/2027 con tutte le aggiunte (D-161).** [Mappa aggiornata](../../../production/qa/evidence/narrows-porto/cittadina-passo-3-mappa-2027-01-02.jpg), [fotogrammi dal gioco](../../../production/qa/evidence/narrows-porto/cittadina-passo-3-2027-01-02.jpg), video con Wren `/mnt/project-files/porto-narrows/cittadina/passo-3-dogana-fogna-scala-2027-01-02.mp4`. Nel gioco: tasto N, luoghi Dogana, Cortile della dogana, Bocca della fogna, Grotta, Scala dei giganti; tasto U per la marea.
 
 | Zona | Come funziona davvero | Che cosa serve nel gioco |
 | --- | --- | --- |
@@ -267,7 +267,7 @@ Totale 350 MB, circa 3.015 con il porto. Restano fuori le persone, che non sono 
 
 **Respiro (D-147).** Cortile 7,5 m liberi, cancello 4,3, galleria 4,4, grotta 15 x 12 m. Strettoie volute, sempre da 2 m in su: il varco nell'inferriata, la scala dello scolo, il passaggio dietro le merci.
 
-**Aggiunte non previste dal piano, da approvare:**
+**Aggiunte non previste dal piano, approvate (D-161):**
 
 1. **La grotta sotto il mercato**, con zattera e ripiano nascosto. Il piano aveva solo un condotto largo 2,4 m sotto il cortile.
 2. **Il piede del molo:** la roccia che la bassa scopre, e i gradini del pesce più lunghi per arrivarci. Senza, la bocca si raggiungeva solo a nuoto.
@@ -278,7 +278,7 @@ Totale 350 MB, circa 3.015 con il porto. Restano fuori le persone, che non sono 
 - **Elemento fantasy di questo passo:** la scala dei giganti (D), già approvata. Nella grotta ci sono due lumi d'alga (B).
 - **Provato nel gioco:** percorsi nei due sensi, larghezze, bocca aperta e chiusa, uscita con l'alta viva, ripiano raggiungibile solo con l'alta (anche provando a saltare di corsa dal pontile), muro del cortile, scala dei giganti su e giù (`test_narrows_town_walk.gd`, `test_narrows_town_tide.gd`).
 - **Senza fonte:** misure di dogana, fogna e grotta sono ragionamento nostro.
-- **Mancano:** giudizio di Valerio; fps sul PC (`town_cost.tscn` misura anche i cinque posti nuovi); la prova con il mare che si muove davvero, perché lo scorrere delle ore è ancora aperto. Le onde dentro la grotta sono quelle del mare aperto. Guardie, passo furtivo nella dogana e oggetti da prendere non funzionano ancora.
+- **Mancano:** fps sul PC (`town_cost.tscn` misura anche i cinque posti nuovi); la prova con il mare che si muove davvero, perché lo scorrere delle ore è ancora aperto. Le onde dentro la grotta sono quelle del mare aperto. Guardie, passo furtivo nella dogana e oggetti da prendere non funzionano ancora.
 
 ## Che cosa va deciso prima di riempirla
 
