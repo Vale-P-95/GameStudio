@@ -23,5 +23,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	# The height of the light itself, moon included: this is the fill of a sun low behind the
+	# houses, and under the moon it stays off.
 	light_energy = strength * FinishedCorner.dusk(sun.global_basis.z.y)
 	visible = light_energy > 0.01

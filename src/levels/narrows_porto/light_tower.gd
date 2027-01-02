@@ -42,7 +42,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	super(delta)
-	var night := dusk(sun.global_basis.z.y)
+	var night := dusk(DayNightCycle.sun_height(sun))
 	fire.share = lerpf(fire_by_day, 1.0, night)
 	fire.eye = lerpf(eye_by_day, eye_by_night, night)
 

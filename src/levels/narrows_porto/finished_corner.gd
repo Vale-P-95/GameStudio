@@ -134,7 +134,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
-	var evening := dusk(sun.global_basis.z.y)
+	var evening := dusk(DayNightCycle.sun_height(sun))
 	_burn(maxf(evening, gloom))
 	# By day their light is too weak to throw a shadow, and a shadow costs more than the light.
 	# Told only when it changes: at every telling the engine draws the shadow again.

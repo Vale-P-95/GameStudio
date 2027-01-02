@@ -23,6 +23,8 @@ const CALM_WIND := Vector2(0.95, 0.32)
 ## Hours when the sun crosses the horizon: late, so the sunset keys still have raking light.
 const SUNRISE := 6.0
 const SUNSET := 19.0
+## Meta of the sun node: true while it stands for the moon.
+const MOONLIT := &"moonlit"
 ## Colour of the ground for the light it sends up into the crowns, linear (`ground_light` of the
 ## land's `day_cycle` changes it), and share of the four pieces of sky in the ambient.
 const GROUND_LIGHT := Vector3(0.45, 0.42, 0.27)
@@ -248,6 +250,7 @@ func apply() -> void:
 	var moon_size := 1.0
 	if not _moon.is_empty() and not is_day(time_of_day):
 		moon_size = float(_moon.get("size", 1.0))
+	sun.set_meta(MOONLIT, not _moon.is_empty() and not is_day(time_of_day))
 	_turn_sun(sun, to_light)
 	if env.sky != null and env.sky.sky_material is ShaderMaterial:
 		(env.sky.sky_material as ShaderMaterial).set_shader_parameter("moon_size", moon_size)
@@ -376,6 +379,13 @@ static func sun_over(hour: float, latitude: float, tilt: float) -> Dictionary:
 	# A light flat on the ground draws endless shadows: it stops a degree over the sea.
 	to_light.y = maxf(up, sin(deg_to_rad(1.0)))
 	return {"to_light": to_light.normalized(), "fade": smoothstep(0.0, sin(deg_to_rad(2.0)), up)}
+
+
+## How high the sun stands (sine of it) for the light that a land calls its sun: under the sea
+## while that light is the moon, however high the moon is. Lamps and fires ask this, never the
+## height of the light itself.
+static func sun_height(sun: Node3D) -> float:
+	return -1.0 if sun.get_meta(MOONLIT, false) else sun.global_basis.z.y
 
 
 static func is_day(hour: float) -> bool:
