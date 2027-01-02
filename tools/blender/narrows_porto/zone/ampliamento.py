@@ -179,32 +179,99 @@ def molo():
 # ---------- 2. saline ----------
 SALE = 1.2
 CORDA = -55.75
+MAREA = json.loads((DATI / "harbour_tide.json").read_text())
+ALTA_VIVA = round(MAREA["middle"] + MAREA["moon"] + MAREA["sun"], 3)
+ASCIUTTO = round(ALTA_VIVA + 0.25, 2)  # il sentiero non va mai sotto
+RIVA_SALINE = [(94, -46), (104, -47), (112, -42), (117, -30), (118.5, -14), (114, -2), (106, 6), (94, 9), (84, 8), (76, 2), (76, -9), (84, -14), (94, -24)]
+SENTIERO = [(77, 2), (66, 4.5), (56, 7.5), (53, 8.1), (48.3, 9)]
+MEZZO_SENTIERO = 2.25  # un carretto e una persona (D-147)
+# Le quattro vasche, nell'ordine in cui passa l'acqua: ognuna sta tre centimetri piu' bassa di quella prima, cosi' scende da sola.
+# In quella del sale l'acqua resta solo nel pozzetto: il resto e' sale rastrellato.
+# x0, z0, x1, z1; pelo dell'acqua; densita' della salamoia (kg/l): il mare e' 1,03, la satura 1,20. Fra due vasche, 3 m di passaggio.
+VASCHE = {
+    "decantazione": {"lati": (106.7, -19.5, 113.2, -12.0), "pelo": SALE - 0.04, "densita": 1.04},
+    "seconda": {"lati": (106.7, -30.5, 113.2, -23.0), "pelo": SALE - 0.07, "densita": 1.09},
+    "terza": {"lati": (96.7, -30.5, 103.2, -23.0), "pelo": SALE - 0.10, "densita": 1.15},
+    "sale": {"lati": (96.7, -19.5, 103.2, -12.0), "pelo": SALE - 0.24, "densita": 1.20},
+}
+FONDO_VASCA = SALE - 0.25
+CORDOLO, ALTO_CORDOLO = 0.25, 0.12
+# il pozzetto della prova: in un angolo di ogni vasca, fondo mezzo metro, con le tre uova legate a un palo. x0, z0, x1, z1 dall'angolo sud-ovest
+POZZETTO, FONDO_POZZETTO = (0.35, -1.35, 1.75, -0.35), SALE - 0.62
+UOVA = (1.07, 1.13, 1.19)
+# le chiuse fra una vasca e l'altra: da dove esce l'acqua a dove entra (x, z), sui fili interni dei cordoli
+CHIUSE = [((110.0, -19.5), (110.0, -23.0)), ((106.7, -26.75), (103.2, -26.75)), ((100.0, -23.0), (100.0, -19.5))]
+# pozzo di mare: l'alta entra dalla bocca sul mare e la soglia ne trattiene fino a +0,40 quando scende. Da li' si alza col bilanciere
+POZZO = (115.5, -17.0, 116.9, -15.2)
+SOGLIA, FONDO_POZZO = 0.40, -0.90
+BOCCA = (118.3, -16.1)
+FORCA, PERNO = (115.9, -12.6), SALE + 2.72
+PERTICA = ((116.2, SALE + 4.2, -16.1), (115.75, SALE + 1.2, -10.4))
+
+
+def quota_sentiero(x, _z=0):
+    """Dalla sabbia sale in cinque metri sopra l'alta viva, poi piano fino alle saline."""
+    return max(0.1, min(0.1 + (ASCIUTTO - 0.1) * (x - 48) / 5, ASCIUTTO + (SALE - ASCIUTTO) * max(0, x - 54) / 22, SALE))
+
+
+def pozzetto(vasca):
+    x0, _z0, _x1, z1 = vasca["lati"]
+    a, b, c, d = POZZETTO
+    return x0 + a, z1 + b, x0 + c, z1 + d
+
+
+def meno(r, buchi):
+    """Un rettangolo (x0, z0, x1, z1) meno altri, in rettangoli."""
+    fuori = [r]
+    for a, b, c, d in buchi:
+        nuovi = []
+        for x0, z0, x1, z1 in fuori:
+            if c <= x0 or a >= x1 or d <= z0 or b >= z1:
+                nuovi.append((x0, z0, x1, z1))
+                continue
+            k0, k1 = max(z0, b), min(z1, d)
+            nuovi += [q for q in ((x0, z0, x1, k0), (x0, k1, x1, z1), (x0, k0, max(x0, a), k1), (min(x1, c), k0, x1, k1)) if q[2] - q[0] > 1e-6 and q[3] - q[1] > 1e-6]
+        fuori = nuovi
+    return fuori
 
 
 def saline():
     z = "saline"
-    riva = [(94, -46), (104, -47), (112, -42), (117, -30), (118.5, -14), (114, -2), (106, 6), (94, 9), (84, 8), (76, 2), (76, -9), (84, -14), (94, -24)]
-    vasche = {"vasca di decantazione": (106, -20, 113, -12.5), "vasca seconda": (106, -30, 113, -22), "vasca terza": (97, -30, 104, -22), "vasca del sale": (97, -20, 104, -12.5)}
-    prisma("piattaforma delle saline", "roccia", riva, FONDO, SALE - 0.3, z)
-    # il piano e' la piattaforma meno le vasche: strisce attorno
-    strisce = [[(94, -46), (104, -47), (112, -42), (117, -30), (94, -30)], [(94, -30), (97, -30), (97, -12.5), (94, -12.5)], [(104, -30), (106, -30), (106, -12.5), (104, -12.5)],
-               [(113, -30), (117, -30), (118.5, -14), (118, -12.5), (113, -12.5)], [(97, -22), (104, -22), (104, -20), (97, -20)], [(106, -22), (113, -22), (113, -20), (106, -20)],
-               [(86, -12.5), (118, -12.5), (114, -2), (106, 6), (94, 9), (84, 8), (76, 2), (76, -9), (84, -14)], [(84, -14), (86, -12.5), (94, -12.5), (94, -24)]]
-    for s in strisce:
-        prisma("piano delle saline", "roccia", s, SALE - 0.3, SALE, z)
-    for n, (x0, z0, x1, z1) in vasche.items():
-        scatola(n, "sale" if n == "vasca del sale" else "acqua", x0, SALE - 0.3, z0, x1, SALE - 0.12, z1, z)
-        for s in ((x0 - .25, z0 - .25, x1 + .25, z0), (x0 - .25, z1, x1 + .25, z1 + .25), (x0 - .25, z0, x0, z1), (x1, z0, x1 + .25, z1)):
-            scatola("cordolo della vasca", "muro", s[0], SALE - .3, s[1], s[2], SALE + 0.12, s[3], z)
+    vasche = [v["lati"] for v in VASCHE.values()]
+    sotto = SALE - 0.7  # fin qui la roccia e' piena; sopra ci sono i vuoti delle vasche
+    prisma("piattaforma delle saline", "roccia", RIVA_SALINE, FONDO, sotto, z)
+    # il piano e' la piattaforma meno le vasche: un riquadro attorno a loro, e quel che resta ai lati
+    q = (94, -30.5, 117, -12)
+    for r in meno(q, vasche):
+        scatola("piano delle saline", "roccia", r[0], sotto, r[1], r[2], SALE, r[3], z)
+    for s in ([(94, -46), (104, -47), (112, -42), (116.79, -30.5), (94, -30.5)], [(117, -30.5), (116.79, -30.5), (117, -30), (118.5, -14), (117.75, -12), (117, -12)],
+              [(84.57, -12), (117.75, -12), (114, -2), (106, 6), (94, 9), (84, 8), (76, 2), (76, -9), (84, -14)], [(84, -14), (94, -24), (94, -12), (84.57, -12)]):
+        prisma("piano delle saline", "roccia", s, sotto, SALE, z)
+    for n, v in VASCHE.items():
+        x0, z0, x1, z1 = v["lati"]
+        buco = pozzetto(v)
+        for r in meno(v["lati"], [buco]):  # il fondo ferma i piedi, l'acqua no
+            scatola("fondo della vasca", "sale" if n == "sale" else "piano", r[0], sotto, r[1], r[2], FONDO_VASCA, r[3], z)
+        scatola("fondo della vasca", "piano", buco[0], sotto, buco[1], buco[2], FONDO_POZZETTO, buco[3], z)
+        k = CORDOLO
+        for s in ((x0 - k, z0 - k, x1 + k, z0), (x0 - k, z1, x1 + k, z1 + k), (x0 - k, z0, x0, z1), (x1, z0, x1 + k, z1)):
+            scatola("cordolo della vasca", "muro", s[0], SALE - .3, s[1], s[2], SALE + ALTO_CORDOLO, s[3], z)
+    for (ax, az), (bx, bz) in CHIUSE:  # la paratoia, sul cordolo da cui l'acqua parte
+        lungo = math.dist((ax, az), (bx, bz))
+        dx, dz = (bx - ax) / lungo * 0.125, (bz - az) / lungo * 0.125
+        px, pz = ax + dx, az + dz
+        mx, mz = (0.38, 0.07) if abs(dz) > abs(dx) else (0.07, 0.38)
+        scatola("chiusa", "legno", px - mx, SALE, pz - mz, px + mx, SALE + 0.75, pz + mz, z)
     # pozzo di mare con la pertica a bilanciere e il canale di legno
-    for s in ((115.1, -17.4, 117.3, -17), (115.1, -15.2, 117.3, -14.8), (115.1, -17, 115.5, -15.2), (116.9, -17, 117.3, -15.2)):
+    x0, z0, x1, z1 = POZZO
+    for s in ((x0 - .4, z0 - .4, x1 + .4, z0), (x0 - .4, z1, x1 + .4, z1 + .4), (x0 - .4, z0, x0, z1), (x1, z0, x1 + .4, z1)):
         scatola("bocca del pozzo di mare", "muro", s[0], SALE - .3, s[1], s[2], SALE + 0.55, s[3], z)
-    scatola("acqua del pozzo", "acqua", 115.5, SALE - .3, -17, 116.9, SALE + 0.05, -15.2, z)
-    trave("forca del bilanciere", "legno", (115.9, SALE, -12.6), (115.9, SALE + 2.6, -12.6), 0.24, z)
-    trave("pertica del bilanciere", "legno", (116.2, SALE + 4.2, -16.1), (115.75, SALE + 1.2, -10.4), 0.15, z)
+    scatola("ferma al pozzo", None, x0, SALE, z0, x1, SALE + 1.9, z1, z)  # nel pozzo non si cade
+    trave("forca del bilanciere", "legno", (FORCA[0], SALE, FORCA[1]), (FORCA[0], SALE + 2.6, FORCA[1]), 0.24, z)
+    trave("pertica del bilanciere", "legno", *PERTICA, 0.15, z)
     tronco("contrappeso", "roccia", 115.75, -10.5, 0.33, 0.33, SALE + 0.8, SALE + 1.4, z, 8)
-    trave("corda del secchio", "corda", (116.2, SALE + 4.2, -16.1), (116.2, SALE + 0.9, -16.1), 0.05, z)
-    trave("canale di legno", "legno", (115.1, SALE + 0.5, -16.1), (112.6, SALE + 0.3, -16.1), 0.3, z)
+    trave("corda del secchio", "corda", PERTICA[0], (116.2, SALE + 0.9, -16.1), 0.05, z)
+    trave("canale di legno", "legno", (115.1, SALE + 0.5, -16.1), (112.9, SALE + 0.3, -16.1), 0.3, z)
     # aia di lavoro e mucchi di sale a scolare
     scatola("aia del sale", "piano", 93.5, SALE, -8.5, 106, SALE + 0.05, 3.5, z)
     for x in (95.3, 97.9, 100.5):
@@ -225,7 +292,9 @@ def saline():
     for i in range(3):
         scatola("fascine di ginestrone", "legno", 83.2 + 2.1 * i, SALE, -11.2, 85.0 + 2.1 * i, SALE + 1.25, -9.9, z)
     # sentiero a mare verso la spiaggia
-    prisma("sentiero a mare", "roccia", fascia([(77, 2), (66, 4.5), (56, 7.5), (48.3, 9)], -1.7, 1.7), FONDO, lambda x, _z: 0.1 + 1.1 * max(0, min(1, (x - 48) / 28)), z)
+    bordo = fascia(SENTIERO, -MEZZO_SENTIERO, MEZZO_SENTIERO)
+    for k in range(len(SENTIERO) - 1):  # un tratto per volta: in un pezzo solo i triangoli lunghi taglierebbero la salita
+        prisma("sentiero a mare", "roccia", [bordo[k], bordo[k + 1], bordo[-k - 2], bordo[-k - 1]], FONDO, quota_sentiero, z)
     # la rupe finita e' un guscio: di qua, dove non si arrivava, dietro non c'era niente
     prisma("rupe di levante", "roccia", [(84.2, -52.5), (94, -52.5), (94, -24), (84.2, -14.5)], -1.5, 27.9, z)
     prisma("rupe di levante", "roccia", [(84, -68), (94, -68), (94, -52.5), (84, -52.5)], -1.5, 23.8, z)
@@ -252,11 +321,12 @@ def saline():
     for punti in ([(97.65, -44), (97.65, -41.05), (103.55, -41.05), (103.55, -44)],):
         muretto("muretto del primo ripiano", punti, -.15, .15, 8, 16.5, z)
     muretto("muretto del secondo ripiano", [(100.85, -58), (100.85, -60.95), (107.05, -60.95), (107.05, -58)], -.15, .15, 5, 9, z)
-    # uova della salamoia: tre per vasca, piu' ne galleggiano piu' l'acqua e' salata
-    for (x0, z0, x1, z1), su in zip(vasche.values(), (0, 1, 2, 3)):
-        for i in range(3):
-            y = SALE - (0.14 if i < su else 0.26)
-            tronco("uovo della salamoia", "intonaco", x0 + 0.5 + 0.28 * i, z1 - 0.5, 0.07, 0.05, y, y + 0.14, z, 8)
+    # uova della salamoia: tre per vasca; quante galleggiano lo dice il sale che c'e' nell'acqua
+    for v in VASCHE.values():
+        a, b, _c, d = pozzetto(v)
+        for i, uovo in enumerate(UOVA):
+            y = v["pelo"] - 0.14 if uovo < v["densita"] else FONDO_POZZETTO
+            tronco("uovo della salamoia", "intonaco", a + 0.3 + 0.4 * i, (b + d) / 2, 0.07, 0.05, y, y + 0.16, z, 8)
 
 
 # ---------- 3. ciglio, mulino, brughiera ----------
@@ -339,7 +409,7 @@ def ciglio():
 
 
 PERCORSI = {
-    "Saline: dal portone alla spiaggia": [(88, 24, -60), (99, 24, -60), (99, 16.5, -42.6), (102.2, 16.5, -42.6), (102.2, 9, -59.4), (105.6, 9, -59.4), (105.6, 1.2, -42.5), (105, 1.2, -11), (99, 1.25, -3), (92.5, 1.2, 1), (77, 1.2, 2), (66, .8, 4.5), (56, .4, 7.5), (46, .1, 8), (38, 0, 7)],
+    "Saline: dal portone alla spiaggia": [(88, 24, -60), (99, 24, -60), (99, 16.5, -42.6), (102.2, 16.5, -42.6), (102.2, 9, -59.4), (105.6, 9, -59.4), (105.6, 1.2, -42.5), (105, 1.2, -11), (99, 1.25, -3), (92.5, 1.2, 1), (77, 1.2, 2), (66, 1.07, 4.5), (56, .95, 7.5), (53, .92, 8.1), (46, .1, 8), (38, 0, 7)],
     "Casa della salamoia": [(99, 1.25, -3), (93, 1.2, -5.1), (86.5, 1.2, -5.1)],
     "Ciglio: dalla pineta al mulino e al paranco": [(64, 23, -60), (64.6, 23, -66.9), (67, 23.4, -66.9), (93.7, 34, -66.9), (93.7, 34, -71), (90, 34, -73.5), (80, 34, -77), (68, 34, -75), (61, 34, -71.5), (57, 34, -61), (47.5, 34, -61), (36, 34, -60)],
 }
@@ -410,6 +480,12 @@ def esporta(p):
     return fuori
 
 
+def dati_saline():
+    """Cio' che il gioco deve sapere per muovere acqua e uova (salt_pans.gd). Misure del gioco."""
+    vasche = [{"nome": n, "lati": v["lati"], "pelo": v["pelo"], "densita": v["densita"], "pozzetto": pozzetto(v), "fondo": FONDO_POZZETTO} for n, v in VASCHE.items()]
+    return {"generato_da": "tools/blender/narrows_porto/zone/ampliamento.py", "vasche": vasche, "uova": UOVA, "pozzo": {"lati": POZZO, "soglia": SOGLIA, "fondo": FONDO_POZZO}}
+
+
 def scrivi():
     percorsi = {n: {"principale": True, "punti": p, "arrivo": p[-1][1]} for n, p in PERCORSI.items()}
     prove = {}
@@ -418,6 +494,7 @@ def scrivi():
     luoghi = {n: {"punto": p, "gradi": round(math.degrees(math.atan2(-dx, -dz)), 1)} for n, (p, (dx, dz)) in LUOGHI.items()}
     dati = {"generato_da": "tools/blender/narrows_porto/zone/ampliamento.py", "pezzi": [esporta(p) for p in pezzi], "percorsi": percorsi, "prove": prove, "luoghi": luoghi, **DATI_DI_GIOCO}
     (DATI / "ampliamento_grigio.json").write_text(json.dumps(dati, separators=(",", ":"), ensure_ascii=False))
+    (DATI / "saline.json").write_text(json.dumps(dati_saline(), indent="\t", ensure_ascii=False) + "\n")
     for n, p in list(PERCORSI.items()) + [(n, [t for t in q if t != "salta"]) for n, q in PROVE.items()]:
         v = sum(math.dist(a, b) for a, b in zip(p, p[1:]))
         print(f"{n}: {v:.0f} m, {v / 6:.0f} s di corsa")
@@ -480,12 +557,33 @@ def mare():
         togli = {(n, x, z) for n, x, z in DATI_DI_GIOCO["toglie"]}
         pianta["pezzi"] = [p for p in pianta["pezzi"] if not any(p["nome"] == n and _copre(p, x, z) for n, x, z in togli)]
         dopo = calcola(Path(c), pianta)
+    dopo["zone_mare.bin"] = _cuci_levante(dopo["zone_mare.bin"], Z.M.LATO)
     for n, dati in dopo.items():
         (DATI / n.replace("zone_", "ampliamento_")).write_bytes(dati)
     a, b = (np.frombuffer(v["zone_mare.bin"], "<f2").reshape(Z.M.LATO, Z.M.LATO, 4) for v in (prima, dopo))
     for nome, x, z in (("attracco", 14, 55), ("fuori dal molo", 14, 70), ("varco, lato calmo", 24, 52), ("spiaggia, riva", 10, 21), ("zattera", -11, 6)):
         q = (int(z + 150), int(x + 150))
         print(f"{nome}: onda {a[q][1]:.2f} -> {b[q][1]:.2f}, fondale {a[q][3]:.2f} -> {b[q][3]:.2f}")
+
+
+def _cuci_levante(dati, lato):
+    """Toglie lo scalino fra le onde che girano le saline da nord e da sud.
+
+    La griglia finisce a x 106 e da li' in poi il mare ripete l'ultima colonna. Dietro la piattaforma il calcolo arriva
+    con mezzo minuto di ritardo: fra una riga e la prossima la cresta saltava, e al largo si vedeva un fascio di righe."""
+    import numpy as np
+
+    m = np.frombuffer(dati, "<f2").reshape(lato, lato, 4).copy()
+    righe = np.arange(150 - 62, 150 + 2)
+    for c in range(150 + 96, lato):
+        tardi = righe[m[righe, c, 0] > 60]  # secondi: le onde dirette arrivano in 40-45
+        if not len(tardi):
+            continue
+        a, b = tardi[0] - 1, tardi[-1] + 1
+        for k in range(3):
+            m[a:b + 1, c, k] = np.linspace(m[a, c, k], m[b, c, k], b - a + 1)
+    assert np.abs(np.diff(m[righe, -1, 0].astype(float))).max() < 1.0, "scalino nelle onde a levante"
+    return m.tobytes()
 
 
 def _copre(p, x, z):
