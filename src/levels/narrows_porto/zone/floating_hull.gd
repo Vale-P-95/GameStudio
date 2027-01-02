@@ -69,6 +69,9 @@ var slap := 0.0
 var _holds := Vector3.ONE
 ## The water around it in the step before.
 var _flow := Vector3.INF
+## Forces waiting for the next step (N), and where each takes hold (in the world).
+var _pushes := PackedVector3Array()
+var _pushes_at := PackedVector3Array()
 
 
 ## Gives it a bottom in slices along x. `half_beams` are its half widths at the waterline, evenly
@@ -131,6 +134,13 @@ func strike(at: Vector3, blow: Vector3) -> void:
 	turning += _turned((at - place * weight_at).cross(blow))
 
 
+## A force (N) that lasts, taking hold in the world at `at`: a sail, an oar, the rudder. It acts in
+## the next step only, so whoever pushes calls it before every step. Any number of them add up.
+func push(at: Vector3, force: Vector3) -> void:
+	_pushes_at.append(at)
+	_pushes.append(force)
+
+
 ## Goes on by `delta` seconds.
 func step(delta: float) -> void:
 	var basis := place.basis
@@ -187,6 +197,11 @@ func step(delta: float) -> void:
 	if haul != Vector3.ZERO:
 		force += haul
 		torque += (haul_at - middle).cross(haul)
+	for i in _pushes.size():
+		force += _pushes[i]
+		torque += (_pushes_at[i] - middle).cross(_pushes[i])
+	_pushes.clear()
+	_pushes_at.clear()
 	for i in lengths.size():
 		var from := place * bitts[i]
 		var pull := _line(i, from, from - middle)
