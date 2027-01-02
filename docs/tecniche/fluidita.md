@@ -50,16 +50,16 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** Le piante basse del porto passano dal modello ricco a quello leggero sciogliendosi a puntini, senza che nessuno script le segua.
 - **Stato:** in gioco.
 - **Dove sta:** `assets/art/environments/narrows_riva/passaggio.gdshaderinc`, `ShorePlants._band` in `src/levels/narrows_porto/riva/shore_plants.gd`; test `tests/unit/levels/test_shore_plants.gd`.
-- **Costo:** @COSTO@
+- **Costo:** processore (cloud, senza scheda video, 6 m/s): promontorio da 30,5 a 0,4 ms nel fotogramma peggiore, mediana 0,03 ms. Millisecondi della scheda video da misurare sul PC.
 - **Fonte:** inventata.
 - **Esito in breve:** migliaia di ciuffi senza scatti e senza lavoro per il processore
 - **Problema:** il porto ha circa 30.000 cambi di ciuffi. Seguiti uno a uno da `LevelBlend` costavano fino a 30 ms in un fotogramma camminando sul promontorio, con 696 cambi insieme.
 - **Come funziona:** il materiale di ogni livello conosce la fascia di metri in cui arriva e quella in cui se ne va (il 15% della distanza, fra 1,2 e 8 m). Nella fascia i due livelli si disegnano insieme e ogni punto dello schermo ne mostra uno solo. La fascia sta prima del vecchio confine, quindi il modello ricco non si disegna mai più lontano di prima.
 - **Come si usa:** agisce da sola per ogni pianta di `ShorePlants` fatta solo di `foglie_porto.gdshader`. Le altre (pini, rocce, mucchi di alghe) restano a `LevelBlend`.
-- **Misurato:** @MISURA@
+- **Misurato:** stesso giro prima e dopo: `LevelBlend` segue 1.262 cambi invece di 32.989.
 - **Limiti:** chi si ferma dentro la fascia vede i due modelli mescolati finché non si sposta.
 - **Attenzioni:** la distanza si misura sempre dalla telecamera del gioco (`MAIN_CAM_INV_VIEW_MATRIX`), altrimenti nel disegno delle ombre conterebbe quella dalla luce (E-170). Il `discard` qui è ammesso perché queste foglie sono già ritagliate.
-- **Verdetto:** @VERDETTO@
+- **Verdetto:** **Buona per l'immagine e per il processore.** Manca la misura degli fps sul PC, in QHD e Full HD.
 
 ### Scambio di terra con le raccolte svuotate
 - **Che cosa fa:** Viaggiando fra due terre, la prima esce davvero dalla memoria prima che entri la seconda.
