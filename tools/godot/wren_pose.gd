@@ -52,7 +52,9 @@ func _run() -> void:
 		var in_hand := part[3] == "1"
 		(wren.get("_hand_sword") as Node3D).visible = in_hand
 		(wren.get("_sheathed_sword") as Node3D).visible = not in_hand
-		(wren.get("_hand_sword") as Node3D).transform = wren.get("_sword_grip")
+		var grip: Object = wren.get("_grip")
+		grip.set("held", 1.0 if in_hand else 0.0)
+		grip.set("lowered", 0.0)
 		if in_hand and not "Colpo" in part[1]:
 			tree.set("parameters/hand/blend_amount", 1.0)
 		var v := part[4].split_floats(",")
@@ -84,7 +86,7 @@ func _memory() -> Vector2:
 	)
 
 
-func _light(view: SubViewport) -> void:
+static func _light(view: SubViewport) -> void:
 	RenderingServer.sub_surface_scattering_set_scale(0.010, 0.01)
 	RenderingServer.directional_shadow_atlas_set_size(4096, true)
 	var world := WorldEnvironment.new()
