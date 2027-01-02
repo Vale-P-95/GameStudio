@@ -111,6 +111,6 @@ far_unshaded_under = 0.7
 script = ExtResource("3_plants")
 library = ExtResource("lib_fiori_porto")
 planting = ExtResource("set_pennyworts")
-until = PackedFloat32Array(5, 14, 60)
+until = PackedFloat32Array(9, 20, 60)
 light_above = 1500
 far_unshaded_under = 0.7

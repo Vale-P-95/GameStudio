@@ -35,7 +35,7 @@ def al_buio(p):
 
 # Una sola forma per specie in ogni parte del porto (ponente, centro, levante): le due forme insieme nella stessa vista raddoppiavano le
 # chiamate di disegno in piu'. La varieta' viene da giro, misura e pendenza.
-FORME = {"silene": "aba", "vulneraria": "aba", "camomilla": "baa", "jasione": "aba", "ombelico": "aab"}
+FORME = {"silene": "aba", "vulneraria": "aba", "camomilla": "baa", "jasione": "aba", "ombelico": "aaa"}
 
 
 def forma(che, p):
@@ -187,7 +187,10 @@ for k in np.argsort(-v):
         continue
     posti.append(k)
     f = forma("ombelico", radice[k])
-    fughe.metti(f"ombelico_{f}", np.stack([lato[k], SU, m[k]], 1) * caso.uniform(0.6, 1.05) * (1.0 if f == "a" else 1.35), radice[k])
+    # girata e inclinata quel tanto che basta: due vicine con la stessa posa sembrano adesivi sulla pietra
+    gr, pe = np.radians(caso.uniform(-14, 14)), np.radians(caso.uniform(-14, 14))
+    piega = np.array([[np.cos(pe), -np.sin(pe), 0], [np.sin(pe), np.cos(pe), 0], [0, 0, 1]])
+    fughe.metti(f"ombelico_{f}", np.stack([lato[k], SU, m[k]], 1) @ piega @ gira(gr) * caso.uniform(0.55, 1.05), radice[k] + m[k] * 0.012)
     quante["ombelico", "fuga"] += 1
 print("fughe in ombra buone", int(ok.sum()))
 
