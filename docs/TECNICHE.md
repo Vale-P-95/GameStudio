@@ -326,12 +326,12 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 13 | 8 | 4 |
 | [Luce e ombre](#luce-e-ombre) | 41 | 8 | 21 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 7 | 4 | 1 |
-| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 36 | 11 | 10 |
+| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 37 | 12 | 10 |
 | [Piante](#piante) | 24 | 11 | 6 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 42 | 4 | 2 |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
-| [Fluidità e memoria](#fluidità-e-memoria) | 47 | 19 | 13 |
+| [Fluidità e memoria](#fluidità-e-memoria) | 48 | 19 | 14 |
 | [Telecamera](#telecamera) | 6 | 2 | 3 |
 | [Edifici e oggetti](#edifici-e-oggetti) | 32 | 5 | 26 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
@@ -485,6 +485,7 @@ Schede complete: [tecniche/superfici.md](tecniche/superfici.md)
 | <a id="raccordi-fra-i-fogli-del-terreno"></a>[Raccordi fra i fogli del terreno](tecniche/superfici.md#raccordi-fra-i-fogli-del-terreno) | nel porto di prova | Chiude le fessure fra prati, muri e rupi da cui si vedeva il mare. |
 | <a id="suoli-cuciti-dalle-tavole-approvate"></a>[Suoli cuciti dalle tavole approvate](tecniche/superfici.md#suoli-cuciti-dalle-tavole-approvate) | in gioco | Ricava i terreni che si ripetono dalle tavole approvate, senza giunte visibili. |
 | <a id="sabbia-della-spiaggia-a-cinque-stati-con-orme"></a>[Sabbia della spiaggia a cinque stati, con orme](tecniche/superfici.md#sabbia-della-spiaggia-a-cinque-stati-con-orme) | in gioco | Sabbia asciutta, compatta, increspata, con conchiglie e smossa, con le orme di uno stivale che l'onda cancella. |
+| <a id="orme-scavate-nella-sabbia-che-franano-e-si-bagnano"></a>[Orme scavate nella sabbia, che franano e si bagnano](tecniche/superfici.md#orme-scavate-nella-sabbia-che-franano-e-si-bagnano) | in gioco | Gli stivali di Wren scavano la sabbia asciutta: la buca ha fondo, pareti in ombra e bordo rialzato, e quando il piede si alza le pareti franano. Nella sabbia bagnata l'orma è bassa e netta, con la suola leggibile, finché un'onda la cancella. |
 | <a id="sabbia-senza-i-conti-che-non-si-vedono"></a>[Sabbia senza i conti che non si vedono](tecniche/superfici.md#sabbia-senza-i-conti-che-non-si-vedono) | in gioco | La sabbia salta i sorteggi che non arrivano nell'immagine e cerca le orme solo nel riquadro dove ce ne sono. |
 | <a id="libreria-di-materiali-3d"></a>[Libreria di materiali 3D](tecniche/superfici.md#libreria-di-materiali-3d) | in gioco | Una raccolta di pietre, legni e suoli con rilievo, uguale per tutte le terre. |
 | <a id="superfici-proprie-di-stillmere"></a>[Superfici proprie di Stillmere](tecniche/superfici.md#superfici-proprie-di-stillmere) | in gioco | Dà a Stillmere le sue superfici, diverse da quelle delle altre terre. |
@@ -681,6 +682,7 @@ Schede complete: [tecniche/fluidita.md](tecniche/fluidita.md)
 | <a id="il-sole-basso-non-ridisegna-ciò-che-è-già-al-buio"></a>[Il sole basso non ridisegna ciò che è già al buio](tecniche/fluidita.md#il-sole-basso-non-ridisegna-ciò-che-è-già-al-buio) | nel porto di prova | Al tramonto toglie dall'ombra del sole tutto ciò che la rupe e i muri tengono già in ombra, con la stessa immagine. |
 | <a id="copie-per-le-ombre-che-nessuno-legge"></a>[Copie per le ombre che nessuno legge](tecniche/fluidita.md#copie-per-le-ombre-che-nessuno-legge) | nel porto di prova | Toglie dalla memoria video la seconda copia dei modelli quando il motore non può usarla. |
 | <a id="muri-che-nascondono-nel-porto"></a>[Muri che nascondono nel porto](tecniche/fluidita.md#muri-che-nascondono-nel-porto) | nel porto di prova | Quello che sta dietro muri, tetti e rocce non viene disegnato (occlusion culling). |
+| <a id="cittadina-che-si-carica-da-vicino"></a>[Cittadina che si carica da vicino](tecniche/fluidita.md#cittadina-che-si-carica-da-vicino) | nel porto di prova | La cittadina di levante compare intera solo quando Wren ci arriva; da lontano se ne disegna la sagoma. |
 | <a id="ombre-leggere-delle-piante-basse"></a>[Ombre leggere delle piante basse](tecniche/fluidita.md#ombre-leggere-delle-piante-basse) | nel porto di prova | I ciuffi d'erba gettano l'ombra con la forma più semplice, e quelli lontani non ne gettano. |
 | <a id="ombra-del-ciuffo-lontano-sui-ciuffi-a-mezza-distanza"></a>[Ombra del ciuffo lontano sui ciuffi a mezza distanza](tecniche/fluidita.md#ombra-del-ciuffo-lontano-sui-ciuffi-a-mezza-distanza) | nel porto di prova | L'erba fra 8 e 26 m getta l'ombra con la forma del livello lontano. |
 | <a id="piante-ferme-nellombra-delle-lanterne"></a>[Piante ferme nell'ombra delle lanterne](tecniche/fluidita.md#piante-ferme-nellombra-delle-lanterne) | nel porto di prova | Le piante vicine a una lanterna le prestano una sola sagoma ferma: la lanterna disegna le ombre una volta e le tiene, invece di rifarle a ogni fotogramma. |
@@ -875,6 +877,7 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 | [Il sole basso non ridisegna ciò che è già al buio](tecniche/fluidita.md#il-sole-basso-non-ridisegna-ciò-che-è-già-al-buio) | nel porto di prova | Da tenere |
 | [Copie per le ombre che nessuno legge](tecniche/fluidita.md#copie-per-le-ombre-che-nessuno-legge) | nel porto di prova | Buona |
 | [Muri che nascondono nel porto](tecniche/fluidita.md#muri-che-nascondono-nel-porto) | nel porto di prova | Buona |
+| [Cittadina che si carica da vicino](tecniche/fluidita.md#cittadina-che-si-carica-da-vicino) | nel porto di prova | Buona, in grigio |
 | [Ombre leggere delle piante basse](tecniche/fluidita.md#ombre-leggere-delle-piante-basse) | nel porto di prova | Buona, guadagno piccolo, immagine da guardare |
 | [Ombra del ciuffo lontano sui ciuffi a mezza distanza](tecniche/fluidita.md#ombra-del-ciuffo-lontano-sui-ciuffi-a-mezza-distanza) | nel porto di prova | Buona |
 | [Piante ferme nell'ombra delle lanterne](tecniche/fluidita.md#piante-ferme-nellombra-delle-lanterne) | nel porto di prova | Guadagno piccolo ma misurato |
