@@ -829,7 +829,7 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 | [Dissolvenza in lontananza](tecniche/fluidita.md#dissolvenza-in-lontananza) | in gioco | Buona |
 | [Stesso punto di misura per i livelli di dettaglio](tecniche/fluidita.md#stesso-punto-di-misura-per-i-livelli-di-dettaglio) | in gioco | Buona come correzione di un difetto |
 | [Cambio in dissolvenza fra modello vicino e lontano](tecniche/fluidita.md#cambio-in-dissolvenza-fra-modello-vicino-e-lontano) | in gioco | Buona per l'immagine, quasi neutra per i tempi |
-| [Ciuffi che sfumano da soli fra un livello e l'altro](tecniche/fluidita.md#ciuffi-che-sfumano-da-soli-fra-un-livello-e-laltro) | in gioco | Buona per l'immagine e per il processore |
+| [Ciuffi che sfumano da soli fra un livello e l'altro](tecniche/fluidita.md#ciuffi-che-sfumano-da-soli-fra-un-livello-e-laltro) | in gioco | Buona per l'immagine e per il processore, costa in pineta |
 | [Scambio di terra con le raccolte svuotate](tecniche/fluidita.md#scambio-di-terra-con-le-raccolte-svuotate) | in gioco | Buona per i file in memoria, da confermare sul PC |
 | [Vernici di una terra preparate in caricamento](tecniche/fluidita.md#vernici-di-una-terra-preparate-in-caricamento) | in gioco | Buona per le vernici preparate in gioco |
 | [Effetti preparati in caricamento](tecniche/fluidita.md#effetti-preparati-in-caricamento) | in gioco | Non ancora giudicabile |
