@@ -1,9 +1,10 @@
 """Le tre zone mancanti del porto in grigio: molo vecchio, saline di levante, ciglio con il mulino (D-087).
 
     python3 tools/blender/narrows_porto/zone/ampliamento.py            scrive ampliamento_grigio.json
+    python3 .../ampliamento.py mare                                   scrive ampliamento_mare.bin e ampliamento_sponde.bin
     python3 .../ampliamento.py viste CARTELLA [molo saline ciglio, o molo:13]     rende le viste (serve bpy)
 
-Scrive un file suo, accanto a zone_grigio.json, che non viene toccato. Misure in metri del gioco:
+Scrive file suoi, accanto a quelli delle zone, che non vengono toccati: li unisce narrows_wider.gd. Misure in metri del gioco:
 x est, y in alto, z sud; 0 = sabbia con la bassa marea.
 """
 import json
@@ -17,8 +18,10 @@ FONDO = -6.0
 pezzi = []
 
 
-def prisma(nome, materiale, punti, y0, y1, zona):
-    """Solido verticale su un contorno (x, z). y1 puo' essere una funzione di (x, z): cima inclinata."""
+def prisma(nome, materiale, punti, y0, y1, zona, **altro):
+    """Solido verticale su un contorno (x, z). y1 puo' essere una funzione di (x, z): cima inclinata.
+
+    Senza materiale ferma o regge il corpo e non si vede."""
     area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(punti, punti[1:] + punti[:1]))
     if area > 0:
         punti = punti[::-1]
@@ -27,7 +30,18 @@ def prisma(nome, materiale, punti, y0, y1, zona):
     vertici = [(x, y0, z) for x, z in punti] + [(x, cima(x, z), z) for x, z in punti]
     facce = [list(range(n))[::-1], list(range(n, 2 * n))]
     facce += [[i, (i + 1) % n, n + (i + 1) % n, n + i] for i in range(n)]
-    pezzi.append({"nome": nome, "materiale": materiale, "zona": zona, "v": vertici, "f": facce})
+    giri = [(b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]) for a, b, c in zip(punti, punti[1:] + punti[:1], punti[2:] + punti[:2])]
+    concavo = min(giri) < -1e-6 and max(giri) > 1e-6
+    pezzi.append({"nome": nome, "materiale": materiale, "zona": zona, "v": vertici, "f": facce, "concavo": concavo, **altro})
+
+
+def muretto(nome, punti, sinistra, destra, y0, piano, zona, alto=1.0):
+    """Muretto che non si scavalca: alto un metro, piu' trenta centimetri che fermano il corpo e non si vedono."""
+    base = piano if callable(piano) else (lambda _x, _z: piano)
+    for a, b in zip(punti, punti[1:]):
+        c = fascia([a, b], sinistra, destra)
+        prisma(nome, "muro", c, y0, lambda x, q: base(x, q) + alto, zona)
+        prisma("ferma al parapetto", None, c, y0, lambda x, q: base(x, q) + max(alto, 1.3), zona)
 
 
 def scatola(nome, materiale, x0, y0, z0, x1, y1, z1, zona):
@@ -70,12 +84,22 @@ def fascia(punti, sinistra, destra):
 
 
 def scala(nome, materiale, a, b, largo, y0, y1, piede, zona):
-    """Gradini dal punto a (quota y0) al punto b (quota y1), pieni fino a `piede`."""
+    """Gradini dal punto a (quota y0) al punto b (quota y1), pieni fino a `piede`.
+
+    Li trovano solo i piedi: il corpo va sul piano liscio che ne tocca gli spigoli (esporta.py)."""
     n = max(2, round(abs(y1 - y0) / 0.17))
+    if y1 < y0:
+        a, b, y0, y1 = b, a, y1, y0
+    lungo = math.dist(a, b)
+    ux, uz = (b[0] - a[0]) / lungo, (b[1] - a[1]) / lungo
+    def dove(t):
+        return a[0] + ux * lungo * t, a[1] + uz * lungo * t
+    prisma("piano di " + nome, None, fascia([dove(-1 / n), dove(1 - 1 / n)], -largo / 2, largo / 2), piede,
+           lambda x, z: y0 + (y1 - y0) * (((x - a[0]) * ux + (z - a[1]) * uz) / lungo + 1 / n), zona)
+    prisma("piano di " + nome, None, fascia([dove(1 - 1 / n), b], -largo / 2, largo / 2), piede, y1, zona)
     for i in range(n):
         p, q = ((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) for t in (i / n, (i + 1) / n))
-        y = y0 + (y1 - y0) * ((i + 1) / n if y1 > y0 else i / n)
-        prisma(nome, materiale, fascia([p, q], -largo / 2, largo / 2), piede, y, zona)
+        prisma(nome, materiale, fascia([p, q], -largo / 2, largo / 2), piede, y0 + (y1 - y0) * (i + 1) / n, zona, gradino=True)
 
 
 # ---------- 1. molo vecchio ----------
@@ -92,7 +116,17 @@ def molo():
         prisma(nome, "piano", fascia(asse, -2.3, 2.3), FONDO, CIMA, z)
         prisma(nome + " parapetto", "muro", fascia(asse, -3.5, -2.3), FONDO, CIMA + 1.35, z)
         prisma(nome + " scogliera", "roccia", fascia(asse, -6.2, -3.5), FONDO, 0.9, z)
-    prisma("tratto crollato", "roccia", fascia([a, b], -3.2, 2.0), FONDO, 0.4, z)
+    # verso il largo restano i massi, in mezzo il varco e' sott'acqua: chi ci cade torna all'asciutto
+    prisma("tratto crollato", "roccia", fascia([a, b], -3.4, -2.3), FONDO, 0.4, z)
+    prisma("tratto crollato", "roccia", fascia([a, b], -2.3, 2.0), FONDO, -2.0, z)
+    # massi appesi alle botti, sul lato calmo del varco: un metro di pietra, quattro botti da 500 litri
+    for cx, cz in ((24.4, 40.4), (20.6, 41.9)):
+        prisma("masso appeso", "roccia", [(cx + 0.5 * math.cos(k), cz + 0.5 * math.sin(k)) for k in range(6)], -1.75, -0.75, z)
+        for dx, dz in ((-.95, -.5), (-.95, .5), (.95, -.5), (.95, .5)):
+            trave("botte galleggiante", "legno", (cx + dx - .45, -.3, cz + dz), (cx + dx + .45, -.3, cz + dz), 0.8, z)
+        for dz in (-.5, .5):
+            trave("trave delle botti", "legno", (cx - 1.5, .16, cz + dz), (cx + 1.5, .16, cz + dz), 0.14, z)
+        trave("fune del masso", "corda", (cx, .2, cz - .6), (cx, .2, cz + .6), 0.1, z)
     tronco("testa del molo", "piano", 3.0, 49.3, 5.2, 4.9, FONDO, CIMA + 0.02, z)
     prisma("parapetto della testa", "muro", [(3 + r * math.cos(t), 49.3 + r * math.sin(t)) for r, rng in ((4.9, range(0, 11)), (3.8, range(10, -1, -1))) for t in [0.35 + 2.6 * i / 10 for i in rng]], CIMA, CIMA + 1.35, z)
     # il segnale: palo con cesto di ferro su un dado di pietra
@@ -102,7 +136,7 @@ def molo():
     for i in range(6):
         trave("piolo del segnale", "legno", (2.5, CIMA + 1.3 + 0.5 * i, 49.9), (3.1, CIMA + 1.3 + 0.5 * i, 49.9), 0.06, z)
     # masso da scavalcare, a tutta larghezza
-    prisma("blocco caduto", "roccia", fascia([(43.0, 29.2), (42.4, 30.3)], -2.3, 2.3), CIMA, CIMA + 0.9, z)
+    prisma("blocco caduto", "roccia", fascia([(42.86, 29.5), (42.46, 30.2)], -2.3, 2.3), CIMA, CIMA + 0.9, z)
     # attracco sul lato del porto: bitte, scala nell'acqua, parabordi
     for x in (20.0, 16.0, 12.0, 8.5):
         zc = 47 + (22 - x) / 15 * 2 - 1.75
@@ -122,6 +156,7 @@ def molo():
 
 # ---------- 2. saline ----------
 SALE = 1.2
+CORDA = -55.75
 
 
 def saline():
@@ -169,39 +204,51 @@ def saline():
         scatola("fascine di ginestrone", "legno", 83.2 + 2.1 * i, SALE, -11.2, 85.0 + 2.1 * i, SALE + 1.25, -9.9, z)
     # sentiero a mare verso la spiaggia
     prisma("sentiero a mare", "roccia", fascia([(77, 2), (66, 4.5), (56, 7.5), (48.3, 9)], -1.7, 1.7), FONDO, lambda x, _z: 0.1 + 1.1 * max(0, min(1, (x - 48) / 28)), z)
-    # dal portone della pineta: tre rampe con due ripiani
+    # dal portone della pineta: tre rampe con due ripiani, chiuse da muretti su ogni vuoto
+    for s in ((90, -58.4, 90.8, -57.6), (90, -62.4, 90.8, -61.6)):
+        scatola("portone delle saline", "muro", s[0], 24, s[1], s[2], 28.6, s[3], z)
+    scatola("portone delle saline", "muro", 90, 27.6, -61.6, 90.8, 28.6, -58.4, z)
     prisma("spalla della scala", "roccia", [(94, -68), (100.6, -68), (100.6, -40.6), (94, -40.6)], FONDO, 15.5, z)
     prisma("ripiano del portone", "piano", [(90.8, -62.5), (100.6, -62.5), (100.6, -58), (90.8, -58)], 15, 24, z)
+    muretto("muretto del ripiano", [(90.8, -62.35), (100.6, -62.35)], -.15, .15, 15, 24, z)
+    muretto("muretto del ripiano", [(100.45, -62.5), (100.45, -58)], -.15, .15, 15, 24, z)
+    muretto("muretto del ripiano", [(90.8, -58.15), (97.8, -58.15)], -.15, .15, 15, 24, z)
     scala("scala delle saline, alta", "piano", (99, -58), (99, -44), 2.4, 24, 16.5, 10, z)
     scatola("primo ripiano", "piano", 97.8, 8, -44, 103.4, 16.5, -41.2, z)
     prisma("spalla della scala", "roccia", [(100.6, -61), (103.6, -61), (103.6, -41.2), (100.6, -41.2)], FONDO, 8.6, z)
     scala("scala delle saline, media", "piano", (102.2, -44), (102.2, -58), 2.4, 16.5, 9, 7, z)
     scatola("secondo ripiano", "piano", 101, FONDO, -60.8, 106.9, 9, -58, z)
     scala("scala delle saline, bassa", "piano", (105.6, -58), (105.6, -43.4), 2.4, 9, SALE, FONDO, z)
-    for s in ((100.2, 16.5, -58, 100.5, None, -44),):
-        prisma("muretto della scala", "muro", [(s[0], s[2]), (s[3], s[2]), (s[3], s[5]), (s[0], s[5])], 12, lambda _x, q: 24.9 - 7.5 * (q + 58) / 14, z)
-    prisma("muretto della scala", "muro", [(103.4, -58), (103.7, -58), (103.7, -44), (103.4, -44)], 6, lambda _x, q: 9.9 + 7.5 * (q + 58) / 14, z)
-    prisma("muretto della scala", "muro", [(106.8, -58), (107.1, -58), (107.1, -43.4), (106.8, -43.4)], FONDO, lambda _x, q: 9.9 - 7.8 * (q + 58) / 14.6, z)
-    scatola("muretto del ripiano", "muro", 100.3, 24, -62.5, 100.6, 24.9, -58, z)
+    alta, media, bassa = (lambda _x, q: 24 - 7.5 * (q + 58) / 14), (lambda _x, q: 9 + 7.5 * (q + 58) / 14), (lambda _x, q: 9 - 7.8 * (q + 58) / 14.6)
+    muretto("muretto della scala", [(97.65, -58), (97.65, -44)], -.15, .15, 12, alta, z)
+    muretto("muretto della scala", [(100.6, -58), (100.6, -44)], -.4, .4, FONDO, alta, z)
+    muretto("muretto della scala", [(103.9, -58), (103.9, -44)], -.5, .5, FONDO, media, z)
+    muretto("muretto della scala", [(106.95, -58), (106.95, -43.4)], -.15, .15, FONDO, bassa, z)
+    for punti in ([(97.65, -44), (97.65, -41.05), (103.55, -41.05), (103.55, -44)],):
+        muretto("muretto del primo ripiano", punti, -.15, .15, 8, 16.5, z)
+    muretto("muretto del secondo ripiano", [(100.85, -58), (100.85, -60.95), (107.05, -60.95), (107.05, -58)], -.15, .15, 5, 9, z)
+    # uova della salamoia: tre per vasca, piu' ne galleggiano piu' l'acqua e' salata
+    for (x0, z0, x1, z1), su in zip(vasche.values(), (0, 1, 2, 3)):
+        for i in range(3):
+            y = SALE - (0.14 if i < su else 0.26)
+            tronco("uovo della salamoia", "intonaco", x0 + 0.5 + 0.28 * i, z1 - 0.5, 0.07, 0.05, y, y + 0.14, z, 8)
 
 
 # ---------- 3. ciglio, mulino, brughiera ----------
 ALTO = 34.0
 MULINO = (53.0, -66.5)
+SOSTA = 28.5
 
 
 def ciglio():
     z = "ciglio"
     # rampa tagliata nel fianco, aperta verso la pineta
-    prisma("sentiero del ciglio", "roccia", [(66, -68.2), (92, -68.2), (92, -65.6), (66, -65.6)], 20, lambda x, _z: 24 + 10 * (x - 66) / 26, z)
+    prisma("sentiero del ciglio", "roccia", [(66, -68.2), (92, -68.2), (92, -65.6), (66, -65.6)], 20, lambda x, _z: 23 + 11 * (x - 66) / 26, z)
     prisma("arrivo del sentiero", "roccia", [(92, -70), (95.5, -70), (95.5, -65.6), (92, -65.6)], 20, ALTO, z)
-    prisma("muretto del sentiero", "muro", [(70, -65.9), (95.5, -65.9), (95.5, -65.6), (70, -65.6)], 22, lambda x, _z: 24.8 + 10 * min(1, (x - 66) / 26), z)
-    # parete da scalare con la sosta a meta'
-    scatola("sosta della parete", "roccia", 60, 26, -64.5, 62.2, 28.9, -61.5, z)
-    for i in range(10):
-        q = -62.5 - 0.5 * (i % 2)
-        if i != 5:
-            scatola("appiglio del ciglio", "muro", 59.9, 23.8 + i * 1.0, q - .35, 60.28, 23.95 + i * 1.0, q + .35, z)
+    muretto("muretto del sentiero", [(67.5, -65.75), (92, -65.75)], -.15, .15, 22, lambda x, _z: 23 + 11 * (x - 66) / 26, z)
+    muretto("muretto del sentiero", [(92, -65.75), (95.35, -65.75), (95.35, -70)], -.15, .15, 22, ALTO, z)
+    # parete da scalare in due tratti di 5,5 m: un contrafforte, la sosta in cima, poi la rupe
+    scatola("sosta della parete", "roccia", 60, 20, -64.5, 62.2, SOSTA, -61.5, z)
     cx, cz = MULINO
     tronco("basamento del mulino", "piano", cx, cz, 5.0, 4.9, ALTO - .5, ALTO + 0.35, z, 24)
     tronco("torre del mulino", "intonaco", cx, cz, 3.3, 2.55, ALTO + 0.35, ALTO + 8.6, z, 24)
@@ -218,12 +265,16 @@ def ciglio():
         trave("braccio della pala", "legno", mozzo, punta, 0.2, z)
         q = [tuple(mozzo[i] + d[i] * r + e[i] * s for i in range(3)) for r, s in ((1.3, 0.1), (5.9, 0.1), (5.9, 1.6), (1.3, 1.6))]
         dietro = [(p[0] - u[0] * .05, p[1], p[2] - u[1] * .05) for p in q]
+        for r in (3.2, 5.6):  # vasi che fischiano, legati al braccio: grandi vicino al mozzo, piccoli in punta
+            g = 0.34 if r < 4 else 0.22
+            c = tuple(mozzo[i] + d[i] * r - e[i] * 0.3 for i in range(3))
+            trave("vaso che canta", "vaso", c, tuple(c[i] + u3 * g * 1.3 for i, u3 in enumerate((u[0], 0, u[1]))), g, z)
         pezzi.append({"nome": "tela della pala", "materiale": "vela", "zona": z, "v": q + dietro, "f": [[0, 1, 2, 3], [7, 6, 5, 4], [0, 4, 5, 1], [1, 5, 6, 2], [2, 6, 7, 3], [3, 7, 4, 0]]})
     # la coda che gira il cappello verso il vento, con il suo cerchio di paletti
     trave("coda del cappello", "legno", (cx - u[0] * 2.6, ALTO + 9.0, cz - u[1] * 2.6), (cx - u[0] * 6.6, ALTO + 1.0, cz - u[1] * 6.6), 0.26, z)
     for i in range(10):
         t = 2 * math.pi * i / 10
-        tronco("paletto d'ancoraggio", "muro", cx + 7.4 * math.cos(t), cz + 7.4 * math.sin(t), 0.16, 0.14, ALTO - .2, ALTO + 0.6, z, 8)
+        tronco("paletto d'ancoraggio", "muro", cx + 6.6 * math.cos(t), cz + 6.6 * math.sin(t), 0.16, 0.14, ALTO - .2, ALTO + 0.6, z, 8)
     a = math.radians(-55)
     px, pz = cx + 3.25 * math.cos(-a), cz + 3.25 * math.sin(-a)
     scatola("porta del mulino", "buio", px - .55, ALTO + .35, pz - .25, px + .55, ALTO + 2.5, pz + .3, z)
@@ -234,8 +285,13 @@ def ciglio():
         trave("saetta del paranco", "legno", (x, ALTO + 1.0, -58.2), (x, ALTO + 2.8, -56.3), 0.18, z)
     trave("traversa del paranco", "legno", (31.7, ALTO + 2.9, -54.6), (34.7, ALTO + 2.9, -54.6), 0.24, z)
     trave("verricello", "legno", (31.8, ALTO + 1.0, -58.6), (34.6, ALTO + 1.0, -58.6), 0.42, z)
-    trave("corda del paranco", "corda", (33.2, ALTO + 2.8, -54.6), (33.2, 24.9, -54.6), 0.06, z)
-    tronco("sacco al gancio", "vela", 33.2, -54.6, 0.3, 0.3, 24.1, 24.95, z, 10)
+    # la corda a nodi di chi lavora al paranco, contro la rupe: e' la scorciatoia verso la locanda
+    trave("corda a nodi", "corda", (33.2, ALTO + 2.9, CORDA), (33.2, 23.3, CORDA), 0.05, z)
+    for i in range(20):
+        trave("nodo della corda", "corda", (33.2, 23.6 + .5 * i, CORDA), (33.2, 23.7 + .5 * i, CORDA), 0.12, z)
+    trave("traversa della corda", "legno", (31.9, ALTO + 2.95, CORDA), (34.5, ALTO + 2.95, CORDA), 0.16, z)
+    trave("corda del paranco", "corda", (33.2, ALTO + 2.8, -54.6), (33.2, 31.9, -54.6), 0.06, z)
+    tronco("sacco al gancio", "vela", 33.2, -54.6, 0.3, 0.3, 31.1, 31.95, z, 10)
     for i in range(3):
         scatola("sacchi di grano", "vela", 36.2 + .9 * i, ALTO, -59.6, 36.95 + .9 * i, ALTO + .5, -58.5, z)
     # muro delle api: nicchie a sud, al riparo dal vento
@@ -244,8 +300,9 @@ def ciglio():
         x = 67.3 + 1.9 * i
         scatola("nicchia", "buio", x - .4, ALTO + .6, -80.55, x + .4, ALTO + 1.45, -80.45, z)
         tronco("arnia di paglia", "vela", x, -80.45, 0.3, 0.16, ALTO + .6, ALTO + 1.15, z, 10)
-    for n, p in (("muretto del ciglio", [(36.5, -57.0), (58.5, -57.0)]), ("muretto del ciglio, pineta", [(61, -69.2), (90, -69.2)])):
-        prisma(n, "muro", fascia(p, -.3, .3), ALTO, ALTO + 0.75, z)
+    # muretto su tutto il bordo: aperto al paranco, in cima alla parete e dove arriva la rampa
+    for p in ([(33.9, -56.4), (59.6, -56.4), (59.6, -61.4)], [(59.6, -64.6), (59.6, -68.4), (92.2, -68.4)], [(95.35, -70), (96.5, -71), (96.5, -88), (32, -88), (32, -60), (31.2, -56.4), (32.5, -56.4)]):
+        muretto("muretto del ciglio", p, -.25, .25, ALTO - 1, ALTO, z)
     for x, q, r in ((84, -78, 1.5), (86.5, -80, 1.1), (62, -84, 1.8), (44, -72, 1.4), (40, -80, 2.0), (74, -86, 1.3)):
         tronco("ginestrone", "verde", x, q, r, r * .55, ALTO - .1, ALTO + r * .9, z, 9)
     scatola("fascine da calare", "legno", 80, ALTO, -75.6, 82.4, ALTO + 1.0, -74.4, z)
@@ -254,9 +311,27 @@ def ciglio():
 
 
 PERCORSI = {
-    "Molo: dalla spiaggia alla testa": [(38, 0, 7), (46, 0, 8.5), (46, 2.6, 13), (46, 2.6, 24), (38, 2.6, 38), (22, 2.6, 47), (4, 2.6, 48)],
-    "Saline: dal portone alla spiaggia": [(88, 24, -60), (99, 24, -60), (99, 24, -58), (99, 16.5, -44), (102.2, 16.5, -42.6), (102.2, 16.5, -44), (102.2, 9, -58), (105.6, 9, -59.4), (105.6, 9, -58), (105.6, 1.2, -43.4), (105, 1.2, -11), (99, 1.2, -3), (92.5, 1.2, 1), (77, 1.2, 2), (66, .8, 4.5), (56, .4, 7.5), (46, 0, 8.5), (38, 0, 7)],
-    "Ciglio: dalla pineta al mulino e alla locanda": [(64, 23, -60), (66, 24, -67), (92, 34, -67), (90, 34, -73.5), (80, 34, -77), (68, 34, -75), (61, 34, -70), (58, 34, -65), (47.5, 34, -65.5), (34, 34, -60), (33.2, 23.5, -54.6)],
+    "Saline: dal portone alla spiaggia": [(88, 24, -60), (99, 24, -60), (99, 16.5, -42.6), (102.2, 16.5, -42.6), (102.2, 9, -59.4), (105.6, 9, -59.4), (105.6, 1.2, -42.5), (105, 1.2, -11), (99, 1.25, -3), (92.5, 1.2, 1), (77, 1.2, 2), (66, .8, 4.5), (56, .4, 7.5), (46, .1, 8), (38, 0, 7)],
+    "Casa della salamoia": [(99, 1.25, -3), (93, 1.2, -5.1), (86.5, 1.2, -5.1)],
+    "Ciglio: dalla pineta al mulino e al paranco": [(64, 23, -60), (64.6, 23, -66.9), (67, 23.4, -66.9), (93.7, 34, -66.9), (93.7, 34, -71), (90, 34, -73.5), (80, 34, -77), (68, 34, -75), (61, 34, -71.5), (57, 34, -61), (47.5, 34, -61), (36, 34, -60)],
+}
+# con il tasto del salto, lo scavalco, la presa sulla parete, la corda: si va anche al contrario solo dove ha senso
+PROVE = {
+    "Molo: dalla spiaggia alla testa": [(38, 0, 7), (46, 0, 7.6), (46, 2.6, 14), (46, 2.6, 24), (43.6, 2.6, 28.2), (40.5, 2.6, 33.6), (38, 2.6, 38), (30.5, 2.6, 42.2), "salta", (24, 2.6, 45.8), (16, 2.6, 47.6), (8.5, 2.6, 48.5), (5, 2.6, 47)],
+    "Molo: dalla testa alla spiaggia": [(5, 2.6, 47), (8.5, 2.6, 48.5), (16, 2.6, 47.6), (24, 2.6, 45.8), "salta", (30.5, 2.6, 42.2), (38, 2.6, 38), (40.5, 2.6, 33.6), (43.6, 2.6, 28.2), (46, 2.6, 24), (46, 2.6, 14), (46, 0, 7.6), (38, 0, 7)],
+    "Ciglio: la parete con la sosta": [(64.2, 23, -63), (61.2, SOSTA, -63), (58.6, ALTO, -63)],
+}
+LUOGHI = {  # punto e verso che guarda (dx, dz)
+    "Radice del molo": ((46, CIMA, 15), (0, 1)), "Varco del molo": ((31.3, CIMA, 41.8), (-.87, .49)), "Attracco": ((14, CIMA, 46.9), (.2, -1)), "Testa del molo": ((5, CIMA, 47), (.3, -1)),
+    "Portone delle saline": ((96, 24, -60), (1, 0.3)), "Primo ripiano delle saline": ((102.2, 16.5, -42.6), (0.1, 1)), "Vasche": ((105, SALE, -32), (0, 1)), "Aia del sale": ((99, SALE + .05, -2), (-1, -.3)), "Casa della salamoia": ((89, SALE, -5.1), (-1, 0)),
+    "Piede della parete": ((64.6, 23, -62.4), (-1, 0)), "Brughiera": ((84, ALTO, -75.5), (-1, .2)), "Muro delle api": ((72, ALTO, -78), (0, -1)), "Mulino": ((60.5, ALTO, -71.5), (-.8, .5)), "Paranco": ((35, ALTO, -59.5), (-.3, 1)),
+}
+DATI_DI_GIOCO = {
+    # pezzi e barriere delle zone che qui lasciano il passo: nome e un punto (x, z) che sta nell'ingombro
+    "toglie": [["fine del mondo a levante", 91, -60], ["portone", 90.4, -58], ["portone", 90.4, -62], ["portone", 90.4, -60], ["portone", 90.4, -60],
+               ["fine del mondo a sud", 45.4, 10.2], ["fine del mondo a sud", 46.6, 5.6], ["masso della spiaggia", 45, 12.5], ["masso della spiaggia", 46, 8]],
+    "pareti": [{"nome": "Parete del ciglio, sotto", "scatola": [62.2, 23.0, -64.2, 62.34, SOSTA, -61.8]}, {"nome": "Parete del ciglio, sopra", "scatola": [60.0, SOSTA, -64.2, 60.14, ALTO, -61.8]}],
+    "scale_a_pioli": [{"nome": "Corda del paranco", "piede": [33.2, 23.0, CORDA], "cima": [33.2, ALTO, CORDA], "verso": [0, 1], "uscita": [33.2, ALTO, -57.3], "corda": True}],
 }
 
 
@@ -288,13 +363,101 @@ def triangoli(faccia, v):
     return fuori + [tuple(f)]
 
 
+def volume(v, f):
+    """Con il segno: dice da che parte guardano le facce."""
+    return sum(v[a][0] * (v[b][1] * v[c][2] - v[b][2] * v[c][1]) - v[a][1] * (v[b][0] * v[c][2] - v[b][2] * v[c][0]) + v[a][2] * (v[b][0] * v[c][1] - v[b][1] * v[c][0]) for a, b, c in f)
+
+
+def esporta(p):
+    """Un pezzo come lo legge NarrowsPorto: in Godot le facce girano al contrario che in Blender."""
+    f = [t for q in p["f"] for t in triangoli(q, p["v"])]
+    if volume(p["v"], f) > 0:
+        f = [t[::-1] for t in f]
+    fuori = {"nome": p["nome"], "zona": p["zona"], "vertici": [round(c, 3) for v in p["v"] for c in v], "facce": [i for t in f for i in t], "concavo": p.get("concavo", False)}
+    if p["materiale"]:
+        fuori["materiale"] = p["materiale"]
+    if p.get("gradino"):
+        fuori["gradino"] = True
+    return fuori
+
+
 def scrivi():
-    lung = {n: round(sum(math.dist(a, b) for a, b in zip(p, p[1:])), 1) for n, p in PERCORSI.items()}
-    fuori = [{"nome": p["nome"], "materiale": p["materiale"], "zona": p["zona"], "vertici": [round(c, 3) for v in p["v"] for c in v],
-              "facce": [i for f in p["f"] for t in triangoli(f, p["v"]) for i in t]} for p in pezzi]
-    json.dump({"generato_da": "tools/blender/narrows_porto/zone/ampliamento.py", "pezzi": fuori, "percorsi": PERCORSI, "lunghezze": lung}, open(DATI / "ampliamento_grigio.json", "w"), separators=(",", ":"))
-    for n, v in lung.items():
-        print(f"{n}: {v} m, {v / 6:.0f} s di corsa")
+    percorsi = {n: {"principale": True, "punti": p, "arrivo": p[-1][1]} for n, p in PERCORSI.items()}
+    prove = {}
+    for n, tappe in PROVE.items():
+        prove[n] = [{"punto": t, "salta": i > 0 and tappe[i - 1] == "salta"} for i, t in enumerate(tappe) if t != "salta"]
+    luoghi = {n: {"punto": p, "gradi": round(math.degrees(math.atan2(-dx, -dz)), 1)} for n, (p, (dx, dz)) in LUOGHI.items()}
+    dati = {"generato_da": "tools/blender/narrows_porto/zone/ampliamento.py", "pezzi": [esporta(p) for p in pezzi], "percorsi": percorsi, "prove": prove, "luoghi": luoghi, **DATI_DI_GIOCO}
+    (DATI / "ampliamento_grigio.json").write_text(json.dumps(dati, separators=(",", ":"), ensure_ascii=False))
+    for n, p in list(PERCORSI.items()) + [(n, [t for t in q if t != "salta"]) for n, q in PROVE.items()]:
+        v = sum(math.dist(a, b) for a, b in zip(p, p[1:]))
+        print(f"{n}: {v:.0f} m, {v / 6:.0f} s di corsa")
+    print(len(pezzi), "pezzi")
+
+
+SPIAGGIA = (46.5, 20.0)  # fin dove resta la sabbia di oggi: x massima, z massima. Oltre si scava
+
+
+PENDIO = 0.2
+
+
+def mare():
+    """Il mare delle zone con il molo in mezzo e l'acqua profonda al posto della sabbia dietro i massi.
+
+    Prima rifa' quello di oggi e controlla che esca uguale: cosi' le differenze vengono solo dal molo."""
+    import tempfile
+
+    import numpy as np
+    from shapely import contains_xy
+    from shapely.geometry import Polygon
+
+    sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1])]
+    import zone as Z
+
+    testo = (DATI / "zone_grigio.json").read_text()
+    oggi = {n: np.frombuffer((DATI / n).read_bytes(), "<f2") for n in ("zone_mare.bin", "zone_sponde.bin")}
+    fondale, muri, principale = Z.M.fondale, Z.M.muri, Z.M.main
+    fuori = [Polygon([(x, z) for x, _y, z in p["v"][: len(p["v"]) // 2]]) for p in pezzi
+             if p["materiale"] in ("piano", "muro", "roccia") and p["v"][0][1] <= FONDO and max(q[1] for q in p["v"]) > 0]
+
+    def scavato(x, z):
+        d = np.hypot(np.maximum(x - SPIAGGIA[0], 0), np.maximum(z - SPIAGGIA[1], 0))
+        return np.minimum(fondale(x, z), np.where(d > 0, np.maximum(-PENDIO * d, FONDO + 0.5), 99))
+
+    def con_il_molo(pianta, livello, x, z):
+        pieno = muri(pianta, livello, x, z)
+        for p in fuori:
+            pieno |= contains_xy(p, x, z)
+        return pieno
+
+    def calcola(cartella, pianta):
+        Z.M.main = principale  # zone.mare() cambia le funzioni del modulo: si riparte ogni volta da quelle vere
+        Z.DATI = cartella
+        (cartella / "zone_grigio.json").write_text(json.dumps(pianta))
+        Z.mare(pianta["pezzi"])
+        return {n: (cartella / n).read_bytes() for n in oggi}
+
+    pianta = json.loads(testo)
+    with tempfile.TemporaryDirectory() as c:
+        prima = calcola(Path(c), pianta)
+        for n, v in oggi.items():
+            print(n, "rifatto, differenza massima:", float(np.abs(np.frombuffer(prima[n], "<f2").astype(float) - v).max()))
+        Z.M.fondale, Z.M.muri = scavato, con_il_molo
+        togli = {(n, x, z) for n, x, z in DATI_DI_GIOCO["toglie"]}
+        pianta["pezzi"] = [p for p in pianta["pezzi"] if not any(p["nome"] == n and _copre(p, x, z) for n, x, z in togli)]
+        dopo = calcola(Path(c), pianta)
+    for n, dati in dopo.items():
+        (DATI / n.replace("zone_", "ampliamento_")).write_bytes(dati)
+    a, b = (np.frombuffer(v["zone_mare.bin"], "<f2").reshape(Z.M.LATO, Z.M.LATO, 4) for v in (prima, dopo))
+    for nome, x, z in (("attracco", 14, 43), ("fuori dal molo", 14, 58), ("varco, lato calmo", 24, 40), ("spiaggia, riva", 10, 21), ("zattera", -11, 6)):
+        q = (int(z + 150), int(x + 150))
+        print(f"{nome}: onda {a[q][1]:.2f} -> {b[q][1]:.2f}, fondale {a[q][3]:.2f} -> {b[q][3]:.2f}")
+
+
+def _copre(p, x, z):
+    """Se il punto sta nell'ingombro del pezzo, visto dall'alto."""
+    s = p.get("scatola") or [min(p["vertici"][i::3]) for i in range(3)] + [max(p["vertici"][i::3]) for i in range(3)]
+    return s[0] <= x <= s[3] and s[2] <= z <= s[5]
 
 
 VISTE = {  # occhio, bersaglio, obiettivo (mm), posizione della sagoma di 1,75 m
@@ -303,7 +466,7 @@ VISTE = {  # occhio, bersaglio, obiettivo (mm), posizione della sagoma di 1,75 m
     "ciglio": [((75.5, 37.4, -79.0), (52, 39.0, -65), 20, (69.3, 34, -75.6)), ((18, 66, -22), (62, 30, -72), 28, None), ((42.5, 36.4, -63.5), (31.5, 33.5, -56), 20, (37.6, 34, -61.2)), ((75.5, 36.4, -72.5), (71, 34.8, -81), 22, (74, 34, -76.3))],
 }
 TINTE = {"legno": (.33, .2, .1), "roccia": (.3, .29, .27), "muro": (.56, .5, .42), "piano": (.5, .46, .38), "tetto": (.16, .2, .27), "sabbia": (.62, .5, .3), "vela": (.66, .42, .14), "aiuola": (.2, .3, .1),
-         "acqua": (.1, .33, .36), "sale": (.9, .9, .88), "ferro": (.05, .05, .05), "corda": (.5, .4, .22), "buio": (.02, .02, .02), "intonaco": (.72, .66, .55), "verde": (.17, .27, .08), "uomo": (.05, .2, .8), "mare": (.05, .2, .24), "erba": (.3, .33, .14)}
+         "acqua": (.1, .33, .36), "sale": (.9, .9, .88), "ferro": (.05, .05, .05), "corda": (.5, .4, .22), "buio": (.02, .02, .02), "intonaco": (.72, .66, .55), "verde": (.17, .27, .08), "vaso": (.5, .2, .09), "uomo": (.05, .2, .8), "mare": (.05, .2, .24), "erba": (.3, .33, .14)}
 
 
 def viste(cartella, quali):
@@ -344,7 +507,8 @@ def viste(cartella, quali):
             m = "erba"
         corpo(p["nome"], v, f, m)
     for p in pezzi:
-        corpo(p["nome"], p["v"], p["f"], p["materiale"])
+        if p["materiale"]:
+            corpo(p["nome"], p["v"], p["f"], p["materiale"])
     corpo("mare", [(-900, -.3, -900), (900, -.3, -900), (900, -.3, 900), (-900, -.3, 900)], [[3, 2, 1, 0]], "mare")
     w = bpy.data.worlds.new("cielo")
     s.world = w
@@ -389,5 +553,7 @@ if __name__ == "__main__":
     costruisci()
     if len(sys.argv) > 2 and sys.argv[1] == "viste":
         viste(sys.argv[2], sys.argv[3:] or list(VISTE))
+    elif sys.argv[1:] == ["mare"]:
+        mare()
     else:
         scrivi()

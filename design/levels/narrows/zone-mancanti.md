@@ -1,6 +1,6 @@
 # Zone mancanti del porto: revisione critica e proposta
 
-2/1/2027. Chiesto da Valerio (chat del progetto, 00:07 UTC): che cosa manca della mappa, revisione critica, tavole, poi modelli. Parte da D-087 e da [revisione-e-ampliamento.md](revisione-e-ampliamento.md). **Stato: tavole e progetto approvati da Valerio il 2/1/2027 (D-132).** Il grigio percorribile non è ancora nel gioco: si costruisce e si fa giudicare prima dei modelli, come chiede D-087. Il punto di partenza di Wren non cambia.
+2/1/2027. Chiesto da Valerio (chat del progetto, 00:07 UTC): che cosa manca della mappa, revisione critica, tavole, poi modelli. Parte da D-087 e da [revisione-e-ampliamento.md](revisione-e-ampliamento.md). **Stato: tavole e progetto approvati da Valerio il 2/1/2027 (D-132).** Il grigio si percorre in una scena a parte e aspetta il suo giudizio prima dei modelli, come chiede D-087. Il punto di partenza di Wren non cambia.
 
 Volumi: `tools/blender/narrows_porto/zone/ampliamento.py` scrive `ampliamento_grigio.json`, un file a parte; `zone_grigio.json` e `narrows_zone.tscn` non cambiano. Pianta: `/mnt/project-files/porto-narrows/zone-mancanti/pianta-annotata.jpg`.
 
@@ -101,11 +101,35 @@ Tavola: `env_narrows_zone_elementi_01.jpg`. Nessun legame con la trama, come per
 
 Peso previsto: nessuna superficie in più. L'alga è una variante del fuco con un'emissione nello shader, senza luci vere; i suoni del mulino sono da fare nello studio audio.
 
-## Nota di ripresa: il grigio percorribile
+## Il grigio percorribile (2/1/2027)
 
-- **Stato:** volumi e percorsi pronti in `ampliamento_grigio.json` (343 pezzi, tre percorsi con le quote). Nessuna scena li carica.
-- **Come si fa:** una scena nuova che eredita da `narrows_zone.tscn`, con uno script che estende `NarrowsZone` e aggiunge i pezzi ai dati prima di `_build()`. `narrows_zone.tscn` non si tocca.
-- **Da sistemare nell'unione:** il portone della pineta (fine del mondo a x 91) si apre; i parapetti invisibili e la cima della rupe a +34 lasciano passare rampa, parete e paranco; fondale e onde tengono conto del molo; parete del ciglio fra le `pareti` da scalare, corda del paranco fra le discese.
-- **Prove:** come `test_narrows_zone_walk.gd`, Wren percorre i tre percorsi andata e ritorno, salta la breccia di 1,8 m, scavalca il masso di 0,9 m, scala la parete; caduta in acqua dalla breccia con ritorno all'asciutto.
-- **Poi:** video o immagini del grigio a Valerio, e solo dopo il sì i modelli del molo.
-- **Da togliere se serve:** la piattaforma delle saline misura 1.300 m² contro gli 800 previsti.
+Scena `src/levels/narrows_porto/zone/narrows_wider.tscn`: eredita da `narrows_zone.tscn`, che non cambia, e aggiunge `ampliamento_grigio.json`. Il gioco apre ancora la scena di prima.
+
+Che cosa è cambiato rispetto alla pianta, e perché:
+
+| Cambio | Motivo |
+| --- | --- |
+| Scavato il fondale attorno al molo, fino a 5,5 m | Dietro i massi della spiaggia la sabbia continuava asciutta per altri 20 m: il molo stava all'asciutto e all'attracco non c'era acqua |
+| Parete in due tratti di 5,5 m, con un contrafforte sotto la sosta | La sosta era una mensola sopra la testa di chi saliva |
+| Blocco caduto profondo 80 cm invece di 1,25 m | Wren scavalca fino a un metro di profondità |
+| Massi del varco a -2 m, a pelo d'acqua solo verso il largo | A +0,4 m chi cadeva restava in una buca di pietra invece di tornare sul molo |
+| Muretti da un metro su tutti i vuoti di scala, rampa e ciglio | Fra le rampe delle saline restavano fessure di mezzo metro con 8 m di salto |
+| Corda a nodi contro la rupe, accanto a quella dei sacchi | La corda del carico pende a 1,4 m dal bordo: non ci si arriva |
+| Tolti tre pini della pineta (x 69,5, 74,5 e 82) | Stavano in mezzo alla rampa. Solo in questa scena: nel modello finito la rampa si può tagliare nella roccia e tenerli |
+
+**Il molo ripara poco.** Le onde arrivano da ponente e la bocca del porto è a ponente. Calcolo di `ampliamento.py mare`, altezza dell'onda per ogni metro al largo:
+
+| Punto | Com'è nella pianta | Con un gancio di 16 m in testa, verso nord |
+| --- | --- | --- |
+| Fuori dal molo | 1,10 | 1,10 |
+| Attracco | 0,74 | 0,37 |
+| Varco, lato calmo | 0,84 | 0,53 |
+
+Il gancio cambia la forma approvata: lo decide Valerio.
+
+## Nota di ripresa
+
+- **Prossimo passo:** giudizio di Valerio sul grigio e sul gancio; poi i modelli del molo.
+- **Rifare i dati:** `python3 tools/blender/narrows_porto/zone/ampliamento.py`, poi `... ampliamento.py mare` (rifà prima il mare di oggi e controlla che sia identico). Serve `scipy` e `shapely`.
+- **Prove:** `tests/integration/levels/test_narrows_wider_walk.gd`. **Immagini:** `tools/godot/narrows_wider_shots.tscn`.
+- **Manca:** il caricamento a zone (si fa con i primi modelli: il grigio non pesa); le foto vere di moli, saline e mulini, perché Wikimedia rifiuta le richieste (429) e Geograph e Flickr non sono fra i siti permessi; la mappa di gioco non mostra le zone nuove; il mare a levante di x 106 usa i valori del bordo della griglia.
