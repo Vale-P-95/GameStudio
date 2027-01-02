@@ -2,6 +2,11 @@
 
 [ext_resource type="PackedScene" path="res://src/levels/narrows_porto/zone/narrows_zone.tscn" id="1_zone"]
 [ext_resource type="Script" path="res://src/levels/narrows_porto/zone/narrows_wider.gd" id="2_wider"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/zone/old_mole.gd" id="3_mole"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/molo.glb" id="4_mole"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/riva/shore_plants.gd" id="5_plants"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_riva/massi_riva.glb" id="6_boulders"]
+[ext_resource type="Resource" path="res://src/levels/narrows_porto/zone/molo_scogliera.tres" id="7_armour"]
 
 [node name="NarrowsWider" instance=ExtResource("1_zone")]
 script = ExtResource("2_wider")
@@ -23,3 +28,48 @@ hides = Array[NodePath]([NodePath("Cava/Portone")])
 map_path = "res://src/levels/narrows_porto/data/ampliamento_mare.bin"
 edges_path = "res://src/levels/narrows_porto/data/ampliamento_sponde.bin"
 dry_sand = Rect2(-2, 0, 49.5, 21.5)
+
+[node name="Molo" type="Node3D" parent="." node_paths=PackedStringArray("sea", "clock", "sun")]
+script = ExtResource("3_mole")
+sea = NodePath("../Sea")
+clock = NodePath("../DayNightCycle")
+berths = PackedVector3Array(32, 48.8, 29, 35.2, 47, 26)
+rings = PackedVector3Array(30.56, 2.05, 51.47, 33.56, 2.05, 49.82)
+model = ExtResource("4_mole")
+replaces = PackedStringArray("gradini del molo", "molo, radice", "molo, radice parapetto", "molo, radice scogliera", "molo, braccio", "molo, braccio parapetto", "molo, braccio scogliera", "tratto crollato", "testa del molo", "parapetto della testa", "gancio", "gancio parapetto", "gancio scogliera", "bitta di pietra", "dado del segnale", "palo del segnale", "cesto del fuoco", "piolo del segnale", "blocco caduto", "parabordo", "scala d'attracco", "lastre d'ardesia", "sacchi di sale sotto tela", "riparo del guardiano", "riparo del guardiano tetto", "porta del riparo")
+solids = PackedVector4Array(23.3, 2.6, 59.1, 0.55, 10.6, 2.6, 61.2, 0.45)
+solid_height = 0.55
+far_from = Dictionary[String, float]({
+"Alghe": 25.0,
+"Attracco": 22.0,
+"BraccioMuri": 26.0,
+"BraccioParapetto": 25.0,
+"BraccioPiano": 25.0,
+"Breccia": 20.0,
+"Galleggiante0": 16.0,
+"Galleggiante1": 16.0,
+"Gancio": 21.0,
+"GancioMuri": 21.0,
+"Gomena": 30.0,
+"Gradini": 17.0,
+"Merci": 20.0,
+"RadiceMuriA": 26.0,
+"RadiceMuriA2": 26.0,
+"RadiceMuriB": 23.0,
+"RadiceMuriC": 21.0,
+"RadiceParapetto": 26.0,
+"RadiceParapetto2": 26.0,
+"RadicePiano": 26.0,
+"RadicePiano2": 25.0,
+"Riparo": 17.0,
+"Segnale": 17.0,
+"Testa": 20.0
+})
+far_shadows = true
+sun = NodePath("../Sun")
+
+[node name="MoloScogliera" type="Node3D" parent="."]
+script = ExtResource("5_plants")
+library = ExtResource("6_boulders")
+planting = ExtResource("7_armour")
+until = PackedFloat32Array(7, 22, 260)

@@ -23,6 +23,8 @@ const CALM_WIND := Vector2(0.95, 0.32)
 ## Hours when the sun crosses the horizon: late, so the sunset keys still have raking light.
 const SUNRISE := 6.0
 const SUNSET := 19.0
+## Meta of the sun node: true while it stands for the moon.
+const MOONLIT := &"moonlit"
 ## Colour of the ground for the light it sends up into the crowns, linear (`ground_light` of the
 ## land's `day_cycle` changes it), and share of the four pieces of sky in the ambient.
 const GROUND_LIGHT := Vector3(0.45, 0.42, 0.27)
@@ -248,6 +250,7 @@ func apply() -> void:
 	var moon_size := 1.0
 	if not _moon.is_empty() and not is_day(time_of_day):
 		moon_size = float(_moon.get("size", 1.0))
+	sun.set_meta(MOONLIT, not _moon.is_empty() and not is_day(time_of_day))
 	_turn_sun(sun, to_light)
 	if env.sky != null and env.sky.sky_material is ShaderMaterial:
 		(env.sky.sky_material as ShaderMaterial).set_shader_parameter("moon_size", moon_size)
@@ -376,6 +379,13 @@ static func sun_over(hour: float, latitude: float, tilt: float) -> Dictionary:
 	# A light flat on the ground draws endless shadows: it stops a degree over the sea.
 	to_light.y = maxf(up, sin(deg_to_rad(1.0)))
 	return {"to_light": to_light.normalized(), "fade": smoothstep(0.0, sin(deg_to_rad(2.0)), up)}
+
+
+## How high the sun stands (sine of it) for the light that a land calls its sun: under the sea
+## while that light is the moon, however high the moon is. Lamps and fires ask this, never the
+## height of the light itself.
+static func sun_height(sun: Node3D) -> float:
+	return -1.0 if sun.get_meta(MOONLIT, false) else sun.global_basis.z.y
 
 
 static func is_day(hour: float) -> bool:
@@ -691,14 +701,14 @@ func _light_rooms(sun: DirectionalLight3D) -> void:
 
 
 ## Cloud shadows need a sun, and dawn and dusk bloom more than noon.
-func _apply_weather_light(env: Environment, sun_height: float, coverage: float) -> void:
+func _apply_weather_light(env: Environment, sun_up: float, coverage: float) -> void:
 	if _clouds != null:
 		_clouds.set_sky(
-			minf(sun_height * _shadow_weight, 1.3), clampf(coverage + _shadow_clouds, 0.0, 1.0)
+			minf(sun_up * _shadow_weight, 1.3), clampf(coverage + _shadow_clouds, 0.0, 1.0)
 		)
 	if env.glow_enabled:
-		env.glow_intensity = lerpf(0.55, 0.35, sun_height)
-		env.glow_hdr_threshold = lerpf(0.85, 1.0, sun_height)
+		env.glow_intensity = lerpf(0.55, 0.35, sun_up)
+		env.glow_hdr_threshold = lerpf(0.85, 1.0, sun_up)
 
 
 ## Rain, stronger wind and no sunbeams while a shower passes.
