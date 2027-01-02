@@ -217,6 +217,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if player.global_position.y < float(data["mare"]) - DROWNS:
 		_put(_firm.origin, player.visual.rotation.y)
+		_hide_jump()
 	elif player.is_on_floor() and player.state == Player.State.MOVE and _is_firm():
 		_firm = player.global_transform
 	_note_place()
@@ -237,6 +238,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				GameSession.camera.step_view()
 			KEY_N when not key.echo:
 				go_to(_next_place())
+				_hide_jump()
 			KEY_H when not key.echo:
 				next_light()
 			KEY_J when not key.echo:
@@ -345,6 +347,12 @@ func _put(at: Vector3, yaw: float) -> void:
 	player.camera_rig.yaw = yaw
 	player.camera_rig.pitch = deg_to_rad(start_pitch)
 	player.camera_rig.snap()
+
+
+## Covers the screen if the place she was just put in is not all there yet.
+func _hide_jump() -> void:
+	if PaintWarmup.is_missing_something(get_tree()):
+		ScreenFade.cover(get_tree()).lift_over(self)
 
 
 ## True with ground all around her feet, and no deep water: not on the very edge she is about to

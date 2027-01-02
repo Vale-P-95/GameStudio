@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RoomPhoto" format=3]
+
+[ext_resource type="Script" path="res://src/data/room_photo.gd" id="1_photo"]
+
+[resource]
+script = ExtResource("1_photo")
+paint = "res://assets/art/environments/narrows_porto/casa_pescatori_foto.png"
+light = "res://assets/art/environments/narrows_porto/casa_pescatori_foto_luce.hdr"
+fronts = PackedVector3Array(17.3, 12.2, -14, 7, 10.5, -14, 27.6, 10.5, -14)
+front_aim = Vector3(17.3, 12, -26)
+front_half = 4
+eyes = PackedVector3Array(17.3, 12.3, -27.6)
+floors = PackedVector3Array(13.9, 10.5, -33.7, 20.7, 10.5, -27.9)
+far = 28.0
