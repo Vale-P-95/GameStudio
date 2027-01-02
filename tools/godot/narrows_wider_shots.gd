@@ -18,7 +18,9 @@ const UNSEEN: Array[NodePath] = [
 	^"Vedetta",
 	^"Protezioni"
 ]
-const SHOWN: Array[String] = ["Rocks", "Boulders", "BeachEnd", "Pines", "PinetaAlberi"]
+const SHOWN: Array[String] = [
+	"Rocks", "Boulders", "BeachEnd", "Pines", "PinetaAlberi", "MoloScogliera"
+]
 const SETTLE := 5
 ## Where Wren stands, where she looks, and for the views from outside the eye, its aim, its width.
 const VIEWS: Dictionary[String, Array] = {
@@ -37,6 +39,71 @@ const VIEWS: Dictionary[String, Array] = {
 	[Vector3(2.3, 2.6, 37), Vector3(0, 0, -1), Vector3(-34, 20, 16), Vector3(8, 0, 40), 50.0],
 	"molo_gancio": [Vector3(2.3, 2.6, 42.5), Vector3(0, 0, -1)],
 	"molo_blocco": [Vector3(44.4, 2.6, 26.8), Vector3(-0.5, 0, 0.87)],
+	# The same frames as the four pictures of the approved sheet, and two close ones.
+	"molo_punta":
+	[
+		Vector3(2.3, 2.6, 47),
+		Vector3(0, 0, -1),
+		Vector3(3.1, 4.5, 41.5),
+		Vector3(-1.5, 5.3, 30),
+		65.0
+	],
+	"molo_carico":
+	[
+		Vector3(14, 2.6, 50.5),
+		Vector3(-1, 0, 0),
+		Vector3(24.2, 4.7, 46.6),
+		Vector3(7, 2.0, 47.6),
+		65.0
+	],
+	"molo_breccia":
+	[
+		Vector3(20, 2.6, 47),
+		Vector3(1, 0, -0.5),
+		Vector3(23.2, 4.5, 46.3),
+		Vector3(34.5, 2.6, 39.6),
+		65.0
+	],
+	"molo_scala":
+	[
+		Vector3(9, 2.6, 47.6),
+		Vector3(0, 0, -1),
+		Vector3(17.5, 1.6, 39.5),
+		Vector3(8.5, 0.8, 46.3),
+		60.0
+	],
+	"molo_marea":
+	[
+		Vector3(20, 2.6, 47),
+		Vector3(0, 0, -1),
+		Vector3(23.2, 0.7, 41.6),
+		Vector3(26.6, 0.3, 44.4),
+		60.0
+	],
+	"molo_botti":
+	[
+		Vector3(20, 2.6, 47),
+		Vector3(0, 0, -1),
+		Vector3(23.6, 4.2, 45.4),
+		Vector3(22.6, -0.6, 41.0),
+		65.0
+	],
+	"molo_riparo":
+	[
+		Vector3(36, 2.6, 36),
+		Vector3(0, 0, -1),
+		Vector3(31.2, 4.2, 38.2),
+		Vector3(34.8, 3.7, 40.0),
+		65.0
+	],
+	"molo_alga":
+	[
+		Vector3(9, 2.6, 47.6),
+		Vector3(0, 0, -1),
+		Vector3(13.6, 1.5, 41.6),
+		Vector3(10.6, 0.2, 45.4),
+		60.0
+	],
 	"saline_alto":
 	[Vector3(99, 1.25, -2), Vector3(0, 0, -1), Vector3(128, 27, 20), Vector3(98, 3, -22), 50.0],
 	"saline_scala": [Vector3(102.2, 16.5, -42.3), Vector3(0.1, 0, 1)],

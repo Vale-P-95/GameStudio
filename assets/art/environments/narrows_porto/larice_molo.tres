@@ -1,0 +1,29 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/art/environments/narrows_porto/superficie_porto.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/assi_mare_ca.webp" id="2_ca"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/assi_mare_nr.webp" id="3_nr"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/grana_legno.webp" id="4_grana"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/segni.webp" id="5_segni"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/denti_di_cane_ca.webp" id="6_denti_ca"]
+[ext_resource type="Texture2D" path="res://assets/art/environments/narrows_porto/superfici/denti_di_cane_nr.webp" id="7_denti_nr"]
+
+[resource]
+render_priority = 0
+resource_name = "larice_molo"
+shader = ExtResource("1_shader")
+shader_parameter/ca = ExtResource("2_ca")
+shader_parameter/nr = ExtResource("3_nr")
+shader_parameter/grana = ExtResource("4_grana")
+shader_parameter/segni = ExtResource("5_segni")
+shader_parameter/denti_ca = ExtResource("6_denti_ca")
+shader_parameter/denti_nr = ExtResource("7_denti_nr")
+shader_parameter/grana_volte = 4.0
+shader_parameter/grana_forza = 0.6
+shader_parameter/lato = 1.0
+shader_parameter/tinta = Color(0.95, 0.87, 0.77, 1)
+shader_parameter/colature = 0.3
+shader_parameter/sole = 0.12
+shader_parameter/muschio = 0.12
+shader_parameter/marea = 0.72
+shader_parameter/denti = 0.7
