@@ -392,7 +392,11 @@ func _find_voices() -> void:
 	# The corners light their shadows again at every frame after sunset.
 	_say("sole ombre delle luci locali", shadows, keepers)
 	_say("luce indiretta", bounced + _on(picture, [&"sdfgi_enabled", &"ssil_enabled"]), keepers)
-	_say("occlusione ambientale", _on(picture, [&"ssao_enabled"]))
+	var shade := NearShade.of(_level.get_node(^"WorldEnvironment") as WorldEnvironment)
+	var shaded := _on(picture, [&"ssao_enabled"])
+	if shade != null:
+		shaded.append([shade, &"enabled", false])
+	_say("occlusione ambientale", shaded)
 	var beam := _level.get_node("ArchBeam")
 	var air := _on(picture, [&"fog_enabled", &"volumetric_fog_enabled"])
 	_say("volume e nebbia", air + [[beam, &"visible", false]], [beam])

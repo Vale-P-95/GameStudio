@@ -13,6 +13,7 @@ const float LATI[8] = {0.12, 0.12, 0.12, 0.08, 0.05, 0.08, 0.02, 0.02};
 uniform float piena = 2.5;	// metri: fin qui il dettaglio e' intero
 uniform float spenta = 5.0;	// da qui non si legge piu'
 uniform float forza = 1.0;
+uniform float peluria = 0.0;	// lana: i peli in controluce schiariscono il bordo
 void fragment() {
 	vec3 c = texture(colore, UV).rgb;
 	vec3 o = texture(orm, UV).rgb;
@@ -40,6 +41,8 @@ void fragment() {
 	// nelle pieghe strizzate dall'animazione la normale guarda dall'altra parte e la stoffa specchiava il cielo di taglio, in grigio
 	float verso = dot(NORMAL, VIEW);
 	if (verso < 0.05) { NORMAL = normalize(NORMAL + VIEW * (0.05 - verso)); }
+	float bordo = 1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0);
+	ALBEDO += (c * 0.8 + 0.012) * peluria * bordo * bordo * bordo * occ;
 	SPECULAR = 0.5 * smoothstep(0.0, 0.35, occ) * smoothstep(-0.10, 0.08, verso);	// dove il cielo non arriva non c'e' nemmeno il suo riflesso
 	AO = occ;
 	AO_LIGHT_AFFECT = 0.0;	// il sole lo ferma solo la mappa delle ombre: cio' che a riposo e' coperto, in movimento si scopre

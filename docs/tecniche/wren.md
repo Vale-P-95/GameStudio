@@ -450,7 +450,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Stivali, cintura e bracciale
 - **Che cosa fa:** Mette addosso al corpo nuovo stivali con risvolto, cintura con fibbia, borsa e pendenti, e bracciale allacciato, costruiti come oggetti veri.
-- **Stato:** in prova. Approvati da Valerio (D-129); non sono nel gioco.
+- **Stato:** in prova. Approvati da Valerio (D-129); montati nel gioco in attesa del suo sì.
 - **Dove sta:** [script](../../tools/blender/wren/accessori/README.md).
 - **Costo:** 27.978 triangoli (stivali 15.006, bracciale 3.764, cintura e borsa 6.776, ferri 2.432), due fogli di texture da 2048. Tolti i piedi e i calzoni dentro lo stivale, il personaggio ne perde circa 23 mila. Millisecondi sul PC non misurati.
 - **Fonte:** nostra.
@@ -460,6 +460,43 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Colore:** mediana in Godot contro tavola indossata, differenza ΔE00: risvolto 0,5, gambale 2,0, borsa 2,4, bracciale 1,8, cintura 2,6.
 - **Limiti:** il contatto fra pelle, panno e cuoio è stata controllato solo a occhio nelle pose di prova, non misurato. La borsa contro farsetto e calzoni, calcolata con il farsetto corto: 4 mm al massimo da accosciato, 12 mm in un punto con la coscia a 90° (prima circa 25). La suola porta il terreno 10 mm sotto il piede nudo. Nessuna versione per la distanza.
 - **Provato e scartato:** pendenti rigidi su un cardine (E-270101-pendenti-cintura-wren-rigidi-coscia); stringere i calzoni solo sotto il ginocchio: restava uno scalino (E-270101-scalino-calzoni-wren-ginocchio).
+
+### Mosse portate su uno scheletro di misure diverse
+- **Che cosa fa:** fa fare al Wren vestito tutte le mosse già approvate, senza rianimarle.
+- **Stato:** in prova. Montato nel gioco in attesa del sì di Valerio.
+- **Dove sta:** `mosse.py`, `corpo.py` e `orecchio.py` in [gioco](../../tools/blender/wren/gioco/README.md); foto con `tools/godot/wren_pose.gd`.
+- **Costo:** nessuno durante il gioco. Modello: 275.619 triangoli da vicino contro 302 mila di prima, 30.152 da lontano. Texture in BC7 da 297 a 263 MiB (calcolate dalle misure dei fogli), buffer da 111 a 117 MiB (letti in Godot). Millisecondi sul PC non misurati.
+- **Fonte:** nostra.
+- **Immagine:** [mosse prima e dopo](../../production/qa/evidence/wren-vestiti/15-nel-gioco-mosse.jpg), [riferimento, prima e dopo](../../production/qa/evidence/wren-vestiti/15-nel-gioco.jpg)
+- **Problema:** il corpo nuovo ha spalle, braccia e bacino di misure diverse: con le mosse di prima mani e piedi finirebbero fuori posto.
+- **Come funziona:** tronco e testa girano quanto giravano; caviglie e dita arrivano nello stesso punto e con la stessa direzione di prima; gomiti e ginocchia si ricalcolano con la lunghezza vera delle ossa, piegando dalla stessa parte. Elsa e manovella si spostano con le dita. Torsione e forme correttive le calcola il gioco (`LimbHelpers`, `LimbCorrectives`), per ultime. I fogli di texture tengono solo i rettangoli ancora visibili, alla stessa risoluzione: il corpo passa da 4096 a 1536.
+- **Misurato:** 28 mosse; l'unico arto che non arriva è nella risalita sul bordo, di 1 mm.
+- **Limiti:** ogni mossa nuova fatta sullo scheletro di prima va passata da `mosse.py`. Impugnatura della spada uguale a prima: le dita chiudono, ma la mano resta addosso alla guardia.
+
+### Materiali di un capo portati su un capo nuovo
+- **Che cosa fa:** dà a giacca, calzoni e stivali nuovi il cuoio e la lana del Wren di prima, con pieghe, cuciture e usura al loro posto.
+- **Stato:** in prova. Montato nel gioco in attesa del sì di Valerio.
+- **Dove sta:** `riporta.py`, `cintura.py` e `ossa.gd` in [gioco](../../tools/blender/wren/gioco/README.md).
+- **Costo:** nessun foglio in più. Ombre cotte a metà misura: texture da 263 a circa 246 MiB (calcolate dalle misure dei fogli). Modello da 275.619 a 273.446 triangoli. Millisecondi sul PC non misurati.
+- **Fonte:** nostra; colori e rilievi sono quelli ricavati dalla tavola 3 per il Wren del 28/12.
+- **Immagine:** [tavola, oggi e nuovo](../../production/qa/evidence/wren-vestiti/16-fermo.jpg), [da vicino](../../production/qa/evidence/wren-vestiti/16-vicino.jpg), [mosse](../../production/qa/evidence/wren-vestiti/16-mosse.jpg), [contorno delle spalle](../../production/qa/evidence/wren-vestiti/16-spalle.jpg)
+- **Problema:** i capi nuovi avevano cuoio liscio o a macchie; i fogli di prima sono disegnati per un'altra maglia e un altro corpo.
+- **Come funziona:** il capo nuovo, portato alle misure del corpo di prima, si adagia sul capo di prima restando liscio. Ogni punto del suo foglio legge da lì, con un raggio, colore, rilievo, ruvidità e ombra. La forma adagiata resta anche al modello, così pieghe dipinte e pieghe vere coincidono. Le zone che prima stavano coperte (fondo manica, orlo e vita dei calzoni) prendono, specchiata, la stoffa accanto. Il farsetto tiene la sua trapunta e prende solo la grana della lana. Borsa e pendagli sono rigidi e girano attorno alla cintura del minimo che serve per non entrare nella coscia.
+- **Misurato:** distanza tra capo nuovo e capo di prima 0,3-0,4 mm a metà dei punti. Spalle sulla tavola 3: mezza larghezza a 1,40 m 24,2 cm, tavola 25,1, prima della correzione 27,5. Borsa con la coscia a 45 gradi: gira di 21 gradi; prima la forma correttiva la spostava fino a 15 cm.
+- **Limiti:** al gomito la manica resta 3-4 cm più in fuori della tavola, perché l'osso del braccio nuovo è più in fuori: si cambia solo cambiando il corpo. Colletto della giacca senza la cucitura doppia di prima. Con la coscia oltre 110 gradi borsa e pendagli entrano nella coscia fino a 3 cm.
+- **Provato e scartato:** leggere anche il farsetto dal capo di prima: sotto giacca e cintura quel foglio è vuoto.
+
+### Camicia e farsetto in vista, suola e fibbia
+- **Che cosa fa:** toglie la giacca e mostra camicia e farsetto interi senza buchi al giro manica; dà a stivali e cintura una suola cucita e una fibbia forgiata.
+- **Stato:** in prova. Montato nel gioco in attesa del sì di Valerio.
+- **Dove sta:** `giro_manica` in `corpo.py` e `dettagli.py` in [gioco](../../tools/blender/wren/gioco/README.md); `GIACCA=1` rimonta la giacca.
+- **Costo:** modello da 273.446 a 276.406 triangoli; da lontano da 29.984 a 30.311. I fogli della giacca non si caricano più. Millisecondi sul PC non misurati.
+- **Fonte:** nostra; forme da tavola 3 e dal Wren del 28/12.
+- **Immagine:** [tavola, oggi e nuovo](../../production/qa/evidence/wren-vestiti/18-fermo.jpg), [da vicino](../../production/qa/evidence/wren-vestiti/18-vicino.jpg), [mosse](../../production/qa/evidence/wren-vestiti/18-mosse.jpg)
+- **Problema:** la camicia coperta dal farsetto era tolta fino al bordo, e senza giacca dal giro manica si vedeva il vuoto; alzando le spalle la camicia bucava il farsetto.
+- **Come funziona:** tornano 35 mm di camicia sotto il farsetto. Lì pesi e forme correttive sono quelli del farsetto, e in 2 cm fuori dal giro tornano quelli della camicia: i due strati si muovono insieme. Suola e tacco sono fasce costruite sul contorno della suola di prima, con costa, solco, guardolo e taglio del tacco; colore e rilievo sono disegnati negli stessi rettangoli del foglio. La fibbia usa l'anello di prima, ingrossato e battuto, che passa davanti alla cintura; il capo di cuoio gli gira attorno.
+- **Misurato:** da fermo il gomito piega di 40 gradi, nel Wren di oggi 19-24: le spalle nuove sono 2,4 cm più basse e 2 cm più larghe e le mani sono allo stesso posto. A braccio nudo, nella stessa posa, la forma è naturale ([prova](../../production/qa/evidence/wren-vestiti/17-causa-braccia.jpg)). Dopo la correzione nessuna stoffa buca in cinque mosse riviste da vicino (arrampicata, appiglio, spalle, salto lungo, discesa), nel volteggio alto e in corsa, accovacciato, colpo e fermo; le altre mosse non sono state riguardate dopo.
+- **Limiti:** la tavola 3 ha la giacca, quindi per camicia e spalle del farsetto non c'è un riferimento diretto.
 
 ### Farsetto accorciato senza risimularlo
 - **Che cosa fa:** alza l'orlo di un capo già approvato senza cambiarne forma, pieghe e trapunta.

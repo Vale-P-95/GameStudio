@@ -3,7 +3,17 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
-- **Lavori del 2/1/2027 ancora aperti (non sono nel gioco):** occlusione ambientale leggera (PR 1093) e ombra ferma delle piante vicino alle lanterne (PR 1095), approvate da Valerio; piante basse della riva (PR 1089), che aspettano la sua scelta; passaggi morbidi fra i modelli (PR 1099), da alleggerire in pineta; finte stanze (PR 1102); sfumatura del terreno (PR 1100); immagini di 13 materiali ridotte (PR 1103). I numeri sono nelle rispettive PR; prima di riprendere controlla il loro stato.
+- **Piante basse della riva (2/1/2027, PR 1089, nel gioco):** vento con l'orologio del mare e fili d'erba con meno tratti ([scheda](../TECNICHE.md#fili-derba-con-meno-tratti)). Misurato sul PC (c63ca5bdb, QHD, FSR 2 al 67%, mediana di tre giri, fps medi e 1% peggiore) con anche i ciuffi dettagliati solo fino a 5 m: promontorio 45,8 (42) → 50,1 (46) di giorno e 42,2 (39) → 46,2 (43) al tramonto, rupe A 54,8 (51) → 60,4 (57) e 50,4 (47) → 55,6 (51), pineta invariata. Il cambio a 5 m da solo vale 0,9-1,6 fps, ma fra 5 e 8 m i ciuffi hanno foglie visibilmente più larghe: Valerio ha scelto di restare a 8 m (D-137). **Manca:** la misura esatta senza i 5 m e la prova insieme all'occlusione leggera (PR 1093). La festuca costa ancora 8-9 fps. Proposta a parte: foglie senza rilievo dal secondo livello, 1,1-2,1 fps, da verificare nelle immagini.
+- **Lavori del 2/1/2027 ancora aperti (non sono nel gioco):** passaggi morbidi fra i modelli (PR 1099), da alleggerire in pineta; finte stanze (PR 1102); sfumatura del terreno (PR 1100). I numeri sono nelle rispettive PR; prima di riprendere controlla il loro stato.
+- **Occlusione ambientale del porto (2/1/2027, PR 1093):** la versione leggera dà sul PC da 4,9 a 8,1 fps medi in più, insieme agli alleggerimenti della PR 1069 ([scheda](../TECNICHE.md#occlusione-letta-dalla-profondità)). Approvata da Valerio (D-134). Misura su c10c59c44, QHD, FSR 2 al 67%:
+
+  | Vista, fps medi (1% peggiore) | Motore | Leggera |
+  | --- | --- | --- |
+  | Promontorio, mezzogiorno | 45,9 (43) | 52,1 (48) |
+  | Promontorio, tramonto | 41,8 (39) | 46,7 (43) |
+  | Pineta, mezzogiorno | 47,6 (44) | 55,7 (51) |
+  | Pineta, tramonto | 44,5 (42) | 51,1 (48) |
+
 - **Memoria video del porto, passi 2 e 5 (2/1/2027, PR 1065):** misurata sul PC (371588ab6 → 6a7468642, FSR 2 al 67%): fps invariati in 15 viste in QHD e Full HD; memoria del gioco 148 MB in meno (QHD da 3751 a 3603 MB, Full HD da 3570 a 3422). Il conto di immagini e modelli sta a 2756 MB su un tetto di 3300 ([come funziona](../tech/memoria-texture.md)).
 - **Fiori della scogliera (PR 1073) e passaggi fra i terreni (PR 1082):** misure sul PC in [Narrows](narrows.md).
 - **Promontorio e pineta alleggeriti (2/1/2027, PR 1069):** ombre dell'erba con la forma del livello lontano, stanze oltre 25 m fuori dall'ombra del sole, pini a bordo netto con FSR 2, vento spento sul livello più lontano. Misurato sul PC (3728e6d001, QHD, FSR 2 al 67%, mediana di tre giri, fps medi e 1% peggiore):

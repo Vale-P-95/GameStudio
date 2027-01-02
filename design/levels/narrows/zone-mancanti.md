@@ -119,19 +119,26 @@ Che cosa è cambiato rispetto alla pianta, e perché:
 | Corda a nodi contro la rupe, accanto a quella dei sacchi | La corda del carico pende a 1,4 m dal bordo: non ci si arriva |
 | Tolti tre pini della pineta (x 69,5, 74,5 e 82) | Stavano in mezzo alla rampa. Solo in questa scena: nel modello finito la rampa si può tagliare nella roccia e tenerli |
 
-**Il molo ripara poco.** Le onde arrivano da ponente e la bocca del porto è a ponente. Calcolo di `ampliamento.py mare`, altezza dell'onda per ogni metro al largo:
+**Senza gancio il molo riparava poco.** Le onde arrivano da ponente e la bocca del porto è a ponente. Calcolo di `ampliamento.py mare`, altezza dell'onda per ogni metro al largo:
 
-| Punto | Com'è nella pianta | Con un gancio di 16 m in testa, verso nord |
+| Punto | Com'era nella pianta | Con il gancio (D-136) |
 | --- | --- | --- |
 | Fuori dal molo | 1,10 | 1,10 |
-| Attracco | 0,74 | 0,37 |
-| Varco, lato calmo | 0,84 | 0,53 |
+| Attracco | 0,74 | 0,33 |
+| Varco, lato calmo | 0,84 | 0,41 |
 
-Il gancio cambia la forma approvata: lo decide Valerio.
+**Il gancio c'è (D-136, 2/1/2027).** La punta sta 16 m a nord del centro della testa, cioè circa 11 m oltre il suo bordo. [Viste dal gioco](../../../production/qa/evidence/narrows-porto/molo-gancio-2027-01-02.jpg). Che cosa porta con sé:
+
+- **Canale dragato a 4,5 m attorno alla punta.** Fra la punta e la spiaggia c'erano meno di 3 m d'acqua: una nave che ne pesca 3,5 non sarebbe più entrata. La rotta è in `rotta`, nei dati, e una prova controlla che abbia fondo e larghezza.
+- **Segnale di fuoco spostato dalla testa alla punta:** è lì che si entra.
+- **Due bitte sul lato interno:** la nave, girata la punta, si tira dentro con i cavi.
+- **Uno scoglio tolto dall'imbocco,** solo in questa scena.
+
+Le tavole approvate mostrano il molo senza gancio: per la forma della testa valgono questi volumi.
 
 ## Nota di ripresa
 
-- **Prossimo passo:** giudizio di Valerio sul grigio e sul gancio; poi i modelli del molo.
+- **Prossimo passo:** i modelli del molo vecchio, gancio compreso, entro 50 MB.
 - **Rifare i dati:** `python3 tools/blender/narrows_porto/zone/ampliamento.py`, poi `... ampliamento.py mare` (rifà prima il mare di oggi e controlla che sia identico). Serve `scipy` e `shapely`.
 - **Prove:** `tests/integration/levels/test_narrows_wider_walk.gd`. **Immagini:** `tools/godot/narrows_wider_shots.tscn`.
 - **Manca:** il caricamento da vicino (il grigio non pesa: si fa con i primi modelli, riusando `NearTextures` della PR 1077); le foto vere di moli, saline e mulini, perché Wikimedia rifiuta le richieste (429) e Geograph e Flickr non sono fra i siti permessi; la mappa di gioco non mostra le zone nuove; il mare a levante di x 106 usa i valori del bordo della griglia.
