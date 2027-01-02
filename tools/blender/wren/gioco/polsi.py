@@ -158,11 +158,19 @@ def scosta(O, G, S, cerniera):
     destra = np.stack([G[n + ".R"][:, :3, 3] for n in ("DEF-hand", "DEF-f_middle.01", "DEF-f_middle.02", "DEF-f_pinky.01")], 1)
     Q = np.concatenate([Q, destra, destra[:, :1] * .6 + G["DEF-forearm.R"][:, None, :3, 3] * .4], 1)
 
+    # anche fra un fotogramma e l'altro, altrimenti passa da un lato all'altro in un salto
+    fra = lambda a: np.concatenate([a] + [a[:-1] * (1 - k) + a[1:] * k for k in (.25, .5, .75)])
+    P, Q = fra(P), fra(Q)
+
     def f(x):
         x = x.reshape(T, 3)
-        d = np.linalg.norm((P + x[:, None])[:, :, None] - Q[:, None], axis=-1).min((1, 2))
+        d = np.linalg.norm((P + fra(x)[:, None])[:, :, None] - Q[:, None], axis=-1).min((1, 2))
         return np.concatenate([(x * 1.0).ravel(), np.minimum(d - ARIA, 0) * 60, (np.diff(x, 2, axis=0) * 40).ravel(), x[[0, -1]].ravel() * 10])
-    x = min((least_squares(f, np.tile(v, (T, 1)).ravel() * .03, max_nfev=40) for v in (np.eye(3).tolist() + (-np.eye(3)).tolist())), key=lambda r: r.cost).x.reshape(T, 3)
+    versi = np.array([v for v in np.ndindex(3, 3, 3) if v != (1, 1, 1)]) - 1.0
+    prove = [least_squares(f, np.tile(v / np.linalg.norm(v), (T, 1)).ravel() * .05, max_nfev=25) for v in versi]
+    x = min(prove, key=lambda r: r.cost).x.reshape(T, 3)
+    d = np.linalg.norm((P + fra(x)[:, None])[:, :, None] - Q[:, None], axis=-1).min()
+    print("    sinistra libera: mai a meno di %.0f mm dalle giunture della destra e dalla spada" % (d * 1000))
     M = H.copy()
     M[:, :3, 3] += x
     print("    sinistra scostata dalla spada al massimo di %.0f mm" % (np.linalg.norm(x, axis=1).max() * 1000))
