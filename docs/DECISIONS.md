@@ -5,7 +5,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 **Come si legge.** Cerca per parola o per numero (`grep -n "acqua" docs/DECISIONS.md`), non leggere il file intero.
 **Come si scrive.** Chi applica una decisione di Valerio aggiunge la riga nella stessa PR, sotto il suo gruppo. Una decisione non si cancella: se cambia idea si aggiunge una riga e la vecchia diventa *Sostituita*. Prima di prendere un numero controlla `main` e le PR aperte. Stato: *Approvata*, *Provvisoria*, *Sostituita*.
 
-**Prossimo numero libero: D-162** (D-151, D-152, D-159 e D-161 nelle PR aperte).
+**Prossimo numero libero: D-163** (D-151, D-152, D-159 e D-161 nelle PR aperte).
 
 ## Progetto e processo
 
@@ -121,6 +121,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 | D-153 | 02/01/2027 | **Il gesto della giacca esce dal gioco:** Wren non la porta più (D-138), quindi da fermo restano gli altri gesti. La clip rimane nel file | Valerio, 02/01/2027, «Ok invece per rimuovere l'animazione della giacca» | Approvata |
 | D-155 | 02/01/2027 | **Presa della spada di Wren approvata, a una mano e a due:** manico in diagonale nel palmo, pollice sull'indice, polsi e gomiti dei due colpi rifatti attorno alla presa | Valerio, 02/01/2027, scelta «Sì, mettila nel gioco» | Approvata |
 | D-156 | 02/01/2027 | **Wren fermo con la spada ha due pose:** B, calmo (busto dritto, mano sinistra sul fodero) quando è tranquillo; A, in allerta (ginocchia piegate, mano sinistra aperta davanti) quando c'è un pericolo. Finché non ci sono nemici, A parte dopo un colpo e dura alcuni secondi, poi torna B. Si fanno a mano, senza video a pagamento; l'estrazione arriverà in B | Valerio, chat del progetto, 02/01/2027, 17:16 UTC: «vanno bene sia A che B, portale in produzione»; [oggi, A e B](../production/qa/evidence/wren-posa-spada/0-oggi-e-varianti.jpg) | Approvata |
+| D-162 | 02/01/2027 | **Estrazione e rinfodero della spada rifatti:** la mano sinistra gira il fodero e lo tira indietro, il busto si apre e la lama esce dritta; l'estrazione arriva in calmo o in allerta. I tempi del colpo non cambiano | Valerio, 02/01/2027, 19:48 UTC, scelta «Approva e unisci» sul video prima e dopo; [tavola](../production/qa/evidence/wren-estrazione/prima-dopo.jpg) | Approvata |
 
 ## Proposte aperte
 
