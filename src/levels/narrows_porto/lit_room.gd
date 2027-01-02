@@ -23,6 +23,13 @@ const NEAR_LAYER := 1 << 13
 const NEAR_IN_SHADE_LAYER := 1 << 17
 ## How near (m).
 const NEAR := 10.0
+## The same for the sun, which is seen on the floor through the openings from farther: past this (m)
+## the front and the roof of the house throw the only shadows left to see. Before, the sun drew the
+## shapes of all the rooms at every frame, from anywhere in the harbour.
+const SUN_LAYER := 1 << 15
+const SUN_NEAR := 25.0
+## Past SUN_NEAR a room is a few dark panes: its meshes step down to their lighter levels sooner.
+const FAR_DETAIL := 0.25
 ## Higher than this over the floor, water has run off (m).
 const WET_FLOOR := 0.18
 const TEXTURES := "res://assets/art/environments/narrows_porto/%s_%s.webp"
@@ -95,6 +102,9 @@ const FIRE_AT_NOON := 0.4
 @export var eye_seconds := 0.9
 @export var picture: WorldEnvironment
 
+## Far rooms drawn lightly, in the picture and in the shadow of the sun; off only to compare.
+var lightened := true
+
 var _eye := 1.0
 var _air: ReflectionProbe
 ## Brightness of the air when the mirror of the room was drawn: see _fill_air().
@@ -109,6 +119,9 @@ var _materials: Array[ShaderMaterial] = []
 ## What throws the shadows of the room, and the room it takes in the world.
 var _shapes: Array[MeshInstance3D] = []
 var _boxes: Array[AABB] = []
+## For which eye and which shade their layers were chosen last.
+var _chosen := Vector2i.ONE * -1
+var _drawn: Array[MeshInstance3D] = []
 
 
 func _ready() -> void:
@@ -118,6 +131,7 @@ func _ready() -> void:
 	for drawn: MeshInstance3D in built.find_children("*", "MeshInstance3D", true, false):
 		drawn.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		drawn.layers = ROOM_LAYER
+		_drawn.append(drawn)
 		drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		for i in drawn.mesh.get_surface_count():
 			var worn := drawn.mesh.surface_get_material(i).resource_name
@@ -171,12 +185,13 @@ func _process(delta: float) -> void:
 		_tell(&"sun_way", sun.global_basis.z if high > 0.0 else Vector3.ZERO)
 		_tell(&"room_sun", _vector(light) * sun_strength * enters(hour))
 		# From behind the front it could only come in by the cracks of the corners.
+		sun.shadow_caster_mask &= ~SHAPE_LAYER
 		if sun.global_basis.z.z > 0.0:
 			sun.light_cull_mask |= ROOM_LAYER
-			sun.shadow_caster_mask |= SHAPE_LAYER
+			sun.shadow_caster_mask |= SUN_LAYER
 		else:
 			sun.light_cull_mask &= ~ROOM_LAYER
-			sun.shadow_caster_mask &= ~SHAPE_LAYER
+			sun.shadow_caster_mask &= ~SUN_LAYER
 	if fire != null:
 		fire.share = lerpf(1.0, FIRE_AT_NOON, _day)
 		_tell(&"room_fire", fire.glow() * fire_strength)
@@ -225,21 +240,38 @@ func _tell(what: StringName, value: Variant) -> void:
 
 func _show_shape() -> void:
 	var camera := get_viewport().get_camera_3d()
-	var near := camera == null
-	if not near:
-		near = is_near(inside, global_transform.affine_inverse() * camera.global_position)
+	var far := 0.0
+	if camera != null:
+		far = distance_to(inside, global_transform.affine_inverse() * camera.global_position)
+	var layers_here := layers_seen_from(far)
+	if not lightened:
+		layers_here |= SUN_LAYER
+	var choice := Vector2i(layers_here, shade.turns if shade != null else 0)
+	if choice == _chosen:
+		return
+	_chosen = choice
 	for i in _shapes.size():
-		var wanted := SHAPE_LAYER
-		if near:
-			var shaded := shade != null and shade.is_shaded(_boxes[i])
-			wanted |= NEAR_IN_SHADE_LAYER if shaded else NEAR_LAYER
-		if wanted != _shapes[i].layers:
-			_shapes[i].layers = wanted
+		var shaded := shade != null and shade.is_shaded(_boxes[i])
+		_shapes[i].layers = layers_in_shade(layers_here) if shaded else layers_here
+	for drawn in _drawn:
+		drawn.lod_bias = 1.0 if layers_here & SUN_LAYER else FAR_DETAIL
 
 
-## Whether an eye at `at` is in `room` or near it.
-static func is_near(room: AABB, at: Vector3) -> bool:
-	return room.grow(NEAR).has_point(at)
+## The same once the shape stands in the shade of the cliff: the sun leaves it out.
+static func layers_in_shade(seen: int) -> int:
+	var others := seen & ~(SUN_LAYER | NEAR_LAYER)
+	return others | (NEAR_IN_SHADE_LAYER if seen & NEAR_LAYER else 0)
+
+
+## The layers of the shapes for an eye this `far` (m) from the room.
+static func layers_seen_from(far: float) -> int:
+	return SHAPE_LAYER | (NEAR_LAYER if far < NEAR else 0) | (SUN_LAYER if far < SUN_NEAR else 0)
+
+
+## How far `at` is from `room`, along the axis it is farthest (m).
+static func distance_to(room: AABB, at: Vector3) -> float:
+	var out := (room.position - at).max(at - room.end)
+	return maxf(0.0, out[out.max_axis_index()])
 
 
 ## The light that fills the room for all that is not part of it: Wren, her weapons, what she drops.

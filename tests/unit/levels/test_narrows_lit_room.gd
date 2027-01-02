@@ -52,11 +52,28 @@ func test_the_sway_of_the_shadows_dies_away_with_distance() -> void:
 	assert_float(RoomFire.sway_seen_from(RoomFire.SWAY_SEEN.y)).is_equal(0.0)
 
 
-func test_only_the_room_near_the_eye_shades_the_open_sky() -> void:
+func test_how_far_the_eye_is_from_a_room() -> void:
 	var room := AABB(Vector3.ZERO, Vector3(6.0, 3.0, 7.0))
-	assert_bool(LitRoom.is_near(room, Vector3(3.0, 1.6, 3.0))).is_true()
-	assert_bool(LitRoom.is_near(room, Vector3(3.0, 1.6, 7.0 + LitRoom.NEAR * 0.9))).is_true()
-	assert_bool(LitRoom.is_near(room, Vector3(3.0, 1.6, 7.0 + LitRoom.NEAR * 1.1))).is_false()
+	assert_float(LitRoom.distance_to(room, Vector3(3.0, 1.6, 3.0))).is_equal(0.0)
+	assert_float(LitRoom.distance_to(room, Vector3(3.0, 1.6, 16.0))).is_equal(9.0)
+	assert_float(LitRoom.distance_to(room, Vector3(-4.0, 1.6, 9.0))).is_equal(4.0)
+
+
+func test_the_sun_draws_the_shapes_of_a_room_only_from_near() -> void:
+	var near := LitRoom.layers_seen_from(LitRoom.NEAR * 0.9)
+	var farther := LitRoom.layers_seen_from(LitRoom.SUN_NEAR * 0.9)
+	var far := LitRoom.layers_seen_from(LitRoom.SUN_NEAR * 1.1)
+	assert_int(near & LitRoom.NEAR_LAYER).is_not_equal(0)
+	assert_int(near & LitRoom.SUN_LAYER).is_not_equal(0)
+	assert_int(farther & LitRoom.NEAR_LAYER).is_equal(0)
+	assert_int(farther & LitRoom.SUN_LAYER).is_not_equal(0)
+	# The fire of the room goes on throwing them from anywhere.
+	assert_int(far).is_equal(LitRoom.SHAPE_LAYER)
+	# In the shade of the cliff the sun leaves them out, and the open sky from near does not.
+	assert_int(LitRoom.layers_in_shade(farther)).is_equal(LitRoom.SHAPE_LAYER)
+	assert_int(LitRoom.layers_in_shade(near)).is_equal(
+		LitRoom.SHAPE_LAYER | LitRoom.NEAR_IN_SHADE_LAYER
+	)
 
 
 func test_the_room_takes_the_place_of_pieces_that_exist() -> void:

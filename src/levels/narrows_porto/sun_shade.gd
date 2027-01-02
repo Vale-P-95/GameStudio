@@ -9,7 +9,7 @@ class_name SunShade
 extends Node
 
 ## In place of the layer 1, and of ShorePlants.LOW_LAYER, for who is in the shade.
-const SHADED_LAYER := 1 << 15
+const SHADED_LAYER := 1 << 18
 const SHADED_LOW_LAYER := 1 << 16
 const PLAIN_LAYER := 1
 ## How many meshes are looked at in a frame: all of them well within a stretch of the map.
@@ -29,7 +29,11 @@ var active := true:
 	set(value):
 		active = value
 		_stretch = -1
+		turns += 1
 		_look_at_all()
+
+## Grows each time what is in the shade may have changed: who asks is_shaded() asks again then.
+var turns := 0
 
 var _land: Node3D
 var _still: Array[GeometryInstance3D] = []
@@ -72,6 +76,7 @@ func _process(_delta: float) -> void:
 		in_step = in_step and _next >= _still.size()
 		_stretch = now
 		_ahead = ahead
+		turns += 1
 		_next = 0
 		if not in_step:
 			_look_at_all()

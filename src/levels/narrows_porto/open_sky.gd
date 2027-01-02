@@ -14,6 +14,7 @@ func _ready() -> void:
 	shadow_caster_mask &= ~(
 		FinishedCorner.SUN_ONLY_LAYER
 		| LitRoom.SHAPE_LAYER
+		| LitRoom.SUN_LAYER
 		| ShorePlants.LOW_LAYER
 		| SunShade.SHADED_LOW_LAYER
 	)
