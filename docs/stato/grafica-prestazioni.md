@@ -3,8 +3,20 @@
 Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima di riprendere controlla la PR su GitHub.
 
 ## Stato
-- **Setaccio degli sprechi nel porto (2/1/2027):** [elenco per guadagno](../ricerche/alleggerimento/setaccio-2027-01-02.md). Tolte le copie per le ombre che il motore non usa: 33 MB, stessa immagine ([scheda](../TECNICHE.md#copie-per-le-ombre-che-nessuno-legge)). Riaccesi sulla mappa intera i muri che nascondono: un terzo di oggetti disegnati in meno, fps da misurare ([scheda](../TECNICHE.md#muri-che-nascondono-nel-porto)). Lo spreco più grande rimasto sono gli interni, circa 590 MB caricati anche quando Wren è fuori.
-- **Memoria del porto, passo 1 del piano degli fps (1/1/2027, D-128):** con il Wren realistico non si caricano più il vecchio corpo, le armi vecchie e gli oggetti rapidi, circa 1 GB secondo la lente ([scheda](../TECNICHE.md#modelli-letti-dal-disco-solo-quando-si-vedono)). Immagine e suoni restano gli stessi. Prova sul PC in QHD, 4 viste ferme di giorno: con 768 MB occupati apposta il gioco scende da 52-76 a 34-44 fps, e senza le immagini del vecchio Wren e delle armi resta a 49-71. La memoria video piena fa quindi crollare gli fps. Il prima e dopo di questa versione è ancora da misurare.
+- **Memoria del porto, passo 1 del piano degli fps (1/1/2027, D-128):** con il Wren realistico non si caricano più il vecchio corpo, le armi vecchie e gli oggetti rapidi, circa 1 GB secondo la lente ([scheda](../TECNICHE.md#modelli-letti-dal-disco-solo-quando-si-vedono)). Immagine e suoni restano gli stessi. Misurato sul PC (29e5b2c68 e 87f3a5c3e, mezzogiorno, FSR 2 al 67%, 3 giri alternati, valore centrale). Fps medi e, fra parentesi, 1% peggiore:
+
+  | Scheda e memoria | Rupe A | Rupe B | Porta | Banchina |
+  | --- | --- | --- | --- | --- |
+  | QHD, prima | 50 (46) | 65 (58) | 73 (63) | 70 (61) |
+  | QHD, dopo | 50 (46) | 65 (59) | 73 (64) | 70 (62) |
+  | QHD con 768 MB occupati, prima | 21 (13) | 25 (21) | 25 (16) | 25 (21) |
+  | QHD con 768 MB occupati, dopo | 49 (45) | 64 (57) | 71 (62) | 69 (60) |
+  | Full HD, prima | 69 (61) | 94 (78) | 106 (87) | 100 (82) |
+  | Full HD, dopo | 69 (61) | 93 (80) | 106 (89) | 99 (83) |
+  | Full HD con 768 MB occupati, prima | 65 (57) | 85 (71) | 93 (77) | 89 (75) |
+  | Full HD con 768 MB occupati, dopo | 68 (61) | 91 (78) | 103 (86) | 98 (83) |
+
+  Il passo 1 evita il crollo quando la memoria si riempie; a memoria libera gli fps non cambiano. Memoria del gioco in QHD da 4.822 a 3.734 MB; massimo della scheda da 5.543 a 4.386 MB in QHD e da 5.338 a 4.354 in Full HD. In QHD la rupe A resta a 50 fps e l'1% peggiore è sotto i 60 anche alla rupe B: lì servono gli altri passi del piano.
 - **Porto di oggi, misure dell'1/1/2027** (commit f5dcc663f, FSR 2 al 67%, camminata su 31 percorsi, giorno e tramonto):
 
   | Camminando | QHD | Full HD |
@@ -24,6 +36,7 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
   | Sera, con FSR 2 al 67% | 48-88 fps | 67-129 fps |
 
   Con FSR 2 al 67% (D-096) tutte le viste in Full HD e 5 su 8 in QHD stanno sopra i 60. Restano sopra i 16,7 ms (D-086) la rupe A, 18,2 di giorno e 20,7 al tramonto, e la porta al tramonto, 18,7. A risoluzione piena la rupe al tramonto è a 29,5. Alleggeriti a parità di immagine pini, piante basse, sabbia, schiuma e bagnato; ombre meno morbide solo di giorno (D-092). Scartate le sagome d'ombra semplici. **Prossimo passo:** pulizia del PC, poi lo stesso giro con `tools/misure/misure_confronto.json` (la temperatura della CPU è rimandata); guardare FSR 2 nelle altre terre. Tutte le prove, con classifica e confronti, nel [registro delle misure](../misure/REGISTRO.md); il piano con gli esiti è [qui](../ricerche/alleggerimento/piano-2026-12-29.md).
+- **Setaccio degli sprechi nel porto (2/1/2027):** [elenco per guadagno](../ricerche/alleggerimento/setaccio-2027-01-02.md). Tolte le copie per le ombre che il motore non usa: 33 MB, stessa immagine ([scheda](../TECNICHE.md#copie-per-le-ombre-che-nessuno-legge)). Riaccesi sulla mappa intera i muri che nascondono: un terzo di oggetti disegnati in meno, fps da misurare ([scheda](../TECNICHE.md#muri-che-nascondono-nel-porto)). Lo spreco più grande rimasto sono gli interni, circa 590 MB caricati anche quando Wren è fuori.
 - **Superfici con volume nelle sette terre (26/12):** atlanti degli edifici con altezza vera, rupi, massi e dieci terreni rifatti ([tecnica](../TECNICHE.md#atlante-con-volume-e-rocce-della-libreria)). Millisecondi in QHD da misurare sul PC.
 - Nuvole e sfondi lontani cotti con la luce in tutte le terre (26/12): meno conti nello shader del cielo, circa 11 MB in più per terra, 69 in meno a Eight Vales. Millisecondi in QHD da misurare sul PC.
 - Acqua di tutte le terre rifatta nell'aspetto (26/12): rive ferme e bagnate, fondali visibili, riflessi veri ([scheda](../TECNICHE.md#riva-ferma-e-acqua-limpida)). Costo in QHD da misurare. Dopo viene il movimento: onde nelle altre terre, scie, spruzzi, nuoto di Wren.

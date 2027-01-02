@@ -663,6 +663,7 @@ Schede complete: [tecniche/fluidita.md](tecniche/fluidita.md)
 | <a id="altre-prove-di-alleggerimento"></a>[Altre prove di alleggerimento](tecniche/fluidita.md#altre-prove-di-alleggerimento) | scartata | Quattro prove per disegnare meno: oggetti coperti, ombre più corte, celle più piccole, letture condivise. |
 | <a id="passare-a-godot-48-per-il-caricamento-delle-texture"></a>[Passare a Godot 4.8 per il caricamento delle texture](tecniche/fluidita.md#passare-a-godot-48-per-il-caricamento-delle-texture) | scartata | Passare a una versione più nuova del motore per caricare le texture a pezzi. |
 | <a id="ombre-leggere-delle-stanze"></a>[Ombre leggere delle stanze](tecniche/fluidita.md#ombre-leggere-delle-stanze) | nel porto di prova | Le ombre di fuoco, cielo e sole ridisegnano solo ciò che possono mostrare, con la stessa immagine. |
+| <a id="copie-per-le-ombre-che-nessuno-legge"></a>[Copie per le ombre che nessuno legge](tecniche/fluidita.md#copie-per-le-ombre-che-nessuno-legge) | nel porto di prova | Toglie dalla memoria video la seconda copia dei modelli quando il motore non può usarla. |
 | <a id="muri-che-nascondono-nel-porto"></a>[Muri che nascondono nel porto](tecniche/fluidita.md#muri-che-nascondono-nel-porto) | nel porto di prova | Quello che sta dietro muri, tetti e rocce non viene disegnato (occlusion culling). |
 | <a id="ombre-leggere-delle-piante-basse"></a>[Ombre leggere delle piante basse](tecniche/fluidita.md#ombre-leggere-delle-piante-basse) | nel porto di prova | I ciuffi d'erba gettano l'ombra con la forma più semplice, e quelli lontani non ne gettano. |
 | <a id="regolarità-misurata-camminando"></a>[Regolarità misurata camminando](tecniche/fluidita.md#regolarità-misurata-camminando) | strumento in uso | Misura la durata di ogni fotogramma lungo i percorsi del porto, per trovare gli scatti che le medie nascondono. |
@@ -671,7 +672,6 @@ Schede complete: [tecniche/fluidita.md](tecniche/fluidita.md)
 | <a id="piante-piccole-fuori-dallombra-del-cielo-aperto"></a>[Piante piccole fuori dall'ombra del cielo aperto](tecniche/fluidita.md#piante-piccole-fuori-dallombra-del-cielo-aperto) | nel porto di prova | Le piante sotto i 70 cm non entrano nell'ombra della luce del cielo, dove non lasciavano traccia. |
 | <a id="luci-delle-stanze-a-metà-memoria-e-tetto-per-il-porto"></a>[Luci delle stanze a metà memoria e tetto per il porto](tecniche/fluidita.md#luci-delle-stanze-a-metà-memoria-e-tetto-per-il-porto) | in gioco | Le quattro stanze occupano meno memoria con la stessa immagine, e GitHub avvisa quando il porto cresce troppo. |
 | <a id="modelli-letti-dal-disco-solo-quando-si-vedono"></a>[Modelli letti dal disco solo quando si vedono](tecniche/fluidita.md#modelli-letti-dal-disco-solo-quando-si-vedono) | in gioco | Le armi, gli oggetti rapidi e i vestiti tengono nei loro dati solo il nome del modello: le immagini entrano in memoria quando qualcosa li mostra ed escono quando nessuno li usa più. |
-| <a id="copie-per-le-ombre-che-nessuno-legge"></a>[Copie per le ombre che nessuno legge](tecniche/fluidita.md#copie-per-le-ombre-che-nessuno-legge) | nel porto di prova | Toglie dalla memoria video la seconda copia dei modelli quando il motore non può usarla. |
 
 ### Telecamera
 
@@ -837,14 +837,14 @@ Dalle schede con il campo **Verdetto**. Perché, come funziona e prove sono nell
 | [Altre prove di alleggerimento](tecniche/fluidita.md#altre-prove-di-alleggerimento) | scartata | Non buone |
 | [Passare a Godot 4.8 per il caricamento delle texture](tecniche/fluidita.md#passare-a-godot-48-per-il-caricamento-delle-texture) | scartata | Non buona per ora |
 | [Ombre leggere delle stanze](tecniche/fluidita.md#ombre-leggere-delle-stanze) | nel porto di prova | Buona sui triangoli, da confermare in fps |
+| [Copie per le ombre che nessuno legge](tecniche/fluidita.md#copie-per-le-ombre-che-nessuno-legge) | nel porto di prova | Buona |
 | [Muri che nascondono nel porto](tecniche/fluidita.md#muri-che-nascondono-nel-porto) | nel porto di prova | Buona |
 | [Ombre leggere delle piante basse](tecniche/fluidita.md#ombre-leggere-delle-piante-basse) | nel porto di prova | Buona, guadagno piccolo, immagine da guardare |
 | [FSR 2 al 67% e scheda Prestazioni](tecniche/fluidita.md#fsr-2-al-67-e-scheda-prestazioni) | in gioco | Buona, adottata |
 | [Limite a 30 fotogrammi al secondo](tecniche/fluidita.md#limite-a-30-fotogrammi-al-secondo) | in gioco | Buona per chi vuole un ritmo costante |
 | [Piante piccole fuori dall'ombra del cielo aperto](tecniche/fluidita.md#piante-piccole-fuori-dallombra-del-cielo-aperto) | nel porto di prova | Buona, guadagno piccolo |
 | [Luci delle stanze a metà memoria e tetto per il porto](tecniche/fluidita.md#luci-delle-stanze-a-metà-memoria-e-tetto-per-il-porto) | in gioco | Buona per la memoria, da confermare in fps |
-| [Modelli letti dal disco solo quando si vedono](tecniche/fluidita.md#modelli-letti-dal-disco-solo-quando-si-vedono) | in gioco | Buona per la memoria |
-| [Copie per le ombre che nessuno legge](tecniche/fluidita.md#copie-per-le-ombre-che-nessuno-legge) | nel porto di prova | Buona |
+| [Modelli letti dal disco solo quando si vedono](tecniche/fluidita.md#modelli-letti-dal-disco-solo-quando-si-vedono) | in gioco | Buona |
 | [Ardesie e ceste semplificate da lontano](tecniche/edifici.md#ardesie-e-ceste-semplificate-da-lontano) | nel porto di prova | Buona contro il tremolio; effetto sulla fluidità non misurato |
 | [Un solo lettore audio per tutte le tende](tecniche/suono.md#un-solo-lettore-audio-per-tutte-le-tende) | in gioco | Non ancora giudicabile |
 

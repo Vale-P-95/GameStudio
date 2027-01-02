@@ -336,6 +336,21 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Provato e scartato:** togliere l'occlusione ambientale dentro le stanze cambia un poco i colori di Wren; due facce sole nella locanda disegnano righe sulle pareti lontane.
 - **Verdetto:** **Buona sui triangoli, da confermare in fps.** Cloud: rimessa di sera da 13,8 a 6,3 milioni, casa di sera da 8,1 a 4,8, locanda da 9,3 a 6,7, stessa immagine. Manca la misura sul PC prima e dopo.
 
+### Copie per le ombre che nessuno legge
+- **Che cosa fa:** Toglie dalla memoria video la seconda copia dei modelli quando il motore non può usarla.
+- **Stato:** nel porto di prova.
+- **Dove sta:** [shadow_twins.gd](../../src/levels/narrows_porto/shadow_twins.gd), chiamato alla fine della costruzione da [narrows_zone.gd](../../src/levels/narrows_porto/zone/narrows_zone.gd); test `tests/unit/levels/test_shadow_twins.gd`.
+- **Costo:** nessuno a schermo; un controllo solo al caricamento (0,22 s in cloud).
+- **Fonte:** adattata. Regola `uses_shared_shadow_material()` di Godot 4.7.2.
+- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/copie-per-ombre-prima-dopo-2027-01-02.jpg)
+- **Esito in breve:** 33 MB di memoria video in meno, stessa immagine
+- **Problema:** l'importazione aggiunge a ogni modello una copia della forma per ombre e profondità. Nel porto sono 1.203 copie, 190 MB. Con foglie che si muovono, stoffe a due facce e bordi ritagliati il motore disegna sempre il modello intero, e la copia resta inutile.
+- **Come funziona:** a porto costruito guarda i materiali di chi mostra ogni modello. Se nessuno può leggere la copia, la toglie. Basta un solo uso possibile per tenerla.
+- **Come si usa:** chi cambia la regola del motore (nuova versione di Godot) ricontrolla `uses_shared_shadow_material()` in `scene_shader_forward_clustered.h`.
+- **Misurato:** cloud, porto con le PR 1064, 1065 e 1068: buffer da 887,8 a 855,0 MB, 383 modelli. Su 375 di quei modelli, disegnati insieme con il sole e le ombre, zero pixel diversi; spegnendo le ombre ne cambiano molti, quindi la prova le vede.
+- **Limiti:** altri modelli hanno superfici miste: la loro copia serve in parte e resta. Una vernice che diventa piena dopo il caricamento farebbe ombra dal modello intero: stessa immagine, ombra un poco più lenta.
+- **Verdetto:** **Buona**, guadagno piccolo e invisibile. Memoria sul PC da confermare.
+
 ### Muri che nascondono nel porto
 - **Che cosa fa:** Quello che sta dietro muri, tetti e rocce non viene disegnato (occlusion culling).
 - **Stato:** nel porto di prova.
@@ -432,27 +447,12 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** Le armi, gli oggetti rapidi e i vestiti tengono nei loro dati solo il nome del modello: le immagini entrano in memoria quando qualcosa li mostra ed escono quando nessuno li usa più.
 - **Stato:** in gioco.
 - **Dove sta:** `src/data/lazy_scene.gd`, usata da `Weapon`, `WeaponPart`, `WeaponFamily`, `SlingAmmoData`, `QuickToolData` e `Outfit`; il corpo vecchio di Wren in `src/gameplay/player/old_body.tscn`, scelto da `Player._choose_body`; test `tests/unit/player/test_wren_memory.gd`.
-- **Costo:** nessuno a schermo. Fps in QHD prima e dopo da misurare sul PC.
+- **Costo:** nessuno: a memoria libera gli stessi fps, in QHD e in Full HD.
 - **Fonte:** inventata.
-- **Esito in breve:** circa 1 GB di memoria video in meno nel porto, stima dalla lente
+- **Esito in breve:** 1,1 GB di memoria in meno nel porto e niente crollo in QHD quando la memoria si riempie
 - **Problema:** con il Wren realistico acceso, il vecchio corpo e tutte le sue armi erano nascosti ma caricati: `player.tscn` e `player_stats.tres` li nominavano, e Godot carica tutto ciò che un file nomina.
 - **Come funziona:** nei `.tres` il modello è un percorso di testo (`hero_scene_path`), non un collegamento. La proprietà con il nome di prima (`hero_scene`) lo carica quando qualcuno la legge. Con il Wren realistico nessuno la legge.
 - **Come si usa:** per sapere se un modello c'è si guarda il percorso (`hero_scene_path.is_empty()`), perché leggere `hero_scene` lo carica. Ciò che serve all'improvviso si tiene pronto prima, come `EquipmentRig._keep_at_hand`. Uno strumento che ha bisogno del corpo vecchio spegne `game/wren/realistic` prima di creare Wren.
-- **Misurato:** lente della memoria sul PC dell'1/1/2027, prima della modifica: vecchio Wren 345 MB, armi 372 MB, superfici delle armi 224 MB, oggetti rapidi 64 MB. Dopo, nessuno di questi file è più collegato alla scena del porto né resta in memoria con Wren in scena. Prova sul PC in QHD con 768 MB occupati apposta: 34-44 fps con quelle immagini caricate, 49-71 senza. Immagini di Wren (fodero, mano, colpo, corsa) identiche pixel per pixel, in una scena di prova con texture ridotte.
+- **Misurato:** lente della memoria sul PC dell'1/1/2027, prima della modifica: vecchio Wren 345 MB, armi 372 MB, superfici delle armi 224 MB, oggetti rapidi 64 MB. Dopo, nessuno di questi file è più collegato alla scena del porto né resta in memoria con Wren in scena. PC, 4 viste ferme a mezzogiorno, FSR 2 al 67%, 3 giri alternati (29e5b2c68 e 87f3a5c3e): in QHD con 768 MB occupati apposta da 21-25 a 49-71 fps, 1% peggiore da 13-21 a 45-62; in Full HD da 65-93 a 68-103. A memoria libera 50-73 in QHD prima e dopo. Memoria del gioco in QHD da 4.822 a 3.734 MB. Immagini di Wren (fodero, mano, colpo, corsa) identiche pixel per pixel, in una scena di prova con texture ridotte.
 - **Limiti:** basta un `preload` o un collegamento in una scena per riportare tutto in memoria: il test segue i collegamenti dal giocatore e dice chi li ha rimessi.
-- **Verdetto:** **Buona per la memoria**, da misurare per la fluidità.
-
-### Copie per le ombre che nessuno legge
-- **Che cosa fa:** Toglie dalla memoria video la seconda copia dei modelli quando il motore non può usarla.
-- **Stato:** nel porto di prova.
-- **Dove sta:** [shadow_twins.gd](../../src/levels/narrows_porto/shadow_twins.gd), chiamato alla fine della costruzione da [narrows_zone.gd](../../src/levels/narrows_porto/zone/narrows_zone.gd); test `tests/unit/levels/test_shadow_twins.gd`.
-- **Costo:** nessuno a schermo; un controllo solo al caricamento (0,22 s in cloud).
-- **Fonte:** adattata. Regola `uses_shared_shadow_material()` di Godot 4.7.2.
-- **Immagine:** [guarda l'immagine](../../production/qa/evidence/narrows-porto/copie-per-ombre-prima-dopo-2027-01-02.jpg)
-- **Esito in breve:** 33 MB di memoria video in meno, stessa immagine
-- **Problema:** l'importazione aggiunge a ogni modello una copia della forma per ombre e profondità. Nel porto sono 1.203 copie, 190 MB. Con foglie che si muovono, stoffe a due facce e bordi ritagliati il motore disegna sempre il modello intero, e la copia resta inutile.
-- **Come funziona:** a porto costruito guarda i materiali di chi mostra ogni modello. Se nessuno può leggere la copia, la toglie. Basta un solo uso possibile per tenerla.
-- **Come si usa:** chi cambia la regola del motore (nuova versione di Godot) ricontrolla `uses_shared_shadow_material()` in `scene_shader_forward_clustered.h`.
-- **Misurato:** cloud, porto con le PR 1064, 1065 e 1068: buffer da 887,8 a 855,0 MB, 383 modelli. Su 375 di quei modelli, disegnati insieme con il sole e le ombre, zero pixel diversi; spegnendo le ombre ne cambiano molti, quindi la prova le vede.
-- **Limiti:** altri modelli hanno superfici miste: la loro copia serve in parte e resta. Una vernice che diventa piena dopo il caricamento farebbe ombra dal modello intero: stessa immagine, ombra un poco più lenta.
-- **Verdetto:** **Buona**, guadagno piccolo e invisibile. Memoria sul PC da confermare.
+- **Verdetto:** **Buona.** Non rende il gioco più veloce a memoria libera, ma toglie il crollo quando la scheda è piena.
