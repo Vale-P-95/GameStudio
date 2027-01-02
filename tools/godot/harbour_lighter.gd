@@ -12,7 +12,6 @@ const Weigh := preload("res://tools/godot/harbour_weigh.gd")
 const BEFORE := "nessun alleggerimento (com'era prima)"
 const GRASS := "ombre leggere dell'erba"
 const ROOMS := "stanze lontane leggere"
-const ROCKS := "rocce lontane leggere"
 ## The trees: how much they cost, pines and the others.
 const PINES := "tutti i pini"
 const TREES := "corbezzoli, lecci e Hawserwood"
@@ -39,7 +38,6 @@ func _find_voices() -> void:
 		_voices.erase(title)
 	var grass: Array = []
 	var rooms: Array = []
-	var rocks: Array = []
 	var needles: Array = []
 	var still: Array = []
 	for one in _level.find_children("*", "", true, false):
@@ -48,16 +46,13 @@ func _find_voices() -> void:
 			needles.append([one, &"sharp_needles", false])
 		elif one is LitRoom:
 			rooms.append([one, &"lightened", false])
-	for rock in Weigh.rocks_of(_level):
-		rocks.append([rock, &"lod_bias", Weigh.WHOLE_ROCK])
 	for leaves in ShorePlants.still_leaves():
 		still.append([leaves, &"shader", ShorePlants.LEAVES])
 	_say(GRASS, grass)
 	_say(SHARP, needles)
 	_say(STILL, still)
 	_say(ROOMS, rooms)
-	_say(ROCKS, rocks)
-	_say(BEFORE, grass + needles + still + rooms + rocks)
+	_say(BEFORE, grass + needles + still + rooms)
 	_say("interni delle stanze", _rooms_hidden())
 	var pines: Array = []
 	for path in PINE_NODES:

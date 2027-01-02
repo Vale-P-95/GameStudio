@@ -10,8 +10,8 @@
 
 **Impatto:** Circa 960.000 triangoli di roccia senza livelli lontani; nella pineta mezzo milione di troppo fra vista e ombre
 
-**Soluzione:** `rock_import.gd` toglie UV e tangenti all'importazione e genera i livelli, per il colore e per l'ombra
+**Soluzione:** Provato `rock_import.gd`, che toglie UV e tangenti all'importazione e genera i livelli. Sul PC vale 0,0-0,4 fps, dentro il rumore: tolto dal gioco (PR 1069)
 
 **Regola nata:** Un modello che non usa le UV si esporta senza. Dopo l'importazione di un modello grande si controlla che i livelli ci siano davvero
 
-**Stato:** Corretto
+**Stato:** Chiuso: la correzione non dà fps, le rocce restano intere

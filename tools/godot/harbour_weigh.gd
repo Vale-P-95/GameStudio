@@ -45,17 +45,13 @@ const PLAIN_WITHOUT: Array[StringName] = [
 ]
 
 ## What can be taken back while it runs, to compare.
-const TECHNIQUES: Array[String] = ["erba", "aghi", "vento", "stanze", "rocce"]
-const ROCK_MESHES: Array[String] = ["rupe_fondo", "cava", "roccia_lame", "roccia_secca"]
+const TECHNIQUES: Array[String] = ["erba", "aghi", "vento", "stanze"]
 const FRAMES := 6
 ## What is nearer than this (m) may throw its shadow into the picture from behind.
 const NEARBY := 30.0
-## A rock with this lod_bias never steps down to a lighter level.
-const WHOLE_ROCK := 1000.0
 ## Seconds of the world before it stops for the pictures: the eye gets used to the light.
 const SETTLE := 1.5
 
-var _rocks: Array[MeshInstance3D] = []
 var _out: Dictionary = {}
 var _folder := ""
 var _level: NarrowsZone
@@ -90,7 +86,6 @@ func _ready() -> void:
 	_level = (load(ZONE) as PackedScene).instantiate()
 	_level.with_player = false
 	add_child(_level)
-	_rocks = rocks_of(_level)
 	if args.has("prima"):
 		_lighten([])
 	if not args.has("foto"):
@@ -136,17 +131,6 @@ func _ready() -> void:
 	get_tree().quit()
 
 
-static func rocks_of(level: Node) -> Array[MeshInstance3D]:
-	var rocks: Array[MeshInstance3D] = []
-	for drawn: MeshInstance3D in level.find_children("*", "MeshInstance3D", true, false):
-		for i in drawn.mesh.get_surface_count() if drawn.mesh else 0:
-			var worn := drawn.mesh.surface_get_material(i)
-			if worn != null and worn.resource_name in ROCK_MESHES:
-				rocks.append(drawn)
-				break
-	return rocks
-
-
 ## Keeps only the techniques named in `on`.
 func _lighten(on: Array) -> void:
 	for one in _level.find_children("*", "", true, false):
@@ -157,8 +141,6 @@ func _lighten(on: Array) -> void:
 			one.lightened = on.has("stanze")
 	for leaves in ShorePlants.still_leaves():
 		leaves.set(&"shader", ShorePlants.STILL_LEAVES if on.has("vento") else ShorePlants.LEAVES)
-	for rock in _rocks:
-		rock.lod_bias = 1.0 if on.has("rocce") else WHOLE_ROCK
 
 
 func _take(spot: Vector4, title: String, steps: int) -> void:
