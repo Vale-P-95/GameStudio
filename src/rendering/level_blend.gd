@@ -94,13 +94,17 @@ var _waiting: Array[Node] = []
 ## Paints that leave out pixels, by the paint they stand for, and their shaders by code.
 var _twins: Dictionary[Material, ShaderMaterial] = {}
 var _shaders: Dictionary[String, Shader] = {}
-## Pairs of twin and kind of mesh already drawn once.
+## Pairs of twin and kind of mesh already drawn once, in each way of making the picture.
 var _warmed: Dictionary[String, bool] = {}
+## The way the picture was made when the twins were last drawn (picture_of).
+var _picture := Vector2i(-1, -1)
 ## How many changes wear the twins of a shared mesh right now.
 var _dressed: Dictionary[Mesh, int] = {}
 
 
 func _ready() -> void:
+	# After those who change a paint in this same frame, as ShorePlants does with the needles.
+	process_priority = 1
 	_waiting = get_parent().find_children("*", "GeometryInstance3D", true, false)
 	get_tree().node_added.connect(_on_node_added)
 
@@ -135,6 +139,8 @@ func _process(delta: float) -> void:
 	if not _waiting.is_empty():
 		_take_in(_waiting)
 		_waiting = []
+	elif picture_of(get_viewport()) != _picture:
+		_warm_up(_all_switches())
 	_go_on(delta)
 	var view := camera.get_frustum()
 	if step > CUT:
@@ -257,22 +263,31 @@ func _take_in(nodes: Array[Node]) -> void:
 			_put_off(switch)
 
 
+## What of the picture asks for other programs of the same paint: the samples of its edges, and
+## whether it is rebuilt from the frames before. The engine makes them again by itself only for what
+## stands in the land, and the twins are worn by nothing while nothing changes.
+static func picture_of(view: Viewport) -> Vector2i:
+	var rebuilt := view.use_taa or view.scaling_3d_mode == Viewport.SCALING_3D_MODE_FSR2
+	return Vector2i(view.msaa_3d, int(rebuilt))
+
+
+func _all_switches() -> Array[Switch]:
+	var all: Array[Switch] = []
+	for stretch in _due:
+		all.append_array(_due[stretch])
+	all.append_array(_movers)
+	all.append_array(_changing)
+	return all.filter(_is_alive)
+
+
 ## Draws once each new pair of twin and kind of mesh. Compiled at the first change, they would
-## make the game stop for a moment while one walks.
+## make the game stop for a moment while one walks. Done again when the picture is made another way.
 func _warm_up(switches: Array[Switch]) -> void:
+	_picture = picture_of(get_viewport())
 	var camera := get_viewport().get_camera_3d()
 	if camera == null or not warms or DisplayServer.get_name() == "headless":
 		return
-	var holder := Node3D.new()
-	for switch in switches:
-		for node in switch.near + switch.far:
-			if _is_bare_shadow(node):
-				_warm(holder, node, TwinCode.shade())
-				continue
-			for material in paints_of(node):
-				var twin := twin_of(material)
-				if twin != material:
-					_warm(holder, node, twin as ShaderMaterial)
+	var holder := _samples_of(switches)
 	if holder.get_child_count() == 0:
 		holder.free()
 		return
@@ -284,13 +299,34 @@ func _warm_up(switches: Array[Switch]) -> void:
 		holder.queue_free()
 
 
+## One speck for each pair of `switches` not yet drawn in the picture as it is made now.
+func _samples_of(switches: Array[Switch]) -> Node3D:
+	var holder := Node3D.new()
+	for switch in switches:
+		for node in switch.near + switch.far:
+			if _is_bare_shadow(node):
+				_warm(holder, node, TwinCode.shade())
+				continue
+			for material in paints_of(node):
+				var twin := twin_of(material)
+				if twin != material:
+					_warm(holder, node, twin as ShaderMaterial)
+	return holder
+
+
 func _warm(holder: Node3D, node: GeometryInstance3D, twin: ShaderMaterial) -> void:
 	var mesh := mesh_of(node)
 	if mesh == null:
 		return
 	var key := (
-		"%d %s %d %s"
-		% [twin.shader.get_instance_id(), node.get_class(), node.cast_shadow, vertex_kind(mesh)]
+		"%s %d %s %d %s"
+		% [
+			picture_of(get_viewport()),
+			twin.shader.get_instance_id(),
+			node.get_class(),
+			node.cast_shadow,
+			vertex_kind(mesh),
+		]
 	)
 	if _warmed.has(key):
 		return

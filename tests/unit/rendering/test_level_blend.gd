@@ -222,3 +222,33 @@ func test_a_twin_follows_the_shader_of_its_paint() -> void:
 	var first := (blend.twin_of(paint) as ShaderMaterial).shader
 	paint.shader = ShorePlants.SHARP_NEEDLES
 	assert_object((blend.twin_of(paint) as ShaderMaterial).shader).is_not_same(first)
+
+
+## The twins were prepared while the land opened; then FSR 2 came on, and every first change stopped
+## the game for the time of a new program.
+func test_twins_are_prepared_again_when_the_picture_is_made_another_way() -> void:
+	var view: SubViewport = auto_free(SubViewport.new())
+	add_child(view)
+	var land := Node3D.new()
+	view.add_child(land)
+	var near := _level(0.0, BORDER)
+	near.material_override = StandardMaterial3D.new()
+	near.reparent(land)
+	_blend = LevelBlend.new()
+	land.add_child(_blend)
+	var found := LevelBlend.switches_of([near] as Array[Node])
+	assert_int(_samples(found)).is_equal(1)
+	assert_int(_samples(found)).is_equal(0)
+	view.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2
+	assert_int(_samples(found)).is_equal(1)
+	view.msaa_3d = Viewport.MSAA_2X
+	assert_int(_samples(found)).is_equal(1)
+	# Back to one already seen: nothing to make.
+	view.msaa_3d = Viewport.MSAA_DISABLED
+	view.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+	assert_int(_samples(found)).is_equal(0)
+
+
+func _samples(switches: Array[LevelBlend.Switch]) -> int:
+	var holder: Node3D = auto_free(_blend._samples_of(switches))
+	return holder.get_child_count()
