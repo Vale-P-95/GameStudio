@@ -3,6 +3,7 @@
 ##   godot --path . --rendering-method forward_plus --resolution 1280x720 \
 ##     res://tools/godot/narrows_wider_shots.tscn -- <folder> [names, by comma]
 ## With `nave` after the names a cog in true size lies alongside the mole.
+## With `marea=0.67` the sea stands at that height (m).
 ## With `gioco:` before a name the camera is the one of the game, behind her.
 extends Node
 
@@ -120,6 +121,57 @@ const VIEWS: Dictionary[String, Array] = {
 	"saline_scala": [Vector3(102.2, 16.5, -42.3), Vector3(0.1, 0, 1)],
 	"saline_aia": [Vector3(103, 1.25, 1), Vector3(-0.8, 0, -0.5)],
 	"saline_vasche": [Vector3(105, 1.2, -11), Vector3(0, 0, -1)],
+	# The same frames as the pictures of the approved sheets, and close ones.
+	"saline_tavola1":
+	[
+		Vector3(105, 1.2, -21.3),
+		Vector3(0, 0, 1),
+		Vector3(108.5, 9.5, -37),
+		Vector3(104.5, 0, -12),
+		62.0
+	],
+	"saline_tavola2":
+	[Vector3(105, 1.2, -21.3), Vector3(0, 0, 1), Vector3(134, 17, 12), Vector3(102, 1, -18), 50.0],
+	"saline_tavola4":
+	[
+		Vector3(105, 1.2, -21.3),
+		Vector3(0, 0, 1),
+		Vector3(113.6, 3.1, -9.0),
+		Vector3(110.5, 1.3, -20),
+		68.0
+	],
+	"saline_uova":
+	[
+		Vector3(105, 1.2, -21.3),
+		Vector3(0, 0, 1),
+		Vector3(99.3, 2.35, -11.3),
+		Vector3(97.9, 0.95, -13.1),
+		50.0
+	],
+	"saline_uova_seconda":
+	[
+		Vector3(105, 1.2, -21.3),
+		Vector3(0, 0, 1),
+		Vector3(109.0, 2.35, -22.3),
+		Vector3(107.8, 1.05, -24.0),
+		50.0
+	],
+	"saline_bocca":
+	[
+		Vector3(105, 1.2, -21.3),
+		Vector3(0, 0, 1),
+		Vector3(123.0, 2.4, -19.5),
+		Vector3(117.5, 0.3, -16),
+		55.0
+	],
+	"saline_sentiero":
+	[
+		Vector3(60, 1.0, 6.3),
+		Vector3(1, 0, -0.2),
+		Vector3(43, 3.4, 11.5),
+		Vector3(66, 0.5, 4.0),
+		60.0
+	],
 	"ciglio_alto":
 	[
 		Vector3(60.5, 34, -71.5),
@@ -157,6 +209,9 @@ func _ready() -> void:
 			level.get_node(path).free()
 	add_child(level)
 	(level.get_node("Overlay") as CanvasLayer).visible = false
+	for arg in args:
+		if arg.begins_with("marea="):
+			(level.get_node("Sea") as HarbourSea).level = arg.trim_prefix("marea=").to_float()
 	if args.has("nave"):
 		_moor_a_cog(level)
 	for title in names:

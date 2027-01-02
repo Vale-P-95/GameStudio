@@ -333,10 +333,10 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 47 | 18 | 14 |
 | [Telecamera](#telecamera) | 6 | 2 | 3 |
-| [Edifici e oggetti](#edifici-e-oggetti) | 33 | 5 | 27 |
+| [Edifici e oggetti](#edifici-e-oggetti) | 34 | 5 | 28 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
 | [Suono e musica](#suono-e-musica) | 10 | 3 | 3 |
-| [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 23 |  | 1 |
+| [Strumenti di misura e controllo](#strumenti-di-misura-e-controllo) | 24 |  | 1 |
 
 ### Pioggia e bagnato
 
@@ -757,6 +757,7 @@ Schede complete: [tecniche/edifici.md](tecniche/edifici.md)
 | <a id="piante-da-raccogliere-negli-orti"></a>[Piante da raccogliere negli orti](tecniche/edifici.md#piante-da-raccogliere-negli-orti) | nel porto di prova | quattro piante curative con sagoma e colore diversi, riconoscibili da lontano, da raccogliere o masticare per un effetto a tempo. |
 | <a id="locanda-da-fuori-intonaco-che-cade-sulla-pietra-vite-a-foglie-vere-tavole-intagliate"></a>[Locanda da fuori: intonaco che cade sulla pietra, vite a foglie vere, tavole intagliate](tecniche/edifici.md#locanda-da-fuori-intonaco-che-cade-sulla-pietra-vite-a-foglie-vere-tavole-intagliate) | nel porto di prova | L'esterno della locanda con frontone, camino, scuri, portale, pergola con la vite, due tavoli con le panche e due botti, al posto dei blocchi grigi. |
 | <a id="molo-vecchio-conci-a-secco-fasce-della-marea-e-cose-che-galleggiano"></a>[Molo vecchio: conci a secco, fasce della marea e cose che galleggiano](tecniche/edifici.md#molo-vecchio-conci-a-secco-fasce-della-marea-e-cose-che-galleggiano) | nel porto di prova | il molo con il gancio (D-132, D-136), 12 m più al largo (D-146), al posto dei blocchi grigi: muro e parapetto di granito, lastricato, scala d'attracco, riparo del guardiano, segnale di fuoco, merci, breccia, massi appesi alle botti, alga che di notte si accende. |
+| <a id="saline-vasche-nella-roccia-pozzo-che-si-riempie-con-la-marea-uova-che-dicono-quanto-è-salata-lacqua"></a>[Saline: vasche nella roccia, pozzo che si riempie con la marea, uova che dicono quanto è salata l'acqua](tecniche/edifici.md#saline-vasche-nella-roccia-pozzo-che-si-riempie-con-la-marea-uova-che-dicono-quanto-è-salata-lacqua) | nel porto di prova | la prima parte delle saline (D-132) al posto dei blocchi grigi: roccia, sentiero dalla spiaggia, quattro vasche, tre chiuse, pozzo di mare con la sua bocca, bilanciere, canale, mucchi di sale, rastrello, uova di terracotta. Casa del sale, aia, scala e rupe sono ancora grigie. |
 
 ### Modelli, Blender e tavole
 
@@ -820,6 +821,7 @@ Schede complete: [tecniche/strumenti.md](tecniche/strumenti.md)
 | <a id="camminata-anti-pop-in-popin_walk"></a>[Camminata anti pop-in (`popin_walk`)](tecniche/strumenti.md#camminata-anti-pop-in-popin_walk) | strumento in uso | Fa camminare Wren e segna ogni scatto e ogni comparsa improvvisa. |
 | <a id="collaudatore-della-telecamera"></a>[Collaudatore della telecamera](tecniche/strumenti.md#collaudatore-della-telecamera) | strumento in uso | Misura quando la telecamera entra nei muri, sott'acqua o dentro Wren. |
 | <a id="collaudatore-automatico"></a>[Collaudatore automatico](tecniche/strumenti.md#collaudatore-automatico) | strumento in uso | Gira da solo per una terra e segnala buchi, incastri e oggetti fuori posto. |
+| <a id="copia-leggera-per-provare-il-codice-senza-file-pesanti"></a>[Copia leggera per provare il codice senza file pesanti](tecniche/strumenti.md#copia-leggera-per-provare-il-codice-senza-file-pesanti) | strumento in uso | prova gli script dove i file Git LFS sono solo puntatori, come nel cloud di Codex. |
 | <a id="import-riusato-e-test-in-parallelo-nella-ci"></a>[Import riusato e test in parallelo nella CI](tecniche/strumenti.md#import-riusato-e-test-in-parallelo-nella-ci) | strumento in uso | Evita di reimportare i modelli non cambiati e divide i test in gruppi. |
 | <a id="laboratorio-della-luce"></a>[Laboratorio della luce](tecniche/strumenti.md#laboratorio-della-luce) | strumento in uso | Prova luce e colori di una terra senza ricaricarla ogni volta. |
 | <a id="film-di-godot-con-prova-di-un-secondo"></a>[Film di Godot con prova di un secondo](tecniche/strumenti.md#film-di-godot-con-prova-di-un-secondo) | strumento in uso | Gira un filmato con Godot e prima controlla con un secondo di prova che tutto funzioni. |
