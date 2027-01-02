@@ -125,4 +125,6 @@ Pesi calcolati da misure e materiali, da rivedere con gli oggetti veri del porto
 
 **Non fatto:** reti; oggetti messi davvero nel porto (quali e dove: da scegliere); vento sugli oggetti; movimento di nuoto; misura sul PC.
 
+**Per accenderla nelle prove:** parola `acqua_viva` dopo `--` nell'avvio, come per la marea.
+
 **Prove:** `tests/unit/levels/test_wader_forces.gd`, `tests/integration/levels/test_sea_drift.gd`. **Filmati:** `tools/godot/harbour_tide_film.tscn` con `harbour_water_film.json`.

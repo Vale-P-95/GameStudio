@@ -80,7 +80,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Fonte:** scritta da noi: spinta di Archimede a punti; corrente lungo la spiaggia da Longuet-Higgins (1970), a memoria.
 - **Come funziona:** gli urti sono di Jolt, acqua e peso si calcolano a ogni passo. Una cassa a listelli si riempie e si abbassa. Al massimo 8 oggetti per volta, entro 22 m, hanno il calcolo intero; gli altri seguono solo le onde; ciò che è fermo dorme finché l'acqua non basta a muoverlo.
 - **Limiti:** le reti mancano. Le onde di scia non spingono gli oggetti: le calcola la scheda video e il gioco non le rilegge. Il vento non li sposta.
-- **Imparato:** la velocità per capire se un oggetto è fermo va letta prima di aggiungere il peso, o non dorme mai. Jolt addormenta anche da solo: va controllato `sleeping`, non solo il nostro stato. Su una spiaggia in pendenza una botte rotola per sempre senza l'attrito della sabbia.
+- **Imparato:** la velocità per capire se un oggetto è fermo va letta prima di aggiungere il peso, o non dorme mai. Jolt addormenta anche da solo: va controllato `sleeping`, non solo il nostro stato. L'orologio del mare deve avanzare con la fisica e l'acqua va disegnata in ritardo come i corpi, o gli oggetti sembrano staccati dall'acqua. Su una spiaggia in pendenza una botte rotola per sempre senza l'attrito della sabbia.
 
 ### Acqua che spinge e sostiene Wren
 - **Che cosa fa:** Più l'acqua è alta, più Wren va piano; le onde la spingono, la corrente la porta e dove non tocca galleggia.
