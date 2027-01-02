@@ -1,0 +1,395 @@
+## What goes up and down with the tide in the harbour: the sailing boat under the crane, the raft
+## with its rope, and the two landings built high enough for full water (D-141, step 3 of
+## design/levels/narrows/maree.md). They take the place of the boat on trestles and of the low
+## landings only while the tide is on; without it everything stands as it always stood.
+##
+## The model comes from tools/blender/narrows_porto/zone/marea_pezzi.py.
+class_name TideWorks
+extends FinishedCorner
+
+const ROPE := "res://assets/art/environments/narrows_porto/corda.tres"
+const HULL := "BarcaMarea"
+## The mast of the boat on trestles: the same one, with the boat.
+const MAST := "BarcaVelaAlbero"
+const LANDINGS: Array[String] = ["Pontile", "Secca"]
+const LOW_LANDINGS: Array[String] = ["pontile della", "palo del pontile"]
+## The boat of the grey plan: its pieces, and where they are.
+const GREY_BOAT: Array[String] = ["barca a vela", "albero", "puntello"]
+const GREY_ROOM := AABB(Vector3(4.0, -1.0, 1.4), Vector3(8.0, 8.0, 3.6))
+
+## The boat seen from above: its middle and its half sides (m).
+const BOAT := Vector2(8.0, 3.2)
+const BOAT_HALF := Vector2(3.4, 1.1)
+## Under its keel in the plan, and the sand it settles on (m).
+const KEEL := 0.357
+const SAND := 0.02
+## How deep it sits in the water (m), and how much more than that lifts it upright.
+const DRAUGHT := 0.4
+const UPRIGHT := 0.12
+## Dry, it leans on the leg toward the sea (rad).
+const LEAN := 0.105
+## Boards of the hold and highest of the rim, from under the keel (m).
+const BOARDS := 0.203
+const RIM := 1.64
+## How much of a wave it takes: it is longer than most of them.
+const TAKES := 0.5
+## Half the inside of the hull at the height of LID, every half metre from the bow (m): no water
+## is drawn inside it.
+const INSIDE := [0.14, 0.37, 0.58, 0.74, 0.84, 0.89, 0.89, 0.84, 0.74, 0.58, 0.37, 0.14]
+const INSIDE_HALF := 2.75
+const LID := 0.52
+## The bitts its two lines go from, and where they are made fast: the lowest ring in the wall of
+## the quay and a stake in the sand.
+const BITTS: Array[Vector3] = [Vector3(-1.98, 1.49, -0.69), Vector3(1.73, 1.45, -0.77)]
+const FAST: Array[Vector3] = [Vector3(2.86, 1.2, 0.17), Vector3(13.28, 0.92, 2.05)]
+const STAKE := Vector3(13.2, 0.0, 2.0)
+## Rope left over in them when they are stretched the most (share of it), and its half thickness.
+const SLACK := 0.02
+const LINE_RADIUS := 0.013
+const LINE_PIECES := 14
+
+## The deck of the raft over the water, and its casks under the deck (m).
+const RAFT_DECK := 0.6
+const RAFT_DEEP := 0.98
+## The ends of its casks from its middle (m).
+const RAFT_CASKS := Vector2(1.39, 1.03)
+## It floats all the way across from here up (m): under it, the ford is open.
+const RAFT_SAILS := -0.45
+const RAFT_TAKES := 0.35
+const WHEEL_HEIGHT := 1.4
+## How far under the wheels the stones hang with the raft at its deck of today (m).
+const STONES := 0.55
+
+## The landings: deck and steps, as in marea_pezzi.py.
+const DECK := 0.95
+const DECK_THICK := 0.2
+const TREAD := 0.28
+const RISE := 0.2
+
+var _level: NarrowsPorto
+var _sea: HarbourSea
+var _crane: HarbourCrane
+var _raft: ZoneCarrier
+var _raft_works: RaftWorks
+var _wheels: TideWheels
+var _stones: Array[Node3D] = []
+var _boat: AnimatableBody3D
+var _lines: Array[ArrayMesh] = []
+var _lengths := PackedFloat32Array()
+var _drawn_at := Transform3D(Basis.IDENTITY, Vector3.INF)
+## Shapes that stop her with the tide, and those that do without.
+var _with: Array[CollisionShape3D] = []
+var _without: Array[CollisionShape3D] = []
+var _hidden: Array[Node3D] = []
+var _crane_before: Array = []
+var _raft_before := Vector2.ZERO
+
+
+## Takes its place in the finished `level`. Call once, after the crane and the raft are there.
+func serve(level: NarrowsPorto) -> void:
+	_level = level
+	_sea = level.get_node("Sea")
+	_crane = level.get_node("Gru")
+	_raft = level.get_node("Zattera")
+	_raft_works = level.get_node("ZatteraBotti")
+	_crane_before = [_crane.boat, _crane.hold_floor, _crane.boat_rim]
+	_raft_before = Vector2(_raft.near.y, _raft.far.y)
+	_build_boat()
+	_build_lines()
+	_build_wheels()
+	_build_landings()
+	for title in LANDINGS:
+		_hidden.append(level.get_node(title))
+	for shape: CollisionShape3D in level.get_node("Collisions").get_children():
+		if LOW_LANDINGS.any(func(title: String) -> bool: return shape.name.begins_with(title)):
+			_without.append(shape)
+	level.tide.switched.connect(_switch)
+	_switch(level.tide.active)
+
+
+func _switch(on: bool) -> void:
+	visible = on
+	for old in _hidden:
+		old.visible = not on
+	for shape in _with:
+		shape.set_deferred(&"disabled", not on)
+	for shape in _without:
+		shape.set_deferred(&"disabled", on)
+	_raft_works.run_over(_wheels if on else null)
+	set_physics_process(on)
+	if on:
+		_settle()
+		return
+	_crane.boat_lies(_crane_before[0], _crane_before[1], _crane_before[2])
+	_raft.aground = false
+	_raft.float_at(_raft_before.x, _raft_before.y)
+	_raft_works.guard_at(_raft_before.x)
+
+
+func _physics_process(_delta: float) -> void:
+	_settle()
+
+
+func _process(delta: float) -> void:
+	if sun != null:
+		super(delta)
+	if not visible or _boat == null:
+		return
+	_stones[0].position = _wheels.stone_near
+	_stones[1].position = _wheels.stone_far
+	var at := _boat.get_global_transform_interpolated()
+	var moved := at.origin.distance_to(_drawn_at.origin)
+	if moved > RaftWorks.MOVED or absf(at.basis.y.z - _drawn_at.basis.y.z) > RaftWorks.MOVED:
+		_drawn_at = at
+		for i in _lines.size():
+			RaftWorks.lay(_lines[i], line_of(at * BITTS[i], FAST[i], _lengths[i]), LINE_RADIUS)
+
+
+## Everything where the sea of this moment puts it.
+func _settle() -> void:
+	var pose := boat_pose(_sea.level)
+	_crane.boat_lies(
+		Rect2(BOAT - BOAT_HALF, BOAT_HALF * 2.0).grow(RIM * sin(pose.y)),
+		pose.x + BOARDS + sin(pose.y) * HarbourCrane.BASKET,
+		pose.x + RIM + sin(pose.y) * BOAT_HALF.y
+	)
+	_boat.transform = _boat_at(pose, _wave(BOAT) * TAKES * afloat(_sea.level))
+	_raft.aground = _sea.level < RAFT_SAILS
+	var bob := _wave(Vector2(_raft.place().x, _raft.place().z)) * RAFT_TAKES
+	_raft.float_at(_raft_deck(_raft.near, bob), _raft_deck(_raft.far, bob))
+	_raft_works.guard_at(_raft.height())
+
+
+func _wave(at: Vector2) -> float:
+	return _sea.waves_at(at, _sea.time)
+
+
+## How much of the boat the sea carries at `level`: 0 on the sand, 1 afloat.
+static func afloat(level: float) -> float:
+	return smoothstep(0.0, UPRIGHT, level - SAND - DRAUGHT)
+
+
+## Where the keel is (m) and how much the boat leans (rad) with the still sea at `level`. The water
+## takes its weight before it lifts it: it comes upright first.
+static func boat_pose(level: float) -> Vector2:
+	var lifts := SAND + DRAUGHT
+	return Vector2(
+		maxf(SAND, level - DRAUGHT), LEAN * (1.0 - smoothstep(lifts - UPRIGHT, lifts, level))
+	)
+
+
+## The line of a rope `length` (m) long from `from` to `to`: what is left over hangs in the middle.
+static func line_of(from: Vector3, to: Vector3, length: float) -> PackedVector3Array:
+	var far := from.distance_to(to)
+	var low := sqrt(maxf(length - far, 0.0) * far * 0.375)
+	var line := PackedVector3Array()
+	for i in LINE_PIECES + 1:
+		var part := float(i) / LINE_PIECES
+		line.append(from.lerp(to, part) + Vector3.DOWN * 4.0 * low * part * (1.0 - part))
+	return line
+
+
+func _boat_at(pose: Vector2, bob: float) -> Transform3D:
+	return Transform3D(Basis(Vector3.RIGHT, pose.y), Vector3(BOAT.x, pose.x + bob, BOAT.y))
+
+
+## The deck of the raft at a stop: on the water, or on the bed under its casks.
+func _raft_deck(stop: Vector3, bob: float) -> float:
+	var bed := -INF
+	for x: float in [-1.0, 1.0]:
+		for z: float in [-1.0, 1.0]:
+			var cask := Vector2(stop.x, stop.z) + Vector2(x, z) * RAFT_CASKS
+			bed = maxf(bed, _sea.sea_at(cask).a)
+	return maxf(_sea.level + RAFT_DECK + bob, bed + RAFT_DEEP)
+
+
+func _build_boat() -> void:
+	_boat = _body("Boat")
+	for prefix: String in ["", FAR, SHADOW + "_"]:
+		var hull := find_child(prefix + HULL, true, false) as Node3D
+		hull.reparent(_boat, false)
+		var standing := _level.get_node("Barche")
+		_hidden.append(standing.find_child(prefix + HULL.replace("Marea", "Vela"), true, false))
+		var mast := standing.find_child(prefix + MAST, true, false) as Node3D
+		_hidden.append(mast)
+		var sailing := mast.duplicate() as Node3D
+		_boat.add_child(sailing)
+		sailing.position = -Vector3(BOAT.x, KEEL, BOAT.y)
+	for shape: CollisionShape3D in _level.get_node("Collisions").get_children():
+		if not _is_of_the_boat(shape):
+			continue
+		_without.append(shape)
+		if shape.name.begins_with(GREY_BOAT[2]):
+			continue
+		var carried := shape.duplicate() as CollisionShape3D
+		carried.position -= Vector3(BOAT.x, KEEL, BOAT.y)
+		_boat.add_child(carried)
+		_with.append(carried)
+	for to: float in [-1.0, 1.0]:
+		_with.append(_box(_boat, Vector3(0.14, 1.3, 0.14), Vector3(0.0, 0.79, to * 1.155)))
+	_boat.add_child(_lid())
+
+
+func _is_of_the_boat(shape: CollisionShape3D) -> bool:
+	if not GREY_BOAT.any(func(title: String) -> bool: return shape.name.begins_with(title)):
+		return false
+	var hull := shape.shape as ConvexPolygonShape3D
+	return GREY_ROOM.has_point(hull.points[0] if hull != null else shape.position)
+
+
+## Seen by nobody: it is drawn before the water and nearer than it, so none is seen in the hold.
+func _lid() -> MeshInstance3D:
+	var outline := PackedVector3Array()
+	var step := INSIDE_HALF * 2.0 / (INSIDE.size() - 1)
+	for i in INSIDE.size() - 1:
+		var x := i * step - INSIDE_HALF
+		var a: float = INSIDE[i]
+		var b: float = INSIDE[i + 1]
+		var corners: Array[Vector3] = [
+			Vector3(x, LID, -a),
+			Vector3(x + step, LID, -b),
+			Vector3(x + step, LID, b),
+			Vector3(x, LID, a),
+		]
+		for k: int in [0, 1, 2, 0, 2, 3]:
+			outline.append(corners[k])
+	var data := []
+	data.resize(Mesh.ARRAY_MAX)
+	data[Mesh.ARRAY_VERTEX] = outline
+	var plane := ArrayMesh.new()
+	plane.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, data)
+	var clear := StandardMaterial3D.new()
+	clear.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	clear.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	clear.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_ALWAYS
+	clear.cull_mode = BaseMaterial3D.CULL_DISABLED
+	clear.albedo_color = Color(0.0, 0.0, 0.0, 0.0)
+	clear.render_priority = -2
+	var drawn := MeshInstance3D.new()
+	drawn.name = "Lid"
+	drawn.mesh = plane
+	drawn.material_override = clear
+	drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return drawn
+
+
+## Two lines hold the boat when it floats: each is as long as its farthest pose asks.
+func _build_lines() -> void:
+	var worn: StandardMaterial3D = load(ROPE).duplicate()
+	worn.albedo_color = RaftWorks.HEMP
+	for i in BITTS.size():
+		var longest := 0.0
+		for name_of: String in HarbourTide.levels:
+			var at := _boat_at(boat_pose(HarbourTide.levels[name_of]), 0.0)
+			longest = maxf(longest, (at * BITTS[i]).distance_to(FAST[i]))
+		_lengths.append(longest * (1.0 + SLACK))
+		var drawn := MeshInstance3D.new()
+		drawn.name = "Line%d" % i
+		_lines.append(ArrayMesh.new())
+		drawn.mesh = _lines[i]
+		drawn.material_override = worn
+		drawn.visibility_range_end = _raft_works.rope_until
+		drawn.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+		add_child(drawn)
+	(find_child("Piolo", true, false) as Node3D).position = STAKE
+
+
+func _build_wheels() -> void:
+	var near := _raft_works.fast_near
+	var far := _raft_works.fast_far
+	_wheels = TideWheels.new(
+		Vector3(near.x, WHEEL_HEIGHT, near.z), Vector3(far.x, WHEEL_HEIGHT, far.z)
+	)
+	_wheels.cut(_raft_works.way(_raft.near), STONES)
+	for title: String in ["PesoPonente", "PesoSpiaggia"]:
+		_stones.append(find_child(title, true, false))
+
+
+## Decks, stairs and posts: her body goes up a slope over the steps, her feet find the steps.
+func _build_landings() -> void:
+	var body := _body("Landings")
+	var steps := _body("LandingSteps", NarrowsPorto.STEP_LAYER)
+	for spec: Dictionary in [
+		{
+			"sea": -9.4,
+			"land": -1.6,
+			"from": 5.0,
+			"to": 7.0,
+			"piles": [-9.0, -5.5, -2.4],
+			"down": 0.0
+		},
+		{
+			"sea": -24.0,
+			"land": -27.5,
+			"from": 4.7,
+			"to": 7.3,
+			"piles": [-24.16, -26.3],
+			"down": 0.5
+		},
+	]:
+		var out := signf(spec["sea"] - spec["land"])
+		var half: float = (spec["from"] + spec["to"]) * 0.5
+		var cut: float = spec["sea"] - out * TREAD * 3.0
+		_deck(body, spec["land"], cut, spec["from"], spec["to"])
+		_deck(body, cut, spec["sea"], spec["from"], half)
+		_stairs(body, steps, Vector3(cut, out, 3.0), Vector2(half, spec["to"]), RISE)
+		var treads := 4.0 if spec["down"] == 0.0 else 2.0
+		var rise: float = (DECK - spec["down"]) / (treads + 1.0)
+		var sides := Vector2(spec["from"], spec["to"])
+		_stairs(body, steps, Vector3(spec["land"], -out, treads), sides, rise, 1.0)
+		for x: float in spec["piles"]:
+			for z: float in [spec["from"], spec["to"]]:
+				_with.append(_box(body, Vector3(0.24, 4.5, 0.24), Vector3(x, -0.68, z)))
+
+
+func _deck(body: Node3D, a: float, b: float, from: float, to: float) -> void:
+	var size := Vector3(absf(b - a), DECK_THICK, to - from)
+	var at := Vector3((a + b) * 0.5, DECK - DECK_THICK * 0.5, (from + to) * 0.5)
+	_with.append(_box(body, size, at))
+
+
+## `run`: where the steps begin (x), which way they go down, how many. `more`: steps the slope goes
+## on for after the last one, down to the ground.
+func _stairs(
+	body: Node3D, steps: Node3D, run: Vector3, sides: Vector2, rise: float, more := 0.0
+) -> void:
+	var goes := (run.z + more) * TREAD
+	var falls := (run.z + more) * rise
+	var slope := ConvexPolygonShape3D.new()
+	var corners := PackedVector3Array()
+	for z: float in [sides.x, sides.y]:
+		for low: float in [0.0, DECK_THICK]:
+			corners.append(Vector3(run.x, DECK - low, z))
+			corners.append(Vector3(run.x + run.y * goes, DECK - falls - low, z))
+	slope.points = corners
+	var shape := CollisionShape3D.new()
+	shape.shape = slope
+	body.add_child(shape)
+	_with.append(shape)
+	for i in int(run.z):
+		var size := Vector3(TREAD, DECK_THICK, sides.y - sides.x)
+		var top := DECK - rise * (i + 1.0)
+		var x := run.x + run.y * TREAD * (i + 0.5)
+		var at := Vector3(x, top - DECK_THICK * 0.5, (sides.x + sides.y) * 0.5)
+		_with.append(_box(steps, size, at))
+
+
+func _body(title: String, layer := NarrowsPorto.WORLD_LAYER) -> AnimatableBody3D:
+	var body := AnimatableBody3D.new()
+	body.name = title
+	body.sync_to_physics = false
+	body.collision_layer = layer
+	body.collision_mask = 0
+	body.set_meta(&"floor", "wood")
+	add_child(body)
+	return body
+
+
+func _box(body: Node3D, size: Vector3, at: Vector3) -> CollisionShape3D:
+	var box := BoxShape3D.new()
+	box.size = size
+	var shape := CollisionShape3D.new()
+	shape.shape = box
+	shape.position = at
+	body.add_child(shape)
+	return shape

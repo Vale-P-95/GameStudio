@@ -385,6 +385,16 @@ func may_turn(from: float, to: float, bottom: float) -> bool:
 	return bottom > boat_rim + passes_over or not (is_over_boat(from) or is_over_boat(to))
 
 
+## The boat lies lower or higher now, afloat or on the sand, by `hull` (seen from above), with the
+## boards of its hold at `boards` and the highest of its rim at `rim` (m). A load left in the hold
+## is taken up with it.
+func boat_lies(hull: Rect2, boards: float, rim: float) -> void:
+	boat = hull
+	hold_floor = boards
+	boat_rim = rim
+	payout = minf(payout, longest(turn))
+
+
 func _bottom() -> float:
 	return position.y + sheave.y - payout - load_height
 
