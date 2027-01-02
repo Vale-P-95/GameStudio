@@ -97,6 +97,8 @@ Minore: la scala accanto al montacarichi, promessa nella scheda, manca nel grigi
 
 ## Ampliamento, un passo alla volta
 
+> **2/1/2027:** posizioni, misure e funzioni delle tre zone sono riviste in [zone-mancanti.md](zone-mancanti.md) (approvate, D-132). Valgono quelle.
+
 | Ordine | Zona | Area | Giro | Manca oggi | Peso stimato |
 | --- | --- | --- | --- | --- | --- |
 | 0 | Revisione dentro il porto | 0 | | Tutto quanto sopra | Basso |
