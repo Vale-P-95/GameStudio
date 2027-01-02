@@ -1,76 +1,122 @@
 ## Films boat, raft and landings with the tide, in the real harbour: a still camera while the sea
 ## goes from one height to another, or Wren walking and riding the raft.
 ##
-##   godot --path . --fixed-fps 24 --resolution 960x540 --write-movie out.avi \
-##     res://tools/godot/harbour_tide_film.tscn -- <shots.json> <shot> [still]
+##   godot --path . --fixed-fps 60 --resolution 960x540 \
+##     res://tools/godot/harbour_tide_film.tscn -- <shots.json> <shot,shot|all> <folder> [still]
 ##
 ## A shot: {"light": "narrows_dusk", "eye": [x,y,z], "at": [x,y,z], "fov": 50, "seconds": 8,
-## "sea": [from, to], "wren": [[x,z],...], "ride": 2, "far": true}. "ride": after that corner of hers
-## she waits for the raft to take her over; "far": the raft begins at the beach. With "still" it
-## saves two pictures, at the first and at the last height of the sea, and ends.
+## "sea": [from, to], "wren": [[x,z],...], "ride": 2, "far": true, "from": 3}. "ride": after that
+## corner of hers she waits for the raft to take her over; "far": the raft begins at the beach;
+## "from" begins that many seconds in. Frames land in <folder>/<shot>/0000.jpg, FPS a second;
+## with "still" only the first and the last.
 extends Node3D
 
 const LEVEL := preload("res://src/levels/narrows_porto/zone/narrows_zone.tscn")
+const FPS := 12
+const TICKS := 60
 const REACHED := 0.35
-## Frames before the picture counts: the lights and the shadows settle.
-const SETTLES := 12
+## Ticks before a shot begins, and pictures drawn before the first that counts: the shadows settle.
+const SETTLES := 40
+const WARMS := 3
+## Seconds the sea stands still at the two ends of a shot.
+const RESTS := 0.8
 const HELD := 12
 const PRESS_EVERY := 9
+## Left out, behind walls or out of the picture: the whole harbour takes more memory than the cloud
+## has without a graphics card (docs/errori/E-270102-il-porto-in-forward-su.md).
+const UNSEEN: Array[NodePath] = [
+	^"RelittoDentro", ^"Relitto", ^"Cantina", ^"Corderia", ^"Vedetta", ^"Orti"
+]
+const SHOWN: Array[String] = ["Rocks", "Boulders", "BeachEnd", "Pines", "PinetaAlberi"]
 
 var _level: NarrowsZone
+var _eye: Camera3D
 var _shot: Dictionary
 var _next := 1
-var _frame := 0
 var _held := 0
 var _nearest := INF
-var _still := ""
 
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	var shots: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(args[0]))
-	_shot = shots[args[1]]
-	_still = args[2] if args.size() > 2 else ""
+	var names := PackedStringArray(shots.keys()) if args[1] == "all" else args[1].split(",")
 	_level = LEVEL.instantiate()
 	_level.with_tide = true
+	_lighten()
 	add_child(_level)
-	for layer: CanvasLayer in get_tree().root.find_children("*", "CanvasLayer", true, false):
-		layer.visible = false
-	get_viewport().msaa_3d = Viewport.MSAA_4X
+	# Frames are far apart in time: what blends one with the next would leave trails.
+	get_viewport().msaa_3d = Viewport.MSAA_DISABLED
+	get_viewport().scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+	get_viewport().scaling_3d_scale = 1.0
+	_eye = Camera3D.new()
+	add_child(_eye)
+	_level.player.read_device_input = false
+	# Without a graphics card only the frames that are kept are drawn. It needs --fixed-fps.
+	RenderingServer.render_loop_enabled = false
+	for title in names:
+		_shot = shots[title]
+		await _film(args[2].path_join(title), args.size() > 3)
+	get_tree().quit()
+
+
+func _film(folder: String, still: bool) -> void:
+	DirAccess.make_dir_recursive_absolute(folder)
 	_level.show_light(_shot["light"])
 	_sea().level = _shot["sea"][0]
-	var eye := Camera3D.new()
-	eye.fov = _shot.get("fov", 50.0)
-	add_child(eye)
-	eye.look_at_from_position(_point("eye"), _point("at"))
-	eye.make_current()
-	_level.player.read_device_input = false
+	_eye.fov = _shot.get("fov", 50.0)
+	_eye.look_at_from_position(_point("eye"), _point("at"))
+	_eye.make_current()
 	_level.carriers[1].freed = true
 	_level.carriers[1]._along = 1.0 if _shot.get("far", false) else 0.0
+	_next = 1
+	_nearest = INF
 	if _shot.has("wren"):
 		_level._put(_corner(0), MovementMath.yaw_of(_corner(1) - _corner(0)))
-
-
-func _physics_process(_delta: float) -> void:
-	_frame += 1
-	var ticks := float(Engine.physics_ticks_per_second)
-	var share := clampf((_frame / ticks - 0.8) / (float(_shot["seconds"]) - 1.6), 0.0, 1.0)
-	if _still == "":
+	else:
+		_level.go_to(_level.start_place)
+	_eye.make_current()
+	for tick in SETTLES:
+		await get_tree().physics_frame
+	for warm in WARMS:
+		await _draw()
+	var seconds: float = _shot["seconds"]
+	var begins := int(float(_shot.get("from", 0.0)) * TICKS)
+	var every := int(float(TICKS) / FPS)
+	var last := int(seconds * TICKS)
+	var saved := 0
+	for tick in last + 1:
+		var share := clampf((float(tick) / TICKS - RESTS) / (seconds - RESTS * 2.0), 0.0, 1.0)
 		_sea().level = lerpf(_shot["sea"][0], _shot["sea"][1], smoothstep(0.0, 1.0, share))
-		if _frame / ticks >= float(_shot["seconds"]):
-			get_tree().quit()
-	if _shot.has("wren"):
-		_step()
+		if _shot.has("wren"):
+			_step()
+		await get_tree().physics_frame
+		var kept := tick in [0, last] if still else tick >= begins and tick % every == 0
+		if kept:
+			await _draw()
+			get_viewport().get_texture().get_image().save_jpg("%s/%04d.jpg" % [folder, saved], 0.93)
+			saved += 1
+			print(folder.get_file(), " ", saved, " at ", Time.get_ticks_msec() / 1000, " s")
 
 
-func _process(_delta: float) -> void:
-	if _still == "" or Engine.get_process_frames() % SETTLES != SETTLES - 1:
-		return
-	var second := Engine.get_process_frames() > SETTLES
-	get_viewport().get_texture().get_image().save_png("%s_%d.png" % [_still, int(second)])
-	_sea().level = _shot["sea"][1]
-	if second:
-		get_tree().quit()
+func _draw() -> void:
+	for layer: CanvasLayer in get_tree().root.find_children("*", "CanvasLayer", true, false):
+		layer.visible = false
+	RenderingServer.render_loop_enabled = true
+	await RenderingServer.frame_post_draw
+	RenderingServer.render_loop_enabled = false
+
+
+func _lighten() -> void:
+	get_node("/root/PipelineWarmup").set_process(false)
+	for room in _level.find_children("*", "LitRoom", true, false):
+		room.free()
+	for plants: ShorePlants in _level.find_children("*", "ShorePlants", true, false):
+		if not SHOWN.has(String(plants.name)) and plants.get_parent() is not HarbourShore:
+			plants.free()
+	for path in UNSEEN:
+		if _level.has_node(path):
+			_level.get_node(path).free()
 
 
 func _step() -> void:
