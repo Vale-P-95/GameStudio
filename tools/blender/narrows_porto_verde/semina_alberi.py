@@ -1,6 +1,7 @@
 """Dove stanno i tre alberi pieni accanto ai pini del porto, e la terra attorno a ogni piede.
 
-    python3 semina_alberi.py
+    python3 semina_alberi.py            i sei alberi del gioco
+    python3 semina_alberi.py prova      i sette della prova "nove pini", in tools/godot/nove_pini/: il gioco non li usa
 
 Scrive in src/levels/narrows_porto/riva/: harbour_trial_trees.tres (i posti), harbour_trial_feet.tres (la forma del terreno
 sotto ogni albero, letta dai terreni che si vedono nel porto a zone, e la terra che copre le radici) e harbour_trial_tufts.tres (erba fra le radici).
@@ -8,6 +9,7 @@ Si rilancia ogni volta che un albero si sposta: radici e terra seguono il prato 
 Ogni Hawserwood e' girato in modo che la sua chioma non tocchi quella di un pino: se si sposta, si ricontrolla.
 """
 import math
+import sys
 from pathlib import Path
 
 import bpy
@@ -26,6 +28,15 @@ POSTI = (  # specie, x, z, gradi oltre VENTO, misura
     ("leccio", 42.0, -61.0, -60, 0.9),  # terrazza alta
     ("corbezzolo", 54.8, -8.8, -80, 1.0),  # a mezzo pendio sopra la spiaggia
     ("corbezzolo", 53.3, -15.0, 140, 0.9),  # lo stesso pendio, piu' in alto
+)
+PROVA = (  # al posto dei pini 2, 5, 7, 9, 11, 13, 16, 17 e 18 della pianta; nome del pino in tools/godot/nine_pines.gd
+    ("corbezzolo", -22.6, -51.6, 240, 1.0),  # promontorio, per il 2; il 5 se ne va e basta: fra 1, 3 e 4 non c'e' posto
+    ("corbezzolo", 44.8, -28.8, 120, 1.1),  # orti, per il 7
+    ("gomena", 48.4, -60.7, 0, 1.0),  # prato sopra la locanda, per il 9, che sta a 2,6 m dal ciglio a monte: qui sono 4 da ogni lato
+    ("corbezzolo", 71.2, -61.2, 0, 1.0),  # pineta, per l'11
+    ("corbezzolo", 77.6, -61.9, 120, 0.9),  # pineta, per il 13
+    ("leccio", 77.5, -55.6, 180, 1.0),  # pineta, per il 16 e il 17
+    ("corbezzolo", 85.9, -56.0, 240, 1.1),  # pineta, per il 18
 )
 RADICE = Path(__file__).resolve().parents[3]
 RIVA = RADICE / "src/levels/narrows_porto/riva"
@@ -135,6 +146,9 @@ def posto(gradi, m, x, y, z):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["prova"]:
+        POSTI, RIVA = PROVA, RADICE / "tools/godot/nove_pini"
+        RIVA.mkdir(exist_ok=True)
     legni = {n: SPECIE[n]() for n in {p[0] for p in POSTI}}
     terreno = prato()
     alberi, quote, terre, tinte, erba, ciuffi = [], [], [], [], [], []
