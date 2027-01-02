@@ -16,6 +16,8 @@ const DRAG := 0.9
 ## Weak friction of slow water (1/s), and of turning in it: plain and by speed.
 const SLOW := 0.35
 const TURNING := Vector2(1.1, 1.3)
+## Rolling resistance on wet sand (share of its weight).
+const SINKS := 0.13
 ## Slower than this (m/s, rad/s) for this long (s) it is still.
 const STILL := 0.025
 const STILL_FOR := 0.8
@@ -101,8 +103,7 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		look(at)
 	var plane := _plane(at)
 	var basis := state.transform.basis
-	# Each point holds up its share of the volume: of the hollow, only what is still dry.
-	var each := (stuff.volume - stuff.hollow * flooded) / _points.size()
+	# Each point holds up its share of the volume.
 	var deep := maxf(plane.x - _here.a, 0.0)
 	var wet := 0.0
 	var push := Vector3.ZERO
@@ -119,7 +120,9 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 			torque += arm.cross(up) * share
 			push += up * share
 	wet /= _points.size()
-	var lift := each * FloatingHull.WATER * FloatingHull.GRAVITY
+	# The water that got in stands inside as high as outside, and holds nothing up.
+	var lift := _holds(wet) / maxf(wet, 0.001) / _points.size()
+	lift *= FloatingHull.WATER * FloatingHull.GRAVITY
 	push *= lift
 	torque *= lift
 	# The water inside is carried by the water outside, but it has to be moved with the rest.
@@ -133,8 +136,10 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		torque += (load_at - at).cross(weighs)
 		heavy += load_mass
 		load_mass = 0.0
-	var speed := state.linear_velocity + push / heavy * delta
-	var turning := state.angular_velocity
+	var came := state.linear_velocity
+	var turned := state.angular_velocity
+	var speed := came + push / heavy * delta
+	var turning := turned
 	# As heavy to turn as to move.
 	turning += state.inverse_inertia_tensor * torque * (mass / heavy) * delta
 	if wet > 0.0:
@@ -145,14 +150,20 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		speed += against * (1.0 - exp(-held * delta))
 		var slows := (TURNING.x + TURNING.y * turning.length()) * wet
 		turning *= exp(-slows * delta)
+	if state.get_contact_count() > 0:
+		# It sinks a little into the sand it rolls on: on a beach no cask rolls by itself.
+		var rests := clampf(-push.y / (mass * FloatingHull.GRAVITY), 0.0, 1.0)
+		var slows := SINKS * FloatingHull.GRAVITY * rests / (stuff.size.y * 0.5)
+		turning = turning.move_toward(Vector3.ZERO, slows * delta)
 	_note(state, at, plane.x, wet)
 	wetted = wet
 	if stuff.leaks > 0.0:
-		flooded = move_toward(flooded, smoothstep(0.0, 0.6, wet), stuff.leaks * delta)
+		flooded = move_toward(flooded, wet, stuff.leaks * delta)
 	state.linear_velocity = speed
 	state.angular_velocity = turning
 	_before = speed
-	var moves := maxf(speed.length(), turning.length() * 0.3) > STILL
+	# As the solid world left it, before its weight pulls at it again.
+	var moves := maxf(came.length(), turned.length() * 0.3) > STILL
 	_still = 0.0 if moves or state.get_contact_count() == 0 else _still + delta
 	if _still > STILL_FOR:
 		_still = 0.0
@@ -180,8 +191,7 @@ func is_called() -> bool:
 	var share := clampf((top - bottom) / _tall(), 0.0, 1.0)
 	if share <= 0.02:
 		return false
-	var holds := stuff.volume - stuff.hollow * flooded
-	var weighs := (mass - holds * share * FloatingHull.WATER) * FloatingHull.GRAVITY
+	var weighs := (mass - _holds(share) * FloatingHull.WATER) * FloatingHull.GRAVITY
 	if weighs <= 0.0:
 		return true
 	var runs := (
@@ -189,6 +199,11 @@ func is_called() -> bool:
 	)
 	var side := pow(stuff.volume, 2.0 / 3.0) * share
 	return 0.5 * FloatingHull.WATER * DRAG * side * runs * runs > weighs * stuff.grip * 0.7
+
+
+## Water it takes the place of (m³) with that `share` of it under.
+func _holds(share: float) -> float:
+	return maxf(stuff.volume * share - stuff.hollow * minf(flooded, share), 0.0)
 
 
 func wake() -> void:

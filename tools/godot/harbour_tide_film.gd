@@ -13,9 +13,9 @@
 ## memory, the same command goes on from where it was. "before": boat, raft and landings do not
 ## follow the sea. In a shot "swell" is half the height of the waves out at sea (m), for a rough
 ## day; "stiff": the boat only goes up and down with half the wave, as it did before it floated by
-## its weight. "alive": the water moves Wren and what floats; "things": [[kind, x, z, height over the
-## sea, turned by (deg)],...] of data/galleggianti.json; "pace": share of her steps she takes, one
-## for each corner after the first; 0 and she stands there to the end.
+## its weight. "alive": the water moves Wren and what floats; "things": [[kind, x, z, height over
+## the sea, turned by (deg)],...] of data/galleggianti.json; "pace": share of her steps she takes,
+## one for each corner after the first; 0 and she stands there to the end.
 extends Node3D
 
 const LEVEL := preload("res://src/levels/narrows_porto/zone/narrows_zone.tscn")

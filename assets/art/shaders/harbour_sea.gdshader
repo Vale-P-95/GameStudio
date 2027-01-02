@@ -432,9 +432,9 @@ void fragment() {
 	// Only on a beach: against a wall or a post it would be a chalk line that never moves.
 	hem *= 1.0 - smoothstep(0.15, 0.4, sea_level - here.a);
 	// White water where a foot went in: bubbles that part and are gone in a second.
-	float stirred = clamp(rings.z, 0.0, 1.0);
+	float churned = clamp(rings.z, 0.0, 1.0);
 	float fizz = texture(lace, at_rest * 1.6 + fine * 0.08).r * 0.6 + bubbles * 0.5;
-	foam = max(foam, smoothstep(1.0 - stirred, 1.35 - stirred * 0.6, fizz) * 0.85);
+	foam = max(foam, smoothstep(1.0 - churned, 1.35 - churned * 0.6, fizz) * 0.85);
 	// Against a wall: froth that comes with the crest and is gone before the next.
 	float froth = texture(lace, at_rest * 1.9 + fine * 0.1).r * 0.5 + bubbles * 0.5;
 	foam = max(foam, smoothstep(0.92 - lap.z * 0.55, 1.12 - lap.z * 0.4, froth) * 0.7);

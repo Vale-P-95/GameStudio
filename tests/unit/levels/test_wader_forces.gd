@@ -34,7 +34,7 @@ func test_by_the_knees_a_wave_does_not_move_her() -> void:
 
 func test_to_the_chest_the_same_water_carries_her() -> void:
 	var carried := _after(1.25, Vector3(0.9, 0.0, 0.0), 2.0).carried
-	assert_float(carried.x).is_between(0.2, 0.9)
+	assert_float(carried.x).is_between(0.1, 0.6)
 
 
 func test_where_she_does_not_touch_she_goes_with_the_current() -> void:

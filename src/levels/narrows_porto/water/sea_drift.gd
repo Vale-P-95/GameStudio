@@ -78,8 +78,8 @@ func _choose() -> void:
 	var awake := 0
 	for thing: DriftingBody in near:
 		var far := thing.global_position.distance_to(_eye)
-		if thing.way == DriftingBody.Way.ASLEEP:
-			# What others have struck is awake already.
+		# The engine puts to sleep by itself what hardly moves; what others strike, it wakes.
+		if thing.way == DriftingBody.Way.ASLEEP or thing.sleeping:
 			if thing.sleeping and (far > SEEN or not thing.is_called()):
 				continue
 			thing.wake()
