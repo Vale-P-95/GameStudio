@@ -112,6 +112,34 @@ func test_a_post_that_stays_before_her_brings_the_camera_in_front_of_it() -> voi
 	assert_float(_arm.length).is_between(1.5, 2.3)
 
 
+func test_a_post_at_her_back_leaves_the_lens_behind_it() -> void:
+	_add_box(Vector3(0.0, 1.5, 0.7), Vector3(0.12, 3.0, 0.12))
+	var space := await _space()
+	_arm.reset(space, HOLD, Vector2.ZERO, WANTED)
+	for i in 90:
+		_arm.step(space, HOLD, Vector2.ZERO, WANTED, FRAME)
+	assert_float(_arm.length).is_greater(WANTED - 0.1)
+
+
+## Two poles and two rails as wide as a wall, like the racks of the drying fish.
+func test_a_rack_at_her_back_is_not_a_wall() -> void:
+	for side: float in [-1.8, 1.8]:
+		_add_box(Vector3(side, 0.95, 0.6), Vector3(0.12, 1.9, 0.12))
+	for height: float in [0.94, 1.56]:
+		_add_box(Vector3(0.0, height, 0.6), Vector3(3.72, 0.07, 0.08))
+	var space := await _space()
+	for aside: float in [0.0, 1.0, 1.7]:
+		var hold := HOLD + Vector3.RIGHT * aside
+		_arm.reset(space, hold, Vector2.ZERO, WANTED)
+		assert_float(_arm.length).is_greater(WANTED - 0.1)
+
+
+func test_a_low_wall_is_not_a_rail() -> void:
+	_add_box(Vector3(0.0, 0.85, 0.8), Vector3(6.0, 1.7, 0.2))
+	var space := await _space()
+	assert_float(_arm.free_length(space, HOLD, Vector2.ZERO, WANTED, true)).is_less(0.8)
+
+
 func test_a_wall_is_never_taken_for_a_post() -> void:
 	_add_box(Vector3(0.0, 1.5, 3.0), Vector3(3.0, 3.0, 0.2))
 	var space := await _space()
