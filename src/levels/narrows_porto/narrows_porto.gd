@@ -523,6 +523,7 @@ func _light() -> void:
 	environment.sky = StorybookAtmosphere.make_sky()
 	NearShade.take_over($WorldEnvironment as WorldEnvironment)
 	lighting = StillmereLighting.load_file(lighting_path)
+	($Sand as HarbourSand).lit_by(sun)
 
 
 ## Eight large places in the shadow map of the lamps, two squares each, instead of four large ones
