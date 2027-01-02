@@ -31,11 +31,12 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Che cosa fa:** Fa salire e scendere il mare del porto con le ore, con maree vive e morte.
 - **Stato:** spenta. È nel porto, ferma per ogni luce; si accende con Y o con `tide=1` finché Valerio non approva (D-141).
 - **Dove sta:** `src/levels/narrows_porto/harbour_tide.gd` (quote e formula), `tide_keeper.gd` (chi muove il mare), `harbour_sea.gd` (`level`); prova grigia in `prototypes/maree/`.
-- **Costo:** non misurato. Il livello è una formula; pesano onde e bagnato, che oggi valgono per un solo livello.
+- **Costo:** non misurato. Il livello è una formula; le onde non aggiungono letture; il bagnato aggiunge conti solo sulla sabbia scoperta.
 - **Fonte:** adattata: ampiezze di luna e sole del mareografo di Lymington ([tavole](https://coastalmonitoring.org/realtimedata/TidePredictions2026.pdf)).
 - **Immagine:** [secca e piena nel porto](../../production/qa/evidence/narrows-porto/marea-nel-gioco-2027-01-02.jpg)
 - **Come funziona:** due coseni, uno di 12,42 ore e uno di 12, sommati sull'ora assoluta: niente da salvare. Il livello è un solo valore globale degli shader, `sea_level`, scritto solo da `HarbourSea`: acqua, sabbia, bagnato e pioggia lo leggono tutti da lì. [Progetto e piano](../../design/levels/narrows/maree.md).
-- **Limiti:** onde e velo bagnato sono ancora calcolati per il mare a -0,30: con la piena la spiaggia ha troppe righe di schiuma, con la secca la sabbia scoperta è subito asciutta.
+- **Onde e bagnato a ogni livello:** una mappa delle onde per la secca, una per oggi e una per la piena, mescolate nella sola immagine che gli shader già leggono; la sabbia sa fin dove arrivava il mare 2,5 e 4 ore prima ([immagine](../../production/qa/evidence/narrows-porto/marea-onde-bagnato-2027-01-02.jpg)).
+- **Limiti:** pietre e scogli si asciugano ancora subito dopo l'onda; la zona ampliata ha una mappa sola.
 
 ### Distesa scoperta dalla bassa marea
 - **Che cosa fa:** Mostra sabbia bagnata, pozze e rivoli dove il mare si è ritirato.

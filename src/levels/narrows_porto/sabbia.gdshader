@@ -31,6 +31,12 @@ uniform sampler2D gravel_spots : hint_default_black, filter_linear_mipmap, repea
 // The last two feet on wet sand: x, z, how much it is still squeezed dry round them (0-1).
 uniform vec4 squeezed[2];
 
+// How high the sea stood in the last hours (m, HarbourSea.stood): under x the sand it left is still
+// soaked, over y it is dry again. Both are the level of now, or lower, where no tide falls.
+uniform vec2 stood = vec2(-100.0);
+// Metres under y where the sand is as dark as it gets: as EBB_FADES in harbour_sand.gd.
+const float EBB_FADES = 0.45;
+
 varying vec3 world_at;
 varying vec3 world_normal;
 
@@ -68,9 +74,23 @@ void fragment() {
 	float rough_edge = (shore_noise(at * 1.3) - 0.5) * 0.07 + (shore_noise(at * 5.0) - 0.5) * 0.025;
 
 	float under = 1.0 - smoothstep(-0.14, 0.0, over + rough_edge);
-	float firm = max(left.x, 1.0 - smoothstep(0.07, 0.17, over + rough_edge)) * (1.0 - under);
+	// What the tide uncovered: damp from the top down, soaked where the sea has just been.
+	float ebbed = 0.0;
+	float soaked = 0.0;
+	float ripples_left = 0.0;
+	if (stood.y > sea_level + 0.02 && world_at.y < stood.y + 0.3) {
+		float broad = shore_noise(at * 0.33 + 5.0) * 0.7 + shore_noise(at * 1.1) * 0.3 - 0.5;
+		float high_by = world_at.y + broad * 0.5 + rough_edge;
+		ebbed = (1.0 - smoothstep(stood.y - EBB_FADES, stood.y, high_by)) * smoothstep(0.02, 0.3, stood.y - sea_level);
+		soaked = ebbed * (1.0 - smoothstep(stood.x - 0.25, stood.x + 0.25, high_by));
+		// The ripples of the bed stay as the water left them, and wear down where it has been gone longer.
+		ripples_left = ebbed * smoothstep(0.3, 0.55, 0.5 - broad + 0.25 * soaked);
+		under = max(under, ripples_left);
+	}
+	float firm = max(max(left.x, ebbed), 1.0 - smoothstep(0.07, 0.17, over + rough_edge)) * (1.0 - under);
 	// Shell grit lies in drifts where the higher waves give up.
 	float shells = 1.0 - smoothstep(0.025, 0.065, abs(over + rough_edge - 0.17));
+	shells *= 1.0 - ebbed;
 	if (shells > 0.0) {
 		shells *= smoothstep(0.42, 0.68, shore_noise(at * 0.55 + 7.0) * 0.7 + shore_noise(at * 2.1) * 0.3);
 	}
@@ -118,23 +138,31 @@ void fragment() {
 		colour = mix(colour, texture(gravel_albedo, at / 1.3).rgb, stones);
 		tilt = mix(tilt, texture(gravel_normal, at / 1.3).xy * 2.0 - 1.0, stones);
 	}
+	// The sea leaves its last water between the ripples: their hollows are the darker part of the texture.
+	float left_over = 0.0;
+	if (soaked * ripples_left > 0.01) {
+		const vec3 GREY = vec3(0.33);
+		float about = dot(textureLod(ripple_albedo, uv, 5.0).rgb, GREY);
+		left_over = soaked * ripples_left * smoothstep(0.0, 0.11, 1.0 - dot(colour, GREY) / max(about, 0.01));
+	}
 	// Broad patches of tone.
 	colour *= 0.92 + 0.16 * shore_noise(at * 0.27 + 11.0);
 
 	// Under the sea there is no film to shine: the water over it has its own mirror.
-	float film = left.y * left.y * smoothstep(-0.25, 0.0, over);
+	float film = max(left.y * left.y, left_over * 0.9) * smoothstep(-0.25, 0.0, over);
 	// The wet state is already darker than the dry one: only a little more for the water in it.
-	colour *= mix(1.0, 0.72, left.x);
+	float wet = max(left.x, ebbed * 0.7 + soaked * 0.7);
+	colour *= mix(1.0, 0.72, wet);
 	// Weight on wet sand opens its grains and the water sinks in: it pales round the foot, then
 	// darkens again.
 	float pale = 0.0;
-	if (left.x > 0.0 && squeezed[0].z + squeezed[1].z > 0.0) {
+	if (wet > 0.0 && squeezed[0].z + squeezed[1].z > 0.0) {
 		for (int i = 0; i < 2; i++) {
 			if (squeezed[i].z > 0.0) {
 				pale = max(pale, squeezed[i].z * (1.0 - smoothstep(0.10, 0.24, length(at - squeezed[i].xy))));
 			}
 		}
-		pale *= left.x;
+		pale *= wet;
 		film *= 1.0 - pale;
 		colour *= 1.0 + 0.30 * pale;
 	}
@@ -154,7 +182,9 @@ void fragment() {
 		lean -= mark.slope * (1.0 - hidden * sunny);
 	}
 	vec3 face = normalize(world_normal + vec3(lean.x, 0.0, lean.y));
-	float shine = mix(mix(0.93, 0.6, left.x), 0.1, film);
+	float shine = mix(mix(0.93, 0.6, wet), 0.1, film);
+	// Soaked sand shines on the side of each ripple, not as a mirror.
+	shine = mix(shine, min(shine, 0.38), soaked * (1.0 - pale));
 	// The water standing in a print is not a mirror: it would read as a white sticker.
 	shine = mix(shine, max(shine, 0.4), mark.wet);
 	NORMAL = normalize((VIEW_MATRIX * vec4(face, 0.0)).xyz);

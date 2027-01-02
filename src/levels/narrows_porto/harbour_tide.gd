@@ -57,3 +57,18 @@ static func rising(hours: float) -> bool:
 ## light that has no tide of its own.
 static func level_for(preset: String) -> float:
 	return levels[_written()["lights"].get(preset, "oggi")]
+
+
+## Whether the light `preset` has a tide of its own.
+static func has_tide(preset: String) -> bool:
+	return (_written()["lights"] as Dictionary).has(preset)
+
+
+## How high the water stood (m) at the most in the last `back` hours, when the sea is falling from
+## the high water of the springs and now stands at `now`: the sand under that height was bare for
+## less than `back` hours.
+static func stood(now: float, back: float) -> float:
+	var half: float = levels["alta viva"] - levels["bassa viva"]
+	var gone := acos(clampf((now - levels["bassa viva"]) / half * 2.0 - 1.0, -1.0, 1.0))
+	var then := maxf(gone - TAU * back / MOON_HOURS, 0.0)
+	return maxf(now, levels["bassa viva"] + half * 0.5 * (1.0 + cos(then)))

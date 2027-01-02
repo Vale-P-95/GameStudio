@@ -93,6 +93,60 @@ func test_the_shore_goes_out_with_the_ebb() -> void:
 	assert_bool(sea.shore_near(beach, 20.0, depths).is_finite()).is_false()
 
 
+## Waves break where the water is shallow for them: drawn for another level they would fill a deep
+## beach with rows of foam.
+func test_the_waves_follow_the_level() -> void:
+	var sea := _harbour()
+	var today := _foam(sea)
+	sea.level = HIGH
+	assert_float(_foam(sea)).is_less(today * 0.3)
+	# Deeper water, faster waves: they get to the beach sooner.
+	var beach := Vector2(10.0, 10.0)
+	var full := sea.sea_at(beach).r
+	sea.level = LOW
+	assert_float(sea.sea_at(beach).r).is_greater(full + 10.0)
+	sea.level = TODAY
+	assert_float(_foam(sea)).is_equal_approx(today, 0.0001)
+
+
+func test_between_two_levels_the_waves_are_between_two_maps() -> void:
+	var sea := _harbour()
+	var spot := Vector2(-15.0, 15.0)
+	var today := sea.sea_at(spot)
+	sea.level = HIGH
+	var full := sea.sea_at(spot)
+	sea.level = (HIGH + TODAY) * 0.5
+	var half := sea.sea_at(spot)
+	assert_float(half.r).is_equal_approx((today.r + full.r) * 0.5, 0.05)
+	assert_float(half.g).is_equal_approx((today.g + full.g) * 0.5, 0.01)
+	# The bed does not move with the sea, nor does the sea leave the maps past the last one.
+	assert_float(half.a).is_equal_approx(today.a, 0.001)
+	sea.level = HIGH + 0.5
+	assert_float(sea.sea_at(spot).g).is_equal_approx(full.g, 0.001)
+
+
+func test_the_sand_remembers_how_high_the_sea_stood() -> void:
+	# Six hours after the high water it had been everywhere, and just now only where it is.
+	assert_float(HarbourTide.stood(LOW, 6.3)).is_equal_approx(HIGH, NEAR)
+	assert_float(HarbourTide.stood(LOW, 0.0)).is_equal_approx(LOW, NEAR)
+	assert_float(HarbourTide.stood(LOW, 4.0)).is_between(LOW + 1.0, HIGH)
+	assert_float(HarbourTide.stood(HIGH, 4.0)).is_equal_approx(HIGH, NEAR)
+
+
+func test_only_a_falling_tide_leaves_wet_sand() -> void:
+	var sea := _sea()
+	var tide: TideKeeper = auto_free(TideKeeper.new())
+	tide.set_up(sea, "narrows_noon")
+	assert_vector(sea.stood).is_equal(Vector2(TODAY, TODAY))
+	tide.active = true
+	assert_float(sea.stood.y).is_greater(sea.stood.x)
+	assert_float(sea.stood.x).is_greater(LOW + 0.5)
+	tide.follow("narrows_night")
+	assert_vector(sea.stood).is_equal(Vector2(TODAY, TODAY))
+	tide.follow("narrows_dusk")
+	assert_float(sea.stood.y).is_equal_approx(HIGH, NEAR)
+
+
 func test_levels_add_up_moon_and_sun() -> void:
 	var levels := HarbourTide.levels_of({"today": -0.3, "middle": -0.5, "moon": 1.0, "sun": 0.25})
 	assert_float(levels["alta viva"]).is_equal_approx(0.75, 0.001)
@@ -109,8 +163,24 @@ func test_the_ford_follows_the_low_water() -> void:
 	assert_float(low - HarbourTide.levels["bassa media"]).is_between(-0.05, 0.3)
 
 
-func _sea() -> HarbourSea:
+## Foam born on the beach and before it, as the mean of the map.
+func _foam(sea: HarbourSea) -> float:
+	var sum := 0.0
+	for x in range(-20, 50, 2):
+		for z in range(0, 40, 2):
+			sum += sea.sea_at(Vector2(x, z)).b
+	return sum / 700.0
+
+
+## The sea of the game, with its maps for the ebb and for full water.
+func _harbour() -> HarbourSea:
+	return _sea("res://src/levels/narrows_porto/data/zone_mare.bin")
+
+
+func _sea(map := "") -> HarbourSea:
 	var sea: HarbourSea = auto_free(HarbourSea.new())
+	if map != "":
+		sea.map_path = map
 	add_child(sea)
 	sea.build(ShaderMaterial.new(), 1)
 	return sea

@@ -34,6 +34,9 @@ const BOOT := Vector2(0.108, 0.285)
 const DEPTH := Vector2(0.050, 0.013)
 ## Height over the sea where the sand begins to dry, and where it is dry (m).
 const DAMP := Vector2(0.13, 0.24)
+## Metres under the height the tide left hours ago where the sand is as damp as it gets: as in the
+## shader.
+const EBB_FADES := 0.45
 ## Seconds the wind takes to smooth a print in dry sand. In wet sand it waits for the water.
 const DRY_LIFE := 900.0
 const WET_LIFE := 2400.0
@@ -66,7 +69,11 @@ class Mark:
 
 
 var material := ShaderMaterial.new()
-var sea: HarbourSea
+var sea: HarbourSea:
+	set(value):
+		sea = value
+		sea.level_changed.connect(_on_level_changed)
+		_on_level_changed(sea.level)
 var walker: Player:
 	set(who):
 		walker = who
@@ -123,6 +130,10 @@ func _set_field(field: FootprintField, named: String, size: Vector2) -> void:
 ## The sun whose light the walls of a print stop.
 func lit_by(sun: DirectionalLight3D) -> void:
 	near.lit_by(sun)
+
+
+func _on_level_changed(_height: float) -> void:
+	material.set_shader_parameter(&"stood", sea.stood)
 
 
 func _watch() -> void:
@@ -182,9 +193,12 @@ func depth_of_water(at: Vector3) -> float:
 	return 0.0 if is_nan(top) else top - at.y
 
 
-## 0 where the sand is dry, 1 where the waves keep it wet.
+## 0 where the sand is dry, 1 where the waves keep it wet or the tide has just left it.
 func damp_at(at: Vector3) -> float:
-	return 1.0 - smoothstep(DAMP.x, DAMP.y, at.y - sea.level)
+	var by_waves := 1.0 - smoothstep(DAMP.x, DAMP.y, at.y - sea.level)
+	if sea.stood.y <= sea.level + 0.02:
+		return by_waves
+	return maxf(by_waves, 1.0 - smoothstep(sea.stood.y - EBB_FADES, sea.stood.y, at.y))
 
 
 ## True where a boot at `at` leaves its print: low by the sea, or on sand among higher rocks.

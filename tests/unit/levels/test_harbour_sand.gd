@@ -3,6 +3,7 @@
 extends GdUnitTestSuite
 
 const SHORE := "res://assets/art/environments/narrows_riva/riva_porto.glb"
+const SURFACE := "res://src/levels/narrows_porto/sabbia.gdshader"
 const INCLUDE := "res://src/levels/narrows_porto/sand_prints.gdshaderinc"
 
 
@@ -54,6 +55,46 @@ func test_a_boot_goes_deeper_in_dry_sand_than_in_wet() -> void:
 	assert_float(dry.damp).is_equal(0.0)
 	assert_float(wet.damp).is_equal(1.0)
 	assert_float(dry.near.bytes.decode_float(32)).is_greater(wet.near.bytes.decode_float(32) * 2.0)
+
+
+func test_sand_the_tide_has_left_takes_a_boot_as_wet_sand() -> void:
+	var code := FileAccess.get_file_as_string(SURFACE)
+	assert_str(code).contains("EBB_FADES = %.2f;" % HarbourSand.EBB_FADES)
+	var sand := _sand()
+	sand.sea.level = -1.467
+	var bare := Vector3(0.0, -0.9, 0.0)
+	assert_float(sand.damp_at(bare)).is_equal(0.0)
+	sand.sea.stood = Vector2(-0.7, 0.07)
+	assert_float(sand.damp_at(bare)).is_equal(1.0)
+	assert_float(sand.damp_at(Vector3(0.0, 0.1, 0.0))).is_equal(0.0)
+	assert_float(sand.damp_at(Vector3(0.0, -0.15, 0.0))).is_between(0.2, 0.8)
+
+
+func test_the_waves_take_prints_at_every_height_of_the_tide() -> void:
+	# The true bed and its waves: a print just over the still sea goes with the next crest, one
+	# higher than any wave stays.
+	var sea: HarbourSea = auto_free(HarbourSea.new())
+	sea.map_path = "res://src/levels/narrows_porto/data/zone_mare.bin"
+	add_child(sea)
+	sea.set_process(false)
+	sea.build(ShaderMaterial.new(), 1)
+	for level: float in [-1.467, -0.3, 0.667]:
+		sea.level = level
+		var spot := Vector3(0.0, INF, 12.0)
+		for step in 300:
+			var at := Vector2(-step * 0.1, spot.z)
+			var bed := sea.sea_at(at).a
+			if absf(bed - level - 0.03) < absf(spot.y - level - 0.03):
+				spot = Vector3(at.x, bed, at.y)
+		var sand: HarbourSand = auto_free(HarbourSand.new())
+		sand.sea = sea
+		sand.tread(spot, Vector2.UP, true)
+		sand.tread(Vector3(spot.x, level + 0.9, spot.z), Vector2.UP, false)
+		for tick in 60:
+			sea.time = tick * 0.1
+			sand._wash()
+		var said := "mare a %.2f, orma a %v: ne restano %d" % [level, spot, sand.prints_left()]
+		assert_int(sand.prints_left()).override_failure_message(said).is_equal(1)
 
 
 func test_water_over_a_print_takes_it_and_leaves_the_dry_ones() -> void:
