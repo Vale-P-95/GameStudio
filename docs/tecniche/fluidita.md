@@ -408,6 +408,20 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Misurato:** cloud, mezzogiorno, triangoli d'ombra: promontorio 7,21 → 5,56 milioni, pineta 6,01 → 5,45. Cambia più di 8 livelli su 255 lo 0,09% dei punti (controllo 0).
 - **Verdetto:** **Buona:** PC, QHD, FSR 2 al 67%, 2/1/2027: promontorio +0,7 di giorno e +1,1 al tramonto; pineta +0,3 e +0,5, che è nel rumore.
 
+### Piante ferme nell'ombra delle lanterne
+- **Che cosa fa:** Le piante vicine a una lanterna le prestano una sola sagoma ferma: la lanterna disegna le ombre una volta e le tiene, invece di rifarle a ogni fotogramma.
+- **Stato:** in prova.
+- **Dove sta:** `src/levels/narrows_porto/lantern_shade.gd`, chiamata da `NarrowsZone` e `NarrowsPorto`; test `tests/integration/levels/test_narrows_lantern_shade.gd`.
+- **Costo:** un oggetto in più, solo ombra, per ogni pianta vicina a una lanterna.
+- **Fonte:** inventata, dal codice di Godot 4.7.2 (`renderer_scene_cull.cpp`, `material_is_animated`).
+- **Esito in breve:** 3,5 milioni di triangoli in meno alla porta al tramonto, 2,6 alla banchina
+- **Problema:** Godot tiene l'ombra di una lampada finché lì dentro non si muove niente, ma un materiale con `TIME` per lui si muove sempre. Bastava una felce nel raggio e la lanterna ridisegnava muri, tetti e stanze a ogni fotogramma, sei volte. In più le lampade ignorano la distanza di visibilità: tutti i livelli di ogni pianta finivano nell'ombra insieme.
+- **Come funziona:** la pianta vera passa su uno strato che le lanterne saltano e il sole no; una copia che fa solo ombra, con le foglie senza vento, sta su uno strato che solo lanterne e fuochi disegnano.
+- **Come si usa:** niente da fare per le piante di `ShorePlants`. Un oggetto con `TIME` nel materiale vicino a una lanterna va escluso dalla sua ombra o reso fermo. Si conta con `tools/godot/harbour_shadow_census.tscn`.
+- **Misurato:** triangoli contati in cloud, tramonto, vista più ombre, con la PR 1068: porta 15,8 → 12,3 milioni, banchina 11,1 → 8,5. Senza la 1068: porta 23,8 → 17,9, banchina 14,2 → 9,7. Di giorno le lanterne sono spente e non cambia nulla. [Immagine](../../production/qa/evidence/narrows-porto/lanterne-ferme/felci-prima-dopo.jpg) con texture ridotte.
+- **Limiti:** l'ombra fatta dalla lanterna non oscilla più con la pianta. Se Wren è vicina la lanterna ridisegna comunque, perché si muove lei.
+- **Verdetto:** **Da confermare.** Mancano gli fps sul PC e il sì di Valerio sull'ombra ferma.
+
 ### Stanze lontane fuori dall'ombra del sole
 - **Che cosa fa:** Oltre 25 m la sagoma di una stanza non entra più nell'ombra del sole e i suoi arredi passano prima ai livelli leggeri.
 - **Stato:** nel porto di prova. Nelle quattro stanze.
