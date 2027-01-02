@@ -18,7 +18,7 @@ enum Kind { BAIT, SMOKE, OFFERING, BANDAGE, REMEDY, SNARE, TONIC }
 @export var consumable_id: StringName
 ## Model Wren holds in the off hand during the gesture, centred on the fist.
 ## Null shows nothing.
-@export var hand_model: PackedScene
+@export_file("*.glb", "*.tscn") var hand_model_path := ""
 ## Charges restored at each rest.
 @export var charges_per_rest: int = 2
 ## Seconds of the committed gesture before the effect.
@@ -50,3 +50,10 @@ enum Kind { BAIT, SMOKE, OFFERING, BANDAGE, REMEDY, SNARE, TONIC }
 @export var amount: float = 35.0
 ## Bandage and remedy: seconds over which the Ink comes back.
 @export var heal_time: float = 3.0
+
+## The models, read from disk only when something shows them (see LazyScene).
+var hand_model: PackedScene:
+	get:
+		return LazyScene.fetch(hand_model_path)
+	set(value):
+		hand_model_path = LazyScene.path_of(value)

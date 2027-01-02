@@ -1,4 +1,6 @@
 extends GdUnitTestSuite
+## What the old body wears and carries. The realistic Wren has no EquipmentRig models at all
+## (tests/unit/player/test_wren_memory.gd).
 
 const WATER_COAT := "res://src/resources/equipment/outfits/outfit_water.tres"
 
@@ -11,6 +13,7 @@ var _player: Player
 
 
 func before_test() -> void:
+	OldWren.use()
 	_runner = scene_runner(TEST_RANGE)
 	_player = _runner.find_child("Player")
 	_player.read_device_input = false
@@ -19,13 +22,6 @@ func before_test() -> void:
 
 func after_test() -> void:
 	OldWren.restore()
-
-
-## Same test scene again, on the body that still has the paused moves.
-func _reload_as_old_wren() -> void:
-	_runner.scene().free()
-	OldWren.use()
-	await before_test()
 
 
 func test_active_weapon_model_rides_in_the_hand_once_drawn() -> void:
@@ -46,10 +42,7 @@ func test_active_weapon_model_rides_in_the_hand_once_drawn() -> void:
 
 
 func test_switching_moves_the_other_pole_to_the_back() -> void:
-	# The realistic Wren carries one sword only.
-	assert_int(_player.stats.melee_weapons.size()).is_equal(1)
 	# PAUSED MOVE: bring back to the realistic Wren when the second weapon returns.
-	await _reload_as_old_wren()
 	var rig: EquipmentRig = _runner.find_child("EquipmentRig")
 	var back := rig.slot(rig.back_bone)
 	var first: String = back.get_child(0).name

@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/art/3d/characters/wren/char_wren_v01.glb" id="1_body"]
+
+[node name="Body3D" instance=ExtResource("1_body")]
+
+[node name="HandR" type="BoneAttachment3D" parent="Rig/Skeleton3D"]
+bone_name = "DEF-hand.R"
+
+[node name="PoleSocket" type="Node3D" parent="Rig/Skeleton3D/HandR"]
+transform = Transform3D(-1, 0, 0, 0, 0.8829, -0.4695, 0, -0.4695, -0.8829, -0.028, 0.042, 0)

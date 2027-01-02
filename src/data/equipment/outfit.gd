@@ -17,7 +17,14 @@ const BODY_BACK_DEPTH := 0.12
 ## Whole dressed body (skinned glTF made from the Higgsfield concept and bound to
 ## Wren's bones). When set it replaces the body mesh; the Skin it carries holds
 ## its own bind pose, so Wren's animations drive it by bone name.
-@export var body_scene: PackedScene
+@export_file("*.glb", "*.tscn") var body_scene_path := ""
 ## Distance (m) from the spine to the outside of the outfit's back, where a
 ## stowed weapon rests: thick hoods and coats need more.
 @export var back_depth: float = BODY_BACK_DEPTH
+
+## The models, read from disk only when something shows them (see LazyScene).
+var body_scene: PackedScene:
+	get:
+		return LazyScene.fetch(body_scene_path)
+	set(value):
+		body_scene_path = LazyScene.path_of(value)
