@@ -20,15 +20,21 @@ const CAMERA_NEAR := 1.2
 const EYE := 0.05
 
 var _level: NarrowsWider
+var _steps_per_frame := 0
 
 
 func before() -> void:
+	# The cameras move once a frame: on a loaded machine she would take up to eight steps before
+	# they follow, as at 7 fps, and these tests look at the places, not at the slow frames.
+	_steps_per_frame = Engine.max_physics_steps_per_frame
+	Engine.max_physics_steps_per_frame = 1
 	_level = LEVEL.instantiate()
 	_level.with_player = false
 	add_child(_level)
 
 
 func after() -> void:
+	Engine.max_physics_steps_per_frame = _steps_per_frame
 	_level.free()
 
 
@@ -37,6 +43,10 @@ func _wren_at(at: Vector3) -> Player:
 	wren.read_device_input = false
 	wren.position = at + Vector3.UP * 0.1
 	_level.add_child(wren)
+	# Only one camera is the one on the screen, and its host moves it after PlayerCamera (300). The
+	# others move by themselves, before it: a frame late, with her new place and the old length,
+	# they go into walls that the player never sees from inside.
+	wren.camera_rig.pcam.process_priority = 300
 	NarrowsPorto.welcome(wren)
 	return wren
 
