@@ -122,6 +122,32 @@ func test_low_plants_pass_from_a_level_to_the_next_without_a_hole() -> void:
 	assert_int(ShorePlants.banded().size()).is_less(40)
 
 
+## The sun draws them several times: fewer metres in which two are drawn, but never at once.
+func test_what_only_throws_a_shadow_changes_in_fewer_metres() -> void:
+	var plants := ShorePlants.new()
+	plants.library = load(LIBRARY)
+	plants.planting = load(PLANTING)
+	plants.light_above = 1
+	add_child(auto_free(plants))
+	var found := 0
+	for shade: MeshInstance3D in plants.find_children("*", "MeshInstance3D", false, false):
+		if (
+			not shade.has_meta(ShorePlants.ENDS)
+			or shade.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		):
+			continue
+		var worn := shade.get_surface_override_material(0) as ShaderMaterial
+		var goes: Vector2 = worn.get_shader_parameter(&"parte")
+		assert_float(goes.y - goes.x).is_equal_approx(ShorePlants.SHADE_BAND, 0.001)
+		assert_float(shade.visibility_range_end).is_equal_approx(goes.y, 0.001)
+		found += 1
+	assert_int(found).is_greater(0)
+	# There are tens of thousands of them: nobody follows them one by one.
+	for switch in LevelBlend.switches_of(plants.get_children()):
+		for node in switch.near + switch.far:
+			assert_bool(node.has_meta(ShorePlants.ENDS)).is_false()
+
+
 func test_two_levels_are_drawn_together_for_as_few_metres_far_away_as_near() -> void:
 	for distance: float in [5.0, 8.0, 26.0]:
 		var band := ShorePlants.band_at(distance)

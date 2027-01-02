@@ -5,8 +5,9 @@ Stato al 25/12/2026, ore 16 (Italia). Le PR in corso cambiano in fretta: prima d
 ## Stato
 - **Passaggi morbidi nel porto (2/1/2027, PR 1108, non ancora unita):** edifici, rocce, pini, alghe e ciuffi sfumano fra modello vicino e
   lontano invece di cambiare di colpo ([scheda](../tecniche/fluidita.md)). Gli scatti nella pineta scendono di dieci volte.
-  Sul PC (QHD, FSR 2 al 67%) la pineta perdeva 4,4 fps di giorno e 3 al tramonto, case-veleria niente. Veniva dai ciuffi disegnati
-  due volte nella fascia di passaggio: fascia stretta, costo in triangoli circa dimezzato, **da rimisurare sul PC prima di unire**.
+  Sul PC (QHD, FSR 2 al 67%) la pineta perde 3-4 fps e case-veleria circa mezzo: 68,3 → 64,5 di giorno, 63,1 → 60,1 al tramonto (f7e9a7111).
+  Nel cloud, camminando, i pini a metà cambio facevano due volte la stessa ombra: tolta, i triangoli d'ombra in più scendono da 8% a 2%.
+  **Da rimisurare sul PC prima di unire**, soglia meno di 1 fps; se non basta, la pineta resta fuori dai passaggi morbidi.
   I due fermi da 130 ms sono spariti, confermato sul PC; le distanze di pini, erba e rocce lontane si rivedono dopo la PR 1068.
 - **Ricerca di tecniche, terzo giro (2/1/2027):** cinque proposte, nessuna ancora provata ([ricerca](../ricerche/alleggerimento/tecniche-nuove-giro-3-2027-01-02.md)). Le prove di tutti i giri, con ordine e soglie, sono nella [scaletta](../ricerche/alleggerimento/scaletta-prove.md).
 - **Lavori del 2/1/2027 ancora aperti (non sono nel gioco):** sfumatura del terreno (PR 1100). I numeri sono nelle rispettive PR; prima di riprendere controlla il loro stato.

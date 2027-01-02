@@ -38,6 +38,9 @@ const SELF_BLENDING: Array[Shader] = [LEAVES, STILL_LEAVES]
 ## Metres over which one level gives way to the next. Both are drawn there, so it is no wider than
 ## the eye needs: a quarter of a second at her walk, near or far.
 const BAND := 1.2
+## The same for what only throws a shadow. The sun draws it several times, and a soft spot on the
+## ground needs less; at once it is seen.
+const SHADE_BAND := 0.6
 ## Share of its last distance over which a plant vanishes, and at most how many metres. Nothing is
 ## drawn twice there.
 const VANISH := 0.15
@@ -186,16 +189,16 @@ static func banded() -> Dictionary[Array, Material]:
 
 
 ## Where a level begins to give way to the next, or to nothing, and where it is gone (m).
-static func band_at(distance: float, vanishes := false) -> Vector2:
-	var wide := minf(distance * VANISH, VANISH_AT_MOST) if vanishes else BAND
+static func band_at(distance: float, vanishes := false, band := BAND) -> Vector2:
+	var wide := minf(distance * VANISH, VANISH_AT_MOST) if vanishes else band
 	return Vector2(distance - wide, distance)
 
 
 ## Lets `drawn` pass into the levels beside it: the next one begins early, and the two share the
 ## dots of the screen. The nearer one is never drawn farther than before.
-func _band(drawn: MeshInstance3D, level: int) -> void:
-	var comes := band_at(until[level - 1]) if level > 0 else Vector2.ZERO
-	var goes := band_at(until[level], level == LEVELS - 1)
+func _band(drawn: MeshInstance3D, level: int, band := BAND) -> void:
+	var comes := band_at(until[level - 1], false, band) if level > 0 else Vector2.ZERO
+	var goes := band_at(until[level], level == LEVELS - 1, band)
 	for i in drawn.mesh.get_surface_count():
 		var worn := drawn.mesh.surface_get_material(i) as ShaderMaterial
 		var key := [worn, comes, goes]
@@ -270,7 +273,7 @@ func _shade_with(drawn: MeshInstance3D, mesh: Mesh, level: int) -> MeshInstance3
 	shade.mesh = mesh
 	shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	if drawn.has_meta(ENDS):
-		_band(shade, level)
+		_band(shade, level, SHADE_BAND)
 	add_child(shade)
 	return shade
 

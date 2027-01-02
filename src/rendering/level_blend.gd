@@ -66,6 +66,8 @@ class Switch:
 	var is_far := false
 	## Share of the change already done; below 0 when nothing is changing.
 	var done := -1.0
+	## The far levels whose shadow is already thrown by a near one, with the same shape.
+	var shaded: Array[GeometryInstance3D] = []
 
 
 ## Off where the paints are compiled by the processor: hundreds of them fill the memory.
@@ -544,6 +546,38 @@ func _begin(switch: Switch) -> void:
 	for node in switch.near + switch.far:
 		_dress(node, true)
 	_show_share(switch)
+	_shade_once(switch)
+
+
+## A heavy model throws the shadow of the next one: in their change the same shadow would be drawn
+## twice, half of its dots each. The near level keeps it whole, and the far one throws none.
+func _shade_once(switch: Switch) -> void:
+	for far in switch.far:
+		if far.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_ON:
+			continue
+		for near in switch.near:
+			if near.visible and _throws_the_same(near, far):
+				_cast(far, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+				_dress(near, false)
+				switch.shaded.append(far)
+				break
+
+
+static func _throws_the_same(near: GeometryInstance3D, far: GeometryInstance3D) -> bool:
+	return (
+		near is MeshInstance3D
+		and far is MeshInstance3D
+		and _is_shadow(near)
+		and mesh_of(near) == mesh_of(far)
+		and near.layers == far.layers
+		and near.global_transform.is_equal_approx(far.global_transform)
+	)
+
+
+func _cast(node: GeometryInstance3D, how: GeometryInstance3D.ShadowCastingSetting) -> void:
+	RenderingServer.instance_geometry_set_cast_shadows_setting(
+		node.get_instance(), how as RenderingServer.ShadowCastingSetting
+	)
 
 
 func _share_a_level(a: Switch, b: Switch) -> bool:
@@ -584,6 +618,9 @@ func _end(switch: Switch) -> void:
 		if is_instance_valid(node):
 			_set_phase(node, 0.0)
 			_dress(node, false)
+			if node in switch.shaded:
+				_cast(node, node.cast_shadow)
+	switch.shaded.clear()
 	if _is_alive(switch):
 		_settle(switch)
 

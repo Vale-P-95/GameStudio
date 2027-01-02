@@ -14,7 +14,14 @@
 ## `spoglio` and without FSR: what changes between two frames is the swap of the levels alone.
 ## `voci=<route>@<metres between two looks>` takes away one part of the soft change at a time and
 ## tells what it weighs: triangles and things drawn, in view and in the shadows, and the time of
-## the graphics card. Shadows and effects stay on. Writes voci.json.
+## the graphics card. Shadows and effects stay on. Writes voci.json. At each look the first frames
+## are thrown away, `tutto` is measured first and last, and the other parts go forwards and then
+## backwards: what comes first after a step seems slower than it is. The saving of a part is told
+## against the mean of the two `tutto`, and `rumore` is how far those two are from each other.
+## `voci=` stands still, and trees change only while one walks:
+## `cammino=<route>[@<from m>@<metres>]` walks it once for each part instead, `giri=` times (4), a
+## step a frame as harbour_walk does. The times are means over the walk, of the graphics card and
+## of the whole frame. Writes cammino.json.
 ## `spoglio` leaves out shadows, mist and ambient occlusion: without a video card a frame takes a
 ## tenth of the time. Wind, water and hours
 ## stand still. The jumps are counted by tools/misure/salti_livelli.py.
@@ -26,9 +33,8 @@ const WARM := 8
 const HIGH_UP := 30.0
 const HALF_VIEW := 45.0
 const FSR := 0.67
-## What `voci=` takes away, one at a time.
+## What `voci=` takes away, one at a time, besides nothing at all (WHOLE).
 const PARTS: Array[String] = [
-	"tutto",
 	"meta' fascia",
 	"fascia",
 	"fascia e vernice",
@@ -36,6 +42,11 @@ const PARTS: Array[String] = [
 	"alberi e oggetti",
 	"niente",
 ]
+const WHOLE := "tutto"
+const WHOLE_AGAIN := "tutto di nuovo"
+## Frames thrown away after a step, and after each part taken away.
+const SETTLE := 45
+const SETTLE_PART := 12
 const PASSES := {
 	"vista": RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE,
 	"ombre": RenderingServer.VIEWPORT_RENDER_INFO_TYPE_SHADOW,
@@ -107,6 +118,9 @@ var _level: NarrowsPorto
 var _camera: Camera3D
 var _blend: LevelBlend
 var _told: Dictionary[String, String] = {}
+## The leaves that never leave out dots, and their shaders.
+var _whole: Dictionary[Material, Material] = {}
+var _whole_shaders: Dictionary[Shader, Shader] = {}
 
 
 func _ready() -> void:
@@ -141,6 +155,8 @@ func _ready() -> void:
 		await _cost(folder)
 	elif _told.has("voci"):
 		await _parts(folder)
+	elif _told.has("cammino"):
+		await _parts_walking(folder)
 	elif _told.has("salti"):
 		await _jumps(folder)
 	elif _told.has("censimento"):
@@ -193,6 +209,30 @@ func _cost(folder: String) -> void:
 
 ## What each part of the soft change weighs along a route.
 func _parts(folder: String) -> void:
+	_picture_of_qhd()
+	var view := get_viewport()
+	var told := (_told["voci"] as String).split("@")
+	var places := Walk.places_along(_level.data["percorsi"][told[0]], float(told[1]))
+	var looks := int(_told.get("sguardi", "1"))
+	var rows: Array[Dictionary] = []
+	for i in places.size():
+		var feet := _ground(places[i])
+		_take_away(WHOLE)
+		_stand(Vector4(feet.x, feet.y + 1.6, feet.z, places[i].w))
+		await _let_pass(SETTLE)
+		for part in order_at(i):
+			_take_away(part)
+			await _let_pass(SETTLE_PART)
+			var row := {"x": feet.x, "z": feet.z, "punto": i, "voce": part}
+			row["ms"] = await _card_time(looks)
+			row.merge(_weight_by_pass(view))
+			rows.append(row)
+		_save(folder.path_join("voci.json"), {"riassunto": savings(rows), "righe": rows})
+	print("LIVELLI|voci|%d punti|%s" % [places.size(), savings(rows)])
+
+
+## The light, the picture and the meshes as in QHD with FSR 2.
+func _picture_of_qhd() -> void:
 	_still()
 	_level.show_light(_told.get("luce", "narrows_noon"))
 	var view := get_viewport()
@@ -202,51 +242,121 @@ func _parts(folder: String) -> void:
 	view.mesh_lod_threshold *= DisplayServer.window_get_size().x / 2560.0
 	RenderingServer.viewport_set_measure_render_time(view.get_viewport_rid(), true)
 	RenderingServer.render_loop_enabled = true
-	var told := (_told["voci"] as String).split("@")
-	var places := Walk.places_along(_level.data["percorsi"][told[0]], float(told[1]))
-	var looks := int(_told.get("sguardi", "1"))
-	var plain := _without_band()
-	var rows: Array[Dictionary] = []
+
+
+## The same while she walks: the trees she passes are in the middle of their change.
+func _parts_walking(folder: String) -> void:
+	_picture_of_qhd()
+	var told := (_told["cammino"] as String).split("@")
+	var places := Walk.places_along(_level.data["percorsi"][told[0]], Walk.STEP_M)
+	if told.size() > 2:
+		var first := int(float(told[1]) / Walk.STEP_M)
+		places = places.slice(first, first + int(float(told[2]) / Walk.STEP_M))
+	var spots: Array[Vector4] = []
 	for place in places:
 		var feet := _ground(place)
-		_stand(Vector4(feet.x, feet.y + 1.6, feet.z, place.w))
-		for part in PARTS:
-			_take_away(part, plain)
-			for i in 3:
-				await get_tree().process_frame
-			var spent: Array[float] = []
-			for i in looks:
-				await RenderingServer.frame_post_draw
-				spent.append(
-					RenderingServer.viewport_get_measured_render_time_gpu(view.get_viewport_rid())
-				)
-			spent.sort()
-			var row := {"x": feet.x, "z": feet.z, "voce": part, "ms": spent[looks / 2]}
-			row.merge(_weight_by_pass(view))
+		spots.append(Vector4(feet.x, feet.y + 1.6, feet.z, place.w))
+	# Once for nothing: what is seen for the first time is made ready there.
+	_take_away(WHOLE)
+	await _walk(spots)
+	var rows: Array[Dictionary] = []
+	for i in int(_told.get("giri", "4")):
+		for part in order_at(i):
+			_take_away(part)
+			_stand(spots[0])
+			await _let_pass(SETTLE)
+			var row := {"giro": i, "voce": part}
+			row.merge(await _walk(spots))
 			rows.append(row)
-		_save(folder.path_join("voci.json"), {"righe": rows})
-	print("LIVELLI|voci|%d punti" % places.size())
+		_save(folder.path_join("cammino.json"), {"riassunto": savings(rows), "righe": rows})
+	print("LIVELLI|cammino|%d passi|%s" % [spots.size(), savings(rows)])
 
 
-## For each material that blends itself, the same one with a shader that cannot.
-func _without_band() -> Dictionary[Material, Material]:
-	var made: Dictionary[Material, Material] = {}
-	var shaders: Dictionary[Shader, Shader] = {}
-	for key: Array in ShorePlants.banded():
-		var worn := key[0] as ShaderMaterial
-		if not shaders.has(worn.shader):
+## Means over a walk: the time of the card and of the frame (ms), what is drawn, and how many
+## things are in the middle of a change.
+func _walk(spots: Array[Vector4]) -> Dictionary:
+	var view := get_viewport()
+	var sums := {"ms": 0.0, "fotogramma_ms": 0.0, "cambiano": 0.0}
+	var before := Time.get_ticks_usec()
+	for spot in spots:
+		_stand(spot)
+		await RenderingServer.frame_post_draw
+		var now := Time.get_ticks_usec()
+		var seen := _weight_by_pass(view)
+		seen["ms"] = RenderingServer.viewport_get_measured_render_time_gpu(view.get_viewport_rid())
+		seen["fotogramma_ms"] = (now - before) / 1000.0
+		seen["cambiano"] = _blend._changing.size()
+		before = now
+		for what: String in seen:
+			sums[what] = sums.get(what, 0.0) + seen[what]
+	for what: String in sums:
+		sums[what] /= spots.size()
+	return sums
+
+
+## The parts in the order they are measured at the look number `i`.
+static func order_at(i: int) -> Array[String]:
+	var order := PARTS.duplicate()
+	if i % 2 == 1:
+		order.reverse()
+	order.push_front(WHOLE)
+	order.push_back(WHOLE_AGAIN)
+	return order
+
+
+## How many ms each part gives back on the average, against the mean of the two `tutto`.
+static func savings(rows: Array[Dictionary]) -> Dictionary:
+	var sums := {}
+	for row in rows:
+		sums[row["voce"]] = sums.get(row["voce"], 0.0) + row["ms"]
+	if not sums.has(WHOLE_AGAIN):
+		return {}
+	var looks := 0
+	for row in rows:
+		looks += int(row["voce"] == WHOLE_AGAIN)
+	var whole: float = (sums[WHOLE] + sums[WHOLE_AGAIN]) * 0.5
+	var told := {
+		WHOLE: whole / looks,
+		"rumore": absf(sums[WHOLE] - sums[WHOLE_AGAIN]) / looks,
+	}
+	for part in PARTS:
+		told[part] = (whole - sums[part]) / looks
+	return told
+
+
+func _let_pass(frames: int) -> void:
+	for i in frames:
+		await get_tree().process_frame
+
+
+## The middle one of the times (ms) the graphics card takes for so many frames.
+func _card_time(frames: int) -> float:
+	var spent: Array[float] = []
+	for i in frames:
+		await RenderingServer.frame_post_draw
+		spent.append(
+			RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid())
+		)
+	spent.sort()
+	return spent[frames / 2]
+
+
+## The paint that looks like `worn` and cannot pass from a level to the next.
+func _whole_of(worn: ShaderMaterial) -> ShaderMaterial:
+	if not _whole.has(worn):
+		if not _whole_shaders.has(worn.shader):
 			var shader := Shader.new()
 			shader.code = worn.shader.code.replace("#include", "#define INTERE\n#include")
-			shaders[worn.shader] = shader
-		var plain := worn.duplicate() as ShaderMaterial
-		plain.shader = shaders[worn.shader]
-		made[ShorePlants.banded()[key]] = plain
-	return made
+			_whole_shaders[worn.shader] = shader
+		var whole := worn.duplicate() as ShaderMaterial
+		whole.shader = _whole_shaders[worn.shader]
+		_whole[worn] = whole
+	return _whole[worn]
 
 
 ## `tutto` is the game as it is; `fascia` changes the low plants at once, still with the shader that
 ## could blend them, and `fascia e vernice` also takes that away from the shader.
-func _take_away(part: String, plain: Dictionary[Material, Material]) -> void:
+func _take_away(part: String) -> void:
 	_blend.enabled = part not in ["alberi e oggetti", "niente"]
 	# The metres by which the next level comes later.
 	var later := ShorePlants.BAND * 0.5 if part == "meta' fascia" else 0.0
@@ -254,7 +364,7 @@ func _take_away(part: String, plain: Dictionary[Material, Material]) -> void:
 		var paint := ShorePlants.banded()[key] as ShaderMaterial
 		var comes: Vector2 = key[1]
 		var goes: Vector2 = key[2]
-		if comes.y > 0.0:
+		if is_equal_approx(comes.y - comes.x, ShorePlants.BAND):
 			comes.x += later
 		if is_equal_approx(goes.y - goes.x, ShorePlants.BAND):
 			goes.x += later
@@ -272,13 +382,15 @@ func _take_away(part: String, plain: Dictionary[Material, Material]) -> void:
 		var ends: Vector2 = drawn.get_meta(ShorePlants.ENDS)
 		if not at_once:
 			ends = Vector2(drawn.visibility_range_begin, drawn.visibility_range_end)
-			if ends.x > 0.0:
+			if ends.x > 0.0 and not only_shadow:
 				ends.x += later
 		Shift._range(drawn, ends.x, ends.y)
 		for i in drawn.mesh.get_surface_count():
 			var worn := drawn.get_surface_override_material(i)
 			if at_once:
-				worn = plain[worn] if bare else drawn.mesh.surface_get_material(i)
+				worn = drawn.mesh.surface_get_material(i)
+			if bare:
+				worn = _whole_of(worn as ShaderMaterial)
 			RenderingServer.instance_set_surface_override_material(
 				drawn.get_instance(), i, worn.get_rid()
 			)
