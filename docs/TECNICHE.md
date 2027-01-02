@@ -331,7 +331,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
 | [Fisica: corda, stoffa, galleggiamento, collisioni](#fisica-corda-stoffa-galleggiamento-collisioni) | 9 | 4 | 2 |
 | [Fluidità e memoria](#fluidità-e-memoria) | 31 | 16 | 5 |
-| [Telecamera](#telecamera) | 5 | 2 | 2 |
+| [Telecamera](#telecamera) | 6 | 2 | 3 |
 | [Edifici e oggetti](#edifici-e-oggetti) | 32 | 5 | 26 |
 | [Modelli, Blender e tavole](#modelli-blender-e-tavole) | 15 |  |  |
 | [Suono e musica](#suono-e-musica) | 10 | 3 | 3 |
@@ -682,6 +682,7 @@ Schede complete: [tecniche/telecamera.md](tecniche/telecamera.md)
 |---|---|---|
 | <a id="telecamera-che-prevede-gli-ostacoli"></a>[Telecamera che prevede gli ostacoli](tecniche/telecamera.md#telecamera-che-prevede-gli-ostacoli) | in gioco | La telecamera vede arrivare muri e soffitti e si sposta prima di toccarli. |
 | <a id="dissolvenza-davanti-allobiettivo"></a>[Dissolvenza davanti all'obiettivo](tecniche/telecamera.md#dissolvenza-davanti-allobiettivo) | in gioco | Mobili e lampade si sciolgono quando stanno per coprire Wren. |
+| <a id="pesce-appeso-che-svanisce-davanti-a-wren"></a>[Pesce appeso che svanisce davanti a Wren](tecniche/telecamera.md#pesce-appeso-che-svanisce-davanti-a-wren) | nel porto di prova | Il pesce degli stenditoi svanisce piano dove copre Wren, e torna quando non la copre più. |
 | <a id="telecamera-dietro-la-spalla"></a>[Telecamera dietro la spalla](tecniche/telecamera.md#telecamera-dietro-la-spalla) | nel porto di prova | Tiene Wren sempre nello stesso punto dello schermo e si allarga quando corre. |
 | <a id="telecamera-che-segue-wren-attraverso-le-porte"></a>[Telecamera che segue Wren attraverso le porte](tecniche/telecamera.md#telecamera-che-segue-wren-attraverso-le-porte) | nel porto di prova | Passa per la stessa apertura di Wren invece di saltare oltre il muro. |
 | <a id="più-telecamere-sullo-stesso-percorso"></a>[Più telecamere sullo stesso percorso](tecniche/telecamera.md#più-telecamere-sullo-stesso-percorso) | strumento in uso | Gira lo stesso percorso con telecamere diverse, per sceglierne una a confronto. |
