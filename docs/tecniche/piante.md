@@ -265,7 +265,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** `ShorePlants` guarda come si ricostruisce l'immagine e cambia lo shader del materiale. Senza FSR 2 tornano i bordi sfumati.
 - **Il tono:** fra gli opachi la chioma riceve anche l'occlusione calcolata sullo schermo, che la scuriva quasi della metà. Lo shader scrive la luce da sé e schiarisce cielo (`cielo`) e sole (`sole`) fino al tono di prima, misurato sulle immagini della pineta. Se cambia l'occlusione del porto, i due numeri si rifanno.
 - **Misurato (cloud, scheda simulata, 960 × 720, FSR 2 al 67%, 20 m, un albero alla volta):** campo vuoto 80 ms, pino sfumato 852, pino netto 99, leccio 81, corbezzolo 74, Hawserwood 81. Valgono solo come confronto. Sfarfallio camminando, su 255: pino 20,1 → 18,9, leccio 13,1.
-- **Limiti:** la chioma è simile, non identica: bordi più puliti e ombre interne un poco più morbide.
+- **Limiti:** la chioma è simile, non identica: bordi più puliti e ombre interne un poco più morbide. Quando passa una nuvola il pino ora scurisce con il terreno e con gli altri alberi (fino a un terzo): prima restava acceso, perché `cloud_shadows.gd` stende l'ombra prima dei trasparenti.
 - **Verdetto:** **Da confermare in fps.**
 
 ### Foglie ritagliate sulla forma
