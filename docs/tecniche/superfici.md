@@ -95,7 +95,7 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 
 ### Orme scavate nella sabbia, che franano e si bagnano
 - **Che cosa fa:** Gli stivali di Wren scavano la sabbia asciutta: la buca ha fondo, pareti in ombra e bordo rialzato, e quando il piede si alza le pareti franano. Nella sabbia bagnata l'orma è bassa e netta, con la suola leggibile, finché un'onda la cancella.
-- **Stato:** in prova, da far vedere a Valerio. Al suo sì sostituisce le 48 orme disegnate nella sabbia.
+- **Stato:** in prova. Aspetto approvato da Valerio il 2/1/2027 (D-145); fps da misurare sul PC. Sostituisce le 48 orme disegnate nella sabbia.
 - **Dove sta:** `sand_prints.gdshaderinc`, `sabbia.gdshader` e `harbour_sand.gd` in `src/levels/narrows_porto/`; mappa in `src/rendering/footprint_field.gd` e `.glsl`; piedi e granelli in `src/vfx/treading_feet.gd` e `sand_spray.gd`; affondamento in `foot_planter.gd` (`sink`).
 - **Costo:** circa 8 MB di memoria video per le due mappe. Processore: 0,2 ms per fotogramma con 55 orme e 0,3 con 315, misurati in cloud mentre la macchina faceva altro. Fps da misurare sul PC.
 - **Fonte:** adattata dalla mappa delle orme nella neve già nostra. Riferimento per il comportamento: un video indicato da Valerio il 2/1/2027, visto in fermi immagine.
