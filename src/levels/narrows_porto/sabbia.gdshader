@@ -138,7 +138,9 @@ void fragment() {
 		// The same tones as spiaggia.gdshader, or the edge of the pools would show as a line.
 		float pools = 1.0 - min(COLOR.r * 2.0, 1.0);
 		float damp = COLOR.g + (texture(gravel_spots, at / 3.7).g - 0.5) * 0.35;
-		vec3 mud = texture(pool_albedo, at / 1.9).rgb * vec3(0.62, 0.66, 0.70);
+		vec3 mud = texture(pool_albedo, at / 1.9).rgb;
+		// Dry, it is the same pale sand as the beach: only what the pools wet is dark.
+		mud *= mix(vec3(2.10, 2.20, 2.70), vec3(0.62, 0.66, 0.70), smoothstep(0.27, 0.52, damp));
 		mud *= mix(0.98, 0.34, smoothstep(0.18, 0.75, damp));
 		colour = mix(colour, mud, pools);
 		tilt = mix(tilt, (texture(pool_normal, at / 1.9).xy * 2.0 - 1.0) * 1.9, pools);

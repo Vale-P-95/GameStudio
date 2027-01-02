@@ -325,7 +325,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 13 | 8 | 4 |
 | [Luce e ombre](#luce-e-ombre) | 40 | 8 | 20 |
 | [Nebbia, fumo e raggi](#nebbia-fumo-e-raggi) | 7 | 4 | 1 |
-| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 35 | 9 | 12 |
+| [Superfici, suolo e sabbia](#superfici-suolo-e-sabbia) | 36 | 9 | 12 |
 | [Piante](#piante) | 20 | 8 | 5 |
 | [Wren: pelle, capelli, occhi e abiti](#wren-pelle-capelli-occhi-e-abiti) | 36 | 1 |  |
 | [Animazioni e contatto dei piedi](#animazioni-e-contatto-dei-piedi) | 30 | 7 | 1 |
@@ -501,6 +501,7 @@ Schede complete: [tecniche/superfici.md](tecniche/superfici.md)
 | <a id="sabbie-della-spiaggia-e-orme"></a>[Sabbie della spiaggia e orme](tecniche/superfici.md#sabbie-della-spiaggia-e-orme) | in prova | Cinque sabbie che si ripetono (asciutta, compatta, increspata, con conchiglie, smossa) e le orme di Wren sull'asciutto e sul bagnato. |
 | <a id="superfici-realistiche-degli-interni-un-nodo-shader-dentro-material-maker"></a>[Superfici realistiche degli interni: un nodo shader dentro Material Maker](tecniche/superfici.md#superfici-realistiche-degli-interni-un-nodo-shader-dentro-material-maker) | in prova | Crea legno, pietra e intonaco realistici per gli interni, con l'usura regolabile. |
 | <a id="superfici-degli-interni-dalle-scansioni-cc0"></a>[Superfici degli interni dalle scansioni CC0](tecniche/superfici.md#superfici-degli-interni-dalle-scansioni-cc0) | in prova | Parte da fotografie misurate di materiali veri per le superfici degli interni. |
+| <a id="terra-che-sfuma-sui-confini-e-cuori-dei-muretti"></a>[Terra che sfuma sui confini e cuori dei muretti](tecniche/superfici.md#terra-che-sfuma-sui-confini-e-cuori-dei-muretti) | in prova | toglie i tagli netti fra un terreno e l'altro e chiude le fessure dei muretti, su tutta la mappa. |
 | <a id="geometria-che-si-infittisce-da-vicino"></a>[Geometria che si infittisce da vicino](tecniche/superfici.md#geometria-che-si-infittisce-da-vicino) | in prova | Aggiunge forma vera a suolo e scaglie solo quando si è vicini. |
 | <a id="contatto-col-suolo-per-le-rocce"></a>[Contatto col suolo per le rocce](tecniche/superfici.md#contatto-col-suolo-per-le-rocce) | in prova | Fa passare gradualmente la base della roccia nel terreno. |
 | <a id="impronte-su-neve-e-fango"></a>[Impronte su neve e fango](tecniche/superfici.md#impronte-su-neve-e-fango) | spenta | Lascia le impronte dei passi su neve e fango. |

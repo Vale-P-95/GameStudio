@@ -25,6 +25,8 @@
   `foglia_vite_*.webp`: le foglie della pergola, da `zone/foglia_vite.py`. La scena è `src/levels/narrows_porto/zone/locanda_fuori.tscn`.
 - `raccordi.glb`: i pezzi che uniscono prati, rupi e muri. Prima `godot --headless --path . res://tools/godot/harbour_surfaces.tscn -- CARTELLA`, poi
   `python3 tools/blender/narrows_porto/zone/raccordi.py CARTELLA` (20 secondi, senza Blender). Si rilancia se cambia uno dei terreni vicini.
+  Dopo di lui, nell'ordine e con la stessa cartella: `zone/passaggi.py` (terra che sfuma sui confini) e `zone/cuori.py` (pietra dentro i muretti).
+  `cantina_rupe.glb`: dopo `cantina_rupe.py` si rilancia `zone/spiana_lama.py`.
 - `forca.glb`: la forca piantata nel mucchio d'alghe degli orti, da `zone/forca.py CARTELLA` (1.050 triangoli, 132 da lontano).
 - `gru_ruota.glb`, `torre_luce.glb`: da `gru_ruota.py` e `torre.py`, con dentro anche le versioni lontane (`Lontano_*`). I pezzi
   della gru nascono attorno al loro perno; se cambia un perno, `gru_ruota.py --perni` dà i numeri per il nodo `Gru`.

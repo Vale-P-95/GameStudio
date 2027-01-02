@@ -323,6 +323,21 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Trappole:** una scansione di 1 m ripetuta si nota; scegliere da 2 m quando c'è. La forma vista di profilo (trefoli,
   intreccio, placche) va modellata: la superficie porta solo la grana.
 
+### Terra che sfuma sui confini e cuori dei muretti
+- **Che cosa fa:** toglie i tagli netti fra un terreno e l'altro e chiude le fessure dei muretti, su tutta la mappa.
+- **Stato:** in prova. Nel porto, da far vedere a Valerio.
+- **Dove sta:** `tools/blender/narrows_porto/zone/{passaggi,cuori,spiana_lama}.py`, `assets/art/environments/narrows_riva/orlo_terreno.gdshader` e `prato.gdshaderinc`, pezzi `lembo_passaggio_*` e `lembo_cuore_*` in `raccordi.glb`.
+- **Costo:** 72 mila triangoli su tutta la mappa (47.592 le fasce, 24.558 i cuori) in riquadri da 16 e 32 m, +2,2 MB di file, nessuna texture nuova, nessuna ombra. Le fasce sono trasparenti: millisecondi **non misurati** sul PC.
+- **Fonte:** nostra
+- **Immagine:** [schermo, prima e dopo](../../production/qa/evidence/narrows-porto/passaggi-terreno-2027-01-02.jpg)
+- **Esito in breve:** confini sfumati su circa 2.470 m, fessure degli screen chiuse
+- **Problema:** ogni terreno è un foglio a sé e finisce con un taglio dritto; fra le pietre dei muretti e sotto il primo corso si vedeva il cielo.
+- **Come funziona:** una griglia di raggi dall'alto ogni 25 cm trova i confini. Sopra ci si stende una fascia di terra con lo stesso materiale del prato: dove è piena coincide col foglio sotto, ai lati sparisce a macchie. Ai piedi dei muri sale di pochi centimetri; sulla roccia più bassa avanza di un passo in più. Dentro ogni parapetto una lastra di pietra, nascosta dietro i conci, scende fino alla roccia.
+- **Come si usa:** dopo `raccordi.py`, con la stessa cartella: `python3 passaggi.py CARTELLA`, poi `python3 cuori.py CARTELLA`. `passaggi.py CARTELLA conta` dice quanti metri di confine ci sono. `spiana_lama.py` si rilancia dopo `cantina_rupe.py`.
+- **Misurato:** 20 m di suolo contro suolo, 812 m contro muri e rupi, 1.636 m contro roccia in piano. Buchi sospetti da 842 punti di vista: da 1.598 a 1.433 raggi; quasi tutti i rimasti sono il prato visto da sotto dal cortile della veleria.
+- **Prove:** `test_soil_lies_where_two_grounds_meet` e `test_no_gap_in_the_ground_shows_the_sea` in `tests/integration/levels/test_narrows_zone_finished.gd`.
+- **Limiti:** la sabbia contro i muri e le aiuole non sono trattate. Dove la roccia sotto il bordo scende di oltre 20 cm il taglio si vede ancora.
+
 ### Geometria che si infittisce da vicino
 - **Che cosa fa:** Aggiunge forma vera a suolo e scaglie solo quando si è vicini.
 - **Stato:** in prova. Cinque prototipi, nessuno acceso nel gioco. Due vanno avanti (minuteria e scaglie), uno resta per pochi oggetti tondi (suddivisione), due sono fermi.
