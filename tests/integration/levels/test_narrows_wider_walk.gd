@@ -20,15 +20,21 @@ const CAMERA_NEAR := 1.2
 const EYE := 0.05
 
 var _level: NarrowsWider
+var _steps_per_frame := 0
 
 
 func before() -> void:
+	# The cameras move once a frame: on a loaded machine she would take up to eight steps before
+	# they follow, as at 7 fps, and these tests look at the places, not at the slow frames.
+	_steps_per_frame = Engine.max_physics_steps_per_frame
+	Engine.max_physics_steps_per_frame = 1
 	_level = LEVEL.instantiate()
 	_level.with_player = false
 	add_child(_level)
 
 
 func after() -> void:
+	Engine.max_physics_steps_per_frame = _steps_per_frame
 	_level.free()
 
 
@@ -37,6 +43,10 @@ func _wren_at(at: Vector3) -> Player:
 	wren.read_device_input = false
 	wren.position = at + Vector3.UP * 0.1
 	_level.add_child(wren)
+	# Only one camera is the one on the screen, and its host moves it after PlayerCamera (300). The
+	# others move by themselves, before it: a frame late, with her new place and the old length,
+	# they go into walls that the player never sees from inside.
+	wren.camera_rig.pcam.process_priority = 300
 	NarrowsPorto.welcome(wren)
 	return wren
 
@@ -126,6 +136,20 @@ func test_every_route_there() -> void:
 
 func test_every_route_back() -> void:
 	assert_str("\n".join(await _walk_all(true))).is_empty()
+
+
+## Whoever comes along the beach a little aside of the route reaches the mole all the same.
+func test_no_low_rock_bars_the_way_to_the_mole() -> void:
+	for z: float in [6.0, 8.5]:
+		var walk := Walks.Walk.new()
+		walk.corners.assign([Vector3(38.0, 0.0, z), Vector3(46.0, 0.1, 8.0)])
+		walk.wren = _wren_at(walk.corners[0])
+		await PhysicsTicks.run(self, 20)
+		while not walk.is_over():
+			walk.step()
+			await get_tree().physics_frame
+		assert_str(walk.fault).is_empty()
+		walk.wren.free()
 
 
 ## The gap and the fallen block of the mole both ways, the wall with its rest, and the climbs and
