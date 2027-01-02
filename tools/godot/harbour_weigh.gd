@@ -140,7 +140,9 @@ func _lighten(on: Array) -> void:
 		elif one is LitRoom:
 			one.lightened = on.has("stanze")
 	for leaves in ShorePlants.still_leaves():
-		leaves.set(&"shader", ShorePlants.STILL_LEAVES if on.has("vento") else ShorePlants.LEAVES)
+		leaves.set(
+			&"shader", ShorePlants.STILL_FLAT_LEAVES if on.has("vento") else ShorePlants.FLAT_LEAVES
+		)
 
 
 func _take(spot: Vector4, title: String, steps: int) -> void:

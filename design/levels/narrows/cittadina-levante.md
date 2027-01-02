@@ -141,7 +141,7 @@ Quote da `maree.md`, **scelte da Valerio (D-141, marea media)**; durata del gior
 - La fogna ha il fondo a -1,3: si passa per circa il 60% del tempo.
 - **Sentiero a mare, alzato:** sale da +0,1 sulla spiaggia a +0,92 in cinque metri e poi resta 25 cm sopra l'alta viva. Si bagna solo l'attacco sulla spiaggia.
 
-Le quote stanno solo in `src/levels/narrows_porto/data/harbour_tide.json`: le leggono il gioco (`HarbourTide`) e lo script della cittadina, che ne ricava guado e sentiero. Se cambiano, si cambia quel file e si rilancia lo script. Nella scena il tasto Y passa da una marea all'altra; il mare che sale e scende con le ore è un altro lavoro.
+Le quote stanno solo in `src/levels/narrows_porto/data/harbour_tide.json`: le leggono il gioco (`HarbourTide`) e lo script della cittadina, che ne ricava guado e sentiero. Se cambiano, si cambia quel file e si rilancia lo script. Nella scena il tasto U passa da una marea all'altra; Y accende la marea di ogni luce, come nel porto ([maree](maree.md)).
 
 ## Peso e fps
 
@@ -195,7 +195,7 @@ Totale 350 MB, circa 3.015 con il porto. Restano fuori le persone, che non sono 
 
 ### Passo 1 in grigio: che cosa c'è e che cosa manca
 
-- **Da provare a mano:** `godot --path . res://src/levels/narrows_porto/zone/narrows_town.tscn`. Si parte dal ponte; N cambia luogo, Y la marea.
+- **Da provare a mano:** `godot --path . res://src/levels/narrows_porto/zone/narrows_town.tscn`. Si parte dal ponte; N cambia luogo, U la marea.
 - **Video girato nel gioco:** `/mnt/project-files/porto-narrows/cittadina/passo-1-nel-gioco-2027-01-02.mp4`, con Wren comandata dal suo controller vero ([fotogrammi](../../../production/qa/evidence/narrows-porto/cittadina-passo-1-2027-01-02.jpg)). Volumi in grigio, girato nel cloud: non dice niente sugli fps. **Video dopo D-147**, con sagome di gente e un carretto solo per la scala (`town_tour.tscn`, `folk=1`): `/mnt/project-files/porto-narrows/cittadina/passo-1-allargato-2027-01-02.mp4`.
 - **Marea e guado:** con la bassa media e con il mare di oggi si passa; con l'alta media il guado è chiuso e Wren torna a riva.
 - **Banco e piazza:** scavalca il banco di pietra del mercato e fa la capriola in piazza.

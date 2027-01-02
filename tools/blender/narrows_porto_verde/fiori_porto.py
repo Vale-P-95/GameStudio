@@ -285,12 +285,13 @@ def jasione(nome, seme, R, steli, foglie):
 
 
 def scudo(P, k, c, m, q, lati, tono, eta, luce, r):
-    """Foglia tonda con il gambo al centro: conca in mezzo, orlo appena ondulato."""
+    """Foglia tonda con il gambo al centro: conca in mezzo, orlo appena ondulato. La conca e' piu' scura dell'orlo: all'ombra, dove non
+    c'e' sole a disegnarla, e' cio' che stacca una foglia da quella dietro."""
     x0, y0, x1, y1 = PEZZI["ombelico_foglia"]
     u = m.cross(a_caso(r)).normalized()
     v, onda = m.cross(u), r.uniform(0, 6.28)
-    punto = lambda p, n, s, t: P.vertice(k, p, n.normalized(), ((x0 + (x1 - x0) * (0.5 + 0.5 * s)) / LATO, 1 - (y0 + (y1 - y0) * (0.5 + 0.5 * t)) / LATO), (tono * 0.5, 0.35, eta, luce))
-    cuore = punto(c - m * q * 0.24, m, 0, 0)
+    punto = lambda p, n, s, t, l=1.0: P.vertice(k, p, n.normalized(), ((x0 + (x1 - x0) * (0.5 + 0.5 * s)) / LATO, 1 - (y0 + (y1 - y0) * (0.5 + 0.5 * t)) / LATO), (tono * 0.5, 0.35, eta, luce * l))
+    cuore = punto(c - m * q * 0.24, m, 0, 0, 0.45)
     giri = []
     for g, (s, z) in enumerate(((0.55, 0.0), (1.0, -0.06))):
         if lati < 8 and g == 0:
@@ -300,7 +301,7 @@ def scudo(P, k, c, m, q, lati, tono, eta, luce, r):
             a = j / lati * 2 * math.pi
             f = u * math.cos(a) + v * math.sin(a)
             orlo = 1 / math.cos(math.pi / lati) if g else 1  # il poligono tiene dentro il disegno tondo
-            anello.append(punto(c + f * q * s * orlo + m * q * (z + 0.07 * g * math.sin(a * 3 + onda)), m + f * (-0.35 if g == 0 else 0.25), s * orlo * math.cos(a) * 0.96, s * orlo * math.sin(a) * 0.96))
+            anello.append(punto(c + f * q * s * orlo + m * q * (z + 0.07 * g * math.sin(a * 3 + onda)), m + f * (-0.35 if g == 0 else 0.25), s * orlo * math.cos(a) * 0.96, s * orlo * math.sin(a) * 0.96, 1.0 if g else 0.68))
         giri.append(anello)
     for j in range(lati):
         i = (j + 1) % lati
@@ -321,12 +322,13 @@ def ombelico(nome, seme, R, foglie, spighe):
         radice = Vector((r.normal(0, R * 0.30), 0, r.normal(0, 0.006)))
         d = Vector((math.cos(a) * 0.9, -r.uniform(0.7, 1.3), math.sin(a) * 0.55 + 0.25))
         assi = curva(radice, d, R * (0.20 + 0.50 * grande) * r.uniform(0.8, 1.15), 4, -SU * r.uniform(-0.2, 0.7), r, 0.12)
-        eta = 0.38 if r.random() < 0.06 else r.uniform(0, 0.12)
+        eta = 0.45 if r.random() < 0.08 else r.uniform(0.06, 0.30)
         gambo(P, assi, 0.0028, 2.0, (0, 1), (0.25, 0.75), "carnosa")
-        m = (Vector((math.cos(a) * 0.25, -0.75, 0.75)) + a_caso(r) * 0.30).normalized()
+        m = (Vector((math.cos(a) * 0.45, -0.70, 0.75)) + a_caso(r) * 0.45).normalized()
         c = assi[-1][0] + m * q * 0.22
         c.y = min(c.y, -q * 0.55)
-        tono, luce = r.uniform(0.80, 1.20), 0.55 + 0.45 * grande
+        fuori = min(max((-c.y / R - 0.12) / 0.45, 0), 1)  # quelle contro il muro stanno all'ombra delle altre
+        tono, luce = r.uniform(0.72, 1.28), 0.22 + 0.78 * fuori
         scudo(P, 0, c, m, q, 11, tono, eta, luce, r)
         scudo(P, 1, c, m, q, 6, tono, eta, luce, r)
         if i % 2 == 0:

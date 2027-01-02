@@ -3,7 +3,9 @@ extends GdUnitTestSuite
 
 const ZONE := "res://src/levels/narrows_porto/zone/narrows_zone.tscn"
 ## Leaves without TIME: the engine draws them once.
-const STILL: Array[Shader] = [ShorePlants.STILL_LEAVES, ShorePlants.STILL_NEEDLES]
+const STILL: Array[Shader] = [
+	ShorePlants.STILL_LEAVES, ShorePlants.STILL_FLAT_LEAVES, ShorePlants.STILL_NEEDLES
+]
 
 var _level: NarrowsZone
 

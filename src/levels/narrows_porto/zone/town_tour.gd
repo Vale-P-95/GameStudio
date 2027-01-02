@@ -29,7 +29,7 @@ const TIDES: Dictionary[String, String] = {"ford_low": "bassa media", "ford_high
 
 func _make_level() -> NarrowsZone:
 	var level: NarrowsTown = TOWN_LEVEL.instantiate()
-	level.tide = _options.get("tide", level.tide)
+	level.water = _options.get("tide", level.water)
 	if _options.has("folk"):
 		var folk := ScaleFolk.new()
 		folk.plan = FOLK if _options["folk"] == "1" else _options["folk"]
@@ -41,7 +41,7 @@ func _make_level() -> NarrowsZone:
 func _go_round(title: String) -> bool:
 	var first: Array = _level.data["percorsi"][TOWN_PARTS[title]]["punti"][0]
 	var level: NarrowsTown = _level
-	level.set_tide(TIDES.get(title, level.tide))
+	level.set_tide(TIDES.get(title, level.water))
 	level.town.bring(level.town.wanted_at(NarrowsPorto.point_of(first)))
 	for i in 2:
 		await get_tree().physics_frame

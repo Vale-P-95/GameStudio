@@ -1,0 +1,6 @@
+{"mezzogiorno_spiaggia": {"eye":[21,4.6,15.5],"at":[3,0.3,2.5],"fov":62,"light":"narrows_noon"},
+"mezzogiorno_guado": {"eye":[-3,5.5,19],"at":[-22,-0.8,7],"fov":62,"light":"narrows_noon"},
+"mezzogiorno_nave": {"eye":[-58,7,20],"at":[-40,1.0,-6],"fov":60,"light":"narrows_noon"},
+"tramonto_spiaggia": {"eye":[21,4.6,15.5],"at":[3,0.3,2.5],"fov":62,"light":"narrows_dusk"},
+"tramonto_guado": {"eye":[-3,5.5,19],"at":[-22,-0.8,7],"fov":62,"light":"narrows_dusk"},
+"tramonto_nave": {"eye":[-58,7,20],"at":[-40,1.0,-6],"fov":60,"light":"narrows_dusk"}}

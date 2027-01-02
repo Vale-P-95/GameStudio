@@ -33,6 +33,8 @@ const BREAK_LEAD: Array[float] = [0.54, 0.73, 0.5, 0.57]
 const SWASH := "res://audio/sfx/sfx_narrows_wave_sand_%02d.wav"
 const SWASH_LEAD: Array[float] = [0.32, 0.77, 0.43, 0.38]
 const WATERLINE := Vector2(0.02, 0.3)
+## How far the tide may carry a shore from where it is written (m).
+const SHORE_REACH := 20.0
 ## A loop this low (dB) is as good as silent.
 const SILENT := -60.0
 
@@ -66,8 +68,8 @@ func set_up(level: Node, clock: DayNightCycle) -> void:
 		_add_call(title, said["voci"][title])
 	_sea = level.get_node_or_null("Sea") as HarbourSea
 	if _sea != null and _sea.map != null:
-		_add_breaks(said["frangenti"])
-		_add_swashes(said["battigia"])
+		_follow_shore()
+		_sea.level_changed.connect(func(_height: float) -> void: _follow_shore())
 	add_child(_theme())
 	_clock.hour_changed.connect(func(hour: int) -> void: set_night(is_night(hour)))
 	set_night(is_night(int(_clock.time_of_day)))
@@ -180,6 +182,24 @@ static func break_spot(sea: HarbourSea, edges: Image, near: Vector2, reach: floa
 	return [worth > 0.05, best]
 
 
+## Puts the waves that are heard where the sea meets the land now.
+func _follow_shore() -> void:
+	for crash in _breaks:
+		(crash["spot"] as AudioStreamPlayer3D).queue_free()
+	_breaks.clear()
+	_add_breaks(said["frangenti"])
+	_add_swashes(said["battigia"])
+	var shores := _loops.filter(func(loop: Dictionary) -> bool: return loop["kind"] == "mare")
+	for i in shores.size():
+		var at := NarrowsPorto.point_of(said["mare"]["punti"][i])
+		if _sea.has_moved():
+			var shore := _sea.shore_near(Vector2(at.x, at.z), SHORE_REACH, WATERLINE)
+			if shore.is_finite():
+				at = Vector3(shore.x, at.y, shore.y)
+			at.y = _sea.level
+		(shores[i]["spot"] as AudioStreamPlayer3D).position = at
+
+
 func _add_breaks(spec: Dictionary) -> void:
 	var edges := HarbourSea.read_edges(_sea.edges_path)
 	if edges == null:
@@ -203,6 +223,10 @@ func _add_swashes(spec: Dictionary) -> void:
 	for place: Array in spec["punti"]:
 		var near := NarrowsPorto.point_of(place)
 		var at := Vector2(near.x, near.z)
+		if _sea.has_moved():
+			at = _sea.shore_near(at, SHORE_REACH, WATERLINE)
+			if not at.is_finite():
+				continue
 		var depth := _sea.level - _sea.sea_at(at).a
 		if depth >= WATERLINE.x and depth <= WATERLINE.y:
 			_add_crest(spec, at, SWASH, SWASH_LEAD)

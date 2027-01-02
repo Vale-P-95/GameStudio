@@ -67,7 +67,7 @@ func test_no_meadow_lies_on_the_floor_of_a_house() -> void:
 
 
 func test_everything_laid_has_all_its_levels() -> void:
-	assert_int(_plantings().size()).is_equal(8)
+	assert_int(_plantings().size()).is_equal(10)
 	for group in _plantings():
 		assert_int(group.planting.places.size()).is_equal(group.planting.kinds.size())
 		var kinds := {}
