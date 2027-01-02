@@ -1276,4 +1276,4 @@ Settima tavola, quattro elementi con un compito (massi alle botti, alga che si a
 
 ## Posa da fermo di Wren con la spada (2/1/2027)
 
-Due tavole `gpt_image_2_6` a 1k (1 credito l'una, 2 in tutto, saldo da 137,42 a 135,42): A `67d0f3f2`, B `7f5bff7f`. File `assets/art/concept/characters/wren/posa-spada/chr_wren_posa-spada_{a,b}_01.jpg`, nessuna modifica a mano. Piano Higgsfield a pagamento. In attesa della scelta di Valerio. Prompt, job completi e controllo: [scheda](prompts/wren-posa-spada-2027-01-02.md).
+Due tavole `gpt_image_2_6` a 1k (1 credito l'una, 2 in tutto, saldo da 137,42 a 135,42): A `67d0f3f2`, B `7f5bff7f`. File `assets/art/concept/characters/wren/posa-spada/chr_wren_posa-spada_{a,b}_01.jpg`, nessuna modifica a mano. Piano Higgsfield a pagamento. Approvate entrambe da Valerio il 2/1/2027 (D-156). Prompt, job completi e controllo: [scheda](prompts/wren-posa-spada-2027-01-02.md).

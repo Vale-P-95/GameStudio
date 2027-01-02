@@ -1,6 +1,6 @@
 # Posa da fermo di Wren con la spada (2/1/2027)
 
-Due tavole `gpt_image_2_6`, 16:9, 1k, qualità medium: **2 crediti** (saldo da 137,42 a 135,42), approvati da Valerio il 2/1/2027 alle 17:03 UTC. A 2k il preventivo era 1,75 l'una, oltre il tetto. Nessun altro tentativo, nessun video. **Scelta di Valerio: in attesa.**
+Due tavole `gpt_image_2_6`, 16:9, 1k, qualità medium: **2 crediti** (saldo da 137,42 a 135,42), approvati da Valerio il 2/1/2027 alle 17:03 UTC. A 2k il preventivo era 1,75 l'una, oltre il tetto. Nessun altro tentativo, nessun video. **Approvate entrambe da Valerio il 2/1/2027 (D-156):** B quando è tranquillo, A quando c'è un pericolo.
 
 | Variante | Job | File |
 | --- | --- | --- |
