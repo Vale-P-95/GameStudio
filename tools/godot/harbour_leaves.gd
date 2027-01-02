@@ -131,7 +131,9 @@ func _photograph(title: String, shot: String) -> void:
 	var folder := _folder.path_join("foto").path_join(title)
 	DirAccess.make_dir_recursive_absolute(folder)
 	await _frames(1 if _software else SETTLED)
-	while Engine.get_frames_drawn() % PLACES != 0 and not _software:
+	if _software:
+		return
+	while Engine.get_frames_drawn() % PLACES != 0:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(folder.path_join(shot + ".png"))
@@ -143,6 +145,8 @@ func _film(title: String, shot: String, there: Transform3D) -> void:
 	for i in range(0 if _software else -AHEAD, 3 if _software else FILM):
 		_camera.global_transform = there.translated(there.basis.x * WALK * i)
 		await get_tree().process_frame
+		if _software:
+			continue
 		await RenderingServer.frame_post_draw
 		if i >= 0:
 			var whole := get_viewport().get_texture().get_image()
