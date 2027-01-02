@@ -47,6 +47,7 @@ tests/integration/player/test_sling.gd 15
 tests/integration/player/test_animation_smoothness.gd 14
 tests/integration/player/test_quick_tools.gd 13
 tests/integration/levels/test_harbour_tide_walk.gd 35
+tests/integration/levels/test_tide_works.gd 118
 tests/integration/levels/test_harbour_wade.gd 13
 tests/integration/player/test_traversal_slopes.gd 12
 tests/unit/creatures/test_creature_footing.gd 11

@@ -4,11 +4,17 @@
 class_name TideKeeper
 extends Node
 
+## The tide begins or ceases to move the sea.
+signal switched(on: bool)
+
 ## Whether the tide moves the sea.
 var active := false:
 	set(value):
+		var turned := value != active
 		active = value
 		_move()
+		if turned:
+			switched.emit(active)
 
 var _sea: HarbourSea
 ## Where the sea stands without a tide (m).

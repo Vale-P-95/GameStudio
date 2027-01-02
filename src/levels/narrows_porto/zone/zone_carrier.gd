@@ -26,6 +26,8 @@ var near := Vector3.ZERO
 var far := Vector3.ZERO
 ## False until Wren has boarded it once at the near stop.
 var freed := false
+## On the bed at low water: it does not leave.
+var aground := false
 
 var _moving := false
 var _along := 0.0
@@ -103,6 +105,16 @@ func height() -> float:
 	return place().y
 
 
+## The water has brought its two stops to these heights (m); it goes up and down with them, and who
+## stands on it too. Call from a physics tick.
+func float_at(near_height: float, far_height: float) -> void:
+	near.y = near_height
+	far.y = far_height
+	_platform.position = near.lerp(far, _along)
+	if _fence != null:
+		_fence.position = _platform.position
+
+
 func is_moving() -> bool:
 	return _moving
 
@@ -118,6 +130,9 @@ func carries(at: Vector3) -> bool:
 func _physics_process(delta: float) -> void:
 	if is_moving():
 		_travel(delta)
+		return
+	if aground:
+		_dwelt = 0.0
 		return
 	var wren := get_tree().get_first_node_in_group(&"player") as Node3D
 	var aboard := wren != null and carries(wren.global_position)

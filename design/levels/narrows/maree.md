@@ -143,8 +143,8 @@ Ogni passo si può fermare lì, e il gioco resta intero.
 
 1. **Ampiezza:** scelta, D-141. Fatto.
 2. **Fatto, spento ([come si prova](#passo-2-come-si-prova)). Livello unico e marea ferma per ogni luce**, spenta finché Valerio non dice di accenderla: mezzogiorno in secca, tramonto pieno. Caduta, guado, piogge e suoni seguono il livello. Prove: un passaggio sempre aperto fra spiaggia e nave, cantina e stiva asciutte, nessun luogo di partenza sott'acqua.
-3. **Prossimo passo. Cose che galleggiano e approdi:** barca abbassata, zattera, barca della cantina, pontiletto e approdo più alti, sacchi di sale su un'asse.
-4. **Onde e bagnato a ogni livello:** cinque mappe, mano d'acqua solo dove serve, sabbia che asciuga piano. Confronto con foto vere di una riva in secca. Misura sul PC prima e dopo: se gli fps calano si alleggerisce prima di andare avanti.
+3. **Fatto, spento ([come è fatto](#passo-3-che-cosa-segue-lacqua)). Cose che galleggiano e approdi:** barca sotto la gru, zattera con la sua fune, pontiletto e approdo più alti. Restano la barca della cantina e l'asse sotto i sacchi di sale.
+4. **Prossimo passo. Onde e bagnato a ogni livello:** cinque mappe, mano d'acqua solo dove serve, sabbia che asciuga piano. Confronto con foto vere di una riva in secca. Misura sul PC prima e dopo: se gli fps calano si alleggerisce prima di andare avanti.
 5. **Marea che si muove:** con le ore, oppure con il riposo, secondo la scelta sul giorno e la notte.
 6. **Segni di vita:** rivoli, granchi e uccelli sulla secca, pescatori che lavorano con la bassa, saline e navi che seguono l'acqua.
 
@@ -170,6 +170,20 @@ Provato con Wren e i suoi comandi veri (`tests/integration/levels/test_harbour_t
 | Luoghi di partenza, nelle due luci | Nessuno con più di 20 cm d'acqua; Cengia, Bocca della cantina, Secca e Relitto hanno 17 cm |
 
 Dalle immagini, per i passi dopo: con la piena la barca sotto la gru e il pontiletto sono sommersi e fermi (passo 3); la schiuma fa righe parallele su tutta la spiaggia e la sabbia scoperta dalla bassa è subito asciutta (passo 4).
+
+## Passo 3: che cosa segue l'acqua
+
+Si accende con la marea (Y, oppure `tide=1`); spenta, il porto è quello di sempre, con la barca sui cavalletti e gli approdi bassi. Codice in `zone/tide_works.gd`, modelli da `zone/marea_pezzi.py`.
+
+| Cosa | Con la secca | Con la piena |
+| --- | --- | --- |
+| Barca sotto la gru | Chiglia sulla sabbia, coricata di 6 gradi sulla gamba verso il mare. Le gambe imbullonate ai fianchi sostituiscono i cavalletti, che l'acqua porterebbe via | Da +0,42 m galleggia dritta, con 40 cm di pescaggio; due cime la tengono all'anello del muro e a un piolo |
+| Gru | La cesta scende fino alle assi della stiva, 30 cm più in basso di prima | Il fondo sale con la barca |
+| Zattera | Sotto -0,45 m posa sul fondo e non parte: il guado è aperto | Ponte sempre 60 cm sopra l'acqua |
+| Fune della zattera | Passa su una ruota in cima a ogni palo e finisce in una pietra appesa: la lunghezza è sempre la stessa, la tengono tesa le pietre | Uguale: le pietre salgono o scendono |
+| Pontiletto e approdo | Fissi, piano a +0,95 m. Verso la zattera metà testata è scala: c'è un gradino ogni 20 cm, da +0,35 | Il piano resta 28 cm sopra il mare |
+
+Gli approdi **non** galleggiano: sotto il pontiletto la sabbia è a 20-60 cm, e le botti di un pontile galleggiante poserebbero sul fondo per quasi tutta la marea.
 
 ## Passo 4: da dove si riparte
 

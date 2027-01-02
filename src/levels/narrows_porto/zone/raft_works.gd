@@ -25,6 +25,8 @@ const STRUT := AABB(Vector3(-0.12, 0.0, -1.34), Vector3(0.24, 0.55, 0.30))
 const STRUT_ALONG := 0.82
 ## How thick what stops her at the rope is (m).
 const ROPE_BODY := 0.08
+## The rope is drawn again when the raft has moved this much (m).
+const MOVED := 0.004
 
 ## Where the rope is made fast, on the post of each shore.
 @export var fast_near := Vector3(-24.4, 1.15, 4.3)
@@ -36,7 +38,10 @@ const ROPE_BODY := 0.08
 
 var _carrier: ZoneCarrier
 var _rope: ArrayMesh
-var _shown := INF
+var _shown := Vector3.INF
+var _rope_body: CollisionShape3D
+## Over the wheels of the tide and down to their stones, when there are (TideWorks).
+var _wheels: TideWheels
 
 
 ## Puts the finished raft on the platform that travels. Call once, after both are in the tree.
@@ -91,13 +96,29 @@ func way(at: Vector3) -> PackedVector3Array:
 
 
 func _draw_at(at: Vector3) -> void:
-	if is_equal_approx(at.x, _shown):
+	if at.distance_to(_shown) < MOVED:
 		return
-	_shown = at.x
-	_lay(way(at))
+	_shown = at
+	lay(_rope, _wheels.over(way(at)) if _wheels != null else way(at), radius)
 
 
-func _lay(line: PackedVector3Array) -> void:
+## From now on the rope runs over `wheels`, or is made fast to the posts with null.
+func run_over(wheels: TideWheels) -> void:
+	_wheels = wheels
+	_shown = Vector3.INF
+	_draw_at(_carrier.place())
+	guard_at(_carrier.place().y)
+
+
+## What stops her at the rope goes up and down with the raft, whose deck is at `height` (m).
+func guard_at(height: float) -> void:
+	_rope_body.position.y = (fast_near.y + fast_far.y) * 0.5
+	if _wheels != null:
+		_rope_body.position.y = height + RING.x
+
+
+## Draws in `into` a rope `thick` (m, half of it) along `line`.
+static func lay(into: ArrayMesh, line: PackedVector3Array, thick: float) -> void:
 	var points := PackedVector3Array()
 	var normals := PackedVector3Array()
 	var tangents := PackedFloat32Array()
@@ -114,7 +135,7 @@ func _lay(line: PackedVector3Array) -> void:
 			var turn := TAU * j / SIDES
 			var out_of := side * cos(turn) + up * sin(turn)
 			var around := up * cos(turn) - side * sin(turn)
-			points.append(line[i] + out_of * radius)
+			points.append(line[i] + out_of * thick)
 			normals.append(out_of)
 			tangents.append_array([around.x, around.y, around.z, 1.0])
 			uvs.append(Vector2(float(j) / SIDES, along / REPEAT))
@@ -130,8 +151,8 @@ func _lay(line: PackedVector3Array) -> void:
 	data[Mesh.ARRAY_TANGENT] = tangents
 	data[Mesh.ARRAY_TEX_UV] = uvs
 	data[Mesh.ARRAY_INDEX] = index
-	_rope.clear_surfaces()
-	_rope.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, data)
+	into.clear_surfaces()
+	into.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, data)
 
 
 ## A taut rope at the height of her waist: she walks around the post, not through it.
@@ -145,5 +166,6 @@ func _stop_her_at_the_rope() -> void:
 	var shape := CollisionShape3D.new()
 	shape.shape = box
 	shape.position = (fast_near + fast_far) * 0.5
+	_rope_body = shape
 	body.add_child(shape)
 	add_child(body)

@@ -204,6 +204,7 @@ static func _may_move(node: Node) -> bool:
 		or node is HoistWorks
 		or node is HangingSack
 		or node is RaftWorks
+		or node is TideWorks
 		or node is ZoneCarrier
 	)
 

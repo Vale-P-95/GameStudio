@@ -321,7 +321,7 @@ Gli **errori e le correzioni** stanno in [ERRORI.md](ERRORI.md): qui si cita sol
 | Argomento | Schede | In gioco | Nel porto di prova |
 |---|---|---|---|
 | [Pioggia e bagnato](#pioggia-e-bagnato) | 6 | 3 | 1 |
-| [Acqua e riva](#acqua-e-riva) | 21 | 8 | 8 |
+| [Acqua e riva](#acqua-e-riva) | 22 | 8 | 8 |
 | [Vento e vita nell'aria](#vento-e-vita-nellaria) | 4 | 4 |  |
 | [Cielo, nuvole e distanza](#cielo-nuvole-e-distanza) | 13 | 8 | 4 |
 | [Luce e ombre](#luce-e-ombre) | 41 | 8 | 21 |
@@ -361,6 +361,7 @@ Schede complete: [tecniche/acqua.md](tecniche/acqua.md)
 | <a id="cerchi-nellacqua-sotto-i-passi"></a>[Cerchi nell'acqua sotto i passi](tecniche/acqua.md#cerchi-nellacqua-sotto-i-passi) | in gioco | Wren e le creature lasciano cerchi che si allargano dove camminano nell'acqua. |
 | <a id="cascate-arcobaleno-e-gorgo"></a>[Cascate, arcobaleno e gorgo](tecniche/acqua.md#cascate-arcobaleno-e-gorgo) | in gioco | Fa scendere le cascate in fili che accelerano, con schiuma e arcobaleno, e gira il gorgo dello stretto. |
 | <a id="marea-da-due-onde-vere"></a>[Marea da due onde vere](tecniche/acqua.md#marea-da-due-onde-vere) | spenta | Fa salire e scendere il mare del porto con le ore, con maree vive e morte. |
+| <a id="barche-e-zattera-che-salgono-con-la-marea"></a>[Barche e zattera che salgono con la marea](tecniche/acqua.md#barche-e-zattera-che-salgono-con-la-marea) | spenta | La barca galleggia o si corica sulla sabbia, la zattera sale con la sua fune sempre tesa. |
 | <a id="distesa-scoperta-dalla-bassa-marea"></a>[Distesa scoperta dalla bassa marea](tecniche/acqua.md#distesa-scoperta-dalla-bassa-marea) | in gioco | Mostra sabbia bagnata, pozze e rivoli dove il mare si è ritirato. |
 | <a id="riva-ferma-e-acqua-limpida"></a>[Riva ferma e acqua limpida](tecniche/acqua.md#riva-ferma-e-acqua-limpida) | in gioco | Tiene ferma la linea della riva, rende l'acqua bassa trasparente e scioglie il bordo sulla terra. |
 | <a id="acqua-senza-copia-dello-schermo"></a>[Acqua senza copia dello schermo](tecniche/acqua.md#acqua-senza-copia-dello-schermo) | in gioco | Fiumi e sorgenti senza specchio usano un'acqua più leggera, che non copia lo schermo. |

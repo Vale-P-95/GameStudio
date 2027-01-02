@@ -3,15 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c1k68fi1v2y36"
-path="res://.godot/imported/hollow_plains_tint.png-124c749095f7267d3c59191002068ff6.ctex"
-metadata={
-"vram_texture": false
-}
+valid=false
 
 [deps]
 
 source_file="res://src/levels/hollow_plains/data/hollow_plains_tint.png"
-dest_files=["res://.godot/imported/hollow_plains_tint.png-124c749095f7267d3c59191002068ff6.ctex"]
 
 [params]
 

@@ -37,6 +37,16 @@ Torna all'[indice di tutte le tecniche](../TECNICHE.md). Come si compila una sch
 - **Come funziona:** due coseni, uno di 12,42 ore e uno di 12, sommati sull'ora assoluta: niente da salvare. Il livello è un solo valore globale degli shader, `sea_level`, scritto solo da `HarbourSea`: acqua, sabbia, bagnato e pioggia lo leggono tutti da lì. [Progetto e piano](../../design/levels/narrows/maree.md).
 - **Limiti:** onde e velo bagnato sono ancora calcolati per il mare a -0,30: con la piena la spiaggia ha troppe righe di schiuma, con la secca la sabbia scoperta è subito asciutta.
 
+### Barche e zattera che salgono con la marea
+- **Che cosa fa:** La barca galleggia o si corica sulla sabbia, la zattera sale con la sua fune sempre tesa.
+- **Stato:** spenta. Si accende con la marea, finché Valerio non approva (D-141).
+- **Dove sta:** `src/levels/narrows_porto/zone/tide_works.gd`, `tide_wheels.gd`; modelli da `tools/blender/narrows_porto/zone/marea_pezzi.py`.
+- **Costo:** non misurato sul PC.
+- **Fonte:** nostra; gambe da secca e contrappesi come nei porti veri con la marea.
+- **Immagine:** [secca e piena](../../production/qa/evidence/narrows-porto/marea-barche-2027-01-02.jpg)
+- **Come funziona:** ogni corpo legge `HarbourSea.level` e non scende sotto il suo fondo. Dentro lo scafo un coperchio trasparente scrive la profondità prima dell'acqua, così il mare non si vede nella stiva. La fune della zattera ha lunghezza fissa: ciò che avanza lo prendono le due pietre appese alle ruote.
+- **Limiti:** la gru riavvolge la fune da sola se la barca alza la cesta posata; con la marea che si muove (passo 5) andrà allentata.
+
 ### Distesa scoperta dalla bassa marea
 - **Che cosa fa:** Mostra sabbia bagnata, pozze e rivoli dove il mare si è ritirato.
 - **Stato:** in gioco. Alle Narrows di oggi, non nel porto nuovo.

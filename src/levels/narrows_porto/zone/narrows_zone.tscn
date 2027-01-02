@@ -58,6 +58,8 @@
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/banchina.glb" id="51_quay"]
 [ext_resource type="Script" path="res://src/levels/narrows_porto/zone/raft_works.gd" id="52_raft"]
 [ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/zattera.glb" id="53_raft"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/zone/tide_works.gd" id="54_tide"]
+[ext_resource type="PackedScene" path="res://assets/art/environments/narrows_porto/marea.glb" id="55_tide"]
 
 [node name="NarrowsZone" instance=ExtResource("1_harbour")]
 script = ExtResource("2_zone")
@@ -222,6 +224,18 @@ casters = PackedStringArray("RiempieCantina", "RiempieCase", "RiempieRimessa", "
 script = ExtResource("4_corner")
 model = ExtResource("51_quay")
 replaces = PackedStringArray("Banchina", "Banchina, testa della scala", "Soglia della porta", "Piazzale della rimessa", "Pianerottolo del sale", "soglia del sale")
+
+[node name="Marea" type="Node3D" parent="."]
+script = ExtResource("54_tide")
+model = ExtResource("55_tide")
+far_from = Dictionary[String, float]({
+"ApprodoSecca": 17.0,
+"ApprodoSpiaggia": 18.0,
+"BarcaMarea": 22.0,
+"RuotaPonente": 17.0,
+"RuotaSpiaggia": 16.0
+})
+far_shadows = true
 
 [node name="ZatteraBotti" type="Node3D" parent="."]
 script = ExtResource("52_raft")
