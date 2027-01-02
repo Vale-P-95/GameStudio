@@ -79,12 +79,16 @@ func test_there_is_never_a_frame_without_a_room() -> void:
 			assert_bool(_pictures(room)[0].visible).is_not_equal(room.is_real())
 
 
-func test_an_eye_that_jumps_inside_finds_the_real_room() -> void:
+## Waiting for the disk took up to 146 ms in one frame, on the PC.
+func test_an_eye_that_jumps_inside_does_not_stop_the_game() -> void:
 	var room := _built(HOUSE)
 	add_child(room)
+	await _wait(2)
 	_eye.position = INSIDE
-	await _wait(20)
-	assert_bool(room.is_real()).is_true()
+	await _wait(2)
+	assert_bool(room.is_real()).is_false()
+	assert_bool(_pictures(room)[0].visible).is_true()
+	await _wait_for(room, true)
 
 
 func test_turning_back_while_it_is_read_leaves_the_pictures() -> void:

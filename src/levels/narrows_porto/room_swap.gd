@@ -1,17 +1,14 @@
 ## Says when the eye is near enough to a room to need the real one instead of its pictures
 ## (RoomPhoto), and reads its model and its light from the disk meanwhile, without stopping the
-## game. Away from it neither is in memory.
+## game: an eye that jumps next to the room sees the pictures for the few frames the disk takes.
+## Away from it neither is in memory.
 class_name RoomSwap
 extends Node
 
 signal came(model: PackedScene, layers: TextureLayered)
 signal left
-## After `came`, when the eye is already there or a tool is waiting.
+## After `came`, when a tool is waiting.
 signal hurried
-
-## Nearer than this (m) the real room is needed even if the disk is late: the game waits for it.
-## It happens only when the eye jumps there.
-const AT_ONCE := 5.0
 
 var model_path := ""
 var layers_path := ""
@@ -45,8 +42,6 @@ func _process(_delta: float) -> void:
 	if _here:
 		if not wanted:
 			let_go()
-	elif wanted and distance < AT_ONCE:
-		fetch_now()
 	elif _reading:
 		if _has_read():
 			_give()
@@ -54,7 +49,8 @@ func _process(_delta: float) -> void:
 		_ask()
 
 
-## Brings the real room at once, without waiting for the eye to come near.
+## Brings the real room at once, without waiting for the eye to come near. It stops the game until
+## the disk has answered: for tools, tests and dark screens.
 func fetch_now() -> void:
 	wanted = true
 	if not _here:
