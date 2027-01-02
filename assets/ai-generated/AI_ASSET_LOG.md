@@ -1273,3 +1273,7 @@ ACTION: he walks with the same short, even steps, one every 0.7 seconds. Two ste
 Sei tavole `gpt_image_2_6` a 4K (3,25 crediti l'una) e due correzioni a 2K, 23,5 crediti in tutto: luoghi `be19360d`, `1d022c38`, `7c218fb4`; correzioni `9fcc9d25` e `d3a4de67`; oggetti, superfici e flora `d479ec36`, `50d6fa6d`, `89e42fcc`. File `assets/art/concept/environments/env_narrows_{molo,saline,ciglio}_*_01.jpg`. Modifiche a mano: le due correzioni montate nelle tavole. Approvate da Valerio il 2/1/2027 (D-132). Prompt, job completi e foto vere: [scheda](prompts/zone-mancanti-porto-2027-01-02.md).
 
 Settima tavola, quattro elementi con un compito (massi alle botti, alga che si accende, uova della salamoia, mulino che canta): `4c64796e`, 3,25 crediti, file `env_narrows_zone_elementi_01.jpg`, nessuna modifica a mano. Stessa scheda.
+
+## Posa da fermo di Wren con la spada (2/1/2027)
+
+Due tavole `gpt_image_2_6` a 1k (1 credito l'una, 2 in tutto, saldo da 137,42 a 135,42): A `67d0f3f2`, B `7f5bff7f`. File `assets/art/concept/characters/wren/posa-spada/chr_wren_posa-spada_{a,b}_01.jpg`, nessuna modifica a mano. Piano Higgsfield a pagamento. Approvate entrambe da Valerio il 2/1/2027 (D-156). Prompt, job completi e controllo: [scheda](prompts/wren-posa-spada-2027-01-02.md).

@@ -5,7 +5,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 **Come si legge.** Cerca per parola o per numero (`grep -n "acqua" docs/DECISIONS.md`), non leggere il file intero.
 **Come si scrive.** Chi applica una decisione di Valerio aggiunge la riga nella stessa PR, sotto il suo gruppo. Una decisione non si cancella: se cambia idea si aggiunge una riga e la vecchia diventa *Sostituita*. Prima di prendere un numero controlla `main` e le PR aperte. Stato: *Approvata*, *Provvisoria*, *Sostituita*.
 
-**Prossimo numero libero: D-159** (D-151, D-152 e D-156 nelle PR aperte).
+**Prossimo numero libero: D-162** (D-151, D-152, D-159 e D-161 nelle PR aperte).
 
 ## Progetto e processo
 
@@ -30,7 +30,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 | D-104 | 30/12/2026 | Il Wren precedente è archiviato. In tutto (gioco, prove, tavole, animazioni e documenti) si usa solo il Wren nuovo. Le PR 563 e 580, sul corpo precedente, sono chiuse senza unirle | Valerio, chat del progetto del 30/12/2026; [stato](stato/wren.md) | Approvata |
 | D-126 | 01/01/2027 | **Ciò che si modella deve essere funzionale e funzionare anche nella realtà**, nei limiti del possibile | Valerio, chat del progetto, 01/01/2027; [REGOLE §3.17](REGOLE.md#3-3d-e-aspetto) | Approvata |
 | D-154 | 02/01/2027 | GitHub blocca l'unione in `main` e nel ramo del gioco se le prove sono fallite o interrotte | [COORDINATION](COORDINATION.md) §10, regola «Prove obbligatorie» | Approvata |
-| D-157 | 02/01/2027 | **ChatGPT (Codex) come secondo sviluppatore, per un mese di prova:** addon per Blender e Godot e navigazione in barca; Claude assegna, prova e unisce. Regole in [COORDINATION](COORDINATION.md) §11, compiti in [docs/gpt](gpt/README.md) | Proposta di Valerio, chat del progetto, 02/01/2027 | Proposta, non ancora avviata |
+| D-157 | 02/01/2027 | **ChatGPT (Codex) come secondo sviluppatore, per un mese di prova:** addon per Blender e Godot, navigazione in barca, ricerca tecnica (acqua, vento, cielo, meteo) e idee; più compiti insieme se non toccano gli stessi file; Claude assegna, prova e unisce. Regole in [COORDINATION](COORDINATION.md) §11, compiti in [docs/gpt](gpt/README.md) | Valerio, chat del progetto, 02/01/2027 | Approvata, avviata il 02/01/2027 |
 
 ## Stile, mondo e costruzione
 
@@ -120,6 +120,7 @@ Che cosa ha già deciso Valerio **sul gioco attuale**. Le decisioni della fase i
 | D-150 | 02/01/2027 | **Foglie del porto un po' meno nitide con FSR 2:** si leggono alla finezza che decide il motore. Gli aghi perdono circa il 4% di nitidezza; in pineta da 58,6 a 60,1 fps di giorno e da 53,8 a 55,2 al tramonto. Senza FSR 2 le foglie restano come prima | Valerio, 02/01/2027, scheda di scelta nella conversazione «Alleggerire il disegno delle foglie»: «Sì, tienile meno nitide»; PR 1121; [prima e dopo](../production/qa/evidence/narrows-porto/foglie-lettura-pc-2027-01-02.jpg) | Approvata |
 | D-153 | 02/01/2027 | **Il gesto della giacca esce dal gioco:** Wren non la porta più (D-138), quindi da fermo restano gli altri gesti. La clip rimane nel file | Valerio, 02/01/2027, «Ok invece per rimuovere l'animazione della giacca» | Approvata |
 | D-155 | 02/01/2027 | **Presa della spada di Wren approvata, a una mano e a due:** manico in diagonale nel palmo, pollice sull'indice, polsi e gomiti dei due colpi rifatti attorno alla presa | Valerio, 02/01/2027, scelta «Sì, mettila nel gioco» | Approvata |
+| D-156 | 02/01/2027 | **Wren fermo con la spada ha due pose:** B, calmo (busto dritto, mano sinistra sul fodero) quando è tranquillo; A, in allerta (ginocchia piegate, mano sinistra aperta davanti) quando c'è un pericolo. Finché non ci sono nemici, A parte dopo un colpo e dura alcuni secondi, poi torna B. Si fanno a mano, senza video a pagamento; l'estrazione arriverà in B | Valerio, chat del progetto, 02/01/2027, 17:16 UTC: «vanno bene sia A che B, portale in produzione»; [oggi, A e B](../production/qa/evidence/wren-posa-spada/0-oggi-e-varianti.jpg) | Approvata |
 
 ## Proposte aperte
 
