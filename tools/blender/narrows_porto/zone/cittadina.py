@@ -1,7 +1,7 @@
-"""La cittadina di levante in grigio: proposta da giudicare, non approvata. Progetto: design/levels/narrows/cittadina-levante.md
+"""La cittadina di levante in grigio (D-142). Progetto: design/levels/narrows/cittadina-levante.md
 
     python3 tools/blender/narrows_porto/zone/cittadina.py                   controlla percorsi e misure
-    python3 .../cittadina.py scrivi                                 in piu' scrive cittadina_grigio.json, per la scena in Godot
+    python3 .../cittadina.py scrivi                                 in piu' scrive cittadina_grigio.json, letto da narrows_town.gd
     python3 .../cittadina.py viste CARTELLA [pianta alto ...]               rende le viste (serve bpy)
     python3 .../cittadina.py vista_da_lontano                               da quali luoghi del porto si vede (serve bpy)
     python3 .../cittadina.py film CARTELLA INIZIO FINE                      fotogrammi del giro (serve bpy)
@@ -21,7 +21,10 @@ from shapely.geometry import Point, Polygon, box
 Z = "cittadina"
 FONDO = A.FONDO
 MOLO, MERCATO, MEZZO, ALTA, CRESTA, SALE = 3.5, 6.0, 13.0, 21.0, 34.0, A.SALE
-GUADO = -1.1  # quote di marea da maree.md: bassa media -1,22, alta media +0,42, alta viva +0,67
+MAREA = json.loads((A.DATI / "harbour_tide.json").read_text())  # l'unico posto dove e' scritta la marea
+BASSA, ALTA_VIVA = MAREA["middle"] - MAREA["moon"], MAREA["middle"] + MAREA["moon"] + MAREA["sun"]  # bassa media e alta viva
+GUADO = round(BASSA + .12, 2)  # un palmo d'acqua sotto i piedi solo nelle basse piu' alte
+ASCIUTTO = round(ALTA_VIVA + .25, 2)  # dove comincia il sentiero che non va mai sotto
 CORSA = 6.0
 ingombri = []  # (poligono, sotto, sopra(x, z)): per provare i percorsi
 case = []
@@ -57,6 +60,9 @@ def terrazza(nome, mat, contorno, y0, y1, *tagli):
 def casa(nome, x0, z0, x1, z1, y, alta, gradi=0, colmo="x", materiale="intonaco", tetto=2.6, camino=True):
     """Casa a due falde. `colmo` dice lungo quale asse corre; l'ardesia sporge di 35 cm."""
     cx, cz, t = (x0 + x1) / 2, (z0 + z1) / 2, math.radians(gradi)
+    # lati a mezzi metri, altezze a venti centimetri: cosi' muri, angoli e falde si fanno con pochi pezzi ripetuti
+    mx, mz = round((x1 - x0) * 2) / 4, round((z1 - z0) * 2) / 4
+    x0, x1, z0, z1, alta = cx - mx, cx + mx, cz - mz, cz + mz, round(alta * 5) / 5
     def gira(x, z):
         return cx + (x - cx) * math.cos(t) - (z - cz) * math.sin(t), cz + (x - cx) * math.sin(t) + (z - cz) * math.cos(t)
     primo = len(A.pezzi)
@@ -150,11 +156,12 @@ def torrente():
     for i, (x, z) in enumerate([(121.1, -29.4), (123, -30.4), (124.9, -29.5), (126.8, -30.5)]):
         A.tronco("pietra del guado", "piano", x, z, .62, .58, GUADO - .2, GUADO + .45, Z, 7)
         ingombri.append((Point(x, z).buffer(.58), GUADO - .2, lambda _x, _z: GUADO + .45, "pietra del guado"))
-    blocco("letto del torrente", "roccia", 121.6, FONDO, -60, 131, .9, -34)
+    blocco("guado, a monte", "roccia", 121.6, FONDO, -36, 131, GUADO, -34)
+    blocco("letto del torrente", "roccia", 121.6, FONDO, -60, 131, .9, -36)
     blocco("riva del torrente, sopra", "roccia", 119, FONDO, -60, 121.6, SALE, -38.5)
     scala("gradini del guado", (120.3, -33.9), (120.3, -38.5), 2.6, GUADO, SALE, FONDO)
     blocco("letto sotto la cascata", "roccia", 119, FONDO, -80, 133, 1.6, -60)
-    A.scatola("acqua del torrente", "acqua", 121.6, .9, -60, 131, 1.15, -34, Z)
+    A.scatola("acqua del torrente", "acqua", 121.6, .9, -60, 131, 1.15, -36, Z)
     A.scatola("vasca della cascata", "acqua", 119, 1.6, -78, 131, 2.0, -60, Z)
     A.prisma("cascata", "acqua", [(123.5, -80.1), (126.5, -80.1), (126.5, -79.3), (123.5, -79.3)], 1.6, CRESTA + .1, Z)
     # riva di ponente, dalle saline alla scala dei giganti
@@ -184,34 +191,35 @@ def suoli():
     terrazza("piazza del mercato", "piano", [(135, -42), (200, -42), (200, -16), (135, -16)], FONDO, MERCATO, chiglia)
     terrazza("terrazza di mezzo", "piano", [(135, -66), (200, -66), (200, -42), (135, -42)], FONDO, MEZZO, lungo)
     terrazza("terrazza alta", "aiuola", [(131, -88), (200, -88), (200, -66), (135, -66), (131, -66)], FONDO, ALTA, alto)
-    terrazza("cresta", "aiuola", [(97.6, -109), (110, -113), (126, -109), (141, -114), (160, -110), (181, -115), (205, -111), (214, -101), (214, -88), (131, -88), (131, -80), (119, -80), (119, -74), (97.6, -74)], FONDO, CRESTA, box(150, -94.4, 168, -87.9))
+    terrazza("cresta", "aiuola", [(97.6, -109), (110, -113), (126, -109), (141, -114), (160, -110), (181, -115), (205, -111), (214, -101), (214, -88), (131, -88), (131, -80), (119, -80), (119, -74), (97.6, -74)], FONDO, CRESTA, box(150, -94.4, 168, -87.9), box(146.2, -93.2, 150.1, -87.9))
     pieno("rupe di chiusura", "roccia", [(200, -88), (214, -88), (211, -70), (217, -52), (213, -40), (200, -40)], FONDO, 31)
     pieno("rupe di chiusura", "roccia", [(200, -40), (213, -40), (216, -24), (209, -14), (200, -14)], FONDO, 24)
     pieno("rupe di chiusura", "roccia", [(200, -14), (209, -14), (212, 0), (205, 9), (199, 5), (200, 2)], FONDO, 15)
     # la via dei carri: molo, mercato, terrazza di mezzo, lungo il torrente
     pieno("via dei carri, bassa", "piano", [(131, -22), (135, -22), (135, -10), (131, -10)], FONDO, lambda _x, z: MOLO + 2.5 * (-10 - z) / 12)
-    pieno("via dei carri", "piano", [(131, -62), (135, -62), (135, -22), (131, -22)], FONDO, lambda _x, z: MERCATO + 7 * (-22 - z) / 40)
-    blocco("via dei carri, cima", "piano", 131, FONDO, -66, 135, MEZZO, -62)
+    pieno("via dei carri", "piano", [(131, -58), (135, -58), (135, -22), (131, -22)], FONDO, lambda _x, z: MERCATO + 7 * (-22 - z) / 36)
+    blocco("via dei carri, cima", "piano", 131, FONDO, -66, 135, MEZZO, -58)
     def via(_x, z):
-        return MERCATO + 7 * (-22 - z) / 40
-    A.muretto("parapetto sul torrente", [(131.25, -23), (131.25, -62)], -.15, .15, 0, via, Z)
-    A.muretto("parapetto sul torrente", [(131.25, -62), (131.25, -66)], -.15, .15, 0, MEZZO, Z)
+        return MERCATO + 7 * (-22 - z) / 36
+    A.muretto("parapetto sul torrente", [(131.25, -23), (131.25, -58)], -.15, .15, 0, via, Z)
+    A.muretto("parapetto sul torrente", [(131.25, -58), (131.25, -66)], -.15, .15, 0, MEZZO, Z)
     scala("gradini della piazza", (153, -16), (153, -20.6), 6, MOLO, MERCATO, 2)
     scala("scala lunga", (159.8, -42), (159.8, -54.6), 3.6, MERCATO, MEZZO, 4)
     scala("scala alta", (183.7, -66), (183.7, -80.2), 3.4, MEZZO, ALTA, 10)
-    scala("scala del guado", (129.7, -32), (129.7, -20), 2.4, GUADO, 5.58, FONDO)
-    blocco("ripiano del guado", "piano", 128.5, FONDO, -20, 131, 5.58, -18)
+    scala("scala del guado", (129.3, -32), (129.3, -20), 2.4, GUADO, 5.58, FONDO)
+    blocco("ripiano del guado", "piano", 128.1, FONDO, -20, 131, 5.58, -18)
     scala("gradini del pesce", (160, 10.5), (160, 3.7), 10, -.5, MOLO, FONDO)
     # porta alta: due rampe nella cresta
     scala("rampa della porta", (151.5, -89.5), (164.5, -89.5), 2.8, ALTA, 27.5, 18)
     blocco("ripiano della porta", "piano", 164.5, 18, -94.4, 168, 27.5, -88)
     scala("rampa della porta", (164.5, -92.7), (151.5, -92.7), 2.8, 27.5, CRESTA, 18)
     blocco("ripiano della cresta", "piano", 150, 18, -94.4, 151.5, CRESTA, -91.2)
-    blocco("piede della porta", "piano", 150, 18, -91.2, 151.5, ALTA, -87.9)
+    blocco("piede della porta", "piano", 146.2, 18, -91.2, 151.5, ALTA, -87.9)
+    blocco("piede della porta", "piano", 146.2, 18, -93.2, 150, ALTA, -91.2)
     for x in (149.2, 152.4):
         blocco("porta alta", "muro", x - .5, CRESTA, -98.5, x + .5, CRESTA + 3.6, -97.3)
     A.scatola("porta alta", "muro", 148.7, CRESTA + 3, -98.5, 152.9, CRESTA + 3.9, -97.3, Z)
-    A.muretto("muretto della cresta", [(131.3, -88.35), (149.8, -88.35)], -.2, .2, 30, CRESTA, Z)
+    A.muretto("muretto della cresta", [(131.3, -88.35), (146, -88.35), (146, -93.4), (150.2, -93.4), (150.2, -91.3)], -.2, .2, 30, CRESTA, Z)
     A.muretto("muretto della cresta", [(168.2, -88.35), (200, -88.35)], -.2, .2, 30, CRESTA, Z)
     for a, b, y in (((135, -41.8), (157.6, -41.8), MEZZO), ((162, -41.8), (200, -41.8), MEZZO), ((135, -66.2), (181.6, -66.2), ALTA), ((185.8, -66.2), (200, -66.2), ALTA), ((135.3, -15.8), (149.7, -15.8), MERCATO), ((156.3, -15.8), (186, -15.8), MERCATO)):
         A.muretto("parapetto", [a, b], -.15, .15, y - 1, y, Z)
@@ -367,14 +375,52 @@ def barca(x, z, g):
 
 PERCORSI = {
     "Arrivo dal ponte: saline, molo, piazza": [(106, 1.2, -6), (110, 1.2, -6), (123, 4.7, -6), (131, 3.5, -6), (149, 3.5, -5.6), (153, 3.5, -9), (153, 3.5, -15.9), (153, 6, -20.9), (153, 6, -23.4)],
-    "Guado e scala del torrente": [(116, 1.2, -38), (120.3, 1.2, -39.4), (120.3, -1.1, -33), (128, -1.1, -32.9), (129.7, -1.1, -32.6), (129.7, 5.58, -19.7), (133, 5.5, -19.5)],
-    "Salita: piazza, scala lunga, scala alta, porta": [(153, 6, -23.4), (148.6, 6, -25.5), (148.6, 6, -39), (159.8, 6, -39.4), (159.8, 13, -55.2), (183.7, 13, -57), (183.7, 21, -80.8), (183.7, 21, -83), (153.8, 21, -85), (150.9, 21, -88.2), (150.9, 21, -89.5), (166, 27.5, -89.5), (166, 27.5, -92.7), (150.8, 34, -92.7), (150.8, 34, -99.5)],
-    "Cresta: porta alta, brughiera, mulino": [(150.8, 34, -99.5), (130, 34, -97), (104, 34, -86), (99.5, 34, -79.5)],
-    "Via dei carri": [(133, 3.5, -6), (133, 3.5, -9.6), (133, 6, -22), (133, 13, -62), (133, 13, -64), (136, 13, -64), (136.4, 13, -56), (157, 13, -56)],
+    "Guado e scala del torrente": [(116, 1.2, -38), (120.3, 1.2, -39.4), (120.3, -1.1, -33), (127, -1.1, -34.8), (129.3, -1.1, -34.8), (129.3, 5.58, -19.7), (133, 5.5, -19.5)],
+    "Salita: piazza, scala lunga, scala alta, porta": [(153, 6, -23.4), (148.6, 6, -25.5), (148.6, 6, -39), (159.8, 6, -39.4), (159.8, 13, -55.2), (183.7, 13, -57), (183.7, 21, -80.8), (183.7, 21, -83), (153.8, 21, -85), (148, 21, -87.4), (148, 21, -89.5), (166, 27.5, -89.5), (166, 27.5, -92.7), (150.8, 34, -92.7), (150.8, 34, -99.5)],
+    "Cresta: porta alta, brughiera, mulino": [(150.8, 34, -99.5), (130, 34, -97), (104, 34, -86), (99.5, 34, -79.6), (94.5, 34, -79.6), (90, 34, -76)],
+    "Via dei carri": [(133, 3.5, -6), (133, 3.5, -9.6), (133, 6, -22), (133, 13, -60), (136, 13, -58.5), (138, 13, -56), (157, 13, -56)],
     "Piazza verso forgia, bottai, affumicatoio": [(145.4, 6, -28.5), (149.6, 6, -25.6), (153, 6, -23.4), (181, 6, -23.6), (181, 6, -34)],
+    "Mercato: sotto le costole": [(153, 6, -23.4), (148.9, 6, -26), (148.9, 6, -31.3), (174, 6, -31.3), (174.4, 6, -24), (163, 6, -23.2)],
     "Cortile d'armi": [(174.5, 13, -56.4), (177, 13, -52.5), (180, 13, -52.5), (188, 13, -50)],
     "Fogna dei contrabbandieri": [(193.2, -1.3, 3.6), (193.2, -1.3, -7)],
 }
+
+
+# Con salto e scavalco, e che cosa deve riuscire: tappe come in ampliamento.py
+PROVE = {
+    "Mercato: scavalca il banco di pietra": [(155, 6, -26.2), (155, 6, -31.4)],
+    "Mercato: capriola dal pozzo alla piazza": [(149.6, 6, -23.4), (154, 6, -23.4)],
+    "Molo: dai gradini del pesce alla piazza": [(160, 3.5, 2.6), (157, 3.5, -3.6), (153, 3.5, -9), (153, 6, -21.4)],
+}
+LUOGHI = {  # punto e verso che guarda (dx, dz)
+    "Ponte del torrente": ((112, 1.66, -6), (1, 0)), "Guado": ((116, 1.2, -38), (1, .5)), "Molo dei pescatori": ((149, MOLO, -4.6), (1, .1)),
+    "Piazza del mercato": ((151.5, MERCATO, -22.6), (.7, -.7)), "Costole": ((152, MERCATO, -31.3), (1, 0)), "Terrazza alta": ((174, ALTA, -85), (-.4, 1)), "Porta alta": ((150.8, CRESTA, -96), (.15, 1)),
+}
+TOGLIE = [["sentiero a mare", 62, 5.5], ["muretto del ciglio", 96.5, -79.5], ["ferma al parapetto", 96.5, -79.5]]  # pezzi delle altre zone che lasciano il passo
+
+
+def raccordi():
+    """Pezzi che stanno sempre nella scena: il sentiero a mare alzato sopra l'alta viva e il varco fra ciglio e cresta."""
+    asse, z = [(77, 2), (66, 4.5), (56, 7.5), (53, 8.1), (48.3, 9)], "raccordi"
+    def piano(x, _z):
+        return max(.1, min(.1 + (ASCIUTTO - .1) * (x - 48) / 5, ASCIUTTO + (SALE - ASCIUTTO) * max(0, x - 54) / 22, SALE))
+    bordo = A.fascia(asse, -1.7, 1.7)
+    for k in range(len(asse) - 1):  # un tratto per volta: in un pezzo solo i triangoli lunghi taglierebbero la salita
+        A.prisma("sentiero a mare", "roccia", [bordo[k], bordo[k + 1], bordo[-k - 2], bordo[-k - 1]], FONDO, piano, z)
+    for a, b in ((-71, -78.2), (-81, -88)):
+        A.muretto("muretto del ciglio", [(96.5, a), (96.5, b)], -.25, .25, CRESTA - 1, CRESTA, z)
+
+
+# Cio' che si vede da molo vecchio, saline e brughiera: le masse. Il resto arriva con la versione intera
+LONTANO = ("molo della cittadina", "piazza del mercato", "terrazza", "cresta", "rupe di chiusura", "via dei carri", "ponte del torrente", "pila del ponte", "riva del torrente", "colonna di basalto", "cascata",
+           "costola", "tetto del mercato", "porta alta", "muro del cortile", "canne della marea", "letto")
+
+
+SEMPRE = ("cresta", "rupe di chiusura")  # l'orizzonte: si vede dal porto di oggi, resta disegnato sempre
+
+
+def lontano(nome):
+    return nome.startswith(LONTANO) or any(nome in (c["nome"], c["nome"] + " tetto", c["nome"] + " camino") for c in case)
 
 
 def scendi(x, z, y):
@@ -392,7 +438,7 @@ def controlla():
             for k in range(int(d / .25) + 1):
                 t = k * .25 / d if d else 0
                 x, z = a[0] + (b[0] - a[0]) * t, a[2] + (b[2] - a[2]) * t
-                if x < 110 and n.startswith("Arrivo") or n.startswith("Cresta") and x < 98:
+                if x < 110 and n.startswith("Arrivo") or n.startswith("Cresta") and x < 98.5:
                     continue  # terreno di ampliamento.py
                 giu = scendi(x, z, y)
                 if giu < y - .6:
@@ -629,5 +675,20 @@ if __name__ == "__main__":
         print("case", len(case), "strettoie", strettoie(), "superfici", superfici(), sum(superfici().values()))
         print(len(miei), "pezzi")
     if sys.argv[1:] == ["scrivi"]:
-        dati = {"generato_da": "tools/blender/narrows_porto/zone/cittadina.py", "pezzi": [A.esporta(p) for p in miei], "percorsi": {n: {"principale": True, "punti": incurva_via(p), "arrivo": p[-1][1]} for n, p in PERCORSI.items()}, "scala_dei_giganti": via}
+        citta = [{**A.esporta(p), **({"lontano": True} if lontano(p["nome"]) else {}), **({"sempre": True} if p["nome"].startswith(SEMPRE) else {})} for p in miei]
+        del A.pezzi[:]
+        raccordi()
+        def dove(p):
+            return [round(curva(p[0], p[2])[0], 3), p[1], round(curva(p[0], p[2])[1], 3)]
+        dati = {
+            "generato_da": "tools/blender/narrows_porto/zone/cittadina.py",
+            "toglie": TOGLIE,
+            "pezzi": [A.esporta(p) for p in A.pezzi],
+            "cittadina": citta,
+            "percorsi": {n: {"principale": True, "punti": [[round(c, 3) for c in t] for t in incurva_via(p)], "arrivo": p[-1][1]} for n, p in PERCORSI.items()},
+            "prove": {n: [{"punto": dove(t), "salta": False} for t in p] for n, p in PROVE.items()},
+            "luoghi": {n: {"punto": dove(p), "gradi": round(math.degrees(math.atan2(-dx, -dz)), 1)} for n, (p, (dx, dz)) in LUOGHI.items()},
+            "guado": [[round(c, 3) for c in t] for t in incurva_via(PERCORSI["Guado e scala del torrente"])],
+            "scala_dei_giganti": via,
+        }
         (A.DATI / "cittadina_grigio.json").write_text(json.dumps(dati, separators=(",", ":"), ensure_ascii=False))

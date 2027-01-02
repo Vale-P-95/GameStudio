@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://src/levels/narrows_porto/zone/narrows_wider.tscn" id="1_wider"]
+[ext_resource type="Script" path="res://src/levels/narrows_porto/zone/narrows_town.gd" id="2_script"]
+[ext_resource type="PackedScene" path="res://src/levels/narrows_porto/zone/levante_town.tscn" id="3_town"]
+
+[node name="NarrowsTown" instance=ExtResource("1_wider")]
+script = ExtResource("2_script")
+start_place = "Ponte del torrente"
+
+[node name="LevanteTown" parent="." instance=ExtResource("3_town")]
